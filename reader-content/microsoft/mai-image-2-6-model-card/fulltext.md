@@ -5,7 +5,6 @@ source_url: https://microsoft.ai/models/mai-image-2-6/
 source_sha256: 0f60c3a58ac49a3ab8f433b72c059bd2fddc52cebd929428d5092a51f4e017af
 ocr_sha256: 41ac0610e6859473e0eef0e9f7740593de2b4fab6acc89a96d28498c30c50a9d
 ---
-
 # MAI-Image-2.6 / MAI-Image-2.6-Flash Model Card
 
 Date: 4 September 2026
@@ -30,7 +29,7 @@ Our alignment objective for MAI-Image-2.6 is to reduce the generation of harmful
 
 ## Usage
 
-## Primary Use Cases
+### Primary Use Cases
 
 MAI-Image-2.6 is a general-purpose text-to-image and image-to-image generative model, intended for creative generation, design tasks, and production editing workflows. The model is particularly capable in the following areas:
 
@@ -50,7 +49,7 @@ MAI-Image-2.6 is a general-purpose text-to-image and image-to-image generative m
 
 - Professional-grade outputs: Trained with carefully curated datasets and evaluated against real creative use cases to support production-quality design workflows.
 
-## Distribution Channels
+### Distribution Channels
 
 MAI-Image-2.6 is initially available through integrations with Microsoft products and services:
 
@@ -60,7 +59,7 @@ MAI-Image-2.6 is initially available through integrations with Microsoft product
 
 Any future release formats will be accompanied by an update to relevant documentation.
 
-## Out-of-Scope Use Cases
+### Out-of-Scope Use Cases
 
 MAI-Image-2.6 should not be used to:
 
@@ -78,7 +77,7 @@ MAI-Image-2.6 includes layered safety guardrails, with prompt and output filteri
 
 ## Data Overview
 
-## Training, Testing, and Validation Datasets
+### Training, Testing, and Validation Datasets
 
 The training dataset consists of paired images and text descriptions, where each caption provides a detailed account of the visual content. The data spans a broad, general-purpose domain including everyday objects, natural scenes, people, and abstract concepts, making it suitable for open-domain text-to-image generation and image editing.
 
@@ -91,8 +90,6 @@ To read more about the data used to train MAI-Image-2.6, please see the public d
 The model was evaluated by human raters alongside comparable models and across a range of capability areas. Specifically, raters were tasked with selecting a preferred model output, in different topic areas based on real user intents (for example, “product/branding,” “cartoon,” “photorealistic”) and by reference to the output’s alignment with the prompt intent as well as the output’s visual appeal. This resulted in an Elo score calculation.
 
 ## Safety Evaluation
-
-Image generation models are known to produce potentially harmful or unexpected content based on user requests, with common risk areas including violent or gory content, sexual content or nudity. In addition to technical work on the model such as data filtering, we evaluated the model focusing on safeguards in place in the product deployments.
 
 MAI-Image-2.6 was evaluated across a range of adversarial safety scenarios, including higher-severity content. Results indicate safety performance broadly consistent with the prior model version.
 

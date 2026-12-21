@@ -6,6 +6,7 @@
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-16 | Introducing Muse Video 2 and Muse Image 2 (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://research.meta.ai/blog/muse-video2-and-image2) |
 | 2026-10-15 | Muse Spark Open Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) |
 | 2026-10-12 | [Muse Wonder Model Card](https://research.meta.ai/static/muse-wonder-model-card) | [Model Card](../../../reports/model-cards.md) | [Source](https://research.meta.ai/static/muse-wonder-model-card) |
 | Unknown | Muse Glimmer 30B Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/meta-models/Muse-Glimmer-30B) |

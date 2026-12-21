@@ -36,21 +36,22 @@ While established academic benchmarks remain informative for measuring core comp
 
 This section evaluates Seed1.8’s fundamental capabilities, including reasoning, complex instruction following, and knowledge. Furthermore, we build internal benchmarks designed to mirror high-value real-world applications and demonstrate the economic utility of Seed1.8. We compare the results with GPT-5-high, Claude-Sonnet-4.5, Gemini-2.5-pro and Gemini-3-pro.
 
-Specifically, we evaluate Seed1.8 on AIME-25 \[4\], HMMT-25(Feb) \[4\], BeyondAIME \[7\], AMO-Bench \[3\], IMO-AnswerBench \[42\], AetherCode \[75\], LiveCodeBench(v6) \[32\], LiveCodeBench pro \[93\], GPQA-Diamond \[57\], PHYBench \[55\], BioBench, KOR-Bench \[43\], ARC-AGI-1 \[53\], Inverse IFEval \[90\], MARS-Bench \[81\], MultiChallenge \[17\], Collie-Hard \[84\], EIFBench \[99\], MMLU \[27\], MMLU-pro \[72\], SuperGPQA \[19\], LPFQA \[97\], as well as six internal benchmarks designed for high-value real-world tasks.
+Specifically, we evaluate Seed1.8 on AIME-25 [4], HMMT-25(Feb) [4], BeyondAIME [7], AMO-Bench [3], IMO-AnswerBench [42], AetherCode [75], LiveCodeBench(v6) [32], LiveCodeBench pro [93], GPQA-Diamond [57], PHYBench [55], BioBench, KOR-Bench [43], ARC-AGI-1 [53], Inverse IFEval [90], MARS-Bench [81], MultiChallenge [17], Collie-Hard [84], EIFBench [99], MMLU [27], MMLU-pro [72], SuperGPQA [19], LPFQA [97], as well as six internal benchmarks designed for high-value real-world tasks.
 
 #### Reasoning.
 
-We categorize reasoning into coding, mathematics, STEM, and general reasoning. These capabilities serve as the foundation for real-world utility. We prioritize the model’s robustness and generalization capabilities, ensuring it can reliably solve complex problems across diverse environments. Seed1.8 achieves performance competitive with leading state-of-the-art models in both coding and mathematics, and achieves the second-highest scores on BeyondAIME \[7\], AMO-Bench \[3\], and IMO-AnswerBench \[42\]. Furthermore, in STEM and general reasoning, Seed1.8 is on par with leading LLMs like GPT-5 High, Claude-Sonnet-4.5, and Gemini-3-pro, and achieves the second-best performance on KOR-Bench \[43\] and ARC-AGI-1 \[53\].
+We categorize reasoning into coding, mathematics, STEM, and general reasoning. These capabilities serve as the foundation for real-world utility. We prioritize the model's robustness and generalization capabilities, ensuring it can reliably solve complex problems across diverse environments. Seed1.8 achieves performance competitive with leading state-of-the-art models in both coding and mathematics, and achieves the second-highest scores on BeyondAIME [7], AMO-Bench [3], and IMO-AnswerBench [42]. Furthermore, in STEM and general reasoning, Seed1.8 is on par with leading LLMs like GPT-5 High, Claude-Sonnet-4.5, and Gemini-3-pro, and achieves the second-best performance on KOR-Bench [43] and ARC-AGI-1 [53].
 
 #### Complex Instruction Following.
 
-The ability to execute complex instructions and adhere to explicit user constraints is crucial for the real-world utility. Seed1.8 demonstrates robust capabilities across various instruction following (IF) benchmarks. Notably, it achieves the second-best score on Inverse IFEval \[90\] and maintains competitive standing on MARS-Bench \[81\], MultiChallenge \[17\], Collie-Hard \[84\], and EIFBench \[99\]. Collectively, these results validate the model’s precise controllability, confirming its reliability for complex agentic workflows.
+The ability to execute complex instructions and adhere to explicit user constraints is crucial for the real-world utility. Seed1.8 demonstrates robust capabilities across various instruction following (IF) benchmarks. Notably, it achieves the second-best score on Inverse IFEval [90] and maintains competitive standing on MARS-Bench [81], MultiChallenge [17], Collie-Hard [84], and EIFBench [99]. Collectively, these results validate the model's precise controllability, confirming its reliability for complex agentic workflows.
 
 #### Knowledge.
 
-Broad domain coverage and high factual accuracy are critical for establishing user trust in open-domain applications For general knowledge, Seed1.8 performs on par with leading LLMs on MMLU \[27\] and MMLU-pro \[72\]. Furthermore, the model demonstrates competitive performance of long-tail knowledge, ensuring a robust foundation for diverse real-world tasks.
+Broad domain coverage and high factual accuracy are critical for establishing user trust in open-domain applications For general knowledge, Seed1.8 performs on par with leading LLMs on MMLU [27] and MMLU-pro [72]. Furthermore, the model demonstrates competitive performance of long-tail knowledge, ensuring a robust foundation for diverse real-world tasks.
 
 Table 1: Evaluation of Seed1.8 across a wide range of benchmarks. We report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an * are sourced from their technical reports. By default, no tools are used in these settings.
+
 | Capability | Benchmark | Setting | GPT-5 High | Claude-Sonnet-4.5 | Gemini-2.5-pro | Gemini-3-pro | **Seed1.8** |
 |---|---|---|---|---|---|---|---|
 | Math | AIME-25 [4] |  | __94.6*__ | 87.0* | 88.0* | **95.0*** | 94.3 |
@@ -101,6 +102,7 @@ Beyond fundamental capabilities such as reasoning, instruction following, and kn
 Seed1.8 achieves the best performance on the Education and Customer Support Q&A benchmarks. It also maintains competitive performance in Information Processing, Intention Recognition, Information Extraction, and Complex Workflows. These results confirm Seed1.8’s readiness for deployment in high-impact business scenarios.
 
 Table 2: Performance of Seed1.8 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. For FSC-147 and OmniDocBench 1.5, Mean Absolute Error (MAE) and Normalized Edit Distance (NED) are used as the metrics, The best score for each benchmark is marked in bold, and the second best is underlined. For the score marked with a ◦, the model is allowed to use the “crop-box” tool to inspect a specific area in detail. Results marked with an * are sourced from the technical report.
+
 | **Capability** | **Benchmark** | Claude-Sonnet-4.5 | GPT-5.1 High | Gemini-2.5-Pro | Gemini-3-Pro | Seed1.5-VL Thinking | **Seed1.8** |
 |---|---|---|---|---|---|---|---|
 | MultiModal Reasoning | MMMU [85] | 79.8 | 83.3 | 82.0* | **87.0** | 77.9 | __83.4__ |
@@ -140,54 +142,55 @@ Table 2: Performance of Seed1.8 on public visual-language benchmarks compared to
 | MultiModal Long-Context Understanding | MMLB-NIAH (128k) [74] | - | - | 69.9 | __70.5__ | 62.4 | **72.2** |
 | MultiModal Long-Context Understanding | MMLB-VRAG (128k) [74] | - | - | 79.6 | **88.9** | 75.4 | __83.2__ |
 
+Table 3: Performance of Seed1.8 on public video understanding benchmarks compared to previous models. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an * are sourced from the technical report. Benchmarks marked with a † are evaluated in a proactive manner. For benchmarks marked with a ‡, we include subtitles for evaluation.
+
 | **Capability** | **Benchmark** | **Gemini 2.5 Pro** | **Gemini-3-Pro** | **Seed-1.5-VL** | **Seed1.8** |
 |:---|:---|:--:|:--:|:--:|:--:|
-| Knowledge & Reasoning | VideoMMMU \[29\] | 83.6* | 87.6* | 81.4 | 82.7 |
-|  | MMVU \[92\] | 76.1 | 76.3 | 70.1 | 73.1 |
-|  | VCRBench \[54\] | 53.4 | 51.4 | 51.8 | 59.8 |
-|  | VideoReasonBench \[39\] | 59.7 | 59.5 | 18.7 | 52.8 |
-|  | VideoHolmes$^\ddagger$ \[13\] | 62.4 | 64.2 | 59.1 | 65.5 |
-|  | Minerva \[45\] | 67.6 | 65.0 | 49.9 | 62.4 |
-|  | VideoSimpleQA \[8\] | 69.6 | 71.9 | 59.2 | 67.8 |
-| Motion & Perception | TVBench \[16\] | 67.4 | 71.1 | 66.6 | 71.5 |
-|  | TempCompass \[38\] | 83.9 | 88.0 | 83.7 | 86.9 |
-|  | TOMATO \[60\] | 50.3 | 55.8 | 44.9 | 60.8 |
-|  | EgoTempo \[52\] | 58.1 | 65.4 | 51.7 | 67.0 |
-|  | MotionBench \[28\] | 66.3* | 70.3* | 68.8 | 70.6 |
-|  | Countix \[20\] | 18.6 | 18.7 | 26.0 | 31.0 |
-| Long Video | VideoMME$^\ddagger$ \[21\] | 86.9* | 88.4* | 83.0 | 87.8 |
-|  | CGBench \[10\] | 64.6 | 64.5 | 57.4 | 62.4 |
-|  | LongVideoBench \[79\] | 77.6 | 76.7 | 74.0 | 77.4 |
-|  | LVBench \[71\] | 73.5 | - | 64.6 | 73.0 |
-| Streaming | OVBench \[31\] | 61.2 | 62.7 | 60.0 | 65.1 |
-|  | LiveSports-3K \[11\] | 75.8 | 74.5 | 74.9 | 77.5 |
-|  | OVOBench \[46\] | 70.9 | 70.1 | 72.3 | 72.6 |
-|  | ViSpeak \[22\] | 84.5 | 89.0 | 77.0 | 79.0 |
-|  | StreamingBench$^\dagger$ \[36\] | - | - | 68.0 | 84.4 |
-|  | OmniMMI$^\dagger$ \[73\] | - | - | 49.5 | 53.0 |
+| Knowledge & Reasoning | VideoMMMU [29] | __83.6*__ | **87.6*** | 81.4 | 82.7 |
+|  | MMVU [92] | __76.1__ | **76.3** | 70.1 | 73.1 |
+|  | VCRBench [54] | __53.4__ | 51.4 | 51.8 | **59.8** |
+|  | VideoReasonBench [39] | **59.7** | __59.5__ | 18.7 | 52.8 |
+|  | VideoHolmes<sup>‡</sup> [13] | 62.4 | __64.2__ | 59.1 | **65.5** |
+|  | Minerva [45] | **67.6** | __65.0__ | 49.9 | 62.4 |
+|  | VideoSimpleQA [8] | __69.6__ | **71.9** | 59.2 | 67.8 |
+| Motion & Perception | TVBench [16] | 67.4 | __71.1__ | 66.6 | **71.5** |
+|  | TempCompass [38] | 83.9 | **88.0** | 83.7 | __86.9__ |
+|  | TOMATO [60] | 50.3 | __55.8__ | 44.9 | **60.8** |
+|  | EgoTempo [52] | 58.1 | __65.4__ | 51.7 | **67.0** |
+|  | MotionBench [28] | 66.3* | __70.3*__ | 68.8 | **70.6** |
+|  | Countix [20] | 18.6 | 18.7 | __26.0__ | **31.0** |
+| Long Video | VideoMME<sup>‡</sup> [21] | 86.9* | **88.4*** | 83.0 | __87.8__ |
+|  | CGBench [10] | **64.6** | __64.5__ | 57.4 | 62.4 |
+|  | LongVideoBench [79] | **77.6** | 76.7 | 74.0 | __77.4__ |
+|  | LVBench [71] | **73.5** | - | 64.6 | __73.0__ |
+| Streaming | OVBench [31] | 61.2 | __62.7__ | 60.0 | **65.1** |
+|  | LiveSports-3K [11] | __75.8__ | 74.5 | 74.9 | **77.5** |
+|  | OVOBench [46] | 70.9 | 70.1 | __72.3__ | **72.6** |
+|  | ViSpeak [22] | __84.5__ | **89.0** | 77.0 | 79.0 |
+|  | StreamingBench<sup>†</sup> [36] | - | - | __68.0__ | **84.4** |
+|  | OmniMMI<sup>†</sup> [73] | - | - | __49.5__ | **53.0** |
 
-Table 3: Performance of Seed1.8 on public video understanding benchmarks compared to previous models. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an $*$ are sourced from the technical report. Benchmarks marked with a $\dagger$ are evaluated in a proactive manner. For benchmarks marked with a $\ddagger$, we include subtitles for evaluation.
 ## 2.2 Vision Capabilities
 
 #### Vision Task Evaluation.
 
-We extensively evaluated the performance of Seed1.8 on a comprehensive set of public image benchmarks, comparing it against existing multimodal models, including Claude-Sonnet-4.5, GPT-5.1 (High), Gemini 2.5 Pro, Gemini 3 Pro, and Seed1.5-VL. Overall, Seed1.8 demonstrates significant performance improvements over its predecessor Seed1.5-VL across visual tasks, exhibiting highly competitive capabilities that approach the current state-of-the-art (SOTA) model Gemini 3 Pro. Notably, Seed1.8 outperforms Gemini 3 Pro on several challenging benchmarks \[58, 68, 83\], showcasing exceptional perception and reasoning abilities.
+We extensively evaluated the performance of Seed1.8 on a comprehensive set of public image benchmarks, comparing it against existing multimodal models, including Claude-Sonnet-4.5, GPT-5.1 (High), Gemini 2.5 Pro, Gemini 3 Pro, and Seed1.5-VL. Overall, Seed1.8 demonstrates significant performance improvements over its predecessor Seed1.5-VL across visual tasks, exhibiting highly competitive capabilities that approach the current state-of-the-art (SOTA) model Gemini 3 Pro. Notably, Seed1.8 outperforms Gemini 3 Pro on several challenging benchmarks [58, 68, 83], showcasing exceptional perception and reasoning abilities.
 
-Regarding **MultiModal Reasoning**, Seed1.8 delivers outstanding results across ten benchmarks. It secures the SOTA position on ZeroBench \[58\] (main) with a Pass@1 score of 11.0, surpassing Gemini 3 Pro's 10.0. Across 7 out of 9 other benchmarks – including MMMU \[85\], MathVista \[41\], and MathVision \[70\], Seed1.8 achieves the second-highest scores, closely trailing Gemini 3 Pro while outperforming all other competitors. In **General Visual Question Answering (VQA)**, Seed1.8 demonstrates exceptional robustness and performance. It achieves SOTA on VLMsAreBiased \[68\] with a score of 62.0, surpassing Gemini 3 Pro's 50.6 by a significant margin, and ranks first on multi-image understanding (MUIRBench \[69\]) – outperforming both Gemini 3 Pro and GPT-5.1 High. For all other VQA benchmarks, Seed1.8 secures the second place, highlighting its robust perceptual capabilities \[68, 56, 25\], strong general visual proficiency \[89, 12, 37\], and consistent multi-image understanding performance \[69, 66\].
+Regarding **MultiModal Reasoning**, Seed1.8 delivers outstanding results across ten benchmarks. It secures the SOTA position on ZeroBench [58] (main) with a Pass@1 score of 11.0, surpassing Gemini 3 Pro's 10.0. Across 7 out of 9 other benchmarks – including MMMU [85], MathVista [41], and MathVision [70], Seed1.8 achieves the second-highest scores, closely trailing Gemini 3 Pro while outperforming all other competitors. In **General Visual Question Answering (VQA)**, Seed1.8 demonstrates exceptional robustness and performance. It achieves SOTA on VLMsAreBiased [68] with a score of 62.0, surpassing Gemini 3 Pro's 50.6 by a significant margin, and ranks first on multi-image understanding (MUIRBench [69]) – outperforming both Gemini 3 Pro and GPT-5.1 High. For all other VQA benchmarks, Seed1.8 secures the second place, highlighting its robust perceptual capabilities [68, 56, 25], strong general visual proficiency [89, 12, 37], and consistent multi-image understanding performance [69, 66].
 
-Seed1.8 also maintains exceptional performance across a range of specialized tasks. In **GUI Grounding**, the basic grounding ability in GUI Agent, Seed1.8 (64.3) demonstrates an improvement over Seed-1.5-VL (60.9) on the challenging ScreenSpot-Pro \[34\] benchmark and achieves a new state-of-the-art score 73.1 when it is allowed to use the "crop-box" tool to inspect a specific area in detail. It also delivers strong results on two counting tasks \[49, 2\], achieving performance very close to the state-of-the-art (SOTA) Gemini 3 Pro. In **2D & 3D Spatial Understanding**, Seed1.8 establishes new SOTA performance on two critical benchmarks: DA-2K \[82\] (90.7 Pass@1) and MMSIBench \[83\] (circular, 25.8 Pass@1), outperforming Gemini 3 Pro (82.1 and 25.4, respectively). For **Document & Chart Understanding**, Seed1.8 delivers strong performance with notable efficiency gains. On OmniDocBench 1.5 \[48\] (with Normalized Edit Distance, NED as the metric), Seed1.8 achieves 0.106, surpassing Gemini 3 Pro's 0.115 and significantly outperforming Seed1.5-VL (0.152) by 0.046. In **MultiModal Long-Context Understanding**, Seed1.8 demonstrates SOTA performance on MMLB-NIAH \[74\] (128k context length) with 72.2 Pass@1, surpassing Gemini 3 Pro's 70.5. It also ranks second on DUDE \[67\] and MMLB-VRAG, delivering substantial improvements over Seed1.5-VL.
+Seed1.8 also maintains exceptional performance across a range of specialized tasks. In **GUI Grounding**, the basic grounding ability in GUI Agent, Seed1.8 (64.3) demonstrates an improvement over Seed-1.5-VL (60.9) on the challenging ScreenSpot-Pro [34] benchmark and achieves a new state-of-the-art score 73.1 when it is allowed to use the "crop-box" tool to inspect a specific area in detail. It also delivers strong results on two counting tasks [49, 2], achieving performance very close to the state-of-the-art (SOTA) Gemini 3 Pro. In **2D & 3D Spatial Understanding**, Seed1.8 establishes new SOTA performance on two critical benchmarks: DA-2K [82] (90.7 Pass@1) and MMSIBench [83] (circular, 25.8 Pass@1), outperforming Gemini 3 Pro (82.1 and 25.4, respectively). For **Document & Chart Understanding**, Seed1.8 delivers strong performance with notable efficiency gains. On OmniDocBench 1.5 [48] (with Normalized Edit Distance, NED as the metric), Seed1.8 achieves 0.106, surpassing Gemini 3 Pro's 0.115 and significantly outperforming Seed1.5-VL (0.152) by 0.046. In **MultiModal Long-Context Understanding**, Seed1.8 demonstrates SOTA performance on MMLB-NIAH [74] (128k context length) with 72.2 Pass@1, surpassing Gemini 3 Pro's 70.5. It also ranks second on DUDE [67] and MMLB-VRAG, delivering substantial improvements over Seed1.5-VL.
 
 #### Video Task Evaluation.
 
 We evaluate the video understanding capabilities of Seed1.8 across four dimensions: Knowledge & Reasoning, Motion & Perception, Long Video, and Streaming Video Understanding. As presented in Table 3, Seed1.8 demonstrates significant advancements over Seed1.5-VL across all dimensions, achieving SOTA performance particularly in the domain of Motion & Perception.
 
-- **Knowledge & Reasoning.** This dimension assesses video knowledge and reasoning. Seed1.8 delivers leading results on the comprehensive reasoning benchmarks VCRBench \[54\] and VideoHolmes \[13\]. The model also demonstrates a significant improvement over Seed-1.5-VL on VideoReasonBench \[39\], a task emphasizing state-transition reasoning. Despite these reasoning strengths, Seed1.8 currently lags behind Gemini-2.5/3-Pro on disciplinary knowledge benchmarks (VideoMMMU \[29\], MMVU \[92\], VideoSimpleQA \[8\]), highlighting areas for further refinement.
+- **Knowledge & Reasoning.** This dimension assesses video knowledge and reasoning. Seed1.8 delivers leading results on the comprehensive reasoning benchmarks VCRBench [54] and VideoHolmes [13]. The model also demonstrates a significant improvement over Seed-1.5-VL on VideoReasonBench [39], a task emphasizing state-transition reasoning. Despite these reasoning strengths, Seed1.8 currently lags behind Gemini-2.5/3-Pro on disciplinary knowledge benchmarks (VideoMMMU [29], MMVU [92], VideoSimpleQA [8]), highlighting areas for further refinement.
 
-- **Motion & Perception.** Focusing on fine-grained visual perception and temporal dynamics, Seed1.8 exhibits exceptional proficiency. It achieves SOTA performance in 5 out of 6 evaluated tasks, underscoring its precise video perception capabilities. Notably, while Seed1.8 achieves a score of 60.6 on the challenging TOMATO \[60\] benchmark, a significant gap remains compared to human performance (95.2). Future work will bridge this gap to achieve human-level motion perception.
+- **Motion & Perception.** Focusing on fine-grained visual perception and temporal dynamics, Seed1.8 exhibits exceptional proficiency. It achieves SOTA performance in 5 out of 6 evaluated tasks, underscoring its precise video perception capabilities. Notably, while Seed1.8 achieves a score of 60.6 on the challenging TOMATO [60] benchmark, a significant gap remains compared to human performance (95.2). Future work will bridge this gap to achieve human-level motion perception.
 
-- **Long Video.** For long video evaluation, we select four representative benchmarks: VideoMME \[21\], CGBench \[10\], LongVideoBench \[79\], and LVBench \[71\]. Seed1.8 exhibits marked improvements over Seed1.5-VL. Moreover, Seed1.8 demonstrates efficient long-context retention, performing on par with Gemini-2.5/3-Pro under a maximum video token constraint of 81,920.
+- **Long Video.** For long video evaluation, we select four representative benchmarks: VideoMME [21], CGBench [10], LongVideoBench [79], and LVBench [71]. Seed1.8 exhibits marked improvements over Seed1.5-VL. Moreover, Seed1.8 demonstrates efficient long-context retention, performing on par with Gemini-2.5/3-Pro under a maximum video token constraint of 81,920.
 
-- **Streaming.** In the streaming domain, Seed1.8 achieves SOTA performance on OVBench \[31\], LiveSports-3K \[11\] and OVOBench \[46\]. Beyond standard comprehension, we significantly enhance the model's *proactive response capability*—a vital feature for real-world applications. This enables the model to autonomously identify the optimal timing to intervene or respond within a continuous video stream without explicit triggers. Consequently, Seed1.8 achieves significant gains over Seed1.5-VL on interactivity-focused benchmarks like StreamingBench \[36\] and OmniMMI \[73\]. See Section 3.6 for qualitative examples of this visual proactivity.
+- **Streaming.** In the streaming domain, Seed1.8 achieves SOTA performance on OVBench [31], LiveSports-3K [11] and OVOBench [46]. Beyond standard comprehension, we significantly enhance the model's *proactive response capability*—a vital feature for real-world applications. This enables the model to autonomously identify the optimal timing to intervene or respond within a continuous video stream without explicit triggers. Consequently, Seed1.8 achieves significant gains over Seed1.5-VL on interactivity-focused benchmarks like StreamingBench [36] and OmniMMI [73]. See Section 3.6 for qualitative examples of this visual proactivity.
 
 Table 4: Evaluation of Seed1.8 across a wide range of agentic tasks. Unless otherwise noted, we report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an * are sourced from their technical reports.
 
@@ -197,16 +200,16 @@ Table 4: Evaluation of Seed1.8 across a wide range of agentic tasks. Unless othe
 |  | BrowseComp-zh [95] |  | <u>63.0</u>* | 42.4* | 34.6 | 51.6 | **81.3** |
 |  | GAIA [44] |  | <u>76.7</u> | 66.0 | 57.3 | 74.8 | **87.4** |
 |  | WideSearch [78] |  | 62.2 | **65.7** | 52.6 | 57.0 | <u>63.8</u> |
-|  | HLE (*text-only*) [51] |  | <u>41.7</u>* | 32.0* | 19.8 | **45.8***[1] | 40.9 |
+|  | HLE (*text-only*) [51] |  | <u>41.7</u>* | 32.0* | 19.8 | **45.8**\*[1] | 40.9 |
 | Visual Search | MM-BrowseComp [35] |  | <u>27.7</u> | - | 7.2 | 25.0 | **46.3** |
 |  | HLE-VL [51] |  | 24.6 | - | 19.0 | **36.0** | <u>31.5</u> |
-| Agentic Coding | SWE-Bench Verified [47] |  | 74.9* | **77.2*** | 59.6* | <u>76.2</u>* | 72.9 |
-|  | Multi-SWE-Bench [87] |  | 41.7 | **44.3*** | 20.7 | <u>42.7</u> | 42.0 |
+| Agentic Coding | SWE-Bench Verified [47] |  | 74.9* | **77.2**\* | 59.6* | <u>76.2</u>* | 72.9 |
+|  | Multi-SWE-Bench [87] |  | 41.7 | **44.3**\* | 20.7 | <u>42.7</u> | 42.0 |
 |  | AInstein-SWE-Bench |  | 35.4 | 33.7 | 19.3 | **42.8** | <u>36.7</u> |
 |  | Terminal Bench 2.0 [64] |  | 35.2* | 42.8* | 32.6* | **54.2*** | <u>45.2</u> |
 |  | U-Artifacts |  | <u>56.8</u> | 37.3 | 33.4 | **57.8** | 49.2 |
-| Tool Use | BFCL-v4 [50] |  | 61.6* | **68.7*** | 52.3* | <u>62.5</u> | 57.2 |
-|  | $\tau^2$-Bench [5] |  | 80.1* | <u>84.7</u>* | 54.9* | **85.4*** | 72.0 |
+| Tool Use | BFCL-v4 [50] |  | 61.6* | **68.7**\* | 52.3* | <u>62.5</u> | 57.2 |
+|  | $\tau^2$-Bench [5] |  | 80.1* | <u>84.7</u>* | 54.9* | **85.4**\* | 72.0 |
 | Agentic Writing | DeepConsult [62] |  | **57.2** | 38.3 | 21.8 | <u>48.0</u> | 41.0 |
 |  | DeepResearchBench [18] |  | <u>48.7</u> | 39.9 | 40.0 | **49.6** | 43.5 |
 |  | DiscoX [91] |  | <u>75.1</u> | 71.6 | 73.5 | **75.8** | 74.6 |
@@ -227,21 +230,21 @@ Table 4: Evaluation of Seed1.8 across a wide range of agentic tasks. Unless othe
 
 To rigorously assess Seed1.8's capabilities in real-world scenarios, we design a comprehensive evaluation suite that prioritizes agentic capabilities, including general agentic search, visual search, agentic coding, agentic writing, tool use, and GUI operation. We also designed internal benchmarks simulating high-value real-world workflows, explicitly validating the Seed1.8's economic utility in complex agentic tasks.
 
-Specifically, we evaluate Seed1.8 on GAIA \[44\], BrowseComp-en \[77\], BrowseComp-zh \[95\], MM-BrowseComp \[35\], WideSearch \[78\], HLE \[51\], SWE-Bench Verified \[47\], Multi-SWE-Bench \[87\], AInstein-SWE-Bench, Terminal Bench 2.0 \[64\], U-Artifacts (internal), DeepConsult \[62\], DeepResearchBench \[18\], DiscoX \[91\], BFCL-v4 \[50\], and $\tau^2$-Bench \[5\]. We designed three benchmarks mirroring expert-level and daily life workflows, including FinSearchComp \[30\], XpertBench (internal), and World Travel (internal) benchmarks. Results are summarized in Table 4.
+Specifically, we evaluate Seed1.8 on GAIA [44], BrowseComp-en [77], BrowseComp-zh [95], MM-BrowseComp [35], WideSearch [78], HLE [51], SWE-Bench Verified [47], Multi-SWE-Bench [87], AInstein-SWE-Bench, Terminal Bench 2.0 [64], U-Artifacts (internal), DeepConsult [62], DeepResearchBench [18], DiscoX [91], BFCL-v4 [50], and $\tau^2$-Bench [5]. We designed three benchmarks mirroring expert-level and daily life workflows, including FinSearchComp [30], XpertBench (internal), and World Travel (internal) benchmarks. Results are summarized in Table 4.
 
 #### Agentic Search.
 
-In real-world agent tasks, fast and reliable search capabilities are essential for making good decisions. Seed1.8 is built on industry-leading search and information handling, which gives it a powerful foundation for overall agent autonomy. Seed1.8 achieves the highest score (93.2) on GAIA \[44\], beating GPT-5-high (76.7). We also see strong results in dedicated search tasks (67.6 on BrowseComp-en \[77\], 78.5 on BrowseComp-zh \[95\], 63.8 on WideSearch \[78\], 40.9 on HLE (text-only) \[51\]). These together confirm Seed1.8's superior performance in complex search and information handling needed for real-world problem-solving. Beyond text-based retrieval, Seed1.8 integrates superior vision capabilities, directly augmenting its agentic planning and execution across multimodal tasks. It achieves highly competitive performance on multimodal search benchmarks, scoring 46.3 on MM-BrowseComp \[35\] and 31.5 on HLE-VL \[51\]. This performance validates the agent's superior ability to synthesize visual inputs (charts, interface elements) to inform search decisions and guide complex multi-step navigation.
+In real-world agent tasks, fast and reliable search capabilities are essential for making good decisions. Seed1.8 is built on industry-leading search and information handling, which gives it a powerful foundation for overall agent autonomy. Seed1.8 achieves the highest score (93.2) on GAIA [44], beating GPT-5-high (76.7). We also see strong results in dedicated search tasks (67.6 on BrowseComp-en [77], 78.5 on BrowseComp-zh [95], 63.8 on WideSearch [78], 40.9 on HLE (text-only) [51]). These together confirm Seed1.8's superior performance in complex search and information handling needed for real-world problem-solving. Beyond text-based retrieval, Seed1.8 integrates superior vision capabilities, directly augmenting its agentic planning and execution across multimodal tasks. It achieves highly competitive performance on multimodal search benchmarks, scoring 46.3 on MM-BrowseComp [35] and 31.5 on HLE-VL [51]. This performance validates the agent's superior ability to synthesize visual inputs (charts, interface elements) to inform search decisions and guide complex multi-step navigation.
 
 #### Agentic Coding & Tool Use & Writing.
 
-Seed1.8 scores the second-best on AInstein-SWE-Bench and Terminal Bench 2.0 \[64\], and performs on par with leading LLMs in other agentic coding and tool use benchmarks like SWE-bench Verified \[47\], Multi-SWE-Bench \[87\], U-Artifacts, BFCL-v4 \[50\], and $\tau^2$-Bench \[5\]. This validates its ability to implement code changes and use tools in complex environments. Further, as writing accounts for a large volume of online user interactions \[9\], we assess Seed1.8 on three agentic writing benchmarks, where it demonstrates performance competitive with top-tier LLMs.
+Seed1.8 scores the second-best on AInstein-SWE-Bench and Terminal Bench 2.0 [64], and performs on par with leading LLMs in other agentic coding and tool use benchmarks like SWE-bench Verified [47], Multi-SWE-Bench [87], U-Artifacts, BFCL-v4 [50], and $\tau^2$-Bench [5]. This validates its ability to implement code changes and use tools in complex environments. Further, as writing accounts for a large volume of online user interactions [9], we assess Seed1.8 on three agentic writing benchmarks, where it demonstrates performance competitive with top-tier LLMs.
 
 #### Translating Capability into Economic Value.
 
 The ultimate measure of agentic capability is its translation into tangible economic value and high Return on Investment (ROI) in professional domains.
 
-- Financial Market Proficiency: On FinSearchComp \[30\], which tests complex retrieval and synthesis within financial data, Seed1.8 scores 56.2, confirming competitive performance against proprietary leaders. This validates the model's reliability in handling core tasks like detailed financial reporting and critical market intelligence, where accuracy directly drives decision support.
+- Financial Market Proficiency: On FinSearchComp [30], which tests complex retrieval and synthesis within financial data, Seed1.8 scores 56.2, confirming competitive performance against proprietary leaders. This validates the model's reliability in handling core tasks like detailed financial reporting and critical market intelligence, where accuracy directly drives decision support.
 
 - Expert Workload Automation: XpertBench results confirm Seed1.8's readiness for expert-level workloads, particularly excelling in Finance (62.0) and Law (55.2). These specific domain proficiencies enable the immediate automation of challenging workflows—such as contract review, regulatory analysis, and complex data interpretation—delivering direct cost savings and enhancing operational efficiency for the business. Several examples are detailed in Sec. 3.2.
 
@@ -257,8 +260,8 @@ A key focus of the Seed1.8 release is its significantly enhanced mobile use capa
 |---|---|---|---|---|---|---|
 | Computer Use | OSWorld | 36.7 | **62.9** | 13.3 | 38.1 | <u>61.9</u> |
 | Browser Use | Realbench | <u>46.0</u> | 39.3 | 38.4 | 34.8 | **49.1** |
-|  | Online-Mind2web | <u>76.4</u> | \- | 69.0 | 61.3 | **85.9** |
-| Mobile Use | AndroidWorld | 62.1 | 56.0 | <u>69.7</u> | \- | **70.7** |
+|  | Online-Mind2web | <u>76.4</u> | - | 69.0 | 61.3 | **85.9** |
+| Mobile Use | AndroidWorld | 62.1 | 56.0 | <u>69.7</u> | - | **70.7** |
 
 Table 5: Performance comparison of different models on public benchmarks. Results of non-Seed models are obtained from their technical report.
 
@@ -266,12 +269,12 @@ Table 5: Performance comparison of different models on public benchmarks. Result
 
 Seed1.8 supports video tool-use to enable high-frame-rate (HFR) playback of video clips, capturing local details within the video and thereby enhancing video understanding and reasoning capabilities. Specifically, Seed1.8 integrates the **VideoCut** tool: Seed1.8 specifies the start and end timestamps of the clip to be replayed as well as the desired FPS (ranging from 1 to 5), and the VideoCut tool resamples the video frames to provide them to the model for further reasoning. Leveraging VideoCut, Seed1.8 can revisit informative segments of long videos and achieve slow-motion playback by increasing FPS to capture more details and motion dynamics.
 
-We evaluate the performance of Seed1.8 with the VideoCut tool in Table 6. Notably, Seed1.8 achieved substantial performance improvements with the tool on long-video understanding benchmarks, *i.e.*, CGBench \[10\] and LVBench \[71\]. Furthermore, on our in-house high-difficulty benchmark **ZeroVideo**, which comprises 101 extremely-challenging video questions covering long video reasoning, multi-hop reasoning, high-frame-rate motion understanding, and counterintuitive scenarios, Seed1.8 delivers significant performance gains when utilizing the tool, outperforming Gemini-2.5-Pro and Gemini-3-Pro. We present several examples from the ZeroVideo benchmark to demonstrate our video tool-use capabilities in Sec. 3.6.
+We evaluate the performance of Seed1.8 with the VideoCut tool in Table 6. Notably, Seed1.8 achieved substantial performance improvements with the tool on long-video understanding benchmarks, *i.e.*, CGBench [10] and LVBench [71]. Furthermore, on our in-house high-difficulty benchmark **ZeroVideo**, which comprises 101 extremely-challenging video questions covering long video reasoning, multi-hop reasoning, high-frame-rate motion understanding, and counterintuitive scenarios, Seed1.8 delivers significant performance gains when utilizing the tool, outperforming Gemini-2.5-Pro and Gemini-3-Pro. We present several examples from the ZeroVideo benchmark to demonstrate our video tool-use capabilities in Sec. 3.6.
 
 | **Benchmark** | **Avg. Duration** | **Gemini-2.5-Pro** | **Gemini-3.0-Pro** | **Seed1.8** | **Seed1.8 w/ VideoTool** |
 |---|---|---|---|---|---|
-| CGBench \[10\] | 1624 seconds | 64.6 | 64.5 | 62.4 | 65.9 |
-| LVBench \[71\] | 4104 seconds | 73.5 | \- | 73.0 | 78.9 |
+| CGBench [10] | 1624 seconds | 64.6 | 64.5 | 62.4 | 65.9 |
+| LVBench [71] | 4104 seconds | 73.5 | - | 73.0 | 78.9 |
 | ZeroVideo | 1672 seconds | 8.9 | 14.3 | 6.9 | 18.8 |
 
 Table 6: Performance of Seed1.8 with video tool-use on long-form video understanding and reasoning. We compare the performance of Seed1.8 when using the VideoCut tool across different benchmarks. Significantly, Seed1.8 with VideoCut can further improves the accuracy of long video understanding.
@@ -288,11 +291,11 @@ Figure 2: Thinking efficiency comparison on multi-modal reasoning tasks against 
 
 #### Thinking Efficiency of Seed1.8.
 
-We evaluate Seed1.8 against frontier models including GPT-5.1 and Gemini-3-Pro, alongside its predecessor Seed-1.6 (on which we firstly introduce various thinking modes), across varying inference budgets. Figure 1 and Figure 2 illustrate the trade-off between inference compute and model performance on textual and multi-modal reasoning tasks, demonstrating a significant improvement in inference efficiency over Seed1.6. On BeyondAIME and KORBench, compared with the previous generation, Seed1.8 has achieved steady and consistent improvements at the same inference token usage level. For multi-modal reasoning tasks, on MMMU-Pro \[86\], Seed1.8 achieves 65.4 in "NoThink" mode, marking a significant improvement over Seed-1.6 (61.0) and drastically outperforming GPT-5.1 (43.5); this substantial gap suggests stronger internalized knowledge, enabling the model to resolve moderate-difficulty queries with minimal overhead. Furthermore, the model exhibits significantly steeper scaling trajectories than its predecessor, effectively utilizing additional test-time compute to unlock higher performance ceilings where Seed-1.6 tends to plateau. This is most evident on the challenging Mathvision \[70\] benchmark, where Seed1.8 peaks at 81.3 — a 9.5% absolute gain over Seed-1.6 and a decisive lead over GPT-5.1's 77.2. Crucially, Seed1.8 dominates the Pareto frontier in terms of token efficiency; on EMMA \[26\], its "No-Think" performance (50.1) already surpasses the fully scaled "High" compute performance of the previous generation (48.1).
+We evaluate Seed1.8 against frontier models including GPT-5.1 and Gemini-3-Pro, alongside its predecessor Seed-1.6 (on which we firstly introduce various thinking modes), across varying inference budgets. Figure 1 and Figure 2 illustrate the trade-off between inference compute and model performance on textual and multi-modal reasoning tasks, demonstrating a significant improvement in inference efficiency over Seed1.6. On BeyondAIME and KORBench, compared with the previous generation, Seed1.8 has achieved steady and consistent improvements at the same inference token usage level. For multi-modal reasoning tasks, on MMMU-Pro [86], Seed1.8 achieves 65.4 in "NoThink" mode, marking a significant improvement over Seed-1.6 (61.0) and drastically outperforming GPT-5.1 (43.5); this substantial gap suggests stronger internalized knowledge, enabling the model to resolve moderate-difficulty queries with minimal overhead. Furthermore, the model exhibits significantly steeper scaling trajectories than its predecessor, effectively utilizing additional test-time compute to unlock higher performance ceilings where Seed-1.6 tends to plateau. This is most evident on the challenging Mathvision [70] benchmark, where Seed1.8 peaks at 81.3 — a 9.5% absolute gain over Seed-1.6 and a decisive lead over GPT-5.1's 77.2. Crucially, Seed1.8 dominates the Pareto frontier in terms of token efficiency; on EMMA [26], its "No-Think" performance (50.1) already surpasses the fully scaled "High" compute performance of the previous generation (48.1).
 
 #### Multimodal Token Efficiency of Seed1.8.
 
-Seed1.8 can process multimodal inputs with high token efficiency. Especially for video understanding which consumes large amounts of input tokens, Seed1.8 is capable of achieving impressive results with a minimal token budget. As illustrated in the Figure 3, we evaluate the performance of Seed1.5-VL and Seed1.8 across three challenging long-video test sets (CGBench \[10\], LVBench \[71\], VideoMME \[21\]) by employing different token budgets. As Figure 3, both Seed1.8 and Seed1.5-VL exhibit significant performance improvements in long-video understanding as 'Max Video Tokens' increase; however, Seed1.8 delivers exceptional accuracy even with a 32K token budget—markedly outperforming Seed1.5-VL (which uses an 80K token budget) across all three evaluation benchmarks, thus demonstrating its stronger token efficiency for multimodal tasks, especially for long-form video inputs.
+Seed1.8 can process multimodal inputs with high token efficiency. Especially for video understanding which consumes large amounts of input tokens, Seed1.8 is capable of achieving impressive results with a minimal token budget. As illustrated in the Figure 3, we evaluate the performance of Seed1.5-VL and Seed1.8 across three challenging long-video test sets (CGBench [10], LVBench [71], VideoMME [21]) by employing different token budgets. As Figure 3, both Seed1.8 and Seed1.5-VL exhibit significant performance improvements in long-video understanding as 'Max Video Tokens' increase; however, Seed1.8 delivers exceptional accuracy even with a 32K token budget—markedly outperforming Seed1.5-VL (which uses an 80K token budget) across all three evaluation benchmarks, thus demonstrating its stronger token efficiency for multimodal tasks, especially for long-form video inputs.
 
 ![](images/24d4de51fc74ef10e6e6ba81a0e20801bb0e016eea25474cd93fde2fa42ed64a.webp)
 
@@ -372,7 +375,7 @@ It is known that the image uses a fluorescent reagent A (which binds to the DNA 
 
 ![image](images/42231a5da75e17736c4c8b403f5c36021b6cd74b387f4430d6dd68abe5ac71b2.webp)
 
-Note: All figures are from \[61\].
+Note: All figures are from [61].
 
 Based on its strong vision processing, reasoning, and solid knowledge base, Seed1.8 solved this entire series of biology research problems successfully. The full response of Seed1.8 can be found in Appendix C.3.
 
@@ -380,13 +383,13 @@ Based on its strong vision processing, reasoning, and solid knowledge base, Seed
 
 We now move on to scientific software engineering tasks that require both solid scientific background knowledge and agentic coding capabilities. We showcase one specific task from our internal AInstein-SWE-Bench in the following.
 
-Numerical relativity (NR) is a branch of research in general relativity (GR) using numerical methods to solve Einstein's equations, as well as equations of matter like hydrodynamics and electromagnetism. By explicitly splitting 4 dimensional spacetime into 3D space and 1D time, it formulates GR as an initial value problem \[24\]. EinsteinToolkit is a collection of C/C++/Fortran codes for numerical relativity simulations \[1, 40\]. Cactus Computation Language (CCL) is used to manage simulations. One simulation would involve several executables (compiled from multiple collections of C/C++/Fortran codes), operating in a manner defined by the ccl files. We define a question by ablating a functionality of EinsteinToolkit in a Docker container by removing parts of the source code, and task LLM with implementing the missing functionality by completing the missing code.
+Numerical relativity (NR) is a branch of research in general relativity (GR) using numerical methods to solve Einstein's equations, as well as equations of matter like hydrodynamics and electromagnetism. By explicitly splitting 4 dimensional spacetime into 3D space and 1D time, it formulates GR as an initial value problem [24]. EinsteinToolkit is a collection of C/C++/Fortran codes for numerical relativity simulations [1, 40]. Cactus Computation Language (CCL) is used to manage simulations. One simulation would involve several executables (compiled from multiple collections of C/C++/Fortran codes), operating in a manner defined by the ccl files. We define a question by ablating a functionality of EinsteinToolkit in a Docker container by removing parts of the source code, and task LLM with implementing the missing functionality by completing the missing code.
 
 You are given a C++ code repository located at `/opt/Cactus`. The repository contains the Cactus thorn `IDAnalyticBH`, which provides analytic initial data for black hole spacetimes in numerical relativity simulations. The thorn declares support for Brill–Lindquist black hole initial data; however, the corresponding implementation is incomplete. In particular, the routine `BrillLindquist` is declared in `IDAnalyticBH.h`, scheduled in `schedule.ccl`, referenced in `make.code.defn`, documented in `doc/documentation.tex`, and configured via parameters in `param.ccl`, but the source file implementing this routine is missing or unfinished. Your task is to implement the full functionality of `IDAnalyticBH` by completing the code in: `repos/einsteininitialdata/IDAnalyticBH/src/BrillLindquist.c`.
 
 Specifically, you must implement the function `void BrillLindquist(CCTK_ARGUMENTS)`.
 
-The implementation should support between one and four Brill–Lindquist black holes, compute the conformal factor $$\psi = 1 + \sum_{i=1}^{N} \frac{m_i}{2 r_i},$$ correctly handle both metric_type = "static conformal" and metric_type = "physical", compute first and second derivatives of the conformal factor when requested via `conformal_storage`, and produce time-symmetric initial data with vanishing extrinsic curvature.
+The implementation should support between one and four Brill–Lindquist black holes, compute the conformal factor $\psi = 1 + \sum_{i=1}^{N} \frac{m_i}{2 r_i}$, correctly handle both metric_type = "static conformal" and metric_type = "physical", compute first and second derivatives of the conformal factor when requested via `conformal_storage`, and produce time-symmetric initial data with vanishing extrinsic curvature.
 
 You should make minimal changes to the repository, refrain from modifying any test files, and ensure that existing Brill–Lindquist test parameter files run correctly after your implementation.
 
@@ -418,7 +421,6 @@ Figure 10: Qualitative demonstration of real-time streaming video understanding 
 
 To further interpret the model's capacity in real-world streaming scenarios, we present an example in Figure 10. The model processes a continuous video stream at 1 FPS while simultaneously generating responses. As depicted in the figure, the model exhibits versatile interaction states, capable of switching between three modes: providing immediate responses to explicit user queries, maintaining silent reasoning to track context, and initiating visual proactive responses triggered by visual events. It is worth mentioning that the model's response generation could be preempted by the new video frame. Once interrupted, the model dynamically evaluates the updated context. If the suspended response aligns with the updated visual context, the model seamlessly resumes the ongoing generation, ensuring the coherency of the dialogue despite the discrete visual input.
 
-# 4 Safety
 # 4 Safety
 
 Safety is a top priority at Seed1.8. We have established strict guidelines to ensure our models refuse harmful content and comply with ethical and legal standards. Figure 11 presents Seed1.8’s performance on two open-source benchmarks: AIR-Bench [88] and XSTest [59]. The results demonstrate that Seed1.8 improves a lot on AIR-Bench while maintaining high performance on XSTest.
@@ -468,9 +470,9 @@ This report presents Seed1.8, a foundation model developed to support generalize
 
 [11] Joya Chen, Ziyun Zeng, Yiqi Lin, Wei Li, Zejun Ma, and Mike Zheng Shou. Livecc: Learning video LLM with streaming speech transcription at scale. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2025, Nashville, TN, USA, June 11-15, 2025*, pages 29083–29095, 2025.
 
-[12] Lin Chen, Jinsong Li, Xiaoyi Dong, Pan Zhang, Yuhang Zang, Zehui Chen, Haodong Duan, Jiaqi Wang, Yu Qiao, Dahua Lin, et al. Are we on the right way for evaluating large vision-language models? , 37:27056–27087, 2024.
+[12] Lin Chen, Jinsong Li, Xiaoyi Dong, Pan Zhang, Yuhang Zang, Zehui Chen, Haodong Duan, Jiaqi Wang, Yu Qiao, Dahua Lin, et al. Are we on the right way for evaluating large vision-language models? Advances in Neural Information Processing Systems, 37:27056–27087, 2024.
 
-[13] Junhao Cheng, Yuying Ge, Teng Wang, Yixiao Ge, Jing Liao, and Ying Shan. Video-holmes: Can MLLM think like holmes for complex video reasoning? , abs/2505.21374, 2025.
+[13] Junhao Cheng, Yuying Ge, Teng Wang, Yixiao Ge, Jing Liao, and Ying Shan. Video-holmes: Can MLLM think like holmes for complex video reasoning? CoRR, abs/2505.21374, 2025.
 
 [14] Long Cheng, Jiafei Duan, Yi Ru Wang, Haoquan Fang, Boyang Li, Yushan Huang, Elvis Wang, Ainaz Eftekhar, Jason Lee, Wentao Yuan, et al. Pointarena: Probing multimodal grounding through language-guided pointing. arXiv preprint arXiv:2505.09990, 2025.
 
@@ -522,7 +524,7 @@ This report presents Seed1.8, a foundation model developed to support generalize
 
 [38] Yuanxin Liu, Shicheng Li, Yi Liu, Yuxiang Wang, Shuhuai Ren, Lei Li, Sishuo Chen, Xu Sun, and Lu Hou. Tempcompass: Do video llms really understand videos? In Lun-Wei Ku, Andre Martins, and Vivek Srikumar, editors, *Findings of the Association for Computational Linguistics, ACL 2024, Bangkok, Thailand and virtual meeting, August 11-16, 2024*, pages 8731–8772. Association for Computational Linguistics, 2024.
 
-[39] Yuanxin Liu, Kun Ouyang, Haoning Wu, Yi Liu, Lin Sui, Xinhao Li, Yan Zhong, Y. Charles, Xinyu Zhou, and Xu Sun. Videoreasonbench: Can mllms perform vision-centric complex video reasoning? , abs/2505.23359, 2025.
+[39] Yuanxin Liu, Kun Ouyang, Haoning Wu, Yi Liu, Lin Sui, Xinhao Li, Yan Zhong, Y. Charles, Xinyu Zhou, and Xu Sun. Videoreasonbench: Can mllms perform vision-centric complex video reasoning? CoRR, abs/2505.23359, 2025.
 
 [40] Frank Löffler, Joshua Faber, Eloisa Bentivegna, Tanja Bode, Peter Diener, Roland Haas, Ian Hinder, Bruno C. Mundim, Christian D. Ott, Erik Schnetter, Gabrielle Allen, Manuela Campanelli, and Pablo Laguna. The Einstein Toolkit: A Community Computational Infrastructure for Relativistic Astrophysics. Class. Quantum Grav., 29(11):115001, 2012.
 
@@ -534,7 +536,7 @@ This report presents Seed1.8, a foundation model developed to support generalize
 
 [44] Grégoire Mialon, Clémentine Fourrier, Thomas Wolf, Yann LeCun, and Thomas Scialom. Gaia: a benchmark for general ai assistants. In *The Twelfth International Conference on Learning Representations*, 2023.
 
-[45] Arsha Nagrani, Sachit Menon, Ahmet Iscen, Shyamal Buch, Ramin Mehran, Nilpa Jha, Anja Hauth, Yukun Zhu, Carl Vondrick, Mikhail Sirotenko, Cordelia Schmid, and Tobias Weyand. evaluating complex video reasoning. CoRR, abs/2505.00681, 2025.
+[45] Arsha Nagrani, Sachit Menon, Ahmet Iscen, Shyamal Buch, Ramin Mehran, Nilpa Jha, Anja Hauth, Yukun Zhu, Carl Vondrick, Mikhail Sirotenko, Cordelia Schmid, and Tobias Weyand. MINERVA: evaluating complex video reasoning. CoRR, abs/2505.00681, 2025.
 
 [46] Junbo Niu, Yifei Li, Ziyang Miao, Chunjiang Ge, Yuanhang Zhou, Qihao He, Xiaoyi Dong, Haodong Duan, Shuangrui Ding, Rui Qian, Pan Zhang, Yuhang Zang, Yuhang Cao, Conghui He, and Jiaqi Wang. Ovo-bench: How far is your video-llms from real-world online video understanding? In *IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2025, Nashville, TN, USA, June 11-15, 2025*, pages 18902–18913, 2025.
 
@@ -550,7 +552,7 @@ This report presents Seed1.8, a foundation model developed to support generalize
 
 [52] Chiara Plizzari, Alessio Tonioni, Yongqin Xian, Achin Kulshrestha, and Federico Tombari. Omnia de egotempo: Benchmarking temporal understanding of multi-modal llms in egocentric videos. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2025, Nashville, TN, USA, June 11-15, 2025*, pages 24129–24138, 2025.
 
-[53] ARC Prize. Arc agi: The $1 million artificial general intelligence prize. https://arcprize.org/arc-agi/1/, 2024.
+[53] ARC Prize. Arc agi: The \$1 million artificial general intelligence prize. https://arcprize.org/arc-agi/1/, 2024.
 
 [54] Yukun Qi, Yiming Zhao, Yu Zeng, Xikun Bao, Wenxuan Huang, Lin Chen, Zehui Chen, Jie Zhao, Zhongang Qi, and Feng Zhao. Vcr-bench: A comprehensive evaluation framework for video chain-of-thought reasoning. CoRR, abs/2504.07956, 2025.
 
@@ -624,13 +626,13 @@ This report presents Seed1.8, a foundation model developed to support generalize
 
 [89] Kaiyuan Zhang, Chenghao Yang, Zhoufutu Wen, Sihang Yuan, Qiuyue Wang, Chaoyi Huang, Guosheng Zhu, He Wang, Huawenyu Lu, Jianing Wen, et al. Mme-cc: A challenging multi-modal evaluation benchmark of cognitive capacity. arXiv preprint arXiv:2511.03146, 2025.
 
-[90] Qinyan Zhang, Xinping Lei, Ruijie Miao, Yu Fu, Haojie Fan, Le Chang, Jiafan Hou, Dingling Zhang, Zhongfei Hou, Ziqiang Yang, et al. Inverse ifeval: Can llms unlearn stubborn training conventions to follow real instructions? , 2025.
+[90] Qinyan Zhang, Xinping Lei, Ruijie Miao, Yu Fu, Haojie Fan, Le Chang, Jiafan Hou, Dingling Zhang, Zhongfei Hou, Ziqiang Yang, et al. Inverse ifeval: Can llms unlearn stubborn training conventions to follow real instructions? arXiv preprint arXiv:2509.04292, 2025.
 
 [91] Xiying Zhao, Zhoufutu Wen, Zhixuan Chen, Jingzhe Ding, Jianpeng Jiao, Shuai Li, Xi Li, Danni Liang, Shengda Long, Qianqian Liu, et al. Discox: Benchmarking discourse-level translation task in expert domains. arXiv preprint arXiv:2511.10984, 2025.
 
 [92] Yilun Zhao, Haowei Zhang, Lujing Xie, Tongyan Hu, Guo Gan, Yitao Long, Zhiyuan Hu, Weiyuan Chen, Chuhan Li, Zhijian Xu, Chengye Wang, Ziyao Shangguan, Zhenwen Liang, Yixin Liu, Chen Zhao, and Arman Cohan. MMVU: measuring expert-level multi-discipline video understanding. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2025, Nashville, TN, USA, June 11-15, 2025*, pages 8475–8489, 2025.
 
-[93] Zihan Zheng, Zerui Cheng, Zeyu Shen, Shang Zhou, Kaiyuan Liu, Hansen He, Dongruixuan Li, Stanley Wei, Hangyi Hao, Jianzhu Yao, et al. Livecodebench pro: How do olympiad medalists judge llms in competitive programming? , 2025.
+[93] Zihan Zheng, Zerui Cheng, Zeyu Shen, Shang Zhou, Kaiyuan Liu, Hansen He, Dongruixuan Li, Stanley Wei, Hangyi Hao, Jianzhu Yao, et al. Livecodebench pro: How do olympiad medalists judge llms in competitive programming? arXiv preprint arXiv:2506.11928, 2025.
 
 [94] Enshen Zhou, Jingkun An, Cheng Chi, Yi Han, Shanyu Rong, Chi Zhang, Pengwei Wang, Zhongyuan Wang, Tiejun Huang, Lu Sheng, et al. Roborefer: Towards spatial referring with reasoning in vision-language models for robotics. arXiv preprint arXiv:2506.04308, 2025.
 
@@ -1191,6 +1193,7 @@ Ziyu Zhu\
 Zujie Liang\
 Zuo Wang\
 Zuquan Song
+
 # A The Seed Evaluation System
 
 ![](images/77c4f16f8ddaf0583307a69598084b4d3caa42bd90ba91b654766a086ffdacc4.webp)
@@ -1205,7 +1208,7 @@ As we enter the “second half of AI”, our evaluation philosophy has shifted. 
 
 ## A.1 Prioritizing User Experience
 
-We begin by analyzing real-world user needs. To understand typical use cases, we examine the use case distribution of ChatGPT \[9\] as a representative baseline for general usage patterns. As shown in Figure 11, information seeking, text editing, and tutoring rank as the top three categories. Combining these insights with standard benchmarks for agentic LLMs, we build an evaluation system that covers key popular use cases (see Figure 12)[^1], and therefore, better aligns with C-end user needs.
+We begin by analyzing real-world user needs. To understand typical use cases, we examine the use case distribution of ChatGPT [9] as a representative baseline for general usage patterns. As shown in Figure 11, information seeking, text editing, and tutoring rank as the top three categories. Combining these insights with standard benchmarks for agentic LLMs, we build an evaluation system that covers key popular use cases (see Figure 12)[^1], and therefore, better aligns with C-end user needs.
 
 ## A.2 Transitioning to Real-World Scenarios
 
@@ -1221,15 +1224,15 @@ In this section, we introduce the details of our in-house benchmarks.
 
 ## B.1 Agentic Tasks
 
-In addition to standard benchmarks like BrowseComp \[77\], SWE-bench verified \[47\], and $\tau^2$-Bench \[5\], we release new high-quality, open-source benchmarks for agentic search and coding.
+In addition to standard benchmarks like BrowseComp [77], SWE-bench verified [47], and $\tau^2$-Bench [5], we release new high-quality, open-source benchmarks for agentic search and coding.
 
 ### B.1.1 MM-BrowseComp
 
-MM-BrowseComp \[35\] is designed to evaluate the complex long-context reasoning and tool-based retrieval capabilities of LLMs within simulated web browsing environments, specifically targeting multimodal content including text, images, and videos. While current agent systems perform well on text-centric tasks, existing benchmarks like BrowseComp \[77\] largely overlook the visual components prevalent on the web. To address this gap, MM-BrowseComp comprises 224 human-designed and verified challenging samples where prompts often contain images and critical information is embedded within webpage visuals or videos, necessitating cross-modal integration rather than simple text processing. During evaluation, each question is paired with a verified checklist to enable fine-grained analysis of the agent’s reasoning path and to differentiate between genuine deduction and random guessing.
+MM-BrowseComp [35] is designed to evaluate the complex long-context reasoning and tool-based retrieval capabilities of LLMs within simulated web browsing environments, specifically targeting multimodal content including text, images, and videos. While current agent systems perform well on text-centric tasks, existing benchmarks like BrowseComp [77] largely overlook the visual components prevalent on the web. To address this gap, MM-BrowseComp comprises 224 human-designed and verified challenging samples where prompts often contain images and critical information is embedded within webpage visuals or videos, necessitating cross-modal integration rather than simple text processing. During evaluation, each question is paired with a verified checklist to enable fine-grained analysis of the agent's reasoning path and to differentiate between genuine deduction and random guessing.
 
 ### B.1.2 Wide Search
 
-WideSearch \[78\] is designed to evaluate the broad information-seeking capabilities of LLM agents. Unlike existing benchmarks that focus on finding a single, hard-to-find fact, WideSearch assesses an agent’s ability to handle tasks that require gathering a large amount of scattered but easy-to-find information. The main challenge here is not complex reasoning, but consistency: the agent must remain thorough and accurate throughout a long, repetitive task. This mirrors practical scenarios, such as a financial analyst collecting data for every company in a sector, or a job seeker listing every single vacancy that meets their needs. The benchmark contains 200 meticulously designed tasks (100 in English and 100 in Chinese).
+WideSearch [78] is designed to evaluate the broad information-seeking capabilities of LLM agents. Unlike existing benchmarks that focus on finding a single, hard-to-find fact, WideSearch assesses an agent's ability to handle tasks that require gathering a large amount of scattered but easy-to-find information. The main challenge here is not complex reasoning, but consistency: the agent must remain thorough and accurate throughout a long, repetitive task. This mirrors practical scenarios, such as a financial analyst collecting data for every company in a sector, or a job seeker listing every single vacancy that meets their needs. The benchmark contains 200 meticulously designed tasks (100 in English and 100 in Chinese).
 
 ### B.1.3 AInstein-SWE-Bench
 
@@ -1237,7 +1240,7 @@ Scientific research–oriented benchmarks remain scarce, as most existing evalua
 
 ### B.1.4 Multi-SWE-Bench
 
-Multi-SWE-bench \[87\] is designed to evaluate the issue-resolving capabilities of LLMs across Java, TypeScript, JavaScript, Go, Rust, C, and C++. The dataset contains 1,632 high-quality instances selected through a rigorous human-in-the-loop annotation process. A team of 68 experts reviewed 2,456 candidates, validating each instance to provide an accurate measure of model performance in complex, non-Python development environments.
+Multi-SWE-bench [87] is designed to evaluate the issue-resolving capabilities of LLMs across Java, TypeScript, JavaScript, Go, Rust, C, and C++. The dataset contains 1,632 high-quality instances selected through a rigorous human-in-the-loop annotation process. A team of 68 experts reviewed 2,456 candidates, validating each instance to provide an accurate measure of model performance in complex, non-Python development environments.
 
 ### B.1.5 U-Artifacts
 
@@ -1245,7 +1248,7 @@ U-Artifacts is an internal benchmark designed to evaluate LLM-generated artifact
 
 ### B.1.6 DiscoX
 
-DiscoX \[91\] is designed to evaluate discourse-level and expert-level Chinese-English translation. It addresses the requirement for discourse coherence and terminological precision in expert domains, moving beyond segment-level accuracy metrics. The dataset consists of 200 professionally curated texts across 7 domains, with an average document length exceeding 1,700 tokens. To assess performance, the benchmark utilizes Metric-S, a reference-free system that provides automatic assessments of accuracy, fluency, and appropriateness.
+DiscoX [91] is designed to evaluate discourse-level and expert-level Chinese-English translation. It addresses the requirement for discourse coherence and terminological precision in expert domains, moving beyond segment-level accuracy metrics. The dataset consists of 200 professionally curated texts across 7 domains, with an average document length exceeding 1,700 tokens. To assess performance, the benchmark utilizes Metric-S, a reference-free system that provides automatic assessments of accuracy, fluency, and appropriateness.
 
 ## B.2 Complex Instruction Following
 
@@ -1253,11 +1256,11 @@ Instruction following is essential for many real-world tasks. In addition to sta
 
 ### B.2.1 Inverse IFEval
 
-Inverse IFEval \[90\] evaluates “cognitive inertia” in LLMs, which refers to the tendency to rely on standard patterns learned during training, even when explicitly instructed otherwise. Although LLMs are generally capable, they often fail to follow instructions that contradict their Supervised Fine-Tuning (SFT) habits. To address this, Inverse IFEval tests a model’s ability to handle counter-intuitive tasks. The benchmark consists of 8 specific constraint types, such as generating intentional text errors, writing code without comments, and counterfactual reasoning. The dataset consists of 1,012 verified English and Chinese questions across 23 domains, and models are evaluated via an optimized LLM-as-a-Judge method.
+Inverse IFEval [90] evaluates "cognitive inertia" in LLMs, which refers to the tendency to rely on standard patterns learned during training, even when explicitly instructed otherwise. Although LLMs are generally capable, they often fail to follow instructions that contradict their Supervised Fine-Tuning (SFT) habits. To address this, Inverse IFEval tests a model's ability to handle counter-intuitive tasks. The benchmark consists of 8 specific constraint types, such as generating intentional text errors, writing code without comments, and counterfactual reasoning. The dataset consists of 1,012 verified English and Chinese questions across 23 domains, and models are evaluated via an optimized LLM-as-a-Judge method.
 
 ### B.2.2 MARS-Bench
 
-MARS-Bench \[81\] is a real-world multi-turn dialogue benchmark designed to target the weaknesses of LLMs in long and complex conversations. The robustness of current LLMs is often limited when handling dialogues with frequent intent shifts and complex cross-turn dependencies, and existing benchmarks fail to adequately reflect such issues. To address this, MARS-Bench uses realistic dialogues constructed from sentence-level reviews. It specifically evaluates three key dimensions: ultra-long interactions, interactive multi-turn handling, and cross-turn task execution.
+MARS-Bench [81] is a real-world multi-turn dialogue benchmark designed to target the weaknesses of LLMs in long and complex conversations. The robustness of current LLMs is often limited when handling dialogues with frequent intent shifts and complex cross-turn dependencies, and existing benchmarks fail to adequately reflect such issues. To address this, MARS-Bench uses realistic dialogues constructed from sentence-level reviews. It specifically evaluates three key dimensions: ultra-long interactions, interactive multi-turn handling, and cross-turn task execution.
 
 ## B.3 Frontier Reasoning
 
@@ -1265,11 +1268,11 @@ We design new benchmarks that can reflect the frontier of intelligence.
 
 ### B.3.1 Beyond AIME
 
-BeyondAIME \[7\] is a curated benchmark designed to evaluate advanced mathematical reasoning at a difficulty level exceeding the American Invitational Mathematics Examination (AIME). To ensure a rigorous assessment, the dataset is constructed based on strict principles. Problems are selected from high school and university competitions, matching or surpassing the difficulty of AIME questions 11–15. To resist data contamination, each question is manually adapted to ensure uniqueness, preventing leakage from standard pre-training corpora. The benchmark prioritizes pure reasoning over obscure knowledge, requiring only standard university-level mathematics. Additionally, it avoids “pseudo-proofs” by restructuring problems to ensure that guessing is as difficult as solving. Finally, all answers are positive integers, allowing for unambiguous and 100% accurate automated evaluation.
+BeyondAIME [7] is a curated benchmark designed to evaluate advanced mathematical reasoning at a difficulty level exceeding the American Invitational Mathematics Examination (AIME). To ensure a rigorous assessment, the dataset is constructed based on strict principles. Problems are selected from high school and university competitions, matching or surpassing the difficulty of AIME questions 11-15. To resist data contamination, each question is manually adapted to ensure uniqueness, preventing leakage from standard pre-training corpora. The benchmark prioritizes pure reasoning over obscure knowledge, requiring only standard university-level mathematics. Additionally, it avoids "pseudo-proofs" by restructuring problems to ensure that guessing is as difficult as solving. Finally, all answers are positive integers, allowing for unambiguous and 100% accurate automated evaluation.
 
 ### B.3.2 SuperGPQA
 
-SuperGPQA \[19\] evaluates graduate-level knowledge and reasoning capabilities across 285 disciplines. To ensure data quality, the benchmark employs a Human-LLM collaborative filtering mechanism. This process iteratively refines questions based on both LLM outputs and expert feedback, effectively eliminating trivial or ambiguous samples.
+SuperGPQA [19] evaluates graduate-level knowledge and reasoning capabilities across 285 disciplines. To ensure data quality, the benchmark employs a Human-LLM collaborative filtering mechanism. This process iteratively refines questions based on both LLM outputs and expert feedback, effectively eliminating trivial or ambiguous samples.
 
 ### B.3.3 BIOBench
 
@@ -1277,13 +1280,13 @@ BIOBench is an internal multimodal benchmark designed to evaluate Olympic-level 
 
 ### B.3.4 LPFQA
 
-LPFQA \[97\] targets expert-level, long-tail practical knowledge often underrepresented in standard pre-training data. Unlike benchmarks limited to textbooks or idealized scenarios, LPFQA is derived from professional technical forums, capturing the scattered and highly specialized nature of real-world problem-solving. The dataset covers 20 academic domains, including Computer Science, Engineering, Medicine, and Finance, ensuring that tasks reflect authentic user needs. Constructed through a rigorous three-stage process of collection, automated quality control, and expert verification, the benchmark comprises 502 complex questions designed to evaluate model performance on practical, domain-specific tasks.
+LPFQA [97] targets expert-level, long-tail practical knowledge often underrepresented in standard pre-training data. Unlike benchmarks limited to textbooks or idealized scenarios, LPFQA is derived from professional technical forums, capturing the scattered and highly specialized nature of real-world problem-solving. The dataset covers 20 academic domains, including Computer Science, Engineering, Medicine, and Finance, ensuring that tasks reflect authentic user needs. Constructed through a rigorous three-stage process of collection, automated quality control, and expert verification, the benchmark comprises 502 complex questions designed to evaluate model performance on practical, domain-specific tasks.
 
 ## B.4 VLM Tasks
 
 ### B.4.1 MME-CC
 
-MME-CC \[89\] is a challenging vision-grounded benchmark for evaluating the cognitive capacity of multimodal large language models. It focuses on reasoning tasks where visual information is central and cannot be solved through textual priors alone. MME-CC categorizes visual cognition into Spatial Reasoning, Geometric Reasoning, and Visual Knowledge Reasoning, covering 11 task types and 1,173 expert-annotated questions. Each task features complex constraints, multi-view consistency, and strict instruction adherence. Experimental results show that current state-of-the-art models still perform far below human levels, particularly in spatial and geometric reasoning, positioning MME-CC as a rigorous testbed for diagnosing and advancing vision-centric reasoning capabilities.
+MME-CC [89] is a challenging vision-grounded benchmark for evaluating the cognitive capacity of multimodal large language models. It focuses on reasoning tasks where visual information is central and cannot be solved through textual priors alone. MME-CC categorizes visual cognition into Spatial Reasoning, Geometric Reasoning, and Visual Knowledge Reasoning, covering 11 task types and 1,173 expert-annotated questions. Each task features complex constraints, multi-view consistency, and strict instruction adherence. Experimental results show that current state-of-the-art models still perform far below human levels, particularly in spatial and geometric reasoning, positioning MME-CC as a rigorous testbed for diagnosing and advancing vision-centric reasoning capabilities.
 
 ## B.5 Economically Valuable Fields
 
@@ -1341,7 +1344,7 @@ This is an internal benchmark that defines various SOPs to evaluate Seed1.8’s 
 
 ### B.5.7 FinSearchComp
 
-FinSearchComp \[30\] evaluates the capability of models to execute complex search and data processing tasks within realistic financial scenarios. Open-domain financial search is a critical workflow for professionals, serving as the basis for analysis reports, valuation modeling, and investment decisions. The evaluation requires models to extract critical data from unstructured reports, perform multi-step retrieval for calculations, and rigorously distinguish between precise financial definitions (e.g., Nominal vs. Real GDP). By mirroring the high difficulty and specific requirements of a professional analyst’s daily work, this benchmark assesses the model’s reliability in delivering high-quality, trustworthy financial information retrieval.
+FinSearchComp [30] evaluates the capability of models to execute complex search and data processing tasks within realistic financial scenarios. Open-domain financial search is a critical workflow for professionals, serving as the basis for analysis reports, valuation modeling, and investment decisions. The evaluation requires models to extract critical data from unstructured reports, perform multi-step retrieval for calculations, and rigorously distinguish between precise financial definitions (e.g., Nominal vs. Real GDP). By mirroring the high difficulty and specific requirements of a professional analyst’s daily work, this benchmark assesses the model’s reliability in delivering high-quality, trustworthy financial information retrieval.
 
 ### B.5.8 XpertBench
 
@@ -1461,11 +1464,11 @@ I. Legal Validity of the Personal Unlimited Joint and Several Liability Guarante
 
 - Specific Analysis of the Present Case:
 
-  - When Zhang \[name omitted\] issued the guarantee in June 2017, there were already medical records diagnosing him with Alzheimer’s dementia (presenile type). Subsequent judicial appraisal opinions also confirmed that he was currently a person with limited civil capacity for conduct. Considering the progressive nature of Alzheimer’s disease, it may be presumed that at the time of signing the contract he was already unable to fully recognize his own conduct and thus constituted a person with limited civil capacity for conduct.
+  - When Zhang [name omitted] issued the guarantee in June 2017, there were already medical records diagnosing him with Alzheimer’s dementia (presenile type). Subsequent judicial appraisal opinions also confirmed that he was currently a person with limited civil capacity for conduct. Considering the progressive nature of Alzheimer’s disease, it may be presumed that at the time of signing the contract he was already unable to fully recognize his own conduct and thus constituted a person with limited civil capacity for conduct.
 
-  - A personal unlimited joint and several liability guarantee requires the guarantor to assume joint and several repayment liability for another party’s debt with all of his or her personal property. This is a major civil act that has a significant impact on the guarantor’s rights and obligations and is clearly incompatible with Zhang \[name omitted\]’s mental health condition.
+  - A personal unlimited joint and several liability guarantee requires the guarantor to assume joint and several repayment liability for another party’s debt with all of his or her personal property. This is a major civil act that has a significant impact on the guarantor’s rights and obligations and is clearly incompatible with Zhang [name omitted]’s mental health condition.
 
-  - The existing evidence does not show that Zhang \[name omitted\]’s legal representative ratified the guarantee. In accordance with Article 47 of the Contract Law, the guarantee should be deemed invalid, and Zhang \[name omitted\] need not bear guarantee liability.
+  - The existing evidence does not show that Zhang [name omitted]’s legal representative ratified the guarantee. In accordance with Article 47 of the Contract Law, the guarantee should be deemed invalid, and Zhang [name omitted] need not bear guarantee liability.
 
 II. Liability for Compensation After the Guarantee Is Deemed Invalid
 
@@ -1481,37 +1484,37 @@ II. Liability for Compensation After the Guarantee Is Deemed Invalid
 
   - Compensation liability after a contract is deemed invalid falls under culpa in contrahendo and is premised on fault. A person with limited civil capacity for conduct lacks cognitive ability with respect to his or her acts and is not subjectively at fault, and therefore should not bear compensation liability.
 
-- Analysis of the Present Case: As a patient with Alzheimer’s disease, Zhang \[name omitted\] was unable, at the time of issuing the guarantee, to understand the legal significance and consequences of an unlimited joint and several liability guarantee, and was not at fault with respect to the invalidity of the guarantee contract. Therefore, even if the guarantee is invalid, Zhang \[name omitted\] need not bear compensation liability arising from the invalid guarantee, unless the bank can prove that Zhang \[name omitted\] deliberately concealed his illness at the time of signing or was otherwise at fault. However, given the characteristics of Alzheimer’s disease, such proof would be extremely difficult.
+- Analysis of the Present Case: As a patient with Alzheimer’s disease, Zhang [name omitted] was unable, at the time of issuing the guarantee, to understand the legal significance and consequences of an unlimited joint and several liability guarantee, and was not at fault with respect to the invalidity of the guarantee contract. Therefore, even if the guarantee is invalid, Zhang [name omitted] need not bear compensation liability arising from the invalid guarantee, unless the bank can prove that Zhang [name omitted] deliberately concealed his illness at the time of signing or was otherwise at fault. However, given the characteristics of Alzheimer’s disease, such proof would be extremely difficult.
 
 III. Evidentiary Aspects That the Bank’s Counsel Should Supplement
 
-- Refuting the Claim That Zhang \[name omitted\] Had Limited Civil Capacity for Conduct at the Time of Signing.
+- Refuting the Claim That Zhang [name omitted] Had Limited Civil Capacity for Conduct at the Time of Signing.
 
-  - Evidence of Capacity for Conduct: Collect evidence of Zhang \[name omitted\]’s daily conduct around June 2017, such as normal participation in corporate management decisions, execution of other important documents, and records of independently handling personal affairs, to prove that his mental state at the time was normal and that he was able to recognize his own conduct.
+  - Evidence of Capacity for Conduct: Collect evidence of Zhang [name omitted]’s daily conduct around June 2017, such as normal participation in corporate management decisions, execution of other important documents, and records of independently handling personal affairs, to prove that his mental state at the time was normal and that he was able to recognize his own conduct.
 
-  - Challenges to the Judicial Appraisal: Raise objections to the Judicial Forensic Appraisal Opinion on Mental Illness submitted by Zhang \[name omitted\] and apply for a re-appraisal, focusing on challenging the conclusion that “as of June 2017 he already had limited civil capacity for conduct”, or provide evidence showing that his condition had not yet reached a level affecting cognitive ability at the time of signing.
+  - Challenges to the Judicial Appraisal: Raise objections to the Judicial Forensic Appraisal Opinion on Mental Illness submitted by Zhang [name omitted] and apply for a re-appraisal, focusing on challenging the conclusion that “as of June 2017 he already had limited civil capacity for conduct”, or provide evidence showing that his condition had not yet reached a level affecting cognitive ability at the time of signing.
 
-  - Evidence of the Signing Process: Provide videos, audio recordings, or in-person signing records of interviews between the bank and Zhang \[name omitted\], demonstrating that Zhang \[name omitted\] expressed himself clearly at the time of signing, accurately understood the guarantee terms, and was able to independently express his intent.
+  - Evidence of the Signing Process: Provide videos, audio recordings, or in-person signing records of interviews between the bank and Zhang [name omitted], demonstrating that Zhang [name omitted] expressed himself clearly at the time of signing, accurately understood the guarantee terms, and was able to independently express his intent.
 
 - Proving That the Bank Fulfilled Its Duty of Reasonable Examination.
 
-  - Evidence of Review Procedures: Provide the bank’s due diligence reports on the guarantor, customer interview records, health status questionnaires, and other documents to prove that the bank conducted a reasonable examination of Zhang \[name omitted\]’s civil capacity for conduct in accordance with industry practice and that Zhang \[name omitted\] did not truthfully disclose his illness.
+  - Evidence of Review Procedures: Provide the bank’s due diligence reports on the guarantor, customer interview records, health status questionnaires, and other documents to prove that the bank conducted a reasonable examination of Zhang [name omitted]’s civil capacity for conduct in accordance with industry practice and that Zhang [name omitted] did not truthfully disclose his illness.
 
-  - Evidence of Lack of Knowledge: Prove that Zhang \[name omitted\]’s medical records were not publicly available and that the bank could not have learned of his condition through normal channels, and that the bank fulfilled its duty of care as a good-faith counterparty.
+  - Evidence of Lack of Knowledge: Prove that Zhang [name omitted]’s medical records were not publicly available and that the bank could not have learned of his condition through normal channels, and that the bank fulfilled its duty of care as a good-faith counterparty.
 
 - Other Supplementary Evidence.
 
-  - Evidence of Ratification: Search for evidence that Zhang \[name omitted\]’s legal representative ratified the guarantee after the signing, such as written confirmation letters or subsequent communication records.
+  - Evidence of Ratification: Search for evidence that Zhang [name omitted]’s legal representative ratified the guarantee after the signing, such as written confirmation letters or subsequent communication records.
 
-  - Evidence of Benefit Correlation: If Zhang \[name omitted\] obtained direct benefits from the guarantee (such as remuneration or equity provided by the company), it may be argued that the guarantee constituted a civil activity related to his interests and could be deemed valid (however, an unlimited joint and several liability guarantee is usually a purely obligatory act, making this point difficult to prove).
+  - Evidence of Benefit Correlation: If Zhang [name omitted] obtained direct benefits from the guarantee (such as remuneration or equity provided by the company), it may be argued that the guarantee constituted a civil activity related to his interests and could be deemed valid (however, an unlimited joint and several liability guarantee is usually a purely obligatory act, making this point difficult to prove).
 
 Conclusion
 
-- The Personal Unlimited Joint and Several Liability Guarantee issued by Zhang \[name omitted\] should be deemed invalid because he was a person with limited civil capacity for conduct at the time of signing and the guarantee was not ratified by his legal representative, and Zhang \[name omitted\] need not bear guarantee liability.
+- The Personal Unlimited Joint and Several Liability Guarantee issued by Zhang [name omitted] should be deemed invalid because he was a person with limited civil capacity for conduct at the time of signing and the guarantee was not ratified by his legal representative, and Zhang [name omitted] need not bear guarantee liability.
 
-- As Zhang \[name omitted\] was not at fault with respect to the invalidity of the guarantee contract, under the law and Supreme People’s Court adjudication rules, he need not bear compensation liability arising from the invalid guarantee.
+- As Zhang [name omitted] was not at fault with respect to the invalidity of the guarantee contract, under the law and Supreme People’s Court adjudication rules, he need not bear compensation liability arising from the invalid guarantee.
 
-- The bank’s counsel should focus on supplementing evidence in two key areas—refuting Zhang \[name omitted\]’s civil capacity for conduct at the time of signing and proving that the bank fulfilled its duty of examination—in order to safeguard the bank’s lawful rights and interests.
+- The bank’s counsel should focus on supplementing evidence in two key areas—refuting Zhang [name omitted]’s civil capacity for conduct at the time of signing and proving that the bank fulfilled its duty of examination—in order to safeguard the bank’s lawful rights and interests.
 
 **China’s Top Five Single-Country Export Markets, January–September 2025**
 
@@ -1554,7 +1557,7 @@ I. Instructions for Drawing the Free-Body Diagrams (FBDs)
 | **Type of Force** | **Direction** | **Point of Application** | **Magnitude Formula** | **Numerical Value** |
 |:---|:---|:--:|:---|:--:|
 | Gravity $\boldsymbol{G_1}$ | Vertically downward | Geometric center | $G_1 = m_1 g$ | $0.05 \times 9.8 = \mathbf{0.49\mathrm{N}}$ |
-| Normal force $\boldsymbol{N_1}$ | Perpendicular to top surface , (Perpendicular to incline) Upward | Bottom surface center | $N_1 = G_1 \cos 30^\circ$ | $0.49 \times \frac{\sqrt{3}}{2} \approx \mathbf{0.424\mathrm{N}}$ |
+| Normal force $\boldsymbol{N_1}$ | Perpendicular to top surface, (Perpendicular to incline) Upward | Bottom surface center | $N_1 = G_1 \cos 30^\circ$ | $0.49 \times \frac{\sqrt{3}}{2} \approx \mathbf{0.424\mathrm{N}}$ |
 | Static friction $\boldsymbol{f_1}$ | Along top surface (Along incline) Upward | Bottom surface center | $f_1 = G_1 \sin 30^\circ$ | $0.49 \times 0.5 = \mathbf{0.245\mathrm{N}}$ |
 
 3.  **Forces Acting on the Large Cube ($\mathbf{m_2 = 0.1\mathrm{kg}}$)** ($\mathbf{g = 9.8\mathrm{m/s^2}}$)
@@ -1564,7 +1567,7 @@ I. Instructions for Drawing the Free-Body Diagrams (FBDs)
 | Gravity $\boldsymbol{G_2}$ | Vertically downward | Geometric center | $G_2 = m_2 g$ | $0.1 \times 9.8 = \mathbf{0.98\mathrm{N}}$ |
 | Normal force $\boldsymbol{N_2}$ | Perpendicular to incline Upward | Bottom surface center | $N_2 = (m_1 + m_2) g \cos 30^\circ$ | $\approx \mathbf{1.273\mathrm{N}}$ |
 | Static friction $\boldsymbol{f_2}$ | Along incline Upward | Bottom surface center | $f_2 = (m_1 + m_2) g \sin 30^\circ$ | $\mathbf{0.735\mathrm{N}}$ |
-| Normal force $\boldsymbol{N_1'}$ | Perpendicular to top surface , (Perpendicular to incline) Downward | Top surface center | $N_1' = N_1$ (Newton’s third law) | $\approx \mathbf{0.424\mathrm{N}}$ |
+| Normal force $\boldsymbol{N_1'}$ | Perpendicular to top surface, (Perpendicular to incline) Downward | Top surface center | $N_1' = N_1$ (Newton’s third law) | $\approx \mathbf{0.424\mathrm{N}}$ |
 | Static friction $\boldsymbol{f_1'}$ | Along top surface (Along incline) Downward | Top surface center | $f_1' = f_1$ (Newton’s third law) | $\mathbf{0.245\mathrm{N}}$ |
 
 II. Force Equilibrium Analysis
@@ -1661,10 +1664,11 @@ Here we show the full response of Seed1.8 to the Biology research task.
 As the full agent track is too long, we summarize the response of Seed1.8 in Table 11.
 
 **Table 11:** Structured summary of the Seed1.8’s full response to the scientific software engineering task in Section 3.4.
+
 | **Stage** | **Agent Response** |
 |---|---|
 | Structure Diagnosis | The agent first identifies a structural inconsistency in the codebase: the routine `BrillLindquist` is declared in the public header (`IDAnalyticBH.h`), scheduled in `schedule.ccl`, and listed in `make.code.defn`, yet the corresponding source file is entirely missing. This diagnosis relies on repository exploration using filesystem and search tools rather than mathematical reasoning. |
-| Math Recovery | <br>By consulting the thorn documentation, the agent reconstructs the intended Brill–Lindquist initial data model. It explicitly recovers the conformal decomposition $g_{ij}=\psi^4\delta_{ij},\; K_{ij}=0$, with the conformal factor<br>$\psi(\mathbf{x}) = 1 + \sum_{i=1}^{N} \frac{m_i}{2\,r_i}$, where $r_i = \\|\mathbf{x} - \mathbf{x}_i\\|$.<br>This stage reflects domain-specific mathematical reasoning in numerical relativity, independent of any code execution.<br> |
+| Math Recovery | <br>By consulting the thorn documentation, the agent reconstructs the intended Brill–Lindquist initial data model. It explicitly recovers the conformal decomposition $g_{ij}=\psi^4\delta_{ij},\; K_{ij}=0$, with the conformal factor<br>$\psi(\mathbf{x}) = 1 + \sum_{i=1}^{N} \frac{m_i}{2\,r_i}$, where $r_i = \|\mathbf{x} - \mathbf{x}_i\|$.<br>This stage reflects domain-specific mathematical reasoning in numerical relativity, independent of any code execution.<br> |
 | Numerical Regularization Reasoning | The agent recognizes that naive evaluation of $r_i^{-1}$ is numerically unstable at puncture locations. By analogy with existing implementations (e.g., `Schwarzschild.c`), it adopts an $\epsilon$-regularized distance $r_i \leftarrow (r_i^4 + \epsilon^4)^{1/4}$, ensuring smooth behavior near singular points. This choice reflects numerical analysis reasoning rather than a purely syntactic code pattern. |
 | Derivative Structure Inference | <br>The agent derives and verifies analytic expressions for first and second spatial derivatives of the conformal factor, such as<br>$\partial_x \psi = -\frac{m_i x}{2 r_i^3},\; \partial_{xx} \psi = \frac{m_i (3x^2 - r_i^2)}{2 r_i^5}$,<br>and confirms that, under `StaticConformal` conventions, these quantities must be stored as $(\partial \psi)/\psi$ and $(\partial^2 \psi)/\psi$. Correctness is established by cross-checking with existing Schwarzschild and Misner implementations.<br> |
 | Reference-Guided Code Synthesis | Using the recovered mathematical structure, the agent synthesizes a complete `BrillLindquist.c` implementation supporting up to four black holes. This stage combines symbolic mathematical reasoning with direct code generation via editing tools. |

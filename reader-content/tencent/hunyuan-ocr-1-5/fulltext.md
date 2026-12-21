@@ -29,21 +29,21 @@ We present HunyuanOCR-1.5, a lightweight and end-to-end OCR-specialized vision-l
 
 # 1 Introduction
 
-Visual text serves as the most ubiquitous and dense carrier of human knowledge. For decades, Optical Character Recognition (OCR) \[116, 120\] has been the foundational technology for digitizing this information, traditionally functioning as a simple text transcription tool. However, as the demand for machine intelligence grows, this narrow definition is no longer sufficient. Modern applications require a comprehensive interface capable of supporting diverse text-centric visual tasks, ranging from document parsing \[69, 12, 7\] and information extraction to visual question answering \[67\], text-image translation \[15, 54\], and multi-image document understanding \[16, 53\].
+Visual text serves as the most ubiquitous and dense carrier of human knowledge. For decades, Optical Character Recognition (OCR) [116, 120] has been the foundational technology for digitizing this information, traditionally functioning as a simple text transcription tool. However, as the demand for machine intelligence grows, this narrow definition is no longer sufficient. Modern applications require a comprehensive interface capable of supporting diverse text-centric visual tasks, ranging from document parsing [69, 12, 7] and information extraction to visual question answering [67], text-image translation [15, 54], and multi-image document understanding [16, 53].
 
-To tackle these complex tasks, traditional cascaded pipelines relying on disjointed modules for detection, recognition, and downstream processing often struggle with error propagation and architectural redundancy. In contrast, the development of vision-language models (VLMs) \[32, 35, 34, 36, 38, 37, 83, 80, 79, 82, 49, 44, 63, 45, 46, 47, 48\] has paved the way for an elegant, end-to-end alternative. Driven by this trend, the community is developing OCR-specialized VLMs. These models are expected to tackle OCR as a unified visual-text understanding problem, where fine-grained perception, layout modeling, structured generation, and semantic reasoning are jointly performed within a single architecture.
+To tackle these complex tasks, traditional cascaded pipelines relying on disjointed modules for detection, recognition, and downstream processing often struggle with error propagation and architectural redundancy. In contrast, the development of vision-language models (VLMs) [32, 35, 34, 36, 38, 37, 83, 80, 79, 82, 49, 44, 63, 45, 46, 47, 48] has paved the way for an elegant, end-to-end alternative. Driven by this trend, the community is developing OCR-specialized VLMs. These models are expected to tackle OCR as a unified visual-text understanding problem, where fine-grained perception, layout modeling, structured generation, and semantic reasoning are jointly performed within a single architecture.
 
 However, most existing OCR-specialized VLMs are still primarily designed around document parsing, with the objective often restricted to converting a single page into structured outputs such as Markdown, HTML, or LaTeX. While document parsing is indeed one of the core OCR capabilities, the demands of real-world OCR go far beyond it, including text spotting in open scenarios, structured field extraction, question answering grounded in textual images, multilingual text-image translation, and reasoning across multiple pages or images. Fundamentally, a true OCR-specialized model should not be reduced to a mere document parser, but should be a unified end-to-end model covering diverse OCR tasks.
 
-HunyuanOCR-1.0 \[41\] has validated the feasibility of this philosophy: a lightweight, end-to-end OCR-specialized VLM that achieves leading performance across document parsing, text spotting, information extraction, visual question answering, and text-image translation. It demonstrated the effectiveness of unifying OCR capabilities within a compact architecture and highlighted the crucial role of high-quality OCR data and task-oriented training strategies in building practical OCR systems. Building on this foundation, HunyuanOCR-1.5 does not pursue a redesign of the model architecture, but instead addresses a more deployment-oriented question: *on top of the validated HunyuanOCR framework, how can the model become faster and better*?
+HunyuanOCR-1.0 [41] has validated the feasibility of this philosophy: a lightweight, end-to-end OCR-specialized VLM that achieves leading performance across document parsing, text spotting, information extraction, visual question answering, and text-image translation. It demonstrated the effectiveness of unifying OCR capabilities within a compact architecture and highlighted the crucial role of high-quality OCR data and task-oriented training strategies in building practical OCR systems. Building on this foundation, HunyuanOCR-1.5 does not pursue a redesign of the model architecture, but instead addresses a more deployment-oriented question: *on top of the validated HunyuanOCR framework, how can the model become faster and better*?
 
-**Faster: DFlash-based inference acceleration.** End-to-end OCR is often accompanied by long autoregressive decoding \[4\]. In scenarios such as dense documents, tables, formulas, and long structured outputs, the decoding overhead becomes a major bottleneck in practical deployment \[61\]. To this end, HunyuanOCR-1.5 introduces a speculative decoding \[114, 22, 23, 24, 107\] framework based on DFlash \[108\] for inference acceleration: a lightweight block-diffusion \[6, 88, 27\] draft model drafts multiple candidate tokens in parallel, which are then verified by the target model in a single pass. While preserving the output distribution of the target model, this significantly improves decoding efficiency for long outputs, achieving a $6.37\times$ speedup with Transformers and a $2.14\times$ speedup with vLLM in our evaluation, making the model more practical in real-world deployment environments that demand both accuracy and speed. Beyond server-grade deployment with vLLM \[118\], HunyuanOCR-1.5 also supports PC-side inference through llama.cpp \[115\], enabling deployment on CPUs, consumer GPUs, and laptops.
+**Faster: DFlash-based inference acceleration.** End-to-end OCR is often accompanied by long autoregressive decoding [4]. In scenarios such as dense documents, tables, formulas, and long structured outputs, the decoding overhead becomes a major bottleneck in practical deployment [61]. To this end, HunyuanOCR-1.5 introduces a speculative decoding [114, 22, 23, 24, 107] framework based on DFlash [108] for inference acceleration: a lightweight block-diffusion [6, 88, 27] draft model drafts multiple candidate tokens in parallel, which are then verified by the target model in a single pass. While preserving the output distribution of the target model, this significantly improves decoding efficiency for long outputs, achieving a $6.37\times$ speedup with Transformers and a $2.14\times$ speedup with vLLM in our evaluation, making the model more practical in real-world deployment environments that demand both accuracy and speed. Beyond server-grade deployment with vLLM [118], HunyuanOCR-1.5 also supports PC-side inference through llama.cpp [115], enabling deployment on CPUs, consumer GPUs, and laptops.
 
-**Better: Agentic data flow and refined training recipes.** Driven by comprehensive upgrades on both the data and training sides, HunyuanOCR-1.5 establishes itself as the **SOTA end-to-end OCR solution** on OmniDocBench v1.6. To achieve this capability boundary extension, we propose *Agentic Data Flow* on the data side, an agent-driven data-construction system that translates model weaknesses into executable data requirements \[3, 100, 57\]. Different from conventional pipelines that rely entirely on manually written scripts and manually collected materials, Agentic Data Flow allows agents to deeply participate in material search, tool-based verification, sample cleaning, and data pipeline development, and to iterate in a closed loop with algorithm engineers. In HunyuanOCR-1.5, this system is used for targeted data construction of long-tail capabilities such as low-resource OCR, ancient-script OCR \[12\], and multi-image QA \[16, 53\].
+**Better: Agentic data flow and refined training recipes.** Driven by comprehensive upgrades on both the data and training sides, HunyuanOCR-1.5 establishes itself as the **SOTA end-to-end OCR solution** on OmniDocBench v1.6. To achieve this capability boundary extension, we propose *Agentic Data Flow* on the data side, an agent-driven data-construction system that translates model weaknesses into executable data requirements [3, 100, 57]. Different from conventional pipelines that rely entirely on manually written scripts and manually collected materials, Agentic Data Flow allows agents to deeply participate in material search, tool-based verification, sample cleaning, and data pipeline development, and to iterate in a closed loop with algorithm engineers. In HunyuanOCR-1.5, this system is used for targeted data construction of long-tail capabilities such as low-resource OCR, ancient-script OCR [12], and multi-image QA [16, 53].
 
 On the training side, we systematically upgrade the training recipe around capability boundary extension. In the pretraining stage, we revisit and re-plan Stage3 of HunyuanOCR-1.0, incorporating the new capability data produced by Agentic Data Flow, multi-image data, and historical OCR data, while increasing the maximum image resolution to 4K and extending the context window to 128K, so that the model can robustly adapt to high-resolution documents, long contexts, and multi-page or multi-image inputs. In the post-training stage, we refine the SFT data and introduce new high-quality training data and further explore RL across different OCR tasks to amplify the gains brought by reinforcement learning.
 
-To systematically characterize the practical benefits of these upgrades, HunyuanOCR-1.5 is evaluated from a capability-oriented perspective rather than relying on a single benchmark. The evaluation covers both inherited and newly added capabilities, including end-to-end document parsing \[69\], text spotting, multilingual OCR, ancient-script recognition \[12\], text-image translation \[15, 54\], multi-image QA \[16, 53\], information extraction, and hallucination-related reliability. This evaluation perspective is aligned with the design goal of HunyuanOCR-1.5: extending HunyuanOCR into a faster and more comprehensive unified end-to-end OCR-specialized VLM. In addition, we plan to release all the model weights and training code of HunyuanOCR-1.5 to the community, providing infrastructure for reproducing, fine-tuning, and extending OCR-specialized VLMs, and further promoting research and applications in OCR perception, document understanding, and multi-task modeling.
+To systematically characterize the practical benefits of these upgrades, HunyuanOCR-1.5 is evaluated from a capability-oriented perspective rather than relying on a single benchmark. The evaluation covers both inherited and newly added capabilities, including end-to-end document parsing [69], text spotting, multilingual OCR, ancient-script recognition [12], text-image translation [15, 54], multi-image QA [16, 53], information extraction, and hallucination-related reliability. This evaluation perspective is aligned with the design goal of HunyuanOCR-1.5: extending HunyuanOCR into a faster and more comprehensive unified end-to-end OCR-specialized VLM. In addition, we plan to release all the model weights and training code of HunyuanOCR-1.5 to the community, providing infrastructure for reproducing, fine-tuning, and extending OCR-specialized VLMs, and further promoting research and applications in OCR perception, document understanding, and multi-task modeling.
 
 The main contributions of this report are summarized as follows:
 
@@ -55,29 +55,29 @@ The main contributions of this report are summarized as follows:
 
 # 2 Related Work
 
-**General vision-language models.** Recent general VLMs have demonstrated strong multimodal perception and reasoning abilities and have shown promising OCR-related capabilities in diverse visual scenarios. Representative models, such as GPT-4o \[32\], Gemini \[35, 34, 36, 38, 37\], Qwen-VL \[83, 80, 79, 82\], and InternVL \[49, 44, 63, 45, 46, 47, 48\], can recognize text in natural images, documents, charts, and screenshots and further perform text-centric question answering or reasoning based on visual content. However, these models are primarily designed as general-purpose multimodal assistants rather than OCR-specialized systems. As a result, they often require large model sizes and high inference costs, and their performance may become unstable in OCR-intensive scenarios that require fine-grained text perception, dense document parsing, strict reading order preservation, or faithful structured output. In addition, general VLMs are not explicitly optimized for deployment-oriented OCR workloads, especially high-resolution long-document parsing and large-scale production serving.
+**General vision-language models.** Recent general VLMs have demonstrated strong multimodal perception and reasoning abilities and have shown promising OCR-related capabilities in diverse visual scenarios. Representative models, such as GPT-4o [32], Gemini [35, 34, 36, 38, 37], Qwen-VL [83, 80, 79, 82], and InternVL [49, 44, 63, 45, 46, 47, 48], can recognize text in natural images, documents, charts, and screenshots and further perform text-centric question answering or reasoning based on visual content. However, these models are primarily designed as general-purpose multimodal assistants rather than OCR-specialized systems. As a result, they often require large model sizes and high inference costs, and their performance may become unstable in OCR-intensive scenarios that require fine-grained text perception, dense document parsing, strict reading order preservation, or faithful structured output. In addition, general VLMs are not explicitly optimized for deployment-oriented OCR workloads, especially high-resolution long-document parsing and large-scale production serving.
 
-**OCR-specific vision-language models.** To address the limitations of general VLMs in OCR-centric scenarios, recent works have explored OCR-specific vision-language models \[41, 76, 74\]. Most existing OCR expert VLMs are primarily designed for document parsing \[43, 40, 51, 52\], aiming to convert page-level document images into structured outputs such as Markdown, HTML, or LaTeX. In addition to large OCR expert models, recent lightweight designs have also shown promising results. For example, UniRec-0.1B \[111\] optimizes a compact 0.1B-parameter model for text blocks and formula blocks, demonstrating competitive OCR performance under a highly lightweight setting. According to their modeling paradigm, OCR-specific VLMs can be roughly divided into modular and end-to-end approaches. Modular methods usually cascade a layout analysis model before OCR recognition: a page-level document is first decomposed into block-level regions, and each block is then parsed by an OCR VLM. Such designs can reduce the difficulty of local parsing through region-level cropping, but the overall pipeline still depends on the preceding layout analysis results and may suffer from errors in region detection, reading-order recovery, and cross-block relation modeling. In contrast, end-to-end OCR-specific models directly model page-level documents and parse the entire page image within a unified framework, with representative examples including dots.ocr \[110\] and DeepSeek-OCR \[18\]. This paradigm avoids explicit layout splitting and the associated error propagation, allowing the model to jointly capture text, tables, formulas, charts, and reading order in the full-page context. Therefore, end-to-end modeling is more beneficial for improving the native OCR capability of VLMs. We argue that an OCR-specialized VLM should not be defined only as a document parsing model but should support a broader range of OCR-related tasks, including text spotting, information extraction, document question answering, text-image translation, and multi-image understanding. HunyuanOCR \[41\] follows the lightweight end-to-end OCR-specific VLM paradigm, and HunyuanOCR-1.5 further extends this direction by keeping the validated architecture unchanged while improving capability boundaries through data construction, recipe upgrades, and inference acceleration.
+**OCR-specific vision-language models.** To address the limitations of general VLMs in OCR-centric scenarios, recent works have explored OCR-specific vision-language models [41, 76, 74]. Most existing OCR expert VLMs are primarily designed for document parsing [43, 40, 51, 52], aiming to convert page-level document images into structured outputs such as Markdown, HTML, or LaTeX. In addition to large OCR expert models, recent lightweight designs have also shown promising results. For example, UniRec-0.1B [111] optimizes a compact 0.1B-parameter model for text blocks and formula blocks, demonstrating competitive OCR performance under a highly lightweight setting. According to their modeling paradigm, OCR-specific VLMs can be roughly divided into modular and end-to-end approaches. Modular methods usually cascade a layout analysis model before OCR recognition: a page-level document is first decomposed into block-level regions, and each block is then parsed by an OCR VLM. Such designs can reduce the difficulty of local parsing through region-level cropping, but the overall pipeline still depends on the preceding layout analysis results and may suffer from errors in region detection, reading-order recovery, and cross-block relation modeling. In contrast, end-to-end OCR-specific models directly model page-level documents and parse the entire page image within a unified framework, with representative examples including dots.ocr [110] and DeepSeek-OCR [18]. This paradigm avoids explicit layout splitting and the associated error propagation, allowing the model to jointly capture text, tables, formulas, charts, and reading order in the full-page context. Therefore, end-to-end modeling is more beneficial for improving the native OCR capability of VLMs. We argue that an OCR-specialized VLM should not be defined only as a document parsing model but should support a broader range of OCR-related tasks, including text spotting, information extraction, document question answering, text-image translation, and multi-image understanding. HunyuanOCR [41] follows the lightweight end-to-end OCR-specific VLM paradigm, and HunyuanOCR-1.5 further extends this direction by keeping the validated architecture unchanged while improving capability boundaries through data construction, recipe upgrades, and inference acceleration.
 
-**Multi-token prediction.** Autoregressive decoding \[4\] is a key latency bottleneck for long-output OCR scenarios such as document parsing, table reconstruction, and formula transcription. Speculative decoding accelerates generation through a draft-then-verify paradigm \[94\], where candidate tokens proposed by a lightweight draft model are verified by the target model while preserving the original output distribution. However, many speculative methods still rely on autoregressive drafting, so the draft cost grows with the number of proposed tokens. Recent parallel drafting methods, such as multi-head prediction \[107, 112\] and diffusion-based generation, aim to predict multiple future tokens simultaneously. Among them, DFlash \[108\] trains a block-diffusion draft model conditioned on target-model hidden states, enabling an entire candidate block to be proposed in one parallel forward pass and then verified by the target model. This makes DFlash well-suited for HunyuanOCR-1.5, where OCR-centric generation often produces long and structured outputs.
+**Multi-token prediction.** Autoregressive decoding [4] is a key latency bottleneck for long-output OCR scenarios such as document parsing, table reconstruction, and formula transcription. Speculative decoding accelerates generation through a draft-then-verify paradigm [94], where candidate tokens proposed by a lightweight draft model are verified by the target model while preserving the original output distribution. However, many speculative methods still rely on autoregressive drafting, so the draft cost grows with the number of proposed tokens. Recent parallel drafting methods, such as multi-head prediction [107, 112] and diffusion-based generation, aim to predict multiple future tokens simultaneously. Among them, DFlash [108] trains a block-diffusion draft model conditioned on target-model hidden states, enabling an entire candidate block to be proposed in one parallel forward pass and then verified by the target model. This makes DFlash well-suited for HunyuanOCR-1.5, where OCR-centric generation often produces long and structured outputs.
 
 # 3 Model Design
 
 ## 3.1 Model Architecture
 
-HunyuanOCR-1.5 follows the compact, fully end-to-end architecture of HunyuanOCR-1.0 \[41\], comprising a native-resolution visual encoder, an adaptive MLP connector, and a lightweight language model (Fig. 1). The pivotal upgrade in the model backbone lies in the visual encoder: built upon Hunyuan-ViT \[106, 66\], we extend the maximum input image resolution from 2K to 4K. This crucial scaling allows the model to preserve native aspect ratios and spatial layouts while capturing finer structural details, which is instrumental for processing highly dense documents, oversized tables, and complex charts.
+HunyuanOCR-1.5 follows the compact, fully end-to-end architecture of HunyuanOCR-1.0 [41], comprising a native-resolution visual encoder, an adaptive MLP connector, and a lightweight language model (Fig. 1). The pivotal upgrade in the model backbone lies in the visual encoder: built upon Hunyuan-ViT [106, 66], we extend the maximum input image resolution from 2K to 4K. This crucial scaling allows the model to preserve native aspect ratios and spatial layouts while capturing finer structural details, which is instrumental for processing highly dense documents, oversized tables, and complex charts.
 
 ![](images/bd4a0b689331f306f96490b370591b9a608dbd1078a9822082497f44851aa1a1.webp)
 
 Figure 1: **Overview of the HunyuanOCR-1.5 architecture.** A compact end-to-end model that unifies diverse OCR-centric capabilities, including document parsing, text spotting, information extraction, OCR-aware QA, ancient-script recognition, chart parsing, image translation, and video subtitle extraction.
 
-The remaining components maintain their validated lightweight configurations to ensure deployment efficiency. The adaptive MLP connector compresses high-resolution visual features into compact tokens while preserving layout sensitivity. Concurrently, the language component, a lightweight Hunyuan-0.5B model with XD-RoPE \[113\], processes these tokens to autoregressively generate structured OCR outputs. Through this streamlined formulation, HunyuanOCR-1.5 directly maps multi-modal inputs into diverse OCR-centric outputs (e.g., Markdown documents, HTML tables, LaTeX formulas, and chart descriptions) without relying on any task-specific post-processing modules.
+The remaining components maintain their validated lightweight configurations to ensure deployment efficiency. The adaptive MLP connector compresses high-resolution visual features into compact tokens while preserving layout sensitivity. Concurrently, the language component, a lightweight Hunyuan-0.5B model with XD-RoPE [113], processes these tokens to autoregressively generate structured OCR outputs. Through this streamlined formulation, HunyuanOCR-1.5 directly maps multi-modal inputs into diverse OCR-centric outputs (e.g., Markdown documents, HTML tables, LaTeX formulas, and chart descriptions) without relying on any task-specific post-processing modules.
 
 ## 3.2 Multi-token Prediction
 
-Autoregressive decoding \[4\] is a major efficiency bottleneck for end-to-end OCR-centric VLMs, especially in document parsing scenarios \[43, 40, 51, 52\] that require long structured outputs, such as dense tables, multi-column documents, and long formulas. Although speculative decoding \[114, 22, 23, 24, 107\] reduces latency by drafting multiple candidate tokens and verifying them with the target model, many existing methods still generate draft tokens autoregressively, making the draft cost grow with the number of candidates. To address this limitation, HunyuanOCR-1.5 adopts DFlash \[108\], which uses a lightweight block-diffusion draft model to predict a block of candidate tokens in one parallel forward pass. Given a block size $B$, the draft model proposes $\hat{\mathbf{y}}_{1:B}$ at once, and the target model verifies the block in parallel and accepts the longest valid prefix, preserving the output distribution of the target model.
+Autoregressive decoding [4] is a major efficiency bottleneck for end-to-end OCR-centric VLMs, especially in document parsing scenarios [43, 40, 51, 52] that require long structured outputs, such as dense tables, multi-column documents, and long formulas. Although speculative decoding [114, 22, 23, 24, 107] reduces latency by drafting multiple candidate tokens and verifying them with the target model, many existing methods still generate draft tokens autoregressively, making the draft cost grow with the number of candidates. To address this limitation, HunyuanOCR-1.5 adopts DFlash [108], which uses a lightweight block-diffusion draft model to predict a block of candidate tokens in one parallel forward pass. Given a block size $B$, the draft model proposes $\hat{\mathbf{y}}_{1:B}$ at once, and the target model verifies the block in parallel and accepts the longest valid prefix, preserving the output distribution of the target model.
 
-During training, the HunyuanOCR-1.5 target model is frozen, and only the DFlash draft model is optimized. For each training sequence, we first run the target model once and cache its hidden states as conditional representations. We then randomly sample $K$ anchor positions, each corresponding to an independent block-drafting task. These $K$ blocks are concatenated and trained in a single forward pass with a FlexAttention \[29\] block-diagonal mask, where each block can attend to the target hidden states before its anchor and to the mask tokens within the same block, while different blocks remain isolated, as shown in Fig. 2. We use ground-truth continuation tokens as labels and optimize a position-weighted next-token cross-entropy loss:
+During training, the HunyuanOCR-1.5 target model is frozen, and only the DFlash draft model is optimized. For each training sequence, we first run the target model once and cache its hidden states as conditional representations. We then randomly sample $K$ anchor positions, each corresponding to an independent block-drafting task. These $K$ blocks are concatenated and trained in a single forward pass with a FlexAttention [29] block-diagonal mask, where each block can attend to the target hidden states before its anchor and to the mask tokens within the same block, while different blocks remain isolated, as shown in Fig. 2. We use ground-truth continuation tokens as labels and optimize a position-weighted next-token cross-entropy loss:
 
 $$\begin{equation}
     w^{(j)}_{k}
@@ -109,7 +109,7 @@ where $a_j$ is the $j$-th anchor position, $\mathbf{h}_{<a_j}$ denotes the targe
 
 Figure 2: **Overview of DFlash training with a joint FlexAttention mask.** One target forward is performed, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> anchors are sampled at random positions, and all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> blocks attend in a single pass. Rows denote Query tokens, and columns denote Key/Value tokens.
 
-**Discussion.** DFlash \[108\] accelerates inference by trading otherwise underutilized computation for fewer autoregressive decoding steps. In single-request or low-concurrency scenarios, target-model AR decoding is often memory-bandwidth-bound, leaving a considerable amount of compute idle. DFlash leverages this idle compute to produce a block of draft tokens through a lightweight parallel forward pass, so that each target-model verification step can advance multiple tokens, thereby increasing the effective number of accepted tokens per target forward pass. This property is particularly beneficial for OCR outputs with strong local regularity, such as HTML tables, formulas, and structured Markdown parsing results, where future tokens are more predictable, and the accepted prefix length tends to be longer. As shown in Sec. 7.1, the acceleration ratio increases with output length and becomes significant for long, highly structured OCR generation tasks.
+**Discussion.** DFlash [108] accelerates inference by trading otherwise underutilized computation for fewer autoregressive decoding steps. In single-request or low-concurrency scenarios, target-model AR decoding is often memory-bandwidth-bound, leaving a considerable amount of compute idle. DFlash leverages this idle compute to produce a block of draft tokens through a lightweight parallel forward pass, so that each target-model verification step can advance multiple tokens, thereby increasing the effective number of accepted tokens per target forward pass. This property is particularly beneficial for OCR outputs with strong local regularity, such as HTML tables, formulas, and structured Markdown parsing results, where future tokens are more predictable, and the accepted prefix length tends to be longer. As shown in Sec. 7.1, the acceleration ratio increases with output length and becomes significant for long, highly structured OCR generation tasks.
 
 # 4 Agentic Data Flow
 
@@ -125,7 +125,7 @@ We equip the agent with tool-calling structures and usage instructions, enabling
 
 **Material search and organization.** The agent autonomously invokes web search and other tools to collect materials required for data construction. For low-resource OCR, it searches for multilingual text corpora, TTF font files, and rendering backgrounds. For ancient-script OCR, it searches for fonts related to the seven historical forms of Chinese characters, as well as backgrounds with ancient-book or historical-document styles. For multi-image QA, it mainly searches and organizes multi-page PDF documents and uses PDF tools to extract page-level text and structural information as the basic context for subsequent QA generation. Compared with manual collection, the agent can organize scattered resources into structured material directories and maintain mappings among corpora, fonts, backgrounds, PDF documents, and other resources.
 
-**Tool-assisted material cleaning and quality verification.** Beyond material collection, the agent further invokes tools to clean and refine the collected resources. For image backgrounds, it can call HunyuanOCR-1.0 \[41\] and Qwen3.5 \[81\] services for automatic inspection, filtering out candidate images that contain interfering text, overly complex foreground objects, or unstable visual quality, thereby maintaining high-quality text-free backgrounds suitable for synthesis. For fonts, the agent tests the rendering compatibility of candidate TTF files for the corresponding languages or scripts and maintains the supported rendering vocabulary of each font. For hard-case mining, the agent can run HunyuanOCR-1.0 inference on candidate images in batch and automatically maintain hard-sample sets according to parsing results such as missed recognition, structural disorder, table parsing failure, and incorrect multi-column reading order.
+**Tool-assisted material cleaning and quality verification.** Beyond material collection, the agent further invokes tools to clean and refine the collected resources. For image backgrounds, it can call HunyuanOCR-1.0 [41] and Qwen3.5 [81] services for automatic inspection, filtering out candidate images that contain interfering text, overly complex foreground objects, or unstable visual quality, thereby maintaining high-quality text-free backgrounds suitable for synthesis. For fonts, the agent tests the rendering compatibility of candidate TTF files for the corresponding languages or scripts and maintains the supported rendering vocabulary of each font. For hard-case mining, the agent can run HunyuanOCR-1.0 inference on candidate images in batch and automatically maintain hard-sample sets according to parsing results such as missed recognition, structural disorder, table parsing failure, and incorrect multi-column reading order.
 
 **Weakness-oriented data pipeline development and iteration.** After the materials are prepared, the agent autonomously develops data production pipelines for specific weakness topics. It creates data projects, writes rendering or QA generation scripts, organizes material paths, defines task formats, and progressively supports different layout renderings, background combinations, degradation augmentations, and output schemas. During development, the agent continuously interacts with algorithm engineers: it first generates initial demos and then performs multiple rounds of revision based on feedback regarding layout quality, visual realism, task difficulty, label format, and data diversity. As iteration proceeds, the pipeline gradually evolves from a single-template prototype into a data production system supporting multiple layouts, augmentations, and task formats.
 
@@ -133,7 +133,7 @@ We equip the agent with tool-calling structures and usage instructions, enabling
 
 Through the above mechanism, Agentic Data Flow connects model weakness identification, material construction, data cleaning, pipeline development, and training data injection into a closed loop. In HunyuanOCR-1.5, we instantiate this system in three representative capability-expansion tasks: low-resource OCR, ancient-script OCR, and multi-image QA.
 
-**Low-resource OCR data construction.** For low-resource OCR, the agent automatically collects multilingual text corpora and corresponding TTF font files from the web. Since different fonts vary significantly in character coverage, the agent tests the rendering compatibility of candidate fonts for each language and maintains a mapping among languages, fonts, and supported rendering vocabularies. Based on the design philosophy of SynthText \[98\] and SynthDoG \[97\], the agent develops a multilingual synthetic data production pipeline that renders texts from different languages onto diverse backgrounds with controllable layouts and visual styles. Through this process, we maintain parsing data covering 331 languages, providing pretraining supervision to improve the multilingual perception capability of HunyuanOCR-1.5.
+**Low-resource OCR data construction.** For low-resource OCR, the agent automatically collects multilingual text corpora and corresponding TTF font files from the web. Since different fonts vary significantly in character coverage, the agent tests the rendering compatibility of candidate fonts for each language and maintains a mapping among languages, fonts, and supported rendering vocabularies. Based on the design philosophy of SynthText [98] and SynthDoG [97], the agent develops a multilingual synthetic data production pipeline that renders texts from different languages onto diverse backgrounds with controllable layouts and visual styles. Through this process, we maintain parsing data covering 331 languages, providing pretraining supervision to improve the multilingual perception capability of HunyuanOCR-1.5.
 
 **Ancient-script OCR data construction.** For ancient-script OCR, we focus on the seven historical forms of Chinese characters. For each historical script, the agent autonomously searches for multiple TTF font files with different rendering styles, and maintains diverse text-free background materials through both autonomous collection and tool-assisted verification. For example, when collecting background images, the agent can invoke HunyuanOCR-1.0 and Qwen3.5 services for multi-model validation, filtering out candidate images that contain interfering text or unstable visual quality. The agent then develops an ancient-script parsing data synthesis pipeline according to the writing directions, layout patterns, and visual styles of historical documents, supporting different backgrounds, fonts, layouts, and degradation augmentations. The generated data are mainly used in the pretraining stage to supplement rare historical character forms and improve the model’s fundamental perception of ancient documents.
 
@@ -143,7 +143,7 @@ Overall, Agentic Data Flow serves as a capability-expansion data system for Huny
 
 # 5 Training Recipe
 
-The training recipe of HunyuanOCR-1.5 follows the staged training paradigm of HunyuanOCR \[41\], while shifting the objective from building general OCR capabilities to extending capability boundaries and improving task ceilings. Overall, we structure the training pipeline of HunyuanOCR-1.5 into three main phases: *pretraining* (Sec. 5.1), *supervised fine-tuning* (SFT, Sec. 5.2), and *reinforcement learning* (RL, Sec. 5.3).
+The training recipe of HunyuanOCR-1.5 follows the staged training paradigm of HunyuanOCR [41], while shifting the objective from building general OCR capabilities to extending capability boundaries and improving task ceilings. Overall, we structure the training pipeline of HunyuanOCR-1.5 into three main phases: *pretraining* (Sec. 5.1), *supervised fine-tuning* (SFT, Sec. 5.2), and *reinforcement learning* (RL, Sec. 5.3).
 
 The pretraining stage mainly injects newly constructed capability-expansion data into the model and improves its adaptation to complex inputs through resolution and context-window extension. The subsequent SFT and RL stages collaboratively focus on **capability ceiling improvement**, pushing the upper bound of each OCR task while enhancing output stability and mitigating hallucinations in document scenarios. Specifically, SFT establishes a clean and highly structured foundation by refining the training data and unifying the prompt interface. Building upon this high-quality basis, RL further pushes the capability ceilings using verifiable rewards and judge-based supervision, forming a complementary optimization pipeline.
 
@@ -171,15 +171,15 @@ As the first step toward capability ceiling improvement, the SFT stage prepares 
 
 Figure 4: **Overview of the RL framework.** The RL framework that optimizes the general OCR model toward more faithful, stronger, and more comprehensive behavior through three complementary reward components.
 
-Reinforcement learning (RL) has emerged as a powerful paradigm for large language models (LLMs) and multimodal large language models (MLLMs), with success in mathematical reasoning \[17\] and image segmentation \[93\]. This is largely attributed to RL’s ability to align model outputs with verifiable metrics \[119\] or human preferences \[104, 89\]. HunyuanOCR \[41\] has already validated this potential in the OCR domain: through high-quality RL data and an ability-adaptive reward design, it achieves stable and effective training, showing that RL can substantially improve lightweight OCR models across diverse tasks.
+Reinforcement learning (RL) has emerged as a powerful paradigm for large language models (LLMs) and multimodal large language models (MLLMs), with success in mathematical reasoning [17] and image segmentation [93]. This is largely attributed to RL’s ability to align model outputs with verifiable metrics [119] or human preferences [104, 89]. HunyuanOCR [41] has already validated this potential in the OCR domain: through high-quality RL data and an ability-adaptive reward design, it achieves stable and effective training, showing that RL can substantially improve lightweight OCR models across diverse tasks.
 
 HunyuanOCR-1.5 pushes this direction further. As shown in Fig. 4, we build a reward system tailored to the capabilities an OCR model must acquire, providing fine-grained, discriminative signals. Concretely, it consists of three complementary components: (i) a *capability-routed, structure-aware rule reward* that targets the factual fidelity of document parsing; (ii) a *consistency-based judging reward* for general question answering that flexibly scores arbitrary QA tasks and can be easily extended; and (iii) a *degeneration-suppression reward* that detects overlong and repetitive outputs to keep generation stable. Together, these components drive HunyuanOCR-1.5 toward a more faithful, stronger, and more comprehensive general OCR model.
 
 ### 5.3.1 Training Strategy
 
-**Data curation.** Following HunyuanOCR \[41\], we curate the RL data with an emphasis on quality, diversity, and difficulty balance. Starting from the SFT policy, we perform $n=16$ on-policy rollouts for each candidate query and estimate its difficulty based on the rollout outcomes. Queries that are already solved consistently by the policy are discarded, retaining only informative examples with non-trivial reward variance for RL training.
+**Data curation.** Following HunyuanOCR [41], we curate the RL data with an emphasis on quality, diversity, and difficulty balance. Starting from the SFT policy, we perform $n=16$ on-policy rollouts for each candidate query and estimate its difficulty based on the rollout outcomes. Queries that are already solved consistently by the policy are discarded, retaining only informative examples with non-trivial reward variance for RL training.
 
-**Optimization.** We adopt IcePop \[42\], a GRPO-style policy optimization variant, as our main reinforcement learning framework to mitigate the training–inference mismatch. Let $\pi_{\mathrm{infer}}$ and $\pi_{\mathrm{train}}$ denote the same policy as executed by the inference and training engines. In each iteration, for a query $q$, IcePop samples a group of $G$ responses $\{o_1,o_2,\ldots,o_G\}$ from the old inference policy $\pi_{\mathrm{infer}}(\cdot\mid q;\theta_{\mathrm{old}})$, while the update is computed with $\pi_{\mathrm{train}}(\cdot;\theta)$. To suppress unstable updates from train–inference discrepancies, we compute a token-level calibration ratio between the two policies and only retain tokens whose ratio lies in a prescribed interval. Since our implementation adopts a token-mean loss \[14\], we normalize over all valid tokens that pass the IcePop mask, instead of first averaging each response by its length $|o_{i}|$:
+**Optimization.** We adopt IcePop [42], a GRPO-style policy optimization variant, as our main reinforcement learning framework to mitigate the training–inference mismatch. Let $\pi_{\mathrm{infer}}$ and $\pi_{\mathrm{train}}$ denote the same policy as executed by the inference and training engines. In each iteration, for a query $q$, IcePop samples a group of $G$ responses $\{o_1,o_2,\ldots,o_G\}$ from the old inference policy $\pi_{\mathrm{infer}}(\cdot\mid q;\theta_{\mathrm{old}})$, while the update is computed with $\pi_{\mathrm{train}}(\cdot;\theta)$. To suppress unstable updates from train–inference discrepancies, we compute a token-level calibration ratio between the two policies and only retain tokens whose ratio lies in a prescribed interval. Since our implementation adopts a token-mean loss [14], we normalize over all valid tokens that pass the IcePop mask, instead of first averaging each response by its length $|o_{i}|$:
 
 $$\begin{align}
     \mathcal{J}_{\mathrm{IcePop}}^{\mathrm{tok}}(\theta)
@@ -232,7 +232,7 @@ $$\begin{align}
 
 ### 5.3.2 Factuality-Oriented Reward for Document Parsing
 
-The first and most fundamental component targets factual fidelity, since a reliable OCR model must faithfully transcribe what is visually present rather than hallucinate plausible content. For text spotting, we follow the rule-based reward of HunyuanOCR \[41\]. Document parsing, however, requires a dedicated design: it converts a document image into a structured representation that may contain plain text, tables, and charts. Tables and charts are structured elements whose correctness is not well captured by the edit-distance criterion used for plain text, so a single text-level metric yields coarse and sometimes misleading signals.
+The first and most fundamental component targets factual fidelity, since a reliable OCR model must faithfully transcribe what is visually present rather than hallucinate plausible content. For text spotting, we follow the rule-based reward of HunyuanOCR [41]. Document parsing, however, requires a dedicated design: it converts a document image into a structured representation that may contain plain text, tables, and charts. Tables and charts are structured elements whose correctness is not well captured by the edit-distance criterion used for plain text, so a single text-level metric yields coarse and sometimes misleading signals.
 
 To provide a fine-grained, structure-aware reward, we parse the output and reference into a plain-text part and a set of special elements, each a table or a chart. The parsing reward is then computed as:
 
@@ -244,13 +244,13 @@ $$\begin{equation}
     \lambda_{2}\, \frac{1}{M}\sum_{j=1}^{M} R_{\text{elem}}(e_j)\,,
 \end{equation}$$ where $R_{\text{text}}$ is the text reward based on normalized edit distance, $\{e_{1}, \dots, e_{M}\}$ are the $M$ special elements parsed from the reference, $R_{\text{elem}}(e_j)$ is the element-specific score defined below, and $\lambda_1,\lambda_2$ balance the two terms. Averaging over the $M$ special elements keeps the reward well scaled.
 
-**Table.** Table content is usually expressed in HTML with structure-specific tags for rows, columns, and cell merging, so it requires a dedicated reward rather than plain text matching. TEDS and TEDS-S \[109\] are the standard metrics for table parsing and are natural reward candidates, but both have limitations in an RL setting. As a structural reward, TEDS-S is computed in a rather black-box manner, making it hard for the model to identify which structural part of the output is wrong and to optimize accordingly. As a content reward, TEDS relies on character-level edit distance, which produces inaccurate scores in cases that are visually equivalent but expressed differently, such as mathematical formulas. We therefore improve both terms: we replace the TEDS-S score with a 1D-probe structural reward $R_{\text{struct}}$, and enhance the TEDS-based content reward with an anchor-guided destylization mechanism to obtain $R_{\text{content}}$ \[95\]. The score of a table element is
+**Table.** Table content is usually expressed in HTML with structure-specific tags for rows, columns, and cell merging, so it requires a dedicated reward rather than plain text matching. TEDS and TEDS-S [109] are the standard metrics for table parsing and are natural reward candidates, but both have limitations in an RL setting. As a structural reward, TEDS-S is computed in a rather black-box manner, making it hard for the model to identify which structural part of the output is wrong and to optimize accordingly. As a content reward, TEDS relies on character-level edit distance, which produces inaccurate scores in cases that are visually equivalent but expressed differently, such as mathematical formulas. We therefore improve both terms: we replace the TEDS-S score with a 1D-probe structural reward $R_{\text{struct}}$, and enhance the TEDS-based content reward with an anchor-guided destylization mechanism to obtain $R_{\text{content}}$ [95]. The score of a table element is
 
 $$\begin{equation}
     R_{\text{elem}}(e)
     =
     0.5\,R_{\text{content}} + 0.5\,R_{\text{struct}}\,.
-\end{equation}$$ **Chart.** Chart content is typically represented in a Markdown-style table, where the row and column orderings usually do not affect correctness, and even transposing rows and columns expresses the same chart. A reward that is sensitive to such orderings would penalize correct predictions, so charts also require a dedicated design. We first convert both the prediction and the reference into a tabular CSV form and then apply SCRM (Structuring Chart-oriented Representation Metric) \[96\] to compute the mean Average Precision (AP) between them, which serves as the score $R_{\text{elem}}(e)$ of the chart element \[7\]. This makes the reward invariant to order permutations while remaining sensitive to the underlying chart semantics.
+\end{equation}$$ **Chart.** Chart content is typically represented in a Markdown-style table, where the row and column orderings usually do not affect correctness, and even transposing rows and columns expresses the same chart. A reward that is sensitive to such orderings would penalize correct predictions, so charts also require a dedicated design. We first convert both the prediction and the reference into a tabular CSV form and then apply SCRM (Structuring Chart-oriented Representation Metric) [96] to compute the mean Average Precision (AP) between them, which serves as the score $R_{\text{elem}}(e)$ of the chart element [7]. This makes the reward invariant to order permutations while remaining sensitive to the underlying chart semantics.
 
 ### 5.3.3 Consistency-Based Judging Reward for General QA
 
@@ -272,7 +272,7 @@ Overall, the three reward components form a coherent and layered design: the fac
 
 # 6 Evaluation Tree
 
-Rather than relying on a single or isolated benchmark, HunyuanOCR-1.5 is evaluated through a capability-oriented **OCR evaluation tree**. This evaluation design mainly answers two questions: (a) whether the core OCR capabilities established in HunyuanOCR-1.0 \[41\], such as document parsing, general OCR-aware QA, text spotting, and information extraction, are further strengthened; and (b) whether newly introduced capabilities, including low-resource languages, ancient scripts, multi-image understanding, and faithful seen-text parsing, are effectively incorporated into the model boundary.
+Rather than relying on a single or isolated benchmark, HunyuanOCR-1.5 is evaluated through a capability-oriented **OCR evaluation tree**. This evaluation design mainly answers two questions: (a) whether the core OCR capabilities established in HunyuanOCR-1.0 [41], such as document parsing, general OCR-aware QA, text spotting, and information extraction, are further strengthened; and (b) whether newly introduced capabilities, including low-resource languages, ancient scripts, multi-image understanding, and faithful seen-text parsing, are effectively incorporated into the model boundary.
 
 Along an orthogonal dimension, all evaluation sources are categorized by their origin into **open-source** and **in-house** benchmarks. Only Spotting, IE, and Video Subtitle Extraction rely on in-house and real-world production benchmarks, while all remaining dimensions are evaluated on open-source benchmarks.
 
@@ -284,15 +284,15 @@ The evaluation tree is organized into three groups by evaluation purpose. The fi
 
 We first organize the evaluation dimensions into several capability groups and then provide the benchmark mapping for each group. This organization highlights what types of OCR capabilities are evaluated before specifying how each capability is measured.
 
-- **Basic OCR and document understanding.** This group evaluates the fundamental capabilities of OCR model. *End-to-end document parsing* is evaluated by OmniDocBench \[69\], following the latest official evaluation protocol, which measures structured parsing of mainstream printed and scanned documents, including body text, tables, formulas, and reading order. *General OCR capability* is evaluated by OCRBench \[67\], focusing on OCR-aware QA across scene text recognition, document question answering, information extraction, formula recognition, and chart understanding. *Text spotting* is evaluated by an in-house Spotting Benchmark, which measures text localization and recognition across document images, scene text, artistic text, handwriting, advertisements, cards and receipts, screenshots, street views, and video frames.
+- **Basic OCR and document understanding.** This group evaluates the fundamental capabilities of OCR model. *End-to-end document parsing* is evaluated by OmniDocBench [69], following the latest official evaluation protocol, which measures structured parsing of mainstream printed and scanned documents, including body text, tables, formulas, and reading order. *General OCR capability* is evaluated by OCRBench [67], focusing on OCR-aware QA across scene text recognition, document question answering, information extraction, formula recognition, and chart understanding. *Text spotting* is evaluated by an in-house Spotting Benchmark, which measures text localization and recognition across document images, scene text, artistic text, handwriting, advertisements, cards and receipts, screenshots, street views, and video frames.
 
-- **Long-tail capability expansion.** This group evaluates whether HunyuanOCR-1.5 effectively extends its capability boundary to long-tail languages and scripts. *Low-resource multilingual parsing* is evaluated by MORE \[55\], which covers parsing across 149 languages and focuses on low-resource languages and rare writing systems. *Ancient script recognition* is evaluated by Chronicles-OCR \[12\], which measures recognition ability on the seven historical forms of Chinese characters, historical documents, and ancient-script images.
+- **Long-tail capability expansion.** This group evaluates whether HunyuanOCR-1.5 effectively extends its capability boundary to long-tail languages and scripts. *Low-resource multilingual parsing* is evaluated by MORE [55], which covers parsing across 149 languages and focuses on low-resource languages and rare writing systems. *Ancient script recognition* is evaluated by Chronicles-OCR [12], which measures recognition ability on the seven historical forms of Chinese characters, historical documents, and ancient-script images.
 
-- **Structured visual element parsing.** This group evaluates structured visual element parsing beyond plain text recognition. *Table parsing* is evaluated by TableVerse-5K \[95\], which measures table structure and content reconstruction. *Chart parsing* is evaluated by ChartArena \[7\], which evaluates chart text, structure, and semantic parsing.
+- **Structured visual element parsing.** This group evaluates structured visual element parsing beyond plain text recognition. *Table parsing* is evaluated by TableVerse-5K [95], which measures table structure and content reconstruction. *Chart parsing* is evaluated by ChartArena [7], which evaluates chart text, structure, and semantic parsing.
 
-- **Cross-page and cross-lingual understanding.** This group evaluates capabilities that go beyond single-page OCR. *Multi-image QA* is evaluated by DUDE \[16\], which measures multi-page document understanding, cross-page information retrieval, multi-image content comparison, and evidence aggregation. *Text image translation* is evaluated by DoTA \[15\] and MMTIT \[54\]. DoTA focuses on English document image translation into Chinese, while MMTIT evaluates multilingual text image translation from 14 non-Chinese and non-English languages into Chinese or English across multiple scenarios.
+- **Cross-page and cross-lingual understanding.** This group evaluates capabilities that go beyond single-page OCR. *Multi-image QA* is evaluated by DUDE [16], which measures multi-page document understanding, cross-page information retrieval, multi-image content comparison, and evidence aggregation. *Text image translation* is evaluated by DoTA [15] and MMTIT [54]. DoTA focuses on English document image translation into Chinese, while MMTIT evaluates multilingual text image translation from 14 non-Chinese and non-English languages into Chinese or English across multiple scenarios.
 
-- **Application-oriented and reliability evaluation.** This group evaluates practical OCR applications and output faithfulness. *Information extraction* is evaluated by an in-house IE Benchmark \[41\], which targets structured field extraction from cards, receipts, and forms, requiring the model to transcribe target fields and return them as structured key-value outputs rather than free-form text. *Video subtitle extraction* is evaluated by an in-house Video Subtitle Extraction Benchmark \[41\], which measures subtitle recognition from video frames together with the temporal consistency of recognized text and the robustness to dynamic backgrounds and compression noise. *Document hallucination* is evaluated by **CHAOS-Bench**, short for **Comprehensive Hallucination Assessment for OCR Sequences**. CHAOS-Bench evaluates faithfulness with a controlled WYSIWYG protocol. For each document page, we modify one character in 2 to 3 selected words in the rendered image, turning them into meaningless perturbed words. Degenerate edits and modified strings that remain dictionary-valid words are removed. Given the set of perturbed words $\mathcal{P}_i$ on page $i$ and the model output $O_i$, a hit $\mathbf{1}_{\mathrm{hit}}(w,O_i)$ is counted when word $w \in \mathcal{P}_i$ appears in $O_i$ as a case-insensitive whole-word match. The page-level recall is computed as: $$\begin{equation}
+- **Application-oriented and reliability evaluation.** This group evaluates practical OCR applications and output faithfulness. *Information extraction* is evaluated by an in-house IE Benchmark [41], which targets structured field extraction from cards, receipts, and forms, requiring the model to transcribe target fields and return them as structured key-value outputs rather than free-form text. *Video subtitle extraction* is evaluated by an in-house Video Subtitle Extraction Benchmark [41], which measures subtitle recognition from video frames together with the temporal consistency of recognized text and the robustness to dynamic backgrounds and compression noise. *Document hallucination* is evaluated by **CHAOS-Bench**, short for **Comprehensive Hallucination Assessment for OCR Sequences**. CHAOS-Bench evaluates faithfulness with a controlled WYSIWYG protocol. For each document page, we modify one character in 2 to 3 selected words in the rendered image, turning them into meaningless perturbed words. Degenerate edits and modified strings that remain dictionary-valid words are removed. Given the set of perturbed words $\mathcal{P}_i$ on page $i$ and the model output $O_i$, a hit $\mathbf{1}_{\mathrm{hit}}(w,O_i)$ is counted when word $w \in \mathcal{P}_i$ appears in $O_i$ as a case-insensitive whole-word match. The page-level recall is computed as: $$\begin{equation}
                     R_{i} = \frac{1}{|\mathcal{P}_i|}\sum_{w\in\mathcal{P}_i}\mathbf{1}_{\mathrm{hit}}(w,O_i).
   \end{equation}$$ The final score is the page-averaged recall over all $N$ pages: $$\begin{equation}
                     \mathrm{Recall}_{\mathrm{page}} = \frac{1}{N}\sum_{i=1}^{N}R_i.
@@ -303,18 +303,18 @@ Based on this evaluation tree, the experimental results in the next section are 
 | **Capability Group** | **Evaluation Dimension** | **Benchmark** | **Source** |
 |:---|:---|:---|:---|
 | Basic OCR and |  |  |  |
-| doc understanding | End-to-end document parsing | OmniDocBench \[69\] | @argempty Open-source [ Open-source](https://github.com/opendatalab/OmniDocBench) |
-|  | General OCR-aware QA | OCRBench \[67\] | @argempty Open-source [ Open-source](https://github.com/Yuliang-Liu/MultimodalOCR) |
+| doc understanding | End-to-end document parsing | OmniDocBench [69] | @argempty Open-source [ Open-source](https://github.com/opendatalab/OmniDocBench) |
+|  | General OCR-aware QA | OCRBench [67] | @argempty Open-source [ Open-source](https://github.com/Yuliang-Liu/MultimodalOCR) |
 |  | Text spotting | Spotting Benchmark | In-house |
-| Long-tail ability expansion | Multilingual parsing | MORE \[55\] | @argempty Open-source [ Open-source](https://github.com/zimoqingfeng/MORE) |
-|  | Ancient-script recognition | Chronicles-OCR \[12\] | @argempty Open-source [ Open-source](https://github.com/VirtualLUOUCAS/Chronicles-OCR) |
+| Long-tail ability expansion | Multilingual parsing | MORE [55] | @argempty Open-source [ Open-source](https://github.com/zimoqingfeng/MORE) |
+|  | Ancient-script recognition | Chronicles-OCR [12] | @argempty Open-source [ Open-source](https://github.com/VirtualLUOUCAS/Chronicles-OCR) |
 | Structured visual |  |  |  |
-| element parsing | Table parsing | TableVerse-5K \[95\] | @argempty Open-source [ Open-source](https://github.com/VirtualLUOUCAS/StrucTab) |
-|  | Chart parsing | ChartArena \[7\] | @argempty Open-source [ Open-source](https://github.com/pspdada/ChartArena) |
+| element parsing | Table parsing | TableVerse-5K [95] | @argempty Open-source [ Open-source](https://github.com/VirtualLUOUCAS/StrucTab) |
+|  | Chart parsing | ChartArena [7] | @argempty Open-source [ Open-source](https://github.com/pspdada/ChartArena) |
 | Cross-page and |  |  |  |
-| cross-lingual understanding | Multi-image QA | DUDE \[16\] | @argempty Open-source [ Open-source](https://github.com/duchallenge-team/dude) |
-|  | Text image translation | DoTA \[15\] | @argempty Open-source [ Open-source](https://github.com/liangyupu/DIMTDA) |
-|  | Text image translation | MMTIT \[54\] | @argempty Open-source [ Open-source](https://github.com/VirtualLUOUCAS/MMTIT_Bench) |
+| cross-lingual understanding | Multi-image QA | DUDE [16] | @argempty Open-source [ Open-source](https://github.com/duchallenge-team/dude) |
+|  | Text image translation | DoTA [15] | @argempty Open-source [ Open-source](https://github.com/liangyupu/DIMTDA) |
+|  | Text image translation | MMTIT [54] | @argempty Open-source [ Open-source](https://github.com/VirtualLUOUCAS/MMTIT_Bench) |
 | Practical applications |  |  |  |
 | and reliability | Information extraction | IE Benchmark | In-house |
 |  | Video subtitle extraction | VSE Benchmark | In-house |
@@ -324,13 +324,13 @@ Based on this evaluation tree, the experimental results in the next section are 
 
 ## 7.1 Inference Speed with DFlash
 
-We evaluate the inference speed of HunyuanOCR-1.5 with standard autoregressive (AR) decoding and DFlash-accelerated decoding on OmniDocBench \[69\]. Unless otherwise specified, we report per-sample metrics: $$\begin{equation}
+We evaluate the inference speed of HunyuanOCR-1.5 with standard autoregressive (AR) decoding and DFlash-accelerated decoding on OmniDocBench [69]. Unless otherwise specified, we report per-sample metrics: $$\begin{equation}
     \mathrm{Latency} = \frac{1}{N}\sum_{i=1}^{N} t_i\,,\quad
     \mathrm{Token/s} = \frac{\sum_{i=1}^{N} c_i}{\sum_{i=1}^{N} t_i}\,,\quad
     \mathrm{Page/s} = \frac{N}{\sum_{i=1}^{N} t_i}\,,
 \end{equation}$$ where $t_{i}$ and $c_{i}$ denote the latency and generated tokens of the $i$-th sample. The speedup is computed by comparing DFlash with AR under the same metric.
 
-**Overall speed.** We first compare AR decoding and DFlash decoding under single-request inference. As shown in Table 2, DFlash significantly accelerates HunyuanOCR-1.5 under both Transformers \[102\] and vLLM \[118\]. In vLLM, DFlash reduces the average latency from 3.032s to 1.408s, improves throughput from 466.9 token/s to 1002.3 token/s, and achieves a $2.14\times$ speedup. The gain is even larger under Transformers, whose AR baseline is closer to naive token-by-token decoding and therefore benefits more from speculative decoding. These results show that DFlash effectively reduces the decoding latency of long OCR outputs while preserving the original end-to-end generation paradigm.
+**Overall speed.** We first compare AR decoding and DFlash decoding under single-request inference. As shown in Table 2, DFlash significantly accelerates HunyuanOCR-1.5 under both Transformers [102] and vLLM [118]. In vLLM, DFlash reduces the average latency from 3.032s to 1.408s, improves throughput from 466.9 token/s to 1002.3 token/s, and achieves a $2.14\times$ speedup. The gain is even larger under Transformers, whose AR baseline is closer to naive token-by-token decoding and therefore benefits more from speculative decoding. These results show that DFlash effectively reduces the decoding latency of long OCR outputs while preserving the original end-to-end generation paradigm.
 
 lccc HHH cc \[-1.0mm\] **Framework** & **AR Decoding** & **DFlash Decoding** & \[-1.0mm\] **Speedup** & \[-1.0mm\] **Effective**\
 **Acc. Length**\
@@ -338,18 +338,18 @@ lccc HHH cc \[-1.0mm\] **Framework** & **AR Decoding** & **DFlash Decoding** & \
 Transformers & 34.850 & 40.9 & 0.029 & 5.474 & 245.7 & 0.183 & 6.37$\times$ & 8.89\
 vLLM & 3.032 & 466.9 & 0.330 & 1.408 & 1002.3 & 0.706 & 2.14$\times$ & 8.36\
 
-**Comparison with SOTA OCR systems.** We further compare HunyuanOCR-1.5 with DFlash against representative OCR systems, including two-stage pipeline methods and end-to-end OCR VLMs. The evaluation is conducted on the same OmniDocBench test set under single-request inference, where each system is assigned one accelerator instance with comparable compute capacity. For two-stage systems, GLM-OCR \[31\] and PaddleOCR-VL-1.6 \[75\], we report the full page-level pipeline latency, including layout analysis, region-level OCR/VLM inference, and result merging. Since different systems use different tokenizers, prompts, and output formats, cross-model token/s is not directly comparable; we mainly compare average latency and page throughput.
+**Comparison with SOTA OCR systems.** We further compare HunyuanOCR-1.5 with DFlash against representative OCR systems, including two-stage pipeline methods and end-to-end OCR VLMs. The evaluation is conducted on the same OmniDocBench test set under single-request inference, where each system is assigned one accelerator instance with comparable compute capacity. For two-stage systems, GLM-OCR [31] and PaddleOCR-VL-1.6 [75], we report the full page-level pipeline latency, including layout analysis, region-level OCR/VLM inference, and result merging. Since different systems use different tokenizers, prompts, and output formats, cross-model token/s is not directly comparable; we mainly compare average latency and page throughput.
 
-As shown in Table 3, HunyuanOCR-1.5 with DFlash achieves the fastest end-to-end inference speed among all evaluated systems, reaching 1.408s per page and 0.706 page/s. It is about $1.17\times$ faster than GLM-OCR and $1.24\times$ faster than PaddleOCR-VL-1.6, while keeping a unified end-to-end OCR VLM formulation without explicit layout decomposition or region-wise cascaded inference. Compared with other OCR VLMs, including Unlimited-OCR \[105\], DeepSeek-OCR 2 \[19\], and dots.ocr \[110\], HunyuanOCR-1.5 with DFlash reduces average latency by $2.60\times$, $3.88\times$, and $5.08\times$, respectively.
+As shown in Table 3, HunyuanOCR-1.5 with DFlash achieves the fastest end-to-end inference speed among all evaluated systems, reaching 1.408s per page and 0.706 page/s. It is about $1.17\times$ faster than GLM-OCR and $1.24\times$ faster than PaddleOCR-VL-1.6, while keeping a unified end-to-end OCR VLM formulation without explicit layout decomposition or region-wise cascaded inference. Compared with other OCR VLMs, including Unlimited-OCR [105], DeepSeek-OCR 2 [19], and dots.ocr [110], HunyuanOCR-1.5 with DFlash reduces average latency by $2.60\times$, $3.88\times$, and $5.08\times$, respectively.
 
 | **Model** | **Paradigm** | **Inference Method** | **Avg. Latency / Page (s)** $\downarrow$ | **Page/s** $\uparrow$ | **Speedup** |
 |:---|:---|:---|:--:|:--:|:--:|
-|  dots.ocr \[110\] | End-to-end | Auto-regressive | 7.154 | 0.136 | 0.41$\times$ |
-|  DeepSeek-OCR 2 \[19\] | End-to-end | Auto-regressive | 5.460 | 0.179 | 0.54$\times$ |
-|  Unlimited-OCR \[105\] | End-to-end | Auto-regressive | 3.659 | 0.255 | 0.77$\times$ |
+|  dots.ocr [110] | End-to-end | Auto-regressive | 7.154 | 0.136 | 0.41$\times$ |
+|  DeepSeek-OCR 2 [19] | End-to-end | Auto-regressive | 5.460 | 0.179 | 0.54$\times$ |
+|  Unlimited-OCR [105] | End-to-end | Auto-regressive | 3.659 | 0.255 | 0.77$\times$ |
 |  HunyuanOCR-1.5 | End-to-end | Auto-regressive | 3.032 | 0.330 | 1.00$\times$ |
-|  PaddleOCR-VL-1.6 \[75\] | Two-stage | Cascade | 1.744 | 0.562 | 1.71$\times$ |
-|  GLM-OCR \[31\] | Two-stage | Cascade | 1.649 | 0.604 | 1.83$\times$ |
+|  PaddleOCR-VL-1.6 [75] | Two-stage | Cascade | 1.744 | 0.562 | 1.71$\times$ |
+|  GLM-OCR [31] | Two-stage | Cascade | 1.649 | 0.604 | 1.83$\times$ |
 |  HunyuanOCR-1.5 | End-to-end | DFlash | **1.408** | **0.706** | **2.14$\times$** |
 
 **Speedup versus output length.** We analyze DFlash speedup across different output length ranges in Table 4. The speedup consistently increases as the output sequence becomes longer. In vLLM, DFlash improves from $1.31\times$ on 0–256 token outputs to $2.30\times$ on 2048+ token outputs; in Transformers, the speedup increases from $4.56\times$ to $6.67\times$. This matches the nature of speculative decoding: longer outputs require more decoding steps, so each parallel draft-and-verify iteration amortizes more target-model forward passes. Short outputs are instead dominated by prefill and fixed overheads, limiting the attainable speedup.
@@ -358,18 +358,18 @@ ll ccc H H H cc \[-1.0mm\] **Framework** & \[-1.0mm\] **Output\
 Length** & **AR Decoding** & **DFlash Decoding** & \[-1.0mm\] **Speedup** & \[-1.0mm\] **Effective\
 Acc. Length**\
 (lr)3-5 (lr)6-8 & & Latency (s) $\downarrow$ & TPS & Page/s & Latency (s) $\downarrow$ & TPS & Page/s & &\
-Transformers & \[0, 256\] & 7.298 & 28.1 & 0.137 & 1.602 & 126.1 & 0.624 & 4.56$\times$ & 8.43\
+Transformers & [0, 256] & 7.298 & 28.1 & 0.137 & 1.602 & 126.1 & 0.624 & 4.56$\times$ & 8.43\
 & (256, 512\] & 11.014 & 35.7 & 0.091 & 2.069 & 191.6 & 0.483 & 5.32$\times$ & 8.29\
 & (512, 1024\] & 19.932 & 38.3 & 0.050 & 3.448 & 231.3 & 0.290 & 5.78$\times$ & 9.15\
 & (1024, 2048\] & 34.905 & 40.8 & 0.029 & 5.294 & 276.8 & 0.189 & 6.59$\times$ & 9.26\
 & $(2048, +\infty)$ & 93.756 & 42.9 & 0.011 & 14.054 & 239.2 & 0.071 & 6.67$\times$ & 8.34\
-vLLM & \[0, 256\] & 0.950 & 217.9 & 1.052 & 0.723 & 286.4 & 1.383 & 1.31$\times$ & 9.23\
+vLLM & [0, 256] & 0.950 & 217.9 & 1.052 & 0.723 & 286.4 & 1.383 & 1.31$\times$ & 9.23\
 & (256, 512\] & 1.156 & 341.8 & 0.865 & 0.746 & 529.5 & 1.340 & 1.55$\times$ & 8.39\
 & (512, 1024\] & 1.926 & 395.9 & 0.519 & 1.086 & 702.4 & 0.921 & 1.77$\times$ & 9.38\
 & (1024, 2048\] & 3.071 & 466.5 & 0.326 & 1.435 & 998.6 & 0.697 & 2.14$\times$ & 9.50\
 & $(2048, +\infty)$ & 6.660 & 514.3 & 0.150 & 2.901 & 1183.0 & 0.345 & 2.30$\times$ & 8.65\
 
-**Speedup by content type.** We further categorize pages into text, formula, and table pages according to the official OmniDocBench layout annotations \[69\]. As shown in Table 5, both Transformers and vLLM show the same trend: table pages obtain the largest speedup, followed by formula pages and text pages. This is because table outputs usually contain highly regular HTML structures, making future tokens easier to predict and yielding longer effective accepted prefixes.
+**Speedup by content type.** We further categorize pages into text, formula, and table pages according to the official OmniDocBench layout annotations [69]. As shown in Table 5, both Transformers and vLLM show the same trend: table pages obtain the largest speedup, followed by formula pages and text pages. This is because table outputs usually contain highly regular HTML structures, making future tokens easier to predict and yielding longer effective accepted prefixes.
 
 ll ccc HHH cc \[-1.0mm\] **Framework** & \[-1.0mm\] **Content\
 Type** & **AR Decoding** & **DFlash Decoding** & \[-1.0mm\] **Speedup** & \[-1.0mm\] **Effective\
@@ -401,125 +401,125 @@ We first focus on the boundary capabilities of HunyuanOCR-1.5. Here, boundary ca
 cll ccc **Model Type** & **Model** & **Size** & **Think-mode** & **Archaic Average** & **Mature Average**\
 \[-0.8em\] Open-source\
 General\
-VLMs &  InternVL3.5-8B \[48\] & 8B & & 0.07 & 0.39\
-&  InternVL3.5-A28B \[48\] & 241B-A28B & & 0.13 & 0.56\
-&  Qwen3-VL-8B \[82\] & 8B & & 0.18 & 0.65\
-&  Qwen3-VL-A22B \[82\] & 235B-A22B & & 0.19 & 0.66\
-&  Qwen3.5-9B \[81\] & 9B & & 0.09 & 0.60\
-&  Qwen3.5-A17B \[81\] & 397B-A17B & & 0.22 & <u>0.73</u>\
-&  Gemma 4 31B it \[39\] & 31B & & 0.04 & 0.35\
-&  MiniCPM-V 4.5 \[62\] & 8B & & 0.03 & 0.40\
-&  Ovis2.6-30B-A3B \[70\] & 30B-A3B & & 0.11 & 0.51\
-&  GLM-4.5V \[30\] & 108B-A12B & & 0.06 & 0.43\
-&  Kimi K2.5 \[50\] & 1T & & <u>0.28</u> & 0.71\
+VLMs &  InternVL3.5-8B [48] & 8B & & 0.07 & 0.39\
+&  InternVL3.5-A28B [48] & 241B-A28B & & 0.13 & 0.56\
+&  Qwen3-VL-8B [82] & 8B & & 0.18 & 0.65\
+&  Qwen3-VL-A22B [82] & 235B-A22B & & 0.19 & 0.66\
+&  Qwen3.5-9B [81] & 9B & & 0.09 & 0.60\
+&  Qwen3.5-A17B [81] & 397B-A17B & & 0.22 & <u>0.73</u>\
+&  Gemma 4 31B it [39] & 31B & & 0.04 & 0.35\
+&  MiniCPM-V 4.5 [62] & 8B & & 0.03 & 0.40\
+&  Ovis2.6-30B-A3B [70] & 30B-A3B & & 0.11 & 0.51\
+&  GLM-4.5V [30] & 108B-A12B & & 0.06 & 0.43\
+&  Kimi K2.5 [50] & 1T & & <u>0.28</u> & 0.71\
 (lr)1-6 \[-0.6em\] Proprietary\
 General\
-VLMs &  GPT-5 \[33\] & - & & 0.06 & 0.41\
-&  Seed1.8 \[91\] & - & & 0.21 & 0.67\
-&  Seed2.0 Pro \[92\] & - & & 0.18 & 0.71\
-&  Seed2.0 Pro \[92\] & - & & 0.26 & 0.72\
-&  MiMo-V2-Omni \[58\] & - & & 0.09 & 0.55\
-&  Gemini 2.5 Pro \[36\] & - & & 0.08 & 0.52\
-&  Gemini 3.1 Pro \[37\] & - & & 0.18 & 0.68\
-&  Claude Opus 4.7 \[13\] & - & & 0.10 & 0.50\
+VLMs &  GPT-5 [33] & - & & 0.06 & 0.41\
+&  Seed1.8 [91] & - & & 0.21 & 0.67\
+&  Seed2.0 Pro [92] & - & & 0.18 & 0.71\
+&  Seed2.0 Pro [92] & - & & 0.26 & 0.72\
+&  MiMo-V2-Omni [58] & - & & 0.09 & 0.55\
+&  Gemini 2.5 Pro [36] & - & & 0.08 & 0.52\
+&  Gemini 3.1 Pro [37] & - & & 0.18 & 0.68\
+&  Claude Opus 4.7 [13] & - & & 0.10 & 0.50\
 (lr)1-6 \[-0.6em\] Expert\
 OCR\
-Models &  DeepSeek-OCR \[18\] & 3B-A0.5B & & 0.01 & 0.24\
-&  dots.ocr \[110\] & 3B & & 0.05 & 0.47\
-&  GLM-OCR \[31\] & 0.9B & & 0.06 & 0.38\
-&  PaddleOCR-VL-1.6 \[75\] & 0.9B & & 0.05 & 0.41\
-&  Unlimited-OCR \[105\] & 3B-A0.5B & & 0.01 & 0.21\
+Models &  DeepSeek-OCR [18] & 3B-A0.5B & & 0.01 & 0.24\
+&  dots.ocr [110] & 3B & & 0.05 & 0.47\
+&  GLM-OCR [31] & 0.9B & & 0.06 & 0.38\
+&  PaddleOCR-VL-1.6 [75] & 0.9B & & 0.05 & 0.41\
+&  Unlimited-OCR [105] & 3B-A0.5B & & 0.01 & 0.21\
 &  **HunyuanOCR-1.5** & 1B & & **0.54** & **0.79**\
 
-**Chronicles-OCR.** Chronicles-OCR \[12\] evaluates ancient-script parsing, which is one of the key directions strengthened in HunyuanOCR-1.5. As shown in Table 7, HunyuanOCR-1.5 achieves SOTA performance within a 1B model, demonstrating substantially improved recognition ability on the seven historical forms of Chinese characters, historical documents, and ancient-script images. This result verifies that the data construction and training strategy for ancient scripts effectively improve the model’s perception of historical glyphs.
+**Chronicles-OCR.** Chronicles-OCR [12] evaluates ancient-script parsing, which is one of the key directions strengthened in HunyuanOCR-1.5. As shown in Table 7, HunyuanOCR-1.5 achieves SOTA performance within a 1B model, demonstrating substantially improved recognition ability on the seven historical forms of Chinese characters, historical documents, and ancient-script images. This result verifies that the data construction and training strategy for ancient scripts effectively improve the model’s perception of historical glyphs.
 
 cl cc cc cc cc cc cc cc cc cc \[-0.8mm\] **Model\
 Type** & \[-0.8mm\] **Model** & **bar** & **line** & **pie** & **radar** & **box plot** & **comb.** & **flowchart** & **mind map** & **Average**\
 (lr)3-4 (lr)5-6 (lr)7-8 (lr)9-10 (lr)11-12 (lr)13-14 (lr)15-16 (lr)17-18 (lr)19-20 & & EN & ZH & EN & ZH & EN & ZH & EN & ZH & EN & ZH & EN & ZH & EN & ZH & EN & ZH & EN & ZH\
 \[-0.3mm\] General\
 Purpose\
-VLMs &  Qwen2.5-VL-7B-Ins. \[79\] & 15.2 & 36.9 & 17.9 & 39.9 & 63.4 & 73.1 & 8.3 & 19.1 & 0.9 & 2.8 & 6.0 & 40.6 & 29.7 & 23.2 & 45.4 & 29.9 & 23.3 & 33.2\
-&  InternVL3.5-8B \[48\] & 22.7 & 52.6 & 34.4 & 53.7 & 65.8 & 73.8 & 14.0 & 34.7 & 5.6 & 9.5 & 11.3 & 42.1 & 32.6 & 23.8 & 48.3 & 31.8 & 29.3 & 40.2\
-&  Qwen3-VL-8B-Ins. \[82\] & 27.5 & 58.6 & 35.5 & <u>61.1</u> & 77.3 & <u>84.7</u> & 16.8 & 42.6 & 11.6 & 12.1 & 13.2 & 47.9 & <u>50.0</u> & <u>41.5</u> & <u>66.4</u> & <u>54.6</u> & 37.3 & 50.4\
-&  Qwen3.5-9B \[81\] & 32.5 & 45.1 & 45.5 & 54.1 & **82.6** & 76.9 & 22.0 & 44.8 & 15.3 & 18.1 & 16.8 & 49.5 & 45.5 & 38.1 & 64.2 & 54.5 & <u>40.6</u> & 47.7\
+VLMs &  Qwen2.5-VL-7B-Ins. [79] & 15.2 & 36.9 & 17.9 & 39.9 & 63.4 & 73.1 & 8.3 & 19.1 & 0.9 & 2.8 & 6.0 & 40.6 & 29.7 & 23.2 & 45.4 & 29.9 & 23.3 & 33.2\
+&  InternVL3.5-8B [48] & 22.7 & 52.6 & 34.4 & 53.7 & 65.8 & 73.8 & 14.0 & 34.7 & 5.6 & 9.5 & 11.3 & 42.1 & 32.6 & 23.8 & 48.3 & 31.8 & 29.3 & 40.2\
+&  Qwen3-VL-8B-Ins. [82] & 27.5 & 58.6 & 35.5 & <u>61.1</u> & 77.3 & <u>84.7</u> & 16.8 & 42.6 & 11.6 & 12.1 & 13.2 & 47.9 & <u>50.0</u> & <u>41.5</u> & <u>66.4</u> & <u>54.6</u> & 37.3 & 50.4\
+&  Qwen3.5-9B [81] & 32.5 & 45.1 & 45.5 & 54.1 & **82.6** & 76.9 & 22.0 & 44.8 & 15.3 & 18.1 & 16.8 & 49.5 & 45.5 & 38.1 & 64.2 & 54.5 & <u>40.6</u> & 47.7\
 \[-2mm\] Expert\
 Chart\
 Deplotting\
-Models &  ChartAst (13B) \[8\] & 5.2 & – & 4.2 & – & 0.3 & – & 1.5 & – & 0.3 & – & 0.0 & – & – & – & – & – & 1.4 & –\
-&  ChartVLM (8.3B) \[11\] & 11.2 & 5.3 & 11.5 & 4.3 & 12.9 & 8.2 & 2.1 & 5.0 & 0.7 & 0.4 & 4.1 & 4.4 & – & – & – & – & 5.3 & 3.5\
-&  TinyChart (3B) \[101\] & 6.1 & 6.3 & 9.7 & 3.2 & 5.7 & 5.4 & 0.5 & 3.4 & 0.2 & 1.3 & 0.7 & 4.2 & – & – & – & – & 2.9 & 3.0\
-&  ChartMoE (8B) \[10\] & 18.7 & 24.4 & 14.7 & 22.3 & 15.0 & 48.5 & 3.7 & 16.1 & 2.7 & 1.6 & 5.1 & 19.5 & 4.0 & – & 4.1 & – & 8.5 & 16.7\
-&  ChartCoder (7B) \[9\] & 23.2 & 12.6 & 22.0 & 19.6 & 34.3 & 16.7 & 5.5 & 13.9 & 5.4 & 11.4 & 3.7 & 5.1 & 5.6 & – & 1.0 & – & 12.6 & 9.9\
-&  RRVF (7B) \[85\] & 35.8 & <u>66.5</u> & 41.5 & 54.3 & 51.6 & 75.3 & 16.6 & 40.3 & 14.7 & 14.1 & 23.5 & 61.2 & 36.4 & 32.4 & **68.4** & **63.8** & 36.0 & <u>51.0</u>\
-&  MSRL (7B) \[56\] & 32.7 & 45.2 & 35.2 & 34.3 & 41.2 & 67.9 & **25.9** & <u>48.0</u> & 11.2 & 13.0 & 16.7 & 35.2 & 23.2 & 12.4 & 31.0 & 18.8 & 27.1 & 34.3\
+Models &  ChartAst (13B) [8] & 5.2 & – & 4.2 & – & 0.3 & – & 1.5 & – & 0.3 & – & 0.0 & – & – & – & – & – & 1.4 & –\
+&  ChartVLM (8.3B) [11] & 11.2 & 5.3 & 11.5 & 4.3 & 12.9 & 8.2 & 2.1 & 5.0 & 0.7 & 0.4 & 4.1 & 4.4 & – & – & – & – & 5.3 & 3.5\
+&  TinyChart (3B) [101] & 6.1 & 6.3 & 9.7 & 3.2 & 5.7 & 5.4 & 0.5 & 3.4 & 0.2 & 1.3 & 0.7 & 4.2 & – & – & – & – & 2.9 & 3.0\
+&  ChartMoE (8B) [10] & 18.7 & 24.4 & 14.7 & 22.3 & 15.0 & 48.5 & 3.7 & 16.1 & 2.7 & 1.6 & 5.1 & 19.5 & 4.0 & – & 4.1 & – & 8.5 & 16.7\
+&  ChartCoder (7B) [9] & 23.2 & 12.6 & 22.0 & 19.6 & 34.3 & 16.7 & 5.5 & 13.9 & 5.4 & 11.4 & 3.7 & 5.1 & 5.6 & – & 1.0 & – & 12.6 & 9.9\
+&  RRVF (7B) [85] & 35.8 & <u>66.5</u> & 41.5 & 54.3 & 51.6 & 75.3 & 16.6 & 40.3 & 14.7 & 14.1 & 23.5 & 61.2 & 36.4 & 32.4 & **68.4** & **63.8** & 36.0 & <u>51.0</u>\
+&  MSRL (7B) [56] & 32.7 & 45.2 & 35.2 & 34.3 & 41.2 & 67.9 & **25.9** & <u>48.0</u> & 11.2 & 13.0 & 16.7 & 35.2 & 23.2 & 12.4 & 31.0 & 18.8 & 27.1 & 34.3\
 \[-0.3mm\] Expert\
 OCR\
-Models &  dots.mocr (3B) \[21\] & 28.3 & 40.9 & 41.8 & 60.1 & 68.8 & 78.3 & 20.3 & 43.1 & <u>24.1</u> & 16.0 & <u>26.9</u> & 47.1 & 26.2 & 20.6 & 28.7 & 19.6 & 33.1 & 40.7\
-&  PaddleOCR-VL-1.5 (0.9B) \[74\] & 31.8 & 49.3 & 43.0 & 51.6 & 57.5 & 75.2 & 14.4 & 29.0 & 11.7 & 20.7 & 21.3 & 54.0 & – & – & – & – & 23.9 & 35.8\
-&  PaddleOCR-VL-1.6 (0.9B) \[75\] & <u>39.9</u> & 56.8 & <u>53.5</u> & 57.6 & 59.7 & 80.9 & 19.1 & 35.3 & 10.9 & <u>31.4</u> & **28.6** & **65.5** & – & – & – & – & 27.5 & 41.7\
+Models &  dots.mocr (3B) [21] & 28.3 & 40.9 & 41.8 & 60.1 & 68.8 & 78.3 & 20.3 & 43.1 & <u>24.1</u> & 16.0 & <u>26.9</u> & 47.1 & 26.2 & 20.6 & 28.7 & 19.6 & 33.1 & 40.7\
+&  PaddleOCR-VL-1.5 (0.9B) [74] & 31.8 & 49.3 & 43.0 & 51.6 & 57.5 & 75.2 & 14.4 & 29.0 & 11.7 & 20.7 & 21.3 & 54.0 & – & – & – & – & 23.9 & 35.8\
+&  PaddleOCR-VL-1.6 (0.9B) [75] & <u>39.9</u> & 56.8 & <u>53.5</u> & 57.6 & 59.7 & 80.9 & 19.1 & 35.3 & 10.9 & <u>31.4</u> & **28.6** & **65.5** & – & – & – & – & 27.5 & 41.7\
 &  **HunyuanOCR-1.5** & **47.4** & **73.9** & **59.6** & **73.4** & <u>79.7</u> & **91.5** & <u>23.0</u> & **50.5** & **52.1** & **64.3** & & <u>61.7</u> & **67.8** & **64.2** & & & **48.9** & **64.1**\
 
-**ChartArena.** ChartArena \[7\] provides a fine-grained evaluation of structured chart parsing. While the HunyuanOCR series already had basic chart parsing ability, HunyuanOCR-1.5 further improves its parsing of chart text, legends, axes, visual element relations, and chart semantics. As shown in Table 8, HunyuanOCR-1.5 reaches a performance level comparable to 8B-scale models with only a 1B model, indicating strong capability in structured chart understanding and semantic recovery.
+**ChartArena.** ChartArena [7] provides a fine-grained evaluation of structured chart parsing. While the HunyuanOCR series already had basic chart parsing ability, HunyuanOCR-1.5 further improves its parsing of chart text, legends, axes, visual element relations, and chart semantics. As shown in Table 8, HunyuanOCR-1.5 reaches a performance level comparable to 8B-scale models with only a 1B model, indicating strong capability in structured chart understanding and semantic recovery.
 
 cll ccc \[-0.4mm\] **Model Type** & \[-0.4mm\] **Model** & \[-0.4mm\] **Size** & \[-0.4mm\] **Release Date** & **TableVerse-5K**\
 (lr)5-6 & & & & TEDS & TEDS-S\
 Specialized Table\
-Parsing Models & UniTable \[103\] & 125M & 2024.03 & 48.55 & 78.65\
-& TRivia-3B \[99\] & 3B & 2025.12 & **78.15** & **85.41**\
+Parsing Models & UniTable [103] & 125M & 2024.03 & 48.55 & 78.65\
+& TRivia-3B [99] & 3B & 2025.12 & **78.15** & **85.41**\
 \[-0.8em\] General\
-VLMs &  GPT-4o \[32\] & - & 2024.05 & 63.62 & 76.41\
-&  GPT-5 \[33\] & - & 2025.08 & 67.04 & 78.96\
-&  Qwen2.5-VL-72B-Ins. \[79\] & 72B & 2025.02 & 75.23 & 82.65\
-&  InternVL3.5-A28B \[48\] & 241B-A28B & 2025.08 & 76.08 & 84.96\
-&  Qwen3-VL-A22B-Ins. \[82\] & 235B-A22B & 2025.10 & 78.26 & 84.23\
-&  Seed1.8 (no-think) \[91\] & - & 2025.12 & **79.91** & 86.03\
-&  Kimi K2.5 (no-think) \[50\] & 1T & 2026.02 & 78.75 & <u>86.95</u>\
-&  Gemini 2.5 Pro \[36\] & - & 2025.03 & <u>79.46</u> & **87.13**\
+VLMs &  GPT-4o [32] & - & 2024.05 & 63.62 & 76.41\
+&  GPT-5 [33] & - & 2025.08 & 67.04 & 78.96\
+&  Qwen2.5-VL-72B-Ins. [79] & 72B & 2025.02 & 75.23 & 82.65\
+&  InternVL3.5-A28B [48] & 241B-A28B & 2025.08 & 76.08 & 84.96\
+&  Qwen3-VL-A22B-Ins. [82] & 235B-A22B & 2025.10 & 78.26 & 84.23\
+&  Seed1.8 (no-think) [91] & - & 2025.12 & **79.91** & 86.03\
+&  Kimi K2.5 (no-think) [50] & 1T & 2026.02 & 78.75 & <u>86.95</u>\
+&  Gemini 2.5 Pro [36] & - & 2025.03 & <u>79.46</u> & **87.13**\
 \[-1.0em\] Expert\
 OCR\
-Models &  MonkeyOCR-pro-1.2B \[65\] & 1.2B & 2025.07 & 67.98 & 72.91\
-&  MonkeyOCR-pro-3B \[65\] & 3B & 2025.07 & 72.26 & 77.04\
-&  DeepSeek-OCR \[18\] & 3B-A0.5B & 2025.10 & 68.70 & 76.84\
-&  POINTS-Reader \[71\] & 3B & 2025.08 & 72.03 & 81.13\
-&  FD-RL \[25\] & 4B & 2025.11 & 74.31 & 80.51\
-&  dots.ocr \[110\] & 3B & 2025.07 & 73.39 & 81.84\
-&  PaddleOCR-VL \[76\] & 0.9B & 2025.10 & 77.55 & 84.08\
-&  MinerU2.5 \[59\] & 1.2B & 2025.09 & 77.41 & 84.31\
-&  PaddleOCR-VL-1.6 \[75\] & 0.9B & 2026.06 & <u>78.85</u> & <u>85.41</u>\
+Models &  MonkeyOCR-pro-1.2B [65] & 1.2B & 2025.07 & 67.98 & 72.91\
+&  MonkeyOCR-pro-3B [65] & 3B & 2025.07 & 72.26 & 77.04\
+&  DeepSeek-OCR [18] & 3B-A0.5B & 2025.10 & 68.70 & 76.84\
+&  POINTS-Reader [71] & 3B & 2025.08 & 72.03 & 81.13\
+&  FD-RL [25] & 4B & 2025.11 & 74.31 & 80.51\
+&  dots.ocr [110] & 3B & 2025.07 & 73.39 & 81.84\
+&  PaddleOCR-VL [76] & 0.9B & 2025.10 & 77.55 & 84.08\
+&  MinerU2.5 [59] & 1.2B & 2025.09 & 77.41 & 84.31\
+&  PaddleOCR-VL-1.6 [75] & 0.9B & 2026.06 & <u>78.85</u> & <u>85.41</u>\
 &  **HunyuanOCR-1.5** & 1B & 2026.07 & **79.37** & **86.05**\
 
-**TableVerse-5K.** TableVerse-5K \[95\] evaluates table element parsing in complex table scenarios. Compared with table subsets in general document parsing benchmarks, this benchmark focuses more on table structure, cell content, row-column relations, and table reconstruction under complex layouts. As shown in Table 9, HunyuanOCR-1.5 achieves the best performance among expert OCR models on TableVerse-5K, showing that the model further enhances its capability in table structure parsing and complex table reconstruction.
+**TableVerse-5K.** TableVerse-5K [95] evaluates table element parsing in complex table scenarios. Compared with table subsets in general document parsing benchmarks, this benchmark focuses more on table structure, cell content, row-column relations, and table reconstruction under complex layouts. As shown in Table 9, HunyuanOCR-1.5 achieves the best performance among expert OCR models on TableVerse-5K, showing that the model further enhances its capability in table structure parsing and complex table reconstruction.
 
-**DUDE.** DUDE \[16\] evaluates document-level multi-image QA, where the model needs to retrieve information, aggregate evidence, and answer questions across multiple pages or images. This task goes beyond conventional single-image OCR and single-page document parsing, and is used here to examine whether an OCR-specialized VLM can extend toward document-level multi-image understanding. HunyuanOCR-1.5 achieves 54.64 on the DUDE validation set, which is close to the 56.41 result of the general multimodal model Qwen3.5-0.8B. This result indicates that, after multi-image data construction and training adaptation, HunyuanOCR-1.5 has acquired a certain degree of document-level multi-image QA capability and reaches a comparable level to a general-purpose VLM in this setting.
+**DUDE.** DUDE [16] evaluates document-level multi-image QA, where the model needs to retrieve information, aggregate evidence, and answer questions across multiple pages or images. This task goes beyond conventional single-image OCR and single-page document parsing, and is used here to examine whether an OCR-specialized VLM can extend toward document-level multi-image understanding. HunyuanOCR-1.5 achieves 54.64 on the DUDE validation set, which is close to the 56.41 result of the general multimodal model Qwen3.5-0.8B. This result indicates that, after multi-image data construction and training adaptation, HunyuanOCR-1.5 has acquired a certain degree of document-level multi-image QA capability and reaches a comparable level to a general-purpose VLM in this setting.
 
 cll ccccccc **Model\
 Type** & **Model** & **Size** & **Overall$\uparrow$** & Text$\uparrow$ & Formula$\uparrow$ & Table$\uparrow$ & Code$\uparrow$ & Catalog$\uparrow$ & Reading\
 Order$\uparrow$\
 \[-0.6mm\] General\
 Purpose\
-VLMs &  Qwen3-VL \[82\] & 2B & 83.56 & 92.02 & 65.45 & 65.21 & 92.38 & 93.76 & 92.53\
-&  Qwen2.5-VL \[79\] & 3B & 83.93 & 89.36 & 84.48 & 68.27 & 86.69 & 92.54 & 82.23\
-&  Gemini 3 \[38\] & - & 91.61 & **95.39** & 90.27 & 81.02 & 93.05 & **94.31** & 95.63\
+VLMs &  Qwen3-VL [82] & 2B & 83.56 & 92.02 & 65.45 & 65.21 & 92.38 & 93.76 & 92.53\
+&  Qwen2.5-VL [79] & 3B & 83.93 & 89.36 & 84.48 & 68.27 & 86.69 & 92.54 & 82.23\
+&  Gemini 3 [38] & - & 91.61 & **95.39** & 90.27 & 81.02 & 93.05 & **94.31** & 95.63\
 (lr)1-10 \[-2.0mm\] Expert\
 OCR\
-Models &  MinerU2.5 \[59\] & 1.2B & 48.85 & 27.12 & 73.29 & 33.83 & 72.41 & 21.61 & 64.81\
-&  DeepSeek-OCR 2 \[19\] & 3B-A0.5B & 82.91 & 85.27 & 75.67 & 61.63 & 92.26 & 88.26 & 94.36\
-&  dots.ocr \[110\] & 3B & 84.31 & 94.45 & 90.77 & 39.81 & 95.38 & 88.26 & **97.18**\
-&  Unlimited-OCR \[105\] & 3B-A0.5B & 84.90 & 86.75 & **92.22** & 50.89 & 97.45 & 85.95 & 96.17\
-&  GLM-OCR \[31\] & 0.9B & 85.75 & 87.31 & 89.29 & **82.48** & 95.83 & 67.12 & 92.48\
-&  PaddleOCR-VL \[76\] & 0.9B & 87.96 & 90.99 & 91.11 & 61.11 & 96.29 & 93.04 & 95.19\
-&  PaddleOCR-VL-1.6 \[75\] & 0.9B & 89.88 & 90.28 & 89.16 & 76.46 & 97.47 & 92.86 & 93.05\
+Models &  MinerU2.5 [59] & 1.2B & 48.85 & 27.12 & 73.29 & 33.83 & 72.41 & 21.61 & 64.81\
+&  DeepSeek-OCR 2 [19] & 3B-A0.5B & 82.91 & 85.27 & 75.67 & 61.63 & 92.26 & 88.26 & 94.36\
+&  dots.ocr [110] & 3B & 84.31 & 94.45 & 90.77 & 39.81 & 95.38 & 88.26 & **97.18**\
+&  Unlimited-OCR [105] & 3B-A0.5B & 84.90 & 86.75 & **92.22** & 50.89 & 97.45 & 85.95 & 96.17\
+&  GLM-OCR [31] & 0.9B & 85.75 & 87.31 & 89.29 & **82.48** & 95.83 & 67.12 & 92.48\
+&  PaddleOCR-VL [76] & 0.9B & 87.96 & 90.99 & 91.11 & 61.11 & 96.29 & 93.04 & 95.19\
+&  PaddleOCR-VL-1.6 [75] & 0.9B & 89.88 & 90.28 & 89.16 & 76.46 & 97.47 & 92.86 & 93.05\
 &  **HunyuanOCR-1.5** & 1B & **91.90** & 91.31 & 91.10 & 80.77 & **99.10** & 92.66 & 96.48\
 
-**MORE.** MORE \[55\] evaluates low-resource multilingual parsing across 149 languages, focusing on low-resource languages and long-tail writing systems. As shown in Table 10, HunyuanOCR-1.5 achieves SOTA performance among OCR expert models on MORE. This result demonstrates that the low-resource language data produced by Agentic Data Flow effectively improves multilingual perception, and further validates the value of systematic data construction for low-resource OCR capability expansion.
+**MORE.** MORE [55] evaluates low-resource multilingual parsing across 149 languages, focusing on low-resource languages and long-tail writing systems. As shown in Table 10, HunyuanOCR-1.5 achieves SOTA performance among OCR expert models on MORE. This result demonstrates that the low-resource language data produced by Agentic Data Flow effectively improves multilingual perception, and further validates the value of systematic data construction for low-resource OCR capability expansion.
 
 | **Model**                | **Size** | **Page-avg Recall$\uparrow$** |
 |:-------------------------|:---------|:-----------------------------:|
-|  dots.ocr \[110\]        | 3B       |             3.02              |
-|  GLM-OCR \[31\]          | 0.9B     |             5.75              |
-|  PaddleOCR-VL-1.6 \[75\] | 0.9B     |             5.95              |
-|  DeepSeek-OCR 2 \[19\]   | 3B-A0.5B |          <u>6.33</u>          |
-|  MinerU2.5-Pro \[60\]    | 1.2B     |          <u>6.33</u>          |
+|  dots.ocr [110]        | 3B       |             3.02              |
+|  GLM-OCR [31]          | 0.9B     |             5.75              |
+|  PaddleOCR-VL-1.6 [75] | 0.9B     |             5.95              |
+|  DeepSeek-OCR 2 [19]   | 3B-A0.5B |          <u>6.33</u>          |
+|  MinerU2.5-Pro [60]    | 1.2B     |          <u>6.33</u>          |
 |  **HunyuanOCR-1.5**      | 1B       |           **14.15**           |
 
 Table 11: **Results on CHAOS-Bench.** We report the page-average recall of perturbed seen-text words, measuring output faithfulness under conflicts between visual evidence and language priors.
@@ -534,46 +534,46 @@ cll cccccc **Model\
 Type** & **Model** & **Size** & **Overall$\uparrow$** & **Text<sup>Edit</sup>$\downarrow$** & **Formula<sup>CDM</sup>$\uparrow$** & **Table<sup>TEDS</sup>$\uparrow$** & **Table<sup>TEDS_S</sup>$\uparrow$** & **Order<sup>Edit</sup>$\downarrow$**\
 \[-1.8mm\] General\
 Purpose\
-VLMs &  InternVL3.5-241B \[48\] & 241B & 83.76 & 0.130 & 89.95 & 74.35 & 79.78 & 0.215\
-&  Kimi K2.5 \[50\] & 1T & 84.53 & 0.107 & 83.50 & 80.76 & 84.00 & 0.211\
-&  GPT-5.2 \[33\] & - & 86.59 & 0.114 & 88.21 & 82.95 & 87.93 & 0.193\
-&  Qwen3-VL-235B \[82\] & 235B-A22B & 89.78 & 0.063 & 92.55 & 83.07 & 86.75 & 0.166\
-&  Gemini 3 Flash \[38\] & - & 92.62 & 0.066 & 95.16 & 89.29 & 93.51 & 0.172\
-&  Gemini 3 Pro \[38\] & - & 92.91 & 0.064 & **95.99** & 89.15 & 92.96 & 0.165\
-&  Ovis2.6-30B-A3B \[70\] & 30B-A3B & 93.70 & **0.035** & 95.17 & 89.44 & 92.40 & 0.135\
+VLMs &  InternVL3.5-241B [48] & 241B & 83.76 & 0.130 & 89.95 & 74.35 & 79.78 & 0.215\
+&  Kimi K2.5 [50] & 1T & 84.53 & 0.107 & 83.50 & 80.76 & 84.00 & 0.211\
+&  GPT-5.2 [33] & - & 86.59 & 0.114 & 88.21 & 82.95 & 87.93 & 0.193\
+&  Qwen3-VL-235B [82] & 235B-A22B & 89.78 & 0.063 & 92.55 & 83.07 & 86.75 & 0.166\
+&  Gemini 3 Flash [38] & - & 92.62 & 0.066 & 95.16 & 89.29 & 93.51 & 0.172\
+&  Gemini 3 Pro [38] & - & 92.91 & 0.064 & **95.99** & 89.15 & 92.96 & 0.165\
+&  Ovis2.6-30B-A3B [70] & 30B-A3B & 93.70 & **0.035** & 95.17 & 89.44 & 92.40 & 0.135\
 (lr)1-9 \[-2.8mm\] End2End\
 Expert\
 OCR\
-Models &  Mistral OCR \[64\] & - & 85.66 & 0.097 & 89.91 & 76.78 & 80.93 & 0.171\
-&  olmOCR \[117\] & 7B & 85.74 & 0.139 & 88.10 & 83.00 & 87.17 & 0.216\
-&  OCRVerse \[68\] & 4B & 88.60 & 0.063 & 89.61 & 82.44 & 86.27 & 0.163\
-&  DeepSeek-OCR 2 \[19\] & 3B-A0.5B & 90.25 & 0.050 & 91.84 & 83.89 & 87.75 & 0.144\
-&  dots.ocr \[110\] & 3B & 90.77 & 0.048 & 89.95 & 87.18 & 90.58 & 0.138\
-&  HunyuanOCR \[41\] & 1B & 92.03 & 0.048 & 88.60 & <u>92.37</u> & <u>93.99</u> & 0.138\
-&  FireRed-OCR \[28\] & 2B & 93.26 & <u>0.037</u> & 95.44 & 88.04 & 91.06 & 0.131\
-&  ABot-OCR \[1\] & 2B & 93.30 & <u>0.037</u> & 94.86 & 88.69 & 91.87 & 0.137\
-&  Logics-Parsing-v2 \[51\] & 4B & 93.33 & 0.041 & 95.65 & 88.42 & 91.98 & 0.137\
-&  Qianfan-OCR \[78\] & 4.7B & 93.90 & 0.040 & 95.08 & 90.53 & 93.31 & 0.130\
-&  Unlimited-OCR \[105\] & 3B-A0.5B & <u>93.92</u> & 0.042 & <u>95.79</u> & 90.16 & 93.32 & **0.129**\
+Models &  Mistral OCR [64] & - & 85.66 & 0.097 & 89.91 & 76.78 & 80.93 & 0.171\
+&  olmOCR [117] & 7B & 85.74 & 0.139 & 88.10 & 83.00 & 87.17 & 0.216\
+&  OCRVerse [68] & 4B & 88.60 & 0.063 & 89.61 & 82.44 & 86.27 & 0.163\
+&  DeepSeek-OCR 2 [19] & 3B-A0.5B & 90.25 & 0.050 & 91.84 & 83.89 & 87.75 & 0.144\
+&  dots.ocr [110] & 3B & 90.77 & 0.048 & 89.95 & 87.18 & 90.58 & 0.138\
+&  HunyuanOCR [41] & 1B & 92.03 & 0.048 & 88.60 & <u>92.37</u> & <u>93.99</u> & 0.138\
+&  FireRed-OCR [28] & 2B & 93.26 & <u>0.037</u> & 95.44 & 88.04 & 91.06 & 0.131\
+&  ABot-OCR [1] & 2B & 93.30 & <u>0.037</u> & 94.86 & 88.69 & 91.87 & 0.137\
+&  Logics-Parsing-v2 [51] & 4B & 93.33 & 0.041 & 95.65 & 88.42 & 91.98 & 0.137\
+&  Qianfan-OCR [78] & 4.7B & 93.90 & 0.040 & 95.08 & 90.53 & 93.31 & 0.130\
+&  Unlimited-OCR [105] & 3B-A0.5B & <u>93.92</u> & 0.042 & <u>95.79</u> & 90.16 & 93.32 & **0.129**\
 &  **HunyuanOCR-1.5** & 1B & **94.74** & 0.039 & 94.50 & **93.67** & **94.71** & **0.129**\
 
 After evaluating boundary capabilities, we further analyze the performance of HunyuanOCR-1.5 on existing evaluation dimensions already covered by HunyuanOCR-1.0. This part focuses on whether HunyuanOCR-1.5 can further improve or stably maintain its core OCR abilities, including end-to-end document parsing, text spotting, text image translation, information extraction, video subtitle extraction, and general OCR-aware QA.
 
 llcccccccccc **Model Type** & **Model** & **Overall** & Art & Doc & Game & Hand & Ads & Receipt & Screen & Scene & Video\
 Traditional\
-Methods &  PaddleOCR \[73\] & 53.38 & 32.83 & 70.23 & 51.59 & 56.39 & 57.38 & 50.59 & 63.38 & 44.68 & 53.35\
-&  BaiduOCR \[5\] & 61.90 & 38.50 & <u>78.95</u> & 59.24 & 59.06 & 66.70 & <u>63.66</u> & 68.18 & 55.53 & 67.38\
+Methods &  PaddleOCR [73] & 53.38 & 32.83 & 70.23 & 51.59 & 56.39 & 57.38 & 50.59 & 63.38 & 44.68 & 53.35\
+&  BaiduOCR [5] & 61.90 & 38.50 & <u>78.95</u> & 59.24 & 59.06 & 66.70 & <u>63.66</u> & 68.18 & 55.53 & 67.38\
 \[-0.6mm\] General\
 Purpose\
-VLMs &  Gemini 2.5 Pro \[36\] & 23.44 & 21.79 & 35.16 & 10.02 & 38.49 & 29.89 & 20.80 & 17.59 & 18.33 & 18.90\
-&  Qwen3-VL-2B-Ins. \[82\] & 29.68 & 29.43 & 19.37 & 20.85 & 50.57 & 35.14 & 24.42 & 12.13 & 34.90 & 40.10\
-&  Qwen3-VL-235B-A22B-Ins. \[82\] & 53.62 & 46.15 & 43.78 & 48.00 & 68.90 & 64.01 & 47.53 & 45.91 & 54.56 & 63.79\
-&  Seed2.0 Pro \[92\] & 56.32 & 44.77 & 45.85 & 61.70 & 66.89 & 61.87 & 55.73 & 52.05 & 46.53 & 71.49\
-&  Gemini 3.1 Pro \[37\] & 59.53 & 46.83 & 54.89 & 62.62 & 63.37 & 63.96 & 54.53 & 64.29 & 55.30 & 70.02\
-&  Qwen3.5-A17B \[81\] & 59.76 & 44.92 & 52.56 & 58.16 & 71.54 & 67.42 & 55.98 & 62.58 & 56.11 & 68.56\
+VLMs &  Gemini 2.5 Pro [36] & 23.44 & 21.79 & 35.16 & 10.02 & 38.49 & 29.89 & 20.80 & 17.59 & 18.33 & 18.90\
+&  Qwen3-VL-2B-Ins. [82] & 29.68 & 29.43 & 19.37 & 20.85 & 50.57 & 35.14 & 24.42 & 12.13 & 34.90 & 40.10\
+&  Qwen3-VL-235B-A22B-Ins. [82] & 53.62 & 46.15 & 43.78 & 48.00 & 68.90 & 64.01 & 47.53 & 45.91 & 54.56 & 63.79\
+&  Seed2.0 Pro [92] & 56.32 & 44.77 & 45.85 & 61.70 & 66.89 & 61.87 & 55.73 & 52.05 & 46.53 & 71.49\
+&  Gemini 3.1 Pro [37] & 59.53 & 46.83 & 54.89 & 62.62 & 63.37 & 63.96 & 54.53 & 64.29 & 55.30 & 70.02\
+&  Qwen3.5-A17B [81] & 59.76 & 44.92 & 52.56 & 58.16 & 71.54 & 67.42 & 55.98 & 62.58 & 56.11 & 68.56\
 \[-0.1mm\] OCR\
-Models &  PaddleOCR-VL-1.6 \[75\] & 61.95 & 41.36 & 72.20 & 58.56 & 70.61 & 65.24 & 61.85 & 63.63 & 54.60 & 69.52\
-&  HunyuanOCR \[41\] & <u>70.92</u> & **56.76** & 73.63 & <u>73.54</u> & <u>77.10</u> & **75.34** & 63.51 & **76.58** & <u>64.56</u> & **77.31**\
+Models &  PaddleOCR-VL-1.6 [75] & 61.95 & 41.36 & 72.20 & 58.56 & 70.61 & 65.24 & 61.85 & 63.63 & 54.60 & 69.52\
+&  HunyuanOCR [41] & <u>70.92</u> & **56.76** & 73.63 & <u>73.54</u> & <u>77.10</u> & **75.34** & 63.51 & **76.58** & <u>64.56</u> & **77.31**\
 &  **HunyuanOCR-1.5** & **71.40** & <u>53.21</u> & **79.43** & **75.84** & **78.40** & <u>75.03</u> & **65.22** & <u>74.51</u> & **65.12** & <u>76.09</u>\
 
 **OmniDocBench.** For end-to-end document parsing, HunyuanOCR-1.5 achieves an Overall score of 94.74 on OmniDocBench v1.6, reaching the SOTA performance among end-to-end OCR expert models, as shown in Table 12. This result shows that HunyuanOCR-1.5 further improves full-page document parsing while preserving the lightweight end-to-end architecture, with strong performance on structured parsing dimensions such as text, tables, and reading order. It is worth noting that HunyuanOCR-series models tend to parse multi-line formulas in a unified manner, using begin/end-style LaTeX syntax to represent the complete formula. However, the current OmniDocBench matching protocol splits independent multi-line formulas into single-line units before matching. This GT matching strategy is not fully aligned with complete multi-line formula outputs from end-to-end models, and may underestimate their actual formula parsing capability. This observation suggests that the evaluation protocol for long and multi-line formulas still has room for further refinement.
@@ -585,13 +585,13 @@ Models &  PaddleOCR-VL-1.6 \[75\] & 61.95 & 41.36 & 72.20 & 58.56 & 70.61 & 6
 lcccc \[-0.6mm\] **Model** & **IE** & \[-0.6mm\] **Video Subtitles\
 Extraction** & **OCRBench**\
 (lr)2-3 (lr)5-5 & Cards & Receipts & & Acc.\
- DeepSeek-OCR \[18\] & 10.04 & 40.54 & 5.41 & 430\
- PP-ChatOCR \[72\] & 57.02 & 50.26 & 3.10 & -\
- Qwen3-VL-2B-Instruct \[82\] & 67.62 & 64.62 & 3.75 & 858\
- Seed-1.6-Vision \[90\] & 70.12 & 67.50 & 60.45 & <u>881</u>\
- Qwen3-VL-235B-A22B-Instruct \[82\] & 75.59 & 78.40 & 50.74 & **920**\
- Gemini 2.5 Pro \[36\] & 80.59 & 80.66 & 53.65 & 872\
- HunyuanOCR \[41\] & <u>92.29</u> & <u>92.53</u> & <u>92.87</u> & 860\
+ DeepSeek-OCR [18] & 10.04 & 40.54 & 5.41 & 430\
+ PP-ChatOCR [72] & 57.02 & 50.26 & 3.10 & -\
+ Qwen3-VL-2B-Instruct [82] & 67.62 & 64.62 & 3.75 & 858\
+ Seed-1.6-Vision [90] & 70.12 & 67.50 & 60.45 & <u>881</u>\
+ Qwen3-VL-235B-A22B-Instruct [82] & 75.59 & 78.40 & 50.74 & **920**\
+ Gemini 2.5 Pro [36] & 80.59 & 80.66 & 53.65 & 872\
+ HunyuanOCR [41] & <u>92.29</u> & <u>92.53</u> & <u>92.87</u> & 860\
  **HunyuanOCR-1.5** & **92.40** & **92.55** & **93.07** & 861\
 
 **IE, Video Subtitle Extraction, and OCRBench.** For information extraction, video subtitle extraction, and OCRBench, HunyuanOCR-1.5 largely maintains the capabilities established by HunyuanOCR-1.0, as shown in Table 15. Information extraction and video subtitle extraction correspond to practical OCR applications such as structured field extraction and subtitle recognition from video frames, while OCRBench monitors general OCR-aware QA ability. These results indicate that HunyuanOCR-1.5 expands its boundary capabilities without sacrificing its existing core OCR abilities.
@@ -871,11 +871,11 @@ This material provides supplementary details to the main paper, organized as fol
 
 # A Detailed Model Architecture
 
-**Native-resolution visual encoder.** The visual encoder is based on Hunyuan-ViT, a native-resolution Vision Transformer \[106, 66\]. It preserves the original aspect ratio of input images and encodes visual patches under their native spatial layout, which is important for OCR inputs with diverse shapes such as long receipts, dense documents, tables, charts, and scene-text images.
+**Native-resolution visual encoder.** The visual encoder is based on Hunyuan-ViT, a native-resolution Vision Transformer [106, 66]. It preserves the original aspect ratio of input images and encodes visual patches under their native spatial layout, which is important for OCR inputs with diverse shapes such as long receipts, dense documents, tables, charts, and scene-text images.
 
 **Adaptive MLP connector.** The adaptive MLP connector bridges the visual encoder and the language model. It performs learnable pooling and projection over high-resolution visual features, compressing dense visual patches into compact visual tokens while preserving key text-dense and layout-sensitive regions.
 
-**Lightweight language model.** The language component is a lightweight Hunyuan-0.5B \[113\] with a dense Transformer architecture \[4\]. It takes visual tokens and instruction tokens as input and autoregressively generates OCR outputs. XD-RoPE \[80, 41, 86\] is used to model text, height, width, and time dimensions, enabling unified reasoning over text sequences, document layouts, and multi-image or temporal inputs.
+**Lightweight language model.** The language component is a lightweight Hunyuan-0.5B [113] with a dense Transformer architecture [4]. It takes visual tokens and instruction tokens as input and autoregressively generates OCR outputs. XD-RoPE [80, 41, 86] is used to model text, height, width, and time dimensions, enabling unified reasoning over text sequences, document layouts, and multi-image or temporal inputs.
 
 Overall, HunyuanOCR-1.5 keeps a fully end-to-end formulation. Given images and instructions, it directly generates task-specific outputs such as recognized text, spotting results, Markdown documents, HTML tables, LaTeX formulas, chart descriptions, and document-grounded answers.
 
@@ -883,7 +883,7 @@ Overall, HunyuanOCR-1.5 keeps a fully end-to-end formulation. Given images and i
 
 Table 16 summarizes the recommended instruction prompts for each task supported by HunyuanOCR-1.5, along with their English explanations for reference. We recommend using the Chinese instruction prompts directly to ensure the stability and reproducibility of benchmarking results.
 
-Specifically, HunyuanOCR-1.5 newly supports Spotting outputs in the JSON format. For the ancient-text recognition benchmark Chronicles-OCR \[12\], we adopt the *Parsing v* prompt; for the chart deplotting benchmark ChartArena \[7\], we adopt the *Parsing iii* prompt. For OmniDocBench \[69\], we adopt the *Parsing iv* prompt, and for DoTA \[15\], we adopt the *Translation i* prompt.
+Specifically, HunyuanOCR-1.5 newly supports Spotting outputs in the JSON format. For the ancient-text recognition benchmark Chronicles-OCR [12], we adopt the *Parsing v* prompt; for the chart deplotting benchmark ChartArena [7], we adopt the *Parsing iii* prompt. For OmniDocBench [69], we adopt the *Parsing iv* prompt, and for DoTA [15], we adopt the *Translation i* prompt.
 
 C1.6cm C0.3cm L5.75cm L5.75cm **Task** & **\#** & **Instruction Prompt** & **Explanation**\
 **Spotting** & *i* & 检测并识别图片中的文字，将文本坐标格式化输出。 & Detect and recognize text in the image, and output the text coordinates in a formatted manner.\
@@ -916,9 +916,9 @@ As illustrated in Fig. 5, each edited page is saved as a perturbed image, toget
 
 ## D.1 RL Setup
 
-The detailed training setup for RL is listed in Table 17. We adopt a constant learning rate schedule with the Adam \[2\] optimizer, a large global batch size, and long-context settings. For rollout generation, we use a temperature of $1.0$ with full-vocabulary sampling (i.e., top-$p = 1.0$ and top-$k = -1$), and sample $n = 16$ responses per prompt to obtain a diverse set of candidates for advantage calculation and policy updates. All RL experiments are performed on a cluster of GPUs with TFLOPS of BF16 compute equivalent to about 30 A100 GPUs, utilizing PyTorch 2.10.0 \[77\] and CUDA 12.9.
+The detailed training setup for RL is listed in Table 17. We adopt a constant learning rate schedule with the Adam [2] optimizer, a large global batch size, and long-context settings. For rollout generation, we use a temperature of $1.0$ with full-vocabulary sampling (i.e., top-$p = 1.0$ and top-$k = -1$), and sample $n = 16$ responses per prompt to obtain a diverse set of candidates for advantage calculation and policy updates. All RL experiments are performed on a cluster of GPUs with TFLOPS of BF16 compute equivalent to about 30 A100 GPUs, utilizing PyTorch 2.10.0 [77] and CUDA 12.9.
 
-Compared with HunyuanOCR, HunyuanOCR-1.5 differs substantially in its RL configuration. First, we adopt a **vLLM** \[118\] inference backend together with an **FSDP** \[26\] training backend, in preparation for open-sourcing the training pipeline. Beyond infrastructure, we place particular emphasis on both the *effectiveness* and the *stability* of RL training. For *effectiveness*, we use a larger rollout size ($n=16$) to sample a more diverse set of candidate responses, adopt a larger learning rate ($4\times10^{-6}$) for more aggressive optimization, and enlarge the input context length to support higher-resolution images and a broader range of tasks. For *stability*, we observe that even for a 1B-parameter model, the train–inference mismatch phenomenon \[84, 87\] is non-negligible and has a noticeable impact on the final performance, and thus deserves careful treatment. To this end, we switch the RL algorithm to **IcePop** \[42\], incorporate a KL loss term, and enlarge the training batch size to stabilize policy updates. In addition, we replace top-$k$ sampling in HunyuanOCR \[41\] with **full-vocabulary rollout sampling**, so as to remove the distributional discrepancy between the training and inference backends induced by truncated sampling \[20\]. More detailed design considerations and empirical analyses of the RL configuration are provided in Sec. D.3.
+Compared with HunyuanOCR, HunyuanOCR-1.5 differs substantially in its RL configuration. First, we adopt a **vLLM** [118] inference backend together with an **FSDP** [26] training backend, in preparation for open-sourcing the training pipeline. Beyond infrastructure, we place particular emphasis on both the *effectiveness* and the *stability* of RL training. For *effectiveness*, we use a larger rollout size ($n=16$) to sample a more diverse set of candidate responses, adopt a larger learning rate ($4\times10^{-6}$) for more aggressive optimization, and enlarge the input context length to support higher-resolution images and a broader range of tasks. For *stability*, we observe that even for a 1B-parameter model, the train–inference mismatch phenomenon [84, 87] is non-negligible and has a noticeable impact on the final performance, and thus deserves careful treatment. To this end, we switch the RL algorithm to **IcePop** [42], incorporate a KL loss term, and enlarge the training batch size to stabilize policy updates. In addition, we replace top-$k$ sampling in HunyuanOCR [41] with **full-vocabulary rollout sampling**, so as to remove the distributional discrepancy between the training and inference backends induced by truncated sampling [20]. More detailed design considerations and empirical analyses of the RL configuration are provided in Sec. D.3.
 
 |   **Group**    | **Setting**              | **Value**        |
 |:--------------:|:-------------------------|:-----------------|
@@ -1051,7 +1051,7 @@ In this subsection, we discuss the training dynamics observed during the early-s
 
 Table 18: **Configuration of the exploratory RL experiments.** Each row lists the change relative to the previous experiment; unlisted settings are inherited.
 
-We start from the RL training configuration of HunyuanOCR \[41\] and design Exp A, shown as the red curves in Fig. 6. For the HunyuanOCR-1.5 SFT model, both `kl_loss` and `rewards/mean` stay almost flat throughout training, indicating that the model barely improves under this configuration. To understand this behavior, we further compare the model weights before and after training in terms of their change ratio and similarity, and find that the weights change only marginally. This suggests that the model is effectively stuck, which motivates us to study the effect of a larger learning rate.
+We start from the RL training configuration of HunyuanOCR [41] and design Exp A, shown as the red curves in Fig. 6. For the HunyuanOCR-1.5 SFT model, both `kl_loss` and `rewards/mean` stay almost flat throughout training, indicating that the model barely improves under this configuration. To understand this behavior, we further compare the model weights before and after training in terms of their change ratio and similarity, and find that the weights change only marginally. This suggests that the model is effectively stuck, which motivates us to study the effect of a larger learning rate.
 
 We then design Exp B, raising the learning rate to $1\times10^{-5}$ while keeping other settings unchanged. As shown by the blue curves, `rewards/mean` is consistently higher than in Exp A, indicating more effective optimization. However, `kl_loss` grows substantially, and the train–inference mismatch metric `probs_diff/mean` rises, indicating that training stability degrades. This instability is itself a problem that needs to be addressed.
 

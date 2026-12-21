@@ -2,13 +2,16 @@
 
 [首页](../README_CN.md) · [文档类型](../README_CN.md#按类型找报告) · [英文版](technical-reports.md)
 
-已收录 **405 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **407 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 厂商 | 报告 | 状态 | 官方来源 |
 | --- | --- | --- | --- | --- |
+| 2026-12-16 | [Physical Intelligence](../pdfs/physical_intelligence/README_CN.md) | π1: Action-native pre-training for long-horizon reasoning and dexterous control | 下载失败 | [来源](https://www.pi.website/blog/pi1) |
+| 2026-12-11 | [UBTech / Thinker](../pdfs/ubtech/README_CN.md) | [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) | 已归档 | [来源](https://arxiv.org/abs/2612.18668) |
 | 2026-12-11 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | [Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model](https://arxiv.org/abs/2612.18943) | 已归档 | [来源](https://arxiv.org/abs/2612.18943) |
 | 2026-12-09 | [Meta](../pdfs/meta/README_CN.md) | [Universal Brain Model: A unified architecture to scale with human brain activity](https://github.com/facebookresearch/universal-brain) | 已归档 | [来源](https://github.com/facebookresearch/universal-brain) |
 | 2026-12-09 | [Skild AI](../pdfs/skild/README_CN.md) | Self-Improvement in the Physical World | 暂无独立 PDF | [来源](https://skild.ai/blogs/self-improvement-physical-world) |
+| 2026-12-09 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | [Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation](https://arxiv.org/abs/2612.15631) | 已归档 | [来源](https://arxiv.org/abs/2612.15631) |
 | 2026-12-08 | [OpenAI](../pdfs/openai/README_CN.md) | [textGrain: Entropy-Calibrated Watermarking for Language Model Text (with 'Our approach to EU text provenance rules')](https://openai.com/index/eu-text-provenance/) | 已归档 | [来源](https://openai.com/index/eu-text-provenance/) |
 | 2026-12-08 | [MiniMax](../pdfs/minimax/README_CN.md) | [MiniMax Code: Harness Engineering for Agent Efficiency](https://arxiv.org/abs/2612.13801) | 已归档 | [来源](https://arxiv.org/abs/2612.13801) |
 | 2026-12-08 | [Tencent / Hunyuan](../pdfs/tencent/README_CN.md) | [Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations](https://arxiv.org/abs/2612.13810) | 已归档 | [来源](https://arxiv.org/abs/2612.13810) |

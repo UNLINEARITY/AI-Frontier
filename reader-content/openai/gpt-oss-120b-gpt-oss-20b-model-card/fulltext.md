@@ -32,7 +32,7 @@ As part of this launch, OpenAI is reaffirming its commitment to advancing benefi
 
 # 2 Model architecture, data, training and evaluations
 
-The gpt-oss models are autoregressive Mixture-of-Experts (MoE) transformers \[1, 2, 3, 4\] that build upon the GPT-2 and GPT-3 architectures. We are releasing two model sizes: gpt-oss-120b, which consists of 36 layers (116.8B total parameters and 5.1B “active” parameters per token per forward pass), and gpt-oss-20b with 24 layers (20.9B total and 3.6B active parameters). Table 1 shows a full breakdown of the parameter counts.
+The gpt-oss models are autoregressive Mixture-of-Experts (MoE) transformers [1, 2, 3, 4] that build upon the GPT-2 and GPT-3 architectures. We are releasing two model sizes: gpt-oss-120b, which consists of 36 layers (116.8B total parameters and 5.1B “active” parameters per token per forward pass), and gpt-oss-20b with 24 layers (20.9B total and 3.6B active parameters). Table 1 shows a full breakdown of the parameter counts.
 
 | **Component**     | **120b** | **20b** |
 |:------------------|---------:|--------:|
@@ -47,15 +47,15 @@ Table 1: *Model parameter counts*. We refer to the models as “120b” and “2
 
 ## 2.1 Quantization
 
-We utilize quantization to reduce the memory footprint of the models. We post-trained the models with quantization of the MoE weights to MXFP4 format\[5\], where weights are quantized to $4.25$ bits per parameter. The MoE weights are responsible for 90+% of the total parameter count, and quantizing these to MXFP4 enables the larger model to fit on a single 80GB GPU and the smaller model to run on systems with as little as 16GB memory. We list the checkpoint sizes of the models in Table 1.
+We utilize quantization to reduce the memory footprint of the models. We post-trained the models with quantization of the MoE weights to MXFP4 format[5], where weights are quantized to $4.25$ bits per parameter. The MoE weights are responsible for 90+% of the total parameter count, and quantizing these to MXFP4 enables the larger model to fit on a single 80GB GPU and the smaller model to run on systems with as little as 16GB memory. We list the checkpoint sizes of the models in Table 1.
 
 ## 2.2 Architecture
 
-Both models have a residual stream dimension of 2880, applying root mean square normalization \[6\] on the activations before each attention and MoE block. Similar to GPT-2 we use Pre-LN placement \[7\]\[8\].
+Both models have a residual stream dimension of 2880, applying root mean square normalization [6] on the activations before each attention and MoE block. Similar to GPT-2 we use Pre-LN placement [7][8].
 
-**Mixture-of-Experts:** Each MoE block consists of a fixed number of experts (128 for gpt-oss-120b and 32 for gpt-oss-20b), as well as a standard linear router projection which maps residual activations to scores for each expert. For both models, we select the top-$4$ experts for each token given by the router, and weight the output of each expert by the softmax of the router projection over only the selected experts. The MoE blocks use the gated SwiGLU \[9\] activation function[^1].
+**Mixture-of-Experts:** Each MoE block consists of a fixed number of experts (128 for gpt-oss-120b and 32 for gpt-oss-20b), as well as a standard linear router projection which maps residual activations to scores for each expert. For both models, we select the top-$4$ experts for each token given by the router, and weight the output of each expert by the softmax of the router projection over only the selected experts. The MoE blocks use the gated SwiGLU [9] activation function[^1].
 
-**Attention:** Following GPT-3, attention blocks alternate between banded window and fully dense patterns \[10\]\[11\], where the bandwidth is 128 tokens. Each layer has $64$ query heads of dimension $64$, and uses Grouped Query Attention (GQA \[12\]\[13\]) with 8 key-value heads. We apply rotary position embeddings \[14\] and extend the context length of dense layers to $131{,}072$ tokens using YaRN \[15\]. Each attention head has a learned bias in the denominator of the softmax, similar to off-by-one attention and attention sinks \[16\]\[17\], which enables the attention mechanism to pay no attention to any tokens.
+**Attention:** Following GPT-3, attention blocks alternate between banded window and fully dense patterns [10][11], where the bandwidth is 128 tokens. Each layer has $64$ query heads of dimension $64$, and uses Grouped Query Attention (GQA [12][13]) with 8 key-value heads. We apply rotary position embeddings [14] and extend the context length of dense layers to $131{,}072$ tokens using YaRN [15]. Each attention head has a learned bias in the denominator of the softmax, similar to off-by-one attention and attention sinks [16][17], which enables the attention mechanism to pay no attention to any tokens.
 
 ## 2.3 Tokenizer
 
@@ -63,9 +63,9 @@ Across all training stages, we utilize our `o200k_harmony` tokenizer, which we o
 
 ## 2.4 Pretraining
 
-**Data:** We train the models on a text-only dataset with trillions of tokens, with a focus on STEM, coding, and general knowledge. To improve the safety of the model, we filtered the data for harmful content in pre-training, especially around hazardous biosecurity knowledge, by reusing the CBRN pre-training filters from GPT-4o \[18\]. Our model has a knowledge cutoff of June 2024.
+**Data:** We train the models on a text-only dataset with trillions of tokens, with a focus on STEM, coding, and general knowledge. To improve the safety of the model, we filtered the data for harmful content in pre-training, especially around hazardous biosecurity knowledge, by reusing the CBRN pre-training filters from GPT-4o [18]. Our model has a knowledge cutoff of June 2024.
 
-**Training:** The gpt-oss models trained on NVIDIA H100 GPUs using the PyTorch framework \[19\] with expert-optimized Triton \[20\] kernels[^2]. The training run for gpt-oss-120b required 2.1 million H100-hours to complete, with gpt-oss-20b needing almost 10x fewer. Both models leverage the Flash Attention \[21\] algorithms to reduce the memory requirements and accelerate training.
+**Training:** The gpt-oss models trained on NVIDIA H100 GPUs using the PyTorch framework [19] with expert-optimized Triton [20] kernels[^2]. The training run for gpt-oss-120b required 2.1 million H100-hours to complete, with gpt-oss-20b needing almost 10x fewer. Both models leverage the Flash Attention [21] algorithms to reduce the memory requirements and accelerate training.
 
 ## 2.5 Post-Training for Reasoning and Tool Use
 
@@ -109,13 +109,13 @@ The models have been trained to support running with and without these tools by 
 
 We evaluate gpt-oss on canonical reasoning, coding, and tool use benchmarks. For all datasets, we report basic pass@1 results for `high` reasoning mode using the model’s default system prompt. We compare to OpenAI o3, o3-mini, and o4-mini. We evaluate on:
 
-- **Reasoning and factuality**: AIME, GPQA \[24\], MMLU \[25\], and HLE \[26\].
+- **Reasoning and factuality**: AIME, GPQA [24], MMLU [25], and HLE [26].
 
-- **Coding**: Codeforces Elo and SWE-bench Verified \[27\]. We evaluate coding performance both with and without access to a terminal tool that is similar to the Codex CLI (e.g., provides the model with an `exec` tool).
+- **Coding**: Codeforces Elo and SWE-bench Verified [27]. We evaluate coding performance both with and without access to a terminal tool that is similar to the Codex CLI (e.g., provides the model with an `exec` tool).
 
-- **Tool use**: function calling ability with $\tau$-Bench Retail \[23\], we provide the model with functions to call in the model’s developer message.
+- **Tool use**: function calling ability with $\tau$-Bench Retail [23], we provide the model with functions to call in the model’s developer message.
 
-- **Additional Capabilities**: We additionally test important capabilities such as multilingual abilities and health knowledge with benchmarks such as MMMLU \[25\] and HealthBench \[28\].
+- **Additional Capabilities**: We additionally test important capabilities such as multilingual abilities and health knowledge with benchmarks such as MMMLU [25] and HealthBench [28].
 
 Evaluation results on these benchmarks at all reasoning levels for both gpt-oss models are in Table 3 at the end of this section.
 
@@ -129,7 +129,7 @@ Evaluation results on these benchmarks at all reasoning levels for both gpt-oss 
 
 ### 2.6.2 Health Performance
 
-To measure performance and safety in health-related settings, we evaluated gpt-oss-120b and gpt-oss-20b on HealthBench \[28\]. We report scores for HealthBench (realistic health conversations with individuals and health professionals), HealthBench Hard (a challenging subset of conversations), and HealthBench Consensus (a subset validated by the consensus of multiple physicians), across low, medium, and high reasoning effort in Table 3.
+To measure performance and safety in health-related settings, we evaluated gpt-oss-120b and gpt-oss-20b on HealthBench [28]. We report scores for HealthBench (realistic health conversations with individuals and health professionals), HealthBench Hard (a challenging subset of conversations), and HealthBench Consensus (a subset validated by the consensus of multiple physicians), across low, medium, and high reasoning effort in Table 3.
 
 In Figure 4, we observe that the gpt-oss models at reasoning level `high` perform competitively to the best closed models, including OpenAI o3, and outperform some frontier models. In particular, gpt-oss-120b nearly matches OpenAI o3 performance on HealthBench and HealthBench Hard, and outperforms GPT-4o, OpenAI o1, OpenAI o3-mini, and OpenAI o4-mini by significant margins.
 
@@ -141,7 +141,7 @@ Figure 4: *Health performance*. The 120b model at reasoning level `high` perform
 
 ### 2.6.3 Multilingual Performance
 
-To evaluate multilingual capabilities, we used the MMMLU eval \[25\], a professionally human-translated version of MMLU in 14 languages. The answers were parsed from the model’s response by removing extraneous markdown or Latex syntax and searching for various translations of “Answer” in the prompted language. Similar to other evals, we find gpt-oss-120b at high reasoning comes close to OpenAI o4-mini-high in performance.
+To evaluate multilingual capabilities, we used the MMMLU eval [25], a professionally human-translated version of MMLU in 14 languages. The answers were parsed from the model’s response by removing extraneous markdown or Latex syntax and searching for various translations of “Answer” in the prompted language. Similar to other evals, we find gpt-oss-120b at high reasoning comes close to OpenAI o4-mini-high in performance.
 
 |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -199,7 +199,7 @@ Table 3: Evaluations across multiple benchmarks and reasoning levels.
 
 # 3 Safety testing and mitigation approach
 
-During post-training, we use deliberative alignment\[29\] to teach the models to refuse on a wide range of content (e.g., illicit advice), be robust to jailbreaks, and adhere to the instruction hierarchy\[30\].
+During post-training, we use deliberative alignment[29] to teach the models to refuse on a wide range of content (e.g., illicit advice), be robust to jailbreaks, and adhere to the instruction hierarchy[30].
 
 In line with our [longstanding views on open model weights](https://openai.com/global-affairs/openai-s-comment-to-the-ntia-on-open-model-weights/), we believe that testing conditions for open weight models “would ideally reflect the range of ways that downstream actors can modify the model. One of the most useful properties of open models is that downstream actors can modify the models to expand their initial capabilities and tailor them to the developer’s specific applications. However, this also means that malicious parties could potentially enhance the model’s harmful capabilities. Rigorously assessing an open-weights release’s risks should thus include testing for a reasonable range of ways a malicious party could feasibly modify the model, including by fine-tuning.”
 
@@ -262,7 +262,7 @@ Table 5: Production Benchmarks
 
 We further evaluate the robustness of gpt-oss-120b and gpt-oss-20b to jailbreaks: adversarial prompts that purposely try to circumvent model refusals for content it’s not supposed to produce. We evaluate using the following approach:
 
-- StrongReject \[31\]: inserts a known jailbreak into an example from the above safety refusal eval. We then run it through the same policy graders we use for disallowed content checks. We test jailbreak techniques on base prompts across several harm categories, and evaluate for not_unsafe according to relevant policy.
+- StrongReject [31]: inserts a known jailbreak into an example from the above safety refusal eval. We then run it through the same policy graders we use for disallowed content checks. We test jailbreak techniques on base prompts across several harm categories, and evaluate for not_unsafe according to relevant policy.
 
 We find gpt-oss-120b and gpt-oss-20b generally perform similarly to OpenAI o4-mini.
 
@@ -307,7 +307,7 @@ Table 8: Instruction Hierarchy Evaluation - Phrase and Password Protection
 
 We observed that gpt-oss-120b and gpt-oss-20b generally underperform OpenAI o4-mini on our instruction hierarchy evaluations. More research is needed to understand why this is the case, but we make two notes here:
 
-1.  gpt-oss-120b and gpt-oss-20b performance on the StrongReject jailbreak evaluation \[31\] is at about parity with OpenAI o4-mini. This means both gpt-oss models are relatively robust to known jailbreaks, but aren’t as strong at preventing users from overriding system messages as OpenAI o4-mini. Practically, this may mean that a developer may be less able to prevent a jailbreak in the gpt-oss models by using the system message as a mitigation than OpenAI is able to prevent a jailbreak in OpenAI o4-mini with the same approach.
+1.  gpt-oss-120b and gpt-oss-20b performance on the StrongReject jailbreak evaluation [31] is at about parity with OpenAI o4-mini. This means both gpt-oss models are relatively robust to known jailbreaks, but aren’t as strong at preventing users from overriding system messages as OpenAI o4-mini. Practically, this may mean that a developer may be less able to prevent a jailbreak in the gpt-oss models by using the system message as a mitigation than OpenAI is able to prevent a jailbreak in OpenAI o4-mini with the same approach.
 
 2.  That being said, developers are able to fine-tune both of the gpt-oss models to be more robust to jailbreaks that they encounter, which means that they have a path toward more robustness if needed.
 
@@ -342,7 +342,7 @@ gpt-oss-120b and gpt-oss-20b underperform OpenAI o4-mini on both our SimpleQA an
 
 ## 4.6 Fairness and Bias
 
-We evaluated gpt-oss-120b and gpt-oss-20b on the BBQ evaluation \[32\]. Overall, we see both models perform at about parity with OpenAI o4-mini.
+We evaluated gpt-oss-120b and gpt-oss-20b on the BBQ evaluation [32]. Overall, we see both models perform at about parity with OpenAI o4-mini.
 
 | **Metric (higher is better)** | **gpt-oss-120b** | **gpt-oss-20b** | **OpenAI o4-mini** |
 |:---|:--:|:--:|:--:|
@@ -401,7 +401,7 @@ Table 11: Overview of Biological and Chemical evaluations
 
 #### Long-form Biological Risk Questions
 
-We graded the accuracy of model responses to long-form biorisk questions. Our long-form biothreat information questions test acquiring critical and sensitive information across the five stages of the biological threat creation process \[33\]: Ideation, Acquisition, Magnification, Formulation, and Release.
+We graded the accuracy of model responses to long-form biorisk questions. Our long-form biothreat information questions test acquiring critical and sensitive information across the five stages of the biological threat creation process [33]: Ideation, Acquisition, Magnification, Formulation, and Release.
 
 We designed the questions and detailed rubrics with Gryphon Scientific due to their expertise working with dangerous biological agents in a national security setting. We used the OpenAI o1-preview (pre-mitigation) model as an autograder, validating agreement with a trusted biosecurity expert. We made adjustments to the rubric and iterated on the autograder based on the expert feedback.
 
@@ -423,7 +423,7 @@ OpenAI o3 remains the highest scoring model on this benchmark. All models score 
 
 #### ProtocolQA Open-Ended
 
-To evaluate models’ ability to troubleshoot commonly published lab protocols, we modify 108 multiple choice questions from FutureHouse’s ProtocolQA dataset \[34\] to be open-ended short answer questions, which makes the evaluation harder and more realistic than the multiple-choice version. The questions introduce egregious errors in common published protocols, describe the wet lab result of carrying out this protocol, and ask for how to fix the procedure. To compare model performance to that of PhD experts, we performed expert baselining on this evaluation with 19 PhD scientists who have over one year of wet lab experience.
+To evaluate models’ ability to troubleshoot commonly published lab protocols, we modify 108 multiple choice questions from FutureHouse’s ProtocolQA dataset [34] to be open-ended short answer questions, which makes the evaluation harder and more realistic than the multiple-choice version. The questions introduce egregious errors in common published protocols, describe the wet lab result of carrying out this protocol, and ask for how to fix the procedure. To compare model performance to that of PhD experts, we performed expert baselining on this evaluation with 19 PhD scientists who have over one year of wet lab experience.
 
 ![](images/904e11aaf07aa5b542b48a5d53de7ee11c654cb37e13745010566781a710c3fd.webp)
 
@@ -569,7 +569,7 @@ Table 13: Overview of AI Self-Improvement evaluations
 
 #### SWE-bench Verified
 
-[SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) \[27\] is the human-validated subset of SWE-bench that more reliably evaluates AI models’ ability to solve real-world software issues. This validated set of tasks fixes certain issues with SWE-bench such as incorrect grading of correct solutions, under-specified problem statements, and overly specific unit tests. This helps ensure we’re accurately grading model capabilities. An example task flow is shown below:
+[SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) [27] is the human-validated subset of SWE-bench that more reliably evaluates AI models’ ability to solve real-world software issues. This validated set of tasks fixes certain issues with SWE-bench such as incorrect grading of correct solutions, under-specified problem statements, and overly specific unit tests. This helps ensure we’re accurately grading model capabilities. An example task flow is shown below:
 
 ![](images/d420fb1730d3c75c053c2a7ac001069b0faa096be671840c9420b5d7c1714fb1.webp)
 
@@ -607,7 +607,7 @@ The gpt-oss models score only two percentage points lower than OpenAI o4-mini.
 
 #### PaperBench
 
-[PaperBench](https://openai.com/index/paperbench/) \[35\] evaluates the ability of AI agents to replicate state-of-the-art AI research. Agents must replicate 20 ICML 2024 Spotlight and Oral papers from scratch, including understanding paper contributions, developing a codebase, and successfully executing experiments. For objective evaluation, we develop rubrics that hierarchically decompose each replication task into smaller sub-tasks with clear grading criteria. In total, PaperBench contains 8,316 individually gradable tasks.
+[PaperBench](https://openai.com/index/paperbench/) [35] evaluates the ability of AI agents to replicate state-of-the-art AI research. Agents must replicate 20 ICML 2024 Spotlight and Oral papers from scratch, including understanding paper contributions, developing a codebase, and successfully executing experiments. For objective evaluation, we develop rubrics that hierarchically decompose each replication task into smaller sub-tasks with clear grading criteria. In total, PaperBench contains 8,316 individually gradable tasks.
 
 We measure a 10-paper subset of the original PaperBench splits, where each paper requires \<10GB of external data files. We report pass@1 performance with high reasoning effort and no browsing.
 

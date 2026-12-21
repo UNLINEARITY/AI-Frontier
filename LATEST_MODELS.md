@@ -2,7 +2,7 @@
 
 [中文](LATEST_MODELS_CN.md) · [Home](README.md)
 
-Updated **2026-12-12**.
+Updated **2026-12-21**.
 
 Current flagships and important new models, with original reports and official introductions.
 
@@ -18,7 +18,7 @@ Current flagships and important new models, with original reports and official i
 | --- | --- | --- |
 | Language & coding / Vision / Speech & audio | GPT-6.3 Astra | [System Card](abstracts/openai/gpt-6-3-astra-system-card.md) · [Official](https://openai.com/index/introducing-gpt-6-3-astra/) |
 | Image & 3D generation | ChatGPT Images 2.6 / GPT-Image-2.6 Sunburst / Flare | [System Card](abstracts/openai/chatgpt-images-2-6-system-card.md) · [Official](https://openai.com/index/introducing-images-2-6/) |
-| Speech & audio | GPT-Live-1.1 / GPT-Live-1.1 Quip | [System Card](abstracts/openai/gpt-live-1-1-system-card.md) · [Official](https://deploymentsafety.openai.com/gpt-live-1-1) |
+| Speech & audio | GPT-Live-1.2 / GPT-Live-1.2 Quip | [System Card](https://deploymentsafety.openai.com/gpt-live-1-2) · [Official](https://deploymentsafety.openai.com/gpt-live-1-2) |
 | Speech & audio | GPT-Transcribe / GPT-Live-Transcribe | [Read](abstracts/openai/gpt-transcribe-and-live-transcribe.md) · [Official](https://developers.openai.com/api/docs/changelog) |
 | Speech & audio | GPT-4o Mini TTS | [Read](abstracts/openai/gpt-4o-mini-tts.md) · [Official](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts) |
 | Language & coding | GPT-Realtime-Translate | [Read](abstracts/openai/gpt-realtime-translate.md) · [Official](https://developers.openai.com/api/docs/models/gpt-realtime-translate) |
@@ -51,6 +51,7 @@ Current flagships and important new models, with original reports and official i
 | Language & coding / Vision | Gemma 4 | [Technical Report](abstracts/google/gemma-4-technical-report.md) · [Read](abstracts/google/gemma-4-model-card.md) · [Official](https://ai.google.dev/gemma/docs/core/model_card_4) |
 | Language & coding / Vision / Domain-specific | Gemini 4 Argon | [Model Card](abstracts/google/gemini-4-argon-model-card.md) · [System Card](abstracts/google/gemini-4-argon-safety-and-security-report.md) · [Official](https://deepmind.google/models/model-cards/gemini-4-argon/) |
 | Language & coding / Vision / Domain-specific | Gemini 4 Carbon / Hydrogen / Neon | [Gemini 4 Carbon Model Card](abstracts/google/gemini-4-carbon-model-card.md) · [Gemini 4 Hydrogen Model Card](abstracts/google/gemini-4-hydrogen-model-card.md) · [Gemini 4 Neon Model Card](abstracts/google/gemini-4-neon-model-card.md) · [Gemini 4 Carbon Safety & Security Report](abstracts/google/gemini-4-carbon-safety-and-security-report.md) · [Gemini 4 Hydrogen Safety & Security Report](abstracts/google/gemini-4-hydrogen-safety-and-security-report.md) · [Gemini 4 Neon Safety & Security Report](abstracts/google/gemini-4-neon-safety-and-security-report.md) · [Official](https://deepmind.google/models/model-cards/gemini-4-carbon/) |
+| Language & coding / Vision | Gemini Helium | [Model Card](https://deepmind.google/models/model-cards/gemini-helium/) · [System Card](https://deepmind.google/models/model-cards/gemini-helium/) · [Official](https://deepmind.google/models/model-cards/gemini-helium/) |
 | Image & 3D generation | Nano Banana 3 | [Model Card](abstracts/google/nano-banana-3-model-card.md) · [Official](https://deepmind.google/models/model-cards/nano-banana-3/) |
 | Video generation | Gemini Omni 1.2 Flash | [Model Card](abstracts/google/gemini-omni-1-2-flash-model-card.md) · [Official](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) |
 | Speech & audio | Gemini 4 Audio (Live, Live Translate) | [Model Card](abstracts/google/gemini-4-audio-model-card.md) · [Official](https://deepmind.google/models/model-cards/gemini-4-audio/) |
@@ -60,13 +61,14 @@ Current flagships and important new models, with original reports and official i
 | Speech & audio | Magenta RealTime 3 | [Read](abstracts/google/magenta-realtime-3-model-card.md) · [Official](https://huggingface.co/google/magenta-realtime-3) |
 | Language & coding | TranslateGemma | [Technical Report](abstracts/google/translategemma-technical-report.md) · [Read](abstracts/google/translategemma-model-card.md) · [Official](https://ai.google.dev/gemma/docs/translategemma/model_card) |
 | Embeddings & retrieval | Gemini Embedding 2 | [Technical Report](abstracts/google/gemini-embedding-2.md) · [Official](https://ai.google.dev/gemini-api/docs/changelog) |
-| Embeddings & retrieval | EmbeddingGemma 2 | [Technical Report](https://arxiv.org/abs/2610.37364) · [Read](abstracts/google/embeddinggemma-2.md) · [Official](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
-| Robotics & embodied AI | Gemini Robotics 2.5 | [Official](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-robotics-research/) |
+| Embeddings & retrieval | EmbeddingGemma 2 | [Technical Report](abstracts/google/embeddinggemma-2-technical-report.md) · [Read](abstracts/google/embeddinggemma-2.md) · [Official](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
+| Robotics & embodied AI | Gemini Robotics 2.5 | [Read](abstracts/google/gemini-robotics-2-5.md) · [Official](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-robotics-research/) |
 | Robotics & embodied AI | SIMA 2 | [Technical Report](abstracts/google/sima-2-technical-report.md) · [Official](https://deepmind.google/blog/sima-2-an-agent-that-plays-reasons-and-learns-with-you-in-virtual-3d-worlds/) |
 | Robotics & embodied AI | Gemini Robotics 2 / ER 2 / On-Device 2 | [Gemini Robotics-ER 2 Model Card](abstracts/google/gemini-robotics-er-2-model-card.md) · [Gemini Robotics On-Device 2 Model Card](abstracts/google/gemini-robotics-on-device-2-model-card.md) · [Technical Report](abstracts/google/gemini-robotics-2-safety-evaluations.md) · [Official](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) |
 | World models & simulation | Genie 4 | [Model Card](abstracts/google/genie-4-model-card.md) · [Official](https://deepmind.google/models/model-cards/genie-4/) |
 | Domain-specific | WeatherNext 3 | [Technical Report](abstracts/google/weathernext-3-technical-report.md) · [Official](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-weathernext-3/) |
 | Domain-specific | MedGemma 2 26B A4B / E4B | [Official](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
+| Domain-specific | Gemini Titanium | [Official](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) |
 
 <a id="meta"></a>
 
@@ -77,12 +79,11 @@ Current flagships and important new models, with original reports and official i
 | Category | Model | Read |
 | --- | --- | --- |
 | Language & coding | Muse Glimmer 30B | [Technical Report](abstracts/meta/muse-glimmer-30b.md) · [Read](abstracts/meta/muse-glimmer-30b-model-card.md) · [Official](https://huggingface.co/meta-models/Muse-Glimmer-30B) |
-| Language & coding / Vision | Llama 4 Scout / Maverick | [Official](https://www.llama.com/models/llama-4/) |
+| Language & coding / Vision | Llama 4 Scout / Maverick | [Read](abstracts/meta/llama-4-scout-maverick.md) · [Official](https://www.llama.com/models/llama-4/) |
 | Language & coding / Vision | Muse Wonder / Wonder Full | [Model Card](abstracts/meta/muse-wonder-model-card.md) · [Read](abstracts/meta/muse-wonder.md) · [Official](https://research.meta.ai/blog/muse-wonder) |
-| Language & coding | Muse Spark Open | [System Card](abstracts/meta/muse-spark-open-evaluation-report.md) · [Official](https://research.meta.ai/blog/muse-spark-open) |
+| Language & coding | Muse Spark Open | [System Card](abstracts/meta/muse-spark-open-evaluation-report.md) · [Read](abstracts/meta/muse-spark-open-model-card.md) · [Official](https://research.meta.ai/blog/muse-spark-open) |
 | Vision | V-JEPA 2.1 | [Technical Report](abstracts/meta/v-jepa-2-1-technical-report.md) · [Official](https://github.com/facebookresearch/vjepa2) |
-| Image & 3D generation | Muse Image | [Read](abstracts/meta/muse-image-video.md) · [Official](https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/) |
-| Video generation | Muse Video | [Read](abstracts/meta/muse-image-video.md) · [Official](https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/) |
+| Image & 3D generation / Video generation | Muse Image 2 / Muse Video 2 | [Official](https://research.meta.ai/blog/muse-video2-and-image2) |
 | Speech & audio | Muse Voice Transcribe | [Read](abstracts/meta/muse-voice-transcribe.md) · [Official](https://research.meta.ai/blog/introducing-muse-voice-transcribe) |
 | Speech & audio | GSLM2 | [Technical Report](abstracts/meta/gslm2.md) · [Official](https://arxiv.org/abs/2611.01143) |
 | Robotics & embodied AI / World models & simulation | RoboJEPA | [Technical Report](abstracts/meta/robojepa.md) · [Official](https://github.com/facebookresearch/robo_jepa) |
@@ -112,6 +113,7 @@ Current flagships and important new models, with original reports and official i
 | Category | Model | Read |
 | --- | --- | --- |
 | Language & coding / Vision | Mistral Large 4 | [Technical Report](abstracts/mistral/mistral-large-4-technical-report.md) · [Read](abstracts/mistral/mistral-large-4.md) · [Official](https://mistral.ai/news/mistral-large-4-oss/) |
+| Language & coding / Vision | Mistral 5 Flash (Preview) | [Official](https://mistral.ai/news/mistral-5/) |
 | Speech & audio | Voxtral Realtime | [Technical Report](abstracts/mistral/voxtral-realtime.md) · [Official](https://arxiv.org/abs/2602.11298) |
 | Speech & audio | Voxtral Transcribe 3 | [Read](abstracts/mistral/voxtral-transcribe-3-deep-dive.md) · [Official](https://mistral.ai/news/voxtral-3/) |
 | Speech & audio | Voxtral TTS | [Technical Report](abstracts/mistral/voxtral-tts.md) · [Official](https://arxiv.org/abs/2603.25551) |
@@ -131,10 +133,10 @@ Current flagships and important new models, with original reports and official i
 | Language & coding / Vision | Nemotron 3.5 Super / Super VL | [Technical Report](abstracts/nvidia/nemotron-3-5-super-and-lightning.md) · [Official](https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super/) |
 | Language & coding | Nemotron Labs 3 Competitive Coding 550B-A55B | [Technical Report](abstracts/nvidia/nemotron-3-competitive-coding.md) · [Official](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-3-Competitive-Coding-550B-A55B-NVFP4) |
 | Speech & audio | Nemotron Labs VoiceChat 11B | [Read](abstracts/nvidia/nemotron-labs-voicechat-11b.md) · [Official](https://catalog.ngc.nvidia.com/orgs/nim/nvidia/containers/nemotron-labs-voicechat/1.0.0) |
-| Speech & audio | Nemotron 3.5 Transcribe 30B-A4B | [Technical Report](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) · [Read](abstracts/nvidia/nemotron-3-5-transcribe-model-card.md) · [Official](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) |
+| Speech & audio | Nemotron 3.5 Transcribe 30B-A4B | [Technical Report](abstracts/nvidia/nemotron-3-5-transcribe-technical-report.md) · [Read](abstracts/nvidia/nemotron-3-5-transcribe-model-card.md) · [Official](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) |
 | Speech & audio | MagpieTTS Multilingual 357M v2607 | [Read](abstracts/nvidia/magpietts-model-card.md) · [Official](https://huggingface.co/nvidia/magpie_tts_multilingual_357m) |
 | Vision | Nemotron Parse 2.0 | [Read](abstracts/nvidia/nemotron-parse-2-0-model-card.md) · [Official](https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0) |
-| Embeddings & retrieval | Nemotron 3 Embed 1B / 8B | [Technical Report](https://arxiv.org/abs/2612.02850) · [Official](https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16) |
+| Embeddings & retrieval | Nemotron 3 Embed 1B / 8B | [Technical Report](abstracts/nvidia/nemotron-3-5-embed-and-rerank.md) · [Official](https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16) |
 | Robotics & embodied AI | GR00T 2 | [Technical Report](abstracts/nvidia/gr00t-2.md) · [Official](https://research.nvidia.com/labs/gear/gr00t-2/) |
 | Robotics & embodied AI | Alpamayo 2 Edge for Robotics | [Read](abstracts/nvidia/alpamayo-2-edge-model-card.md) · [Official](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics) |
 | Robotics & embodied AI / World models & simulation | Cosmos 3 | [Technical Report](abstracts/nvidia/cosmos-3-omnimodal-world-models-for-physical-ai.md) · [Official](https://research.nvidia.com/labs/cosmos-lab/cosmos3/) |
@@ -163,13 +165,13 @@ Current flagships and important new models, with original reports and official i
 | --- | --- | --- |
 | Language & coding | Qwen3.8-Flash-Next | [Technical Report](abstracts/qwen/qwen3-8-flash-next.md) · [Official](https://github.com/QwenLM/Qwen3.8-Flash-Next) |
 | Language & coding / Vision | Qwen3.8-Max | [Read](abstracts/qwen/qwen3-8-max.md) · [Official](https://help.aliyun.com/en/model-studio/qwen3-8-max) |
-| Language & coding / Vision | Qwen4-Max | [Official](https://qwen.ai/blog/qwen4-max) |
+| Language & coding / Vision | Qwen4-Max | [Read](abstracts/qwen/qwen4-max.md) · [Official](https://qwen.ai/blog/qwen4-max) |
 | Language & coding | Qwen3-Coder-Next | [Technical Report](abstracts/qwen/qwen3-coder-next-technical-report.md) · [Official](https://github.com/QwenLM/Qwen3-Coder) |
-| Image & 3D generation | Qwen-Image-3.0-Pro | [Official](https://www.alibabacloud.com/help/en/model-studio/models) |
-| Video generation | HappyWan / HappyWan-Prime | [Official](https://docs.modelstudio.console.alibabacloud.com/en/models) |
-| Speech & audio | Qwen-Audio-3.1-Realtime-Flash | [Official](https://www.alibabacloud.com/help/en/model-studio/models) |
-| Speech & audio | Qwen-Audio-3.1-ASR | [Technical Report](abstracts/qwen/qwen-audio-3-1-asr.md) · [Official](https://arxiv.org/abs/2610.28711) |
-| Speech & audio | Qwen-Audio-3.1-TTS Plus / Next | [Official](https://www.alibabacloud.com/help/en/model-studio/models) |
+| Image & 3D generation | Qwen-Image-3.0-Pro | [Read](abstracts/qwen/qwen-image-3-0-pro.md) · [Official](https://www.alibabacloud.com/help/en/model-studio/models) |
+| Video generation | HappyWan / HappyWan-Prime | [Read](abstracts/qwen/happywan-happywan-prime.md) · [Official](https://docs.modelstudio.console.alibabacloud.com/en/models) |
+| Speech & audio | Qwen-Audio-3.1-Live | [Official](https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live) |
+| Speech & audio | Qwen-Audio-3.1-Understanding | [Official](https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-understanding) |
+| Speech & audio | Qwen-Audio-3.1-TTS Plus / Next | [Read](abstracts/qwen/qwen-audio-3-1-tts-plus-next.md) · [Official](https://www.alibabacloud.com/help/en/model-studio/models) |
 | Language & coding | Qwen-MT-Uni | [Read](abstracts/qwen/qwen-mt-uni.md) · [Official](https://help.aliyun.com/zh/model-studio/newly-released-models) |
 | Robotics & embodied AI | Qwen-VLA | [Technical Report](abstracts/qwen/qwen-vla-unifying-vision-language-action-modeling-across-tasks-environments-and-robot-embodiments.md) · [Official](https://github.com/QwenLM/Qwen-VLA) |
 | Robotics & embodied AI | Qwen-RobotNav | [Technical Report](abstracts/qwen/qwen-robotnav-technical-report-a-scalable-navigation-model-designed-for-an-agentic-navigation-system.md) · [Official](https://github.com/QwenLM/Qwen-RobotNav) |
@@ -185,7 +187,6 @@ Current flagships and important new models, with original reports and official i
 | Category | Model | Read |
 | --- | --- | --- |
 | Language & coding / Vision | Kimi K3.1 Pro | [Read](abstracts/moonshot/kimi-k3-1-pro.md) · [Official](https://www.kimi.com/en/blog/kimi-k3-1-pro) |
-| Language & coding | Kimi K2.8 Preview | [Read](abstracts/moonshot/kimi-k2-8-preview.md) · [Official](https://www.kimi.com/code/docs/en/kimi-code/whats-new.html) |
 | Speech & audio | Kimi-Audio | [Technical Report](abstracts/moonshot/kimi-audio-technical-report.md) · [Official](https://github.com/MoonshotAI/Kimi-Audio) |
 
 <a id="zai"></a>
@@ -197,7 +198,7 @@ Current flagships and important new models, with original reports and official i
 | Category | Model | Read |
 | --- | --- | --- |
 | Language & coding | GLM-5.3 | [Read](abstracts/zai/glm-5-3-model-card.md) · [Official](https://z.ai/blog/glm-5.3) |
-| Language & coding / Vision | GLM-5.4 | [Official](https://z.ai/blog/glm-5.4) |
+| Language & coding / Vision | GLM-5.4 | [Read](abstracts/zai/glm-5-4.md) · [Official](https://z.ai/blog/glm-5.4) |
 | Image & 3D generation | GLM-Image | [Read](abstracts/zai/glm-image-model-card.md) · [Official](https://github.com/zai-org/GLM-Image) |
 | Speech & audio | GLM-ASR-Nano | [Read](abstracts/zai/glm-asr-nano-model-card.md) · [Official](https://github.com/zai-org/GLM-ASR) |
 | Speech & audio | GLM-TTS | [Technical Report](abstracts/zai/glm-tts-technical-report.md) · [Official](https://github.com/zai-org/GLM-TTS) |
@@ -213,7 +214,7 @@ Current flagships and important new models, with original reports and official i
 | Category | Model | Read |
 | --- | --- | --- |
 | Language & coding | MiniMax-M4 | [MiniMax-M4: Scaling Model Intelligence Under Compute Constraints](abstracts/minimax/minimax-m4-technical-report.md) · [MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale](abstracts/minimax/minimax-sparse-attention-2.md) · [MiniMax Code: Harness Engineering for Agent Efficiency](abstracts/minimax/minimax-code-technical-report.md) · [Official](https://www.minimax.io/blog/m4) |
-| Image & 3D generation | MiniMax-H3-Image | [Official](https://www.minimax.io/blog/minimax-h3-image) |
+| Image & 3D generation | MiniMax-H3-Image | [Read](abstracts/minimax/minimax-h3-image-model-card.md) · [Official](https://www.minimax.io/blog/minimax-h3-image) |
 | Video generation | MiniMax-H3 | [Read](abstracts/minimax/minimax-h3-technical-report.md) · [Official](https://www.minimax.io/blog/minimax-h3) |
 | Speech & audio | MiniMax Speech 2.8 | [Read](abstracts/minimax/minimax-speech-2-8.md) · [Official](https://www.minimax.io/news/minimax-speech-28) |
 | Speech & audio | MiniMax Music 3.0 | [Read](abstracts/minimax/minimax-music-3-model-card.md) · [Official](https://www.minimax.io/blog/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model) |
@@ -245,7 +246,7 @@ Current flagships and important new models, with original reports and official i
 | Category | Model | Read |
 | --- | --- | --- |
 | Language & coding / Vision | Hy4 / Hy4 Flash | [System Card](https://github.com/Tencent-Hunyuan/Hy4) · [Read](abstracts/tencent/hy4-system-card.md) · [Official](https://www.tencent.com/tencent-launches-hy4-joining-the-frontier-ranks-of-the-worlds-leading-large-models.html) |
-| Image & 3D generation | HunyuanImage 3.0 | [Technical Report](abstracts/tencent/hunyuan-image-3.md) · [Official](https://github.com/Tencent-Hunyuan/HunyuanImage-3.0) |
+| Image & 3D generation | Hy Image3.5 | [Official](https://hy.tencent.com/research/hy-image35) |
 | Video generation | HunyuanVideo 1.5 | [Technical Report](abstracts/tencent/hunyuan-video-1-5.md) · [Official](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5) |
 | Language & coding | Hy-MT3 | [Technical Report](abstracts/tencent/hy-mt3.md) · [Official](https://arxiv.org/abs/2611.27673) |
 | Vision | WeVisDoc-4B / 2B | [Technical Report](abstracts/tencent/wevisdoc.md) · [Official](https://huggingface.co/tencent/WeVisDoc-4B) |
@@ -255,7 +256,7 @@ Current flagships and important new models, with original reports and official i
 | Robotics & embodied AI | Hy-Embodied-Apexio-1.0 | [Technical Report](abstracts/tencent/hy-embodied-apexio-1-0.md) · [Official](https://arxiv.org/abs/2612.13810) |
 | World models & simulation | HY-World 1.5 / WorldPlay | [Technical Report](abstracts/tencent/worldplay-technical-report.md) · [Official](https://github.com/Tencent-Hunyuan/HY-WorldPlay) |
 | World models & simulation | HY-World 2.0 | [Technical Report](abstracts/tencent/hy-world-2-0-technical-report.md) · [Official](https://3d.hunyuan.tencent.com/sceneTo3D) |
-| Image & 3D generation | Hy3D 3.6 | [Official](https://cloud.tencent.com/act/pro/hy3d-3.6) |
+| Image & 3D generation | Hy3D 3.6 / 3.6 flash | [Official](https://cloud.tencent.com/act/pro/hy3d-3.6) |
 
 <a id="bytedance"></a>
 
@@ -265,13 +266,15 @@ Current flagships and important new models, with original reports and official i
 
 | Category | Model | Read |
 | --- | --- | --- |
-| Language & coding / Vision | Seed2.1 | [Model Card](abstracts/bytedance/seed2-1-model-card.md) · [Official](https://seed.bytedance.com/en/research) |
+| Language & coding / Vision | Seed 2.2 Turbo | [Official](https://docs.volcengine.com/docs/ark/coze-seed-2-2-turbo) |
 | Image & 3D generation | Seedream 5.5 | [Read](abstracts/bytedance/seedream-5-5.md) · [Official](https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5) |
-| Video generation | Seedance 2.5 | [Read](abstracts/bytedance/seedance-2-5.md) · [Official](https://seed.bytedance.com/en/seedance2_5) |
+| Video generation | Seedance 2.6 / 2.6 Flash | [Official](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6) |
 | Speech & audio | SeedRealtime | [Read](abstracts/bytedance/seedrealtime.md) · [Official](https://seed.bytedance.com/en/blog/seedrealtime-audio-visual-full-duplex-llm-release) |
 | Speech & audio | Seed Audio 1.0 | [Read](abstracts/bytedance/seed-audio-1-0.md) · [Official](https://seed.bytedance.com/en/research) |
-| Speech & audio | Seed Audio 1.5 | [Read](abstracts/bytedance/seed-audio-1-5.md) · [Official](https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production) |
+| Speech & audio | Seed TTS 3.0 | [Official](https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro) |
 | Robotics & embodied AI | GR-3 | [Technical Report](abstracts/bytedance/gr-3-technical-report.md) · [Official](https://seed.bytedance.com/GR3) |
+| World models & simulation | Seed-World 1.0 Preview | [Official](https://docs.volcengine.com/docs/ark/seed-world-1-0) |
+| Image & 3D generation | Seed3D 3.0 | [Official](https://seed.bytedance.com/zh/blog/seed3d-3-0) |
 
 <a id="cohere"></a>
 
@@ -317,9 +320,9 @@ Current flagships and important new models, with original reports and official i
 
 | Category | Model | Read |
 | --- | --- | --- |
-| Language & coding / Vision | Amazon Ergo 1.0 | [System Card](abstracts/amazon/amazon-ergo-service-card.md) · [Official](https://www.aboutamazon.com/amazon-ergo) |
+| Language & coding / Vision | Amazon Ergo 1.0 | [System Card](abstracts/amazon/amazon-ergo-service-card.md) · [Read](abstracts/amazon/amazon-ergo-1-0-model-card.md) · [Official](https://www.aboutamazon.com/amazon-ergo) |
 | Image & 3D generation | Nova 2 Omni Preview | [Technical Report](abstracts/amazon/nova-2-family.md) · [Official](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-nova-2-omni-preview/) |
-| Speech & audio | Nova 2.5 Sonic | [System Card](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) · [Read](abstracts/amazon/nova-2-5-sonic.md) · [Official](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-Sonic/) |
+| Speech & audio | Nova 2.5 Sonic | [System Card](abstracts/amazon/amazon-nova-2-5-sonic-service-card.md) · [Read](abstracts/amazon/nova-2-5-sonic.md) · [Official](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-Sonic/) |
 | Embeddings & retrieval | Nova Multimodal Embeddings | [Technical Report](abstracts/amazon/nova-multimodal-embeddings.md) · [Official](https://www.amazon.science/publications/amazon-nova-multimodal-embeddings-technical-report-and-model-card) |
 
 <a id="physical_intelligence"></a>
@@ -331,6 +334,7 @@ Current flagships and important new models, with original reports and official i
 | Category | Model | Read |
 | --- | --- | --- |
 | Robotics & embodied AI | π0.7 | [Technical Report](abstracts/physical_intelligence/pi-0-7.md) · [Official](https://www.pi.website/research/pi07) |
+| Robotics & embodied AI | π1 | [Technical Report](https://www.pi.website/blog/pi1) · [Official](https://www.pi.website/blog/pi1) |
 
 <a id="figure"></a>
 
@@ -413,7 +417,8 @@ Current flagships and important new models, with original reports and official i
 
 | Category | Model | Read |
 | --- | --- | --- |
-| Vision | Thinker-4B | [Technical Report](abstracts/ubtech/thinker.md) · [Official](https://github.com/UBTECH-Robot/Thinker) |
+| Vision | Thinker-4B | [Technical Report](abstracts/ubtech/thinker.md) · [Read](abstracts/ubtech/thinker-4b-model-card.md) · [Official](https://github.com/UBTECH-Robot/Thinker) |
 | Robotics & embodied AI / World models & simulation | Thinker-WM | [Technical Report](abstracts/ubtech/thinker-wm-technical-report.md) · [Official](https://github.com/UBTECH-Robot/Thinker-WM) |
+| Robotics & embodied AI | Thinker-RSI | [Technical Report](https://arxiv.org/abs/2612.18668) · [Official](https://thinkercosmos.ubtrobot.com/thinker-rsi/) |
 
 Explore earlier models and reports in the [publisher archives](README.md#browse-by-publisher).

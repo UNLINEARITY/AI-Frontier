@@ -593,8 +593,16 @@
       "models": [
         "Amazon Ergo 1.0"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
       "source_sha256": "e9859464129fec885326281f98bca193daa0d04a3e820e1001d428602d4a98fe",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -622,8 +630,16 @@
       "models": [
         "Nova 2.5 Sonic"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html",
       "source_sha256": "0aeaa7302b373839af59b059f4f7a8dae0da7e4384dbedc5273ec2d0f73cf5b7",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -633,8 +649,15 @@
       "models": [
         "Nova 2.5 Sonic"
       ],
+      "document_type": "system_card",
       "source_pdf": "pdfs/amazon/system-cards/amazon-nova-2-5-sonic-service-card.pdf",
+      "source_url": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html",
       "source_sha256": "b6b0c17f6fc82b3a7de64004288a52b8df116964ebd004d7b5f2adcede10e02e",
+      "source_version": "snapshot-2026-12-15",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -3398,8 +3421,16 @@
       "models": [
         "Seed Audio 1.0"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://seed.bytedance.com/en/blog/from-speech-to-audio-creation-introducing-the-seed-audio-1-0-audio-creation-model",
       "source_sha256": "68775a84acd730920378991a27443ad894865d1dff440b06e98c4a9a957907b2",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -4287,7 +4318,7 @@
       "source_pdf": null,
       "source_url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
       "source_sha256": "2040514ef43b9e2e4ddab3dacaa6b5fb34e518dc545becb73051c4c81fe27f64",
-      "source_version": "2026-12-13",
+      "source_version": "2026-12-15",
       "status": "available",
       "inspected_pages": [],
       "reason_en": "",
@@ -4604,8 +4635,16 @@
       "models": [
         "Cohere Transcribe 2.0"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
       "source_sha256": "fd94c81982a4541fcd2ae7bf88d4f943e163bd56beca6f98b846e69fb2ccf4a2",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -4615,8 +4654,16 @@
       "models": [
         "Cohere Transcribe 2.0 Nano"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
       "source_sha256": "87b3e279aaaadfd186081f60c66ef1c8698bbcff18162f8ac6996e15b38a864b",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -4818,7 +4865,7 @@
       "source_pdf": null,
       "source_url": "https://cohere.com/blog/embed-5",
       "source_sha256": "084540ae9a2d80be4a5250a4caf90ee47157f4e83c60f70682c3cd00ea774e59",
-      "source_version": "2026-10-17",
+      "source_version": "2026-12-15",
       "status": "available",
       "inspected_pages": [],
       "reason_en": "",
@@ -4873,8 +4920,16 @@
       "models": [
         "North Micro Vision Instruct"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://huggingface.co/blog/CohereLabs/meet-north-micro-vision-instruct",
       "source_sha256": "1652e85f90ad79afae7dc5271490f2fa8b5be8c55d5ec91ad2783bdfc76fe1c2",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -4884,8 +4939,16 @@
       "models": [
         "North Mini Code 1.0"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://huggingface.co/blog/CohereLabs/introducing-north-mini-code",
       "source_sha256": "d3d7c014304358835c4c7abeb9e1148d96bbfc27a0915e3e1629a4e99c40cca6",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -5018,8 +5081,16 @@
       "models": [
         "Rerank 4"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://cohere.com/blog/rerank-4",
       "source_sha256": "7782f07205662856ca7e59a299a1f6d2ca5a58c14ea5305cb4f9eb9a8755535f",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -5029,8 +5100,16 @@
       "models": [
         "Rerank 5 (pro / fast)"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://cohere.com/blog/rerank-5",
       "source_sha256": "888f66db023c741a1fac82c71e5e4c62d7900cae91f6e522192bf58500237f97",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -6799,8 +6878,16 @@
       "models": [
         "GEN-1.5"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://generalistai.com/blog/gen-1.5",
       "source_sha256": "d669c8a1f2444c8a24cb8ac710d2f935c410c331f0c7fd5e8c0a242d054c9d40",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -7205,8 +7292,15 @@
       "models": [
         "DiffusionGemma"
       ],
+      "document_type": "technical_report",
       "source_pdf": "pdfs/google/technical-reports/diffusiongemma-technical-report.pdf",
+      "source_url": "https://arxiv.org/abs/2608.00146",
       "source_sha256": "9c8e0cef08271873ff0ce560e0c6149912ce5ce2fa056394de4feec205bb2064",
+      "source_version": "snapshot-2026-12-15",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -7235,8 +7329,15 @@
       "models": [
         "EmbeddingGemma 2"
       ],
+      "document_type": "technical_report",
       "source_pdf": "pdfs/google/technical-reports/embeddinggemma-2-technical-report.pdf",
+      "source_url": "https://arxiv.org/abs/2610.37364",
       "source_sha256": "4f1e6516b8a5e496b1ea7814e035d920a70c212e5aa8bf9146cd17c55db3cf20",
+      "source_version": "snapshot-2026-12-15",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -9306,6 +9407,42 @@
       ]
     },
     {
+      "id": "google:gemini-helium-model-card",
+      "vendor": "google",
+      "title": "Gemini Helium Model Card",
+      "models": [
+        "Gemini Helium"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/gemini-helium-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_sha256": "d496a685081901ae3eca40e5fef0ca92e78dcebd86e684b77e4d52eeaaf9b276",
+      "source_version": "snapshot-2026-12-21",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-21; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-21 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "google:gemini-helium-safety-and-security-report",
+      "vendor": "google",
+      "title": "Gemini Helium Safety & Security Report",
+      "models": [
+        "Gemini Helium"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/google/system-cards/gemini-helium-safety-and-security-report.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_sha256": "6bd88ff92a30bf3fa3431c02d311520052568a8b6f00d4f2ac493634ca492f8d",
+      "source_version": "snapshot-2026-12-21",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-21; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-21 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
       "id": "google:gemini-omni-1-2-flash-model-card",
       "vendor": "google",
       "title": "Gemini Omni 1.2 Flash Model Card",
@@ -9411,8 +9548,16 @@
       "models": [
         "Gemini Robotics 2.5"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
       "source_sha256": "2bfb6aa983faafb1d6a953eb604653ca42c0b50919139a3201042c29f062ce9a",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -9969,8 +10114,16 @@
       "models": [
         "Gemma 3n"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://ai.google.dev/gemma/docs/gemma-3n/model_card",
       "source_sha256": "e2de49e9842f11fd114a5e031db418860db86b76e54f157e4982dd853108f6c4",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -10159,8 +10312,16 @@
       "models": [
         "Genie 3"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
       "source_sha256": "27e8b7610399efd26203141bbb9c8cb12dea03cc1311f3808d6f9f793a8adad6",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -10403,8 +10564,15 @@
       "models": [
         "Live Music Models"
       ],
+      "document_type": "technical_report",
       "source_pdf": "pdfs/google/technical-reports/live-music-models.pdf",
+      "source_url": "https://arxiv.org/abs/2508.04651",
       "source_sha256": "df87f8057f4c596e0abfdc39abcc3565a65351a95dd971f554b62f4f4be52211",
+      "source_version": "snapshot-2026-12-15",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -10461,8 +10629,16 @@
       "models": [
         "Magenta RealTime 3"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://huggingface.co/google/magenta-realtime-3",
       "source_sha256": "4d236e0116e28f57d5c6c90c84f48ffaeb6ed0cc2418171bde1f58485e4bdc02",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -10472,8 +10648,16 @@
       "models": [
         "MedGemma 1.5"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
       "source_sha256": "a23a8daf6c1b34b2691d8fe21be5f556f9ec81ef70f9ab6854c031c2149dcc02",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -12412,8 +12596,15 @@
       "models": [
         "ShieldGemma 2"
       ],
+      "document_type": "technical_report",
       "source_pdf": "pdfs/google/technical-reports/shieldgemma-2-technical-report.pdf",
+      "source_url": "https://arxiv.org/abs/2504.01081",
       "source_sha256": "9b2814da8cdabba956074172bbffd8caa66b2d96526d7e8dbe3e1ce46c10c8f9",
+      "source_version": "snapshot-2026-12-15",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -13886,8 +14077,16 @@
       "models": [
         "Llama 2"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md",
       "source_sha256": "59c87d381662098cde13004d3d3859dbafc768857e2dbbf7c4a3b58c51b00ca3",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -14031,8 +14230,16 @@
       "models": [
         "Llama 3.1"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md",
       "source_sha256": "ce4052a8005f43b567c0b485708bc7c5c97203f9d9d1446eba65e0ef11069e9a",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -14042,8 +14249,16 @@
       "models": [
         "Llama 3.2"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md",
       "source_sha256": "0248036952359205fe3b4e15c8784aca3fd1d0eecae755d4e006dd837e105b88",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -14053,8 +14268,16 @@
       "models": [
         "Llama 3.2 Vision"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md",
       "source_sha256": "54f12ceed37844631067f4cab3b47f2baf9c2e7b72d59671cef21582e305aa7e",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -14064,8 +14287,16 @@
       "models": [
         "Llama 3.3"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md",
       "source_sha256": "6595f67c19bdafd48d871049d31ddbc2325d16afbb416995263272b0f1148c8e",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -14075,8 +14306,16 @@
       "models": [
         "Llama 3"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3/MODEL_CARD.md",
       "source_sha256": "61ed0448d8d1e9a23f8efdeff8ac3a00da8656ec1ef7e7b2de02feef6c775cda",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -14087,8 +14326,16 @@
         "Llama 4 Scout",
         "Llama 4 Maverick"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md",
       "source_sha256": "90812a2d58e3980a390b780996edabd64229de7e895f40e8a441d3eb47f63507",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -14098,8 +14345,16 @@
       "models": [
         "Llama 4 Scout / Maverick"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct",
       "source_sha256": "3e549999a2b1b063b8457895daec014599a7e3c3a98c7fbc9645a7e7c100021b",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -14742,8 +14997,16 @@
       "models": [
         "Muse personal AI agent"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse",
       "source_sha256": "b504ff1c912a783c5721a1ffc635964ea697ef348537a9a9d98ccb056b12f4c8",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -14815,7 +15078,7 @@
       "source_pdf": null,
       "source_url": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2",
       "source_sha256": "6ed1d8a5f642f44aada72588ecfcf1e57bb2b21ce93ccfa3b91f0881a4c14ba7",
-      "source_version": "2026-10-17",
+      "source_version": "2026-12-15",
       "status": "available",
       "inspected_pages": [],
       "reason_en": "",
@@ -14870,8 +15133,15 @@
       "models": [
         "Muse Spark 1.2 / Muse Code"
       ],
+      "document_type": "technical_report",
       "source_pdf": "pdfs/meta/technical-reports/muse-spark-1-2-evaluation-methodology.pdf",
+      "source_url": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2",
       "source_sha256": "8e668e14be80221bbee03b72caca90b6b9aece7b12cd70187dc045e6e525e845",
+      "source_version": "snapshot-2026-12-15",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -14921,8 +15191,15 @@
       "models": [
         "Muse Spark 1.3"
       ],
+      "document_type": "system_card",
       "source_pdf": "pdfs/meta/system-cards/muse-spark-1-3-evaluation-report.pdf",
+      "source_url": "https://research.meta.ai/blog/introducing-muse-spark-1-3",
       "source_sha256": "84df67c9f4610e574fd82f39227b0e6a266e6e1fd0e6ea21c3420f1661e0835e",
+      "source_version": "snapshot-2026-12-15",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -14950,8 +15227,16 @@
       "models": [
         "Muse Spark Open"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
       "source_sha256": "4660df116ae413b9c22e243521c7368d6758ee3eedfd83d6f7f8dde11b939267",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -17415,8 +17700,16 @@
       "models": [
         "MAI Realtime 1"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://microsoft.ai/news/introducing-mai-realtime-1/",
       "source_sha256": "51080bda6b3c50bce5ca7ec8c928af078e17ece3e8bec78099ae7c1b6ad66ae9",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -17713,8 +18006,16 @@
       "models": [
         "MAI Voice 2 Flash"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://microsoft.ai/news/introducing-mai-image-2-5-pro-and-mai-voice-2-flash/",
       "source_sha256": "99010d85345d224b6ad9ff4c8b4fa8a3f305d7bd8cbdcc56d0d7ce15b8bed51e",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -17746,8 +18047,16 @@
       "models": [
         "Microsoft Decision 1.1"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://commandline.microsoft.com/microsoft-decision-model-ga/",
       "source_sha256": "fe0de998d63a6ec44053ee20516323950ac7af180d829e6c1ca0774329c17175",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -18455,8 +18764,16 @@
       "models": [
         "MiniMax-H3-Image"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
       "source_sha256": "0ee9e770b1d4b44f585e6cdb755d3dc9add880405e8ba857db6efc4cac41dcbf",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -18681,7 +18998,7 @@
       "source_pdf": null,
       "source_url": "https://github.com/MiniMax-AI/MiniMax-M2.1",
       "source_sha256": "4cb1f7242e3d7dc98778b6f67bc7866dbec63a1b56a17f1e2f206e7e1106de45",
-      "source_version": "2026-10-17",
+      "source_version": "2026-12-15",
       "status": "available",
       "inspected_pages": [],
       "reason_en": "",
@@ -18766,8 +19083,16 @@
       "models": [
         "MiniMax-M3.1-Flash"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://www.minimax.io/blog/minimax-m31f",
       "source_sha256": "df1b5a4414459d7ebab8c6b108fed483ec2bcc813b1f7d9d0cc4d8687208bada",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -19089,8 +19414,15 @@
       "models": [
         "Mistral Multimodal Embed"
       ],
+      "document_type": "technical_report",
       "source_pdf": "pdfs/mistral/technical-reports/clipstral-technical-report.pdf",
+      "source_url": "https://arxiv.org/abs/2611.40240",
       "source_sha256": "0c051b5c747a3a85d53bf58ef1d8f45b8acf3cb2be231ddef8e1a6b3e2bfc535",
+      "source_version": "snapshot-2026-12-15",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -19137,8 +19469,16 @@
       "models": [
         "Devstral 2"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512",
       "source_sha256": "6fc3d915526841ebcb85f92a3c3d100112e06b427c6696a39fb8858c336308b8",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -19594,7 +19934,7 @@
       "source_pdf": null,
       "source_url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
       "source_sha256": "aa371d7d35d95fc49e30584f181ea5f4de6337b4e7d228da79adc9e2d951b6b4",
-      "source_version": "2026-10-14",
+      "source_version": "2026-12-15",
       "status": "available",
       "inspected_pages": [],
       "reason_en": "Complete source-native assets visually reviewed; original alt preserved without invented captions.",
@@ -19729,8 +20069,16 @@
       "models": [
         "Mistral OCR 4.0"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://mistral.ai/news/ocr-4",
       "source_sha256": "e4f0856cf1255064ce88fd00ed52c13200e1aca953ca1e0adec38a8e5f203b12",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -19764,7 +20112,7 @@
       "source_pdf": null,
       "source_url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
       "source_sha256": "51dcba5be0151321235a1bf1d38a00770de814a61d1d42610d71f3c6c24acaaa",
-      "source_version": "2026-10-17",
+      "source_version": "2026-12-15",
       "status": "available",
       "inspected_pages": [],
       "reason_en": "",
@@ -20133,8 +20481,16 @@
       "models": [
         "Timestral-209M"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://huggingface.co/mistralai/Timestral-209M",
       "source_sha256": "ce4736949ba1528829b7b015b7d6f6df8aa501614647891d9281a20050f708ad",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -21879,7 +22235,7 @@
       "source_pdf": null,
       "source_url": "https://github.com/NVIDIA/Isaac-GR00T",
       "source_sha256": "d88fdfb5c217dc7324edefec9cd8bbc532c4d652e0632246acce812686e32d2f",
-      "source_version": "2026-10-13",
+      "source_version": "2026-12-15",
       "status": "available",
       "inspected_pages": [],
       "reason_en": "",
@@ -22126,7 +22482,7 @@
       "source_pdf": null,
       "source_url": "https://huggingface.co/nvidia/magpie_tts_multilingual_357m",
       "source_sha256": "29b0ad45e3a35fce87738188a0a547589e7135f3d849bcffcc0a3b4f19afbb4f",
-      "source_version": "2026-10-17",
+      "source_version": "2026-12-15",
       "status": "available",
       "inspected_pages": [],
       "reason_en": "",
@@ -22166,7 +22522,7 @@
       "source_pdf": null,
       "source_url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b",
       "source_sha256": "911ad2b827ecec30d0501d2d49b4a3813a89d506d51fe83f9ff8cb7f84b35751",
-      "source_version": "2026-10-17",
+      "source_version": "2026-12-15",
       "status": "available",
       "inspected_pages": [],
       "reason_en": "",
@@ -22239,8 +22595,15 @@
       "models": [
         "Nemotron 3 Embed 1B / 8B"
       ],
+      "document_type": "technical_report",
       "source_pdf": "pdfs/nvidia/technical-reports/nemotron-3-5-embed-and-rerank.pdf",
+      "source_url": "https://arxiv.org/abs/2612.02850",
       "source_sha256": "59eeb7f7b12008e82ac2f83915546a63e3c9bd7a5a5b8bb27fbda3bb4431170b",
+      "source_version": "snapshot-2026-12-15",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -22408,8 +22771,15 @@
       "models": [
         "Nemotron 3.5 Transcribe 30B-A4B"
       ],
+      "document_type": "technical_report",
       "source_pdf": "pdfs/nvidia/technical-reports/nemotron-3-5-transcribe-technical-report.pdf",
+      "source_url": "https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/",
       "source_sha256": "8ff2bad60f5deb87966e90602c19c3b1681acf1ebd4b19ab866bf3e44792fda7",
+      "source_version": "snapshot-2026-12-15",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -23049,8 +23419,15 @@
       "models": [
         "NemotronLabs VoiceChat 11B"
       ],
+      "document_type": "technical_report",
       "source_pdf": "pdfs/nvidia/technical-reports/nemotron-labs-voicechat.pdf",
+      "source_url": "https://arxiv.org/abs/2609.21967",
       "source_sha256": "35f086845afafda3d14fc372022b778f11749f040c3f95933a936763ef485f2d",
+      "source_version": "snapshot-2026-12-15",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -23079,8 +23456,16 @@
       "models": [
         "Nemotron Parse 2.0"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0",
       "source_sha256": "1a4c0188f50deb3595e521518d9fff75e259276db756dfce3ea3576e8042d20f",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -24417,8 +24802,16 @@
       "models": [
         "GPT-4o Mini TTS"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://developers.openai.com/api/docs/guides/text-to-speech",
       "source_sha256": "9f66233f96a3f2858d708dd11f4ff584937a5bb3939258dfae74609b498ba350",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -25374,8 +25767,16 @@
       "models": [
         "GPT-5.6 Sol / Terra"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
       "source_sha256": "b40267c8d17d977058d287ddae04c651aa6962fc7b3198ebba99d1f5c178dd04",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -26027,6 +26428,24 @@
       "figures": []
     },
     {
+      "id": "openai:gpt-live-1-2-system-card",
+      "vendor": "openai",
+      "title": "GPT-Live-1.2 System Card",
+      "models": [
+        "GPT-Live-1.2 / GPT-Live-1.2 Quip"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/gpt-live-1-2-system-card.pdf",
+      "source_url": "https://deploymentsafety.openai.com/gpt-live-1-2",
+      "source_sha256": "91a6ce43df8144525d802f08e04749537ecd49df653c8505a96d4c37b1fd0c84",
+      "source_version": "snapshot-2026-12-21",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-21; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-21 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
       "id": "openai:gpt-live-system-card",
       "vendor": "openai",
       "title": "GPT-Live System Card",
@@ -26358,8 +26777,16 @@
       "models": [
         "GPT-Realtime-Translate"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://developers.openai.com/api/docs/guides/realtime-translation",
       "source_sha256": "26f85b6fa36bd61f61b8160decac8eecbd05dbe710cb353fe0bdb4e7af79ce65",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -26455,8 +26882,16 @@
         "GPT-Live-Transcribe",
         "GPT-Transcribe / GPT-Live-Transcribe"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://developers.openai.com/api/docs/changelog",
       "source_sha256": "71bebb7f991a90697beff1aec1fd2b1c2362aa3abbe945a0660a0fecbcd75c48",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -28461,8 +28896,16 @@
       "models": [
         "HappyWan / HappyWan-Prime"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/happywan-prime",
       "source_sha256": "cbf143dcad597dd981b14f668e2eb09ad9e2c4e41ee4d83ee4a824d55259f652",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -28562,8 +29005,16 @@
       "models": [
         "Qwen-Audio-3.0-TTS-Flash"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-0-tts-flash",
       "source_sha256": "c7b6bcbdd0fc1ce3b96afc1ab64f9c21e7180b1c9385765c697010600ff806d4",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -28573,8 +29024,16 @@
       "models": [
         "Qwen-Audio-3.0-TTS-Plus"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
       "source_sha256": "aff1f700fdd6c93f9fb9a47ce5a5673f7ce0f138b2daac4abd8849f21770e764",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -28602,8 +29061,16 @@
       "models": [
         "Qwen-Audio-3.1-Realtime-Flash"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-realtime-flash",
       "source_sha256": "16cab6e2a02f84cfd5e0188422f1f455f587e3408f393bb524d7e056c3690dd7",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -28613,8 +29080,16 @@
       "models": [
         "Qwen-Audio-3.1-TTS Plus / Next"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
       "source_sha256": "aff1f700fdd6c93f9fb9a47ce5a5673f7ce0f138b2daac4abd8849f21770e764",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -28895,8 +29370,16 @@
       "models": [
         "Qwen-Image-2.1-Pro"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-2-1-pro",
       "source_sha256": "d1c7046e99d65a5e9bc398f67cf59c0084d2699d39225e93d1ab4763b6643d56",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -28906,8 +29389,15 @@
       "models": [
         "Qwen-Image-2.1"
       ],
+      "document_type": "technical_report",
       "source_pdf": "pdfs/qwen/technical-reports/qwen-image-2-1-technical-report.pdf",
+      "source_url": "https://arxiv.org/abs/2612.18943",
       "source_sha256": "f1e9e77c6a7c36f8e630b2bb009e17d64cbae229f6fc8031122cdb83d3ab1f74",
+      "source_version": "snapshot-2026-12-15",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -28917,8 +29407,16 @@
       "models": [
         "Qwen-Image-3.0-Pro"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-0-pro",
       "source_sha256": "0b3f31d5a3dae91df5e043d5bec9e689d8fe04cb2176185297cd2a03f1d98248",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -29125,8 +29623,16 @@
       "models": [
         "Qwen-MT-Uni"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://help.aliyun.com/en/model-studio/qwen-mt-uni-api",
       "source_sha256": "e3ff9ab78524225ef22fc4457dfd090f00620f924650353a7f7711cddff8755c",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -29325,6 +29831,24 @@
       "inspected_pages": [],
       "reason_en": "25-page report; figure selection deferred to a page-level visual review.",
       "reason_cn": "25 页报告；图表选取留待逐页目视核对。",
+      "figures": []
+    },
+    {
+      "id": "qwen:qwen-svg",
+      "vendor": "qwen",
+      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "models": [
+        "Qwen-SVG"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/qwen/technical-reports/qwen-svg--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2612.15631",
+      "source_sha256": "0940edfa421622bd9fa4d2544a2e6cc96ab1bec8f1636fb38e3a6ecd0c13cbe7",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-21; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-21 收录；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -30261,8 +30785,16 @@
       "models": [
         "Qwen3.8-Omni-Flash"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-omni-flash",
       "source_sha256": "f1a42f493a50b995c0cfd8bed0a4e031f7914c46fba6f6237c8d3c3a6679e124",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -30272,8 +30804,16 @@
       "models": [
         "Qwen3.8-Omni-Flash-Realtime"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-omni-flash-realtime",
       "source_sha256": "905ba78af133c4c239a23ef82e53a8dc41a91d75314b65a93437cb708ec2e111",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -30283,8 +30823,16 @@
       "models": [
         "Qwen3.8"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://github.com/QwenLM/Qwen3.8",
       "source_sha256": "f4d05ec22dc0b4030781c9c749a8dcb92674e6294d5bba3b6e11a7d43ec121ee",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -31175,8 +31723,16 @@
       "models": [
         "Qwen4-Max"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
       "source_sha256": "be0d1a50c60d0de7c7ace58235575d1bd644c2afa977bd503316652688aec6b6",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -31871,8 +32427,16 @@
       "models": [
         "Wan3.0-Video-Prime"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-api-reference",
       "source_sha256": "597bb37f84560ac2bf6f7d18d91fd6553405e82cde368bd79eb7569a0720cd73",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -31987,7 +32551,7 @@
       "source_pdf": null,
       "source_url": "https://skild.ai/blogs/s1",
       "source_sha256": "18e8ceea827cfb55b59460be2bf4f29383c0acfe990c92343de6d3fcc2ac33d3",
-      "source_version": "2026-10-13",
+      "source_version": "2026-12-15",
       "status": "available",
       "inspected_pages": [],
       "reason_en": "The page contains scientifically useful model-specific results charts with exact native captions: Fig. 4 'Success rate against pre-training scale, for in-context learning and language-prompted VLA policies.'; Fig. 5 'Success rate as the deployment scene deviates from the training conditions, for in-context learning and language-prompted VLA policies.'; Fig. 6 'Success rate as the deployment scene deviates from the in-context demonstration. Training conditions are held fixed.'; Fig. 7 'Success rate against the number of post-training demonstrations on a new unseen task. The in-context learning policy is flat because it never trains — it is given one demonstration in its prompt. For long-horizon tasks (over four minutes), collecting 380 demonstrations takes 50–100 hours of teleoperation.' They are interactive page-native charts rendered by embedded JavaScript, not standalone original raster assets; HTML snapshot preserves source markup/captions, but no screenshot/image capture was submitted.",
@@ -32092,8 +32656,16 @@
       "models": [
         "NextStep-1.1"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://stepfun-ai.github.io/NextStep-1/nextstep_1p1_blog/",
       "source_sha256": "2707819a7f927c0e90b7dfff62c3a639f86303df130e757c1173ad0c7c6284eb",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -32314,8 +32886,16 @@
       "models": [
         "Step 5 Preview"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://huggingface.co/stepfun-ai/Step-5-Preview",
       "source_sha256": "50e51e230e933047b9b39a8f9906455fee18c1b73bcc66d51a5f8b539246636c",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -33125,8 +33705,16 @@
       "models": [
         "StepAudio 3 ASR Max"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-asr",
       "source_sha256": "081b56f2ec73926aaf36e1a8928e1a6313cf1cabb65c203870eb74a45529af38",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -34894,8 +35482,34 @@
       "models": [
         "Thinker-4B"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://github.com/UBTECH-Robot/Thinker",
       "source_sha256": "7552ec370a5b92551624088c19025a5cb12a68bf4970ff2c0c6efb60a98c53de",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
+      "figures": []
+    },
+    {
+      "id": "ubtech:thinker-rsi",
+      "vendor": "ubtech",
+      "title": "Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot",
+      "models": [
+        "Thinker-RSI"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/ubtech/technical-reports/thinker-rsi--arxiv-v3.pdf",
+      "source_url": "https://arxiv.org/abs/2612.18668",
+      "source_sha256": "56213448cd7541529b7c85a233142e32876df2b219b4c35318593e8209de8baf",
+      "source_version": "arxiv-v3",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-21; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-21 收录；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -35386,8 +36000,16 @@
       "models": [
         "Grok Bot 1.0"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://docs.x.ai/grok-bot/how-grok-bot-works",
       "source_sha256": "3629e59b8e6ae77517cd4904ff3a47eea3427ba4c940e0d01977a65f4fe73b7e",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -35458,8 +36080,16 @@
       "models": [
         "Grok Imagine Image 2.0"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://docs.x.ai/developers/model-capabilities/images/generation",
       "source_sha256": "a56627f5b8a4e1a670a4f0518f9178f2de83f21603f88efbaa757d45b84d8f04",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -35469,8 +36099,16 @@
       "models": [
         "Grok Imagine Video 1.5"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://docs.grok.com/developers/model-capabilities/video/generation",
       "source_sha256": "b03ca434da91b7038584aa689f8fe96939c05c3c7061990ea59dc2ea324f2f13",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -35518,8 +36156,16 @@
       "models": [
         "Grok Voice Transcribe 2.0"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://docs.x.ai/developers/model-capabilities/audio/speech-to-text",
       "source_sha256": "5f68ec333619d98db784142e0784e1f0b8b91f746463f90cdf631b9a06eec41d",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -36346,7 +36992,7 @@
       "source_pdf": null,
       "source_url": "https://huggingface.co/zai-org/GLM-5.3",
       "source_sha256": "a739253cd9a2aceb82ff2917a56bd150a1816fa4d5a3879beb0d6f9ee7f09619",
-      "source_version": "2026-10-14",
+      "source_version": "2026-12-15",
       "status": "available",
       "inspected_pages": [],
       "reason_en": "Complete source-native assets visually reviewed; original alt preserved without invented captions.",
@@ -36381,8 +37027,16 @@
       "models": [
         "GLM-5.4"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://docs.z.ai/guides/llm/glm-5.4",
       "source_sha256": "5cd830c5beef8feb2524c28069ae269b7357586d3cebbd5f9fb6c8c5a809089f",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {
@@ -36442,8 +37096,16 @@
       "models": [
         "GLM-ASR-Nano-2512"
       ],
+      "document_type": null,
+      "source_kind": "html",
       "source_pdf": null,
+      "source_url": "https://huggingface.co/zai-org/GLM-ASR-Nano-2512",
       "source_sha256": "d14267b7df06bb2a3b8cf1fab752b31caad49aaa5744dbbb8e9d14899a93b413",
+      "source_version": "2026-12-15",
+      "status": "no_native_static_figure_available",
+      "inspected_pages": [],
+      "reason_en": "",
+      "reason_cn": "",
       "figures": []
     },
     {

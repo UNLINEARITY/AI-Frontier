@@ -18,7 +18,7 @@ We introduce Magistral, Mistral’s first reasoning model and our own scalable r
 
 # 1 Introduction
 
-Enhancing the reasoning abilities of large language models (LLMs) has emerged as a key frontier in modern AI research. Reasoning models such as o1 \[10\] differ widely from classic chatbots, leveraging longer chains-of-thought to improve performance on complex tasks. The seminal work by \[2\] gave the community crucial insights on the Reinforcement Learning from Verifiable Rewards (RLVR) recipe, for creating reasoning models at scale.
+Enhancing the reasoning abilities of large language models (LLMs) has emerged as a key frontier in modern AI research. Reasoning models such as o1 [10] differ widely from classic chatbots, leveraging longer chains-of-thought to improve performance on complex tasks. The seminal work by [2] gave the community crucial insights on the Reinforcement Learning from Verifiable Rewards (RLVR) recipe, for creating reasoning models at scale.
 
 In this paper, we introduce Mistral’s first reasoning models: Magistral Small and Magistral Medium, based on the Mistral Small 3 and Mistral Medium 3 models respectively, and outline our proposed RLVR framework in detail. The key contributions of our paper are the following:
 
@@ -42,20 +42,20 @@ In this section, we outline the training methodology used to develop the Magistr
 
 ## 2.1 Reinforcement learning algorithm
 
-We use Group Relative Policy Optimization (GRPO) \[24\] as our RL algorithm. Unlike PPO \[23\], GRPO eliminates the need for a ‘critic model’, and instead uses the average reward from multiple generations per prompt from the policy to compute a baseline for advantage calculation. Specifically, GRPO optimizes the policy $\pi_{\theta}$ to maximize the following objective:
+We use Group Relative Policy Optimization (GRPO) [24] as our RL algorithm. Unlike PPO [23], GRPO eliminates the need for a ‘critic model’, and instead uses the average reward from multiple generations per prompt from the policy to compute a baseline for advantage calculation. Specifically, GRPO optimizes the policy $\pi_{\theta}$ to maximize the following objective:
 
 $$\begin{align*}
 \mathcal{J}_{\text{GRPO}}(\theta) &= \mathbb{E}_{q \sim P(Q), \{o_i\}_{i=1}^G \sim \pi_{\theta_{\text{old}}}(\cdot|q)} \\  \Bigg[ & \sum_{i=1}^{G} \sum_{t=1}^{|o_i|} \frac{1}{|o_i|} \Big( \min\left[\frac{\pi_\theta(o_{i,t}|q, o_{i,<t})}{\pi_{\theta_{\text{old}}}(o_{i,t}|q, o_{i,<t})} \hat{A}_{i,t}, \; \text{clip}(\frac{\pi_\theta(o_{i,t}|q, o_{i,<t})}{\pi_{\theta_{\text{old}}}(o_{i,t}|q, o_{i,<t})}, 1-\varepsilon, 1+\varepsilon)\hat{A}_{i,t}\right] \\
  -  & \beta D_{\mathrm{KL}}[\pi_\theta(\cdot|q) \| \pi_{\text{ref}}(\cdot|q)] \Big) \Bigg],
-\end{align*}$$ where $q$ represents queries drawn from the input dataset, $o$ represents the generation of the model, $\varepsilon$ is the PPO clipping threshold, $\beta$ is the KL penalty coefficient, and $D_{\mathrm{KL}}$ denotes the Kullback–Leibler divergence between the current policy $\pi_\theta$ and the reference policy $\pi_{\text{ref}}$. The relative advantage, or the group normalized advantage, is given by $\hat{A}_{i,t} = \frac{r_i - \mu}{\sigma}$ where $\mu$ and $\sigma$ are the mean and standard deviation of rewards computed within a single group. Building on prior work adapting GRPO for reasoning tasks  \[28, 14, 8\], we introduced several modifications:
+\end{align*}$$ where $q$ represents queries drawn from the input dataset, $o$ represents the generation of the model, $\varepsilon$ is the PPO clipping threshold, $\beta$ is the KL penalty coefficient, and $D_{\mathrm{KL}}$ denotes the Kullback–Leibler divergence between the current policy $\pi_\theta$ and the reference policy $\pi_{\text{ref}}$. The relative advantage, or the group normalized advantage, is given by $\hat{A}_{i,t} = \frac{r_i - \mu}{\sigma}$ where $\mu$ and $\sigma$ are the mean and standard deviation of rewards computed within a single group. Building on prior work adapting GRPO for reasoning tasks  [28, 14, 8], we introduced several modifications:
 
 **Eliminating KL divergence.** The KL divergence penalty constrains the online policy from deviating too much from a reference policy, helping to maintain alignment with the initial model. However, in GRPO, the policy diverges substantially regardless, and maintaining a copy of the reference model for KL computation incurs a compute cost we find unjustified. We remove the KL penalty entirely.
 
 **Loss normalization.** To avoid introducing length biases between generations in one group, we normalize the loss by first adding token-wise loss for all tokens and all generations and then dividing by the total length of generations in the group $\sum_{i=1}^G |o_i|$.
 
-**Advantage normalization.** We estimate the advantage of each token simply as $\hat{A}_{i, t} = \hat{A}_i = r_i - \mu$, where $\mu$ is the mean of rewards within a group. Following  \[1\], we additionally normalize the advantages in each minibatch as where $\hat{A}^{\text{mean}}$ and $\hat{A}^{\text{std}}$ are the sequence-wise mean and standard deviation of the advantages $\hat{A}_i$ in a minibatch.
+**Advantage normalization.** We estimate the advantage of each token simply as $\hat{A}_{i, t} = \hat{A}_i = r_i - \mu$, where $\mu$ is the mean of rewards within a group. Following  [1], we additionally normalize the advantages in each minibatch as where $\hat{A}^{\text{mean}}$ and $\hat{A}^{\text{std}}$ are the sequence-wise mean and standard deviation of the advantages $\hat{A}_i$ in a minibatch.
 
-**Relaxing the trust region’s upper bound.** We allow the model to explore rare but potentially insightful reasoning steps, preventing deterministic policies. We adopt the *Clip-Higher* \[28\] strategy to address entropy collapse. In standard GRPO, $\varepsilon$-clipping limits exploration by restricting the increase in probability of low-likelihood tokens, hindering the reinforcement of rare but important reasoning paths. By increasing the upper clipping threshold to $\varepsilon_{\text{high}}$, low-probability tokens have more room to grow, enhancing entropy and diversity in outputs, and improving reasoning exploration. We found that careful tuning of $\varepsilon_{\text{high}}$ is crucial to maintaining stability in the RL run. We adjusted it between 0.26 and 0.28 during the training to keep the group entropy stable.
+**Relaxing the trust region’s upper bound.** We allow the model to explore rare but potentially insightful reasoning steps, preventing deterministic policies. We adopt the *Clip-Higher* [28] strategy to address entropy collapse. In standard GRPO, $\varepsilon$-clipping limits exploration by restricting the increase in probability of low-likelihood tokens, hindering the reinforcement of rare but important reasoning paths. By increasing the upper clipping threshold to $\varepsilon_{\text{high}}$, low-probability tokens have more room to grow, enhancing entropy and diversity in outputs, and improving reasoning exploration. We found that careful tuning of $\varepsilon_{\text{high}}$ is crucial to maintaining stability in the RL run. We adjusted it between 0.26 and 0.28 during the training to keep the group entropy stable.
 
 **Eliminating non-diverse groups.** Groups where all generations are either entirely correct or wrong have zero advantage and therefore contribute nothing to the batch loss. This results in smaller gradients with increased noise sensitivity. To address this, we filter out all groups with zero advantage when forming training batches.
 
@@ -94,7 +94,7 @@ If the generated answer follows the required formatting, we extract the model so
 
 ### 2.2.3 Length penalty
 
-Following \[28\], we use soft length penalty to signal the model that the hard cutoff on maximal completion length is near. We fix two lengths $l_{\text{max}}$ and $l_{\text{cache}}$ and compute length penalty as $$\begin{equation}
+Following [28], we use soft length penalty to signal the model that the hard cutoff on maximal completion length is near. We fix two lengths $l_{\text{max}}$ and $l_{\text{cache}}$ and compute length penalty as $$\begin{equation}
     R_{\text{length}}(y) = \begin{cases}
         0, & |y| \leq l_{\text{max}} - l_{\text{cache}} \\
         -0.1\cdot\frac{|y| - l_{\text{max}} + l_{\text{cache}}}{l_{\text{cache}}},  &l_{\text{max}} - l_{\text{cache}} < |y| \leq l_{\text{max}}, \\
@@ -106,7 +106,7 @@ Following \[28\], we use soft length penalty to signal the model that the hard 
 
 A core design principle for Magistral is for it to reason in the same language as the user. Reinforcement learning on math and coding problems without any treatment often results in mixed-language model responses. In preliminary experiments without language constraints, we frequently observed outputs that mixed English, Chinese, and Russian words. While these outputs were coherent, they were undesirable from a user perspective.
 
-To prevent language switching, we translated 10% of our problems written in English to the following languages: French, Spanish, Italian, German, Chinese, and Russian. When calculating the reward for a conversation—a triple of $($problem, thoughts, answer$)$—we first normalized each of the three components by removing LaTeX content and code blocks, and then applied a fastText classifier \[12\] to each. If the classifier indicates that all three parts used the same language, we give an additional reward of $0.1$.
+To prevent language switching, we translated 10% of our problems written in English to the following languages: French, Spanish, Italian, German, Chinese, and Russian. When calculating the reward for a conversation—a triple of $($problem, thoughts, answer$)$—we first normalized each of the three components by removing LaTeX content and code blocks, and then applied a fastText classifier [12] to each. If the classifier indicates that all three parts used the same language, we give an additional reward of $0.1$.
 
 These simple modifications are sufficient to enable the model to closely follow the language of the user, with minimal code-switching, while maintaining performance on reasoning tasks. Although we only translated the original English problems into a few languages, we observed that the model could successfully generate chains of thought in arbitrary languages.
 
@@ -120,7 +120,7 @@ Figure 2: **Magistral’s system prompt.** The system prompt spells out the form
 
 Figure 3: **Online training pipeline.** 1) Generators continuously output completions to prompts from input data sources. 2) Whenever a completion is finished, it is sent to the appropriate verifier. 3) Each sequence is sent to a different data parallel group using a pre-set permutation until every data parallel group has enough sequences to form a batch. 4) A single gradient step is performed and the trainer and generators are updated. In the generators, weights are replaced mid-generation, which means that in-flight generations continue with a slightly outdated key-value cache, as we do not refresh the cache. Since the model resides on GPUs in both the trainer and the generators, the weights are transferred using NCCL for optimal performance. The model weights are dynamically consolidated to accommodate the different sharding topologies between trainers and generators.
 
-In this section, we present our infrastructure for online training. We adopt a distributed RL training system similar to those proposed in several prior works \[3, 7, 18, 25, 27\] that coordinates three kinds of workers:
+In this section, we present our infrastructure for online training. We adopt a distributed RL training system similar to those proposed in several prior works [3, 7, 18, 25, 27] that coordinates three kinds of workers:
 
 - **Trainers** maintain the main copy of the model weights and perform gradient updates.
 
@@ -136,7 +136,7 @@ Generators are a significant part of the total compute and the part that’s uni
 
 In order to train without any approximation, we could process batches sequentially: start generators on a batch, wait for all sequences to complete, update the model weights for both trainers and generators, and repeat. However, this approach leads to idle generators and low pipeline efficiency due to heterogeneous completion times. Instead, we prioritize efficiency and operate the generators continuously at maximum throughput without ever waiting for the trainers. We constantly gather groups from the generators, verify them, and update the trainers. After these updates, the trainers send the new weights to the generators via NCCL, without discarding the in-flight sequences currently being generated. Broadcasting weights from GPUs to GPUs is crucial as it reduces the time required for a single update to below 5 seconds, even with large models and large world sizes. We illustrate this process in Figure 3.
 
-As a solution is generated for a single prompt, it may experience multiple updates to the model weights, reflecting the latest improvements from the trainers. By the time it is fully processed and sent to the trainers, the model weights may have been updated several times, but the latest tokens are always generated on-policy. When updating the model weights, the hidden states previously stored in the key-value cache become slightly outdated because they were computed by previous versions of the model. For performance, we find that recomputing the key-value cache is not necessary, potentially due to off-policy corrections inherent to the loss function \[23\].
+As a solution is generated for a single prompt, it may experience multiple updates to the model weights, reflecting the latest improvements from the trainers. By the time it is fully processed and sent to the trainers, the model weights may have been updated several times, but the latest tokens are always generated on-policy. When updating the model weights, the hidden states previously stored in the key-value cache become slightly outdated because they were computed by previous versions of the model. For performance, we find that recomputing the key-value cache is not necessary, potentially due to off-policy corrections inherent to the loss function [23].
 
 #### Trainer optimization.
 
@@ -154,7 +154,7 @@ We started with a large but noisy problem set of around 700k samples. We first p
 
 #### Difficulty filtering.
 
-We implemented a two-stage filtering pipeline to curate a dataset of problems at a ‘goldilocks’ difficulty level, neither too easy nor too hard for the model to learn from. First, we performed an initial difficulty assessment using Mistral Large 2 \[16\], by sampling $16$ solutions for each problem and removing the ones that are either never solved or solved with a high success rate. This initial, curated set of problems was then used to train a 24B model via our online RL pipeline, resulting in a small but capable checkpoint which we use solely for grading.
+We implemented a two-stage filtering pipeline to curate a dataset of problems at a ‘goldilocks’ difficulty level, neither too easy nor too hard for the model to learn from. First, we performed an initial difficulty assessment using Mistral Large 2 [16], by sampling $16$ solutions for each problem and removing the ones that are either never solved or solved with a high success rate. This initial, curated set of problems was then used to train a 24B model via our online RL pipeline, resulting in a small but capable checkpoint which we use solely for grading.
 
 In the second stage, this stronger, RL-trained model was used to re-grade the entire original dataset. We again sampled 16 responses for each problem, filtering out the easiest and the still-unsolved problems. We then further filter out potentially incorrect problems where a majority of samples have the same final answer but disagree with the “ground-truth’’ answer. This is because when the model consistently reaches a consensus that contradicts the reference solution, the problems themselves are more likely to have wrong ground-truth answers.
 
@@ -178,17 +178,17 @@ Finally, where applicable, problem statements are duplicated to require code in 
 
 Figure 4: **Overview of the filtering, training and RL stages discussed in the paper**. We do RL over Mistral Medium 3 to get Magistral Medium. We use this model to generate answers for a large set of diverse prompts. We use these generated traces to finetune Mistral Small 3 and then perform RL to get Magistral Small.
 
-In this section we present the Magistral models. Our goal is to answer two questions: (i) how far can one get with pure reinforcement learning on a large base model? (ii) given a strong teacher model, how can one achieve the strongest possible lightweight model? To this end, we trained Magistral Medium, on top of Mistral Medium 3 \[17\] with pure RL; and Magistral Small, which began with SFT traces derived from Magistral Medium.
+In this section we present the Magistral models. Our goal is to answer two questions: (i) how far can one get with pure reinforcement learning on a large base model? (ii) given a strong teacher model, how can one achieve the strongest possible lightweight model? To this end, we trained Magistral Medium, on top of Mistral Medium 3 [17] with pure RL; and Magistral Small, which began with SFT traces derived from Magistral Medium.
 
 ## 5.1 Evaluation benchmarks and baselines
 
-We report results on benchmarks that assess capabilities in the fields of mathematics, coding, and STEM. For math, we provide results on the American Invitational Mathematics Examination benchmarks (AIME’24, AIME’25), and on the MATH dataset \[6\]. In coding, we include LiveCodeBench (both v5 and v6 versions) \[11\], and Aider Polyglot \[4\]. For STEM, we report results based on the GPQA dataset \[21\]. Additionally, we also report our results on the text-only questions from Humanity’s Last Exam \[20\] which comprises of 2,500 questions across dozens of subjects, including mathematics, humanities, and natural sciences. For all evaluation tasks, we set the temperature to 0.7 and use a top-p of 1.0 for Math evals and GPQA, and 0.95 for coding tasks. The maximum token length is set to 40k for AIME and LiveCodeBench, and 32k for all other evaluations.
+We report results on benchmarks that assess capabilities in the fields of mathematics, coding, and STEM. For math, we provide results on the American Invitational Mathematics Examination benchmarks (AIME’24, AIME’25), and on the MATH dataset [6]. In coding, we include LiveCodeBench (both v5 and v6 versions) [11], and Aider Polyglot [4]. For STEM, we report results based on the GPQA dataset [21]. Additionally, we also report our results on the text-only questions from Humanity’s Last Exam [20] which comprises of 2,500 questions across dozens of subjects, including mathematics, humanities, and natural sciences. For all evaluation tasks, we set the temperature to 0.7 and use a top-p of 1.0 for Math evals and GPQA, and 0.95 for coding tasks. The maximum token length is set to 40k for AIME and LiveCodeBench, and 32k for all other evaluations.
 
-For baselines we include results from \[2\], which reports comparable datapoints for training with RL at scale, both with and without SFT on traces from a reasoning model.
+For baselines we include results from [2], which reports comparable datapoints for training with RL at scale, both with and without SFT on traces from a reasoning model.
 
 ## 5.2 Magistral Medium – reasoning RL from scratch
 
-Here our goal is to evaluate the quality of our RL stack by training a model without any ‘cold start’ (i.e priming for reasoning by distillation of reasoning traces). We used Mistral Medium 3 Instruct \[17\] as the starting checkpoint for this run. Training was done in multiple stages with distinct hyper-parameters. Particularly, the stages were designed to ensure the following criteria were always satisfied:
+Here our goal is to evaluate the quality of our RL stack by training a model without any ‘cold start’ (i.e priming for reasoning by distillation of reasoning traces). We used Mistral Medium 3 Instruct [17] as the starting checkpoint for this run. Training was done in multiple stages with distinct hyper-parameters. Particularly, the stages were designed to ensure the following criteria were always satisfied:
 
 1.  **Dataset is not too easy.** As the model performance increases, we increase the difficulty of the data. Harder data splits are constructed by including more complicated data (which were filtered out in earlier stages) or removing completely solved problems from the data.
 
@@ -196,7 +196,7 @@ Here our goal is to evaluate the quality of our RL stack by training a model wit
 
 3.  **KV-cache memory burden is not too large.** As generation length increases, the memory usage associated with the KV cache increases. To address this, we scale down the total number of concurrent requests running $n_{\text{async}}$, the batch size $n_{\text{batch}}$, and the minibatch size $n_{\text{minibatch}}$. The impact of batch size is discussed in Section 6.3. During training we decreased batch size twice as $8\text{k}\to 4\text{k}$ and $4\text{k}\to2\text{k}$.
 
-Table 2 shows the results of Magistral Medium trained with pure RL, compared against analogous experiments from \[2\]. We find our RL pipeline alone yields a nearly 50% accuracy increase in AIME ’24 (pass@1), and 30% on LiveCodeBench (v5).
+Table 2 shows the results of Magistral Medium trained with pure RL, compared against analogous experiments from [2]. We find our RL pipeline alone yields a nearly 50% accuracy increase in AIME ’24 (pass@1), and 30% on LiveCodeBench (v5).
 
 ## 5.3 Magistral Small – RL on top of reasoning SFT bootstrapping
 
@@ -204,11 +204,11 @@ Given a strong ‘teacher’ model in Magistral Medium, we next explore how one 
 
 In contrast with pure RL training (which benefits from a small set of extremely clean and difficult training points, Section 4), we find diversity of prompts to be important for the reasoning cold-start. We begin by extracting traces with correct answers from the RL training of Magistral Medium, excluding those from early steps with short CoTs. We also maintain a mixed difficulty level of the problems by limiting number of generations per problem to avoid biasing the collected traces towards easier problems and also upsampling problems with lower pass rates.
 
-We augment this SFT cold-start data by generating responses from our Magistral Medium on a large set of diverse prompts, sourced from OpenThoughts \[5\] and the code subset of OpenR1 \[9, 19\]. We perform additional filtering on top and kept a subset of the prompts. This gives us a reasoning dataset with mixed difficulty. We also include 10% of datapoints for general instruction tuning in order to preserve non-reasoning capabilities. We finetuned Mistral Small 3 Instruct (a 24-billion parameter model) for 4 epochs, and chose the best checkpoint on AIME’24 as the initial checkpoint for the following RL stage.
+We augment this SFT cold-start data by generating responses from our Magistral Medium on a large set of diverse prompts, sourced from OpenThoughts [5] and the code subset of OpenR1 [9, 19]. We perform additional filtering on top and kept a subset of the prompts. This gives us a reasoning dataset with mixed difficulty. We also include 10% of datapoints for general instruction tuning in order to preserve non-reasoning capabilities. We finetuned Mistral Small 3 Instruct (a 24-billion parameter model) for 4 epochs, and chose the best checkpoint on AIME’24 as the initial checkpoint for the following RL stage.
 
 We then trained this SFT checkpoint with RL using a batch size of 2048 sequences, and a maximum non-penalized completion length $l_{\text{max}} - l_{\text{cache}}$ of 32k. We used a sampling temperature of 1.0 for our generations, as it provided the best balance between avoiding the lack of diversity seen at lower temperatures and the incoherent outputs generated at higher temperatures. We use a $\varepsilon_{\text{high}}$ of 0.3, to encourage exploration, as the cold-started model yielded responses with far lower entropy.
 
-Table 3 shows the performance of the 24B model trained under three different paradigms: with SFT alone; with RL alone; and with RL on top of the cold-start checkpoint. Here, contrary to findings from \[2\], we find one can get substantial boosts with RL even on a smaller base model, over and above distillation from the larger teacher. This underscores the strength of the RL stack introduced in this work.
+Table 3 shows the performance of the 24B model trained under three different paradigms: with SFT alone; with RL alone; and with RL on top of the cold-start checkpoint. Here, contrary to findings from [2], we find one can get substantial boosts with RL even on a smaller base model, over and above distillation from the larger teacher. This underscores the strength of the RL stack introduced in this work.
 
 | **Task** | **Mistral Medium 3** | **Magistral Medium** | **DeepSeek-v3** | **DeepSeek-R1-Zero** | **DeepSeek-R1** |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -266,7 +266,7 @@ Table 5: Cross-domain generalization during math-only and code-only RL for a 24B
 
 ## 6.2 Distillation vs. RL for small models
 
-Previous works \[2\] have observed that smaller models relying solely on RL may not be able to achieve performance comparable to those distilled from larger reasoning models. However, our findings contradict this observation: we achieved strong results even with pure RL on top of Mistral Small 3. As shown in Figure 5, our Mistral Small 3 with pure RL achieves similar performance on AIME’24 as the distilled version. It even outperforms the distilled version on MATH and GPQA, but has slightly lower performance on code benchmarks such as LiveCodeBench. These results suggest that the benefits of RL are not exclusive to larger base models and hold equally well for smaller models. Furthermore, our findings indicate that the RL on top of the distilled checkpoint can yield even better performance, leading to over 5 points gain across various benchmarks.
+Previous works [2] have observed that smaller models relying solely on RL may not be able to achieve performance comparable to those distilled from larger reasoning models. However, our findings contradict this observation: we achieved strong results even with pure RL on top of Mistral Small 3. As shown in Figure 5, our Mistral Small 3 with pure RL achieves similar performance on AIME’24 as the distilled version. It even outperforms the distilled version on MATH and GPQA, but has slightly lower performance on code benchmarks such as LiveCodeBench. These results suggest that the benefits of RL are not exclusive to larger base models and hold equally well for smaller models. Furthermore, our findings indicate that the RL on top of the distilled checkpoint can yield even better performance, leading to over 5 points gain across various benchmarks.
 
 ![](images/fc75aeb4a6901263b899572b4dd19b02c990ee4ac195f1e7b0b1a8ceb8e8c7e7.webp)
 
@@ -294,7 +294,7 @@ We experimented with the following advantage normalization methods:
 
 - No normalization - do not normalize advantages
 
-Previous works \[14, 1\] have noted that normalization over a group of generations for a given question can lead to a bias where easy questions or hard questions are upweighted due to their lower standard deviation values. However, we did not observe any significant effects on evaluation performance or the growth of the length as shown in Figure 7. Hence, we decided to use minibatch normalization for all our experiments.
+Previous works [14, 1] have noted that normalization over a group of generations for a given question can lead to a bias where easy questions or hard questions are upweighted due to their lower standard deviation values. However, we did not observe any significant effects on evaluation performance or the growth of the length as shown in Figure 7. Hence, we decided to use minibatch normalization for all our experiments.
 
 ![](images/c3c164076a53c5b8a0f15f058cd147ab41f63c9d29746fbc2b8caf92170b1aa6.webp)
 
@@ -306,9 +306,9 @@ In this section, we investigate the dynamics of RL training and present evidence
 
 ## 7.1 Reinforcement learning moves weights in low-dimensional space
 
-To better understand the dynamics of Magistral during RL training, we follow the method of  \[13\] to analyze the **Magistral Small RL-only** run and visualize the loss landscape around the final checkpoint.
+To better understand the dynamics of Magistral during RL training, we follow the method of  [13] to analyze the **Magistral Small RL-only** run and visualize the loss landscape around the final checkpoint.
 
-First, we stack the weights of all intermediate checkpoints in a matrix $X \in \mathbb{R}^{T\times W}$, where $T$ is the number of checkpoints and $W$ is the number of weights. Then, we subtract the mean weights across the $T$ checkpoints and perform a PCA analysis to find two principal components of the matrix $X$ in the weight space. Since the weight space is very high-dimensional, we use the iterative Lanczos-Arnoldi algorithm \[22\] to find the top-2 eigenvectors of $X^TX$. As a result, we obtain two components $c_1$ and $c_2$ that we L2-normalize to have a unit norm.
+First, we stack the weights of all intermediate checkpoints in a matrix $X \in \mathbb{R}^{T\times W}$, where $T$ is the number of checkpoints and $W$ is the number of weights. Then, we subtract the mean weights across the $T$ checkpoints and perform a PCA analysis to find two principal components of the matrix $X$ in the weight space. Since the weight space is very high-dimensional, we use the iterative Lanczos-Arnoldi algorithm [22] to find the top-2 eigenvectors of $X^TX$. As a result, we obtain two components $c_1$ and $c_2$ that we L2-normalize to have a unit norm.
 
 Second, we perturb the final checkpoint weights $w^* \in \mathbb{R}^{W}$ by adding two components as $$\begin{equation}
 
@@ -333,11 +333,11 @@ Figure 10: **Performance on multimodal benchmarks.**
 
 The initial checkpoints utilized for RL training, Mistral Small 3 and Mistral Medium 3, are multimodal models and come with associated vision encoders. During the RL training phase, as the models are trained on text-only data, one might expect the multimodal performance to degrade. However, on the contrary, we discover that the models not only retain their multimodal capabilities, but unexpectedly develop enhanced multimodal reasoning abilities. The resulting models also showcase improved performance on multimodal benchmarks.
 
-We report results multimodal benchmarks designed to assess reasoning capabilities, specifically MathVista \[15\], MMMU \[29\], and MMMU-Pro \[30\]. Our results in Figure 10 show no performance regression across most benchmarks, with notable improvements observed on MMMU (+5%, reaching 70%), MMMU-Pro-Standard (+4.4%, reaching 57.9%) and MMMU-Pro-Vision (+12%, reaching 52.1%). While the most significant improvements are seen in scientific questions that require textual reasoning, we observe that the model transfers its extended thinking process across all types of questions (see Figures 14 15 16 for qualitative examples).
+We report results multimodal benchmarks designed to assess reasoning capabilities, specifically MathVista [15], MMMU [29], and MMMU-Pro [30]. Our results in Figure 10 show no performance regression across most benchmarks, with notable improvements observed on MMMU (+5%, reaching 70%), MMMU-Pro-Standard (+4.4%, reaching 57.9%) and MMMU-Pro-Vision (+12%, reaching 52.1%). While the most significant improvements are seen in scientific questions that require textual reasoning, we observe that the model transfers its extended thinking process across all types of questions (see Figures 14 15 16 for qualitative examples).
 
 ## 7.3 Impact of RL on other capabilities
 
-Similar to the multimodal capabilities mentioned in Section 7.2, our RL checkpoint maintains and even improves its tool calling and instruction following capabilities \[31\] (Table 6). This allows us to integrate the model out-of-the-box with existing tools as shown.
+Similar to the multimodal capabilities mentioned in Section 7.2, our RL checkpoint maintains and even improves its tool calling and instruction following capabilities [31] (Table 6). This allows us to integrate the model out-of-the-box with existing tools as shown.
 
 | **Category** | **Benchmark** | **Mistral Medium 3** | **Magistral Medium** |
 |:---|:---|:--:|:--:|
@@ -368,11 +368,11 @@ Figure 11: **Binary vs proportional reward for code problems.** (a) Accuracy on 
 
 Figure 12: **Impact of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ε</mi><mtext mathvariant="normal">high</mtext></msub><annotation encoding="application/x-tex">\varepsilon_{\text{high}}</annotation></semantics></math> on the entropy distribution throughout training.** (a) Entropy evolution throughout training of a 3B model on a **math only** dataset. Entropy drops with entropy bonus, while higher <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ε</mi><mtext mathvariant="normal">high</mtext></msub><annotation encoding="application/x-tex">\varepsilon_{\text{high}}</annotation></semantics></math> maintains entropy, allowing for better exploration. (b) Entropy evolution throughout training of a 3B model on a **math and code** dataset. Entropy explodes with entropy bonus, even though the coefficient is the same as the math only version. Higher <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ε</mi><mtext mathvariant="normal">high</mtext></msub><annotation encoding="application/x-tex">\varepsilon_{\text{high}}</annotation></semantics></math> behaves better, allowing entropy to decrease.
 
-To encourage exploration and prevent entropy collapse during RL training, a common strategy in the literature \[23\] is to add an entropy bonus loss term. However, we found this strategy to be unstable as the effect of the entropy bonus varies significantly depending on the dataset. For a math-only dataset, entropy drops with the entropy bonus, while a higher $\varepsilon_{\text{high}}$ maintains entropy, enhancing exploration (Figure 12a). On a math and code dataset, entropy increases excessively with the entropy bonus (even with the same coefficient as in the math-only run), while a higher $\varepsilon_{\text{high}}$ allows entropy to decrease, improving exploitation (Figure 12b).
+To encourage exploration and prevent entropy collapse during RL training, a common strategy in the literature [23] is to add an entropy bonus loss term. However, we found this strategy to be unstable as the effect of the entropy bonus varies significantly depending on the dataset. For a math-only dataset, entropy drops with the entropy bonus, while a higher $\varepsilon_{\text{high}}$ maintains entropy, enhancing exploration (Figure 12a). On a math and code dataset, entropy increases excessively with the entropy bonus (even with the same coefficient as in the math-only run), while a higher $\varepsilon_{\text{high}}$ allows entropy to decrease, improving exploitation (Figure 12b).
 
-Instead, we found it more effective to depend on $\varepsilon_{\text{high}}$, as also noted in literature \[28, 26\]. This method avoids the instability issues associated with entropy bonuses.
+Instead, we found it more effective to depend on $\varepsilon_{\text{high}}$, as also noted in literature [28, 26]. This method avoids the instability issues associated with entropy bonuses.
 
-Another approach for controlling entropy is adding a KL term to the PPO loss. However, as the generation distribution is expected to deviate significantly from the original model, we found that using a KL penalty primarily hinders training, consistent with previous findings \[28\]. We attempted using an exponential moving average of the weights during training as a reference for KL, but found it simpler to manually adjust $\varepsilon_{\text{high}}$.
+Another approach for controlling entropy is adding a KL term to the PPO loss. However, as the generation distribution is expected to deviate significantly from the original model, we found that using a KL penalty primarily hinders training, consistent with previous findings [28]. We attempted using an exponential moving average of the weights during training as a reference for KL, but found it simpler to manually adjust $\varepsilon_{\text{high}}$.
 
 ![](images/eb8efb5fe7eece3e008a21924c8b1a6dd4b40c0262c635ceb1d8b1dd1ec9f419.webp)
 
@@ -380,7 +380,7 @@ Figure 13: **Benchmark performance of Magistral Medium fine-tuned on open-source
 
 # 8 RL on model finetuned using OSS reasoning traces
 
-As an experiment, we also tried to first finetune Mistral Medium 3 using open source reasoning datasets OpenThoughts \[5\] and the code subset of OpenR1 \[9, 19\] including both the prompts and the generations from these datasets i.e. Deepseek R1 generated traces. This included a total of about 1.3M generations. We then run RL on top of this finetuned checkpoint using our most difficult subset of the data. As shown in Figure 13, applying RL yields substantial performance gains over the SFT checkpoint. Notably, the RL model improves by over 10 points on AIME’25 and 5 points on LiveCodeBench, achieving a final performance level on par with Deepseek-R1 on code and math benchmarks.
+As an experiment, we also tried to first finetune Mistral Medium 3 using open source reasoning datasets OpenThoughts [5] and the code subset of OpenR1 [9, 19] including both the prompts and the generations from these datasets i.e. Deepseek R1 generated traces. This included a total of about 1.3M generations. We then run RL on top of this finetuned checkpoint using our most difficult subset of the data. As shown in Figure 13, applying RL yields substantial performance gains over the SFT checkpoint. Notably, the RL model improves by over 10 points on AIME’25 and 5 points on LiveCodeBench, achieving a final performance level on par with Deepseek-R1 on code and math benchmarks.
 
 # 9 Conclusion
 

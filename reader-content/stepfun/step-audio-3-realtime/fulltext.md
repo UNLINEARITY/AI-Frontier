@@ -26,9 +26,9 @@ Figure 1: Benchmark results for StepAudio 3 ASR Max and StepAudio 3 Realtime (bl
 
 Natural spoken interaction requires a system to follow the user while managing its own response. A pause may occur before a request is complete, and an utterance during model speech may be an acknowledgment or a substantive interruption. Complex requests introduce another challenge: the model must reason carefully while keeping the conversation responsive. Tool use extends this challenge because an external task may outlast the spoken exchange that initiated it.
 
-Advances in speech recognition have combined acoustic representations with the linguistic knowledge of large language models \[36, 4, 25\]. Audio-language models now support broader acoustic understanding and direct speech generation \[5, 41, 23, 48, 51\]. Streaming and full-duplex systems further allow listening and speaking to overlap \[44, 11, 49, 55\]. Together, these capabilities allow responses to account for linguistic content, vocal delivery, and conversational timing.
+Advances in speech recognition have combined acoustic representations with the linguistic knowledge of large language models [36, 4, 25]. Audio-language models now support broader acoustic understanding and direct speech generation [5, 41, 23, 48, 51]. Streaming and full-duplex systems further allow listening and speaking to overlap [44, 11, 49, 55]. Together, these capabilities allow responses to account for linguistic content, vocal delivery, and conversational timing.
 
-StepAudio 3 Realtime builds on the Step-Audio series’ shared audio-language foundation \[22, 43, 56, 26\]. Its focus is the coordination of perception, reasoning, and action as a conversation unfolds. We organize these functions as a listen, converse, think, and act loop. Deep Perception captures linguistic and nonverbal acoustic evidence. Seamless Duplex uses user and model speech to manage the conversational floor. Think-While-Speaking \[47\] coordinates reasoning with spoken delivery, supported by Adaptive Thinking and multi-token prediction. A streaming Voice Agent carries conversational intent into tool execution and incorporates the results into subsequent dialogue. These functions operate concurrently as needed, with new user input shaping the ongoing interaction.
+StepAudio 3 Realtime builds on the Step-Audio series’ shared audio-language foundation [22, 43, 56, 26]. Its focus is the coordination of perception, reasoning, and action as a conversation unfolds. We organize these functions as a listen, converse, think, and act loop. Deep Perception captures linguistic and nonverbal acoustic evidence. Seamless Duplex uses user and model speech to manage the conversational floor. Think-While-Speaking [47] coordinates reasoning with spoken delivery, supported by Adaptive Thinking and multi-token prediction. A streaming Voice Agent carries conversational intent into tool execution and incorporates the results into subsequent dialogue. These functions operate concurrently as needed, with new user input shaping the ongoing interaction.
 
 Figure 1 summarizes ASR results for StepAudio 3 ASR Max and the capability evaluations of StepAudio 3 Realtime. The realtime model leads the reported baselines on four of eight audio-understanding benchmarks and achieves the highest reported Overall score on the Artificial Analysis Full-Duplex Bench. The results also identify remaining gaps in multi-turn constraint following and retail tool-use tasks. Section 8 presents the protocols and domain-level analysis.
 
@@ -56,7 +56,7 @@ The Voice Agent extends the interaction to tasks that require tools. It resolves
 
 ## 3.1 System Architecture
 
-StepAudio 3 Realtime uses a mixture-of-experts architecture. The audio frontend uses the Audio Transformer (AuT) encoder from Qwen3-Omni \[51\]. An adapter maps the encoder outputs into the representation space of the language model.
+StepAudio 3 Realtime uses a mixture-of-experts architecture. The audio frontend uses the Audio Transformer (AuT) encoder from Qwen3-Omni [51]. An adapter maps the encoder outputs into the representation space of the language model.
 
 Figure 3 summarizes the system architecture. The full-duplex input path incorporates user and model audio streams. Audio representations pass through the encoder and adapter to the LLM decoder. Text tokens enter the decoder through a separate input path, allowing it to jointly condition on acoustic information and textual context. The generator produces streaming model audio, which returns to the model audio stream for subsequent interaction. Section 5 describes conversational-floor management.
 
@@ -68,7 +68,7 @@ The speech generator produces incremental output with context-appropriate tone a
 
 ## 3.2 Three-Stage Pretraining
 
-**Data curation.** Pretraining data are prepared through an automated large-scale audio curation pipeline \[26\]. Raw audio is filtered with sound event detection and voice activity detection, then merged and resegmented into samples of suitable duration that preserve semantic completeness. The pipeline assigns audio-level metadata such as quality, synthetic-speech likelihood, and speaker count. It also uses multiple recognition systems for transcription and language identification, cross-checks their outputs, and grades samples by acoustic and semantic quality. These annotations support quality-aware sampling across training stages. For StepAudio 3 Realtime, the pipeline is extended to broaden language coverage and support the sustained perception and interaction demands of realtime dialogue.
+**Data curation.** Pretraining data are prepared through an automated large-scale audio curation pipeline [26]. Raw audio is filtered with sound event detection and voice activity detection, then merged and resegmented into samples of suitable duration that preserve semantic completeness. The pipeline assigns audio-level metadata such as quality, synthetic-speech likelihood, and speaker count. It also uses multiple recognition systems for transcription and language identification, cross-checks their outputs, and grades samples by acoustic and semantic quality. These annotations support quality-aware sampling across training stages. For StepAudio 3 Realtime, the pipeline is extended to broaden language coverage and support the sustained perception and interaction demands of realtime dialogue.
 
 **Training stages.** Pretraining is organized into modality alignment, multimodal mixed training, and cooldown stages. The modality-alignment stage establishes the interface between acoustic representations and the language model. Multimodal mixed training then develops joint audio-text modeling at scale. The cooldown stage places greater weight on high-quality data to refine the resulting foundation. Across the three stages, StepAudio 3 Realtime uses a fixed sequence length of 32K and processes 1.2T training tokens.
 
@@ -90,15 +90,15 @@ Perception combines lexical understanding with cues about the speaker, vocal del
 
 StepAudio 3 ASR Max and StepAudio 3 Realtime share the same pretraining and midtraining stages. They diverge only during supervised fine-tuning, where the ASR branch is specialized for transcription and the realtime branch is tuned for spoken interaction.
 
-**Supervised fine-tuning.** The ASR-specialized model is fine-tuned with examples packed into sequences of up to 32K tokens. We apply time-frequency masking following the augmentation principle of SpecAugment \[34\], while keeping the audio encoder frozen and updating the audio-language adapter and language decoder to produce normalized transcripts. For context-aware recognition, an example may additionally provide dialogue history, a preceding model response, a scenario description, or task-specific terminology as optional evidence. The target transcript remains grounded in the input waveform, allowing the model to use relevant context without simply copying unrelated terms.
+**Supervised fine-tuning.** The ASR-specialized model is fine-tuned with examples packed into sequences of up to 32K tokens. We apply time-frequency masking following the augmentation principle of SpecAugment [34], while keeping the audio encoder frozen and updating the audio-language adapter and language decoder to produce normalized transcripts. For context-aware recognition, an example may additionally provide dialogue history, a preceding model response, a scenario description, or task-specific terminology as optional evidence. The target transcript remains grounded in the input waveform, allowing the model to use relevant context without simply copying unrelated terms.
 
-**Short- and long-form ASR data.** The ASR mixture combines short labeled utterances with long pseudo-labeled recordings. Multiple recognition systems transcribe segmented audio, and their hypotheses are aligned and fused with Recognizer Output Voting Error Reduction (ROVER) \[16\]. Agreement-based filtering selects reliable segments for recomposition into longer sessions. LLM then restores punctuation and improves consistency across each session.
+**Short- and long-form ASR data.** The ASR mixture combines short labeled utterances with long pseudo-labeled recordings. Multiple recognition systems transcribe segmented audio, and their hypotheses are aligned and fused with Recognizer Output Voting Error Reduction (ROVER) [16]. Agreement-based filtering selects reliable segments for recomposition into longer sessions. LLM then restores punctuation and improves consistency across each session.
 
 **Long-tail terminology augmentation.** Rare names and technical terms are often confused with common words that sound similar. We therefore build targeted synthetic training examples for these cases. An LLM expands a knowledge taxonomy to identify categories rich in homophones, uncommon characters, abbreviations, and product identifiers. We enumerate candidate terms, remove duplicates, and place the terms in natural carrier sentences. These sentences are converted to speech and retained only when their pronunciation is consistent with the target text.[^1] For acoustically confusable terms, selected examples may also include dialogue history or entity hints. This teaches the model to use relevant context while avoiding unrelated lexical substitutions.
 
 ### 4.1.2 Evaluation
 
-**Benchmarks.** We evaluate StepAudio 3 ASR Max on five standard public test sets: LibriSpeech test-clean and test-other \[33\], AISHELL-1  \[6\], and WenetSpeech test-net and test-meeting  \[53\]. English results use word error rate (WER), while Mandarin results use character error rate (CER). To assess the linguistic knowledge targeted by our long-tail terminology augmentation, we additionally use the publicly released ContextASR-Bench \[45\], which provides long-form, multi-domain, entity-rich speech in English and Mandarin. We use its Contextless setting without domain labels, entity lists, or external hotword injection; English subsets are evaluated with WER and Mandarin subsets with CER.
+**Benchmarks.** We evaluate StepAudio 3 ASR Max on five standard public test sets: LibriSpeech test-clean and test-other [33], AISHELL-1  [6], and WenetSpeech test-net and test-meeting  [53]. English results use word error rate (WER), while Mandarin results use character error rate (CER). To assess the linguistic knowledge targeted by our long-tail terminology augmentation, we additionally use the publicly released ContextASR-Bench [45], which provides long-form, multi-domain, entity-rich speech in English and Mandarin. We use its Contextless setting without domain labels, entity lists, or external hotword injection; English subsets are evaluated with WER and Mandarin subsets with CER.
 
 | **Test set** | **StepAudio 3 ASR Max** | **Doubao 2.0 ASR** | **Seed 2.0 Lite** | **HY3.0 ASR Preview** |
 |:---|:--:|:--:|:--:|:--:|
@@ -145,7 +145,7 @@ StepAudio 3 Realtime leads the reported baselines on four of the eight benchmark
 
 # 5 Seamless Duplex: Conversational Floor Management
 
-A central challenge in full-duplex dialogue is determining when to take, retain, or yield the conversational floor. This requires distinguishing pauses within an unfinished utterance from turn completion, and brief acknowledgments from attempts to interrupt. Resolving these ambiguities relies on acoustic evidence interpreted in the context of the unfolding dialogue \[11, 49, 15\].
+A central challenge in full-duplex dialogue is determining when to take, retain, or yield the conversational floor. This requires distinguishing pauses within an unfinished utterance from turn completion, and brief acknowledgments from attempts to interrupt. Resolving these ambiguities relies on acoustic evidence interpreted in the context of the unfolding dialogue [11, 49, 15].
 
 To support these decisions, StepAudio 3 Realtime integrates incoming user speech, ongoing model speech, and dialogue history for context-aware conversational-floor management. Figure 5 illustrates the dual-stream architecture and the temporal interleaving of audio blocks with interaction-state tokens.
 
@@ -159,7 +159,7 @@ The system tracks its interaction state incrementally through the time-interleav
 
 ## 5.2 Context-Aware Interaction Control
 
-The conversational role of a user utterance depends on its relation to the ongoing dialogue \[55\]. For example, “right” may function as a backchannel acknowledging the model’s explanation or as a preface to a correction. The system uses both audio streams and dialogue history to interpret these context-dependent roles and guide floor-management decisions.
+The conversational role of a user utterance depends on its relation to the ongoing dialogue [55]. For example, “right” may function as a backchannel acknowledging the model’s explanation or as a preface to a correction. The system uses both audio streams and dialogue history to interpret these context-dependent roles and guide floor-management decisions.
 
 #### Pauses and turn endings.
 
@@ -267,11 +267,11 @@ StepAudio 3 achieves a macro average of 73.0, above Doubao 2.0 Lite at 70.5 and 
 
 ## 6.3 Think-While-Speaking
 
-Think-While-Speaking coordinates realtime reasoning in StepAudio 3 Realtime. It builds on the two-process design of Mind-Paced Speaking \[47\]. Two concurrent calls to the same audio model act as a Formulation Brain and an Articulation Brain. The Formulation Brain generates a private reasoning trace. The Articulation Brain produces short response segments conditioned on the reasoning available so far and on the response already spoken.
+Think-While-Speaking coordinates realtime reasoning in StepAudio 3 Realtime. It builds on the two-process design of Mind-Paced Speaking [47]. Two concurrent calls to the same audio model act as a Formulation Brain and an Articulation Brain. The Formulation Brain generates a private reasoning trace. The Articulation Brain produces short response segments conditioned on the reasoning available so far and on the response already spoken.
 
 Playback-aware scheduling releases response segments according to the progress of the streaming output audio while formulation continues in parallel. Once formulation finishes, the remaining response can use the complete reasoning state. A final continuation can supplement or correct an answer that began from incomplete reasoning. The system uses Speak-First by default, starting the response without waiting for an initial reasoning prefix. Think-First waits for a short reasoning prefix before beginning the response.
 
-Adaptive Thinking controls whether a turn uses explicit reasoning. For turns that do, MTP acceleration speeds up the private thinking stream, following speculative and multi-token decoding approaches that reduce sequential target-model steps \[9, 24, 8, 17\]. Together, these mechanisms coordinate reasoning effort, decoding efficiency, and spoken delivery.
+Adaptive Thinking controls whether a turn uses explicit reasoning. For turns that do, MTP acceleration speeds up the private thinking stream, following speculative and multi-token decoding approaches that reduce sequential target-model steps [9, 24, 8, 17]. Together, these mechanisms coordinate reasoning effort, decoding efficiency, and spoken delivery.
 
 ### 6.3.1 Adaptive Thinking
 
@@ -313,7 +313,7 @@ The category rates expose a limitation of the selection policy. Reasoning has a 
 
 ### 6.3.2 Accelerating Private Reasoning with MTP
 
-Adaptive Thinking reduces how often explicit reasoning is invoked. To reduce the decoding cost of the remaining private thinking, we use MTP3 with three prediction heads, drafting up to three future tokens at each target-model step \[8, 17\].
+Adaptive Thinking reduces how often explicit reasoning is invoked. To reduce the decoding cost of the remaining private thinking, we use MTP3 with three prediction heads, drafting up to three future tokens at each target-model step [8, 17].
 
 Strict verification follows the target model’s standard speculative-decoding rule. Medusa-style typical acceptance uses an entropy-adaptive confidence threshold to accept plausible draft tokens that strict verification may reject. This increases acceptance while allowing the generated distribution to change. A repetition penalty of 1.05 discourages repeated tokens and reduces the risk of repetition loops under permissive acceptance. We apply typical acceptance and the repetition penalty to private reasoning, while retaining strict verification for the spoken response.
 
@@ -394,7 +394,7 @@ StepAudio 3 Realtime extends its full-duplex interaction capabilities to tool-gr
 
 ## 7.1 Request Routing and Clarification
 
-The model handles routine conversation and questions about stable knowledge directly. Requests for up-to-date public information are routed to lightweight tools such as weather lookup or web search. Requests involving private context, multi-step processing, or work extending beyond the current conversational turn are delegated to the backend. This routing strategy determines whether and how to invoke external capabilities, drawing on prior work in tool-augmented language modeling \[39, 35\].
+The model handles routine conversation and questions about stable knowledge directly. Requests for up-to-date public information are routed to lightweight tools such as weather lookup or web search. Requests involving private context, multi-step processing, or work extending beyond the current conversational turn are delegated to the backend. This routing strategy determines whether and how to invoke external capabilities, drawing on prior work in tool-augmented language modeling [39, 35].
 
 A grammatically complete phrase may still leave a spoken request incomplete or open to revision. Spoken responses can be extended or explicitly corrected in subsequent segments, whereas tool execution requires sufficiently specified intent and arguments. Before committing to an external action, the model is therefore trained to gather missing information through clarification with the user or context retrieval using an appropriate tool, and to obtain any required confirmation.
 
@@ -402,7 +402,7 @@ A grammatically complete phrase may still leave a spoken request incomplete or o
 
 Backend tasks execute asynchronously while the conversation continues. During execution, the user may request progress updates, provide additional requirements, or shift to another topic. The model is trained to associate task-related user input with the ongoing task while distinguishing it from unrelated dialogue. As results become available, they are incorporated into the conversational context to inform subsequent spoken responses.
 
-For complex requests, reasoning supports constraint resolution and task planning, while tool and backend outputs provide evidence of what has actually been completed. This evidence guides subsequent reasoning and action, consistent with the interleaved interaction pattern of ReAct \[52\]. Think-While-Speaking supports spoken responses during deliberation, while asynchronous execution allows the conversation to continue during external task execution.
+For complex requests, reasoning supports constraint resolution and task planning, while tool and backend outputs provide evidence of what has actually been completed. This evidence guides subsequent reasoning and action, consistent with the interleaved interaction pattern of ReAct [52]. Think-While-Speaking supports spoken responses during deliberation, while asynchronous execution allows the conversation to continue during external task execution.
 
 ## 7.3 Training for Conversational Tool Use
 
@@ -419,7 +419,7 @@ The multi-step trajectories complement these dialogues by exposing the model to 
 
 ## 7.4 Evaluation
 
-We evaluate StepAudio 3 Realtime using the Artificial Analysis (AA) implementation of $\tau$-Voice \[3\]. The benchmark assesses tool-grounded task completion in full-duplex spoken interaction under challenging conversational and acoustic conditions, including interruptions in which users revise their requests, backchannels, and diverse forms of background noise. These conditions require agents to track evolving requests and coordinate spoken interaction with tool use. The benchmark covers customer-service tasks in the airline, retail, and telecom domains, with task success determined by whether the final database state matches the target state. We report task-success rates for each domain and their equally weighted macro average.
+We evaluate StepAudio 3 Realtime using the Artificial Analysis (AA) implementation of $\tau$-Voice [3]. The benchmark assesses tool-grounded task completion in full-duplex spoken interaction under challenging conversational and acoustic conditions, including interruptions in which users revise their requests, backchannels, and diverse forms of background noise. These conditions require agents to track evolving requests and coordinate spoken interaction with tool use. The benchmark covers customer-service tasks in the airline, retail, and telecom domains, with task success determined by whether the final database state matches the target state. We report task-success rates for each domain and their equally weighted macro average.
 
 As shown in Table 9, StepAudio 3 Realtime achieves a macro task-success rate of 56.0%, close to Grok’s 56.5% and above Qwen’s 54.6% and GPT’s 45.7%. Across domains, StepAudio 3 Realtime achieves the highest telecom score among the evaluated models at 70.2%, exceeding Grok by 6.5 percentage points. Its airline score of 60.0% is within 2.0 percentage points of the highest reported score of 62.0%. Retail performance leaves room for further improvement, with a score of 37.7% compared with 49.7% for Grok. Overall, StepAudio 3 Realtime achieves competitive performance on end-to-end task completion, with the highest telecom score among the evaluated models and an airline score close to the best reported result.
 
@@ -433,7 +433,7 @@ The ASR benchmarks and their task-specific setup are described with the ASR mode
 
 #### Audio understanding.
 
-We use Big Bench Audio \[2\], MMSU \[46\], MMAU \[38\], MMAR \[29\], WildSpeech-Bench \[54\], AudioMultiChallenge \[20\], Step-Caption \[40\], and MTalk-Bench \[14\] to cover audio-grounded reasoning, fine-grained perception, and multi-turn understanding.
+We use Big Bench Audio [2], MMSU [46], MMAU [38], MMAR [29], WildSpeech-Bench [54], AudioMultiChallenge [20], Step-Caption [40], and MTalk-Bench [14] to cover audio-grounded reasoning, fine-grained perception, and multi-turn understanding.
 
 #### Dialogue and reasoning.
 
@@ -441,21 +441,21 @@ StepAudioChat covers eight dimensions of foundational conversational intelligenc
 
 #### Full-duplex interaction.
 
-We use the Artificial Analysis subset of Full Duplex Bench v1 and v1.5 \[3\], covering pause handling, turn taking, user interruptions, and backchannels.
+We use the Artificial Analysis subset of Full Duplex Bench v1 and v1.5 [3], covering pause handling, turn taking, user interruptions, and backchannels.
 
 #### Agentic task completion.
 
-The Artificial Analysis implementation of $\tau$-Voice \[3\] evaluates tool-grounded customer-service tasks in airline, retail, and telecom environments.
+The Artificial Analysis implementation of $\tau$-Voice [3] evaluates tool-grounded customer-service tasks in airline, retail, and telecom environments.
 
 #### General text.
 
-HMMT February 2026 \[21\], GPQA Diamond \[37\], and MultiChallenge \[13\] assess competition mathematics, scientific question answering, and multi-turn conversational reliability, respectively.
+HMMT February 2026 [21], GPQA Diamond [37], and MultiChallenge [13] assess competition mathematics, scientific question answering, and multi-turn conversational reliability, respectively.
 
 ## 8.2 Baselines
 
-For ASR, we compare against Doubao 2.0 ASR, Seed 2.0 Lite \[7\], and HY3.0 ASR Preview \[42\]. All ASR baselines are rerun under the same evaluation setup as StepAudio 3 ASR Max, using the same test audio and scoring procedure. For audio understanding, we use Doubao 2.0 Lite \[7\], Gemini 3 Flash \[18\], and Gemini 3.1 Pro \[19\]. Dialogue baselines include Doubao 2.0 Lite, DeepSeek-V4-Flash \[10\], and Kimi K3 \[30\]. General text uses Doubao 2.0 Lite and Gemini 3 Flash.
+For ASR, we compare against Doubao 2.0 ASR, Seed 2.0 Lite [7], and HY3.0 ASR Preview [42]. All ASR baselines are rerun under the same evaluation setup as StepAudio 3 ASR Max, using the same test audio and scoring procedure. For audio understanding, we use Doubao 2.0 Lite [7], Gemini 3 Flash [18], and Gemini 3.1 Pro [19]. Dialogue baselines include Doubao 2.0 Lite, DeepSeek-V4-Flash [10], and Kimi K3 [30]. General text uses Doubao 2.0 Lite and Gemini 3 Flash.
 
-Full-duplex baselines are GPT-realtime-2 (High) \[31\], Qwen Audio 3.0 Realtime Plus \[1\], and Grok Voice Think Fast 2.0 High \[50\]. Agentic evaluation uses the same Qwen and Grok variants, with GPT-Realtime-2.1 High \[32\] replacing GPT-realtime-2. Model versions and effort labels follow the corresponding evaluation records.
+Full-duplex baselines are GPT-realtime-2 (High) [31], Qwen Audio 3.0 Realtime Plus [1], and Grok Voice Think Fast 2.0 High [50]. Agentic evaluation uses the same Qwen and Grok variants, with GPT-Realtime-2.1 High [32] replacing GPT-realtime-2. Model versions and effort labels follow the corresponding evaluation records.
 
 ## 8.3 Evaluation Protocols and Metrics
 
@@ -465,7 +465,7 @@ The ASR scoring protocol is specified alongside the ASR results in Section 4.1.
 
 #### Audio understanding.
 
-We retain each benchmark’s reported accuracy or normalized evaluation score. Step-Caption uses judge-based scoring against annotated speaker attributes, with sample scores averaged over the evaluation set \[40\]. The MTalk-Bench entry includes only the Paralinguistic Information and Ambient Sound components, reported as one aggregate.
+We retain each benchmark’s reported accuracy or normalized evaluation score. Step-Caption uses judge-based scoring against annotated speaker attributes, with sample scores averaged over the evaluation set [40]. The MTalk-Bench entry includes only the Paralinguistic Information and Ambient Sound components, reported as one aggregate.
 
 #### Dialogue and reasoning.
 
@@ -473,15 +473,15 @@ Each StepAudioChat dimension is the unweighted mean of its validated capability 
 
 #### Full-duplex interaction.
 
-Category scores measure the percentage of samples satisfying the corresponding interaction criterion \[3\]. We use the source-reported Overall score, preserving the benchmark’s aggregation rather than averaging the four displayed category scores.
+Category scores measure the percentage of samples satisfying the corresponding interaction criterion [3]. We use the source-reported Overall score, preserving the benchmark’s aggregation rather than averaging the four displayed category scores.
 
 #### Agentic task completion.
 
-A $\tau$-Voice task succeeds when the final database state matches its target. Domain task-success rates average three trials where available, and the reported macro average gives equal weight to Airline, Retail, and Telecom \[3\].
+A $\tau$-Voice task succeeds when the final database state matches its target. Domain task-success rates average three trials where available, and the reported macro average gives equal weight to Airline, Retail, and Telecom [3].
 
 #### General text.
 
-We report the recorded accuracy percentages for HMMT February 2026, GPQA Diamond, and MultiChallenge separately. MultiChallenge evaluates responses with instance-specific rubrics \[13\]. No average is taken across these three benchmarks.
+We report the recorded accuracy percentages for HMMT February 2026, GPQA Diamond, and MultiChallenge separately. MultiChallenge evaluates responses with instance-specific rubrics [13]. No average is taken across these three benchmarks.
 
 ## 8.4 Results
 
@@ -666,8 +666,8 @@ Alibaba Cloud. , n.d.
 
 [55] Yuxin Zhang, Xiangyu Tony Zhang, Daijiao Liu, Fei Tian, Yayue Deng, Jun Chen, Qingjian Lin, Haoyang Zhang, Yuxin Li, Jinglan Gong, et al. Step-audio-r1. 5 technical report. , 2026.
 
-[^1]: For related model- and data-centric methods, including synthetic speech augmentation for code-switching ASR, see \[28\].
+[^1]: For related model- and data-centric methods, including synthetic speech augmentation for code-switching ASR, see [28].
 
-[^2]: Related work examines modality-grounded evaluation and staged post-training in omni-modal models \[27\].
+[^2]: Related work examines modality-grounded evaluation and staged post-training in omni-modal models [27].
 
-[^3]: For complementary evaluation of emotional intelligence in multi-turn spoken dialogue, see Multi-Bench \[12\].
+[^3]: For complementary evaluation of emotional intelligence in multi-turn spoken dialogue, see Multi-Bench [12].

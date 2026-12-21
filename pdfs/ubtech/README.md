@@ -8,7 +8,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | Type | Reports |
 | --- | ---: |
-| [Technical Report](technical-reports/README.md) | 3 |
+| [Technical Report](technical-reports/README.md) | 4 |
 | [Model Card](model-cards/README.md) | 0 |
 | [System Card](system-cards/README.md) | 0 |
 
@@ -16,6 +16,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-11 | [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.18668) |
 | 2026-10-13 | [Thinker-WM: A Unified World Model with Shared Multimodal Backbone for Embodied Intelligence](https://arxiv.org/abs/2610.18447) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.18447) |
 | 2026-10-13 | [Thinker-WM: A Unified World Model with Shared Multimodal Backbone for Embodied Intelligence](https://arxiv.org/abs/2610.18447) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.18447) |
 | 2026-09-30 | Thinker-WM model card (Hugging Face, official UBTECH-Robotics org) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/UBTECH-Robotics/Thinker-WM) |

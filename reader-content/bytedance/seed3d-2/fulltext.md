@@ -12,11 +12,11 @@ arxiv_main_tex: paper.tex
 
 ![](images/c6b2f6ca43904657811273020784cbe2afc931ddcad027377e72e85d1d809057.webp)
 
-Figure 1: <span>The results of user study.</span> <span>We compare Seed3D 2.0 with the latest commercial 3D generation models on shape-only generation and end-to-end textured asset generation.</span>
+Figure 1: The results of user study. We compare Seed3D 2.0 with the latest commercial 3D generation models on shape-only generation and end-to-end textured asset generation.
 
 # 1 Introduction
 
-The demand for high-quality 3D assets spans an increasingly broad range of applications, including XR content creation, 3D printing and robotic simulation, each placing distinct requirements on 3D assets in terms of geometric precision, material fidelity, deployment compatibility with physics and graphics engines, and the support for complex asset structures and interactions. Seed3D 1.0 \[16\] established a strong foundation for simulation-ready 3D asset generation from single images, but as deployment demands have deepened across these applications, two gaps have become increasingly apparent.
+The demand for high-quality 3D assets spans an increasingly broad range of applications, including XR content creation, 3D printing and robotic simulation, each placing distinct requirements on 3D assets in terms of geometric precision, material fidelity, deployment compatibility with physics and graphics engines, and the support for complex asset structures and interactions. Seed3D 1.0 [16] established a strong foundation for simulation-ready 3D asset generation from single images, but as deployment demands have deepened across these applications, two gaps have become increasingly apparent.
 
 The first is a *quality gap*. Production environments require geometric regularity, including sharp edges and structurally consistent surfaces, alongside physically-based materials that remain visually consistent under varied illumination. Existing models, including Seed3D 1.0, produce plausible shapes but consistently fall short on these fine-grained criteria, limiting their utility across high-fidelity rendering and physics simulation pipelines.
 
@@ -36,21 +36,21 @@ Beyond these core contributions, we further introduce a progressive distillation
 
 ## 2.1 Geometry
 
-Our geometry generation pipeline follows the well-adopted vector-set (VecSet) paradigm \[22, 23, 8\] and consists of a 3D variational autoencoder (VAE) and a rectified flow-based diffusion transformer (DiT).
+Our geometry generation pipeline follows the well-adopted vector-set (VecSet) paradigm [22, 23, 8] and consists of a 3D variational autoencoder (VAE) and a rectified flow-based diffusion transformer (DiT).
 
 ### 2.1.1 Seed3D-VAE
 
-Following the design of Seed3D 1.0 \[16\], Seed3D 2.0 VAE adopts a dual-branch perceiver-based encoder–decoder architecture \[3\] to compress continuous 3D geometry into a compact VecSet representation composed of latent tokens. The encoder processes surface point clouds augmented with positional, normal, and sharp-edge samples, mapping them into latent tokens that encode both global topology and fine-grained geometric structure. The decoder reconstructs a continuous Signed Distance Field (SDF) by attending to the latent tokens via cross-attention over spatial query points, and the final mesh is extracted using Dual Marching Cubes (DMC) \[15\].
+Following the design of Seed3D 1.0 [16], Seed3D 2.0 VAE adopts a dual-branch perceiver-based encoder–decoder architecture [3] to compress continuous 3D geometry into a compact VecSet representation composed of latent tokens. The encoder processes surface point clouds augmented with positional, normal, and sharp-edge samples, mapping them into latent tokens that encode both global topology and fine-grained geometric structure. The decoder reconstructs a continuous Signed Distance Field (SDF) by attending to the latent tokens via cross-attention over spatial query points, and the final mesh is extracted using Dual Marching Cubes (DMC) [15].
 
-To achieve a higher spatial compression ratio, we introduce *locality-aware latent aggregation*, which exploits the structural property of VecSet representations \[2, 5, 6\]: tokens within the same spatial neighborhood encode redundant geometric information. During encoding, we consolidate tokens across spatial neighborhoods, concentrating representational capacity in geometrically complex regions while preserving a compact global structure. This design achieves higher reconstruction quality than Seed3D 1.0 VAE with fewer latent tokens. The same locality principle extends to *decoding efficiency*. In SDF decoding, each spatial query must attend to all latent tokens \[6\], making this cross-attention the dominant computational cost. We replace this dense attention with a content-adaptive sparse routing mechanism that restricts each spatial query to a compact, spatially coherent token subset, substantially reducing decoding latency while preserving reconstruction fidelity.
+To achieve a higher spatial compression ratio, we introduce *locality-aware latent aggregation*, which exploits the structural property of VecSet representations [2, 5, 6]: tokens within the same spatial neighborhood encode redundant geometric information. During encoding, we consolidate tokens across spatial neighborhoods, concentrating representational capacity in geometrically complex regions while preserving a compact global structure. This design achieves higher reconstruction quality than Seed3D 1.0 VAE with fewer latent tokens. The same locality principle extends to *decoding efficiency*. In SDF decoding, each spatial query must attend to all latent tokens [6], making this cross-attention the dominant computational cost. We replace this dense attention with a content-adaptive sparse routing mechanism that restricts each spatial query to a compact, spatially coherent token subset, substantially reducing decoding latency while preserving reconstruction fidelity.
 
 ![](images/340d2e392387de8e0f97b1be5beefc1d60ff11e34df3ab2243f30cb1f247c164.webp)
 
-Figure 2: <span>Overview of the Seed3D 2.0 geometry generation pipeline.</span> Stage 1 learns to generate coarse geometric structure, while Stage 2 refines the coarse geometry and produces high-frequency details.
+Figure 2: Overview of the Seed3D 2.0 geometry generation pipeline. Stage 1 learns to generate coarse geometric structure, while Stage 2 refines the coarse geometry and produces high-frequency details.
 
 ### 2.1.2 Seed3D-DiT
 
-Building upon the geometry-aware latent space of Seed3D 2.0 VAE, Our DiT employs a rectified flow-based diffusion framework \[10\] to model the transformation from Gaussian noise to structured latent representations. Rather than generating all geometric detail in a single pass, we introduce a *coarse-to-fine two-stage generation strategy* that decouples global topology from high-frequency surface detail, enabling each stage to specialize on a well-defined subproblem.
+Building upon the geometry-aware latent space of Seed3D 2.0 VAE, Our DiT employs a rectified flow-based diffusion framework [10] to model the transformation from Gaussian noise to structured latent representations. Rather than generating all geometric detail in a single pass, we introduce a *coarse-to-fine two-stage generation strategy* that decouples global topology from high-frequency surface detail, enabling each stage to specialize on a well-defined subproblem.
 
 **Stage 1: Coarse Structure Generation.** The first stage establishes a geometric foundation by generating coarse latents directly from image conditioning, using a scaled-up Seed3D 1.0 DiT backbone. While this stage reliably captures overall topology and coarse surface structure, the resulting shapes tend to exhibit over-smoothed geometry with degraded high-frequency detail, as sharp edges, precise curvatures, and fine surface features are not faithfully recovered. We attribute this to the inherent tension between learning global structure and local detail simultaneously within a single unguided diffusion process.
 
@@ -64,15 +64,15 @@ Conditioned on these priors, the Stage 2 DiT focuses exclusively on generating s
 
 ## 2.2 Texture
 
-Seed3D 2.0 Texture consolidates the cascaded texture pipeline shown in Seed3D 1.0 \[16\] (Seed3D-MV and Seed3D-PBR) into a unified PBR generation model that directly produces multi-view albedo and metallic-roughness (MR) maps from reference images and 3D geometry. This eliminates the intermediate multi-view RGB synthesis step and the associated error accumulation. As shown in Figure 3, the model retains the MMDiT-based two-stream architecture of Seed3D 1.0, jointly modeling albedo and MR through modality-specific projection layers within shared DiT blocks, and extends it with a Mixture-of-Experts (MoE) design and VLM-based semantic conditioning to improve resolution, efficiency, and generation robustness.
+Seed3D 2.0 Texture consolidates the cascaded texture pipeline shown in Seed3D 1.0 [16] (Seed3D-MV and Seed3D-PBR) into a unified PBR generation model that directly produces multi-view albedo and metallic-roughness (MR) maps from reference images and 3D geometry. This eliminates the intermediate multi-view RGB synthesis step and the associated error accumulation. As shown in Figure 3, the model retains the MMDiT-based two-stream architecture of Seed3D 1.0, jointly modeling albedo and MR through modality-specific projection layers within shared DiT blocks, and extends it with a Mixture-of-Experts (MoE) design and VLM-based semantic conditioning to improve resolution, efficiency, and generation robustness.
 
 ![](images/448dae5f97de1cb5bed1662e321da3596ada6b0189525548f531c9b6b881dbe8.webp)
 
-Figure 3: <span>Overview of the Seed3D 2.0 texture generation pipeline.</span> A unified model generates multi-view albeo and material under the guidance of VLM-based priors.
+Figure 3: Overview of the Seed3D 2.0 texture generation pipeline. A unified model generates multi-view albeo and material under the guidance of VLM-based priors.
 
-**Higher-Resolution Texture Generation.** In Seed3D 1.0, the low image resolution limits the model’s ability to preserve fine-grained visual details during texture decomposition. To improve texture fidelity, we increase the generation resolution of the unified PBR model. However, simply enlarging the latent space with a dense architecture would impose prohibitive computation cost. We therefore adopt a Mixture-of-Experts (MoE) \[17\] design, expanding the network capacity while keeping less active computation through sparse expert routing. The higher resolution and stronger model capacity enable richer visual patterns, more detailed surface textures, and improved fidelity of fine-grained features such as text and patterns than Seed3D 1.0, particularly benefiting albedo generation quality. The precision of metallic-roughness boundaries is also improved, producing cleaner texture transitions across surface regions.
+**Higher-Resolution Texture Generation.** In Seed3D 1.0, the low image resolution limits the model’s ability to preserve fine-grained visual details during texture decomposition. To improve texture fidelity, we increase the generation resolution of the unified PBR model. However, simply enlarging the latent space with a dense architecture would impose prohibitive computation cost. We therefore adopt a Mixture-of-Experts (MoE) [17] design, expanding the network capacity while keeping less active computation through sparse expert routing. The higher resolution and stronger model capacity enable richer visual patterns, more detailed surface textures, and improved fidelity of fine-grained features such as text and patterns than Seed3D 1.0, particularly benefiting albedo generation quality. The precision of metallic-roughness boundaries is also improved, producing cleaner texture transitions across surface regions.
 
-**VLM Prior Conditioning.** PBR estimation under unknown illumination is inherently ill-posed: identical appearances can arise from different combinations of lighting and material properties. Common failure modes include color shifts where lighting effects are incorrectly baked into albedo, specular highlights on non-metal surfaces misclassified as metallic responses, and metallic surfaces wrongly estimated as non-metals under diffuse illumination. Such ambiguities fundamentally limit the stability and physical plausibility of purely appearance-based material estimation. To address this, we introduce a Vision-Language Model (VLM) \[1\] prior as an additional conditioning signal. VLM-generated descriptions of material types, surface characteristics, and physical attributes are encoded into conditioning tokens and injected into the DiT blocks together with the geometry and reference image conditions, providing semantic grounding that stabilizes material generation and improves physical plausibility.
+**VLM Prior Conditioning.** PBR estimation under unknown illumination is inherently ill-posed: identical appearances can arise from different combinations of lighting and material properties. Common failure modes include color shifts where lighting effects are incorrectly baked into albedo, specular highlights on non-metal surfaces misclassified as metallic responses, and metallic surfaces wrongly estimated as non-metals under diffuse illumination. Such ambiguities fundamentally limit the stability and physical plausibility of purely appearance-based material estimation. To address this, we introduce a Vision-Language Model (VLM) [1] prior as an additional conditioning signal. VLM-generated descriptions of material types, surface characteristics, and physical attributes are encoded into conditioning tokens and injected into the DiT blocks together with the geometry and reference image conditions, providing semantic grounding that stabilizes material generation and improves physical plausibility.
 
 ## 2.3 Simulation-Ready Generation Model Suites
 
@@ -98,19 +98,19 @@ For simulation-ready assets, whole-object geometry alone is insufficient for fin
 
 ![](images/754ef91b5f1ddc7d6099193c900c545420bdeceeb08960ca48bc383aecb42151.webp)
 
-Figure 4: <span>Overview of the part-level generation pipeline.</span> A given 3D mesh will be first segmented to obtain partial point cloud by Seed3D-PartSeg, and then passed to Seed3D-PartDiT to get the final composited mesh.
+Figure 4: Overview of the part-level generation pipeline. A given 3D mesh will be first segmented to obtain partial point cloud by Seed3D-PartSeg, and then passed to Seed3D-PartDiT to get the final composited mesh.
 
 Seed3D-PartSeg takes a generated mesh as input and produces surface segments corresponding to functional components.
 
-A native 3D backbone \[20, 19\] first extracts geometric features from points randomly sampled from the mesh surface. The features are then processed by segmentation heads to produce part masks conditioned on sparse point prompts. Following non-maximum suppression (NMS) filtering, the point-level predictions are projected onto mesh faces and propagated to unlabeled regions to yield a complete surface segmentation.
+A native 3D backbone [20, 19] first extracts geometric features from points randomly sampled from the mesh surface. The features are then processed by segmentation heads to produce part masks conditioned on sparse point prompts. Following non-maximum suppression (NMS) filtering, the point-level predictions are projected onto mesh faces and propagated to unlabeled regions to yield a complete surface segmentation.
 
-Building on these segments, Seed3D-PartDiT generates each decomposed part using a rectified flow-based diffusion framework, conditioned on three complementary signals: global shape latents extracted from Seed3D-VAE for structural context, partial point clouds from Seed3D-PartSeg for spatial guidance, and input image for appearance reference. A modified attention design enforces both inter-part and intra-part interactions during denoising \[9\], while global shape features are additionally injected into each DiT block to further reinforce geometric consistency across parts. Each denoised latent is decoded by the Seed3D-VAE decoder and assembled into a part-composited mesh.
+Building on these segments, Seed3D-PartDiT generates each decomposed part using a rectified flow-based diffusion framework, conditioned on three complementary signals: global shape latents extracted from Seed3D-VAE for structural context, partial point clouds from Seed3D-PartSeg for spatial guidance, and input image for appearance reference. A modified attention design enforces both inter-part and intra-part interactions during denoising [9], while global shape features are additionally injected into each DiT block to further reinforce geometric consistency across parts. Each denoised latent is decoded by the Seed3D-VAE decoder and assembled into a part-composited mesh.
 
 ### 2.3.3 Articulated Asset Generation
 
 While part decomposition recovers the compositional structure of an object, it does not characterize the kinematic relationships among components, which are essential for any downstream application requiring physically plausible part-level interaction. Large-scale articulated 3D supervision is scarce and expensive to obtain; we therefore develop a training-free pipeline that infers articulation structure by combining three complementary sources of prior knowledge: semantic priors from Vision-Language Models (VLMs), geometric priors from the decomposed mesh, and dynamic priors from image-to-video generation models.
 
-We first employ VLMs on rendered views to organize decomposed components into kinematically coherent parts and identify their joint types. For each articulated part, we generate a pool of joint axis candidates based on part geometry using predefined geometric operators, and prompt a VLM to select the most plausible candidate, combining the precision of geometry-based candidate generation with the semantic reasoning of VLMs for adjudication. For motion range estimation, static geometry alone is inherently underconstrained: the same part can admit a wide spectrum of physically valid motions. We resolve this ambiguity by leveraging an image-to-video generation model as a motion prior, exploiting motion knowledge learned from large-scale natural videos \[7, 18\]. Specifically, given a rendered image and a text prompt describing the intended actuation, the model synthesizes a short clip of the part in motion, from which we fit the joint range via differentiable rendering \[13\] against the generated motion sequence, following prior motion reconstruction works \[11, 18\].
+We first employ VLMs on rendered views to organize decomposed components into kinematically coherent parts and identify their joint types. For each articulated part, we generate a pool of joint axis candidates based on part geometry using predefined geometric operators, and prompt a VLM to select the most plausible candidate, combining the precision of geometry-based candidate generation with the semantic reasoning of VLMs for adjudication. For motion range estimation, static geometry alone is inherently underconstrained: the same part can admit a wide spectrum of physically valid motions. We resolve this ambiguity by leveraging an image-to-video generation model as a motion prior, exploiting motion knowledge learned from large-scale natural videos [7, 18]. Specifically, given a rendered image and a text prompt describing the intended actuation, the model synthesizes a short clip of the part in motion, from which we fit the joint range via differentiable rendering [13] against the generated motion sequence, following prior motion reconstruction works [11, 18].
 
 The resulting articulation structure, together with basic physical properties (e.g., mass and friction) estimated by a VLM, is exported to standard formats such as URDF, enabling the generated assets to be deployed in physics and graphics engines for downstream application requiring physically plausible part-level interaction.
 
@@ -118,7 +118,7 @@ The resulting articulation structure, together with basic physical properties (e
 
 ![](images/699d05b4fc0df7e443c9c5e0f3cf30220aa9d897ecb2ac97d409f0052f46efa8.webp)
 
-Figure 5: <span>Overview of Seed3D 2.0 data pre-processing framework.</span> We design a six-stage data pre-processing pipeline to ensure the quality of training datasets.
+Figure 5: Overview of Seed3D 2.0 data pre-processing framework. We design a six-stage data pre-processing pipeline to ensure the quality of training datasets.
 
 As illustrated in Figure 5, the processing pipeline for Seed3D 2.0 consists of six core stages which ensures the quality and diversity of our training dataset.
 
@@ -142,7 +142,7 @@ Seed3D-DiT training follows a hierarchical progressive pipeline, scaling from fo
 
 **Stage 1: Foundational Training.** The first stage establishes a robust mapping from image conditioning to 3D latent representations through three successive phases.
 
-- **Pre-Training (PT).** The model is trained from scratch on a broad-scale dataset at a base resolution of 256 latent tokens and 256-resolution images, learning the foundational distribution of 3D shapres and initial cross-modal alignment betwen visual features and geometric representations.
+- **Pre-Training (PT).** The model is trained from scratch on a broad-scale dataset at a base resolution of 256 latent tokens and 256-resolution images, learning the foundational distribution of 3D shapes and initial cross-modal alignment between visual features and geometric representations.
 
 - **Continued Training (CT).** To capture more intricate surface structures, we progressively increase the latent sequence length to 4096 and image resolution to 512, enabling the model to learn finer geometric details and sharper edge preservation.
 
@@ -168,17 +168,17 @@ Seed3D-PBR training adopts a two-stage progressive training strategy. The first 
 
 ## 5.1 Inference Pipeline
 
-Inheriting the multi-stage inference paradigm of Seed3D 1.0 \[16\], our system generates high-fidelity textured 3D assets through a sequential pipeline including geometry generation, texture synthesis, and UV texture completion.
+Inheriting the multi-stage inference paradigm of Seed3D 1.0 [16], our system generates high-fidelity textured 3D assets through a sequential pipeline including geometry generation, texture synthesis, and UV texture completion.
 
-**Geometry Generation.** Given an input image, the Stage 1 DiT first predicts a coarse VecSet latent, which is decoded into an intermediate mesh via DMC on a sparse $512^3$ grid. This coarse mesh is then re-encoded into latents via the VAE encoder; in parallel, it is voxelized through GPU-accelerated voxelization and morphological dilation to produce a spatial occupancy prior. Together, these two signals condition the second stage for high-resolution mesh generation. To support extraction at resolutions up to $1536^3$, we employ a hierarchical strategy that progressively prunes spatial query points using Stage 1 occupancy prior and multi-scale filtering, while improving efficiency through spatially-aware grouping in cross-attention-based SDF querying. Finally, the mesh is simplified using GPU-accelerated QEM decimation \[4, 21\] to the target face count, followed by UV unwrapping for texture generation.
+**Geometry Generation.** Given an input image, the Stage 1 DiT first predicts a coarse VecSet latent, which is decoded into an intermediate mesh via DMC on a sparse $512^3$ grid. This coarse mesh is then re-encoded into latents via the VAE encoder; in parallel, it is voxelized through GPU-accelerated voxelization and morphological dilation to produce a spatial occupancy prior. Together, these two signals condition the second stage for high-resolution mesh generation. To support extraction at resolutions up to $1536^3$, we employ a hierarchical strategy that progressively prunes spatial query points using Stage 1 occupancy prior and multi-scale filtering, while improving efficiency through spatially-aware grouping in cross-attention-based SDF querying. Finally, the mesh is simplified using GPU-accelerated QEM decimation [4, 21] to the target face count, followed by UV unwrapping for texture generation.
 
-**Texture Generation.** The texture inference pipeline extends Seed3D 1.0 with parallized model execution and optimized post-processing operators, reducing end-to-end latentcy while maintaining generation quality.
+**Texture Generation.** The texture inference pipeline extends Seed3D 1.0 with parallelized model execution and optimized post-processing operators, reducing end-to-end latency while maintaining generation quality.
 
 ## 5.2 Inference Efficiency
 
 To reduce inference cost across all DiT models in Seed3D 2.0 for both geometry and texture generation, we adopt a two-stage progressive distillation pipeline.
 
-In the first stage, we distill the classifier-free guidance (CFG) mechanism by training a student model to predict the CFG-combined output in a single forward pass, halving the per-step computation while preserving the quality benefits of guided sampling. In the second stage, we apply progressive step distillation following the curriculum strategy introduced in \[14\], iteratively halve the sampling steps: at each round, the student learns to match its teacher’s two-step output in a single step. This staged compression avoids the training instability of single-stage aggressive distillation and yields a more faithful approximation of the original trajectory.
+In the first stage, we distill the classifier-free guidance (CFG) mechanism by training a student model to predict the CFG-combined output in a single forward pass, halving the per-step computation while preserving the quality benefits of guided sampling. In the second stage, we apply progressive step distillation following the curriculum strategy introduced in [14], iteratively halve the sampling steps: at each round, the student learns to match its teacher's two-step output in a single step. This staged compression avoids the training instability of single-stage aggressive distillation and yields a more faithful approximation of the original trajectory.
 
 The resulting distilled model achieves performance comparable to the full-step CFG-guided model across three dimensions: visual fidelity, multi-view consistency and reference image alignment.
 
@@ -188,13 +188,13 @@ We present a comprehensive evaluation of Seed3D 2.0 under two settings: (1) 3D s
 
 ![](images/8cf09404a737c70fd07e5548e0de1f783b0e1b72c84d48d8d70d00ffe7a1f929.webp)
 
-Figure 6: <span>Qualitative comparisons between Seed3D 2.0 and baselines in terms of 3D shape generation.</span>
+Figure 6: Qualitative comparisons between Seed3D 2.0 and baselines in terms of 3D shape generation.
 
 ![](images/ab19f7ca2547da8d15708337779f300da018ebde5c5788561c46f540953d70ba.webp)
 
-Figure 7: <span>Qualitative comparisons between Seed3D 2.0 and baselines in terms of <span>textured 3D asset generation.</span></span>
+Figure 7: Qualitative comparisons between Seed3D 2.0 and baselines in terms of textured 3D asset generation.
 
-We first conduct a user study to assess perceptual quality of generated 3D assets through blind paired comparisons against five recent methods: Hunyuan3D-2.5, Hunyuan3D-3.1, Tripo 3.0, Rodin Gen2 v1.9, and HiTem v2.0. Specifically, we recruited 60 human raters with 3D modeling background, randomly assigning 15 raters to evalute over 200 image prompts for each comparison. For each pair, raters are asked to judge which result is better, or whether the two are comparable. Figure 1 reports human preference results under two comparison settings, *i.e.*, shape only and end-to-end textured assets.
+We first conduct a user study to assess perceptual quality of generated 3D assets through blind paired comparisons against five recent methods: Hunyuan3D-2.5, Hunyuan3D-3.1, Tripo 3.0, Rodin Gen2 v1.9, and HiTem v2.0. Specifically, we recruited 60 human raters with 3D modeling background, randomly assigning 15 raters to evaluate over 200 image prompts for each comparison. For each pair, raters are asked to judge which result is better, or whether the two are comparable. Figure 1 reports human preference results under two comparison settings, *i.e.*, shape only and end-to-end textured assets.
 
 For shape-only generation, Seed3D 2.0 consistently outperforms all compared methods. Win rates ranging from 55.2% against Hunyuan3D-3.1, to 98.3% against Seed3D 1.0, with clear margins against Tripo 3.0 (92.8%), Rodin Gen2 v1.9 (89.6%) and HiTem v2.0 (79.2%). The near-unanimous preference over Seed3D 1.0 underscores the substantial geometric advances brought by the coarse-to-fine two-stage DiT and locality-aware VAE design in Seed3D 2.0.
 
@@ -222,7 +222,7 @@ Figure 9: Given a 3D mesh, the model decomposes the asset into functional parts 
 
 **Part-aware generation.** Seed3D 2.0 supports component-level modeling through the part-level pipeline described in Section 2.3.2. By applying Seed3D-PartSeg and Seed3D-PartDiT, we generate decomposed assets across a range of object categories, from architectural structures and 3D characters to household objects (Figure 9). The resulting decomposition exposes semantically meaningful units that can be directly reused for downstream articulation.
 
-**Articulation generation.** Building on the decomposed parts, the articulation pipeline introduced in Section 2.3.3 infers kinematic topology, joint types, axes, and motion ranges for each instance. Combined with basic physical properties (e.g., mass and friction) estimated by a VLM, these attributes transform a static part-composited mesh into a fully articulated, simulation-ready asset exportable to standard formats such as URDF. As shown in Figure 10, the resulting assets can be integrated into scenes and driven by external forces in physics or graphics engines, enabling part-level physical interaction that extends beyond the capabilities of Seed3D 1.0 \[16\].
+**Articulation generation.** Building on the decomposed parts, the articulation pipeline introduced in Section 2.3.3 infers kinematic topology, joint types, axes, and motion ranges for each instance. Combined with basic physical properties (e.g., mass and friction) estimated by a VLM, these attributes transform a static part-composited mesh into a fully articulated, simulation-ready asset exportable to standard formats such as URDF. As shown in Figure 10, the resulting assets can be integrated into scenes and driven by external forces in physics or graphics engines, enabling part-level physical interaction that extends beyond the capabilities of Seed3D 1.0 [16].
 
 ![](images/ac59e25f3de3e74a9a867ce40dea7e3c11433983d2e4653c615fd6e978deaa23.webp)
 
@@ -256,7 +256,7 @@ We present Seed3D 2.0, a comprehensive system for high-fidelity, simulation-read
 
 [11] Jiayi Liu, Ali Mahdavi-Amiri, and Manolis Savva. Paris: Part-level reconstruction and motion analysis for articulated objects. In *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)*, 2023.
 
-[12] NVIDIA. . URL <https://github.com/isaac-sim/IsaacSim>.
+[12] NVIDIA. Isaac Sim. URL <https://github.com/isaac-sim/IsaacSim>.
 
 [13] Nikhila Ravi, Jeremy Reizenstein, David Novotny, Taylor Gordon, Wan-Yen Lo, Justin Johnson, and Georgia Gkioxari. Accelerating 3d deep learning with pytorch3d. *arXiv preprint arXiv:2007.08501*, 2020.
 
@@ -264,7 +264,7 @@ We present Seed3D 2.0, a comprehensive system for high-fidelity, simulation-read
 
 [15] Scott Schaefer and Joe Warren. Dual marching cubes: primal contouring of dual grids. In *10th Pacific Conference on Computer Graphics and Applications*, pages 70–76. IEEE, 2002.
 
-[16] ByteDance Seed. Seed3d 1.0: From images to high-fidelity simulation-ready 3d assets. .
+[16] ByteDance Seed. Seed3d 1.0: From images to high-fidelity simulation-ready 3d assets.
 
 [17] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton, and Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. In *International Conference on Learning Representations (ICLR)*, 2017.
 

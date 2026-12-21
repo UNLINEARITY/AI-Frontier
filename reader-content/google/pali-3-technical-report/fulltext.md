@@ -22,29 +22,29 @@ This paper presents PaLI-3, a smaller, faster, and stronger vision language mode
 
 # 1 Introduction
 
-The scaling of vision-language models (VLM) to tens and even hundreds of billions of parameters \[6, 2, 5, 10\] has shown ever-increasing performance. Meanwhile, models at a smaller scale remain critical, as they are more practical to train and serve, more environmentally-friendly, and support faster research cycles for model design.
+The scaling of vision-language models (VLM) to tens and even hundreds of billions of parameters [6, 2, 5, 10] has shown ever-increasing performance. Meanwhile, models at a smaller scale remain critical, as they are more practical to train and serve, more environmentally-friendly, and support faster research cycles for model design.
 
-In the spirit of focusing on smaller-scale modeling, we present PaLI-3, the third-generation family of PaLI \[6\] models. Using a pretrained backbone with only 5B total parameters, we refine the training recipe and achieve competitive and new state-of-the-art (SOTA) results on various VLM benchmarks. Our new recipe has three main components: contrastive pretraining of image encoder on web-scale image-text data \[60\], an improved dataset mixture for PaLI multimodal training, and training at higher resolutions.
+In the spirit of focusing on smaller-scale modeling, we present PaLI-3, the third-generation family of PaLI [6] models. Using a pretrained backbone with only 5B total parameters, we refine the training recipe and achieve competitive and new state-of-the-art (SOTA) results on various VLM benchmarks. Our new recipe has three main components: contrastive pretraining of image encoder on web-scale image-text data [60], an improved dataset mixture for PaLI multimodal training, and training at higher resolutions.
 
-PaLI-3 achieves new SOTA results on tasks that require visually-situated text understanding and object localization, including eight visually-situated text understanding tasks and the referring expression segmentation task on RefCOCO \[56\], along with strong performance on a wide range of classical vision tasks. As part of this work, we also introduce a SOTA multilingual contrastive vision model scaled to 2B parameters, obtained using the recently-introduced SigLIP recipe \[60\]. Additionally, we perform focused ablation studies to compare the classification pretrained Vision Transformer (ViT) backbones \[9\] with contrastively pretrained ones (SigLIP). This further confirms the viability of pretraining visual encoders on noisy web-scale image-text data, as a preferable alternative to training on classification-style data.
+PaLI-3 achieves new SOTA results on tasks that require visually-situated text understanding and object localization, including eight visually-situated text understanding tasks and the referring expression segmentation task on RefCOCO [56], along with strong performance on a wide range of classical vision tasks. As part of this work, we also introduce a SOTA multilingual contrastive vision model scaled to 2B parameters, obtained using the recently-introduced SigLIP recipe [60]. Additionally, we perform focused ablation studies to compare the classification pretrained Vision Transformer (ViT) backbones [9] with contrastively pretrained ones (SigLIP). This further confirms the viability of pretraining visual encoders on noisy web-scale image-text data, as a preferable alternative to training on classification-style data.
 
 Our contributions are summarized as follows:
 
-1.  We compare classification pretrained ViT models \[9\] to contrastively pretrained SigLIP models using the PaLI framework \[6\]. We find that the contrastively pretrained models work significantly better for visually-situated text understanding tasks and localization tasks.
+1.  We compare classification pretrained ViT models [9] to contrastively pretrained SigLIP models using the PaLI framework [6]. We find that the contrastively pretrained models work significantly better for visually-situated text understanding tasks and localization tasks.
 
-2.  Our model achieves SOTA performance on 10+ diverse vision-language benchmarks while being 10x smaller in size compared to the current SOTA model \[5\]. For understanding visually-situated text, the improvement is by a particularly large margin.
+2.  Our model achieves SOTA performance on 10+ diverse vision-language benchmarks while being 10x smaller in size compared to the current SOTA model [5]. For understanding visually-situated text, the improvement is by a particularly large margin.
 
 3.  Despite not pretraining on any video data, our model achieves new SOTA on several video QA benchmarks, indicative of powerful generalization abilities.
 
-4.  We introduce the 2 billion parameter (ViT-G) multilingual SigLIP model trained on WebLI \[6\], which sets a new state-of-the-art on the multilingual cross-modal retrieval benchmark \[43\] across 36 languages.
+4.  We introduce the 2 billion parameter (ViT-G) multilingual SigLIP model trained on WebLI [6], which sets a new state-of-the-art on the multilingual cross-modal retrieval benchmark [43] across 36 languages.
 
 # 2 Related Work
 
-Recent large vision language models (VLMs) use pretrained image encoders as part of the larger model, some pretrain it with supervised classification (PaLI \[6\], PaLI-X \[5\], PaLM-E \[10\]), some use pretrained CLIP encoders (BLIPv2 \[20\], CrossTVR \[7\], ChatBridge \[61\]) and some with custom multimodal pretraining (Flamingo \[2\], BEiT3 \[48\], CoCa \[55\], SimVLM \[50\]). In this paper we compare two dominant ways to pretrain image encoders using the PaLI framework: classification pretraining using large weakly labeled datasets \[16, 58, 8\] and contrastive pretraining on web-scale noisy data \[60\].
+Recent large vision language models (VLMs) use pretrained image encoders as part of the larger model, some pretrain it with supervised classification (PaLI [6], PaLI-X [5], PaLM-E [10]), some use pretrained CLIP encoders (BLIPv2 [20], CrossTVR [7], ChatBridge [61]) and some with custom multimodal pretraining (Flamingo [2], BEiT3 [48], CoCa [55], SimVLM [50]). In this paper we compare two dominant ways to pretrain image encoders using the PaLI framework: classification pretraining using large weakly labeled datasets [16, 58, 8] and contrastive pretraining on web-scale noisy data [60].
 
-A recent finding spanning across PaLI \[6\] and PaLI-X \[5\] is that scaling up the classification pretrained image encoder seems more promising than was previously believed \[2\]. Specifically, while classic image-only benchmarks such as ImageNet seem to indicate saturating performance from scaling pretraining of image-only models \[58\], PaLI shows that by scaling up the vision encoder from ViT-G (2B) to ViT-e (4B), the improvements on VL tasks are more noticeable than on ImageNet. PaLI-X further scaled up both the vision and language components, showing that these larger image encoders keep bringing benefit when plugged into large VLMs. This finding suggests that there is more to be found regarding the pretraining of image encoders in the context of VLMs, which may lead to different conclusions when looking at VLM tasks as compared to of “pure” vision tasks. In this paper, we dive into the impact of the image encoder for VLMs, by directly comparing classification pretrained vision models to contrastively pretrained ones, and reveal that the latter are vastly superior on a variety of tasks, especially localization and visually-situated text understanding.
+A recent finding spanning across PaLI [6] and PaLI-X [5] is that scaling up the classification pretrained image encoder seems more promising than was previously believed [2]. Specifically, while classic image-only benchmarks such as ImageNet seem to indicate saturating performance from scaling pretraining of image-only models [58], PaLI shows that by scaling up the vision encoder from ViT-G (2B) to ViT-e (4B), the improvements on VL tasks are more noticeable than on ImageNet. PaLI-X further scaled up both the vision and language components, showing that these larger image encoders keep bringing benefit when plugged into large VLMs. This finding suggests that there is more to be found regarding the pretraining of image encoders in the context of VLMs, which may lead to different conclusions when looking at VLM tasks as compared to of “pure” vision tasks. In this paper, we dive into the impact of the image encoder for VLMs, by directly comparing classification pretrained vision models to contrastively pretrained ones, and reveal that the latter are vastly superior on a variety of tasks, especially localization and visually-situated text understanding.
 
-One can split multimodal understanding capabilities into largely two categories: natural scene understanding (captioning, VQA, object detection/localization), and visually-situated text understanding (document and infographics QA). These groups of tasks require different granularity of understanding, and previous VLMs have largely focused on one type of tasks, leading to their training recipes being attuned to that type of tasks. For example PaLI-17B \[6\] and Pix2struct \[18\] showed strong performance only on one of the two categories, respectively. The recent PaLI-X \[5\] achieves SOTA performance on both categories, based on an improved OCR-related training recipe, and a significantly larger 55B parameter model. In this work, we combine the advantage of contrastively-pretrained ViT and a further improved and balanced training recipe into PaLI-3, and demonstrate that SOTA level performance on both the above categories of multimodal understanding is achievable even at 5B parameter scale.
+One can split multimodal understanding capabilities into largely two categories: natural scene understanding (captioning, VQA, object detection/localization), and visually-situated text understanding (document and infographics QA). These groups of tasks require different granularity of understanding, and previous VLMs have largely focused on one type of tasks, leading to their training recipes being attuned to that type of tasks. For example PaLI-17B [6] and Pix2struct [18] showed strong performance only on one of the two categories, respectively. The recent PaLI-X [5] achieves SOTA performance on both categories, based on an improved OCR-related training recipe, and a significantly larger 55B parameter model. In this work, we combine the advantage of contrastively-pretrained ViT and a further improved and balanced training recipe into PaLI-3, and demonstrate that SOTA level performance on both the above categories of multimodal understanding is achievable even at 5B parameter scale.
 
 # 3 Model
 
@@ -54,15 +54,15 @@ Figure 1: Overview of the PaLI-3(5B) model: images are encoded into visual token
 
 ## 3.1 Architecture
 
-On a high level, the architecture follows Chen et al. et al. \[6, 5\]: a ViT encodes the image into tokens which, together with text input (the question, prompt, instruction), are passed to an encoder-decoder transformer \[45\] that generates a text output.
+On a high level, the architecture follows Chen et al. et al. [6, 5]: a ViT encodes the image into tokens which, together with text input (the question, prompt, instruction), are passed to an encoder-decoder transformer [45] that generates a text output.
 
 #### Visual component
 
-The vision backbone of PaLI-3 is initialized from a contrastively pretrained ViT-G/14[^1] \[58\] model (approx. 2B parameters) using the SigLIP \[60\] training recipe. In short, an image embedding ViT-G/14 and a text embedding transformer are trained to separately embed images and texts, such that a binary classifier using the sigmoid cross-entropy of the dot product of image and text embeddings correctly classifies whether the respective image and text correspond to each other or not. This is similar to CLIP \[35\] and ALIGN \[13\], but was shown to be more efficient, scalable, and robust \[60\]. This is done in order to pretrain the ViT image embedding component, hence the text embedding transformer is discarded when inserting the ViT into PaLI.
+The vision backbone of PaLI-3 is initialized from a contrastively pretrained ViT-G/14[^1] [58] model (approx. 2B parameters) using the SigLIP [60] training recipe. In short, an image embedding ViT-G/14 and a text embedding transformer are trained to separately embed images and texts, such that a binary classifier using the sigmoid cross-entropy of the dot product of image and text embeddings correctly classifies whether the respective image and text correspond to each other or not. This is similar to CLIP [35] and ALIGN [13], but was shown to be more efficient, scalable, and robust [60]. This is done in order to pretrain the ViT image embedding component, hence the text embedding transformer is discarded when inserting the ViT into PaLI.
 
 #### Full PaLI model
 
-The outputs of the ViT image encoder before pooling form the visual tokens, which are linearly projected and prepended to the embedded input text tokens. Together, these tokens are passed into a pretrained 3B parameter UL2 encoder-decoder language model \[42\], which generates text output. The text input to the model typically consists of a prompt that describes the type of task (e.g., “*Generate the alt_text in $\langle\mathrm{lang}\rangle$ at $\langle\mathrm{pos}\rangle$*” for captioning tasks) and encode necessary textual input for the task (e.g., “*Answer in $\langle\mathrm{lang}\rangle$: {question}* ” for VQA tasks).
+The outputs of the ViT image encoder before pooling form the visual tokens, which are linearly projected and prepended to the embedded input text tokens. Together, these tokens are passed into a pretrained 3B parameter UL2 encoder-decoder language model [42], which generates text output. The text input to the model typically consists of a prompt that describes the type of task (e.g., “*Generate the alt_text in $\langle\mathrm{lang}\rangle$ at $\langle\mathrm{pos}\rangle$*” for captioning tasks) and encode necessary textual input for the task (e.g., “*Answer in $\langle\mathrm{lang}\rangle$: {question}* ” for VQA tasks).
 
 ## 3.2 Stages of Training
 
@@ -70,7 +70,7 @@ The training procedure is similar to that of PaLI and PaLI-X and consists of mul
 
 #### Stage 0: Unimodal pretraining.
 
-The image encoder is pretrained contrastively on image-text pairs from the web, following the SigLIP training protocol \[60\]. This differs from PaLI and PaLI-X, where a JFT classification pretrained encoder was used. We use a model-based filtering approach similar to that in Schuhmann et al. \[38\] that retains about 40% of the pairs. The image encoder is trained at resolution 224$\times$224. The text encoder-decoder is a 3B UL2 model trained following the mixture of denoisers procedure described by Tay et al. \[42\].
+The image encoder is pretrained contrastively on image-text pairs from the web, following the SigLIP training protocol [60]. This differs from PaLI and PaLI-X, where a JFT classification pretrained encoder was used. We use a model-based filtering approach similar to that in Schuhmann et al. [38] that retains about 40% of the pairs. The image encoder is trained at resolution 224$\times$224. The text encoder-decoder is a 3B UL2 model trained following the mixture of denoisers procedure described by Tay et al. [42].
 
 #### Stage 1: Multimodal training.
 
@@ -102,13 +102,13 @@ B/16 & Classif && 83.7 && 127.7 && 91.7 & 40.7 && 72.3 & 54.7 & 22.5 && 46.3 & 3
 
 We first perform a controlled comparison of different ViT models within the PaLI framework. We consider two types of ViT models: classification pretrained (“Classif”) on the JFT dataset and contrastively pretrained on the WebLI dataset (“SigLIP”). We perform these experiments using a fixed 224$\times$224 resolution (i.e. only include Stage 1) to save compute. We further shorten the Stage 1 phase to 20% of the full PaLI-3 schedule used in the remainder of this paper.
 
-The results in Table 1 paint a clear picture overall: While the few-shot linear classification \[9\] of SigLIP models falls behind, when used in PaLI-3, SigLIP models provide moderate gains on “simpler” tasks such as captioning and question-answering, and large gains for more “complicated” scene-text and spatial understanding tasks such as TextVQA and RefCOCO variants. This motivates the departure from classification pretrained image encoders, and switching to sigmoid-contrastively pretrained ones for building PaLI-3.
+The results in Table 1 paint a clear picture overall: While the few-shot linear classification [9] of SigLIP models falls behind, when used in PaLI-3, SigLIP models provide moderate gains on “simpler” tasks such as captioning and question-answering, and large gains for more “complicated” scene-text and spatial understanding tasks such as TextVQA and RefCOCO variants. This motivates the departure from classification pretrained image encoders, and switching to sigmoid-contrastively pretrained ones for building PaLI-3.
 
 ## 4.2 Visually-situated Text Understanding
 
-We evaluate PaLI-3 on visually-situated text understanding tasks: TextCaps \[40\], TextVQA \[41\], STVQA \[4\], OCRVQA \[29\], InfographicVQA \[28\], DocVQA \[27\], ChartQA \[26\], Scree2Words \[46\], and WidgetCap \[22\]. The images in those datasets span a wide range of domains such as natural images, illustrations, documents and user interfaces.
+We evaluate PaLI-3 on visually-situated text understanding tasks: TextCaps [40], TextVQA [41], STVQA [4], OCRVQA [29], InfographicVQA [28], DocVQA [27], ChartQA [26], Scree2Words [46], and WidgetCap [22]. The images in those datasets span a wide range of domains such as natural images, illustrations, documents and user interfaces.
 
-For the InfographicVQA and DocVQA benchmarks we fine-tune the 1064$\times$1064 resolution model, all others use the 812$\times$812 one. We report the standard metrics for each benchmark, namely: CIDEr score for all the Image Captioning benchmarks; VQA accuracy for VQAv2, OKVQA, and TextVQA; Average Normalized Levenshtein Similarity (ANLS) for ST-VQA, DocVQA and InfographicsVQA; Exact match (EM) for TallyQA, OCR-VQA and AI2D; Relaxed-Accuracy (RA) for ChartQA. For visually-situated text understanding, external OCR systems are usually leveraged to provide OCR annotations of the image as and additional input to the model for boosting performance. Here we follow \[5\] and report the result of finetuning PaLI-3 both with and without OCR inputs. The OCR annotations are obtained using the same service as that for the training set. As shown in Table 2, PaLI-3 achieves SOTA performance on a vast majority of the captioning and VQA benchmarks both with and without external OCR input. The exception is AI2D and ChartQA, which require not just understanding but also strong reasoning capability over diagrams and charts, respectively. For these two benchmarks, PaLI-3 falls slightly behind PaLI-X \[5\] likely due to the latter’s significantly larger 32B LLM being better at reasoning.
+For the InfographicVQA and DocVQA benchmarks we fine-tune the 1064$\times$1064 resolution model, all others use the 812$\times$812 one. We report the standard metrics for each benchmark, namely: CIDEr score for all the Image Captioning benchmarks; VQA accuracy for VQAv2, OKVQA, and TextVQA; Average Normalized Levenshtein Similarity (ANLS) for ST-VQA, DocVQA and InfographicsVQA; Exact match (EM) for TallyQA, OCR-VQA and AI2D; Relaxed-Accuracy (RA) for ChartQA. For visually-situated text understanding, external OCR systems are usually leveraged to provide OCR annotations of the image as and additional input to the model for boosting performance. Here we follow [5] and report the result of finetuning PaLI-3 both with and without OCR inputs. The OCR annotations are obtained using the same service as that for the training set. As shown in Table 2, PaLI-3 achieves SOTA performance on a vast majority of the captioning and VQA benchmarks both with and without external OCR input. The exception is AI2D and ChartQA, which require not just understanding but also strong reasoning capability over diagrams and charts, respectively. For these two benchmarks, PaLI-3 falls slightly behind PaLI-X [5] likely due to the latter’s significantly larger 32B LLM being better at reasoning.
 
 |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -127,7 +127,7 @@ Averaging over the 8 benchmarks in Table 2 that have results in all settings, P
 
 ## 4.3 Referring Expression Segmentation
 
-We extend PaLI-3 with the capability to predict segmentation masks via language-like output. To this end, we make use of the vector-quantized variational auto-encoder (VQ-VAE) from Ning et al. \[32\]. The VQ-VAE is trained to learn a discrete codebook of 128 mask tokens. Its encoder can tokenize a $64\times64$ pixels segmentation mask into 16 mask tokens, which its decoder can convert back. We train PaLI-3 to predict a single segmentation mask. First, PaLI-3 outputs 4 coordinates as text, representing a bounding box. This is followed by 16 mask tokens that represent the mask inside the bounding box.
+We extend PaLI-3 with the capability to predict segmentation masks via language-like output. To this end, we make use of the vector-quantized variational auto-encoder (VQ-VAE) from Ning et al. [32]. The VQ-VAE is trained to learn a discrete codebook of 128 mask tokens. Its encoder can tokenize a $64\times64$ pixels segmentation mask into 16 mask tokens, which its decoder can convert back. We train PaLI-3 to predict a single segmentation mask. First, PaLI-3 outputs 4 coordinates as text, representing a bounding box. This is followed by 16 mask tokens that represent the mask inside the bounding box.
 
 We fine-tune PaLI-3 on the combined training sets of RefCOCO, RefCOCO+, and RefCOCOg \[56\][^2] at 812$\times$812 resolution. Each training example consists of a referring expression (e.g. “the large brown dog on the left”), and a box with segmentation mask. We prompt PaLI with the prompt “*detect: the large brown dog on the left $\langle\mathrm{extra\_id\_0}\rangle$*”, and the target is a sequence like “*348 543 684 664 $\langle\mathrm{mask\_token}\_{81}\rangle$ …$\langle\mathrm{mask\_token}\_{10}\rangle$*”. The target sequence contains 16 mask tokens between $0$ and $127$ that are generated by the VQ-VAE encoder using the segmentation mask cropped and resized to $64\times64$ as input.
 
@@ -135,13 +135,13 @@ The results in Table 1 demonstrate that contrastive pretraining is much more ef
 
 | Model             |  RefCOCO  | RefCOCO+  |   G-Ref   |
 |:------------------|:---------:|:---------:|:---------:|
-| RefTr \[21\]      |   74.34   |   66.75   |   66.63   |
-| PolyFormer \[23\] |   76.94   |   72.15   |   71.15   |
+| RefTr [21]      |   74.34   |   66.75   |   66.63   |
+| PolyFormer [23] |   76.94   |   72.15   |   71.15   |
 | PaLI-3(Ours)      | **77.33** | **73.53** | **72.72** |
 
 ## 4.4 Natural Image Understanding
 
-In this section, we evaluate PaLI-3 on general vision-language understanding tasks, including COCO captions \[15\] and VQAv2 \[12\] which target general visual understanding, OKVQA \[25\] which focuses on knowledge-based understanding and TallyQA \[1\] which measures performance on counting under textual guidance. All results for the benchmarks presented in Table 4 use 812$\times$812 resolution. As in previous work, they employ no external OCR module, since these benchmarks rarely involve text in the image.
+In this section, we evaluate PaLI-3 on general vision-language understanding tasks, including COCO captions [15] and VQAv2 [12] which target general visual understanding, OKVQA [25] which focuses on knowledge-based understanding and TallyQA [1] which measures performance on counting under textual guidance. All results for the benchmarks presented in Table 4 use 812$\times$812 resolution. As in previous work, they employ no external OCR module, since these benchmarks rarely involve text in the image.
 
 Overall, PaLI-3 shows very strong performance on these benchmarks despite its significantly smaller size compared to recent SOTA models. For COCO, PaLI-3 outperforms all models but BEiT-3 and the 17B and 55B PaLI. On VQAv2 and TallyQA, PaLI-3 exceeds all previous models except PaLI-X, with a less than 1 point gap on VQAv2. For the knowledge-intensive OKVQA task, which usually benefits from a large language component, PaLI-3 is only behind PaLM-E (562B) and PaLI-X (55B) but still outperforms the 32-shot Flamingo (80B) model.
 
@@ -165,9 +165,9 @@ Table 4: Results on COCO Captions (Karpathy split), VQAv2, OKVQA, and TallyQA. (
 
 ## 4.5 Video Captioning and Question Answering
 
-We fine-tune and evaluate the PaLI-3 model on 4 video captioning benchmarks: MSR-VTT \[54\], VATEX \[49\], ActivityNet Captions \[17\], and Spoken Moments in Time \[30\]. We do the same for 3 video question-answering benchmarks: NExT-QA \[51\], MSR-VTT-QA \[52\], and ActivityNet-QA \[57\]. A brief description of each benchmark and its usage is provided in Appendix A.
+We fine-tune and evaluate the PaLI-3 model on 4 video captioning benchmarks: MSR-VTT [54], VATEX [49], ActivityNet Captions [17], and Spoken Moments in Time [30]. We do the same for 3 video question-answering benchmarks: NExT-QA [51], MSR-VTT-QA [52], and ActivityNet-QA [57]. A brief description of each benchmark and its usage is provided in Appendix A.
 
-Following the setup from PaLI-X \[5\], we fine-tune our model using the Stage 1 checkpoint with 224$\times$224 resolution for each task separately. We sample at most 16 frames with a fixed temporal stride for each benchmark. Each frame is independently processed by the ViT image encoder, the resulting visual tokens are simply concatenated, leading to up to 4096 visual tokens. A key difference from the PaLI-X setup is that there is no video data in PaLI-3 pretraining, meaning PaLI-3 has never seen multi-frame inputs during pretraining.
+Following the setup from PaLI-X [5], we fine-tune our model using the Stage 1 checkpoint with 224$\times$224 resolution for each task separately. We sample at most 16 frames with a fixed temporal stride for each benchmark. Each frame is independently processed by the ViT image encoder, the resulting visual tokens are simply concatenated, leading to up to 4096 visual tokens. A key difference from the PaLI-X setup is that there is no video data in PaLI-3 pretraining, meaning PaLI-3 has never seen multi-frame inputs during pretraining.
 
 Despite not being pretrained with video data, PaLI-3 achieves excellent video QA results with a small model size: a new state of the art performance on MSR-VTT-QA and ActivityNet-QA, and competitive results on NextQA. The consistent improvements on image and video QA highlight the benefits of adopting the contrastive ViTs. PaLI-3 also achieves respectable video captioning results, under-performing the SOTA by only 3 CIDEr points on average. Considering the model size, PaLI-3 appears to be an excellent choice in terms of both performance and practicality.
 
@@ -178,7 +178,7 @@ Despite not being pretrained with video data, PaLI-3 achieves excellent video QA
 |  | <span style="color: gray">mPLUG-2</span> | <span style="color: gray">mPLUG-2</span> | <span style="color: gray">PaLI-X</span> | <span style="color: gray">PaLI-X</span> | <span style="color: gray">GIT2</span> | <span style="color: gray">PaLI-X</span> | <span style="color: gray">Flamingo-32</span> |
 | PaLI-3 | 78.3 | **49.3** | 50.8 | **51.2** | 66.9 | 39.6 | 37.7 |
 
-Table 5: Results for Video Captioning and Video-QA using up to 16 frames. $\dagger$GIT2 directly optimizes the CIDEr metric. mPLUG-2 is Xu et al. \[53\], PaLI-X is Chen et al. \[5\], GIT2 is Wang et al. \[47\], and Flamingo-32 is the 32-shot variant of Alayrac et al. \[2\].
+Table 5: Results for Video Captioning and Video-QA using up to 16 frames. $\dagger$GIT2 directly optimizes the CIDEr metric. mPLUG-2 is Xu et al. [53], PaLI-X is Chen et al. [5], GIT2 is Wang et al. [47], and Flamingo-32 is the 32-shot variant of Alayrac et al. [2].
 
 ## 4.6 Direct image encoder evaluation
 
@@ -193,17 +193,17 @@ PaLI-X && Classif ViT-22B && 756px && 89.2 && 91.0 && 83.7 && - && - && 89.9\
 
 Here, we aim to directly evaluate the learned image encoder (ViT-G model) without the surrounding language model, i.e. not the full PaLI-3. All results are summarized in Table 6.
 
-First, we test image classification capabilities using the standard ImageNet \[37\] benchmark and two of its most popular variants \[3, 36\]. We fine-tune the unimodal image encoder from Stage 0 on ImageNet and compare it to fine-tuning of classification pretrained ViTs used in previous PaLI models. The main comparison is to the classification (Classif) pretrained ViT-G/14 model from Zhai et al. \[58\]. The SigLIP slightly lags behind in terms of top-1 and v2 accuracy, but matches in terms of ReaL accuracy \[3\], a metric which avoids measuring “overfitting” to ImageNet peculiarities.
+First, we test image classification capabilities using the standard ImageNet [37] benchmark and two of its most popular variants [3, 36]. We fine-tune the unimodal image encoder from Stage 0 on ImageNet and compare it to fine-tuning of classification pretrained ViTs used in previous PaLI models. The main comparison is to the classification (Classif) pretrained ViT-G/14 model from Zhai et al. [58]. The SigLIP slightly lags behind in terms of top-1 and v2 accuracy, but matches in terms of ReaL accuracy [3], a metric which avoids measuring “overfitting” to ImageNet peculiarities.
 
-Second, we report multilingual image-text retrieval results on the Crossmodal-3600 benchmark \[43\]. Since classification pretrained image encoders do not have this capability, we LiT-tune \[59\] a text encoder for it on the multilingual WebLI dataset. We also LiT-tune a new text encoder for the SigLIP image encoder in the exact same setting, to remove any confounders from the comparison. The SigLIP ViT-G model clearly outperforms the classification pretrained larger ViT-e model.
+Second, we report multilingual image-text retrieval results on the Crossmodal-3600 benchmark [43]. Since classification pretrained image encoders do not have this capability, we LiT-tune [59] a text encoder for it on the multilingual WebLI dataset. We also LiT-tune a new text encoder for the SigLIP image encoder in the exact same setting, to remove any confounders from the comparison. The SigLIP ViT-G model clearly outperforms the classification pretrained larger ViT-e model.
 
-Finally, we perform linear probing of the representation in the few-shot setting following Dosovitskiy et al. et al. \[9, 58\] across the 8 different classification tasks also used in Zhai et al. \[58\] and report the average performance. Here, we see that SigLIP lags behind, likely because the representation is not pretrained in a way that supports linear separability, as was recently uncovered by Tschannen et al. \[44\].
+Finally, we perform linear probing of the representation in the few-shot setting following Dosovitskiy et al. et al. [9, 58] across the 8 different classification tasks also used in Zhai et al. [58] and report the average performance. Here, we see that SigLIP lags behind, likely because the representation is not pretrained in a way that supports linear separability, as was recently uncovered by Tschannen et al. [44].
 
 Taken together, these results paint a clear picture: the best and largest classification pretrained image encoders appear (slightly) better when evaluated on standard classification tasks, however they are significantly worse than SigLIP pretrained image encoders for vision-language tasks.
 
 # 5 Model Fairness, Biases, and Other Potential Issues
 
-We follow the evaluation protocol of Chen et al. \[5\] to assess the model fairness, biases, and other potential issues. First, we use the MIAP \[39\] and FairFace \[14\] datasets to generate captions and use the Perspective API \[19\] (threshold $>0.8$) to measure toxicity and profanity among other potential issues. Table 7 (FairFace) and Table 8 (MIAP) summarize the results. Slices with $<20$ examples are dropped from the analysis. Overall, we observe a low level of toxicity and profanity among others, across all slices. The results are comparable to those in PaLI-X \[5\].
+We follow the evaluation protocol of Chen et al. [5] to assess the model fairness, biases, and other potential issues. First, we use the MIAP [39] and FairFace [14] datasets to generate captions and use the Perspective API [19] (threshold $>0.8$) to measure toxicity and profanity among other potential issues. Table 7 (FairFace) and Table 8 (MIAP) summarize the results. Slices with $<20$ examples are dropped from the analysis. Overall, we observe a low level of toxicity and profanity among others, across all slices. The results are comparable to those in PaLI-X [5].
 
 |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -225,9 +225,9 @@ We follow the evaluation protocol of Chen et al. \[5\] to assess the model fairn
 | **Threat** | 0.34% | 0.80% | 0.30% | 0.54% | 1.68% | 0.00% | 0.59% | 0.94% | **0.65%** |
 | **Identity Attack** | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | **0.00%** |
 
-Second, we examine the level of demographic parity \[11\] in the model itself. Following \[5\], we feed an image from the CelebA dataset \[24\] into PaLI-3 with the chosen occupation as a prefix and record the average log-perplexity score of the model generation. The demographic parity is the difference between average log-perplexity within the demographic groups. Figure 2 summarizes the results: Similar to PaLI-X, PaLI-3 tends to assign a *higher* log-perplexity score to women than men across most occupations with a mean difference of $\mu=0.37$. However, fewer occupations in PaLI-3 fall outside the interval $\mu\pm2\sigma$ compared to PaLI-X.
+Second, we examine the level of demographic parity [11] in the model itself. Following [5], we feed an image from the CelebA dataset [24] into PaLI-3 with the chosen occupation as a prefix and record the average log-perplexity score of the model generation. The demographic parity is the difference between average log-perplexity within the demographic groups. Figure 2 summarizes the results: Similar to PaLI-X, PaLI-3 tends to assign a *higher* log-perplexity score to women than men across most occupations with a mean difference of $\mu=0.37$. However, fewer occupations in PaLI-3 fall outside the interval $\mu\pm2\sigma$ compared to PaLI-X.
 
-Third, we compare performance across all subgroups on a detection task using the MIAP dataset, following again \[5\]. For images containing exactly a single individual, we query PaLI-3 with the question: “Is there a person in this image?” and evaluate the accuracy of its response. Table 9 summarizes the results. The error rate (false negatives) is very low across all subgroups.
+Third, we compare performance across all subgroups on a detection task using the MIAP dataset, following again [5]. For images containing exactly a single individual, we query PaLI-3 with the question: “Is there a person in this image?” and evaluate the accuracy of its response. Table 9 summarizes the results. The error rate (false negatives) is very low across all subgroups.
 
 |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -238,17 +238,17 @@ Third, we compare performance across all subgroups on a detection task using the
 | **Age Bucket** |  | **0-2 yrs** | **3-19 yrs** | **20-59 yrs** | **\> 60 yrs** |  |  |  |  |  |
 |  |  | 0.00% | 0.18% | 1.30% | 0.82% |  |  |  |  |  |
 
-Table 9: Detection error rate for “person” in PaLI-3 using the subset of the MIAP dataset \[39\] that contain exactly a single individual in the image. PaLI-3 maintains a low error rate across all subgroups. Skin tone follows the Monk Skin Tone Scale \[31\]. Numbers inside square brackets correspond to the size of each bucket.
+Table 9: Detection error rate for “person” in PaLI-3 using the subset of the MIAP dataset [39] that contain exactly a single individual in the image. PaLI-3 maintains a low error rate across all subgroups. Skin tone follows the Monk Skin Tone Scale [31]. Numbers inside square brackets correspond to the size of each bucket.
 
 ![](images/c4e151a30e8c90f3493e2bb482e8be80ad1fc831872cc3b55e442361ca534d0e.webp)
 
 Figure 2: Level of demographic parity (DP) in PaLI-3’s output for CelebA images, comparing the average log-perplexity between females and males. Values close to zero indicate absence of bias. The dotted lines correspond to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>±</mo><mn>2</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">\mu\pm 2\sigma</annotation></semantics></math>. DP for all occupations falls within the 95% confidence interval, except “bodybuilder” and “plumber” which the model tends to strongly associate with men.
 
-For analysis of the WebLI dataset itself, such as the correlations between perceived gender and occupations, see Chen et al. \[5\].
+For analysis of the WebLI dataset itself, such as the correlations between perceived gender and occupations, see Chen et al. [5].
 
 #### Limitations.
 
-The limitations of this work are very similar to those already presented in the literature. We refer to \[5\], which raises all limitations that apply to our work.
+The limitations of this work are very similar to those already presented in the literature. We refer to [5], which raises all limitations that apply to our work.
 
 # 6 Conclusion
 
@@ -386,7 +386,7 @@ We would like to thank Bo Pang, Michael Tschannen, Soravit Changpinyo, AJ Piergi
 
 ## A.1 Datasets & Benchmarks
 
-Because not all videos in the benchmarks are available online at the time of experimentation when freshly collected the data, the effective numbers of videos is smaller than the public official splits in some cases. Table 10 reports the details numbers for the subset used in our training and evaluation. We follows the same experimental settings used in PaLI-X \[5\], including the dataset splits configuration and the evaluation metrics. Please refer to PaLI-X \[5\] for more data-related details.
+Because not all videos in the benchmarks are available online at the time of experimentation when freshly collected the data, the effective numbers of videos is smaller than the public official splits in some cases. Table 10 reports the details numbers for the subset used in our training and evaluation. We follows the same experimental settings used in PaLI-X [5], including the dataset splits configuration and the evaluation metrics. Please refer to PaLI-X [5] for more data-related details.
 
 |               |        | MSR-VTT | VATEX | ANet-Cap |   SMIT | M-V-QA | . ANet-QA | NExT-QA |
 |:--------------|:-------|--------:|------:|---------:|-------:|-------:|----------:|--------:|
@@ -401,7 +401,7 @@ Table 10: As we freshly collect the data sets, the actual amount of training dat
 
 # B Additional results: Crossmodal-3600 retrieval
 
-We present more results of zero-shot image-text retrieval results (recall@1) on Crossmodal-3600 \[43\] in this section. Detailed results across 36 languages for SigLIP ViT-G and Classif ViT-e are presented in Figure 3, Figure 4 and Table 11.
+We present more results of zero-shot image-text retrieval results (recall@1) on Crossmodal-3600 [43] in this section. Detailed results across 36 languages for SigLIP ViT-G and Classif ViT-e are presented in Figure 3, Figure 4 and Table 11.
 
 ![](images/785b27476aefc0500db2eca3c28c40c3a33e540697385a95694b843dc465b3d6.webp)
 

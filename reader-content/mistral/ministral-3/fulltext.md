@@ -21,13 +21,13 @@ We introduce the Ministral 3 series, a family of parameter-efficient dense lang
 
 # 1 Introduction
 
-In this work, we introduce Ministral 3, a family of dense models trained in a compute- and data-efficient manner through iterative shrinking and distillation from a parent pretrained model. Unlike popular pretrained models such as Qwen3 \[37\] or Llama3 \[8\] that are trained on 36 trillion and 15 trillion tokens respectively, we are able to produce competitive models trained for between 1 and 3 trillion tokens by leveraging Mistral Small 3.1, a strong 24B-parameter parent model.
+In this work, we introduce Ministral 3, a family of dense models trained in a compute- and data-efficient manner through iterative shrinking and distillation from a parent pretrained model. Unlike popular pretrained models such as Qwen3 [37] or Llama3 [8] that are trained on 36 trillion and 15 trillion tokens respectively, we are able to produce competitive models trained for between 1 and 3 trillion tokens by leveraging Mistral Small 3.1, a strong 24B-parameter parent model.
 
 Available in three sizes: 3B, 8B, and 14B parameters, all Ministral 3 models are descendants of Mistral Small 3.1[^1], obtained via a Cascade Distillation approach. We present three variants for each model size: base, instruct, and reasoning, each with image understanding capabilities and context lengths up to 256k tokens (128k for reasoning models).
 
 A key component of Ministral 3 is our Cascade Distillation training strategy, an iterative pruning and distillation method, which progressively transfers pretrained knowledge from a large parent model down to a family of compact children models. Our recipe allows us to achieve performance that is competitive with models which had a much larger training budget. For example, the Ministral 3 14B Base model closely matches Mistral Small 3.1 Base, while being more than 40% smaller and trained on a much shorter horizon.
 
-After post-training, we achieve competitive results with similarly sized open weight models such as Gemma 3  \[15\], Qwen 3 \[37, 4\], and Mistral Small 3.2 2506.
+After post-training, we achieve competitive results with similarly sized open weight models such as Gemma 3  [15], Qwen 3 [37, 4], and Mistral Small 3.2 2506.
 
 ![](images/a21baff32c46f97d518318f3443a0c4208e4d2f3821326ac9d00958f59e199b5.webp)
 
@@ -53,9 +53,9 @@ The main contributions can be summarized as follows:
 
 Table 1: Architectural specifications and hyperparameters for the Ministral 3 family. All models use a vocabulary size of 131K tokens.
 
-The Ministral 3 family is based on the decoder-only transformer architecture \[36\]. All models share a common architectural foundation with size-specific scaling. As shown in Table 1, the family consists of three sizes: 3B, 8B, and 14B parameters, with 26, 34, and 40 layers respectively. Other architectural choices include Grouped Query Attention  \[2\] with 32 query heads and 8 key-value heads, RoPE \[34\] positional embeddings, SwiGLU activation \[32\], and RMSNorm \[39\]. For long-context extension, we use YaRN  \[26\] and position-based softmax temperature scaling in the attention layer  \[24, 22\]. The 3B model uses tied input-output embeddings to avoid embedding parameters dominating the overall parameter count. All models use a vocabulary of 131K tokens and support context lengths up to 256K tokens.
+The Ministral 3 family is based on the decoder-only transformer architecture [36]. All models share a common architectural foundation with size-specific scaling. As shown in Table 1, the family consists of three sizes: 3B, 8B, and 14B parameters, with 26, 34, and 40 layers respectively. Other architectural choices include Grouped Query Attention  [2] with 32 query heads and 8 key-value heads, RoPE [34] positional embeddings, SwiGLU activation [32], and RMSNorm [39]. For long-context extension, we use YaRN  [26] and position-based softmax temperature scaling in the attention layer  [24, 22]. The 3B model uses tied input-output embeddings to avoid embedding parameters dominating the overall parameter count. All models use a vocabulary of 131K tokens and support context lengths up to 256K tokens.
 
-**Vision encoder.** All Ministral 3 models use a 410M parameter ViT as a vision encoder for image understanding that is copied from Mistral Small 3.1 Base and kept frozen, with the same architecture described in Pixtral \[1\]. We discard the pretrained projection layer from the ViT to language model’s space and train a new projection for every model.
+**Vision encoder.** All Ministral 3 models use a 410M parameter ViT as a vision encoder for image understanding that is copied from Mistral Small 3.1 Base and kept frozen, with the same architecture described in Pixtral [1]. We discard the pretrained projection layer from the ViT to language model’s space and train a new projection for every model.
 
 # 3 Training Recipe
 
@@ -75,17 +75,17 @@ Figure 2: Illustration of Cascade Distillation.
 
 3.  Repeat: apply this strategy repeatedly to shrink the child model into something even smaller.
 
-Model pruning at each stage follows a similar approach to Minitron and Wanda  \[35, 33, 23\] with the distillation teacher being Mistral Small 3.1 for all variants. Details of pruning and distillation are provided in the following paragraphs.
+Model pruning at each stage follows a similar approach to Minitron and Wanda  [35, 33, 23] with the distillation teacher being Mistral Small 3.1 for all variants. Details of pruning and distillation are provided in the following paragraphs.
 
 Compared to training each small model from scratch, Cascade Distillation produces a model that is significantly more FLOP efficient. It is also worth noting that the end-to-end process can be viewed as a form of continual pretraining of the parent model with weight pruning. As illustrated in Figure 2, data repetition is avoided throughout the process as Cascade Distillation goes through the data mix in a single run with pruning en route.
 
 **Pruning.** Similar to Minitron, our pruning strategies are designed to preserve the most critical components of the original model (over a validation dataset) while reducing its size. We employ following key pruning techniques:
 
-- **Layer Pruning:** Unlike \[33\], which relies on counterfactual downstream perplexities from removing individual layers, we find that the ratio of input to output activation norms provides a simpler yet strong proxy for layer importance.
+- **Layer Pruning:** Unlike [33], which relies on counterfactual downstream perplexities from removing individual layers, we find that the ratio of input to output activation norms provides a simpler yet strong proxy for layer importance.
 
 - **Hidden Dimension Pruning:** Apply Principal Component Analysis (PCA) to concatenated activations from attention normalization and feed-forward normalization layers across all layers. This yields a single rotation matrix consistent across the entire network that projects the model to a lower-dimensional space while maximizing explained variance.
 
-- **Feedforward Dimension Pruning:** For MLPs with gated-linear activation functions such as SwiGLU \[32\], expressed as $W_2(SiLU(W_1x) * W_3x)$ given a very large batch $x$, we prune dimension of the matrices $W_1, W_2, W_3$. To determine the columns of $W_1, W_3$ to keep, we compute the importance score defined as the averaged absolute value of each dim of the expression above. We then keep only the corresponding rows of $W_2$ with the indices yielded above.
+- **Feedforward Dimension Pruning:** For MLPs with gated-linear activation functions such as SwiGLU [32], expressed as $W_2(SiLU(W_1x) * W_3x)$ given a very large batch $x$, we prune dimension of the matrices $W_1, W_2, W_3$. To determine the columns of $W_1, W_3$ to keep, we compute the importance score defined as the averaged absolute value of each dim of the expression above. We then keep only the corresponding rows of $W_2$ with the indices yielded above.
 
 Algorithm 2 provides more detail on our pruning strategy:
 
@@ -111,11 +111,11 @@ The pretraining phase consists of a two-stages:
 
 1.  **Short context stage** with a context window of length 16,384. The output of this phase is the input to to the pruning phase of the next child model.
 
-2.  **Long context stage** to extend the context window from 16,384 to 262,144 using YaRN \[26\] and position-based temperature scaling \[24, 22\].
+2.  **Long context stage** to extend the context window from 16,384 to 262,144 using YaRN [26] and position-based temperature scaling [24, 22].
 
 ## 3.2 Post-Training: Ministral Instruct
 
-To impart instruction-following capabilities \[25\], pretrained models are fine-tuned using a curated dataset comprising high-quality multimodal and text-only instruction-following data. The fine-tuning phase also consists of two stages: Supervised Fine-Tuning (SFT) and Online Direct Preference Optimization (ODPO).
+To impart instruction-following capabilities [25], pretrained models are fine-tuned using a curated dataset comprising high-quality multimodal and text-only instruction-following data. The fine-tuning phase also consists of two stages: Supervised Fine-Tuning (SFT) and Online Direct Preference Optimization (ODPO).
 
 ### 3.2.1 Supervised Fine-tuning
 
@@ -123,7 +123,7 @@ We run SFT with fp8 quantization, using a logit distillation loss from a strong 
 
 ### 3.2.2 Online Direct Preference Optimization stage
 
-Direct Preference Optimization (DPO) \[28\] offers a lightweight framework for human preference optimization by learning directly from offline pairwise preferences. For the Ministral 3 models, we adopt its online variant, Online Direct Preference Optimization (ODPO) \[10\] where, for each example, we sample two candidate responses from the current policy with temperature $T{=}0.7$, and use a text-based reward model to rank the responses.
+Direct Preference Optimization (DPO) [28] offers a lightweight framework for human preference optimization by learning directly from offline pairwise preferences. For the Ministral 3 models, we adopt its online variant, Online Direct Preference Optimization (ODPO) [10] where, for each example, we sample two candidate responses from the current policy with temperature $T{=}0.7$, and use a text-based reward model to rank the responses.
 
 This method relies on a Pairwise Reward Model (PWRM) to dynamically rank candidate responses. The PWRM is trained via supervised fine-tuning (SFT) on structured pairwise data: given a conversation history and two candidate responses, it predicts which response is preferred. In addition, we refine the classic DPO loss by incorporating the binomial probabilistic output of the PWRM, replacing hard winner/loser labels with a two-sided loss that weights each response by its probability of being preferred. We make two additional changes to stabilize the learning process: (1) we adjust the PWRM temperature to calibrate the win / loss probabilities; and (2) we employ a $\beta$-rescaling technique, allowing for a more beta-invariant rescaling of dpo loss.
 
@@ -145,13 +145,13 @@ The reasoning traces come from a diverse set of domains including mathematics, c
 
 ### 3.3.2 Reinforcement Learning
 
-We perform GRPO \[7\] on top of the SFT checkpoint to refine the model’s thinking and improve the performance further on reasoning tasks. The training is conducted in two stages:
+We perform GRPO [7] on top of the SFT checkpoint to refine the model’s thinking and improve the performance further on reasoning tasks. The training is conducted in two stages:
 
-**STEM RL**: In the first stage, we train the model on math, code and visual-reasoning tasks. We collect question-answer pairs from a diverse set of open and proprietary sources. The samples are filtered and cleaned using a rigorous multi-step pipeline (detailed in \[29\]) to remove invalid, incomplete and very easy/hard problems.
+**STEM RL**: In the first stage, we train the model on math, code and visual-reasoning tasks. We collect question-answer pairs from a diverse set of open and proprietary sources. The samples are filtered and cleaned using a rigorous multi-step pipeline (detailed in [29]) to remove invalid, incomplete and very easy/hard problems.
 
 **General RL**: In the second stage, we broaden the scope beyond STEM problems. We generate atomic grading rubrics for a diverse set of prompts including general chat, instruction-following, and open-ended reasoning tasks. During GRPO, an LLM judge evaluates each model rollout against these rubrics (e.g., faithfulness to the prompt, response quality) and the final reward is set to the fraction of satisfied heuristics. This stage improves the instruction following and general chat capabilities of the model while maintaining, and sometimes even improving, the performance on the STEM benchmarks.
 
-For both stages, we follow the GRPO training recipe from \[29\].The maximum generation length is increased from 32K to 80K, since we observed a non-trivial proportion of truncated generations during RL. Allowing longer outputs allowed the model to finish its reasoning for the most challenging problems, resulting in additional performance gains.
+For both stages, we follow the GRPO training recipe from [29].The maximum generation length is increased from 32K to 80K, since we observed a non-trivial proportion of truncated generations during RL. Allowing longer outputs allowed the model to finish its reasoning for the most challenging problems, resulting in additional performance gains.
 
 ### 3.3.3 Online Direct Preference Optimization
 
@@ -159,9 +159,9 @@ Finally, we apply ODPO as a post-RL alignment stage to better align with user pr
 
 # 4 Results
 
-In this section, we report the results of Ministral 3 models on a variety of benchmarks. We also compare Ministral 3 to other open-weight models on the same scale, namely the Qwen 3 family \[37, 4\] and the Gemma 3 family \[15\]. For external models, we re-run all benchmarks with our own evaluation pipeline for fair comparison.
+In this section, we report the results of Ministral 3 models on a variety of benchmarks. We also compare Ministral 3 to other open-weight models on the same scale, namely the Qwen 3 family [37, 4] and the Gemma 3 family [15]. For external models, we re-run all benchmarks with our own evaluation pipeline for fair comparison.
 
-We evaluated on the following benchmarks: **General:** MMLU \[11\], MMLU-Redux \[27\], ARC-Challenge \[6\], RACE High \[17\], TriviaQA \[14\], NaturalQS \[16\], and AGIEval \[40\]. **Math & Code:** MATH \[12\], GPQA Diamond \[30\], and MBPP \[3\]. **Multimodal:** MMMU \[38\] and MathVista \[21\]. **Post-training:** Arena Hard \[18\], WildBench \[19\], MM MTBench[^2], AIME 2024/2025, HMMT 2025, PhyBench \[20\], and LiveCodeBench \[13\].
+We evaluated on the following benchmarks: **General:** MMLU [11], MMLU-Redux [27], ARC-Challenge [6], RACE High [17], TriviaQA [14], NaturalQS [16], and AGIEval [40]. **Math & Code:** MATH [12], GPQA Diamond [30], and MBPP [3]. **Multimodal:** MMMU [38] and MathVista [21]. **Post-training:** Arena Hard [18], WildBench [19], MM MTBench[^2], AIME 2024/2025, HMMT 2025, PhyBench [20], and LiveCodeBench [13].
 
 |                 |            |          |              |          |                   |
 |:----------------|:----------:|:--------:|:------------:|:--------:|:-----------------:|
@@ -249,7 +249,7 @@ In selecting an appropriate teacher model for the distillation process, we ident
 
 #### Stronger teacher does not lead to better results:
 
-For pretraining, distilling from Mistral Small 3.1 outperformed distillation from the much stronger Mistral Medium 3 [^3] even in a non FLOP-matched setup, similar to observations in \[5\] (Figure 3). However, during post-training, Ministral 3 models benefit from distillation from the more capable Mistral Medium 3.1.
+For pretraining, distilling from Mistral Small 3.1 outperformed distillation from the much stronger Mistral Medium 3 [^3] even in a non FLOP-matched setup, similar to observations in [5] (Figure 3). However, during post-training, Ministral 3 models benefit from distillation from the more capable Mistral Medium 3.1.
 
 ![](images/61717419455ba8de1c5fb48ca8928b33eb2f2c78630185a5d57bcf874676c293.webp)
 
@@ -257,7 +257,7 @@ Figure 4: Ministral 3 3B pretraining ablations comparing distillation from base
 
 #### The choice of teacher version (base / instruct ) matters:
 
-In line with \[9\], we find that distilling from a post-trained teacher as opposed to a pre-trained one during the pre-training stage results in a stronger model (Figure 4). In particular, this had a strong impact on maths (MATH) and code capabilities, a small but consistent impact on multimodal evaluations (e.g. MMMU), and a negligible impact on knowledge metrics (MMLU / Trivia-QA).
+In line with [9], we find that distilling from a post-trained teacher as opposed to a pre-trained one during the pre-training stage results in a stronger model (Figure 4). In particular, this had a strong impact on maths (MATH) and code capabilities, a small but consistent impact on multimodal evaluations (e.g. MMMU), and a negligible impact on knowledge metrics (MMLU / Trivia-QA).
 
 #### Human Preference tuned models are better teachers:
 
@@ -269,7 +269,7 @@ Post We use two internal versions of Mistral Medium 3 to answer the question - i
 
 Figure 5: Verbosity (in terms of number of output tokens) v.s. accuracy on GPQA Diamond with Ministral 3 instruction-following and reasoning.
 
-Our post-training of Ministral 3 Instruct differs from Qwen 3 in that it does not do "Reasoning RL" before the "General RL" stage (see Fig. 1 of \[37\]) this likely results in different model verbosity between the two models as illustrated in Figure 5.
+Our post-training of Ministral 3 Instruct differs from Qwen 3 in that it does not do "Reasoning RL" before the "General RL" stage (see Fig. 1 of [37]) this likely results in different model verbosity between the two models as illustrated in Figure 5.
 
 In an experiment to try and get the Ministral 3 Instruct models to produce longer chains of thought, we investigated incorporating varying proportions of long chain-of-thought (CoT) reasoning traces, paired with carefully curated system prompts, into the SFT training data. Increasing the fraction of such Long CoT data improved the performance on STEM benchmarks; however, it also leads to excessive reflection, internal monologues and backtracking behavior (as shown below), which is undesirable and unnatural for a general-purpose chat model.
 

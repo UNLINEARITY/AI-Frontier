@@ -24,13 +24,13 @@ Figure 1: **Overview of Qwen-Audio-3.0-ASR and its production-oriented capabilit
 
 Automatic speech recognition (ASR) is a task of converting spoken language into written text. It is a foundational technology underpinning a wide range of real-world applications from voice assistants and live captioning to meeting transcription, intelligent customer service, and cross-lingual communication. As these applications expand, the demands placed on ASR systems have grown far beyond simply converting speech to text: users now expect accurate, context-aware, and immediately readable transcription across diverse languages, accents, and acoustic environments.
 
-To meet these growing expectations, three complementary paradigms have driven ASR from traditional neural-network-based pipelines to modern large-model-based architectures in recent years: **data scaling**, **model size scaling**, and **deep integration with large language models (LLMs)**. Data scaling has proven to be a fundamental driver. For example, the Whisper series \[1\] demonstrated that expanding training data from 3K to over 680K hours yields more than a 20-point WER reduction, and the most competitive systems today leverage datasets covering tens of millions of hours. Model size scaling amplifies these gains: within the same Whisper family, increasing parameters from 38M to 1.5B produced over 40 points of additional multilingual WER improvement. The third paradigm, LLM integration, represents a methodological shift: by harnessing the linguistic knowledge and contextual reasoning of frontier LLMs, models such as Seed-ASR \[2\] and FireRedAudio \[3\] resolve semantic ambiguities and generate more coherent transcriptions than acoustic-only systems.
+To meet these growing expectations, three complementary paradigms have driven ASR from traditional neural-network-based pipelines to modern large-model-based architectures in recent years: **data scaling**, **model size scaling**, and **deep integration with large language models (LLMs)**. Data scaling has proven to be a fundamental driver. For example, the Whisper series [1] demonstrated that expanding training data from 3K to over 680K hours yields more than a 20-point WER reduction, and the most competitive systems today leverage datasets covering tens of millions of hours. Model size scaling amplifies these gains: within the same Whisper family, increasing parameters from 38M to 1.5B produced over 40 points of additional multilingual WER improvement. The third paradigm, LLM integration, represents a methodological shift: by harnessing the linguistic knowledge and contextual reasoning of frontier LLMs, models such as Seed-ASR [2] and FireRedAudio [3] resolve semantic ambiguities and generate more coherent transcriptions than acoustic-only systems.
 
-Recent studies have continued to extend LLM-based ASR along several production-relevant directions. For multilingual recognition, Mixture-of-Experts (MoE) projectors with dynamic downsampling have been shown to improve cross-lingual adaptation and speech–text alignment \[4\], while MEUSLI connects a pretrained speech encoder to open multilingual LLMs and supports ASR across 28 European languages \[5\]. For latency-sensitive applications, Uni-ASR explores a unified LLM-based architecture for both streaming and non-streaming recognition \[6\]. For context awareness and hotword recognition, recent approaches have explored large-vocabulary hotword retrieval with reinforcement-learning-based adaptation \[7\], as well as acoustic cues and bias-word position prediction for rare-word recognition \[8\].
+Recent studies have continued to extend LLM-based ASR along several production-relevant directions. For multilingual recognition, Mixture-of-Experts (MoE) projectors with dynamic downsampling have been shown to improve cross-lingual adaptation and speech–text alignment [4], while MEUSLI connects a pretrained speech encoder to open multilingual LLMs and supports ASR across 28 European languages [5]. For latency-sensitive applications, Uni-ASR explores a unified LLM-based architecture for both streaming and non-streaming recognition [6]. For context awareness and hotword recognition, recent approaches have explored large-vocabulary hotword retrieval with reinforcement-learning-based adaptation [7], as well as acoustic cues and bias-word position prediction for rare-word recognition [8].
 
 However, bridging the gap between academic benchmark success and real-world production utility remains a persistent challenge. Conventional ASR models often simultaneously struggle with three practical demands: (1) handling diverse regional dialects within a single model rather than deploying per-market checkpoints; (2) performing robust contextual recognition of dynamic entities and hotwords that evolve faster than any fixed training set; and (3) delivering clean, reader-friendly transcripts free of disfluencies and self-corrections, without an expensive post-hoc rewriting pass.
 
-In this report, we present **Qwen-Audio-3.0-ASR**, a Mixture-of-Experts LLM-based ASR (LLM-ASR) system that addresses the three production demands through a unified, instruction-following framework, as illustrated in Figure 1. Qwen-Audio-3.0-ASR is the successor to Fun-ASR \[9\]. Compared with its predecessor, this generation replaces the previous 7B dense language-model decoder with the Qwen MoE backbone, and further unifies multilingual and dialectal recognition, contextual conditioning, hotword customization, and transcription polishing within a flexible instruction-controlled interface. Relative to major commercial and proprietary ASR systems evaluated in this report, Qwen-Audio-3.0-ASR is distinguished by jointly supporting these production-oriented capabilities within a unified recognition framework. In addition, we develop a dedicated low-latency streaming variant, Qwen-Audio-3.0-ASR-Streaming, for latency-sensitive applications. Trained on large-scale data spanning tens of millions of hours, the system exhibits the following key capabilities:
+In this report, we present **Qwen-Audio-3.0-ASR**, a Mixture-of-Experts LLM-based ASR (LLM-ASR) system that addresses the three production demands through a unified, instruction-following framework, as illustrated in Figure 1. Qwen-Audio-3.0-ASR is the successor to Fun-ASR [9]. Compared with its predecessor, this generation replaces the previous 7B dense language-model decoder with the Qwen MoE backbone, and further unifies multilingual and dialectal recognition, contextual conditioning, hotword customization, and transcription polishing within a flexible instruction-controlled interface. Relative to major commercial and proprietary ASR systems evaluated in this report, Qwen-Audio-3.0-ASR is distinguished by jointly supporting these production-oriented capabilities within a unified recognition framework. In addition, we develop a dedicated low-latency streaming variant, Qwen-Audio-3.0-ASR-Streaming, for latency-sensitive applications. Trained on large-scale data spanning tens of millions of hours, the system exhibits the following key capabilities:
 
 - **Flexible multilingual and dialectal coverage.** Qwen-Audio-3.0-ASR takes a list of target languages as part of its input instruction and adapts decoding to the specified language combination at inference time. Through this single instruction-following interface, the system covers 30 languages and 16 dialectal varieties spanning eight major Chinese dialect regions.
 
@@ -50,9 +50,9 @@ This report is organized as follows. Section 2 introduces the model architectur
 
 Figure 2: Overview of the instruction-controlled decoding workflow of Qwen-Audio-3.0-ASR.
 
-Figure 2 illustrates the overall decoding workflow of Qwen-Audio-3.0-ASR, showing how audio inputs and user-specified conditions, including target languages, historical context, polishing instructions, and P0/P1 hotwords, are jointly incorporated into the decoding process. Qwen-Audio-3.0-ASR retains the overall topology of the previous-generation Fun-ASR model \[9\], comprising four key components: (1) an audio encoder, implemented as multiple Transformer encoder layers, that extracts representations from the input speech; (2) an audio adapter, implemented as a two-layer Transformer encoder, that connects the audio encoder output to the LLM; (3) a CTC decoder built on top of the audio encoder to produce an initial recognition hypothesis, which is used for hotword customization (Section 5.4) and as a coarse alignment signal for long-audio context injection (Section 5.5); and (4) an LLM-based decoder that generates the final output conditioned on the audio representations and the CTC hypothesis.
+Figure 2 illustrates the overall decoding workflow of Qwen-Audio-3.0-ASR, showing how audio inputs and user-specified conditions, including target languages, historical context, polishing instructions, and P0/P1 hotwords, are jointly incorporated into the decoding process. Qwen-Audio-3.0-ASR retains the overall topology of the previous-generation Fun-ASR model [9], comprising four key components: (1) an audio encoder, implemented as multiple Transformer encoder layers, that extracts representations from the input speech; (2) an audio adapter, implemented as a two-layer Transformer encoder, that connects the audio encoder output to the LLM; (3) a CTC decoder built on top of the audio encoder to produce an initial recognition hypothesis, which is used for hotword customization (Section 5.4) and as a coarse alignment signal for long-audio context injection (Section 5.5); and (4) an LLM-based decoder that generates the final output conditioned on the audio representations and the CTC hypothesis.
 
-The principal architectural change in this generation is the LLM-based decoder. We replace the previous dense decoder with the Qwen MoE backbone, increasing the linguistic and world-knowledge capacity available to the decoder through sparse expert routing. The audio encoder and audio adapter remain unchanged from Fun-ASR, consisting of the SenseVoice audio encoder \[10\] and a two-layer Transformer adapter. The CTC decoder is also retained as a lightweight auxiliary module on top of the audio encoder. Rather than performing final autoregressive decoding, it provides an initial recognition hypothesis for hotword customization and a coarse alignment signal for long-audio context injection.
+The principal architectural change in this generation is the LLM-based decoder. We replace the previous dense decoder with the Qwen MoE backbone, increasing the linguistic and world-knowledge capacity available to the decoder through sparse expert routing. The audio encoder and audio adapter remain unchanged from Fun-ASR, consisting of the SenseVoice audio encoder [10] and a two-layer Transformer adapter. The CTC decoder is also retained as a lightweight auxiliary module on top of the audio encoder. Rather than performing final autoregressive decoding, it provides an initial recognition hypothesis for hotword customization and a coarse alignment signal for long-audio context injection.
 
 # 3 Training
 
@@ -68,11 +68,11 @@ As illustrated in Figure 3, the audio encoder is trained in two consecutive sta
 
 #### BEST-RQ self-supervised pretraining.
 
-We first train the encoder using BEST-RQ \[11\] on large-scale unlabeled speech collected from diverse real-world scenarios, covering domains such as artificial intelligence, biotechnology, e-commerce, education, entertainment, finance, and mobility. Acoustic frames are randomly masked, and the encoder predicts discrete targets generated from the corresponding unmasked features by a fixed random projection and a frozen codebook. This objective enables the encoder to learn contextual speech representations from large-scale and diverse unlabeled audio. Following our previous study on cross-modal initialization  \[12\], we initialize compatible Transformer layers of the encoder from a pretrained Qwen3 LLM \[13\]. Causal attention is replaced with bidirectional attention for speech encoding, while the acoustic front end is initialized separately. The resulting network is subsequently adapted to speech through BEST-RQ pretraining.
+We first train the encoder using BEST-RQ [11] on large-scale unlabeled speech collected from diverse real-world scenarios, covering domains such as artificial intelligence, biotechnology, e-commerce, education, entertainment, finance, and mobility. Acoustic frames are randomly masked, and the encoder predicts discrete targets generated from the corresponding unmasked features by a fixed random projection and a frozen codebook. This objective enables the encoder to learn contextual speech representations from large-scale and diverse unlabeled audio. Following our previous study on cross-modal initialization  [12], we initialize compatible Transformer layers of the encoder from a pretrained Qwen3 LLM [13]. Causal attention is replaced with bidirectional attention for speech encoding, while the acoustic front end is initialized separately. The resulting network is subsequently adapted to speech through BEST-RQ pretraining.
 
 #### Supervised AED training.
 
-The pretrained encoder is then integrated into an AED model and optimized on large-scale labeled audio–text data, primarily covering Chinese and English. The labeled data are processed through a comprehensive pipeline that includes voice activity detection (VAD), pseudo-label generation by multiple ASR systems, including Paraformer-V2 \[14\], Whisper, and SenseVoice \[10\], followed by inverse text normalization (ITN). Following the general training paradigm of SenseVoice-Large \[10\], an autoregressive decoder attends to the encoder representations and predicts the reference transcription token by token, providing direct acoustic–text supervision. After this stage, the AED decoder is discarded, and the trained encoder is used to initialize the audio encoder of Qwen-Audio-3.0-ASR for subsequent Audio LLM pretraining.
+The pretrained encoder is then integrated into an AED model and optimized on large-scale labeled audio–text data, primarily covering Chinese and English. The labeled data are processed through a comprehensive pipeline that includes voice activity detection (VAD), pseudo-label generation by multiple ASR systems, including Paraformer-V2 [14], Whisper, and SenseVoice [10], followed by inverse text normalization (ITN). Following the general training paradigm of SenseVoice-Large [10], an autoregressive decoder attends to the encoder representations and predicts the reference transcription token by token, providing direct acoustic–text supervision. After this stage, the AED decoder is discarded, and the trained encoder is used to initialize the audio encoder of Qwen-Audio-3.0-ASR for subsequent Audio LLM pretraining.
 
 ## 3.2 Pretraining of Audio LLM
 
@@ -102,7 +102,7 @@ To support flexible language control, the SFT mixture includes multilingual, dia
 
 #### Domain-entity augmentation.
 
-To improve recognition of domain-specific entities that are individually rare in generic ASR data, we augment the SFT mixture with dedicated entity-focused examples. High-value entities are first mined from domains such as artificial intelligence, finance, healthcare, and IT, and an LLM generates diverse short utterances containing these entities based on retrieved factual context. The generated texts are converted into speech using CosyVoice3 \[15\], supplemented by human recordings for terms that are difficult to synthesize reliably. The resulting audio is then re-decoded by the current ASR model, and samples with unambiguous entity-level mismatches are filtered out. These curated examples are incorporated into SFT to increase the model’s exposure to rare and rapidly evolving domain terminology.
+To improve recognition of domain-specific entities that are individually rare in generic ASR data, we augment the SFT mixture with dedicated entity-focused examples. High-value entities are first mined from domains such as artificial intelligence, finance, healthcare, and IT, and an LLM generates diverse short utterances containing these entities based on retrieved factual context. The generated texts are converted into speech using CosyVoice3 [15], supplemented by human recordings for terms that are difficult to synthesize reliably. The resulting audio is then re-decoded by the current ASR model, and samples with unambiguous entity-level mismatches are filtered out. These curated examples are incorporated into SFT to increase the model’s exposure to rare and rapidly evolving domain terminology.
 
 #### Native transcription polishing.
 
@@ -128,7 +128,7 @@ We construct a compact, high-quality RL dataset focusing on challenging real-wor
 
 #### The FunVerl-ASR Framework.
 
-We develop **FunVerl-ASR**, a fully asynchronous reinforcement learning framework purpose-built for large audio-language models (LALMs). Existing RL frameworks for LLMs, such as verl \[16\] and TRL \[17\], assume text-only inputs and do not natively support the audio encoder that Qwen-Audio-3.0-ASR requires to convert speech waveforms into token-aligned embeddings. FunVerl-ASR addresses this gap by extending the verl infrastructure with audio-aware data pipelines, a dedicated audio feature extraction stage, and an asynchronous training loop that decouples rollout generation from policy optimization.
+We develop **FunVerl-ASR**, a fully asynchronous reinforcement learning framework purpose-built for large audio-language models (LALMs). Existing RL frameworks for LLMs, such as verl [16] and TRL [17], assume text-only inputs and do not natively support the audio encoder that Qwen-Audio-3.0-ASR requires to convert speech waveforms into token-aligned embeddings. FunVerl-ASR addresses this gap by extending the verl infrastructure with audio-aware data pipelines, a dedicated audio feature extraction stage, and an asynchronous training loop that decouples rollout generation from policy optimization.
 
 As illustrated in Figure 4, FunVerl-ASR decomposes RL training into four concurrent modules orchestrated by Ray:
 
@@ -150,13 +150,15 @@ Figure 4: Overview of the FunVerl-ASR fully asynchronous RL framework for Qwen-A
 
 #### GRPO-based RL for ASR.
 
-Based on the FunVerl-ASR framework, we employ Group Relative Policy Optimization (GRPO) \[18\] as the RL algorithm. GRPO is a lightweight policy-based method that generates a group of responses $\{o_i\}_{i=1}^{G}$ per prompt and computes rule-based rewards $\{R_i\}_{i=1}^G$ without requiring a separately trained value network. The group-level rewards are normalized to compute the advantage:
+Based on the FunVerl-ASR framework, we employ Group Relative Policy Optimization (GRPO) [18] as the RL algorithm. GRPO is a lightweight policy-based method that generates a group of responses $\{o_i\}_{i=1}^{G}$ per prompt and computes rule-based rewards $\{R_i\}_{i=1}^G$ without requiring a separately trained value network. The group-level rewards are normalized to compute the advantage:
 
-$$\begin{equation}
+$$
 \hat{A}_{i,t}=\frac{R_i-\text{mean}\!\left(\{R_j\}_{j=1}^G\right)}{\text{std}\!\left(\{R_j\}_{j=1}^G\right)}
-\end{equation}$$ The policy is optimized with a clipped objective and a KL penalty term:
+$$
 
-$$\begin{equation}
+The policy is optimized with a clipped objective and a KL penalty term:
+
+$$
 \begin{split}
 L_{\mathrm{GRPO}}(\theta) = 
 \frac{1}{G}\sum_{i=1}^G \frac{1}{|o_i|}\sum_{t=1}^{|o_i|} 
@@ -164,7 +166,9 @@ L_{\mathrm{GRPO}}(\theta) =
 \operatorname{clip}\bigl(r_{i,t}(\theta),1-\varepsilon,1+\varepsilon\bigr)\,\hat{A}_{i,t}\bigr) \\
 & - \beta\,D_{\mathrm{KL}}\!\bigl(\pi_\theta\|\pi_{\mathrm{ref}}\bigr)
 \end{split}
-\end{equation}$$ where $r_{i,t}(\theta)={\pi_{\theta}(o_{i,t}\mid q,\,o_{i,<t})}/{\pi_{\theta_{\mathrm{old}}}(o_{i,t}\mid q,\,o_{i,<t})}$.
+$$
+
+where $r_{i,t}(\theta)={\pi_{\theta}(o_{i,t}\mid q,\,o_{i,<t})}/{\pi_{\theta_{\mathrm{old}}}(o_{i,t}\mid q,\,o_{i,<t})}$.
 
 When WER is used as the reward, GRPO is reduced to a form closely related to Minimum Word Error Rate (MWER) training, a well-established criterion in the ASR community. Beyond basic WER, we design a composite reward function with per-sample routing to handle mixed-domain training batches:
 
@@ -206,7 +210,7 @@ The same interface supports 30 languages and 16 dialectal varieties across eight
 
 # 5 Evaluations
 
-We evaluate Qwen-Audio-3.0-ASR on both open-source ASR benchmark datasets and real-world industry evaluation sets. For the open-source evaluation, we use corresponding test sets of AISHELL-1 \[19\], AISHELL-2 \[20\], FLEURS \[21\], LibriSpeech \[22\], WeNetSpeech \[23\], GigaSpeechBench \[24\] and CommonVoice \[25\] data sets. In addition to these public benchmarks, we evaluate the system on a broad set of internal industrial test sets designed to reflect practical deployment conditions. These evaluations cover industry-specific entities and long-tail terminology, hotword customization, long-audio contextual recognition, transcription polishing, and low-latency streaming recognition. The internal test sets span diverse acoustic conditions, speaking styles, application domains, and usage scenarios, providing a complementary assessment of the system’s production-oriented capabilities.
+We evaluate Qwen-Audio-3.0-ASR on both open-source ASR benchmark datasets and real-world industry evaluation sets. For the open-source evaluation, we use corresponding test sets of AISHELL-1 [19], AISHELL-2 [20], FLEURS [21], LibriSpeech [22], WeNetSpeech [23], GigaSpeechBench [24] and CommonVoice [25] data sets. In addition to these public benchmarks, we evaluate the system on a broad set of internal industrial test sets designed to reflect practical deployment conditions. These evaluations cover industry-specific entities and long-tail terminology, hotword customization, long-audio contextual recognition, transcription polishing, and low-latency streaming recognition. The internal test sets span diverse acoustic conditions, speaking styles, application domains, and usage scenarios, providing a complementary assessment of the system's production-oriented capabilities.
 
 ## 5.1 Public Benchmark Results
 
@@ -221,6 +225,8 @@ As shown in Panel A, Qwen-Audio-3.0-ASR has the lowest reported error rate on fo
 #### Comparison under our unified evaluation pipeline.
 
 As shown in Panel B, Qwen-Audio-3.0-ASR achieves the lowest error rate on four of the seven test sets. Relative to the strongest competing system evaluated using the same pipeline, it reduces the error rate by 0.30 percentage points (12.6% relative) on FLEURS-zh, 0.78 points (15.8% relative) on FLEURS-en, 0.16 points (11.9% relative) on LibriSpeech-clean, and 0.27 points (10.8% relative) on LibriSpeech-other. It additionally remains within 0.09 percentage points of the best result on AISHELL-2. These results demonstrate competitive recognition performance across both Chinese and English benchmarks.
+
+**Panel A: Officially Reported Results**
 
 | Panel A: Officially Reported Results |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -239,6 +245,8 @@ As shown in Panel B, Qwen-Audio-3.0-ASR achieves the lowest error rate on four o
 | LibriSpeech-other | WER | 3.43 | 2.63 | 2.42 | 4.52 | 4.01 | **2.24** |
 | WeNetSpeech-net | CER | 11.89 | 6.45 | 4.67 | 4.94 | 6.09 | **4.31** |
 
+**Panel B: Results from Our API Evaluation**
+
 | Panel B: Results from Our API Evaluation |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
 | Test set | Metric |  |  |  |  |  |  |
@@ -254,7 +262,6 @@ As shown in Panel B, Qwen-Audio-3.0-ASR achieves the lowest error rate on four o
 | LibriSpeech-clean | WER | 1.58 | 1.90 | 3.36 | 1.35 | 1.60 | **1.19** |
 | LibriSpeech-other | WER | 3.87 | 3.54 | 4.46 | 2.51 | 2.68 | **2.24** |
 | WeNetSpeech-net | CER | 12.27 | 4.58 | 4.81 | **3.83** | 4.16 | 4.31 |
-
 
 |                   |        |           |          |       |          |          |           |
 |:-----------------:|:------:|:---------:|:--------:|:-----:|:--------:|:--------:|:---------:|
@@ -303,11 +310,13 @@ We evaluate Chinese dialect recognition on an internal evaluation suite covering
 
 The evaluation suite contains two task configurations. Sichuan, Shanxi, Henan, Jinan, Cantonese, Shaanxi, and Qingdao are evaluated using the ASR setting, in which the model is required to faithfully transcribe the speech in the corresponding dialect. Shanghai, Nanchang, Ningbo, Hakka, Hangzhou, Wenzhou, Hunan, Fujian, and Suzhou are evaluated using the automatic speech translation (AST) setting, in which the model is required to translate the dialectal speech into natural Mandarin.
 
-Dialect consistency is evaluated by Qwen3.7-Max using a unified 0–10 scoring rubric. For each utterance, the evaluator first assesses semantic fidelity, including the preservation of the core intent and key information such as actions, entities, numbers, negation, and logical relations, and then checks compliance with the corresponding task requirements. For ASR, the output should faithfully preserve the target-dialect transcription, and inappropriate conversion into Mandarin is penalized when the reference contains explicit dialectal expressions. For AST, the output should be a natural Mandarin translation without unintended dialect residue. An utterance is considered consistent if its score is at least 6. The consistency rate is computed as $$\mathrm{Consistency}
-=
-\frac{100}{N}
-\sum_{i=1}^{N}
-\mathbf{1}\!\left[s_i \geq 6\right],$$ where $s_i$ denotes the consistency score of the $i$-th utterance, $N$ is the total number of utterances, and $\mathbf{1}[\cdot]$ is the indicator function.
+Dialect consistency is evaluated by Qwen3.7-Max using a unified 0–10 scoring rubric. For each utterance, the evaluator first assesses semantic fidelity, including the preservation of the core intent and key information such as actions, entities, numbers, negation, and logical relations, and then checks compliance with the corresponding task requirements. For ASR, the output should faithfully preserve the target-dialect transcription, and inappropriate conversion into Mandarin is penalized when the reference contains explicit dialectal expressions. For AST, the output should be a natural Mandarin translation without unintended dialect residue. An utterance is considered consistent if its score is at least 6. The consistency rate is computed as
+
+$$
+\mathrm{Consistency} = \frac{100}{N}\sum_{i=1}^{N}\mathbf{1}\!\left[s_i \geq 6\right],
+$$
+
+where $s_i$ denotes the consistency score of the $i$-th utterance, $N$ is the total number of utterances, and $\mathbf{1}[\cdot]$ is the indicator function.
 
 ![](images/316d968b35313f704ac7d2e976fe53c278b7d4f393d68f28e5cf1b1814a6bee0.webp)
 
@@ -337,8 +346,6 @@ Table 3 reports hotword recall with and without hotword conditioning across sev
 
 For subject terms and trending buzzwords, the improvement in P1 recall is smaller than that observed for the corresponding P0 categories, which is consistent with the weaker conditioning weight assigned to P1 candidates.
 
-width=
-
 |  | Doubao-ASR | Fun-ASR-Flash | Qwen-Audio-3.0-ASR |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
 | Category | No hotword | +Hotword | No hotword | +Hotword | No hotword | +Hotword |
@@ -361,18 +368,7 @@ Building on the contextual supervised fine-tuning described in Section 3.4, Qwe
 
 Table 4 illustrates representative corrections enabled by this mechanism: entities and technical terms that recur across segments (e.g., a codebase name, a repeated technical abbreviation, or a person’s name introduced earlier) are transcribed consistently once they are anchored by prior context, whereas the same segment decoded without that context reverts to a phonetically plausible but incorrect alternative.
 
-@ V0.27 V0.23 V0.22 V0.22 @
-
-**Earlier context cue** & **Reference** & **Without long context** & **With long context**\
-
-`xsltproc style.xsl input.xml` occurred earlier & `style.xsl data.xml > out.html` & ` `<span style="color: ErrorRed">`xsl`</span>` data.xml > out.html` & ` `<span style="color: QwenPurple">`style.xsl`</span>` data.xml > out.html`\
-Earlier explanation: “这叫法条竞合” & 法条竞合 & <span style="color: ErrorRed">划掉即可</span> & <span style="color: QwenPurple">法条竞合</span>\
-The term `unigram` occurred twice earlier & 我们称之为 `unigram` & 我们称之为 <span style="color: ErrorRed">`unique`</span> & 我们称之为 <span style="color: QwenPurple">`unigram`</span>\
-`TCC` was repeatedly established as the metric name & `our TCC will be...` & `our `<span style="color: ErrorRed">`GGC`</span>` will be...` & `our `<span style="color: QwenPurple">`TCC`</span>` will be...`\
-The name “洛军是阿占的儿子” occurred earlier & 洛军是阿占的儿子 & <span style="color: ErrorRed">洛君</span>是阿占的儿子 & <span style="color: QwenPurple">洛军</span>是阿占的儿子\
-The technical term `softmax` occurred earlier & `softmax` 形式 & ` `<span style="color: ErrorRed">`softmap`</span> 形式 & ` `<span style="color: QwenPurple">`softmax`</span> 形式\
-The mode name `debug` occurred earlier & 只能 `debug` 模式 & 只能 <span style="color: ErrorRed">第八个</span> 模式 & 只能 <span style="color: QwenPurple">`debug`</span> 模式\
-The name “张贵生” occurred earlier & 张贵生 & <span style="color: ErrorRed">张桂生</span> & <span style="color: QwenPurple">张贵生</span>\
+Table 4: Representative corrections enabled by long-audio context. The context cues occurred earlier in the same session. Colored spans highlight recognition errors and their context-conditioned corrections.
 
 ![](images/7cd9384a0c508315efae1ebf6a0e557e36d1b26ccc7beb4ac67ae48661214397.webp)
 
@@ -405,8 +401,6 @@ Under the low-latency configuration, the system achieves a first-token latency b
 In this report, we present Qwen-Audio-3.0-ASR, a large-scale LLM-based automatic speech recognition system built on the Qwen Mixture-of-Experts backbone and trained on tens of millions of hours of speech data. Through a unified instruction-following framework, Qwen-Audio-3.0-ASR supports transcription across 30 languages and 16 Chinese dialectal varieties, together with production-oriented capabilities including industry-domain entity recognition, hierarchical hotword customization, native single-pass transcription polishing, and long-audio contextual modeling. Extensive evaluations demonstrate strong and well-balanced performance across Chinese, English, multilingual, dialectal, and real-world industrial settings, including substantial improvements in long-tail entity recognition, hotword customization, and transcription readability. In addition to Qwen-Audio-3.0-ASR, we develop Qwen-Audio-3.0-ASR-Streaming as a dedicated low-latency streaming model for interactive applications. We further introduce Message ASR as a deployment profile of Qwen-Audio-3.0-ASR for real-world transcription scenarios, integrating historical context, hierarchical hotwords, native polishing, and low-latency transcription within a unified decoding workflow without introducing a separate recognition or rewriting pipeline. Together, these components provide a comprehensive ASR solution for diverse real-world production requirements.
 
 # 7 Authors (in Alphabetical Order of Last Name)
-
-3
 
 - Chuanmeng Bian
 
@@ -504,52 +498,73 @@ We are immensely grateful for the invaluable discussions, support, and assistanc
 
 ## References
 
-[1] Alec Radford, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and Ilya Sutskever. . In *Proc. ICML*, volume 202 of *Proceedings of Machine Learning Research*, pages 28492–28518. PMLR, 2023.
+[1] Alec Radford, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and Ilya Sutskever. Robust Speech Recognition via Large-Scale Weak Supervision. In *Proc. ICML*, volume 202 of *Proceedings of Machine Learning Research*, pages 28492-28518. PMLR, 2023.
 
-[2] Ye Bai, Jingping Chen, Jitong Chen, Wei Chen, Zhuo Chen, Chuang Ding, Linhao Dong, Qianqian Dong, Yujiao Du, Kepan Gao, Lu Gao, Yi Guo, Minglun Han, Ting Han, Wenchao Hu, Xinying Hu, Yuxiang Hu, Deyu Hua, Lu Huang, Mingkun Huang, Youjia Huang, Jishuo Jin, Fanliu Kong, Zongwei Lan, Tianyu Li, Xiaoyang Li, Zeyang Li, Zehua Lin, Rui Liu, Shouda Liu, Lu Lu, Yizhou Lu, Jingting Ma, Shengtao Ma, Yulin Pei, Chen Shen, Tian Tan, Xiaogang Tian, Ming Tu, Bo Wang, Hao Wang, Yuping Wang, Yuxuan Wang, Hanzhang Xia, Rui Xia, Shuangyi Xie, Hongmin Xu, Meng Yang, Bihong Zhang, Jun Zhang, Wanyi Zhang, Yang Zhang, Yawei Zhang, Yijie Zheng, and Ming Zou. . *arXiv preprint*, abs/2407.04675, 2024. . URL <https://doi.org/10.48550/arXiv.2407.04675>.
+[2] Ye Bai, Jingping Chen, Jitong Chen, Wei Chen, Zhuo Chen, Chuang Ding, Linhao Dong, Qianqian Dong, Yujiao Du, Kepan Gao, Lu Gao, Yi Guo, Minglun Han, Ting Han, Wenchao Hu, Xinying Hu, Yuxiang Hu, Deyu Hua, Lu Huang, Mingkun Huang, Youjia Huang, Jishuo Jin, Fanliu Kong, Zongwei Lan, Tianyu Li, Xiaoyang Li, Zeyang Li, Zehua Lin, Rui Liu, Shouda Liu, Lu Lu, Yizhou Lu, Jingting Ma, Shengtao Ma, Yulin Pei, Chen Shen, Tian Tan, Xiaogang Tian, Ming Tu, Bo Wang, Hao Wang, Yuping Wang, Yuxuan Wang, Hanzhang Xia, Rui Xia, Shuangyi Xie, Hongmin Xu, Meng Yang, Bihong Zhang, Jun Zhang, Wanyi Zhang, Yang Zhang, Yawei Zhang, Yijie Zheng, and Ming Zou. Seed-ASR: Understanding Diverse Speech and Contexts with LLM-based Speech Recognition. *arXiv preprint*, abs/2407.04675, 2024. doi: 10.48550/arXiv.2407.04675. URL <https://doi.org/10.48550/arXiv.2407.04675>.
 
-[3] Junjie Li, Xuelong Geng, Kun Xie, Feiyu Shen, Yichen Wu, Ziqi Dai, Yichen Han, Yan Jia, Kai Huang, Junjie Chen, et al. . *arXiv preprint arXiv:2608.24168*, 2026.
+[3] Junjie Li, Xuelong Geng, Kun Xie, Feiyu Shen, Yichen Wu, Ziqi Dai, Yichen Han, Yan Jia, Kai Huang, Junjie Chen, et al. FireRedAudio: A General-Purpose Audio Language Model with Decoupled Continuous Representations for Understanding and Generation. *arXiv preprint arXiv:2608.24168*, 2026.
 
-[4] Guodong Lin, Ziqi Chen, Yuxiang Fu, Ke Li, and Wei-Qiang Zhang. . In *Proc. ICASSP*, pages 18807–18811, 2026. .
+[4] Guodong Lin, Ziqi Chen, Yuxiang Fu, Ke Li, and Wei-Qiang Zhang. Enhancing Multilingual LLM-Based ASR with Mixture of Experts and Dynamic Downsampling. In *Proc. ICASSP*, pages 18807–18811, 2026. doi: 10.1109/ICASSP55912.2026.11464266.
 
-[5] Lorenzo Concina, Seraphina Fong, Marco Matassoni, and Alessio Brutti. . *arXiv preprint*, 2026. .
+[5] Lorenzo Concina, Seraphina Fong, Marco Matassoni, and Alessio Brutti. MEUSLI: A Multilingual Projector for LLM-Based ASR and Beyond. *arXiv preprint*, 2026. doi: 10.48550/arXiv.2607.22100.
 
-[6] Yinfeng Xia, Jian Tang, Junfeng Hou, Gaopeng Xu, and Haitao Yao. . *arXiv preprint*, 2026. . Submitted to Interspeech 2026.
+[6] Yinfeng Xia, Jian Tang, Junfeng Hou, Gaopeng Xu, and Haitao Yao. Uni-ASR: Unified LLM-Based Architecture for Non-Streaming and Streaming Automatic Speech Recognition. *arXiv preprint*, 2026. doi: 10.48550/arXiv.2603.11123. Submitted to Interspeech 2026.
 
-[7] YuXiang Kong, JunFeng Hou, Jian Tang, Bingqing Zhu, Jicheng Zhang, and Shaofei Xue. . *arXiv preprint*, 2025. .
+[7] YuXiang Kong, JunFeng Hou, Jian Tang, Bingqing Zhu, Jicheng Zhang, and Shaofei Xue. Contextual Biasing for LLM-Based ASR with Hotword Retrieval and Reinforcement Learning. *arXiv preprint*, 2025. doi: 10.48550/arXiv.2512.21828.
 
-[8] Sashi Novitasari, Takashi Fukuda, Gakuto Kurata, and George Saon. . In *Proc. ICASSP*, 2026. . URL <https://doi.org/10.1109/ICASSP55912.2026.11464559>.
+[8] Sashi Novitasari, Takashi Fukuda, Gakuto Kurata, and George Saon. Contextual Biasing for ASR in Speech LLM with Common Word Cues and Bias Word Position Prediction. In *Proc. ICASSP*, 2026. doi: 10.1109/ICASSP55912.2026.11464559. URL <https://doi.org/10.1109/ICASSP55912.2026.11464559>.
 
-[9] Keyu An, Yanni Chen, Zhigao Chen, Chong Deng, Zhihao Du, Changfeng Gao, Zhifu Gao, Bo Gong, Xiangang Li, Yabin Li, et al. . *arXiv preprint arXiv:2509.12508*, 2025.
+[9] Keyu An, Yanni Chen, Zhigao Chen, Chong Deng, Zhihao Du, Changfeng Gao, Zhifu Gao, Bo Gong, Xiangang Li, Yabin Li, et al. Fun-ASR technical report. *arXiv preprint arXiv:2509.12508*, 2025.
 
-[10] Keyu An, Qian Chen, Chong Deng, Zhihao Du, Changfeng Gao, Zhifu Gao, Yue Gu, Ting He, Hangrui Hu, Kai Hu, Shengpeng Ji, Yabin Li, Zerui Li, Heng Lu, Haoneng Luo, Xiang Lv, Bin Ma, Ziyang Ma, Chongjia Ni, Changhe Song, Jiaqi Shi, Xian Shi, Hao Wang, Wen Wang, Yuxuan Wang, Zhangyu Xiao, Zhijie Yan, Yexin Yang, Bin Zhang, Qinglin Zhang, Shiliang Zhang, Nan Zhao, and Siqi Zheng. . *arXiv preprint*, abs/2407.04051, 2024. . URL <https://doi.org/10.48550/arXiv.2407.04051>.
+[10] Keyu An, Qian Chen, Chong Deng, Zhihao Du, Changfeng Gao, Zhifu Gao, Yue Gu, Ting He, Hangrui Hu, Kai Hu, Shengpeng Ji, Yabin Li, Zerui Li, Heng Lu, Haoneng Luo, Xiang Lv, Bin Ma, Ziyang Ma, Chongjia Ni, Changhe Song, Jiaqi Shi, Xian Shi, Hao Wang, Wen Wang, Yuxuan Wang, Zhangyu Xiao, Zhijie Yan, Yexin Yang, Bin Zhang, Qinglin Zhang, Shiliang Zhang, Nan Zhao, and Siqi Zheng. FunAudioLLM: Voice Understanding and Generation Foundation Models for Natural Interaction Between Humans and LLMs. *arXiv preprint*, abs/2407.04051, 2024. doi: 10.48550/arXiv.2407.04051. URL <https://doi.org/10.48550/arXiv.2407.04051>.
 
-[11] Chung-Cheng Chiu, James Qin, Yu Zhang, Jiahui Yu, and Yonghui Wu. . In Kamalika Chaudhuri, Stefanie Jegelka, Le Song, Csaba Szepesvári, Gang Niu, and Sivan Sabato, editors, *Proc. ICML*, volume 162 of *Proceedings of Machine Learning Research*, pages 3915–3924. PMLR, 2022. URL <https://proceedings.mlr.press/v162/chiu22a.html>.
+[11] Chung-Cheng Chiu, James Qin, Yu Zhang, Jiahui Yu, and Yonghui Wu. Self-supervised learning with random-projection quantizer for speech recognition. In Kamalika Chaudhuri, Stefanie Jegelka, Le Song, Csaba Szepesvári, Gang Niu, and Sivan Sabato, editors, *Proc. ICML*, volume 162 of *Proceedings of Machine Learning Research*, pages 3915-3924. PMLR, 2022. URL <https://proceedings.mlr.press/v162/chiu22a.html>.
 
-[12] Keyu An, Shiliang Zhang, and Zhijie Yan. . *arXiv preprint*, abs/2409.17750, 2024. . URL <https://doi.org/10.48550/arXiv.2409.17750>.
+[12] Keyu An, Shiliang Zhang, and Zhijie Yan. Are Transformers in Pre-trained LM A Good ASR Encoder? An Empirical Study. *arXiv preprint*, abs/2409.17750, 2024. doi: 10.48550/arXiv.2409.17750. URL <https://doi.org/10.48550/arXiv.2409.17750>.
 
-[13] An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, Chujie Zheng, Dayiheng Liu, Fan Zhou, Fei Huang, Feng Hu, Hao Ge, Haoran Wei, Huan Lin, Jialong Tang, Jian Yang, Jianhong Tu, Jianwei Zhang, Jian Yang, Jiaxi Yang, Jingren Zhou, Junyang Lin, Kai Dang, Keqin Bao, Kexin Yang, Le Yu, Lianghao Deng, Mei Li, Mingfeng Xue, Mingze Li, Pei Zhang, Peng Wang, Qin Zhu, Rui Men, Ruize Gao, Shixuan Liu, Shuang Luo, Tianhao Li, Tianyi Tang, Wenbiao Yin, Xingzhang Ren, Xinyu Wang, Xinyu Zhang, Xuancheng Ren, Yang Fan, Yang Su, Yichang Zhang, Yinger Zhang, Yu Wan, Yuqiong Liu, Zekun Wang, Zeyu Cui, Zhenru Zhang, Zhipeng Zhou, and Zihan Qiu. . *arXiv preprint*, abs/2505.09388, 2025. . URL <https://doi.org/10.48550/arXiv.2505.09388>.
+[13] An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, Chujie Zheng, Dayiheng Liu, Fan Zhou, Fei Huang, Feng Hu, Hao Ge, Haoran Wei, Huan Lin, Jialong Tang, Jian Yang, Jianhong Tu, Jianwei Zhang, Jian Yang, Jiaxi Yang, Jingren Zhou, Junyang Lin, Kai Dang, Keqin Bao, Kexin Yang, Le Yu, Lianghao Deng, Mei Li, Mingfeng Xue, Mingze Li, Pei Zhang, Peng Wang, Qin Zhu, Rui Men, Ruize Gao, Shixuan Liu, Shuang Luo, Tianhao Li, Tianyi Tang, Wenbiao Yin, Xingzhang Ren, Xinyu Wang, Xinyu Zhang, Xuancheng Ren, Yang Fan, Yang Su, Yichang Zhang, Yinger Zhang, Yu Wan, Yuqiong Liu, Zekun Wang, Zeyu Cui, Zhenru Zhang, Zhipeng Zhou, and Zihan Qiu. Qwen3 Technical Report. *arXiv preprint*, abs/2505.09388, 2025. doi: 10.48550/arXiv.2505.09388. URL <https://doi.org/10.48550/arXiv.2505.09388>.
 
-[14] Keyu An, Zerui Li, Zhifu Gao, and Shiliang Zhang. . *arXiv preprint*, abs/2409.17746, 2024. . URL <https://doi.org/10.48550/arXiv.2409.17746>.
+[14] Keyu An, Zerui Li, Zhifu Gao, and Shiliang Zhang. Paraformer-v2: An improved non-autoregressive transformer for noise-robust speech recognition. *arXiv preprint*, abs/2409.17746, 2024. doi: 10.48550/arXiv.2409.17746. URL <https://doi.org/10.48550/arXiv.2409.17746>.
 
-[15] Zhihao Du, Changfeng Gao, Yuxuan Wang, Fan Yu, Tianyu Zhao, Hao Wang, Xiang Lv, Hui Wang, Chongjia Ni, Xian Shi, Keyu An, Guanrou Yang, Yabin Li, Yanni Chen, Zhifu Gao, Qian Chen, Yue Gu, Mengzhe Chen, Yafeng Chen, Shiliang Zhang, Wen Wang, and Jieping Ye. . *arXiv preprint*, abs/2505.17589, 2025. . URL <https://doi.org/10.48550/arXiv.2505.17589>.
+[15] Zhihao Du, Changfeng Gao, Yuxuan Wang, Fan Yu, Tianyu Zhao, Hao Wang, Xiang Lv, Hui Wang, Chongjia Ni, Xian Shi, Keyu An, Guanrou Yang, Yabin Li, Yanni Chen, Zhifu Gao, Qian Chen, Yue Gu, Mengzhe Chen, Yafeng Chen, Shiliang Zhang, Wen Wang, and Jieping Ye. CosyVoice 3: Towards In-the-wild Speech Generation via Scaling-up and Post-training. *arXiv preprint*, abs/2505.17589, 2025. doi: 10.48550/ARXIV.2505.17589. URL <https://doi.org/10.48550/arXiv.2505.17589>.
 
-[16] Guangming Sheng, Chi Zhang, Zilingfeng Ye, Xibin Wu, Wang Zhang, Ru Zhang, Yanghua Peng, Haibin Lin, and Chuan Wu. . In *Proc. EuroSys*, pages 1279–1297, 2025. . URL <https://doi.org/10.1145/3689031.3696075>.
+[16] Guangming Sheng, Chi Zhang, Zilingfeng Ye, Xibin Wu, Wang Zhang, Ru Zhang, Yanghua Peng, Haibin Lin, and Chuan Wu. HybridFlow: A Flexible and Efficient RLHF Framework. In *Proc. EuroSys*, pages 1279–1297, 2025. doi: 10.1145/3689031.3696075. URL <https://doi.org/10.1145/3689031.3696075>.
 
-[17] Leandro von Werra, Younes Belkada, Lewis Tunstall, Edward Beeching, Tristan Thrush, Nathan Lambert, Shengyi Huang, Kashif Rasul, and Quentin Gallouédec. . <https://github.com/huggingface/trl>, 2020.
+[17] Leandro von Werra, Younes Belkada, Lewis Tunstall, Edward Beeching, Tristan Thrush, Nathan Lambert, Shengyi Huang, Kashif Rasul, and Quentin Gallouédec. TRL: Transformer Reinforcement Learning. <https://github.com/huggingface/trl>, 2020.
 
-[18] Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, YK Li, Yang Wu, et al. . *arXiv preprint arXiv:2402.03300*, 2024.
+[18] Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, YK Li, Yang Wu, et al. DeepSeekMath: Pushing the limits of mathematical reasoning in open language models. *arXiv preprint arXiv:2402.03300*, 2024.
 
-[19] Hui Bu, Jiayu Du, Xingyu Na, Bengu Wu, and Hao Zheng. . In *Proc. O-COCOSDA*, pages 1–5, 2017. . URL <https://doi.org/10.1109/ICSDA.2017.8384449>.
+[19] Hui Bu, Jiayu Du, Xingyu Na, Bengu Wu, and Hao Zheng. AISHELL-1: An Open-Source Mandarin Speech Corpus and a Speech Recognition Baseline. In *Proc. O-COCOSDA*, pages 1–5, 2017. doi: 10.1109/ICSDA.2017.8384449. URL <https://doi.org/10.1109/ICSDA.2017.8384449>.
 
-[20] Jiayu Du, Xingyu Na, Xuechen Liu, and Hui Bu. , 2018. URL <https://arxiv.org/abs/1808.10583>.
+[20] Jiayu Du, Xingyu Na, Xuechen Liu, and Hui Bu. AISHELL-2: Transforming Mandarin ASR Research Into Industrial Scale, 2018. URL <https://arxiv.org/abs/1808.10583>.
 
-[21] Alexis Conneau, Min Ma, Simran Khanuja, Yu Zhang, Vera Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera, and Ankur Bapna. . In *Proc. SLT*, pages 798–805, 2023. . URL <https://doi.org/10.1109/SLT54892.2023.10023141>.
+[21] Alexis Conneau, Min Ma, Simran Khanuja, Yu Zhang, Vera Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera, and Ankur Bapna. FLEURS: Few-Shot Learning Evaluation of Universal Representations of Speech. In *Proc. SLT*, pages 798–805, 2023. doi: 10.1109/SLT54892.2023.10023141. URL <https://doi.org/10.1109/SLT54892.2023.10023141>.
 
-[22] Vassil Panayotov, Guoguo Chen, Daniel Povey, and Sanjeev Khudanpur. . In *Proc. ICASSP*, pages 5206–5210, 2015. .
+[22] Vassil Panayotov, Guoguo Chen, Daniel Povey, and Sanjeev Khudanpur. LibriSpeech: An ASR Corpus Based on Public Domain Audio Books. In *Proc. ICASSP*, pages 5206–5210, 2015. doi: 10.1109/ICASSP.2015.7178964.
 
-[23] Binbin Zhang, Hang Lv, Pengcheng Guo, Qijie Shao, Chao Yang, Lei Xie, Xin Xu, Hui Bu, Xiaoyu Chen, Chenchen Zeng, Di Wu, and Zhendong Peng. . In *Proc. ICASSP*, pages 6182–6186, 2022. . URL <https://doi.org/10.1109/ICASSP43922.2022.9746682>.
+[23] Binbin Zhang, Hang Lv, Pengcheng Guo, Qijie Shao, Chao Yang, Lei Xie, Xin Xu, Hui Bu, Xiaoyu Chen, Chenchen Zeng, Di Wu, and Zhendong Peng. WeNetSpeech: A 10000+ Hours Multi-Domain Mandarin Corpus for Speech Recognition. In *Proc. ICASSP*, pages 6182–6186, 2022. doi: 10.1109/ICASSP43922.2022.9746682. URL <https://doi.org/10.1109/ICASSP43922.2022.9746682>.
 
-[24] Yujie Tu, Yifan Yang, Tianrui Wang, Yanqiao Zhu, Guodong Lin, Mingchen Shao, Haoran Wang, Junzhe Liu, Yuxiang Fu, Yizhou Peng, et al. . *arXiv preprint*, 2026. .
+[24] Yujie Tu, Yifan Yang, Tianrui Wang, Yanqiao Zhu, Guodong Lin, Mingchen Shao, Haoran Wang, Junzhe Liu, Yuxiang Fu, Yizhou Peng, et al. GigaSpeechBench: A Real-World Multilingual Speech-to-Text Benchmark. *arXiv preprint*, 2026. doi: 10.48550/arXiv.2606.28884.
 
-[25] Rosana Ardila, Megan Branson, Kelly Davis, Michael Kohler, Josh Meyer, Michael Henretty, Reuben Morais, Lindsay Saunders, Francis M. Tyers, and Gregor Weber. . In *Proc. LREC*, pages 4218–4222, Marseille, France, 2020. European Language Resources Association. URL <https://aclanthology.org/2020.lrec-1.520/>.
+[25] Rosana Ardila, Megan Branson, Kelly Davis, Michael Kohler, Josh Meyer, Michael Henretty, Reuben Morais, Lindsay Saunders, Francis M. Tyers, and Gregor Weber. Common Voice: A Massively-Multilingual Speech Corpus. In *Proc. LREC*, pages 4218–4222, Marseille, France, 2020. European Language Resources Association. URL <https://aclanthology.org/2020.lrec-1.520/>.
+
+<table>
+  <thead>
+    <tr>
+      <th>Earlier context cue</th>
+      <th>Reference</th>
+      <th>Without long context</th>
+      <th>With long context</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>xsltproc style.xsl input.xml</code> occurred earlier</td><td><code>style.xsl data.xml &gt; out.html</code></td><td><code><strong style="color:#B54747">xsl</strong> data.xml &gt; out.html</code></td><td><code><strong style="color:#6F4FD8">style.xsl</strong> data.xml &gt; out.html</code></td></tr>
+    <tr><td>Earlier explanation: “这叫法条竞合”</td><td>法条竞合</td><td><strong style="color:#B54747">划掉即可</strong></td><td><strong style="color:#6F4FD8">法条竞合</strong></td></tr>
+    <tr><td>The term <code>unigram</code> occurred twice earlier</td><td>我们称之为 <code>unigram</code></td><td>我们称之为 <strong style="color:#B54747"><code>unique</code></strong></td><td>我们称之为 <strong style="color:#6F4FD8"><code>unigram</code></strong></td></tr>
+    <tr><td><code>TCC</code> was repeatedly established as the metric name</td><td><code>our TCC will be...</code></td><td><code>our <strong style="color:#B54747">GGC</strong> will be...</code></td><td><code>our <strong style="color:#6F4FD8">TCC</strong> will be...</code></td></tr>
+    <tr><td>The name “洛军是阿占的儿子” occurred earlier</td><td>洛军是阿占的儿子</td><td><strong style="color:#B54747">洛君</strong>是阿占的儿子</td><td><strong style="color:#6F4FD8">洛军</strong>是阿占的儿子</td></tr>
+    <tr><td>The technical term <code>softmax</code> occurred earlier</td><td><code>softmax</code> 形式</td><td><code><strong style="color:#B54747">softmap</strong></code> 形式</td><td><code><strong style="color:#6F4FD8">softmax</strong></code> 形式</td></tr>
+    <tr><td>The mode name <code>debug</code> occurred earlier</td><td>只能 <code>debug</code> 模式</td><td>只能 <strong style="color:#B54747">第八个</strong> 模式</td><td>只能 <strong style="color:#6F4FD8"><code>debug</code></strong> 模式</td></tr>
+    <tr><td>The name “张贵生” occurred earlier</td><td>张贵生</td><td><strong style="color:#B54747">张桂生</strong></td><td><strong style="color:#6F4FD8">张贵生</strong></td></tr>
+  </tbody>
+</table>

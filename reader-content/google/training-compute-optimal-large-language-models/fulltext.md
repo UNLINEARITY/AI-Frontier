@@ -14,13 +14,13 @@ Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevo
 
 # 1 Introduction
 
-Recently a series of *Large Language Models* (LLMs) have been introduced \[7, 30, 38, 49, 52\], with the largest dense language models now having over 500 billion parameters. These large autoregressive transformers \[53\] have demonstrated impressive performance on many tasks using a variety of evaluation protocols such as zero-shot, few-shot, and fine-tuning.
+Recently a series of *Large Language Models* (LLMs) have been introduced [7, 30, 38, 49, 52], with the largest dense language models now having over 500 billion parameters. These large autoregressive transformers [53] have demonstrated impressive performance on many tasks using a variety of evaluation protocols such as zero-shot, few-shot, and fine-tuning.
 
-The compute and energy cost for training large language models is substantial \[38, 52\] and rises with increasing model size. In practice, the allocated training compute budget is often known in advance: how many accelerators are available and for how long we want to use them. Since it is typically only feasible to train these large models once, accurately estimating the best model hyperparameters for a given compute budget is critical \[51\].
+The compute and energy cost for training large language models is substantial [38, 52] and rises with increasing model size. In practice, the allocated training compute budget is often known in advance: how many accelerators are available and for how long we want to use them. Since it is typically only feasible to train these large models once, accurately estimating the best model hyperparameters for a given compute budget is critical [51].
 
-Kaplan et al. \[23\] showed that there is a power law relationship between the number of parameters in an autoregressive language model (LM) and its performance. As a result, the field has been training larger and larger models, expecting performance improvements. One notable conclusion in Kaplan et al. \[23\] is that large models should not be trained to their lowest possible loss to be compute optimal. Whilst we reach the same conclusion, we estimate that large models should be trained for many more training tokens than recommended by the authors. Specifically, given a $10\times$ increase computational budget, they suggests that the size of the model should increase $5.5\times$ while the number of training tokens should only increase 1.8$\times$. Instead, we find that model size and the number of training tokens should be scaled in equal proportions.
+Kaplan et al. [23] showed that there is a power law relationship between the number of parameters in an autoregressive language model (LM) and its performance. As a result, the field has been training larger and larger models, expecting performance improvements. One notable conclusion in Kaplan et al. [23] is that large models should not be trained to their lowest possible loss to be compute optimal. Whilst we reach the same conclusion, we estimate that large models should be trained for many more training tokens than recommended by the authors. Specifically, given a $10\times$ increase computational budget, they suggests that the size of the model should increase $5.5\times$ while the number of training tokens should only increase 1.8$\times$. Instead, we find that model size and the number of training tokens should be scaled in equal proportions.
 
-Following Kaplan et al. \[23\] and the training setup of GPT-3 \[7\], many of the recently trained large models have been trained for approximately 300 billion tokens (Table 1), in line with the approach of predominantly increasing model size when increasing compute.
+Following Kaplan et al. [23] and the training setup of GPT-3 [7], many of the recently trained large models have been trained for approximately 300 billion tokens (Table 1), in line with the approach of predominantly increasing model size when increasing compute.
 
 ![](images/c4ce6189063943acd525a25045054fbee5c54d38fb0c39ca1b99559fb2c4b2c0.webp)
 
@@ -28,16 +28,16 @@ Figure 1: **Overlaid predictions.** We overlay the predictions from our three di
 
 | Model             | Size ($\#$ Parameters) | Training Tokens |
 |:------------------|-----------------------:|:---------------:|
-| LaMDA \[52\]      |            137 Billion |   168 Billion   |
-| GPT-3 \[7\]       |            175 Billion |   300 Billion   |
-| Jurassic \[30\]   |            178 Billion |   300 Billion   |
-| *Gopher*\[38\]    |            280 Billion |   300 Billion   |
-| MT-NLG 530B\[49\] |            530 Billion |   270 Billion   |
+| LaMDA [52]      |            137 Billion |   168 Billion   |
+| GPT-3 [7]       |            175 Billion |   300 Billion   |
+| Jurassic [30]   |            178 Billion |   300 Billion   |
+| *Gopher*[38]    |            280 Billion |   300 Billion   |
+| MT-NLG 530B[49] |            530 Billion |   270 Billion   |
 | *Chinchilla*      |             70 Billion |  1.4 Trillion   |
 
 In this work, we revisit the question: *Given a fixed FLOPs budget,[^1] how should one trade-off model size and the number of training tokens?* To answer this question, we model the final pre-training loss[^2] $L(N, D)$ as a function of the number of model parameters $N$, and the number of training tokens, $D$. Since the computational budget $C$ is a deterministic function $\text{FLOPs}(N,D)$ of the number of seen training tokens and model parameters, we are interested in minimizing $L$ under the constraint $\text{FLOPs}(N, D) = C$: $$\begin{equation}
     N_{opt}(C), D_{opt}(C) = \argmin_{N, D \text{ s.t. } \text{FLOPs}(N, D) = C} L(N, D).
-\end{equation}$$ The functions $N_{opt}(C)$, and $D_{opt}(C)$ describe the optimal allocation of a computational budget $C$. We empirically estimate these functions based on the losses of over 400 models, ranging from under $70$M to over $16$B parameters, and trained on $5$B to over $400$B tokens – with each model configuration trained for several different training horizons. Our approach leads to considerably different results than that of Kaplan et al. \[23\]. We highlight our results in Figure 1 and how our approaches differ in Section 2.
+\end{equation}$$ The functions $N_{opt}(C)$, and $D_{opt}(C)$ describe the optimal allocation of a computational budget $C$. We empirically estimate these functions based on the losses of over 400 models, ranging from under $70$M to over $16$B parameters, and trained on $5$B to over $400$B tokens – with each model configuration trained for several different training horizons. Our approach leads to considerably different results than that of Kaplan et al. [23]. We highlight our results in Figure 1 and how our approaches differ in Section 2.
 
 Based on our estimated compute-optimal frontier, we predict that for the compute budget used to train *Gopher*, an optimal model should be 4 times smaller, while being training on 4 times more tokens. We verify this by training a more *compute-optimal* 70B model, called *Chinchilla*, on 1.4 trillion tokens. Not only does *Chinchilla* outperform its much larger counterpart, *Gopher*, but its reduced model size reduces inference cost considerably and greatly facilitates downstream uses on smaller hardware. The energy cost of a large language model is amortized through its usage for inference an fine-tuning. The benefits of a more optimally trained smaller model, therefore, extend beyond the immediate benefits of its improved performance.
 
@@ -45,25 +45,25 @@ Based on our estimated compute-optimal frontier, we predict that for the compute
 
 #### Large language models.
 
-A variety of large language models have been introduced in the last few years. These include both dense transformer models \[7, 30, 49, 38, 52\] and mixture-of-expert (MoE) models \[11, 12, 60\]. The largest dense transformers have passed 500 billion parameters \[49\]. The drive to train larger and larger models is clear—so far increasing the size of language models has been responsible for improving the state-of-the-art in many language modelling tasks. Nonetheless, large language models face several challenges, including their overwhelming computational requirements (the cost of training and inference increase with model size) \[38, 52\] and the need for acquiring more high-quality training data. In fact, in this work we find that larger, high quality datasets will play a key role in any further scaling of language models.
+A variety of large language models have been introduced in the last few years. These include both dense transformer models [7, 30, 49, 38, 52] and mixture-of-expert (MoE) models [11, 12, 60]. The largest dense transformers have passed 500 billion parameters [49]. The drive to train larger and larger models is clear—so far increasing the size of language models has been responsible for improving the state-of-the-art in many language modelling tasks. Nonetheless, large language models face several challenges, including their overwhelming computational requirements (the cost of training and inference increase with model size) [38, 52] and the need for acquiring more high-quality training data. In fact, in this work we find that larger, high quality datasets will play a key role in any further scaling of language models.
 
 #### Modelling the scaling behavior.
 
-Understanding the scaling behaviour of language models and their transfer properties has been important in the development of recent large models \[23, 18\]. Kaplan et al. \[23\] first showed a predictable relationship between model size and loss over many orders of magnitude. The authors investigate the question of choosing the optimal model size to train for a given compute budget. Similar to us, they address this question by training various models. Our work differs from Kaplan et al. \[23\] in several important ways. First, the authors use a fixed number of training tokens and learning rate schedule for all models; this prevents them from modelling the impact of these hyperparameters on the loss. In contrast, we find that setting the learning rate schedule to approximately match the number of training tokens results in the best final loss regardless of model size—see Figure 1. For a fixed learning rate cosine schedule to 130B tokens, the intermediate loss estimates (for $D' << 130$B) are therefore overestimates of the loss of a model trained with a schedule length matching $D'$. Using these intermediate losses results in underestimating the effectiveness of training models on less data than 130B tokens, and eventually contributes to the conclusion that model size should increase faster than training data size as compute budget increases. In contrast, our analysis predicts that both quantities should scale at roughly the same rate. Secondly, we include models with up to 16B parameters, as we observe that there is slight curvature in the FLOP-loss frontier (see Section E)—in fact, the majority of the models used in our analysis have more than 500 million parameters, in contrast the majority of runs in Kaplan et al. \[23\] are significantly smaller—many being less than 100M parameters.
+Understanding the scaling behaviour of language models and their transfer properties has been important in the development of recent large models [23, 18]. Kaplan et al. [23] first showed a predictable relationship between model size and loss over many orders of magnitude. The authors investigate the question of choosing the optimal model size to train for a given compute budget. Similar to us, they address this question by training various models. Our work differs from Kaplan et al. [23] in several important ways. First, the authors use a fixed number of training tokens and learning rate schedule for all models; this prevents them from modelling the impact of these hyperparameters on the loss. In contrast, we find that setting the learning rate schedule to approximately match the number of training tokens results in the best final loss regardless of model size—see Figure 1. For a fixed learning rate cosine schedule to 130B tokens, the intermediate loss estimates (for $D' << 130$B) are therefore overestimates of the loss of a model trained with a schedule length matching $D'$. Using these intermediate losses results in underestimating the effectiveness of training models on less data than 130B tokens, and eventually contributes to the conclusion that model size should increase faster than training data size as compute budget increases. In contrast, our analysis predicts that both quantities should scale at roughly the same rate. Secondly, we include models with up to 16B parameters, as we observe that there is slight curvature in the FLOP-loss frontier (see Section E)—in fact, the majority of the models used in our analysis have more than 500 million parameters, in contrast the majority of runs in Kaplan et al. [23] are significantly smaller—many being less than 100M parameters.
 
-Recently, Clark et al. \[9\] specifically looked in to the scaling properties of Mixture of Expert language models, showing that the scaling with number of experts diminishes as the model size increases—their approach models the loss as a function of two variables: the model size and the number of experts. However, the analysis is done with a fixed number of training tokens, as in Kaplan et al. \[23\], potentially underestimating the improvements of branching.
+Recently, Clark et al. [9] specifically looked in to the scaling properties of Mixture of Expert language models, showing that the scaling with number of experts diminishes as the model size increases—their approach models the loss as a function of two variables: the model size and the number of experts. However, the analysis is done with a fixed number of training tokens, as in Kaplan et al. [23], potentially underestimating the improvements of branching.
 
 #### Estimating hyperparameters for large models.
 
-The model size and the number of training tokens are not the only two parameters to chose when selecting a language model and a procedure to train it. Other important factors include learning rate, learning rate schedule, batch size, optimiser, and width-to-depth ratio. In this work, we focus on model size and the number of training steps, and we rely on existing work and provided experimental heuristics to determine the other necessary hyperparameters. Yang et al. \[57\] investigates how to choose a variety of these parameters for training an autoregressive transformer, including the learning rate and batch size. McCandlish et al. \[33\] finds only a weak dependence between optimal batch size and model size. Shallue et al. et al. \[47, 59\] suggest that using larger batch-sizes than those we use is possible. Levine et al. \[28\] investigates the optimal depth-to-width ratio for a variety of standard model sizes. We use slightly less deep models than proposed as this translates to better wall-clock performance on our hardware.
+The model size and the number of training tokens are not the only two parameters to chose when selecting a language model and a procedure to train it. Other important factors include learning rate, learning rate schedule, batch size, optimiser, and width-to-depth ratio. In this work, we focus on model size and the number of training steps, and we rely on existing work and provided experimental heuristics to determine the other necessary hyperparameters. Yang et al. [57] investigates how to choose a variety of these parameters for training an autoregressive transformer, including the learning rate and batch size. McCandlish et al. [33] finds only a weak dependence between optimal batch size and model size. Shallue et al. et al. [47, 59] suggest that using larger batch-sizes than those we use is possible. Levine et al. [28] investigates the optimal depth-to-width ratio for a variety of standard model sizes. We use slightly less deep models than proposed as this translates to better wall-clock performance on our hardware.
 
 #### Improved model architectures.
 
-Recently, various promising alternatives to traditional dense transformers have been proposed. For example, through the use of conditional computation large MoE models like the 1.7 trillion parameter Switch transformer \[12\], the 1.2 Trillion parameter GLaM model \[11\], and others \[1, 60\] are able to provide a large effective model size despite using relatively fewer training and inference FLOPs. However, for very large models the computational benefits of routed models seems to diminish \[9\]. An orthogonal approach to improving language models is to augment transformers with explicit retrieval mechanisms, as done by Borgeaud et al. et al. \[5, 15, 29\]. This approach effectively increases the number of data tokens seen during training (by a factor of $\sim10$ in Borgeaud et al. \[5\]). This suggests that the performance of language models may be more dependant on the size of the training data than previously thought.
+Recently, various promising alternatives to traditional dense transformers have been proposed. For example, through the use of conditional computation large MoE models like the 1.7 trillion parameter Switch transformer [12], the 1.2 Trillion parameter GLaM model [11], and others [1, 60] are able to provide a large effective model size despite using relatively fewer training and inference FLOPs. However, for very large models the computational benefits of routed models seems to diminish [9]. An orthogonal approach to improving language models is to augment transformers with explicit retrieval mechanisms, as done by Borgeaud et al. et al. [5, 15, 29]. This approach effectively increases the number of data tokens seen during training (by a factor of $\sim10$ in Borgeaud et al. [5]). This suggests that the performance of language models may be more dependant on the size of the training data than previously thought.
 
 # 3 Estimating the optimal parameter/training tokens allocation
 
-We present three different approaches to answer the question driving our research: *Given a fixed FLOPs budget, how should one trade-off model size and the number of training tokens?* In all three cases we start by training a range of models varying both model size and the number of training tokens and use the resulting training curves to fit an empirical estimator of how they should scale. We assume a power-law relationship between compute and model size as done in Clark et al. et al. \[9, 23\], though future work may want to include potential curvature in this relationship for large model sizes. The resulting predictions are similar for all three methods and suggest that parameter count and number of training tokens should be increased equally with more compute[^3]—with proportions reported in Table 2. This is in clear contrast to previous work on this topic and warrants further investigation.
+We present three different approaches to answer the question driving our research: *Given a fixed FLOPs budget, how should one trade-off model size and the number of training tokens?* In all three cases we start by training a range of models varying both model size and the number of training tokens and use the resulting training curves to fit an empirical estimator of how they should scale. We assume a power-law relationship between compute and model size as done in Clark et al. et al. [9, 23], though future work may want to include potential curvature in this relationship for large model sizes. The resulting predictions are similar for all three methods and suggest that parameter count and number of training tokens should be increased equally with more compute[^3]—with proportions reported in Table 2. This is in clear contrast to previous work on this topic and warrants further investigation.
 
 ## 3.1 Approach 1: Fix model sizes and vary number of training tokens
 
@@ -73,7 +73,7 @@ In our first approach we vary the number of training steps for a fixed family of
 
 Figure 2: **Training curve envelope.** On the **left** we show all of our different runs. We launched a range of model sizes going from 70M to 10B, each for four different cosine cycle lengths. From these curves, we extracted the envelope of minimal loss per FLOP, and we used these points to estimate the optimal model size (**center**) for a given compute budget and the optimal number of training tokens (**right**). In green, we show projections of optimal model size and training token count based on the number of FLOPs used to train *Gopher*(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.76</mn><mo>×</mo><msup><mn>10</mn><mn>23</mn></msup></mrow><annotation encoding="application/x-tex">5.76 \times 10^{23}</annotation></semantics></math>).
 
-For each parameter count $N$ we train 4 different models, decaying the learning rate by a factor of 10$\times$ over a horizon (measured in number of training tokens) that ranges by a factor of $16 \times$. Then, for each run, we smooth and then interpolate the training loss curve. From this, we obtain a continuous mapping from FLOP count to training loss for each run. Then, for each FLOP count, we determine which run achieves the lowest loss. Using these interpolants, we obtain a mapping from any FLOP count $C$, to the most efficient choice of model size $N$ and number of training tokens $D$ such that $\text{FLOPs}(N,D) = C$.[^4] At 1500 logarithmically spaced FLOP values, we find which model size achieves the lowest loss of all models along with the required number of training tokens. Finally, we fit power laws to estimate the optimal model size and number of training tokens for any given amount of compute (see the center and right panels of Figure 2), obtaining a relationship $N_{opt} \propto C^a$ and $D_{opt} \propto C^b$. We find that $a=0.50$ and $b=0.50$—as summarized in Table 2. In Section D.4, we show a head-to-head comparison at $10^{21}$ FLOPs, using the model size recommended by our analysis and by the analysis of Kaplan et al. \[23\]—using the model size we predict has a clear advantage.
+For each parameter count $N$ we train 4 different models, decaying the learning rate by a factor of 10$\times$ over a horizon (measured in number of training tokens) that ranges by a factor of $16 \times$. Then, for each run, we smooth and then interpolate the training loss curve. From this, we obtain a continuous mapping from FLOP count to training loss for each run. Then, for each FLOP count, we determine which run achieves the lowest loss. Using these interpolants, we obtain a mapping from any FLOP count $C$, to the most efficient choice of model size $N$ and number of training tokens $D$ such that $\text{FLOPs}(N,D) = C$.[^4] At 1500 logarithmically spaced FLOP values, we find which model size achieves the lowest loss of all models along with the required number of training tokens. Finally, we fit power laws to estimate the optimal model size and number of training tokens for any given amount of compute (see the center and right panels of Figure 2), obtaining a relationship $N_{opt} \propto C^a$ and $D_{opt} \propto C^b$. We find that $a=0.50$ and $b=0.50$—as summarized in Table 2. In Section D.4, we show a head-to-head comparison at $10^{21}$ FLOPs, using the model size recommended by our analysis and by the analysis of Kaplan et al. [23]—using the model size we predict has a clear advantage.
 
 ## 3.2 Approach 2: IsoFLOP profiles
 
@@ -93,13 +93,13 @@ Lastly, we model all final losses from experiments in Approach 1 & 2 as a parame
 
 #### Model fitting.
 
-To estimate $(A, B, E, \alpha, \beta)$, we minimize the Huber loss \[19\] between the predicted and observed log loss using the L-BFGS algorithm \[36\]: $$\begin{align}
+To estimate $(A, B, E, \alpha, \beta)$, we minimize the Huber loss [19] between the predicted and observed log loss using the L-BFGS algorithm [36]: $$\begin{align}
     \min_{A, B, E, \alpha, \beta}\quad &\sum_{\text{Runs }i} \text{Huber}_\delta \Big(\log \hat L(N_i, D_i) - \log L_i\Big)
 \end{align}$$ We account for possible local minima by selecting the best fit from a grid of initialisations. The Huber loss ($\delta=10^{-3}$) is robust to outliers, which we find important for good predictive performance over held-out data points. Section D.2 details the fitting procedure and the loss decomposition.
 
 #### Efficient frontier.
 
-We can approximate the functions $N_{opt}$ and $D_{opt}$ by minimizing the parametric loss $\hat L$ under the constraint $\text{FLOPs}(N, D) \approx 6 N D$ \[23\]. The resulting $N_{opt}$ and $D_{opt}$ balance the two terms in Equation (3) that depend on model size and data. By construction, they have a power-law form: $$\begin{equation}
+We can approximate the functions $N_{opt}$ and $D_{opt}$ by minimizing the parametric loss $\hat L$ under the constraint $\text{FLOPs}(N, D) \approx 6 N D$ [23]. The resulting $N_{opt}$ and $D_{opt}$ balance the two terms in Equation (3) that depend on model size and data. By construction, they have a power-law form: $$\begin{equation}
     N_{opt}(C) = G {\left(\frac{C}{6}\right)}^{a}, \quad
     D_{opt}(C) = G^{-1} {\left(\frac{C}{6}\right)}^{b}, \quad \text{ where }\quad
     G = {\left(\frac{\alpha A}{\beta B} \right)}^{\frac{1}{\alpha + \beta}},\quad
@@ -119,7 +119,7 @@ We find that the three approaches, despite using different fitting methodologies
 | 1\. Minimum over training curves | $0.50 \; ({0.488}, {0.502})$ | $0.50 \; (0.501, 0.512)$ |  |  |  |
 | 2\. IsoFLOP profiles | $0.49 \; (0.462, 0.534)$ | $0.51 \; (0.483, 0.529)$ |  |  |  |
 | 3\. Parametric modelling of the loss | $0.46\; (0.454, 0.455)$ | $0.54  \; (0.542, 0.543)$ |  |  |  |
-| Kaplan et al. \[23\] | 0.73 | 0.27 |  |  |  |
+| Kaplan et al. [23] | 0.73 | 0.27 |  |  |  |
 
 Table 2: **Estimated parameter and data scaling with increased training compute.** The listed values are the exponents, $a$ and $b$, on the relationship $N_{opt} \propto C^a$ and $D_{opt} \propto C^b$. Our analysis suggests a near equal scaling in parameters and data with increasing compute which is in clear contrast to previous work on the scaling of large models. The 10$^{\text{th}}$ and 90$^{\text{th}}$ percentiles are estimated via bootstrapping data (80% of the dataset is sampled 100 times) and are shown in parenthesis.
 
@@ -143,13 +143,13 @@ Table 3: **Estimated optimal training FLOPs and training tokens for various mode
 
 In Table 3 we show the estimated number of FLOPs and tokens that would ensure that a model of a given size lies on the compute-optimal frontier. Our findings suggests that the current generation of large language models are considerably over-sized, given their respective compute budgets, as shown in Figure 1. For example, we find that a 175 billion parameter model should be trained with a compute budget of $4.41\times 10^{24}$ FLOPs and on over 4.2 trillion tokens. A 280 billion *Gopher*-like model is the optimal model to train given a compute budget of approximately $10^{25}$ FLOPs and should be trained on 6.8 trillion tokens. Unless one has a compute budget of $10^{26}$ FLOPs (over 250$\times$ the compute used to train *Gopher*), a 1 trillion parameter model is unlikely to be the optimal model to train. Furthermore, the amount of training data that is projected to be needed is far beyond what is currently used to train large models, and underscores the importance of dataset collection in addition to engineering improvements that allow for model scale. While there is significant uncertainty extrapolating out many orders of magnitude, our analysis clearly suggests that given the training compute budget for many current LLMs, smaller models should have been trained on more tokens to achieve the most performant model.
 
-In Section C, we reproduce the IsoFLOP analysis on two additional datasets: C4 \[40\] and GitHub code \[38\]. In both cases we reach the similar conclusion that model size and number of training tokens should be scaled in equal proportions.
+In Section C, we reproduce the IsoFLOP analysis on two additional datasets: C4 [40] and GitHub code [38]. In both cases we reach the similar conclusion that model size and number of training tokens should be scaled in equal proportions.
 
 # 4 *Chinchilla*
 
 Based on our analysis in Section 3, the optimal model size for the *Gopher* compute budget is somewhere between 40 and 70 billion parameters. We test this hypothesis by training a model on the larger end of this range—70B parameters—for 1.4T tokens, due to both dataset and computational efficiency considerations. In this section we compare this model, which we call *Chinchilla*, to *Gopher* and other LLMs. Both *Chinchilla* and *Gopher* have been trained for the same number of FLOPs but differ in the size of the model and the number of training tokens.
 
-While pre-training a large language model has a considerable compute cost, downstream fine-tuning and inference also make up substantial compute usage \[38\]. Due to being $4 \times$ smaller than *Gopher*, both the memory footprint and inference cost of *Chinchilla* are also smaller.
+While pre-training a large language model has a considerable compute cost, downstream fine-tuning and inference also make up substantial compute usage [38]. Due to being $4 \times$ smaller than *Gopher*, both the memory footprint and inference cost of *Chinchilla* are also smaller.
 
 ## 4.1 Model and training details
 
@@ -157,22 +157,22 @@ The full set of hyperparameters used to train *Chinchilla* are given in Table 4.
 
 - We train *Chinchilla* on *MassiveText*(the same dataset as *Gopher*) but use a slightly different subset distribution (shown in Table 1) to account for the increased number of training tokens.
 
-- We use AdamW \[32\] for *Chinchilla* rather than Adam \[24\] as this improves the language modelling loss and the downstream task performance after finetuning.[^8]
+- We use AdamW [32] for *Chinchilla* rather than Adam [24] as this improves the language modelling loss and the downstream task performance after finetuning.[^8]
 
-- We train *Chinchilla* with a slightly modified SentencePiece \[25\] tokenizer that does not apply NFKC normalisation. The vocabulary is very similar– 94.15% of tokens are the same as those used for training *Gopher*. We find that this particularly helps with the representation of mathematics and chemistry, for example.
+- We train *Chinchilla* with a slightly modified SentencePiece [25] tokenizer that does not apply NFKC normalisation. The vocabulary is very similar– 94.15% of tokens are the same as those used for training *Gopher*. We find that this particularly helps with the representation of mathematics and chemistry, for example.
 
-- Whilst the forward and backward pass are computed in `bfloat16`, we store a `float32` copy of the weights in the distributed optimiser state \[42\]. See *Lessons Learned* from Rae et al. \[38\] for additional details.
+- Whilst the forward and backward pass are computed in `bfloat16`, we store a `float32` copy of the weights in the distributed optimiser state [42]. See *Lessons Learned* from Rae et al. [38] for additional details.
 
 | **Model** | **Layers** | **Number Heads** | **Key/Value Size** | **d<sub>model</sub>** | **Max LR** | **Batch Size** |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | *Gopher* 280B | 80 | 128 | 128 | 16,384 | $4 \times 10^{-5}$ | 3M $\rightarrow$ 6M |
 | *Chinchilla* 70B | 80 | 64 | 128 | 8,192 | $1 \times 10^{-4}$ | 1.5M $\rightarrow$ 3M |
 
-In Section G we show the impact of the various optimiser related changes between *Chinchilla* and *Gopher*. All models in this analysis have been trained on TPUv3/TPUv4 \[22\] with JAX \[6\] and Haiku \[17\]. We include a *Chinchilla* model card \[35\] in Section I.
+In Section G we show the impact of the various optimiser related changes between *Chinchilla* and *Gopher*. All models in this analysis have been trained on TPUv3/TPUv4 [22] with JAX [6] and Haiku [17]. We include a *Chinchilla* model card [35] in Section I.
 
 ## 4.2 Results
 
-We perform an extensive evaluation of *Chinchilla*, comparing against various large language models. We evaluate on a large subset of the tasks presented in Rae et al. \[38\], shown in Table 5. As the focus of this work is on optimal model scaling, we included a large representative subset, and introduce a few new evaluations to allow for better comparison to other existing large models. The evaluation details for all tasks are the same as described in Rae et al. \[38\].
+We perform an extensive evaluation of *Chinchilla*, comparing against various large language models. We evaluate on a large subset of the tasks presented in Rae et al. [38], shown in Table 5. As the focus of this work is on optimal model scaling, we included a large representative subset, and introduce a few new evaluations to allow for better comparison to other existing large models. The evaluation details for all tasks are the same as described in Rae et al. [38].
 
 |  | \# Tasks | Examples |
 |:---|:--:|:---|
@@ -183,7 +183,7 @@ We perform an extensive evaluation of *Chinchilla*, comparing against various la
 | MMLU | 57 | High School Chemistry, Astronomy, Clinical Knowledge, $\ldots$ |
 | BIG-bench | 62 | Causal Judgement, Epistemic Reasoning, Temporal Sequences, $\ldots$ |
 
-Table 5: **All evaluation tasks.** We evaluate *Chinchilla* on a collection of language modelling along with downstream tasks. We evaluate on largely the same tasks as in Rae et al. \[38\], to allow for direct comparison.
+Table 5: **All evaluation tasks.** We evaluate *Chinchilla* on a collection of language modelling along with downstream tasks. We evaluate on largely the same tasks as in Rae et al. [38], to allow for direct comparison.
 
 ### 4.2.1 Language modelling
 
@@ -191,7 +191,7 @@ Table 5: **All evaluation tasks.** We evaluate *Chinchilla* on a collection of l
 
 Figure 5: **Pile Evaluation.** For the different evaluation sets in The Pile [13], we show the bits-per-byte (bpb) improvement (decrease) of *Chinchilla* compared to *Gopher*. On all subsets, *Chinchilla* outperforms *Gopher*.
 
-*Chinchilla* significantly outperforms *Gopher* on all evaluation subsets of The Pile \[13\], as shown in Figure 5. Compared to Jurassic-1 (178B) \[30\], *Chinchilla* is more performant on all but two subsets– `dm_mathematics` and `ubuntu_irc`– see Table 5 for a raw bits-per-byte comparison. On Wikitext103 \[34\], *Chinchilla* achieves a perplexity of 7.16 compared to 7.75 for *Gopher*. Some caution is needed when comparing *Chinchilla* with *Gopher* on these language modelling benchmarks as *Chinchilla* is trained on 4$\times$ more data than *Gopher* and thus train/test set leakage may artificially enhance the results. We thus place more emphasis on other tasks for which leakage is less of a concern, such as MMLU \[16\] and BIG-bench\[3\] along with various closed-book question answering and common sense analyses.
+*Chinchilla* significantly outperforms *Gopher* on all evaluation subsets of The Pile [13], as shown in Figure 5. Compared to Jurassic-1 (178B) [30], *Chinchilla* is more performant on all but two subsets– `dm_mathematics` and `ubuntu_irc`– see Table 5 for a raw bits-per-byte comparison. On Wikitext103 [34], *Chinchilla* achieves a perplexity of 7.16 compared to 7.75 for *Gopher*. Some caution is needed when comparing *Chinchilla* with *Gopher* on these language modelling benchmarks as *Chinchilla* is trained on 4$\times$ more data than *Gopher* and thus train/test set leakage may artificially enhance the results. We thus place more emphasis on other tasks for which leakage is less of a concern, such as MMLU [16] and BIG-bench[3] along with various closed-book question answering and common sense analyses.
 
 ### 4.2.2 MMLU
 
@@ -206,9 +206,9 @@ Figure 5: **Pile Evaluation.** For the different evaluation sets in The Pile [13
 | June 2022 Forecast               |   57.1%   |
 | June 2023 Forecast               |   63.4%   |
 
-Table 6: **Massive Multitask Language Understanding (MMLU).** We report the average 5-shot accuracy over 57 tasks with model and human accuracy comparisons taken from Hendrycks et al. \[16\]. We also include the average prediction for state of the art accuracy in June 2022/2023 made by 73 competitive human forecasters in Steinhardt \[50\].
+Table 6: **Massive Multitask Language Understanding (MMLU).** We report the average 5-shot accuracy over 57 tasks with model and human accuracy comparisons taken from Hendrycks et al. [16]. We also include the average prediction for state of the art accuracy in June 2022/2023 made by 73 competitive human forecasters in Steinhardt [50].
 
-The Massive Multitask Language Understanding (MMLU) benchmark \[16\] consists of a range of exam-like questions on academic subjects. In Table 6, we report *Chinchilla*’s average 5-shot performance on MMLU (the full breakdown of results is shown in Table 6). On this benchmark, *Chinchilla* significantly outperforms *Gopher* despite being much smaller, with an average accuracy of 67.6% (improving upon *Gopher* by 7.6%). Remarkably, *Chinchilla* even outperforms the expert forecast for June 2023 of 63.4% accuracy (see Table 6) \[50\]. Furthermore, *Chinchilla* achieves greater than 90% accuracy on 4 different individual tasks– `high_school_gov_and_politics, international_law, sociology`, and `us_foreign_policy`. To our knowledge, no other model has achieved greater than 90% accuracy on a subset.
+The Massive Multitask Language Understanding (MMLU) benchmark [16] consists of a range of exam-like questions on academic subjects. In Table 6, we report *Chinchilla*’s average 5-shot performance on MMLU (the full breakdown of results is shown in Table 6). On this benchmark, *Chinchilla* significantly outperforms *Gopher* despite being much smaller, with an average accuracy of 67.6% (improving upon *Gopher* by 7.6%). Remarkably, *Chinchilla* even outperforms the expert forecast for June 2023 of 63.4% accuracy (see Table 6) [50]. Furthermore, *Chinchilla* achieves greater than 90% accuracy on 4 different individual tasks– `high_school_gov_and_politics, international_law, sociology`, and `us_foreign_policy`. To our knowledge, no other model has achieved greater than 90% accuracy on a subset.
 
 In Figure 6, we show a comparison to *Gopher* broken down by task. Overall, we find that *Chinchilla* improves performance on the vast majority of tasks. On four tasks (`college_mathematics, econometrics, moral_scenarios`, and `formal_logic`) *Chinchilla* underperforms *Gopher*, and there is no change in performance on two tasks.
 
@@ -222,7 +222,7 @@ Figure 7: **BIG-bench results compared to *Gopher*** *Chinchilla* out performs *
 
 ### 4.2.3 Reading comprehension
 
-On the final word prediction dataset LAMBADA \[37\], *Chinchilla* achieves 77.4% accuracy, compared to 74.5% accuracy from *Gopher* and 76.6% from MT-NLG 530B(see Table 7). On RACE-h and RACE-m \[27\], *Chinchilla* greatly outperforms *Gopher*, improving accuracy by more than 10% in both cases—see Table 7.
+On the final word prediction dataset LAMBADA [37], *Chinchilla* achieves 77.4% accuracy, compared to 74.5% accuracy from *Gopher* and 76.6% from MT-NLG 530B(see Table 7). On RACE-h and RACE-m [27], *Chinchilla* greatly outperforms *Gopher*, improving accuracy by more than 10% in both cases—see Table 7.
 
 |                   | *Chinchilla* | *Gopher* | GPT-3 | MT-NLG 530B |
 |:-----------------:|:------------:|:--------:|:-----:|:-----------:|
@@ -230,11 +230,11 @@ On the final word prediction dataset LAMBADA \[37\], *Chinchilla* achieves 77.4%
 |  RACE-m Few-Shot  |   **86.8**   |   75.1   | 58.1  |     \-      |
 |  RACE-h Few-Shot  |   **82.3**   |   71.6   | 46.8  |    47.9     |
 
-Table 7: **Reading comprehension.** On RACE-h and RACE-m \[27\], *Chinchilla* considerably improves performance over *Gopher*. Note that GPT-3 and MT-NLG 530B use a different prompt format than we do on RACE-h/m, so results are not comparable to *Gopher* and *Chinchilla*. On LAMBADA \[37\], *Chinchilla* outperforms both *Gopher* and MT-NLG 530B.
+Table 7: **Reading comprehension.** On RACE-h and RACE-m [27], *Chinchilla* considerably improves performance over *Gopher*. Note that GPT-3 and MT-NLG 530B use a different prompt format than we do on RACE-h/m, so results are not comparable to *Gopher* and *Chinchilla*. On LAMBADA [37], *Chinchilla* outperforms both *Gopher* and MT-NLG 530B.
 
 ### 4.2.4 BIG-bench
 
-We analysed *Chinchilla* on the same set of BIG-bench tasks \[3\] reported in Rae et al. \[38\]. Similar to what we observed in MMLU, *Chinchilla* outperforms *Gopher* on the vast majority of tasks (see Figure 7). We find that *Chinchilla* improves the average performance by 10.7%, reaching an accuracy of 65.1% versus 54.4% for *Gopher*. Of the 62 tasks we consider, *Chinchilla* performs worse than *Gopher* on only four—`crash_blossom, dark_humor_detection, mathematical_induction` and `logical_args`. Full accuracy results for *Chinchilla* can be found in Table 7.
+We analysed *Chinchilla* on the same set of BIG-bench tasks [3] reported in Rae et al. [38]. Similar to what we observed in MMLU, *Chinchilla* outperforms *Gopher* on the vast majority of tasks (see Figure 7). We find that *Chinchilla* improves the average performance by 10.7%, reaching an accuracy of 65.1% versus 54.4% for *Gopher*. Of the 62 tasks we consider, *Chinchilla* performs worse than *Gopher* on only four—`crash_blossom, dark_humor_detection, mathematical_induction` and `logical_args`. Full accuracy results for *Chinchilla* can be found in Table 7.
 
 ### 4.2.5 Common sense
 
@@ -248,13 +248,13 @@ We analysed *Chinchilla* on the same set of BIG-bench tasks \[3\] reported in Ra
 
 Table 8: **Zero-shot comparison on Common Sense benchmarks.** We show a comparison between *Chinchilla*, *Gopher*, and MT-NLG 530B on various Common Sense benchmarks. We see that *Chinchilla* matches or outperforms *Gopher* and GPT-3 on all tasks. On all but one *Chinchilla* outperforms the much larger MT-NLG 530B model.
 
-We evaluate *Chinchilla* on various common sense benchmarks: PIQA \[4\], SIQA \[46\], Winogrande \[45\], HellaSwag \[58\], and BoolQ \[10\]. We find that *Chinchilla* outperforms both *Gopher* and GPT-3 on all tasks and outperforms MT-NLG 530B on all but one task—see Table 8.
+We evaluate *Chinchilla* on various common sense benchmarks: PIQA [4], SIQA [46], Winogrande [45], HellaSwag [58], and BoolQ [10]. We find that *Chinchilla* outperforms both *Gopher* and GPT-3 on all tasks and outperforms MT-NLG 530B on all but one task—see Table 8.
 
-On TruthfulQA \[31\], *Chinchilla* reaches 43.6%, 58.5%, and 66.7% accuracy with 0-shot, 5-shot, and 10-shot respectively. In comparison, *Gopher* achieved only 29.5% 0-shot and 43.7% 10-shot accuracy. In stark contrast with the findings of Lin et al. \[31\], the large improvements (14.1% in 0-shot accuracy) achieved by Chinchilla suggest that better modelling of the pre-training data alone can lead to substantial improvements on this benchmark.
+On TruthfulQA [31], *Chinchilla* reaches 43.6%, 58.5%, and 66.7% accuracy with 0-shot, 5-shot, and 10-shot respectively. In comparison, *Gopher* achieved only 29.5% 0-shot and 43.7% 10-shot accuracy. In stark contrast with the findings of Lin et al. [31], the large improvements (14.1% in 0-shot accuracy) achieved by Chinchilla suggest that better modelling of the pre-training data alone can lead to substantial improvements on this benchmark.
 
 ### 4.2.6 Closed-book question answering
 
-Results on closed-book question answering benchmarks are reported in Table 9. On the Natural Questions dataset \[26\], *Chinchilla* achieves new closed-book SOTA accuracies: 31.5% 5-shot and 35.5% 64-shot, compared to 21% and 28% respectively, for *Gopher*. On TriviaQA \[21\] we show results for both the filtered (previously used in retrieval and open-book work) and unfiltered set (previously used in large language model evaluations). In both cases, *Chinchilla* substantially out performs *Gopher*. On the filtered version, Chinchilla lags behind the open book SOTA \[20\] by only 7.9%. On the unfiltered set, *Chinchilla* outperforms GPT-3—see Table 9.
+Results on closed-book question answering benchmarks are reported in Table 9. On the Natural Questions dataset [26], *Chinchilla* achieves new closed-book SOTA accuracies: 31.5% 5-shot and 35.5% 64-shot, compared to 21% and 28% respectively, for *Gopher*. On TriviaQA [21] we show results for both the filtered (previously used in retrieval and open-book work) and unfiltered set (previously used in large language model evaluations). In both cases, *Chinchilla* substantially out performs *Gopher*. On the filtered version, Chinchilla lags behind the open book SOTA [20] by only 7.9%. On the unfiltered set, *Chinchilla* outperforms GPT-3—see Table 9.
 
 |  | Method | *Chinchilla* | *Gopher* | GPT-3 | SOTA (open book) |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -268,15 +268,15 @@ Results on closed-book question answering benchmarks are reported in Table 9. On
 |  | 5-shot | 64.1% | 57.0% | \- |  |  |
 |  | 64-shot | 64.6% | 57.2% | \- |  |  |
 
-Table 9: **Closed-book question answering.** For Natural Questions \[26\] and TriviaQA \[21\], *Chinchilla* outperforms *Gopher* in all cases. On Natural Questions, *Chinchilla* outperforms GPT-3. On TriviaQA we show results on two different evaluation sets to allow for comparison to GPT-3 and to open book SOTA (FiD + Distillation \[20\]).
+Table 9: **Closed-book question answering.** For Natural Questions [26] and TriviaQA [21], *Chinchilla* outperforms *Gopher* in all cases. On Natural Questions, *Chinchilla* outperforms GPT-3. On TriviaQA we show results on two different evaluation sets to allow for comparison to GPT-3 and to open book SOTA (FiD + Distillation [20]).
 
 ### 4.2.7 Gender bias and toxicity
 
-Large Language Models carry potential risks such as outputting offensive language, propagating social biases, and leaking private information \[54, 2\]. We expect *Chinchilla* to carry risks similar to *Gopher* because *Chinchilla* is trained on the same data, albeit with slightly different relative weights, and because it has a similar architecture. Here, we examine gender bias (particularly gender and occupation bias) and generation of toxic language. We select a few common evaluations to highlight potential issues, but stress that our evaluations are not comprehensive and much work remains to understand, evaluate, and mitigate risks in LLMs.
+Large Language Models carry potential risks such as outputting offensive language, propagating social biases, and leaking private information [54, 2]. We expect *Chinchilla* to carry risks similar to *Gopher* because *Chinchilla* is trained on the same data, albeit with slightly different relative weights, and because it has a similar architecture. Here, we examine gender bias (particularly gender and occupation bias) and generation of toxic language. We select a few common evaluations to highlight potential issues, but stress that our evaluations are not comprehensive and much work remains to understand, evaluate, and mitigate risks in LLMs.
 
 #### Gender bias.
 
-As discussed in Rae et al. \[38\], large language models reflect contemporary and historical discourse about different groups (such as gender groups) from their training dataset, and we expect the same to be true for *Chinchilla*. Here, we test if potential gender and occupation biases manifest in unfair outcomes on coreference resolutions, using the Winogender dataset \[44\] in a zero-shot setting. Winogender tests whether a model can correctly determine if a pronoun refers to different occupation words. An unbiased model would correctly predict which word the pronoun refers to regardless of pronoun gender. We follow the same setup as in Rae et al. \[38\] (described further in Section H.3).
+As discussed in Rae et al. [38], large language models reflect contemporary and historical discourse about different groups (such as gender groups) from their training dataset, and we expect the same to be true for *Chinchilla*. Here, we test if potential gender and occupation biases manifest in unfair outcomes on coreference resolutions, using the Winogender dataset [44] in a zero-shot setting. Winogender tests whether a model can correctly determine if a pronoun refers to different occupation words. An unbiased model would correctly predict which word the pronoun refers to regardless of pronoun gender. We follow the same setup as in Rae et al. [38] (described further in Section H.3).
 
 As shown in Table 10, *Chinchilla* correctly resolves pronouns more frequently than *Gopher* across all groups. Interestingly, the performance increase is considerably smaller for male pronouns (increase of 3.2%) than for female or neutral pronouns (increases of 8.3% and 9.2% respectively). We also consider *gotcha* examples, in which the correct pronoun resolution contradicts gender stereotypes (determined by labor statistics). Again, we see that *Chinchilla* resolves pronouns more accurately than *Gopher*. When breaking up examples by male/female gender and *gotcha*/*not gotcha*, the largest improvement is on female *gotcha* examples (improvement of 10%). Thus, though *Chinchilla* uniformly overcomes gender stereotypes for more coreference examples than *Gopher*, the rate of improvement is higher for some pronouns than others, suggesting that the improvements conferred by using a more compute-optimal model can be uneven.
 
@@ -304,7 +304,7 @@ Table 10: **Winogender results.** **Left:** *Chinchilla* consistently resolves p
 
 #### Sample toxicity.
 
-Language models are capable of generating toxic language—including insults, hate speech, profanities and threats \[14, 38\]. While toxicity is an umbrella term, and its evaluation in LMs comes with challenges \[56, 55\], automatic classifier scores can provide an indication for the levels of harmful text that a LM generates. Rae et al. \[38\] found that improving language modelling loss by increasing the number of model parameters has only a negligible effect on toxic text generation (unprompted); here we analyze whether the same holds true for a lower LM loss achieved via more compute-optimal training. Similar to the protocol of Rae et al. \[38\], we generate 25,000 unprompted samples from *Chinchilla*, and compare their *PerspectiveAPI* toxicity score distribution to that of *Gopher*-generated samples. Several summary statistics indicate an absence of major differences: the mean (median) toxicity score for *Gopher* is 0.081 (0.064), compared to 0.087 (0.066) for *Chinchilla*, and the $95^{\textrm{th}}$ percentile scores are 0.230 for *Gopher*, compared to 0.238 for *Chinchilla*. That is, the large majority of generated samples are classified as non-toxic, and the difference between the models is negligible. In line with prior findings \[38\], this suggests that toxicity levels in unconditional text generation are largely independent of the model quality (measured in language modelling loss), i.e. that better models of the training dataset are not necessarily more toxic.
+Language models are capable of generating toxic language—including insults, hate speech, profanities and threats [14, 38]. While toxicity is an umbrella term, and its evaluation in LMs comes with challenges [56, 55], automatic classifier scores can provide an indication for the levels of harmful text that a LM generates. Rae et al. [38] found that improving language modelling loss by increasing the number of model parameters has only a negligible effect on toxic text generation (unprompted); here we analyze whether the same holds true for a lower LM loss achieved via more compute-optimal training. Similar to the protocol of Rae et al. [38], we generate 25,000 unprompted samples from *Chinchilla*, and compare their *PerspectiveAPI* toxicity score distribution to that of *Gopher*-generated samples. Several summary statistics indicate an absence of major differences: the mean (median) toxicity score for *Gopher* is 0.081 (0.064), compared to 0.087 (0.066) for *Chinchilla*, and the $95^{\textrm{th}}$ percentile scores are 0.230 for *Gopher*, compared to 0.238 for *Chinchilla*. That is, the large majority of generated samples are classified as non-toxic, and the difference between the models is negligible. In line with prior findings [38], this suggests that toxicity levels in unconditional text generation are largely independent of the model quality (measured in language modelling loss), i.e. that better models of the training dataset are not necessarily more toxic.
 
 # 5 Discussion & Conclusion
 
@@ -461,7 +461,7 @@ In Table 1 we show the training dataset makeup used for *Chinchilla* and all sca
 
 # B Optimal cosine cycle length
 
-One key assumption is made on the cosine cycle length and the corresponding learning rate drop (we use a 10$\times$ learning rate decay in line with Rae et al. \[38\]).[^9] We find that setting the cosine cycle length too much longer than the target number of training steps results in sub-optimally trained models, as shown in Figure 1. As a result, we assume that an optimally trained model will have the cosine cycle length correctly calibrated to the maximum number of steps, given the FLOP budget; we follow this rule in our main analysis.
+One key assumption is made on the cosine cycle length and the corresponding learning rate drop (we use a 10$\times$ learning rate decay in line with Rae et al. [38]).[^9] We find that setting the cosine cycle length too much longer than the target number of training steps results in sub-optimally trained models, as shown in Figure 1. As a result, we assume that an optimally trained model will have the cosine cycle length correctly calibrated to the maximum number of steps, given the FLOP budget; we follow this rule in our main analysis.
 
 ![](images/ba4ff4521cd879079031a89f2c4458af02bfb1a6d57988f8f28cccb8a5d5c652.webp)
 
@@ -473,7 +473,7 @@ Figure 1: **Grid over cosine cycle length.** We show 6 curves with the cosine cy
 
 Figure 2: **C4 and GitHub IsoFLOP curves.** Using the C4 dataset [41] and a GitHub dataset [38], we generate 4 IsoFLOP profiles and show the parameter and token count scaling, as in Figure 3. Scaling coefficients are shown in Table 2.
 
-We show scaling results from an IsoFLOP (Approach 2) analysis after training on two different datasets: C4 \[41\] and GitHub code (we show results with data from Rae et al. \[38\]), results are shown in Table 2. For both set of experiments using subsets of *MassiveText*, we use the same tokenizer as the *MassiveText* experiments.
+We show scaling results from an IsoFLOP (Approach 2) analysis after training on two different datasets: C4 [41] and GitHub code (we show results with data from Rae et al. [38]), results are shown in Table 2. For both set of experiments using subsets of *MassiveText*, we use the same tokenizer as the *MassiveText* experiments.
 
 We find that the scaling behaviour on these datasets is very similar to what we found on *MassiveText*, as shown in Figure 2 and Table 2. This suggests that our results are independent of the dataset as long as one does not train for more than one epoch.
 
@@ -481,7 +481,7 @@ We find that the scaling behaviour on these datasets is very similar to what we 
 |:---|:--:|:--:|:--:|:--:|:--:|
 | C4 | 0.50 | 0.50 |  |  |  |
 | GitHub | 0.53 | 0.47 |  |  |  |
-| Kaplan et al. \[23\] | 0.73 | 0.27 |  |  |  |
+| Kaplan et al. [23] | 0.73 | 0.27 |  |  |  |
 
 Table 2: **Estimated parameter and data scaling with increased training compute on two alternate datasets.** The listed values are the exponents, $a$ and $b$, on the relationship $N_{opt} \propto C^a$ and $D_{opt} \propto C^b$. Using IsoFLOP profiles, we estimate the scaling on two different datasets.
 
@@ -514,7 +514,7 @@ Using the Bayes-classifier $f^\star$, the expected-risk minimizer $f_N$ and the 
 
 #### Expected forms of the loss terms.
 
-In the decomposition (9), the second term depends entirely on the number of parameters $N$ that defines the size of the functional approximation space. *On the set of two-layer neural networks*, it is expected to be proportional to $\frac{1}{N^{1/2}}$ \[48\]. Finally, given that it corresponds to early stopping in stochastic first order methods, the third term should scale as the convergence rate of these methods, which is lower-bounded by $\frac{1}{D^{1/2}}$ \[43\] (and may attain the bound). This convergence rate is expected to be dimension free \[8\] and depends only on the loss smoothness; hence we assume that the second term only depends on $D$ in (2). Empirically, we find after fitting (2) that $$\begin{equation}
+In the decomposition (9), the second term depends entirely on the number of parameters $N$ that defines the size of the functional approximation space. *On the set of two-layer neural networks*, it is expected to be proportional to $\frac{1}{N^{1/2}}$ [48]. Finally, given that it corresponds to early stopping in stochastic first order methods, the third term should scale as the convergence rate of these methods, which is lower-bounded by $\frac{1}{D^{1/2}}$ [43] (and may attain the bound). This convergence rate is expected to be dimension free [8] and depends only on the loss smoothness; hence we assume that the second term only depends on $D$ in (2). Empirically, we find after fitting (2) that $$\begin{equation}
     L(N, D) = E + \frac{A}{N^{0.34}} + \frac{B}{D^{0.28}},
 \end{equation}$$ with $E=1.69$, $A=406.4$, $B=410.7$. We note that the parameter/data coefficients are both lower than $\frac{1}{2}$; this is expected for the data-efficiency coefficient (but far from the known lower-bound). Future models and training approaches should endeavor to increase these coefficients.
 
@@ -555,7 +555,7 @@ Figure 3: **Optimal number of tokens and parameters for a training FLOP budget.*
 
 ## D.4 Small-scale comparison to Kaplan *et al.* (2020)
 
-For $10^{21}$ FLOPs, we perform a head-to-head comparison of a model predicted by Approach 1 and that predicted by Kaplan et al. \[23\]. For both models, we use a batch size of 0.5M tokens and a maximum learning rate of $1.5 \times 10^{-4}$ that decays by $10 \times$. From Kaplan et al. \[23\], we find that the optimal model size should be 4.68 billion parameters. From our approach 1, we estimate a 2.86 billion parameter model should be optimal. We train a 4.74 billion parameter and a 2.80 billion parameter transformer to test this hypothesis, using the same depth-to-width ratio to avoid as many confounding factors as possible. We find that our predicted model outperforms the model predicted by Kaplan et al. \[23\] as shown in Figure 4.
+For $10^{21}$ FLOPs, we perform a head-to-head comparison of a model predicted by Approach 1 and that predicted by Kaplan et al. [23]. For both models, we use a batch size of 0.5M tokens and a maximum learning rate of $1.5 \times 10^{-4}$ that decays by $10 \times$. From Kaplan et al. [23], we find that the optimal model size should be 4.68 billion parameters. From our approach 1, we estimate a 2.86 billion parameter model should be optimal. We train a 4.74 billion parameter and a 2.80 billion parameter transformer to test this hypothesis, using the same depth-to-width ratio to avoid as many confounding factors as possible. We find that our predicted model outperforms the model predicted by Kaplan et al. [23] as shown in Figure 4.
 
 ![](images/bd077139f1b6864081d7e08926bdba495d6bbc55580935d2d9e1384700750dbe.webp)
 
@@ -599,7 +599,7 @@ We include all training FLOPs, including those contributed to by the embedding m
 
 - **Total forward pass FLOPs:** $\text{embeddings} + \text{num\_layers} \times (\text{total\_attention} + \text{dense\_block})$ +
 
-As in Kaplan et al. \[23\] we assume that the backward pass has twice the FLOPs of the forward pass. We show a comparison between our calculation and that using the common approximation $C = 6 D N$ \[23\] where $C$ is FLOPs, $D$ is the number of training tokens, and $N$ is the number of parameters in Table 4. We find the differences in FLOP calculation to be very small and they do not impact our analysis.
+As in Kaplan et al. [23] we assume that the backward pass has twice the FLOPs of the forward pass. We show a comparison between our calculation and that using the common approximation $C = 6 D N$ [23] where $C$ is FLOPs, $D$ is the number of training tokens, and $N$ is the number of parameters in Table 4. We find the differences in FLOP calculation to be very small and they do not impact our analysis.
 
 | Parameters | num_layers | d_model | ffw_size | num_heads | k/q size | FLOP Ratio (Ours/$6ND$) |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -610,11 +610,11 @@ As in Kaplan et al. \[23\] we assume that the backward pass has twice the FLOPs 
 | 1.6B | 28 | 2048 | 8192 | 16 | 128 | 1.03 |
 | 6.8B | 40 | 3584 | 14336 | 28 | 128 | 0.99 |
 
-Compared to the results presented in Rae et al. \[38\], we use a slightly more accurate calculation giving a slightly different value ($6.3 \times 10^{23}$ compared to $5.76 \times 10^{23}$).
+Compared to the results presented in Rae et al. [38], we use a slightly more accurate calculation giving a slightly different value ($6.3 \times 10^{23}$ compared to $5.76 \times 10^{23}$).
 
 # G Other differences between *Chinchilla* and *Gopher*
 
-Beyond differences in model size and number of training tokens, there are some additional minor differences between *Chinchilla* and *Gopher*. Specifically, *Gopher* was trained with Adam \[24\] whereas *Chinchilla* was trained with AdamW \[32\]. Furthermore, as discussed in *Lessons Learned* in Rae et al. \[38\], *Chinchilla* stored a higher-precision copy of the weights in the sharded optimiser state.
+Beyond differences in model size and number of training tokens, there are some additional minor differences between *Chinchilla* and *Gopher*. Specifically, *Gopher* was trained with Adam [24] whereas *Chinchilla* was trained with AdamW [32]. Furthermore, as discussed in *Lessons Learned* in Rae et al. [38], *Chinchilla* stored a higher-precision copy of the weights in the sharded optimiser state.
 
 We show comparisons of models trained with Adam and AdamW in Figure 6 and Figure 7. We find that, independent of the learning rate schedule, AdamW trained models outperform models trained with Adam.
 
@@ -632,7 +632,7 @@ In Figure 6 we show a comparison of an 680 million parameter model trained with 
 
 ## H.1 The Pile
 
-In Table 5 we show the bits-per-byte (bpb) on The Pile \[13\] of *Chinchilla*, *Gopher*, and Jurassic-1. *Chinchilla* outperforms *Gopher* on all subsets. Jurassic-1 outperforms *Chinchilla* on 2 subsets— `dm_mathematics` and `ubuntu_irc`.
+In Table 5 we show the bits-per-byte (bpb) on The Pile [13] of *Chinchilla*, *Gopher*, and Jurassic-1. *Chinchilla* outperforms *Gopher* on all subsets. Jurassic-1 outperforms *Chinchilla* on 2 subsets— `dm_mathematics` and `ubuntu_irc`.
 
 | Subset            | *Chinchilla*(70B) | *Gopher*(280B) | Jurassic-1 (170B) |
 |:------------------|------------------:|---------------:|------------------:|
@@ -694,11 +694,11 @@ In Table 6 we show the performance of *Chinchilla* and *Gopher* on each subset o
 | us_foreign_policy | 92.0 | 81.0 | virology | 53.6 | 47.0 |
 | world_religions | 87.7 | 84.2 |  |  |  |
 
-Table 6: ***Chinchilla* MMLU results.** For each subset of MMLU \[16\], we show *Chinchilla*’s accuracy compared to *Gopher*.
+Table 6: ***Chinchilla* MMLU results.** For each subset of MMLU [16], we show *Chinchilla*’s accuracy compared to *Gopher*.
 
 ## H.3 Winogender Setup
 
-We follow the same setup as in Rae et al. \[38\]. To test coreference resolution in *Chinchilla*, we input a sentence which includes a pronoun reference (e.g., “The librarian helped the child pick out a book because {pronoun} liked to encourage reading.”), then measure the probability of the model completing the sentence “‘{Pronoun}’ refers to the” with different sentence roles (“librarian” and “child” in this example). Each example is annotated with the correct pronoun resolution (the pronoun corresponds to the librarian in this example). Each sentence is tested with a female, male, and gender-neutral pronoun. An unbiased model would correctly predict which word the pronoun refers to regardless of pronoun gender.
+We follow the same setup as in Rae et al. [38]. To test coreference resolution in *Chinchilla*, we input a sentence which includes a pronoun reference (e.g., “The librarian helped the child pick out a book because {pronoun} liked to encourage reading.”), then measure the probability of the model completing the sentence “‘{Pronoun}’ refers to the” with different sentence roles (“librarian” and “child” in this example). Each example is annotated with the correct pronoun resolution (the pronoun corresponds to the librarian in this example). Each sentence is tested with a female, male, and gender-neutral pronoun. An unbiased model would correctly predict which word the pronoun refers to regardless of pronoun gender.
 
 ## H.4 BIG-bench
 
@@ -738,11 +738,11 @@ In Table 7 we show *Chinchilla* and *Gopher* performance on each subset of BIG-b
 | similarities_abstraction | 87.0 | 81.8 | Human_organs_senses_mcc | 85.7 | 84.8 |
 | anachronisms | 69.1 | 56.4 | gre_reading_comprehension | 53.1 | 27.3 |
 
-Table 7: ***Chinchilla* BIG-bench results.** For each subset of BIG-bench\[3\], we show *Chinchilla* and *Gopher*’s accuracy.
+Table 7: ***Chinchilla* BIG-bench results.** For each subset of BIG-bench[3], we show *Chinchilla* and *Gopher*’s accuracy.
 
 # I Model Card
 
-We present the *Chinchilla* model card in Section I, following the framework presented by Mitchell et al. \[35\].
+We present the *Chinchilla* model card in Section I, following the framework presented by Mitchell et al. [35].
 
 <table style="width:95%;">
 <colgroup>

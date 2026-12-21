@@ -16,6 +16,8 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-18 | Nemotron-Labs Cascade-3 model card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) |
+| 2026-12-15 | NVIDIA-Nemotron-3.5-Decision-8B-BF16 model card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) |
 | 2026-12-01 | [Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval](https://arxiv.org/abs/2612.02850) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2612.02850) |
 | 2026-11-16 | [Nemotron 3.5 Bolt E4B 4GB: An Open and Efficient Small Language Model for Fast Conversational Agents](https://arxiv.org/abs/2611.20771) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.20771) |
 | 2026-11-04 | [Interactive World Simulation with Cosmos for Physical AI](https://arxiv.org/abs/2611.06627) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.06627) |

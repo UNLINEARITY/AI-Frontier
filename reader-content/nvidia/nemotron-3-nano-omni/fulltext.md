@@ -20,9 +20,9 @@ NVIDIA
 
 # 1 Introduction
 
-In this work, we present Nemotron 3 Nano Omni, an efficient omni-modal model built on the Nemotron 3 Nano 30B-A3B \[31\] language model backbone, augmented with the C-RADIOv4-H[^1] \[38, 1\] vision encoder and the Parakeet-TDT-0.6B-v2[^2]\[35, 40, 41\] audio encoder. Nemotron 3 Nano Omni extends the Nemotron multimodal family with native audio support and improved reasoning capability across all supported modalities. It is particularly effective in practical multimodal settings, including real-world document understanding, long audio-video comprehension, and agentic computer use. In addition, Nemotron 3 Nano Omni incorporates innovative multimodal token-reduction techniques that substantially reduce inference latency and increase throughput, enabling efficient deployment without sacrificing model quality.
+In this work, we present Nemotron 3 Nano Omni, an efficient omni-modal model built on the Nemotron 3 Nano 30B-A3B [31] language model backbone, augmented with the C-RADIOv4-H[^1] [38, 1] vision encoder and the Parakeet-TDT-0.6B-v2[^2][35, 40, 41] audio encoder. Nemotron 3 Nano Omni extends the Nemotron multimodal family with native audio support and improved reasoning capability across all supported modalities. It is particularly effective in practical multimodal settings, including real-world document understanding, long audio-video comprehension, and agentic computer use. In addition, Nemotron 3 Nano Omni incorporates innovative multimodal token-reduction techniques that substantially reduce inference latency and increase throughput, enabling efficient deployment without sacrificing model quality.
 
-Compared to our previous release, Nemotron Nano V2 VL \[32\], Nemotron 3 Nano Omni introduces several key design choices and architectural advances:
+Compared to our previous release, Nemotron Nano V2 VL [32], Nemotron 3 Nano Omni introduces several key design choices and architectural advances:
 
 1.  **Improved LLM Backbone.** We replace the dense Nemotron Nano V2 12B hybrid backbone with the Nemotron 3 Nano 30B-A3B Mixture-of-Experts (MoE) hybrid backbone, enabling more efficient processing of long multimodal sequences and higher inference throughput.
 
@@ -36,9 +36,9 @@ Compared to our previous release, Nemotron Nano V2 VL \[32\], Nemotron 3 Nano O
 
 Training an omni-modal MoE model introduces challenges in modality alignment, training stability, and data balancing across heterogeneous sources. To preserve the strong text reasoning capabilities of the base LLM while improving multimodal performacne, we adopt a multi-stage training strategy that progressively introduces new modalities and scales context length. This staged approach mitigates catastrophic forgetting and stabilizes cross-modal alignment during training.
 
-Driven by these technical improvements, Nemotron 3 Nano Omni achieves substantial gains over Nemotron Nano V2 VL across a wide range of tasks. In particular, it attains leading results in document understanding, audio-visual reasoning, and audio benchmarks, ranking at or near the top of leaderboards such as OCRBench-V2 \[2\], MMLongBench-DOC \[22\], VoiceBench \[46\], WorldSense \[52\], and DailyOmni \[60\].
+Driven by these technical improvements, Nemotron 3 Nano Omni achieves substantial gains over Nemotron Nano V2 VL across a wide range of tasks. In particular, it attains leading results in document understanding, audio-visual reasoning, and audio benchmarks, ranking at or near the top of leaderboards such as OCRBench-V2 [2], MMLongBench-DOC [22], VoiceBench [46], WorldSense [52], and DailyOmni [60].
 
-These improvements also translate into higher inference efficiency and lower latency. On NVIDIA B200, Nemotron 3 Nano Omni achieves 3$\times$ higher single-stream output token throughput than Qwen3-Omni \[54\] and 9$\times$ higher output token throughput per GPU at a fixed interactivity target. Compared with Nemotron Nano V2 VL, Nemotron 3 Nano Omni provides 3$\times$ higher throughput at the same interactivity target and 2$\times$ higher single-stream output token throughput. Nemotron 3 Nano Omni ranks as the most cost-efficient open video understanding model on [MediaPerf](https://mediaperf.org/leaderboard).
+These improvements also translate into higher inference efficiency and lower latency. On NVIDIA B200, Nemotron 3 Nano Omni achieves 3$\times$ higher single-stream output token throughput than Qwen3-Omni [54] and 9$\times$ higher output token throughput per GPU at a fixed interactivity target. Compared with Nemotron Nano V2 VL, Nemotron 3 Nano Omni provides 3$\times$ higher throughput at the same interactivity target and 2$\times$ higher single-stream output token throughput. Nemotron 3 Nano Omni ranks as the most cost-efficient open video understanding model on [MediaPerf](https://mediaperf.org/leaderboard).
 
 Along with this report, we are releasing the model checkpoints on HuggingFace:
 
@@ -62,13 +62,13 @@ The remainder of this paper is organized as follows. Section 2 describes the mo
 
 # 2 Model Architecture
 
-Our model follows an encoder-projector-decoder design, combining the Nemotron 3 Nano 30B-A3B\[31\] language model with modality-specific encoders for vision and audio, connected via MLP projectors. An overview of the architecture is shown in Figure 1. The vision encoder is based on C-RADIOv4-H \[38, 1\], while the audio encoder is initialized with Parakeet-TDT-0.6B-v2 \[35, 40, 41\].
+Our model follows an encoder-projector-decoder design, combining the Nemotron 3 Nano 30B-A3B[31] language model with modality-specific encoders for vision and audio, connected via MLP projectors. An overview of the architecture is shown in Figure 1. The vision encoder is based on C-RADIOv4-H [38, 1], while the audio encoder is initialized with Parakeet-TDT-0.6B-v2 [35, 40, 41].
 
 ![](images/a56cbf4ba35af1841256f4d42e285a69734515ae4d2148736634d87f130ea72a.webp)
 
 Figure 1: Nemotron 3 Nano Omni architecture. For encoding images and videos we use dynamic resolution. Additionally, videos use Conv3D and optionally Efficient Video Sampling for higher throughput. Audio inputs are encoded using Parakeet v2 audio encoder. Visual, audio, and text tokens are concatenated and fed to the LLM.
 
-To handle varying image resolutions, we replace the tiling strategy used in Nemotron Nano V2 VL\[32\] with dynamic resolution processing that preserves the native aspect ratio. Each image is decomposed into a variable number of $16 \times 16$ patches, with the total number of visual tokens per image constrained between 1,024 and 13,312. This equates to an image size of $512 \times 512$ and $1840 \times 1840$, respectively, for square images. Prior to projection, we apply a pixel shuffle operation with 4$\times$ downsampling to reduce the token count presented to the language model. For video frames, we use a Conv3D patch embedder that compresses every two frames into one, leading to a $2 \times$ reduction in the total number of tokens for video inputs.
+To handle varying image resolutions, we replace the tiling strategy used in Nemotron Nano V2 VL[32] with dynamic resolution processing that preserves the native aspect ratio. Each image is decomposed into a variable number of $16 \times 16$ patches, with the total number of visual tokens per image constrained between 1,024 and 13,312. This equates to an image size of $512 \times 512$ and $1840 \times 1840$, respectively, for square images. Prior to projection, we apply a pixel shuffle operation with 4$\times$ downsampling to reduce the token count presented to the language model. For video frames, we use a Conv3D patch embedder that compresses every two frames into one, leading to a $2 \times$ reduction in the total number of tokens for video inputs.
 
 Audio inputs are resampled to 16 kHz mono and encoded using the Parakeet-TDT-0.6B-v2 FastConformer encoder. We first compute log-mel spectrogram features with a 10 ms hop size, followed by three stride-2 convolutional subsampling layers, resulting in an overall $\sim$8$\times$ temporal downsampling. This yields approximately 12.5 tokens per second of audio (i.e., $\sim$80 ms per token). Audio streams are segmented into 30-second clips (corresponding to $\sim$375 tokens per clip) with the last clip accounting for the remainder. Streams shorter than 30 seconds are not padded. We train the model to handle inputs ranging from 0.5 second to 20 minutes, but the model context length can accommodate audio input of over 5 hours.
 
@@ -103,19 +103,19 @@ We begin by training only the vision MLP projector to align the vision and langu
 
 ### 3.1.2 Stage 1: Vision SFT 16k
 
-After training the vision projector, we unfreeze both the language model and the vision encoder for joint vision–language fine-tuning. During this stage, the model develops its core vision-language capabilities. The training data builds upon the SFT Stage 1 dataset used in Nemotron Nano V2 VL \[32\], with several key enhancements.
+After training the vision projector, we unfreeze both the language model and the vision encoder for joint vision–language fine-tuning. During this stage, the model develops its core vision-language capabilities. The training data builds upon the SFT Stage 1 dataset used in Nemotron Nano V2 VL [32], with several key enhancements.
 
-First, we replace its text-only subset with a portion of the SFT dataset from Nemotron 3 Nano 30B-A3B, resulting in higher-quality text reasoning samples. Second, we improve label quality by re-annotating noisy subsets using models from the Qwen3-VL series \[55\]. Third, we enhance the availability and quality of reasoning traces by incorporating both human-annotated and model-generated chains of thought, leveraging models from the Qwen3-VL \[55\], Qwen3.5 \[36\], and Kimi-K2.5 \[17\] families.
+First, we replace its text-only subset with a portion of the SFT dataset from Nemotron 3 Nano 30B-A3B, resulting in higher-quality text reasoning samples. Second, we improve label quality by re-annotating noisy subsets using models from the Qwen3-VL series [55]. Third, we enhance the availability and quality of reasoning traces by incorporating both human-annotated and model-generated chains of thought, leveraging models from the Qwen3-VL [55], Qwen3.5 [36], and Kimi-K2.5 [17] families.
 
-Finally, we expand coverage across domains, including GUI understanding, visual grounding, charts, tables, document understanding, and video understanding, as well as across multiple languages. This is achieved through a combination of publicly available datasets, as well as internally curated data, including human annotation. To increase domain coverage, we additionally develop fully-synthetic data pipelines ensuring broad representation across domains, question types, and visual diversity. Guided by the gaps identified in the training blend, we source relevant data and generate synthetic question-answer pairs at scale using frontier open-source models such as Qwen3-VL \[55\], Qwen 3.5 \[36\], GPT-OSS \[12\], Nemotron-Parse \[7\], and DeepSeek-OCR \[51\]. For each domain, we generate question-answer pairs from images, videos, or OCR extracted from images using domain-specific instructions. This is followed by distillation of reasoning traces and strict filtering of the resulting samples to ensure data correctness, usefulness, and overall quality.
+Finally, we expand coverage across domains, including GUI understanding, visual grounding, charts, tables, document understanding, and video understanding, as well as across multiple languages. This is achieved through a combination of publicly available datasets, as well as internally curated data, including human annotation. To increase domain coverage, we additionally develop fully-synthetic data pipelines ensuring broad representation across domains, question types, and visual diversity. Guided by the gaps identified in the training blend, we source relevant data and generate synthetic question-answer pairs at scale using frontier open-source models such as Qwen3-VL [55], Qwen 3.5 [36], GPT-OSS [12], Nemotron-Parse [7], and DeepSeek-OCR [51]. For each domain, we generate question-answer pairs from images, videos, or OCR extracted from images using domain-specific instructions. This is followed by distillation of reasoning traces and strict filtering of the resulting samples to ensure data correctness, usefulness, and overall quality.
 
 The resulting dataset comprises approximately 86.3M samples ($\sim$ 214.8B tokens), including sample repetitions.
 
 ### 3.1.3 Stage 2: Audio projector warmup
 
-Analogous to Stage 0 for vision, this stage warms up the audio MLP projector \[5\] while keeping the LLM, vision encoder, and Parakeet-TDT audio encoder all frozen.
+Analogous to Stage 0 for vision, this stage warms up the audio MLP projector [5] while keeping the LLM, vision encoder, and Parakeet-TDT audio encoder all frozen.
 
-The training data consists of the Granary v1.1 ASR dataset \[18\], comprising approximately 59.2M samples ($\sim$11.4B tokens) of diverse automatic speech recognition data across varied acoustic conditions, speaking styles, and languages.
+The training data consists of the Granary v1.1 ASR dataset [18], comprising approximately 59.2M samples ($\sim$11.4B tokens) of diverse automatic speech recognition data across varied acoustic conditions, speaking styles, and languages.
 
 ### 3.1.4 Stage 3: Audio projector & encoder
 
@@ -177,13 +177,13 @@ This stage extends the context length to 49,152 tokens with all model parameters
 
 Table 4: Stage 5 (Omni SFT 48k) data composition by category.
 
-Table 4 shows the per-category breakdown. Compared to Stage 4, this stage has a much higher proportion of long-context data: medium and long video, omni data with joint audio-video understanding, and reasoning traces. Short video and omni data are downsampled, while medium/long omni data and reasoning data receive the bulk of the training budget. To improve safety coverage, we additionally incorporate the safety data blend from Nemotron 3 Super \[33\].
+Table 4 shows the per-category breakdown. Compared to Stage 4, this stage has a much higher proportion of long-context data: medium and long video, omni data with joint audio-video understanding, and reasoning traces. Short video and omni data are downsampled, while medium/long omni data and reasoning data receive the bulk of the training budget. To improve safety coverage, we additionally incorporate the safety data blend from Nemotron 3 Super [33].
 
 For the 48k SFT stage, omni-modal data comprising reasoning and non-reasoning single-turn QA is synthesized from diverse domains and categories. The pipeline segments videos into 20-second clips, extracts audio-visual metadata using multimodal models such as Qwen3-Omni-30B-A3B, and generates QA pairs and reasoning traces via open-source reasoning models such as GPT-OSS-120B.
 
 ### 3.1.7 Stage 6: Omni SFT 256k
 
-This stage extends the context length to 262,144 and is intended to significantly increase the model’s long context capabilities. The data for this stage consists of $\sim$34.0B tokens across long-context text-only and vision domains such as long-context reasoning and long document understanding (see Table 5). It particularly improves the model’s ability to analyze documents spanning 10 to 100+ pages, including reasoning over text, charts, and complex tables. We assemble a diverse collection of long-form documents, including academic papers, financial reports, and presentations, and leverage vision-language models to generate synthetic question-answer pairs and reasoning traces at the page, multi-page, and full-document levels. To support long-document understanding, we release runnable data pipeline recipes[^3] using NeMo Data Designer \[28\].
+This stage extends the context length to 262,144 and is intended to significantly increase the model’s long context capabilities. The data for this stage consists of $\sim$34.0B tokens across long-context text-only and vision domains such as long-context reasoning and long document understanding (see Table 5). It particularly improves the model’s ability to analyze documents spanning 10 to 100+ pages, including reasoning over text, charts, and complex tables. We assemble a diverse collection of long-form documents, including academic papers, financial reports, and presentations, and leverage vision-language models to generate synthetic question-answer pairs and reasoning traces at the page, multi-page, and full-document levels. To support long-document understanding, we release runnable data pipeline recipes[^3] using NeMo Data Designer [28].
 
 | **Dataset type** | **Number of samples** | **% of total tokens** | **Number of tokens** |
 |:---|---:|---:|---:|
@@ -228,11 +228,11 @@ After SFT, we apply multiple rounds of reinforcement learning to further improve
 
 ### 3.2.1 Preference Optimization
 
-To align our model using both preference-level and quality-level supervision, we adopt Mixed Preference Optimization (MPO) \[48\], which combines a preference loss and a quality loss during the offline reinforcement learning stage. Specifically, we employ Direct Preference Optimization (DPO)  \[37\] as the preference loss and Binary Classifier Optimization (BCO) \[48\] as the quality loss. To construct the training data, we apply rejection sampling to generate candidate responses in the vision domain and assign binary labels based on outcome correctness, yielding positive samples for accepted responses and negative samples for rejected ones.
+To align our model using both preference-level and quality-level supervision, we adopt Mixed Preference Optimization (MPO) [48], which combines a preference loss and a quality loss during the offline reinforcement learning stage. Specifically, we employ Direct Preference Optimization (DPO)  [37] as the preference loss and Binary Classifier Optimization (BCO) [48] as the quality loss. To construct the training data, we apply rejection sampling to generate candidate responses in the vision domain and assign binary labels based on outcome correctness, yielding positive samples for accepted responses and negative samples for rejected ones.
 
 ### 3.2.2 Text-RL
 
-During text-only RL, we only train the LM parameters of the model via multi-environment RLVR/RLHF for improving general capabilities. We reuse the RL data and infrastructure from the post-training of Nemotron 3 Nano and Super \[30, 33\]. As part of our staged multi-modal training, during text-only RL stages we additionally freeze the LM input token embedding parameters to mitigate representational drift between multi-modal stages.
+During text-only RL, we only train the LM parameters of the model via multi-environment RLVR/RLHF for improving general capabilities. We reuse the RL data and infrastructure from the post-training of Nemotron 3 Nano and Super [30, 33]. As part of our staged multi-modal training, during text-only RL stages we additionally freeze the LM input token embedding parameters to mitigate representational drift between multi-modal stages.
 
 ### 3.2.3 Image RL
 
@@ -256,7 +256,7 @@ The resulting corpus and verifier suite are inherited by OmniRL as the image com
 
 ### 3.2.4 Omni-RL
 
-Understanding is inherently challenging, and extending it to multiple modalities further increases complexity due to the need for sophisticated cross-modal reasoning. Prior advances in text reasoning have demonstrated the effectiveness of structured reasoning in improving model performance \[50, 42\]. More recently, omni-modal reasoning has also been shown to be beneficial to omni and video tasks \[56\]. Motivated by these findings, we develop a unified reinforcement learning training stage aimed at enhancing the model’s capacity for coherent reasoning across images, videos, and audio modalities.
+Understanding is inherently challenging, and extending it to multiple modalities further increases complexity due to the need for sophisticated cross-modal reasoning. Prior advances in text reasoning have demonstrated the effectiveness of structured reasoning in improving model performance [50, 42]. More recently, omni-modal reasoning has also been shown to be beneficial to omni and video tasks [56]. Motivated by these findings, we develop a unified reinforcement learning training stage aimed at enhancing the model’s capacity for coherent reasoning across images, videos, and audio modalities.
 
 To make omni RL training possible, we curate a diverse, omni-modal training corpus of approximately 120K prompts spanning 113 sub-datasets across four modality groups: image, video, audio, and text-only reasoning. The dataset is constructed by aggregating and filtering data from multiple sources: **(1)** *Omni RL data* ($\sim$17.6K samples): synthetic data generated from video content with accompanying audio, covering diverse visual understanding and temporal reasoning tasks; **(2)** *Video RL data* ($\sim$8.5K): video-only question–answer pairs targeting spatial, temporal, and causal reasoning. **(3)** *Image RL data* ($\sim$32K): a large-scale image understanding set drawing from OCR ($\sim$10.5K), chart analysis ($\sim$8.9K), game-related visual QA ($\sim$11.9K), GUI grounding ($\sim$7.1K), and additional curated domains; **(4)** *Audio RL data* ($\sim$4.2K) and *ASR* ($\sim$3.8K): audio question-answering and automatic speech recognition tasks at various utterance lengths. We incorporate an ASR verifier to stabilize the speech recognition capability of our model. The reward is 1 - WER, where WER is computed after text normalization.
 
@@ -264,7 +264,7 @@ To ensure balanced difficulty and effective learning signals, we apply pass-rate
 
 ### 3.2.5 RL Training Details
 
-Training is conducted on NVIDIA B200 and H100 GPU cluster using a Ray-based distributed training framework built on NeMo-RL \[29\]. The global batch size is set to 4,096 with 16 rollouts for each prompt and a micro-batch size of 1. We apply an adapted version of Group Sequence Policy Optimization (GSPO) \[58, 42\] as the RL training algorithm.
+Training is conducted on NVIDIA B200 and H100 GPU cluster using a Ray-based distributed training framework built on NeMo-RL [29]. The global batch size is set to 4,096 with 16 rollouts for each prompt and a micro-batch size of 1. We apply an adapted version of Group Sequence Policy Optimization (GSPO) [58, 42] as the RL training algorithm.
 
 We use a multimodal deduplication strategy during the generation phase to leverage a unique multimodal tensor with rollouts associated with each prompt. We leverage tensor, expert, and context parallelism during training. All experiments are run with the AdamW optimizer with $\beta_1$ and $\beta_2$ set to $0.9$ and $0.999$, respectively, and a linear warmup.
 
@@ -278,15 +278,15 @@ For the vision and audio evaluations in Sections 4.1–4.3, we use the VLMEvalK
 
 We conduct a comprehensive evaluation of our model on the following broad categories:
 
-1.  **STEM Reasoning**: MMMU \[57\], MathVista-Mini \[21\]
+1.  **STEM Reasoning**: MMMU [57], MathVista-Mini [21]
 
-2.  **Document Understanding, OCR & Charts**: MMLongBench-Doc \[22\], OCRBench\[2\], OCRBench-V2 \[10\], ChartQA \[23\], AI2D \[16\], TextVQA \[43\], DocVQA \[24\], InfoVQA \[25\], OCR-Reasoning \[13\], CharXiv \[47\]
+2.  **Document Understanding, OCR & Charts**: MMLongBench-Doc [22], OCRBench[2], OCRBench-V2 [10], ChartQA [23], AI2D [16], TextVQA [43], DocVQA [24], InfoVQA [25], OCR-Reasoning [13], CharXiv [47]
 
-3.  **Visual Grounding & Spatial Reasoning**: TreeBench \[49\], CV-Bench \[45\], RefCOCO\[15\]
+3.  **Visual Grounding & Spatial Reasoning**: TreeBench [49], CV-Bench [45], RefCOCO[15]
 
-4.  **GUI Understanding**: ScreenSpot \[6\], ScreenSpot-v2 \[53\], ScreenSpot Pro \[20\], OSWorld \[3\]
+4.  **GUI Understanding**: ScreenSpot [6], ScreenSpot-v2 [53], ScreenSpot Pro [20], OSWorld [3]
 
-5.  **Video Understanding**: Video-MME \[11\]
+5.  **Video Understanding**: Video-MME [11]
 
 As shown in Table 7, we observe significant improvements compared to Nemotron Nano V2 VL across all benchmarks and even outperforms Qwen3-Omni on several categories.
 
@@ -320,11 +320,11 @@ As shown in Table 7, we observe significant improvements compared to Nemotron N
 
 We evaluate our model across three broad categories:
 
-1.  **Automatic Speech Recognition (ASR):** We use the OpenASR leaderboard \[34\], and report word error rate on its English subset, including AMI, Earnings22, GigaSpeech, LibriSpeech, SPGISpeech, TED-LIUM and VoxPopuli. For long-form ASR, we additionally evaluate on TED-LIUM Longform \[9\], which tests transcription quality and long-context consistency on continuous speech.
+1.  **Automatic Speech Recognition (ASR):** We use the OpenASR leaderboard [34], and report word error rate on its English subset, including AMI, Earnings22, GigaSpeech, LibriSpeech, SPGISpeech, TED-LIUM and VoxPopuli. For long-form ASR, we additionally evaluate on TED-LIUM Longform [9], which tests transcription quality and long-context consistency on continuous speech.
 
-2.  **Audio Understanding:** We evaluate on MMAU \[27\], a benchmark of $\sim$10k audio clips with QA pairs spanning speech, environmental sounds, and music, covering 27 skills in information extraction and multi-step reasoning.
+2.  **Audio Understanding:** We evaluate on MMAU [27], a benchmark of $\sim$10k audio clips with QA pairs spanning speech, environmental sounds, and music, covering 27 skills in information extraction and multi-step reasoning.
 
-3.  **Voice Interaction & Reasoning:** We use VoiceBench \[46\], which assesses LLM-based voice assistants on realistic spoken interactions, evaluating knowledge, instruction following, and safety across diverse speakers and environments.
+3.  **Voice Interaction & Reasoning:** We use VoiceBench [46], which assesses LLM-based voice assistants on realistic spoken interactions, evaluating knowledge, instruction following, and safety across diverse speakers and environments.
 
 | **Task** | **Benchmark** | **Subtask** | **Nemotron 3 Nano Omni** | **Qwen3-Omni** | **Qwen3.5-Omni** |
 |:---|:---|:---|:--:|:--:|:--:|
@@ -361,9 +361,9 @@ As shown in Table 8, Nemotron 3 Nano Omni outperforms Qwen family models on ASR
 
 We evaluate our model on audio-visual perception and reasoning using two complementary benchmarks:
 
-1.  **DailyOmni** \[60\]: an audio-visual QA benchmark for cross-modal reasoning in daily scenarios, with 684 videos (segmented into 30 and 60 secoond clips) and 1,197 multiple-choice questions across six tasks, testing temporal alignment, event understanding, causal reasoning, and cross-modal consistency.
+1.  **DailyOmni** [60]: an audio-visual QA benchmark for cross-modal reasoning in daily scenarios, with 684 videos (segmented into 30 and 60 secoond clips) and 1,197 multiple-choice questions across six tasks, testing temporal alignment, event understanding, causal reasoning, and cross-modal consistency.
 
-2.  **WorldSense** \[52\]: a large-scale omni-modal benchmark with 1,662 long-context videos and 3,172 multiple-choice questions across 26 tasks, evaluating long-range dependencies, sound grounding, temporal reasoning, and complex cross-modal inference.
+2.  **WorldSense** [52]: a large-scale omni-modal benchmark with 1,662 long-context videos and 3,172 multiple-choice questions across 26 tasks, evaluating long-range dependencies, sound grounding, temporal reasoning, and complex cross-modal inference.
 
 As shown in Table 9, Nemotron 3 Nano Omni outperforms Qwen3-Omni on both reasoning on and off modes.
 
@@ -377,7 +377,7 @@ As shown in Table 9, Nemotron 3 Nano Omni outperforms Qwen3-Omni on both reason
 
 ## 4.4 Text-only evaluations
 
-We conduct all pure-text evaluations with a maximum output length of 131,072 tokens, temperature set to 1.0, and top-p of 1.0. We report Pass@1 average of 8 runs for AIME-2025; an average of 4 runs for GPQA-Diamond \[39\]; and score of 1 run for SciCode \[44\], LiveCodeBench v5 (07/24 - 05/25) \[14\], IFBench \[59\], and TauBench V2 (telecom). We additionally include MMLU-Pro to assess general academic and knowledge-intensive reasoning.
+We conduct all pure-text evaluations with a maximum output length of 131,072 tokens, temperature set to 1.0, and top-p of 1.0. We report Pass@1 average of 8 runs for AIME-2025; an average of 4 runs for GPQA-Diamond [39]; and score of 1 run for SciCode [44], LiveCodeBench v5 (07/24 - 05/25) [14], IFBench [59], and TauBench V2 (telecom). We additionally include MMLU-Pro to assess general academic and knowledge-intensive reasoning.
 
 Table 10 shows the evaluation on a selected text benchmarks compared to the Nemotron 3 Nano 30B-A3B LLM that is used as the LLM backbone. The goal of the Omni model is maintain text benchmarks of the LLM while adding vision and audio understanding capabilities.
 
@@ -407,7 +407,7 @@ Our results suggest that reasoning budget adjustment yields accuracy gains on se
 
 ## 4.6 Conv3D and Efficient Video Sampling (EVS)
 
-Nemotron 3 Nano Omni reduces the cost of long video inputs through two stacked mechanisms on the vision side. Conv3D is an architecture change applied during both training and inference: every $T=2$ consecutive frames are fused into a single “tubelet” before the first ViT block. This halves the number of vision tokens flowing through the ViT and the LLM, cutting both ViT prefill cost and LLM-side prefill, attention compute, and KV-cache footprint. EVS (Efficient Video Sampling)\[4\] is a runtime-only feature that drops video tokens after the ViT blocks and the vision adapter, immediately before they reach the LLM. For each spatial position $(h, w)$ it computes the cosine dissimilarity between consecutive tubelets and keeps the globally most-dissimilar tokens up to a budget set by the pruning rate $q$; the entire first tubelet is pinned to maximum dissimilarity so it is always retained as an anchor. The two mechanisms compose multiplicatively: Conv3D halves the number of tokens in the temporal dimension, EVS prunes the remaining tokens in the spatial dimension.
+Nemotron 3 Nano Omni reduces the cost of long video inputs through two stacked mechanisms on the vision side. Conv3D is an architecture change applied during both training and inference: every $T=2$ consecutive frames are fused into a single “tubelet” before the first ViT block. This halves the number of vision tokens flowing through the ViT and the LLM, cutting both ViT prefill cost and LLM-side prefill, attention compute, and KV-cache footprint. EVS (Efficient Video Sampling)[4] is a runtime-only feature that drops video tokens after the ViT blocks and the vision adapter, immediately before they reach the LLM. For each spatial position $(h, w)$ it computes the cosine dissimilarity between consecutive tubelets and keeps the globally most-dissimilar tokens up to a budget set by the pruning rate $q$; the entire first tubelet is pinned to maximum dissimilarity so it is always retained as an anchor. The two mechanisms compose multiplicatively: Conv3D halves the number of tokens in the temporal dimension, EVS prunes the remaining tokens in the spatial dimension.
 
 Table 12 compares the four combinations of Conv3D and EVS for both BF16 and NVFP4 checkpoints, with EVS fixed at $q=0.5$. Each accuracy column reports per-benchmark scores at 128 and 256 sampled frames, with reasoning off. Accuracy is averaged across three runs with identical settings. TTFT is averaged across five concurrency-1 `aiperf` runs against a synthetic 512-frame, $512 \times 512$ video at 30 fps.
 

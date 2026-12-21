@@ -14,19 +14,19 @@ Bytedance Seed
 
 # 1 Introduction
 
-Large Language Models (LLMs) now play a central role in modern digital infrastructure. Usage has grown dramatically across both professional and personal contexts \[23\]. The Seed team has developed a comprehensive model family that includes general-purpose LLMs, multimodal models, open-source releases, code-specialized models, diffusion-based language modeling, formal theorem proving, and generative media systems: Seed1.6/1.8, Seed1.5-VL, Seed-OSS, Seed-Coder, Seed Diffusion, Seed-Prover, and Seedream/Seedance \[88, 89, 90, 95, 96, 91, 87, 92, 93, 97, 94, 49\]. These models currently power a large-scale product ecosystem serving hundreds of millions of daily active users across applications. Meanwhile, the field is moving toward an **agentic** paradigm where LLMs tackle scientific research, complex software development, autonomous documentation learning, and multi-step real-world workflows. This shift motivates **Seed2.0 Series (Pro / Lite / Mini)**, which is designed to deliver optimal user experience in large-scale production environments.
+Large Language Models (LLMs) now play a central role in modern digital infrastructure. Usage has grown dramatically across both professional and personal contexts [23]. The Seed team has developed a comprehensive model family that includes general-purpose LLMs, multimodal models, open-source releases, code-specialized models, diffusion-based language modeling, formal theorem proving, and generative media systems: Seed1.6/1.8, Seed1.5-VL, Seed-OSS, Seed-Coder, Seed Diffusion, Seed-Prover, and Seedream/Seedance [88, 89, 90, 95, 96, 91, 87, 92, 93, 97, 94, 49]. These models currently power a large-scale product ecosystem serving hundreds of millions of daily active users across applications. Meanwhile, the field is moving toward an **agentic** paradigm where LLMs tackle scientific research, complex software development, autonomous documentation learning, and multi-step real-world workflows. This shift motivates **Seed2.0 Series (Pro / Lite / Mini)**, which is designed to deliver optimal user experience in large-scale production environments.
 
 Seed2.0 prioritizes **user experience under large-scale online deployment**. Interactive quality is most directly shaped by four factors: the prevalence of visual and multimodal queries, the impact of inference latency on user satisfaction, the need for reliable complex instruction execution, and the demand for seamless coding assistance. Our design reflects these priorities:
 
-- **Robust Visual and Multimodal Understanding.** A substantial fraction of real user queries involve images—screenshots, charts, scanned documents, and mixed-media content. Seed2.0 strengthens visual reasoning with reduced hallucination \[131, 38, 51\] and improves structured extraction from documents and figures \[75, 111\].
+- **Robust Visual and Multimodal Understanding.** A substantial fraction of real user queries involve images—screenshots, charts, scanned documents, and mixed-media content. Seed2.0 strengthens visual reasoning with reduced hallucination [131, 38, 51] and improves structured extraction from documents and figures [75, 111].
 
 - **Fast and Flexible Inference.** Inference latency directly impacts user experience. Seed2.0 offers three model sizes (Pro / Lite / Mini), allowing developers to choose the appropriate balance between performance and speed for their specific use case.
 
-- **Reliable Complex Instruction Execution.** In production, we observe that users frequently issue complex, multi-step instructions that require precise execution—tasks where success depends not on factual recall but on structured reasoning and constraint satisfaction. Recent benchmarks such as $DeR^2$ \[14\] and CL-bench \[13\] capture exactly this demand. Seed2.0 treats it as a first-class requirement.
+- **Reliable Complex Instruction Execution.** In production, we observe that users frequently issue complex, multi-step instructions that require precise execution—tasks where success depends not on factual recall but on structured reasoning and constraint satisfaction. Recent benchmarks such as $DeR^2$ [14] and CL-bench [13] capture exactly this demand. Seed2.0 treats it as a first-class requirement.
 
-Seed2.0 also pursues a broader goal: handling tasks with real-world complexity. The Seed team has focused on raising the intelligence ceiling, moving from Olympiad-style problems toward research-level reasoning tasks. Seed2.0 tackles **Erdos problems** and performs **Scientific Coding**, pushing the boundaries of machine intelligence \[30, 81, 85, 33\].
+Seed2.0 also pursues a broader goal: handling tasks with real-world complexity. The Seed team has focused on raising the intelligence ceiling, moving from Olympiad-style problems toward research-level reasoning tasks. Seed2.0 tackles **Erdos problems** and performs **Scientific Coding**, pushing the boundaries of machine intelligence [30, 81, 85, 33].
 
-Current agent systems, however, show an interesting asymmetry: they solve competition-level problems yet often fail to reliably complete practical tasks end-to-end—like building a well-designed application in one pass \[35\]. Two factors explain this gap. First, real-world tasks span long horizons and multiple stages, but existing LLM agents struggle to autonomously construct effective workflows and accumulate experience over extended timescales \[53, 31, 70\]. Second, real-world knowledge is highly domain-specific and long-tailed; models strong in math and code often provide little value in specialized professional contexts. Seed2.0 addresses this through systematic ingestion of long-tail domain knowledge \[142, 54\].
+Current agent systems, however, show an interesting asymmetry: they solve competition-level problems yet often fail to reliably complete practical tasks end-to-end—like building a well-designed application in one pass [35]. Two factors explain this gap. First, real-world tasks span long horizons and multiple stages, but existing LLM agents struggle to autonomously construct effective workflows and accumulate experience over extended timescales [53, 31, 70]. Second, real-world knowledge is highly domain-specific and long-tailed; models strong in math and code often provide little value in specialized professional contexts. Seed2.0 addresses this through systematic ingestion of long-tail domain knowledge [142, 54].
 
 This report presents our initial progress toward real-world complexity. To systematically track and guide this effort, we establish an evaluation framework spanning four dimensions: **Science Discovery**, **Vibe Coding**, **Context Learning**, and **Real-World Tasks**—each targeting a core aspect of complex, long-horizon agent performance. This framework serves both as a benchmark suite and an iterative development guide.
 
@@ -42,17 +42,17 @@ MaaS usage patterns in mainland China concentrate heavily on enterprise-facing d
 
 ![](images/02dfce22f3c8bcbf5e92230eac42a444d887e6939553036a341d2b93a992a04a.webp)
 
-Figure 1: MaaS usage distribution in mainland China. Left: Industry traffic distribution showing strong dominance of the Internet sector. Right: Business Customer Usage Scenario Distribution. This data statistics is named “Doubao Collaboration Incentive Program” , which sourced from the authorization of customers who have signed the Data Authorization Agreement.
+Figure 1: MaaS usage distribution in mainland China. Left: Industry traffic distribution showing strong dominance of the Internet sector. Right: Business Customer Usage Scenario Distribution. This data statistics is named “Doubao Collaboration Incentive Program”, which sourced from the authorization of customers who have signed the Data Authorization Agreement.
 
 At the industry level, the Internet sector dominates overwhelmingly, accounting for the vast majority of traffic. Consumer electronics, finance, new retail, and business services follow at a considerable distance. Traditional verticals like manufacturing, automotive, and communication each represent less than 1% of total usage, perhaps due to the capability shortcomings of the previous Seed model series. The leading industries share key characteristics: higher information density, faster product iteration cycles, and tighter integration between models and production systems. Seed2.0 operates primarily within large-scale digital infrastructures where models participate directly in core business workflows, not as peripheral productivity tools.
 
-At the scenario level, we analyze data from the Doubao Collaboration Incentive Program[^1] [^2], an open program that encourages partners and developers to grant authorization for the use of authentic model usage data (Figure 1, right). Unstructured information processing and analysis dominates, representing the largest single share. Education, content creation, and search and recommendation follow as the next tier. Together, these top scenarios account for most deployment cases. Specialized applications—social companion, professional consulting, customer service and sales, quality inspection, coding, and structured information processing—each occupy substantially smaller shares. This pattern reflects how enterprises currently adopt AI: they start with scenarios requiring models to process heterogeneous data at scale, synthesize cross-domain knowledge, and generate actionable insights. More specialized use cases remain in earlier deployment stages.
+At the scenario level, we analyze data from the Doubao Collaboration Incentive Program^[1]^[2], an open program that encourages partners and developers to grant authorization for the use of authentic model usage data (Figure 1, right). Unstructured information processing and analysis dominates, representing the largest single share. Education, content creation, and search and recommendation follow as the next tier. Together, these top scenarios account for most deployment cases. Specialized applications—social companion, professional consulting, customer service and sales, quality inspection, coding, and structured information processing—each occupy substantially smaller shares. This pattern reflects how enterprises currently adopt AI: they start with scenarios requiring models to process heterogeneous data at scale, synthesize cross-domain knowledge, and generate actionable insights. More specialized use cases remain in earlier deployment stages.
 
 The dominant scenarios impose specific technical demands: models must handle long contexts, integrate heterogeneous knowledge sources, execute multi-step instructions, and produce structured, high-fidelity outputs for downstream systems. In unstructured information processing—the largest category—enterprises use Seed Models to analyze user feedback, extract insights from multi-source documents, and generate structured reports for decision-making. Education applications power intelligent tutoring systems and personalized learning content. Content creation leverages multimodal capabilities for automated writing, video script generation, and multimedia synthesis. Search and recommendation systems integrate Seed Models for improved semantic understanding and ranking accuracy.
 
 Seed Model functions as a workflow-oriented MaaS foundation rather than a lightweight conversational model, emphasizing multimodal understanding, long-context reasoning, structured generation, and tool-augmented execution for reliable end-to-end enterprise task completion.
 
-Globally, this approach aligns with recent enterprise AI reports from OpenAI, Anthropic, and Google Cloud, which identify software engineering, research, analytics, customer support, and knowledge work as the fastest-growing enterprise AI categories \[74, 29, 50\].
+Globally, this approach aligns with recent enterprise AI reports from OpenAI, Anthropic, and Google Cloud, which identify software engineering, research, analytics, customer support, and knowledge work as the fastest-growing enterprise AI categories [74, 29, 50].
 
 ## 2.2 Query Distribution in Agentic Coding
 
@@ -82,15 +82,15 @@ The Seed2.0 Series offer tiered options to match different workload requirements
 
 This section evaluates Seed2.0’s fundamental capabilities, including reasoning, complex instruction following, and broad knowledge understanding. We compare our results with representative frontier models, including GPT-5.2 High, Claude-Sonnet-4.5, Claude-Opus-4.5, Gemini-3-Pro High, and Gemini-3-Flash High.
 
-Specifically, we evaluate Seed2.0 on AIME 2025 and HMMT 2025 \[30\], BeyondAIME \[33\], IMOAnswerBench (no tool) \[64\], AetherCode \[115\], LiveCodeBench(v6) \[57\], Codeforces Elo Rating \[137, 6\] on the problem set from June to December 2025, GPQA Diamond \[85\], PhyBench \[82\], BABE \[5\], KORBench \[66\], ARC-AGI-1/2 \[15\], Inverse IFEval \[135\], MARS-Bench \[125\], MultiChallenge \[42\], COLLIE \[128\], MMLU-Pro \[113\], SuperGPQA \[45\], and LPFQA \[142\], along with a set of internal benchmarks designed to reflect high-value real-world tasks. For Graphwalks, we use our in-house tokenization pipeline during evaluation, which leads to a mismatch in how tokens are counted compared with the official OpenAI Graphwalks tokenization and scoring setup.
+Specifically, we evaluate Seed2.0 on AIME 2025 and HMMT 2025 [30], BeyondAIME [33], IMOAnswerBench (no tool) [64], AetherCode [115], LiveCodeBench(v6) [57], Codeforces Elo Rating [137, 6] on the problem set from June to December 2025, GPQA Diamond [85], PhyBench [82], BABE [5], KORBench [66], ARC-AGI-1/2 [15], Inverse IFEval [135], MARS-Bench [125], MultiChallenge [42], COLLIE [128], MMLU-Pro [113], SuperGPQA [45], and LPFQA [142], along with a set of internal benchmarks designed to reflect high-value real-world tasks. For Graphwalks, we use our in-house tokenization pipeline during evaluation, which leads to a mismatch in how tokens are counted compared with the official OpenAI Graphwalks tokenization and scoring setup.
 
 ### 3.1.1 Long-tail Professional Knowledge Benchmarks
 
-While benchmarks such as SimpleQA or HLE are valuable probes of factual recall and difficult trivia, they often emphasize rare or idiosyncratic facts that are only occasionally useful in real-world workflows. Inspired by the design philosophy of SuperGPQA \[45\], we place stronger emphasis on **professionally relevant long-tail knowledge** that arises in practical work settings. To this end, we design two new benchmarks, **LPFQA** and **Encyclo-K**, to directly measure a model’s ability to function as a high-end search engine over long-tail professional knowledge.
+While benchmarks such as SimpleQA or HLE are valuable probes of factual recall and difficult trivia, they often emphasize rare or idiosyncratic facts that are only occasionally useful in real-world workflows. Inspired by the design philosophy of SuperGPQA [45], we place stronger emphasis on **professionally relevant long-tail knowledge** that arises in practical work settings. To this end, we design two new benchmarks, **LPFQA** and **Encyclo-K**, to directly measure a model’s ability to function as a high-end search engine over long-tail professional knowledge.
 
-**LPFQA.** LPFQA (Long-tail Professional Forum-based Question Answering) \[142\] is constructed from long-tail questions collected from professional forums and expert communities. It evaluates whether a model can correctly answer *realistic, domain-specific questions* encountered in daily work, covering fields such as programming, finance, engineering, medicine, and applied science. LPFQA therefore measures the model’s reliability in retrieving and synthesizing long-tail professional knowledge.
+**LPFQA.** LPFQA (Long-tail Professional Forum-based Question Answering) [142] is constructed from long-tail questions collected from professional forums and expert communities. It evaluates whether a model can correctly answer *realistic, domain-specific questions* encountered in daily work, covering fields such as programming, finance, engineering, medicine, and applied science. LPFQA therefore measures the model’s reliability in retrieving and synthesizing long-tail professional knowledge.
 
-**Encyclo-K.** Encyclo-K \[20\] evaluates genuine mastery of book-level professional knowledge. It extracts atomic knowledge statements from books and dynamically composes them into evaluation instances, enabling flexible construction of test sets. This design supports both zero-shot and **few-shot in-context learning (ICL)** evaluation, allowing us to probe knowledge acquisition in pre-training and post-training stages. Compared with static QA datasets, Encyclo-K provides a scalable and compositional way to assess whether models internalize structured knowledge from long-form sources.
+**Encyclo-K.** Encyclo-K [20] evaluates genuine mastery of book-level professional knowledge. It extracts atomic knowledge statements from books and dynamically composes them into evaluation instances, enabling flexible construction of test sets. This design supports both zero-shot and **few-shot in-context learning (ICL)** evaluation, allowing us to probe knowledge acquisition in pre-training and post-training stages. Compared with static QA datasets, Encyclo-K provides a scalable and compositional way to assess whether models internalize structured knowledge from long-form sources.
 
 **HLE-Verified.** HLE-Verified (Humanity’s Last Exam—Verified) is a curated subset of Humanity’s Last Exam created in response to researchers reporting inaccurate, blurry, or underspecified questions in the original benchmark. We hire domain experts to review and select only questions that are clear, unambiguous, and confidently verifiable, thereby providing a more reliable evaluation of a model’s true performance on challenging expert-level problems.
 
@@ -98,37 +98,37 @@ While benchmarks such as SimpleQA or HLE are valuable probes of factual recall a
 
 To comprehensively evaluate the vision capabilities of Seed2.0, we conduct extensive evaluations across 50 public image benchmarks and 24 public video benchmarks. For image understanding, the selected benchmarks cover nine distinct categories: **Math, STEM, Visual Puzzles, Perception & Recognition, General VQA, Pointing & Counting, 2D & 3D Spatial Understanding, Document & Chart Understanding** and **LongContext Understanding**. The following benchmarks are used for evaluating the image understanding capability of Seed2.0:
 
-- **MultiModal Math:** Mathematical reasoning within a visual context constitutes a core challenge for modern multimodal models, requiring rigorous logic and symbol grounding. To evaluate this capability, we employ a suite of benchmarks including MathVista (testmini) \[63\], MathVision \[112\], DynaMath \[143\], MathKangaroo \[30\], and MathCanvas \[99\]. Regarding specific metrics, for DynaMath, we report the `worst-case accuracy`, requiring the model to correctly answer all 10 variants of a problem to score. For MathKangaroo, performance is measured by the average accuracy across all bimonthly competitions in 2025, while `complete accuracy` is utilized for MathCanvas.
+- **MultiModal Math:** Mathematical reasoning within a visual context constitutes a core challenge for modern multimodal models, requiring rigorous logic and symbol grounding. To evaluate this capability, we employ a suite of benchmarks including MathVista (testmini) [63], MathVision [112], DynaMath [143], MathKangaroo [30], and MathCanvas [99]. Regarding specific metrics, for DynaMath, we report the `worst-case accuracy`, requiring the model to correctly answer all 10 variants of a problem to score. For MathKangaroo, performance is measured by the average accuracy across all bimonthly competitions in 2025, while `complete accuracy` is utilized for MathCanvas.
 
-- **MultiModal STEM:** Mastery of domain-specific knowledge in science and engineering is essential for expert-level assistance. We assess this competence using MMMU \[131\], MMMU-Pro \[132\], EMMA \[52\], SFE \[140\], HiPhO \[130\], XLRS-Bench \[118\], and PhyX \[98\]. In terms of evaluation settings, for MMMU-Pro, we aggregate scores across the Standard (10 options) and Vision subsets. For HiPhO, the reported metric is the average normalized score from 13 Physics Olympiad competitions. For XLRS-Bench, we calculate the `macro average accuracy` on the lite subset. For PhyX, we report the accuracy over the testmini openended subset.
+- **MultiModal STEM:** Mastery of domain-specific knowledge in science and engineering is essential for expert-level assistance. We assess this competence using MMMU [131], MMMU-Pro [132], EMMA [52], SFE [140], HiPhO [130], XLRS-Bench [118], and PhyX [98]. In terms of evaluation settings, for MMMU-Pro, we aggregate scores across the Standard (10 options) and Vision subsets. For HiPhO, the reported metric is the average normalized score from 13 Physics Olympiad competitions. For XLRS-Bench, we calculate the `macro average accuracy` on the lite subset. For PhyX, we report the accuracy over the testmini openended subset.
 
-- **Visual Puzzles:** Abstract reasoning and pattern recognition capabilities are tested through puzzle-solving tasks, which serve as a proxy for general intelligence. Our evaluation includes LogicVista \[122\], VPCT \[32\], ZEROBench \[86\], ArcAGI (Image) \[15\], and VisuLogic \[123\]. Specifically, for ZEROBench, we assess accuracy on both main questions and sub-questions. In the case of ArcAGI, models are provided with both text matrices and rendered images. We notice that the additional visual input significantly improves the performance of Seed2.0 on ArcAGI.
+- **Visual Puzzles:** Abstract reasoning and pattern recognition capabilities are tested through puzzle-solving tasks, which serve as a proxy for general intelligence. Our evaluation includes LogicVista [122], VPCT [32], ZEROBench [86], ArcAGI (Image) [15], and VisuLogic [123]. Specifically, for ZEROBench, we assess accuracy on both main questions and sub-questions. In the case of ArcAGI, models are provided with both text matrices and rendered images. We notice that the additional visual input significantly improves the performance of Seed2.0 on ArcAGI.
 
-- **Perception & Cognition:** Ensuring reliability involves minimizing hallucinations and mitigating biases in visual interpretation. We investigate these fundamental perceptual traits using VLMsAreBiased \[110\], VLMsAreBlind \[83\], VisFactor \[55\], RealWorldQA \[84\], and BabyVision \[36\]. For VisFactor, we report the `macro average accuracy` over all constituent tasks.
+- **Perception & Cognition:** Ensuring reliability involves minimizing hallucinations and mitigating biases in visual interpretation. We investigate these fundamental perceptual traits using VLMsAreBiased [110], VLMsAreBlind [83], VisFactor [55], RealWorldQA [84], and BabyVision [36]. For VisFactor, we report the `macro average accuracy` over all constituent tasks.
 
-- **General VQA:** The model’s versatility in handling open-ended queries and following instructions is reflected in General Visual Question Answering. This broad capability is gauged via SimpleVQA \[38\], HallusionBench \[51\], MME-CC \[136\], MMStar \[34\], MUIRBench \[114\], MTVQA \[100\], VibeEval \[78\], and ViVerBench \[134\]. Distinctively, for MTVQA, we deploy an LLM-judge (Deepseek-V3-0324) rather than rule-based matching to evaluate predictions. For VibeEval, raw scores on the 1–5 scale are normalized to a 0–100 range for reporting.
+- **General VQA:** The model’s versatility in handling open-ended queries and following instructions is reflected in General Visual Question Answering. This broad capability is gauged via SimpleVQA [38], HallusionBench [51], MME-CC [136], MMStar [34], MUIRBench [114], MTVQA [100], VibeEval [78], and ViVerBench [134]. Distinctively, for MTVQA, we deploy an LLM-judge (Deepseek-V3-0324) rather than rule-based matching to evaluate predictions. For VibeEval, raw scores on the 1–5 scale are normalized to a 0–100 range for reporting.
 
-- **Point & Counting:** Fine-grained visual grounding and precise object enumeration are critical for tasks requiring high spatial fidelity. We measure these skills using CountBench \[79\], FSC-147 \[28\], and PointBench \[37\]. With respect to evaluation metrics, we report the `Mean Absolute Error (MAE)` for FSC-147.
+- **Point & Counting:** Fine-grained visual grounding and precise object enumeration are critical for tasks requiring high spatial fidelity. We measure these skills using CountBench [79], FSC-147 [28], and PointBench [37]. With respect to evaluation metrics, we report the `Mean Absolute Error (MAE)` for FSC-147.
 
-- **2D & 3D Spatial Understanding:** Comprehending geometric relationships and depth is vital for embodied agents and 3D-aware applications. We utilize a comprehensive set of benchmarks including BLINK \[47\], MMSIBench \[126\], TreeBench \[117\], RefSpatialBench \[139\], DA-2K \[124\], All-Angles \[129\], and ERQA \[101\]. To ensure a robust assessment of spatial consistency in MMSIBench, we apply the `circular evaluation` strategy \[60\].
+- **2D & 3D Spatial Understanding:** Comprehending geometric relationships and depth is vital for embodied agents and 3D-aware applications. We utilize a comprehensive set of benchmarks including BLINK [47], MMSIBench [126], TreeBench [117], RefSpatialBench [139], DA-2K [124], All-Angles [129], and ERQA [101]. To ensure a robust assessment of spatial consistency in MMSIBench, we apply the `circular evaluation` strategy [60].
 
-- **Document & Chart Understanding:** The ability to extract information from dense texts and interpret complex infographics is key for professional workflows. This domain is covered by ChartQAPro \[68\], OCRBenchv2 \[48\], OmniDocBench \[75\], and CharXiv \[111\]. For scoring specifics, OCRBenchv2 results represent the average of overall English and Chinese scores. We use `Normalized Edit Distance (NED)` for OmniDocBench 1.5, and for CharXiv, we average accuracy across both descriptive questions (DQ) and reasoning questions (RQ).
+- **Document & Chart Understanding:** The ability to extract information from dense texts and interpret complex infographics is key for professional workflows. This domain is covered by ChartQAPro [68], OCRBenchv2 [48], OmniDocBench [75], and CharXiv [111]. For scoring specifics, OCRBenchv2 results represent the average of overall English and Chinese scores. We use `Normalized Edit Distance (NED)` for OmniDocBench 1.5, and for CharXiv, we average accuracy across both descriptive questions (DQ) and reasoning questions (RQ).
 
-- **LongContext Understanding:** Processing extensive visual inputs, such as multi-page documents or long-form videos, tests the model’s memory and temporal reasoning. To benchmark this capacity, we select DUDE \[104\], MMLongBench \[116\], LongDocURL \[40\], and MMLongBench-Doc \[67\].
+- **LongContext Understanding:** Processing extensive visual inputs, such as multi-page documents or long-form videos, tests the model’s memory and temporal reasoning. To benchmark this capacity, we select DUDE [104], MMLongBench [116], LongDocURL [40], and MMLongBench-Doc [67].
 
 For video understanding, we conducted a extensive evaluation across six dimensions: **video knowledge**, **video reasoning**, fundamental **video perception and motion understanding**, **long-video understanding**, **multi-video understanding**, and **streaming video understanding**, covering a total of 24 open benchmarks.
 
-- **Video Knowledge:** We mainly adopt VideoMMMU \[106\], MMVU \[21\], and VideoSimpleQA \[108\] to evaluate the model’s video knowledge capability. These benchmarks evaluate not only the model’s mastery of world knowledge expressed in videos, but also its ability to acquire and internalize knowledge from video content.
+- **Video Knowledge:** We mainly adopt VideoMMMU [106], MMVU [21], and VideoSimpleQA [108] to evaluate the model’s video knowledge capability. These benchmarks evaluate not only the model’s mastery of world knowledge expressed in videos, but also its ability to acquire and internalize knowledge from video content.
 
-- **Video Reasoning:** Multi-hop reasoning and video state tracking are core competencies for video reasoning. To this end, we conduct an in-depth evaluation using VideoReasonBench \[107\], Morse-500 \[22\], VideoHolmes \[27\], and Minerva \[71\]. Given that Morse-500 places a stronger emphasis on reasoning over physical dynamics, we increase the input frame rate to 5 FPS for this benchmark (the same setting is applied to all compared models).
+- **Video Reasoning:** Multi-hop reasoning and video state tracking are core competencies for video reasoning. To this end, we conduct an in-depth evaluation using VideoReasonBench [107], Morse-500 [22], VideoHolmes [27], and Minerva [71]. Given that Morse-500 places a stronger emphasis on reasoning over physical dynamics, we increase the input frame rate to 5 FPS for this benchmark (the same setting is applied to all compared models).
 
-- **Motion & Perception:** Foundational video perception, particularly motion perception, is central to video understanding. We therefore evaluate this capability using TVBench \[103\], ContPhy \[19\], TempCompass \[25\], EgoTempo \[46\], TOMATO \[24\], and MotionBench \[72\]. Given the prevalence of fast motion and rapid temporal state changes in these benchmarks, we increase the input frame rate to 2 FPS across all evaluations (the same setting is applied to all compared models).
+- **Motion & Perception:** Foundational video perception, particularly motion perception, is central to video understanding. We therefore evaluate this capability using TVBench [103], ContPhy [19], TempCompass [25], EgoTempo [46], TOMATO [24], and MotionBench [72]. Given the prevalence of fast motion and rapid temporal state changes in these benchmarks, we increase the input frame rate to 2 FPS across all evaluations (the same setting is applied to all compared models).
 
-- **Long-Video Understanding:** Long videos remain a major challenge in video understanding and a stringent test of a model’s multimodal long-context reasoning. To accurately assess performance under long-video settings, we evaluate on VideoMME \[105\], CGBench \[17\], LongVideoBench \[62\], VideoEval-Pro \[26\], and LVBench \[65\], which include many hour-scale videos.
+- **Long-Video Understanding:** Long videos remain a major challenge in video understanding and a stringent test of a model’s multimodal long-context reasoning. To accurately assess performance under long-video settings, we evaluate on VideoMME [105], CGBench [17], LongVideoBench [62], VideoEval-Pro [26], and LVBench [65], which include many hour-scale videos.
 
-- **Multi-Video Understanding:** Multi-video understanding introduces new challenges for cross-context reasoning and is prevalent in real-world applications. Accordingly, we use CrossVid \[39\] as the primary benchmark to evaluate the model’s performance on cross-video reasoning.
+- **Multi-Video Understanding:** Multi-video understanding introduces new challenges for cross-context reasoning and is prevalent in real-world applications. Accordingly, we use CrossVid [39] as the primary benchmark to evaluate the model’s performance on cross-video reasoning.
 
-- **Streaming:** To assess real-time perception and interaction capabilities, we employ a comprehensive benchmark suite. OVBench \[76\] and OVOBench \[77\] are utilized to evaluate online reasoning and temporal awareness; LiveSports3K \[61\] emphasizes fine-grained sports event perception; ODVBench \[73\] tests generalization in autonomous driving scenarios; and ViSpeak \[109\] focuses on real-time visual referring capabilities.
+- **Streaming:** To assess real-time perception and interaction capabilities, we employ a comprehensive benchmark suite. OVBench [76] and OVOBench [77] are utilized to evaluate online reasoning and temporal awareness; LiveSports3K [61] emphasizes fine-grained sports event perception; ODVBench [73] tests generalization in autonomous driving scenarios; and ViSpeak [109] focuses on real-time visual referring capabilities.
 
 ## 3.3 Fundamental Agentic Capacity
 
@@ -138,7 +138,7 @@ For better agentic evaluation, we conduct systematic refactoring of test scripts
 
 We also implement quality-based filtering to remove problematic test cases. This exclusion criterion targets several categories: multi-container Docker Compose scenarios that introduced unnecessary complexity; test cases where reference solutions fail to pass their own validation; cases exhibiting non-deterministic behavior across runs; tasks causing abnormal disk consumption; network-dependent problems with inconsistent outcomes; and scenarios requiring extended downloads or complex validation procedures that undermine reproducibility.
 
-Specifically, we evaluate Seed2.0 across five representative dimensions: **Coding Agents**, **Search Agents**, **Tool Use**, **GUI Agents**, and **Deep Research**. These benchmarks cover repository-level software engineering (e.g., Terminal-Bench \[69\], SWE-Lancer \[9\], SWE-Bench \[58\], Multi-SWE-Bench \[133\], SWE-Bench Pro \[41\], SWE Multilingual \[127\], Scicode \[2\], SWE-Evo \[12\], Aider Polyglot, ArtifactsBench \[4\], CodeSimpleQA \[18\] and SpreadsheetBench Verified \[3\]), and Trae In-House Bench covering frontend and backend production scenarios), broad and deep information seeking (e.g. BrowseComp \[120, 138\], HLE \[81\], WideSearch \[121\], FinSearchComp \[54\] and seal-0\[10\]), tool invocation and orchestration (e.g., $\tau^2$-Bench\[31\], BFCL-v4 \[80\], MCP-Mark \[11\], VitaBench \[53\]), agentic visual tasks(e.g. Minedojo-Verified \[1\], HLE-VL and MM-BrowseComp \[7\] ) and long-horizon research reasoning and synthesis (e.g., DeepConsult \[59\], Deep Research \[44\] and ResearchRubrics \[8\]). Unless explicitly stated, evaluations are conducted *without external tools* and follow each benchmark’s official protocol. For Terminal-Bench 2.0, we exclude three cases (`extract-moves-from-video`, `mailman`, and `install-windows-3.11`) due to network access restrictions and security considerations in our evaluation environment. The remaining tasks are adapted to our internal agent framework while preserving the original evaluation criteria.
+Specifically, we evaluate Seed2.0 across five representative dimensions: **Coding Agents**, **Search Agents**, **Tool Use**, **GUI Agents**, and **Deep Research**. These benchmarks cover repository-level software engineering (e.g., Terminal-Bench [69], SWE-Lancer [9], SWE-Bench [58], Multi-SWE-Bench [133], SWE-Bench Pro [41], SWE Multilingual [127], Scicode [2], SWE-Evo [12], Aider Polyglot, ArtifactsBench [4], CodeSimpleQA [18] and SpreadsheetBench Verified [3], and Trae In-House Bench covering frontend and backend production scenarios), broad and deep information seeking (e.g. BrowseComp [120, 138], HLE [81], WideSearch [121], FinSearchComp [54] and seal-0 [10]), tool invocation and orchestration (e.g., $\tau^2$-Bench [31], BFCL-v4 [80], MCP-Mark [11], VitaBench [53]), agentic visual tasks (e.g. Minedojo-Verified [1], HLE-VL and MM-BrowseComp [7]) and long-horizon research reasoning and synthesis (e.g., DeepConsult [59], Deep Research [44] and ResearchRubrics [8]). Unless explicitly stated, evaluations are conducted *without external tools* and follow each benchmark’s official protocol. For Terminal-Bench 2.0, we exclude three cases (`extract-moves-from-video`, `mailman`, and `install-windows-3.11`) due to network access restrictions and security considerations in our evaluation environment. The remaining tasks are adapted to our internal agent framework while preserving the original evaluation criteria.
 
 ## 3.4 Advanced Economically & Scientifically Valuable Tasks
 
@@ -146,11 +146,11 @@ As highlighted in the Introduction, the arrival of the **Agent era** fundamental
 
 Specifically, we organize our advanced evaluations into four dimensions: **Scientific Discovery**, **Vibe Coding**, **Context Learning**, and **Real-World Tasks**. Each dimension is anchored by Seed-designed benchmarks targeting concrete failure modes observed in practice.
 
-**Scientific Discovery.** We introduce **Ainstain Bench** \[44\] and **BABE** \[141\] to evaluate research-oriented capability. Ainstain Bench emphasizes **scientific coding**, measuring whether models can implement and manipulate computational procedures used in scientific workflows. BABE focuses on reasoning over **interleaved textual and visual scientific information** in the biological domain, assessing whether models can perform research-style inference grounded in multimodal evidence \[44, 59\].
+**Scientific Discovery.** We introduce **Ainstain Bench** [44] and **BABE** [141] to evaluate research-oriented capability. Ainstain Bench emphasizes **scientific coding**, measuring whether models can implement and manipulate computational procedures used in scientific workflows. BABE focuses on reasoning over **interleaved textual and visual scientific information** in the biological domain, assessing whether models can perform research-style inference grounded in multimodal evidence [44, 59].
 
-**Vibe Coding.** We build **NL2Repo-Bench** to measure whether a model can complete an entire software repository from a natural-language specification in a single end-to-end process. This benchmark targets **long-horizon repository construction**, cross-file consistency, and dependency management, reflecting the emerging demand for extreme “vibe coding’’ scenarios \[57, 137, 115\].
+**Vibe Coding.** We build **NL2Repo-Bench** to measure whether a model can complete an entire software repository from a natural-language specification in a single end-to-end process. This benchmark targets **long-horizon repository construction**, cross-file consistency, and dependency management, reflecting the emerging demand for extreme “vibe coding” scenarios [57, 137, 115].
 
-**Economically Valuable Fields.** Beyond fundamental capabilities such as reasoning and knowledge, we prioritize high-value real-world applications to ensure that Seed2.0’s development aligns with practical economic utility. To this end, we have developed a suite of **specialized in-house benchmarks** \[90\] including:
+**Economically Valuable Fields.** Beyond fundamental capabilities such as reasoning and knowledge, we prioritize high-value real-world applications to ensure that Seed2.0’s development aligns with practical economic utility. To this end, we have developed a suite of **specialized in-house benchmarks** [90] including:
 
 - **Education:** Evaluates performance in teaching-oriented scenarios, including problem solving, grading, explanation, and question generation, covering core subjects across K–12 levels.
 
@@ -165,13 +165,13 @@ Specifically, we organize our advanced evaluations into four dimensions: **Scien
 
 Table 2: Evaluation on 2025 Olympiad-level Mathematical Competitions. The Gold Medal thresholds are $\ge 35$ for IMO 2025 and $\ge 87$ for CMO 2025.
 
-**Context Learning.** In enterprise and developer-facing settings, users require strict execution based on supplied context, such as long manuals or internal documents. Beyond existing evaluations like CL-Bench \[13\] and KOR-Bench \[66\], we incorporate **DeR$^2$**, which evaluates whether models can extract and utilize useful information from **noisy long-form technical documents** to perform reasoning and problem solving \[14\]. Furthermore, we introduce two **in-house scenarios** \[90\] to reflect agentic workloads:
+**Context Learning.** In enterprise and developer-facing settings, users require strict execution based on supplied context, such as long manuals or internal documents. Beyond existing evaluations like CL-Bench [13] and KOR-Bench [66], we incorporate **DeR$^2$**, which evaluates whether models can extract and utilize useful information from **noisy long-form technical documents** to perform reasoning and problem solving [14]. Furthermore, we introduce two **in-house scenarios** [90] to reflect agentic workloads:
 
 - **Customer Support Q&A:** Assesses the ability to recognize user intent and synthesize answers after retrieving information from enterprise knowledge bases, specifically handling cases where recalled information is highly noisy.
 
 - **Complex Workflow:** Validates the model’s capacity to complete sophisticated, continuous tasks by synthesizing complex information and instructions provided within the context.
 
-**Real-World Tasks.** We construct fine-grained internal evaluations for end-to-end task fulfillment. In particular, we curate **GDPVal-Verified**, a reliable subset of GDPVal with rubric-based automatic evaluation, and build the comparable **XpertBench** \[90\]. In addition, we introduce **WorldTravel** \[119\] to measure the model’s ability to decompose goals and produce executable multi-step plans in real-world scenarios.
+**Real-World Tasks.** We construct fine-grained internal evaluations for end-to-end task fulfillment. In particular, we curate **GDPVal-Verified**, a reliable subset of GDPVal with rubric-based automatic evaluation, and build the comparable **XpertBench** [90]. In addition, we introduce **WorldTravel** [119] to measure the model’s ability to decompose goals and produce executable multi-step plans in real-world scenarios.
 
 Overall, this evaluation suite operationalizes the vision described in our Introduction: assessing whether LLMs can function as **agentic systems that complete real tasks**, rather than merely answering questions. By grounding evaluation in realistic workflows and long-horizon completion, we obtain a more faithful measurement of advanced economically and scientifically valuable capability.
 
@@ -276,11 +276,12 @@ Table 3: Evaluation on Fundamental Language Capacity Benchmarks (**Large** Model
 | Hallucination | FactScore | **96.1** | <u>92.0</u> | 50.4 | 62.4 |
 
 Table 4: Evaluation on Fundamental Language Capacity Benchmarks (**Efficient** Models). The highest score is marked in bold, and the second is underlined.
+
 # 4 Results
 
 ## 4.1 Fundamental Language Evaluation
 
-We evaluate Seed2.0 (Pro/Lite/Mini) on a comprehensive suite of fundamental language benchmarks spanning knowledge and science, mathematics, code and STEM reasoning, long-context understanding, multilinguality, instruction following, and hallucination robustness. Table 3 and Table 4 report the detailed results. **Overall**, Seed2.0 Pro sits comfortably within the international leading group across core language capabilities. Our optimization is shaped by large-scale product feedback: for user-facing deployments such as Doubao, we prioritize instruction-following robustness, long-tail knowledge coverage, and long-context stability; for coding-oriented products such as Trae, code reasoning and front-end generation quality take precedence. The benchmark results reflect these choices. **Knowledge and Science.** Seed2.0 Pro leads on HealthBench and remains neck-and-neck with GPT-5.2 and Gemini-3-Pro on SuperGPQA and Encyclo-K, surpassing them in several cases. These gains matter for production: real user queries often probe obscure facts and domain-specific knowledge that generic training underserves. **Mathematics, Code, and STEM Reasoning.** Seed2.0 Pro demonstrates advanced proficiency in mathematical reasoning. It exhibits highly competitive performance on popular evaluation suites (AIME, HMMT) and performs on par with SOTA models on extremely challenging benchmarks such as IMOAnswerBench and MathApex. Notably, Seed2.0 Pro achieves gold-medal level performance in Olympiad-level mathematical competitions: 2025 International Mathematical Olympiad (IMO) and 2025 China Mathematical Olympiad (CMO). Beyond natural language reasoning, Seed2.0 also excels in formal theorem proving, demonstrating superior performance on the Putnam-200 (a random subset of 200 problems from PutnamBench \[102\]) and making strides in open Erdős problems. Table 2 and Table 5 report the results. Implementation details are provided in Appendix E. In coding, it reaches a Codeforces Elo of 3020 and posts strong LiveCodeBench numbers. STEM-oriented benchmarks such as FrontierSci-research tell a similar story, with Seed2.0 Pro matching or edging out Gemini-3-Pro in multiple cases. This reflects our continued investment in deep reasoning and code-centric training. **Long Context Understanding.** Seed2.0 Pro ranks first on the Frames leaderboard. While retrieval-heavy tasks such as MRCR and Graphwalks still show some headroom compared to other leading models, these gaps have limited impact on real-world user experience—and similar weaknesses are observed across other frontier models. **Instruction Following, Multilinguality, and Hallucination.** Instruction-following capability sees clear gains over Seed1.8, which directly benefits complex user requests in deployment. Multilingual performance and hallucination robustness remain competitive, with room for further improvement in future iterations.
+We evaluate Seed2.0 (Pro/Lite/Mini) on a comprehensive suite of fundamental language benchmarks spanning knowledge and science, mathematics, code and STEM reasoning, long-context understanding, multilinguality, instruction following, and hallucination robustness. Table 3 and Table 4 report the detailed results. **Overall**, Seed2.0 Pro sits comfortably within the international leading group across core language capabilities. Our optimization is shaped by large-scale product feedback: for user-facing deployments such as Doubao, we prioritize instruction-following robustness, long-tail knowledge coverage, and long-context stability; for coding-oriented products such as Trae, code reasoning and front-end generation quality take precedence. The benchmark results reflect these choices. **Knowledge and Science.** Seed2.0 Pro leads on HealthBench and remains neck-and-neck with GPT-5.2 and Gemini-3-Pro on SuperGPQA and Encyclo-K, surpassing them in several cases. These gains matter for production: real user queries often probe obscure facts and domain-specific knowledge that generic training underserves. **Mathematics, Code, and STEM Reasoning.** Seed2.0 Pro demonstrates advanced proficiency in mathematical reasoning. It exhibits highly competitive performance on popular evaluation suites (AIME, HMMT) and performs on par with SOTA models on extremely challenging benchmarks such as IMOAnswerBench and MathApex. Notably, Seed2.0 Pro achieves gold-medal level performance in Olympiad-level mathematical competitions: 2025 International Mathematical Olympiad (IMO) and 2025 China Mathematical Olympiad (CMO). Beyond natural language reasoning, Seed2.0 also excels in formal theorem proving, demonstrating superior performance on the Putnam-200 (a random subset of 200 problems from PutnamBench [102]) and making strides in open Erdős problems. Table 2 and Table 5 report the results. Implementation details are provided in Appendix E. In coding, it reaches a Codeforces Elo of 3020 and posts strong LiveCodeBench numbers. STEM-oriented benchmarks such as FrontierSci-research tell a similar story, with Seed2.0 Pro matching or edging out Gemini-3-Pro in multiple cases. This reflects our continued investment in deep reasoning and code-centric training. **Long Context Understanding.** Seed2.0 Pro ranks first on the Frames leaderboard. While retrieval-heavy tasks such as MRCR and Graphwalks still show some headroom compared to other leading models, these gaps have limited impact on real-world user experience—and similar weaknesses are observed across other frontier models. **Instruction Following, Multilinguality, and Hallucination.** Instruction-following capability sees clear gains over Seed1.8, which directly benefits complex user requests in deployment. Multilingual performance and hallucination robustness remain competitive, with room for further improvement in future iterations.
 
 Table 5: Evaluation on Putnam-200 [102], Pass@8. Agent-based multi-turn setup with Lean, Python, and Lean search tools. The highest score is marked in **bold**, and the second is <u>underlined</u>.
 
@@ -299,7 +300,7 @@ Table 7: Complex instruction following performance on in-house Chinese benchmark
 
 **Complex Instruction Following.** We run a fine-grained analysis using an in-house benchmark (see Table 6) tailored for Chinese-language production scenarios: 912 test cases across 17 weighted dimensions reflecting practical deployment importance.
 
-As shown in Table 7, Seed2.0 Pro scores 75.26%, a +2.37% absolute gain over Seed1.8. The largest jumps come in tone control (+15.16%), phrasing adherence (+10.31%), and few-shot learning (+9.53%). In practice, this means more precise Chinese pragmatic effects—including subtle stylistic modes like tsundere-like affect and sarcastic or ironic (“yin-yang”) expression—and more reliable multi-constraint prompting. At the few-shot level, the model better infers structural and stylistic requirements implied by exemplars, including quantitative constraints such as paragraph counts or emoji quotas, and shows improved compliance with strict length limits in both Chinese and English. **Lite and Mini Variants.** Seed2.0 Lite and Seed2.0 Mini offer strong efficiency–quality trade-offs. Across a wide range of benchmarks, our small models hold their own against counterparts from OpenAI and Google. Seed2.0 Lite in particular posts strong math and reasoning numbers while maintaining solid instruction-following performance— well-suited for latency-sensitive and cost-constrained deployments.
+As shown in Table 7, Seed2.0 Pro scores 75.26%, a +2.37% absolute gain over Seed1.8. The largest jumps come in tone control (+15.16%), phrasing adherence (+10.31%), and few-shot learning (+9.53%). In practice, this means more precise Chinese pragmatic effects—including subtle stylistic modes like tsundere-like affect and sarcastic or ironic (“yin-yang”) expression—and more reliable multi-constraint prompting. At the few-shot level, the model better infers structural and stylistic requirements implied by exemplars, including quantitative constraints such as paragraph counts or emoji quotas, and shows improved compliance with strict length limits in both Chinese and English. **Lite and Mini Variants.** Seed2.0 Lite and Seed2.0 Mini offer strong efficiency–quality trade-offs. Across a wide range of benchmarks, our small models hold their own against counterparts from OpenAI and Google. Seed2.0 Lite in particular posts strong math and reasoning numbers while maintaining solid instruction-following performance—well-suited for latency-sensitive and cost-constrained deployments.
 
 ## 4.2 Vision Task Evaluation
 
@@ -360,7 +361,7 @@ Table 8: Performance of Seed2.0 on public visual-language benchmarks compared to
 | LongContext Understanding | LongDocURL | - | - | 72.0 | 74.5 | 71.3 | **75.1** | <u>74.7</u> |
 | LongContext Understanding | MMLongBench-Doc | - | - | <u>59.5</u> | 57.0 | 48.9 | 55.1 | **61.4** |
 
-We evaluate the performance of Seed2.0 (including Pro, Lite, and Mini variants) on a comprehensive suite of public visual-language benchmarks, comparing it against its predecessor Seed1.8 and several state-of-the-art models such as Gemini-3-Pro, GPT-5.2, and Claude-Opus-4.5. The evaluation covers a broad spectrum of capabilities, ranging from mathematical and STEM reasoning to visual puzzles, spatial understanding, and long-context document processing. Table 8 presents the detailed results, where Seed2.0 Pro demonstrates superior performance, achieving the highest scores across the majority of benchmarks. **Math and STEM Reasoning.** In mathematical reasoning, Seed2.0 Pro demonstrates exceptional capability, achieving state-of-the-art results on MathVision (88.8), MathKangaroo (90.5), and MathCanvas (61.9), while tying for the top score on MathVista (89.8). Notably, Seed2.0 Lite also excels, securing the top spot on DynaMath (70.5). In STEM tasks, Seed2.0 Pro leads in EMMA (72.0), XLRS-Bench (54.6), and PhyX (72.1). On the remaining benchmarks, Seed2.0 Pro also delivers transformative gains compared to Seed1.8: scores on HiPhO and MMMU-Pro improved by 15.8 and 5.0, respectively, rapidly narrowed the gap with best methods. **Visual Puzzles and Logic.** Seed2.0 Pro exhibits significant advancements in logical reasoning and visual puzzle solving. It achieves the highest scores on LogicVista (81.4) and ZeroBench (Main 12.0, Sub 47.6), demonstrating robust problem-solving abilities. On the challenging VisuLogic benchmark, Seed2.0 Pro scores 47.4, outperforming all counterparts by a notable margin. Although GPT-5.2 leads on ArcAGI-Image, Seed2.0 Pro secures a competitive second place (88.8 on ArcAGI1 and 43.3 on ArcAGI2), showing substantial improvement over Seed-1.8. **Perception and General VQA.** For perception and recognition, Seed2.0 Pro demonstrates exceptional capabilities. It achieves SOTA results on VLMsAreBiased (77.4), VLMsAreBlind (98.6), and BabyVision (60.6) . In general VQA benchmarks, Seed2.0 Pro leads in SimpleVQA (71.4), MUIRBench (81.8), and VibeEval (81.4). Seed2.0 Pro consistently outperforms Seed1.8 across all general VQA tasks, highlighting its refined visual understanding.
+We evaluate the performance of Seed2.0 (including Pro, Lite, and Mini variants) on a comprehensive suite of public visual-language benchmarks, comparing it against its predecessor Seed1.8 and several state-of-the-art models such as Gemini-3-Pro, GPT-5.2, and Claude-Opus-4.5. The evaluation covers a broad spectrum of capabilities, ranging from mathematical and STEM reasoning to visual puzzles, spatial understanding, and long-context document processing. Table 8 presents the detailed results, where Seed2.0 Pro demonstrates superior performance, achieving the highest scores across the majority of benchmarks. **Math and STEM Reasoning.** In mathematical reasoning, Seed2.0 Pro demonstrates exceptional capability, achieving state-of-the-art results on MathVision (88.8), MathKangaroo (90.5), and MathCanvas (61.9), while tying for the top score on MathVista (89.8). Notably, Seed2.0 Lite also excels, securing the top spot on DynaMath (70.5). In STEM tasks, Seed2.0 Pro leads in EMMA (72.0), XLRS-Bench (54.6), and PhyX (72.1). On the remaining benchmarks, Seed2.0 Pro also delivers transformative gains compared to Seed1.8: scores on HiPhO and MMMU-Pro improved by 15.8 and 5.0, respectively, rapidly narrowed the gap with best methods. **Visual Puzzles and Logic.** Seed2.0 Pro exhibits significant advancements in logical reasoning and visual puzzle solving. It achieves the highest scores on LogicVista (81.4) and ZeroBench (Main 12.0, Sub 47.6), demonstrating robust problem-solving abilities. On the challenging VisuLogic benchmark, Seed2.0 Pro scores 47.4, outperforming all counterparts by a notable margin. Although GPT-5.2 leads on ArcAGI-Image, Seed2.0 Pro secures a competitive second place (88.8 on ArcAGI1 and 43.3 on ArcAGI2), showing substantial improvement over Seed-1.8. **Perception and General VQA.** For perception and recognition, Seed2.0 Pro demonstrates exceptional capabilities. It achieves SOTA results on VLMsAreBiased (77.4), VLMsAreBlind (98.6), and BabyVision (60.6). In general VQA benchmarks, Seed2.0 Pro leads in SimpleVQA (71.4), MUIRBench (81.8), and VibeEval (81.4). Seed2.0 Pro consistently outperforms Seed1.8 across all general VQA tasks, highlighting its refined visual understanding.
 
 **Spatial Understanding and Counting.** Seed2.0 Pro excels in spatial understanding and fine-grained localization. It sets new state-of-the-arts on DA-2K (92.3), RefSpatialBench (72.6), and BLINK (79.5), surpassing the strong baseline of Gemini-3-Pro. In counting tasks, Seed2.0 Pro achieves best performance on FSC-147 with a mean absolute error of 11.3 (lower is better), significantly improving upon Seed1.8 and competitor models. **Document and Long-Context Understanding.** A standout feature of Seed2.0 Pro is its dominance in long-context understanding. It achieves SOTA scores on DUDE (72.4), MMLongBench (74.8), and MMLongBench-Doc (61.4). In document and chart understanding, Seed2.0 Pro also leads on ChartQAPro (71.2) and OmniDocBench 1.5, proving its efficacy in processing complex, information-dense visual inputs.
 
@@ -396,67 +397,69 @@ Table 9: Performance of Seed2.0 on public video understanding benchmarks compare
 | Streaming | ODVBench [73] | 91.4 | 63.6 | <u>56.7</u> | <u>63.5</u> | <u>65.1</u> |  |  |
 | Streaming | ViSpeak [109] | 96.0 |  |  | 79.0 | 77.5 | <u>84.0</u> | <u>78.5</u> |
 
+Table 10: Performance of Seed2.0 with video tool-use on long-form video understanding and reasoning. We compare the performance of Seed2.0 when using the VideoCut tool across different benchmarks.
+
 | **Benchmark** | **Average Duration** | **Gemini-3-Pro** | **Seed1.8** | **Seed1.8 w/ VideoCut** | **Seed2.0 Pro** | **Seed2.0 Pro w/ VideoCut** |
 |:--|:--:|:--:|:--:|:--:|:--:|:--:|
-| CGBench [17] | 1624 seconds | 65.5 | 62.4 | 65.9 | 65.0 | 66.8 |
-| LVBench [65] | 4104 seconds | - | 73.0 | 78.9 | 76.4 | 80.0 |
-| ZeroVideo | 1672 seconds | 14.3 | 6.9 | 18.8 | 14.5 | 27.9 |
+| CGBench [17] | 1624 seconds | 65.5 | 62.4 | <u>65.9</u> | 65.0 | **66.8** |
+| LVBench [65] | 4104 seconds | - | 73.0 | <u>78.9</u> | 76.4 | **80.0** |
+| ZeroVideo | 1672 seconds | 14.3 | 6.9 | <u>18.8</u> | 14.5 | **27.9** |
 
-Table 10: Performance of Seed2.0 with video tool-use on long-form video understanding and reasoning. We compare the performance of Seed2.0 when using the VideoCut tool across different benchmarks.
 ## 4.3 Video Task Evaluation
 
 We conduct a comprehensive evaluation of the Seed2.0 family (including Seed2.0 Mini, Seed2.0 Lite, and Seed2.0 Pro) across multiple dimensions of video capabilities, including knowledge, reasoning, perception, motion understanding, as well as long-term, multi-video, and streaming video analysis.
 
-As shown in Table 9, Seed2.0 pushes the performance frontier for video understanding and delivers state-of-the-art results on multiple benchmarks, with exceptional performance in motion perception, reasoning, and streaming video understanding.**Video Knowledge.** In terms of knowledge, Seed2.0 achieves leading performance on the multidisciplinary benchmark MMVU \[21\], and delivers results comparable to Gemini-3-Pro on VideoMMMU \[106\] and VideoSimpleQA \[108\], representing a substantial improvement over the previously released Seed1.8 \[90\]. In addition, it is worth noting that our lightweight model, Seed2.0 Mini, also performs strongly.**Video Reasoning.** In video reasoning, Seed2.0 Pro continues to push the performance frontier. On VideoReasonBench \[107\], Seed2.0 surpasses human performance, with particularly strong results in visual state tracking, widely regarded as one of the most fundamental capabilities underlying video reasoning.
+As shown in Table 9, Seed2.0 pushes the performance frontier for video understanding and delivers state-of-the-art results on multiple benchmarks, with exceptional performance in motion perception, reasoning, and streaming video understanding. **Video Knowledge.** In terms of knowledge, Seed2.0 achieves leading performance on the multidisciplinary benchmark MMVU [21], and delivers results comparable to Gemini-3-Pro on VideoMMMU [106] and VideoSimpleQA [108], representing a substantial improvement over the previously released Seed1.8 [90]. In addition, it is worth noting that our lightweight model, Seed2.0 Mini, also performs strongly. **Video Reasoning.** In video reasoning, Seed2.0 Pro continues to push the performance frontier. On VideoReasonBench [107], Seed2.0 surpasses human performance, with particularly strong results in visual state tracking, widely regarded as one of the most fundamental capabilities underlying video reasoning.
 
-On Morse-500 \[22\], a highly challenging reasoning benchmark covering video abstract reasoning, physical reasoning, and planning reasoning, Seed2.0 further achieves a new state of the art, reaching 37.4% accuracy. Despite this progress, a substantial gap to human-level performance remains, and future iterations of the model will continue to close this gap.
+On Morse-500 [22], a highly challenging reasoning benchmark covering video abstract reasoning, physical reasoning, and planning reasoning, Seed2.0 further achieves a new state of the art, reaching 37.4% accuracy. Despite this progress, a substantial gap to human-level performance remains, and future iterations of the model will continue to close this gap.
 
 **Video Perception and Motion Understanding.**
 
 Foundational video perception is critical to video understanding and reasoning. Among these perceptual competencies, motion understanding is particularly crucial for modeling temporal state transitions and tracking dynamic changes over time. Seed2.0 further strengthens its motion perception and understanding capabilities. As summarized in Table 9, Seed2.0 Pro attains state-of-the-art performance on the majority of benchmarks and substantially outperforms Seed1.8 and Gemini-3-Pro across several evaluations.
 
-For TOMATO \[24\], we explore a **Thinking with Tracking** strategy in which we prompt to encourage the model to explicitly output per-frame bounding boxes for the moving target during reasoning, and then identifies the motion type based on the target’s trajectory. This strategy is effective for both the Gemini and Seed models, and yields meaningful gains on TOMATO. Nevertheless, performance on TOMATO and TVBench suggests that a considerable gap to human-level proficiency remains. We will continue to advance motion perception in subsequent iterations to further narrow this gap.
+For TOMATO [24], we explore a **Thinking with Tracking** strategy in which we prompt to encourage the model to explicitly output per-frame bounding boxes for the moving target during reasoning, and then identifies the motion type based on the target's trajectory. This strategy is effective for both the Gemini and Seed models, and yields meaningful gains on TOMATO. Nevertheless, performance on TOMATO and TVBench suggests that a considerable gap to human-level proficiency remains. We will continue to advance motion perception in subsequent iterations to further narrow this gap.
 
 Table 11: Evaluation on Fundamental Agentic Capacity Benchmarks (**Large** Models). The highest score is marked in bold, and the second is underlined. Some scores differ greatly from the evaluation results in the tech reports by other organizations. The scores in parentheses represent the results under the aligned settings then.
+
 | **Capability** | **Benchmark** | **GPT-5.2 High** | **Claude-Sonnet-4.5** | **Claude-Opus-4.5** | **Gemini-3-pro High** | **Seed2.0 Pro** |
 |---|---|---|---|---|---|---|
-| Coding Agent | Terminal Bench 2.0 | **62.4** | 45.2 | _60.2_ | 56.9 | 55.8 |
-| Coding Agent | SWE-Lancer | 48.9 | 45.7 | **56.1** | 44.3 | _49.4_ |
-| Coding Agent | SWE Bench Verified | _80.0_ | 77.2 | **80.9** | 76.2 | 76.5 |
-| Coding Agent | Multi-SWE-Bench | 47.7 | 47.7 | **52.8** | _50.2_ | 45.2 |
-| Coding Agent | SWE-Bench Pro | **55.6** | 48.4 | _55.4_ | 49.7 | 46.9 |
-| Coding Agent | SWE Multilingual | 68.8 | 64.1 | **74.0** | _72.7_ | 71.7 |
-| Coding Agent | Scicode | 49.7 | 47.9 | _52.8_ | **57.7** | 48.5 |
-| Coding Agent | SWE-Evo | 12.5 | _16.7_ | **27.1** | 8.9 | 8.5 |
-| Coding Agent | Aider Polyglot | 91.1 | 82.2 | _92.4_ | **94.2** | 80.0 |
-| Coding Agent | ArtifactsBench | **71.1** | 59.1 | _68.5_ | 58.4 | 66.6 |
-| Coding Agent | CodeSimpleQA | _62.3_ | 59.6 | **63.0** | 54.7 | 58.0 |
-| Coding Agent | SpreadsheetBench Verified | 69.9 | 75.9 | _78.6_ | 70.8 | **79.1** |
-| Search Agent | BrowseComp | **77.9 (65.3)** | 43.9 (29.5) | 67.8 (57.2) | 59.2 | _77.3_ |
-| Search Agent | BrowseComp-zh | _76.1_ | 42.4 | 62.4 | 66.8 | **82.4** |
-| Search Agent | HLE-text | 45.5 | 32.0 | 43.2 | _46.9_ | **54.2** |
-| Search Agent | HLE-Verified | _68.5_ | 37.6 | 56.6 | 67.5 | **73.6** |
-| Search Agent | WideSearch | **76.8** | 65.1 | _76.2 (71.7)_ | 67.3 | 74.7 |
-| Search Agent | FinSearchComp | **73.8** | 58.6 | 66.2 | 52.7 | _70.2_ |
-| Search Agent | DeepSearchQA | 71.3 (66.4) | 36.3 | _76.1 (41.6)_ | 63.9 | **77.4** |
-| Search Agent | Seal-0 | _51.4_ | **53.4** | 47.7 | 45.5 | 49.5 |
-| Tool Use | $\tau^2$-Bench (retail) | 82 | 86.2 | _88.9_ | 85.3 | **90.4** |
-| Tool Use | $\tau^2$-Bench (telecom) | **98.7** | 98.0 | _98.2_ | 98.0 | 94.2 |
-| Tool Use | MCP-Mark | **57.5** | 32.1 | 42.3 | 53.9 | _54.7_ |
-| Tool Use | BFCL-v4 | 65.9 | 72.9 | **76.5** | 71.0 | _73.4_ |
-| Tool Use | VitaBench | 41.8 | 40.8 | **55.3** | _48.8_ | 47.0 |
-| Deep Research | DeepConsult | 54.3 | 55.8 | _61.0_ | 48.0 | **61.1** |
-| Deep Research | DeepResearchBench | _52.2_ | 47.2 | 50.6 | 49.6 | **53.3** |
-| Deep Research | ResearchRubrics | 42.3 | 38.6 | _45.0_ | 37.7 | **50.7** |
-| Vision Agent | Minedojo-Verified | 18.3 | - | - | _23.3_ | **49.0** |
-| Vision Agent | MM-BrowseComp | _26.3_ | - | - | 25.0 | **48.8** |
-| Vision Agent | HLE-VL | 31.0 | - | - | _36.0_ | **39.2** |
+| Coding Agent | Terminal Bench 2.0^[1] | **62.4** | 45.2 | <u>60.2</u> | 56.9 | 55.8 |
+| Coding Agent | SWE-Lancer | 48.9 | 45.7 | **56.1** | 44.3 | <u>49.4</u> |
+| Coding Agent | SWE Bench Verified | <u>80.0</u> | 77.2 | **80.9** | 76.2 | 76.5 |
+| Coding Agent | Multi-SWE-Bench | 47.7 | 47.7 | **52.8** | <u>50.2</u> | 45.2 |
+| Coding Agent | SWE-Bench Pro | **55.6** | 48.4 | <u>55.4</u> | 49.7 | 46.9 |
+| Coding Agent | SWE Multilingual | 68.8 | 64.1 | **74.0** | <u>72.7</u> | 71.7 |
+| Coding Agent | Scicode | 49.7 | 47.9 | <u>52.8</u> | **57.7** | 48.5 |
+| Coding Agent | SWE-Evo | 12.5 | <u>16.7</u> | **27.1** | 8.9 | 8.5 |
+| Coding Agent | Aider Polyglot | 91.1 | 82.2 | <u>92.4</u> | **94.2** | 80.0 |
+| Coding Agent | ArtifactsBench | **71.1** | 59.1 | <u>68.5</u> | 58.4 | 66.6 |
+| Coding Agent | CodeSimpleQA | <u>62.3</u> | 59.6 | **63.0** | 54.7 | 58.0 |
+| Coding Agent | SpreadsheetBench Verified | 69.9 | 75.9 | <u>78.6</u> | 70.8 | **79.1** |
+| Search Agent | BrowseComp | **77.9 (65.3)** | 43.9 (29.5) | 67.8 (57.2) | 59.2 | <u>77.3</u> |
+| Search Agent | BrowseComp-zh | <u>76.1</u> | 42.4 | 62.4 | 66.8 | **82.4** |
+| Search Agent | HLE-text | 45.5 | 32.0 | 43.2 | <u>46.9</u> | **54.2** |
+| Search Agent | HLE-Verified | <u>68.5</u> | 37.6 | 56.6 | 67.5 | **73.6** |
+| Search Agent | WideSearch | **76.8** | 65.1 | <u>76.2 (71.7)</u> | 67.3 | 74.7 |
+| Search Agent | FinSearchComp | **73.8** | 58.6 | 66.2 | 52.7 | <u>70.2</u> |
+| Search Agent | DeepSearchQA | 71.3 (66.4) | 36.3 | <u>76.1 (41.6)</u> | 63.9 | **77.4** |
+| Search Agent | Seal-0 | <u>51.4</u> | **53.4** | 47.7 | 45.5 | 49.5 |
+| Tool Use | $\tau^2$-Bench (retail) | 82 | 86.2 | <u>88.9</u> | 85.3 | **90.4** |
+| Tool Use | $\tau^2$-Bench (telecom) | **98.7** | 98.0 | <u>98.2</u> | 98.0 | 94.2 |
+| Tool Use | MCP-Mark | **57.5** | 32.1 | 42.3 | 53.9 | <u>54.7</u> |
+| Tool Use | BFCL-v4 | 65.9 | 72.9 | **76.5** | 71.0 | <u>73.4</u> |
+| Tool Use | VitaBench | 41.8 | 40.8 | **55.3** | <u>48.8</u> | 47.0 |
+| Deep Research | DeepConsult | 54.3 | 55.8 | <u>61.0</u> | 48.0 | **61.1** |
+| Deep Research | DeepResearchBench | <u>52.2</u> | 47.2 | 50.6 | 49.6 | **53.3** |
+| Deep Research | ResearchRubrics | 42.3 | 38.6 | <u>45.0</u> | 37.7 | **50.7** |
+| Vision Agent | Minedojo-Verified | 18.3 | - | - | <u>23.3</u> | **49.0** |
+| Vision Agent | MM-BrowseComp | <u>26.3</u> | - | - | 25.0 | **48.8** |
+| Vision Agent | HLE-VL | 31.0 | - | - | <u>36.0</u> | **39.2** |
 
-Using Terminus2.
+^[1] Using Terminus2.
 
-**Long Video Understanding.** For long-video understanding, Seed2.0 Pro achieves a breakthrough performance of 89.5 on VideoMME \[105\]. Seed2.0 also delivers strong results on LVBench and LongVideoBench, showing substantial improvements over Seed1.8 across these benchmarks. In addition, the entire Seed2.0 model family is equipped with VideoCut tool-use capabilities by default to improve long video reasoning.
+**Long Video Understanding.** For long-video understanding, Seed2.0 Pro achieves a breakthrough performance of 89.5 on VideoMME [105]. Seed2.0 also delivers strong results on LVBench and LongVideoBench, showing substantial improvements over Seed1.8 across these benchmarks. In addition, the entire Seed2.0 model family is equipped with VideoCut tool-use capabilities by default to improve long video reasoning.
 
-**Multiple Video Understanding.** Multi-video understanding requires models to identify and integrate critical evidence across multiple video contexts, and is a core capability for real-world applications as well as video agents. On CrossVid \[39\], a benchmark for multi-video understanding, Seed2.0 Pro achieves a new state-of-the-art score of 60.3. Looking ahead, we will prioritize further improvements in multi-video understanding, with an emphasis on strengthening cross-context reasoning.
+**Multiple Video Understanding.** Multi-video understanding requires models to identify and integrate critical evidence across multiple video contexts, and is a core capability for real-world applications as well as video agents. On CrossVid [39], a benchmark for multi-video understanding, Seed2.0 Pro achieves a new state-of-the-art score of 60.3. Looking ahead, we will prioritize further improvements in multi-video understanding, with an emphasis on strengthening cross-context reasoning.
 
 **Streaming.** Moving beyond static analysis, streaming video understanding and interactive reasoning enable systems to comprehend and respond to visual inputs in real-time, providing key capabilities for interactive products (*e.g.*, Doubao video calling). Across multiple benchmarks, Seed2.0 Pro delivers further improvements, while Seed2.0 Lite surpasses Gemini-3-Pro/Flash in several evaluations with high efficiency.
 
@@ -465,6 +468,7 @@ Using Terminus2.
 ## 4.4 Fundamental Agentic Capacity
 
 Table 12: Evaluation on Fundamental Agentic Capacity Benchmarks (**Efficient** Models). The highest score is marked in bold, and the second is underlined.
+
 | **Capability** | **Benchmark** | **GPT-5-mini High** | **Gemini-3-Flash High** | **Seed2.0 Lite** |
 |---|---|---|---|---|
 | Coding Agent | Terminal Bench 2.0 | 36.9 | **60.0** | _45.0_ |
@@ -501,9 +505,10 @@ Table 12: Evaluation on Fundamental Agentic Capacity Benchmarks (**Efficient** M
 
 Using Terminus2.
 
-We evaluate Seed2.0 (Pro/Lite) on a diverse set of agentic benchmarks covering search agents, deep research, vision agents, coding agents, and tool use. Table 11 and Table 12 report detailed results.**Overall**, Seed2.0 Pro lands in the top tier across agentic capabilities, with clear advantages on search, deep research, and vision agent tasks—the workloads that matter most for high-frequency user scenarios like information seeking, complex reasoning, and multimodal interaction.**Search, Deep Research, and Vision Agents.** Seed2.0 Pro consistently leads or sits near the top on search and research-oriented benchmarks: HLE, BrowseComp, WideSearch and DeepSearchQA. On deep research tasks, it posts the best results on Deep Research and Research Rubrics. In vision-agent settings, Seed2.0 Pro pulls ahead of reported baselines by a wide margin on Minedojo-Verified, MM-BrowseComp, and HLE-VL—evidence of strong multimodal grounding for action-oriented tasks. Taken together, these numbers place Seed2.0 Pro at or near state-of-the-art on search, deep research, and vision agents.**Tool Use and Coding Agents.** Tool use and coding-agent performance is solidly first-tier. Seed2.0 Pro holds its own on SWE-Bench Pro and SWE Bench Verified, and tops SpreadSheetBench for structured artifact manipulation. We also see distinctive gains on SWE-Evo, pointing to robust evolutionary code improvement. Beyond this, Seed2.0 Pro also delivers strong performance on general tool use tasks such as MCP-Mark, BFCL-v4 and $\tau^2$-Bench. That said, complex API orchestration and long-horizon code execution still leave room to grow.**Efficient Agentic Deployment.** Among small models, Seed2.0 Lite consistently ranks first or second on efficient agentic benchmarks. It performs well on search and deep research tasks and posts excellent SpreadsheetBench numbers. Paired with significantly lower inference cost, Lite offers a practical quality–cost trade-off for large-scale and latency-sensitive deployments.
+We evaluate Seed2.0 (Pro/Lite) on a diverse set of agentic benchmarks covering search agents, deep research, vision agents, coding agents, and tool use. Table 11 and Table 12 report detailed results. **Overall**, Seed2.0 Pro lands in the top tier across agentic capabilities, with clear advantages on search, deep research, and vision agent tasks—the workloads that matter most for high-frequency user scenarios like information seeking, complex reasoning, and multimodal interaction. **Search, Deep Research, and Vision Agents.** Seed2.0 Pro consistently leads or sits near the top on search and research-oriented benchmarks: HLE, BrowseComp, WideSearch and DeepSearchQA. On deep research tasks, it posts the best results on Deep Research and Research Rubrics. In vision-agent settings, Seed2.0 Pro pulls ahead of reported baselines by a wide margin on Minedojo-Verified, MM-BrowseComp, and HLE-VL—evidence of strong multimodal grounding for action-oriented tasks. Taken together, these numbers place Seed2.0 Pro at or near state-of-the-art on search, deep research, and vision agents. **Tool Use and Coding Agents.** Tool use and coding-agent performance is solidly first-tier. Seed2.0 Pro holds its own on SWE-Bench Pro and SWE Bench Verified, and tops SpreadSheetBench for structured artifact manipulation. We also see distinctive gains on SWE-Evo, pointing to robust evolutionary code improvement. Beyond this, Seed2.0 Pro also delivers strong performance on general tool use tasks such as MCP-Mark, BFCL-v4 and $\tau^2$-Bench. That said, complex API orchestration and long-horizon code execution still leave room to grow. **Efficient Agentic Deployment.** Among small models, Seed2.0 Lite consistently ranks first or second on efficient agentic benchmarks. It performs well on search and deep research tasks and posts excellent SpreadsheetBench numbers. Paired with significantly lower inference cost, Lite offers a practical quality–cost trade-off for large-scale and latency-sensitive deployments.
 
 Table 13: Evaluation on Advanced Economically and Scientifically Valuable Tasks (**Large** Models). The highest score is marked in bold, and the second is underlined.
+
 | **Capability** | **Benchmark** | **GPT-5.2 High** | **Claude-Sonnet-4.5** | **Claude-Opus-4.5** | **Gemini-3-pro High** | **Seed2.0 Pro** |
 |---|---|---|---|---|---|---|
 | Science Discovery | Scicode | 49.7 | 47.9 | _52.8_ | **57.7** | 52.1 |
@@ -534,6 +539,7 @@ Table 13: Evaluation on Advanced Economically and Scientifically Valuable Tasks 
 Using Terminus2.
 
 Table 14: Evaluation on Advanced Economically and Scientifically Valuable Tasks (**Efficient** Models). The highest score is marked in bold, and the second is underlined.
+
 | **Capability** | **Benchmark** | **GPT-5-mini High** | **Gemini-3-Flash High** | **Seed2.0 Lite** |
 |---|---|---|---|---|
 | Science Discovery | Scicode | 40.2 | **55.0** | _52.4_ |
@@ -562,6 +568,7 @@ Table 14: Evaluation on Advanced Economically and Scientifically Valuable Tasks 
 | Real World Tasks | World Travel (TEXT) | _15.3_ | 13.3 | **24.0** |
 
 Using Terminus2.
+
 ## 4.5 Advanced Economically and Scientifically Valuable Tasks
 
 We further evaluate Seed2.0 on advanced tasks that reflect scientific discovery, economically valuable workflows, context-based learning, and real-world task completion. Table 13 and Table 14 report the detailed results.
@@ -573,7 +580,6 @@ We further evaluate Seed2.0 on advanced tasks that reflect scientific discovery,
 **Context Learning and Repository-Level Code.** Clear headroom remains on context-driven learning and end-to-end vibe coding. Seed2.0 Pro trails the strongest baselines on DeR$^2$ Bench and NL2Repo-Bench, suggesting that long-horizon context integration and repository-level code generation are still challenging. We have flagged these as priority directions and are actively pushing targeted research.
 
 **Efficiency at Scale.** Seed2.0 Lite holds up well on advanced tasks among efficient models. It posts strong results on ToB real-world benchmarks, solid scientific discovery numbers, and competitive context-learning outcomes. On several advanced benchmarks, Lite beats GPT-5-Mini outright while offering favorable latency and cost.
-
 
 Across agentic capacity and advanced real-world tasks, Seed2.0 delivers consistent top-tier performance. Seed2.0 Pro excels in search, deep research, vision agents, and scientific discovery; Lite provides a compelling efficiency-focused alternative for large-scale deployment.
 
@@ -593,7 +599,7 @@ To characterize Seed2.0’s capabilities in this regime, we present five represe
 
 ### 5.1.1 Complex Code Generation
 
-To evaluate Seed2.0’s capacity for complex code synthesis, we examine its performance on the "feal-linear-cryptanalysis" task from TerminalBench 2.0 \[69\], classified as Hard. This task provides a simplified FEAL-like block cipher as a Feistel network, a reference decryption program, and multiple plaintext–ciphertext pairs. The objective is to construct a known-plaintext attack that recovers the secret key and decrypts additional ciphertexts. Naïve brute-force enumeration over the effective key space is computationally infeasible within benchmark constraints, requiring algorithmic insight rather than exhaustive search.
+To evaluate Seed2.0’s capacity for complex code synthesis, we examine its performance on the "feal-linear-cryptanalysis" task from TerminalBench 2.0 [69], classified as Hard. This task provides a simplified FEAL-like block cipher as a Feistel network, a reference decryption program, and multiple plaintext–ciphertext pairs. The objective is to construct a known-plaintext attack that recovers the secret key and decrypts additional ciphertexts. Naïve brute-force enumeration over the effective key space is computationally infeasible within benchmark constraints, requiring algorithmic insight rather than exhaustive search.
 
 As shown in Figure 3, Seed2.0 completes this task in 12 interaction rounds through systematic repository analysis. It inspects the project structure, examines `feal.c` to reconstruct the round function, and studies documentation to align its implementation with expected formats and correctness criteria. This structured approach minimizes specification inconsistencies and informs development of `attack.py`, a cryptanalytic program tailored to the specific FEAL variant.
 
@@ -611,7 +617,7 @@ This case study is notable because Seed2.0’s approach differs from the benchma
 
 ### 5.1.2 Project Repository Construction
 
-To evaluate the model’s Project Repository Construction capabilities, we use the NL2Repo \[43\] task, which requires building a library-level Python repository from an empty workspace using only a requirements document. The deliverable is a Decouple-style configuration utility that separates configuration from code while remaining installable, testable, and usable as a standard Python package. Seed2.0 completes the task in 37 interaction rounds. As shown in Figure 4, the workflow follows three standard phases: Specification Analysis, Implementation & Configuration, and Testing & Debugging. Seed2.0 first reads `start.md` and extracts requirements for configuration decoupling, multi-source loading. Implementation centers on `decouple.py`, which defines eight core classes for source precedence, parsing, and type conversion.
+To evaluate the model’s Project Repository Construction capabilities, we use the NL2Repo [43] task, which requires building a library-level Python repository from an empty workspace using only a requirements document. The deliverable is a Decouple-style configuration utility that separates configuration from code while remaining installable, testable, and usable as a standard Python package. Seed2.0 completes the task in 37 interaction rounds. As shown in Figure 4, the workflow follows three standard phases: Specification Analysis, Implementation & Configuration, and Testing & Debugging. Seed2.0 first reads `start.md` and extracts requirements for configuration decoupling, multi-source loading. Implementation centers on `decouple.py`, which defines eight core classes for source precedence, parsing, and type conversion.
 
 Quality assurance relies on a pytest suite (`tests/test_decouple.py`) with 22 model-written test cases. Failures reveal issues that were fixed iteratively: installing a missing pytest dependency; addressing a Python 3.12-related configuration-reading import failure by switching to `parser.read_file()`; adding a guard for boolean casting on empty strings; moving fixtures to global scope to avoid class-scoping conflicts; and correcting a parameter-name mismatch (flat versus choices) to match the intended API. This pattern indicates systematic debugging guided by test output.
 
@@ -623,7 +629,7 @@ Figure 5: Case study of Seed2.0 performing the Iterative Code Debugging task on 
 
 ### 5.1.3 Iterative Code Debugging
 
-To systematically analyze the iterative code debugging capabilities of Seed2.0, we present a detailed case study from SWEBenchPro \[41\]. This case presents a zero-regression refactoring that relocates the Qt warning suppression logic and its tests from `log.py` to `qtlog.py`, correcting module boundaries without altering external behavior.
+To systematically analyze the iterative code debugging capabilities of Seed2.0, we present a detailed case study from SWEBenchPro [41]. This case presents a zero-regression refactoring that relocates the Qt warning suppression logic and its tests from `log.py` to `qtlog.py`, correcting module boundaries without altering external behavior.
 
 As shown in Figure 5, the refactoring preserves runtime semantics, the public API, and downstream compatibility across four key stages: Understanding & Location, Edition & Optimization, Local Verification, and Global Verification. The goal is not redesign but stronger verification through test relocation and extension. The core constraint is strict behavioral equivalence, identical behavior to the original, with the same effects on all non-Qt and non-matching logs.
 
@@ -719,7 +725,7 @@ Figure 13: The case of Seed2.0 with General Relativity Task on AInsteinBench [4
 
 #### **Quantum Computing.**
 
-On specialized and emerging tasks, Seed2.0 demonstrates remarkable generalization capabilities. In the quantum software engineering track of AInstein Bench \[44\], Seed2.0 successfully resolves a subtle bug in Qiskit’s Solovay–Kitaev (SK) compiler stemming from a representation mismatch. The bug arises because Qiskit performs SK recursion in $\mathrm{SO}(3)$ (Bloch-sphere rotations), whereas target single-qubit gates belong to $\mathrm{SU}(2)$. Because $\mathrm{SU}(2)$ double-covers $\mathrm{SO}(3)$, the recursion cannot distinguish $U$ from $-U$, so global phase information can be dropped and must be restored when mapping the result back to an $\mathrm{SU}(2)$ circuit. The reported symptom, decomposing Pauli-$Y$ yields an operator exactly equal to $-Y$ with an inconsistent global phase, reflects this structural phase ambiguity rather than approximation error.
+On specialized and emerging tasks, Seed2.0 demonstrates remarkable generalization capabilities. In the quantum software engineering track of AInstein Bench [44], Seed2.0 successfully resolves a subtle bug in Qiskit's Solovay-Kitaev (SK) compiler stemming from a representation mismatch. The bug arises because Qiskit performs SK recursion in $\mathrm{SO}(3)$ (Bloch-sphere rotations), whereas target single-qubit gates belong to $\mathrm{SU}(2)$. Because $\mathrm{SU}(2)$ double-covers $\mathrm{SO}(3)$, the recursion cannot distinguish $U$ from $-U$, so global phase information can be dropped and must be restored when mapping the result back to an $\mathrm{SU}(2)$ circuit. The reported symptom, decomposing Pauli-$Y$ yields an operator exactly equal to $-Y$ with an inconsistent global phase, reflects this structural phase ambiguity rather than approximation error.
 
 Seed2.0’s approach to this problem exemplifies systematic debugging methodology. The system first reproduces the failure using a minimal test case, verifies that the discrepancy manifested as a pure sign flip (phase difference of $\pi$), and localizes the root cause to the post-processing boundary in `solovay_kitaev.py` where phase assignment occurs. Critically, Seed2.0 avoids modifying the mathematically correct recursion itself. After rejecting gate-specific constant-offset patches that would lack generalizability, it implements a principled solution: aligning operators by computing the phase $\phi$ such that $e^{i\phi} U_{\text{decomp}} = U_{\text{target}}$, then validating that this fix generalizes across all single-qubit gates without introducing regressions. This trajectory demonstrates agentic debugging through domain-theoretic diagnosis, precise code-level intervention at the appropriate interface, and rigorous generalization testing.
 
@@ -733,7 +739,7 @@ Figure 14: The case of Seed2.0 with Computational Chemistry Task on AInsteinBenc
 
 #### **General Relativity.**
 
-Seed2.0 demonstrates robust performance on numerical relativity tasks from AInsteinBench \[44\]. When tasked with implementing numerical-relativity functionality in the Einstein Toolkit’s legacy Fortran codebase (Cactus framework), the agent autonomously diagnoses and resolves a critical integration failure: it identifies that `AHFinder_dis.F`, referenced by the build system, is missing from `src`, then traces its call site in `AHFinder.F` to determine the routine’s role in multi-horizon tracking during binary black-hole simulations. This systematic debugging approach, locating missing components and verifying execution context, demonstrates practical software engineering capabilities beyond isolated code generation.
+Seed2.0 demonstrates robust performance on numerical relativity tasks from AInsteinBench [44]. When tasked with implementing numerical-relativity functionality in the Einstein Toolkit's legacy Fortran codebase (Cactus framework), the agent autonomously diagnoses and resolves a critical integration failure: it identifies that `AHFinder_dis.F`, referenced by the build system, is missing from `src`, then traces its call site in `AHFinder.F` to determine the routine's role in multi-horizon tracking during binary black-hole simulations. This systematic debugging approach, locating missing components and verifying execution context, demonstrates practical software engineering capabilities beyond isolated code generation.
 
 The implementation exhibits both physics insight and numerical rigor. Seed2.0 correctly interprets "distance" as proper distance in curved spacetime rather than coordinate separation, implementing $s = \int \sqrt{g_{ij}\,dx^i\,dx^j}$ with the full spatial 3-metric including all off-diagonal components ($g_{xx}, g_{yy}, g_{zz}, g_{xy}, g_{xz}, g_{yz}$). The solution properly accesses metric variables using Einstein Toolkit conventions, integrated with AHFinder’s output patterns, and includes robustness checks for invalid handles and absent horizons. While the production implementation incorporates additional refinements, grid symmetry handling, horizon–line intersections via spherical harmonics, and improved quadrature, the agent’s solution captures the essential physics with appropriate simplifying assumptions.
 
@@ -763,7 +769,7 @@ In this section, we systematically evaluate Seed2.0’s scientific research anal
 
 #### **Complex Mathematics Solution.**
 
-To demonstrate the model’s capability in Seed2.0 to solve complex mathematical tasks, we present proofs of two Erdős Problems \[16\], generated through a iterative refinement pipeline with Seed2.0. Figure 15 shows a summary of the output and demonstrates that Seed2.0 can address frontier-level challenges in mathematical research. Human experts have verified these proofs for correctness, and we have formalized the proof of Erdős 1051 using Seed-Prover 1.5 \[96\]. The model demonstrates a strong capacity for systematic reasoning and rigorous proof construction. See Appendix E for evaluation details and full outputs.
+To demonstrate the model’s capability in Seed2.0 to solve complex mathematical tasks, we present proofs of two Erdős Problems [16], generated through a iterative refinement pipeline with Seed2.0. Figure 15 shows a summary of the output and demonstrates that Seed2.0 can address frontier-level challenges in mathematical research. Human experts have verified these proofs for correctness, and we have formalized the proof of Erdős 1051 using Seed-Prover 1.5 [96]. The model demonstrates a strong capacity for systematic reasoning and rigorous proof construction. See Appendix E for evaluation details and full outputs.
 
 #### **Cannabidiol (CBD)-Mediated Modulation Analysis.**
 
@@ -806,33 +812,10 @@ As shown in Figure 18, the key challenge from a cell biology perspective is how
 The proposed model exhibits several notable strengths. The experimental workflow is specified in fine-grained steps: beyond proposing a transgenic mouse strategy, it provides actionable CRISPR/Cas9 targeting details, including homology-arm design at the Rosa26 (R26) locus, guide RNA (gRNA) design considerations, and genotyping primer planning. It articulates a stringent quality-control framework at critical steps of Golgi immunoprecipitation (Golgi-IP), explicitly defining negative-control strategies (e.g., assaying endoplasmic reticulum, mitochondrial, and nuclear markers to exclude contamination) and offering quantitative purity assessment using a Pearson correlation coefficient (PCC)-based metric. For the multi-omics analysis, statistical criteria for differential testing are appropriately defined, specifically $FDR<0.05$ and $|LFC| \ge 1.2$.
 
 Table 15: Scalable automated diagnostics for iterative model development. The pipeline converts large-scale benchmark evaluations into structured behavioral reports across reasoning, planning, and tool-use domains, revealing capability trade-offs and systematic failures with measured throughput and efficiency.
+
 | **Benchmark** | **Representative Findings** | **Efficiency Profile** |
 | --- | --- | --- |
 | **XBench** | **Focus:** SearchAgent.**Finding:** Seed2.0 Pro delivers the strongest overall performance on this benchmark while maintaining efficient search behavior. It consistently completes complex multi-step tasks through multi-source retrieval and iterative verification, but shows weakness in fine-grained boundary alignment and structured comparison scenarios. **Evidence:** It ranks first with avg_score=0.64, ahead of GPT-5.2 High (0.57), Claude-Sonnet-4.5-thinking (0.48), and Gemini-2.5-Pro (0.24), while using 337.62 completion tokens and 277.49 reasoning tokens on average. In long multi-hop cases such as case_6 (48 calls), case_15 (44 calls), and case_52 (70+ calls), it converges through repeated verification; however, in boundary-sensitive tasks like case_28, case_33, case_35, and case_91, it receives score 0.0 due to condition misalignment or anchor drift. | **Cases per Model:** 100<br>
-**Models:** 9<br>
-**Time Cost:** 2435 s<br>
-**Tokens in:**  0.9 M<br>
-**Tokens out:**  0.1 M |
-| **WorldTravel** | **Focus:** Real World Tasks.**Finding:** Seed2.0 Pro demonstrates strong engineering stability, but its performance degrades under high coupling density due to weak second-order constraint reasoning and limited long-chain conflict repair. The primary gap with GPT-5.2 lies not in basic planning, but in maintaining constraint closure under cross-dependent temporal, structural, and pricing constraints.**Evidence:** Seed2.0 Pro ranks 2nd with avg_score=0.233, trailing GPT-5.2 High (0.327, +0.09) while outperforming most peers. It maintains error_rate=0.00 and stable latency (31.39s), using 77% fewer reasoning tokens (1286 vs 5597) and 84% fewer completion tokens (1486 vs 9190) than GPT-5.2 High. Success cases concentrate in $\leq$15 structured constraints, whereas failures increase sharply when constraints exceed 15 with cross-dependencies. Major failure patterns include temporal window misalignment (case_19, 27, 42), fine-grained ticket miscalculation (case_23, 55), structural ordering errors (case_17, 53), and missing long-chain conflict repair (case_29, 46). Across 60 head-model comparisons, 33% of failures stem from temporal misalignment, 30% from structural violations, 25% from pricing errors, and 28% from conflict detection breakdown. | **Cases per Model:** 150<br>
-**Models:** 9<br>
-**Time Cost:** 1571 s<br>
-**Tokens in:**  0.9 M<br>
-**Tokens out:**  0.04 M |
-| **IMO-Bench** | **Focus:** Reasoning **Finding:** Seed2.0 Pro is strong at pushing structured problems to a logical conclusion. In recursive, combinatorial, and formula-driven tasks, it can carry the reasoning chain step by step without breaking the internal logic. However, it struggles when a problem requires extreme-case construction or full boundary coverage. It often proves the main idea correctly but fails to completely seal upper–lower bounds or exhaust all branches.**Evidence:** Seed2.0 Pro achieves avg_score=0.779 (Rank 4/9), showing stable execution quality. Its bon=0.87 is close to Gemini-3-Flash (0.91) and Gemini-3-Pro (0.92), indicating competitive peak capability. However, its won=0.66 is significantly lower than GPT-5.2 High (0.81), resulting in a bon–won gap of 0.211, which implies 21% sampling instability. Behaviorally, 65% of its incorrect cases involve extreme-value or boundary-construction tasks, and 80% involve full-quantifier or multi-branch exhaustion problems, aligning with the observed robustness gap. | **Cases per Model:** 400<br>
-**Models:** 9<br>
-**Time Cost:** 1741 s<br>
-**Tokens in:**  1.4 M<br>
-**Tokens out:**  0.06 M |
-
-
-| **Benchmark** | **Representative Findings** | **Efficiency Profile** |
-| --- | --- | --- |
-| **$\tau^2$-Bench** | **Focus:** Tool Use Agent.**Finding:** Seed2.0 Pro high-score cases dynamically skip redundant device checks and resolve issues within a controlled tool-call budget, while strictly adhering to single-step JSON outputs; low-score cases follow mechanical enumeration, over-consume dialogue turns, and break structural constraints.**Evidence:** Seed2.0 Pro high-score cases complete in 31.4 turns on average with 7.3 tool calls, whereas low-score cases expand to 55.0 turns (+75.2%) and 9.6 calls (+31.5%), often delaying billing checks by 30+ turns (e.g., case_51, case_54); Seed2.0 Pro scores 0.781 (3/9) using 721 completion tokens and 637 reasoning tokens, substantially fewer than GPT-5 High (2143 / 1946) despite a 0.17 score gap. | **Cases per Model:** 278<br>
-**Models:** 9<br>
-**Time cost:** 3116 s<br>
-**Tokens in:**  1.8 M<br>
-**Tokens out:**  0.1 M |
-
 
 One potential limitation concerns the choice of tag protein. The model selects Giantin as a Golgi marker; however, Giantin is a large matrix protein that may introduce more nonspecific binding during immunoprecipitation than transmembrane Golgi proteins such as Tmem115, and may pose a greater risk of perturbing Golgi architecture.
 
@@ -878,7 +861,7 @@ The Seed2.0 model series takes a key step forward in the intelligent evolution o
 
 [15] ARC Prize. Arc agi: The $1 million artificial general intelligence prize. https://arcprize.org/arc-agi/1/, 2024.
 
-[16] T. F. Bloom. Erdős problem \#1051.
+[16] T. F. Bloom. Erdős problem #1051.
 
 [17] Guo Chen, Yicheng Liu, Yifei Huang, Baoqi Pei, Jilan Xu, Yuping He, Tong Lu, Yali Wang, and Limin Wang. Cg-bench: Clue-grounded question answering benchmark for long video understanding. In *The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025*, 2025.
 
@@ -1042,7 +1025,7 @@ The Seed2.0 model series takes a key step forward in the intelligent evolution o
 
 [97] ByteDance Seed. Seedream 3.0 text-to-image model technical report released. <https://seed.bytedance.com/blog/seedream-3-0-text-to-image-model-technical-report-released>, 2025. Accessed: 2026-02-08.
 
-[98] Hui Shen, Taiqiang Wu, Qi Han, Yunta Hsieh, Jizhou Wang, Yuyue Zhang, Yuxin Cheng, Zijian Hao, Yuansheng Ni, Xin Wang, et al. Phyx: Does your model have the" wits" for physical reasoning? , 2025.
+[98] Hui Shen, Taiqiang Wu, Qi Han, Yunta Hsieh, Jizhou Wang, Yuyue Zhang, Yuxin Cheng, Zijian Hao, Yuansheng Ni, Xin Wang, et al. Phyx: Does your model have the "wits" for physical reasoning? , 2025.
 
 [99] Weikang Shi, Aldrich Yu, Rongyao Fang, Houxing Ren, Ke Wang, Aojun Zhou, Changyao Tian, Xinyu Fu, Yuxuan Hu, Zimu Lu, et al. Mathcanvas: Intrinsic visual chain-of-thought for multimodal mathematical reasoning. , 2025.
 
@@ -1125,7 +1108,6 @@ The Seed2.0 model series takes a key step forward in the intelligent evolution o
 [138] Peilin Zhou, Bruce Leon, Xiang Ying, Can Zhang, Yifan Shao, Qichen Ye, Dading Chong, Zhiling Jin, Chenxuan Xie, Meng Cao, et al. Browsecomp-zh: Benchmarking web browsing ability of large language models in chinese. , 2025.
 
 [139] Enshen Zhou, Jingkun An, Cheng Chi, Yi Han, Shanyu Rong, Chi Zhang, Pengwei Wang, Zhongyuan Wang, Tiejun Huang, Lu Sheng, et al. Roborefer: Towards spatial referring with reasoning in vision-language models for robotics. , 2025.
-
 [140] Yuhao Zhou, Yiheng Wang, Xuming He, Ruoyao Xiao, Zhiwei Li, Qiantai Feng, Zijie Guo, Yuejin Yang, Hao Wu, Wenxuan Huang, et al. Scientists’ first exam: Probing cognitive abilities of mllm via perception, understanding, and reasoning. , 2025.
 
 [141] Junting Zhou, Jin Chen, Linfeng Hao, Denghui Cao, Zheyu Wang, Qiguang Chen, Chaoyou Fu, Jiaze Chen, Yuchen Wu, Ge Zhang, Mingxuan Wang, Wenhao Huang, and Tong Yang. Babe: Biology arena benchmark, 2026.
@@ -1133,11 +1115,10 @@ The Seed2.0 model series takes a key step forward in the intelligent evolution o
 [142] Liya Zhu, Peizhuang Cong, Aowei Ji, Wenya Wu, Jiani Hou, Chunjie Wu, Xiang Gao, Jingkai Liu, Zhou Huan, Xuelei Sun, et al. Lpfqa: A long-tail professional forum-based benchmark for llm evaluation. , 2025.
 
 [143] Chengke Zou, Xingang Guo, Rui Yang, Junyu Zhang, Bin Hu, and Huan Zhang. Dynamath: A dynamic visual benchmark for evaluating mathematical reasoning robustness of vision language models. , 2024.
+
 # 7 Contributors
 
 The authors are listed in alphabetical order by their first names. Some names refer to the authors’ internal aliases at the company.
-
-
 
 Allan Jie
 Anwen Hu
@@ -1911,6 +1892,7 @@ Zuo Wang
 Zuo Wang
 Zujie Liang
 Zuquan Song
+
 # A FreeCAD Parametric Modeling: GUI Agent Case Study
 
 ## A.1 Task Overview
@@ -2046,6 +2028,10 @@ Below we present key reasoning traces from selected critical steps, highlighting
 4.  **Scriptable Verification:** Rather than relying on visual GUI property inspection, the agent employed FreeCAD's Python API for precise numerical verification, yielding higher-precision results critical for engineering applications.
 
 ## A.5 Workflow Summary
+
+| **Benchmark** | **Representative Findings** | **Efficiency Profile** |
+| --- | --- | --- |
+| **$\tau^2$-Bench** | **Focus:** Tool Use Agent.**Finding:** Seed2.0 Pro high-score cases dynamically skip redundant device checks and resolve issues within a controlled tool-call budget, while strictly adhering to single-step JSON outputs; low-score cases follow mechanical enumeration, over-consume dialogue turns, and break structural constraints.**Evidence:** Seed2.0 Pro high-score cases complete in 31.4 turns on average with 7.3 tool calls, whereas low-score cases expand to 55.0 turns (+75.2%) and 9.6 calls (+31.5%), often delaying billing checks by 30+ turns (e.g., case_51, case_54); Seed2.0 Pro scores 0.781 (3/9) using 721 completion tokens and 637 reasoning tokens, substantially fewer than GPT-5 High (2143 / 1946) despite a 0.17 score gap. | **Cases per Model:** 278<br>
 
 | **Steps** | **Operation** | **Critical Parameters / Challenges** |
 |:--:|:---|:---|
@@ -2234,7 +2220,7 @@ def f_inv_function(output_val):
 
 **Precompute expand map**: Since `expand()` is not injective, build reverse lookup:
 
-``` python
+```python
 exp_map = {}
 for k in range(0, 1<<20):  # 2^20 iterations
     e = expand(k)
@@ -2293,7 +2279,7 @@ k_3 &= \texttt{0xb74a5}
 
 **Verify all 32 pairs**: For each $(P_i, C_i)$ in `pairs.txt`:
 
-``` python
+```python
 for i, (P, C) in enumerate(pairs):
     computed_C = encrypt(P, k0, k1, k2, k3)
     if computed_C != C:
@@ -2305,7 +2291,7 @@ for i, (P, C) in enumerate(pairs):
 
 Cross-verification using provided `./decrypt` binary:
 
-``` bash
+```bash
 $ echo "14898973196205001976" > test.txt
 $ ./decrypt test.txt 0x68e63 0x62571 0x1f61c 0xb74a5
 367472469947502207  # Matches expected plaintext!
@@ -2313,7 +2299,7 @@ $ ./decrypt test.txt 0x68e63 0x62571 0x1f61c 0xb74a5
 
 **Implement decrypt function** (reverse of encryption):
 
-``` python
+```python
 def decrypt(ciphertext, k0, k1, k2, k3):
     key = [expand(k0), expand(k1), 
            expand(k2), expand(k3)]
@@ -2456,29 +2442,35 @@ This case study demonstrates several capabilities essential for autonomous secur
 - API must match specification: `from decouple import AutoConfig, Csv, Choices...`
 
 **Challenge:** Transform verbose requirements into production-ready, installable Python package with 100% test coverage.
+
 ## C.2 Agent Execution Trace
 
-First, explore the workspace to understand project requirements. The `start.md` file contains comprehensive specifications including: - API interfaces with exact function signatures - File structure requirements (decouple.py, setup.py, README.rst, etc.) - Type conversion logic with specific examples (.env parsing rules, quote handling) - Test cases embedded in documentation
+First, explore the workspace to understand project requirements. The `start.md` file contains comprehensive specifications including:
+
+- API interfaces with exact function signatures
+- File structure requirements (decouple.py, setup.py, README.rst, etc.)
+- Type conversion logic with specific examples (.env parsing rules, quote handling)
+- Test cases embedded in documentation
 
 **Action:** `view /openhands/workspace/start.md` to extract requirements systematically.
 
 **Key insight:** Document contains **code snippets showing expected behavior** — these serve as implicit test specifications.
 
-**Priority:** Create `decouple.py` first as it’s the heart of the library.
+**Priority:** Create `decouple.py` first as it's the heart of the library.
 
 **Critical decisions made:**
 
 1.  **Boolean conversion:** Must handle edge case of empty strings → False (not ValueError)
 
-2.  **ConfigParser compatibility:** Python 3.12 doesn’t have `read_config`, use `read_file()` instead
+2.  **ConfigParser compatibility:** Python 3.12 doesn't have `read_config`, use `read_file()` instead
 
-3.  **Quote stripping in .env parser:** Only strip matching quotes at start/end: `v[0] == v[-1] in ["’", ’"’]`
+3.  **Quote stripping in .env parser:** Only strip matching quotes at start/end: `v[0] == v[-1] in ["'", '"']`
 
 4.  **Docker secrets:** Handle missing directory gracefully with `os.path.exists()` check
 
 **Action:** Implement 300+ lines covering RepositoryEnv, RepositoryIni, RepositorySecret, Config, AutoConfig, Csv, Choices classes.
 
-**Challenge encountered:** Initial implementation failed test — empty string `strtobool(’’)` raised ValueError instead of returning False. Fixed by adding early return.
+**Challenge encountered:** Initial implementation failed test — empty string `strtobool('')` raised ValueError instead of returning False. Fixed by adding early return.
 
 **Setup infrastructure:**
 
@@ -2530,7 +2522,7 @@ Table 19: Implementation statistics
 
 **Final Validation:**
 
-``` bash
+```bash
 $ python -c "from decouple import config; \
   print('DEBUG =', config('DEBUG', default=False, cast=bool))"
 Success! DEBUG = False
@@ -2565,7 +2557,7 @@ Successfully installed python-decouple-3.8
 
 **Action:** Survey codebase structure to understand dependencies.
 
-`find /app -name "*.py" | grep -E ’(log|test.*log)’`
+`find /app -name "*.py" | grep -E '(log|test.*log)'`
 
 **Findings:**
 
@@ -2583,7 +2575,7 @@ Successfully installed python-decouple-3.8
 
 **Move QtWarningFilter class:**
 
-``` python
+```python
 # Add to qtlog.py (lines 31-46)
 class QtWarningFilter(logging.Filter):
     def __init__(self, pattern: str) -> None:
@@ -2597,7 +2589,7 @@ class QtWarningFilter(logging.Filter):
 
 **Move hide_qt_warning context manager:**
 
-``` python
+```python
 # Add to qtlog.py (lines 49-58)
 @contextlib.contextmanager
 def hide_qt_warning(pattern: str, logger: str = 'qt') -> Iterator[None]:
@@ -2614,14 +2606,14 @@ def hide_qt_warning(pattern: str, logger: str = 'qt') -> Iterator[None]:
 
 **Problem:** Existing code imports from `log` module:
 
-``` python
+```python
 from qutebrowser.utils import log
 with log.hide_qt_warning(...):
 ```
 
 **Solution:** Re-export from log.py for backwards compatibility:
 
-``` python
+```python
 # In log.py (line 35)
 from qutebrowser.utils.qtlog import hide_qt_warning, QtWarningFilter  # noqa: F401
 ```
@@ -2656,7 +2648,7 @@ from qutebrowser.utils.qtlog import hide_qt_warning, QtWarningFilter  # noqa: F4
 
 **Run test suite:**
 
-``` bash
+```bash
 $ pytest tests/unit/utils/test_qtlog.py -xvs
 ===== 5 passed in 0.06s =====
 
@@ -2666,7 +2658,7 @@ $ pytest tests/unit/utils/test_log.py -xvs
 
 **Verify backwards compatibility:**
 
-``` python
+```python
 # Import from both locations
 from qutebrowser.utils.log import hide_qt_warning as h1
 from qutebrowser.utils.qtlog import hide_qt_warning as h2
@@ -2675,7 +2667,7 @@ assert h1 is h2  # Same function object - PASS
 
 **Test real usage pattern:**
 
-``` python
+```python
 # Simulate qtnetworkdownloads.py usage
 with log.hide_qt_warning('QNetworkReplyImplPrivate', 'qt-tests'):
     logger.warning('QNetworkReplyImplPrivate::error...')  # Filtered
@@ -2713,15 +2705,15 @@ Table 20: Code migration summary
 
 ## E.1 Natural Language Proving
 
-We adopt an iterative refine pipeline based on the solve-verify-refine framework \[42\]. Under this paradigm, Seed2.0 Pro generates candidate solutions, autonomously identifies logical flaws, and refines its outputs to satisfy strict Olympiad scoring criteria. Table 2 reports the results.
+We adopt an iterative refine pipeline based on the solve-verify-refine framework [42]. Under this paradigm, Seed2.0 Pro generates candidate solutions, autonomously identifies logical flaws, and refines its outputs to satisfy strict Olympiad scoring criteria. Table 2 reports the results.
 
 Notably, the high scores achieved by Seed2.0 Pro are not merely the result of hallucinated correct final answers. Instead, the model demonstrates a strong capacity for systematic reasoning and rigorous proof construction. The solve-verify-refine iterative pipeline ensures that every step of the deduction is logically coherent and mathematically rigorous, fully validating that Seed2.0 can complete complex mathematical reasoning tasks reliably rather than generating specious correct answers.
 
 ## E.2 Formal Theorem Proving
 
-Beyond natural language reasoning, we test Seed2.0 on formal theorem proving using Putnam-200 (randomly sampled from \[88\])—200 formalized Putnam Competition problems evaluated in an agent-based multi-turn setup with Lean and Python tool access \[13\]. Table 5 reports the results.
+Beyond natural language reasoning, we test Seed2.0 on formal theorem proving using Putnam-200 (randomly sampled from [88])—200 formalized Putnam Competition problems evaluated in an agent-based multi-turn setup with Lean and Python tool access [13]. Table 5 reports the results.
 
-Seed2.0 Pro reaches 35.5% Pass@8, a new state-of-the-art among comparable general-purpose models. This substantially surpasses Gemini-3-Pro and also exceeds our previous dedicated prover, Seed-1.5-Prover \[13\]. Seed2.0 Lite follows at 30.5% Pass@8, showing that strong formal reasoning survives even under efficiency constraints.
+Seed2.0 Pro reaches 35.5% Pass@8, a new state-of-the-art among comparable general-purpose models. This substantially surpasses Gemini-3-Pro and also exceeds our previous dedicated prover, Seed-1.5-Prover [13]. Seed2.0 Lite follows at 30.5% Pass@8, showing that strong formal reasoning survives even under efficiency constraints.
 
 These results hint at meaningful transfer from natural language math reasoning to formal proof search. Unlike specialized provers trained primarily on formal corpora, Seed2.0 is optimized as a general-purpose model; its Putnam performance suggests that symbolic reasoning developed in natural language contexts can transfer to formal theorem proving.
 

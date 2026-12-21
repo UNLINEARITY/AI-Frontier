@@ -21,13 +21,13 @@ arxiv_main_tex: main.tex
 
 Figure 1: Overview of in high-fidelity image generation, diverse image editing, and complex free-form manipulation.
 
-The remarkable success of autoregressive models in large language models \[58, 59, 5, 52\] has motivated their extension to text-to-image generation. By unifying multimodal inputs into a single sequence, autoregressive image generation models \[96, 67, 68, 81, 20, 69, 11\] offer a scalable and flexible approach to text-to-image generation that naturally accommodates diverse conditioning signals.
+The remarkable success of autoregressive models in large language models [58, 59, 5, 52] has motivated their extension to text-to-image generation. By unifying multimodal inputs into a single sequence, autoregressive image generation models [96, 67, 68, 81, 20, 69, 11] offer a scalable and flexible approach to text-to-image generation that naturally accommodates diverse conditioning signals.
 
-However, most existing autoregressive approaches for text-to-image generation \[68, 81, 66, 11, 73, 17\] either rely on heavy diffusion models or adopt vector quantization (VQ) \[104, 18, 97\] to tokenize images into discrete visual tokens, which encounter limitations including exposure bias \[27\] and suboptimal image tokenization \[38\]. While recent efforts with continuous latent representations \[38, 20, 69, 75, 74\] have shown promise, a significant performance gap persists between autoregressive models and state-of-the-art diffusion methods \[56, 19, 32\], particularly in image quality and consistency.
+However, most existing autoregressive approaches for text-to-image generation [68, 81, 66, 11, 73, 17] either rely on heavy diffusion models or adopt vector quantization (VQ) [104, 18, 97] to tokenize images into discrete visual tokens, which encounter limitations including exposure bias [27] and suboptimal image tokenization [38]. While recent efforts with continuous latent representations [38, 20, 69, 75, 74] have shown promise, a significant performance gap persists between autoregressive models and state-of-the-art diffusion methods [56, 19, 32], particularly in image quality and consistency.
 
-In this paper, we introduce , a simple yet effective autoregressive model built on the next-token prediction paradigm that achieves state-of-the-art performance in text-to-image generation tasks. Comprehensive evaluations confirm its competitive performance across a suite of challenging benchmarks. Specifically, demonstrates exceptional compositional and linguistic understanding, achieving **0.54** on WISE \[50\], **0.67** on the advanced prompts of GenAI-Bench \[40\], **85.28** on DPG-Bench \[29\], and **0.417** on the English prompts of OneIG-Bench \[7\]. These results demonstrate its capabilities across diverse scenarios, from short and long prompts to tasks requiring world knowledge. Beyond generation, the versatility of is validated by its strong performance on instruction-based image editing, , achieving competitive scores of **6.58** for English prompts on GEdit-Bench \[43\] and **3.71** on ImgEdit-Bench \[95\]. We showcase the qualitatve performance in Figure 1.
+In this paper, we introduce , a simple yet effective autoregressive model built on the next-token prediction paradigm that achieves state-of-the-art performance in text-to-image generation tasks. Comprehensive evaluations confirm its competitive performance across a suite of challenging benchmarks. Specifically, demonstrates exceptional compositional and linguistic understanding, achieving **0.54** on WISE [50], **0.67** on the advanced prompts of GenAI-Bench [40], **85.28** on DPG-Bench [29], and **0.417** on the English prompts of OneIG-Bench [7]. These results demonstrate its capabilities across diverse scenarios, from short and long prompts to tasks requiring world knowledge. Beyond generation, the versatility of is validated by its strong performance on instruction-based image editing, , achieving competitive scores of **6.58** for English prompts on GEdit-Bench [43] and **3.71** on ImgEdit-Bench [95]. We showcase the qualitatve performance in Figure 1.
 
-is a 14-billion-parameter autoregressive model composed of a Transformer backbone, a standard language modeling head for discrete text tokens, a lightweight flow matching head for continuous image tokens, and an image tokenizer. The flow matching head is a 157-million-parameter, MLP-based model trained with a flow matching objective, following the approach of \[38\]. In autoregressive modeling, high-dimensional latent spaces are critical for achieving high image quality but often induce training instability and divergence. Our image tokenizer addresses this trade-off by enhancing the robustness of continuous image tokens and promoting a well-dispersed, normalized latent space, thereby ensuring stable convergence even at higher dimensionalities (e.g., 16 channels). Empirical results confirm that this design is essential for stable and effective training with 16-channel latents.
+is a 14-billion-parameter autoregressive model composed of a Transformer backbone, a standard language modeling head for discrete text tokens, a lightweight flow matching head for continuous image tokens, and an image tokenizer. The flow matching head is a 157-million-parameter, MLP-based model trained with a flow matching objective, following the approach of [38]. In autoregressive modeling, high-dimensional latent spaces are critical for achieving high image quality but often induce training instability and divergence. Our image tokenizer addresses this trade-off by enhancing the robustness of continuous image tokens and promoting a well-dispersed, normalized latent space, thereby ensuring stable convergence even at higher dimensionalities (e.g., 16 channels). Empirical results confirm that this design is essential for stable and effective training with 16-channel latents.
 
 # 2 Framework
 
@@ -41,7 +41,7 @@ extends the well-established autoregressive language modeling paradigm to image 
 p(x) = \prod_{i=1}^{n} p(x_i \mid x_{<i}).
 \end{equation}$$ The unified multi-modal generation task proceeds by sampling the next token $x_{i}$ from the conditional distribution $p(x_i \mid x_{<i})$ modeled by a network. Discrete text tokens are sampled via a language modeling head, while continuous image tokens are sampled by a flow-matching head.
 
-Our training objective consists of two distinct losses: a standard cross-entropy loss for discrete text tokens, and a flow matching loss \[42\] for continuous image tokens. Specifically, the flow matching loss is the mean squared error between the predicted and target velocity vectors that map a noised patch to its corresponding clean patch. The model is trained end-to-end by optimizing a weighted sum of these two losses: $$\begin{equation}
+Our training objective consists of two distinct losses: a standard cross-entropy loss for discrete text tokens, and a flow matching loss [42] for continuous image tokens. Specifically, the flow matching loss is the mean squared error between the predicted and target velocity vectors that map a noised patch to its corresponding clean patch. The model is trained end-to-end by optimizing a weighted sum of these two losses: $$\begin{equation}
 \mathcal{L}_{\text{total}} = \lambda_\text{text}\mathcal{L}_{\text{text}} + \lambda_\text{visual} \mathcal{L}_{\text{visual}}
 \end{equation}$$ where $\mathcal{L}_{\text{text}}$ and $\mathcal{L}_{\text{visual}}$ denote the loss for text and image tokens respectively, which are balanced by the hyperparameters $\lambda_\text{text}$ and $\lambda_\text{visual}$.
 
@@ -49,7 +49,7 @@ Our training objective consists of two distinct losses: a standard cross-entropy
 
 #### Image Tokenizer.
 
-Our image tokenizer is fine-tuned from flux VAE \[32\] with only reconstruction and perceptual losses. The tokenizer first encodes an image into 16-channel latents $z$, applying an 8$\times$ spatial downsampling factor. To stabilize and normalize the latent space, we apply channel-wise normalization, standardizing each channel to zero mean and unit variance. Furthermore, to enhance the robustness of the image tokenizer and encourage a more uniform latent distribution, we introduce a stochastic perturbation to the normalized latents. This technique is adapted from $\sigma$-VAE \[69\], where it was employed to prevent variance collapse. $$\begin{equation}
+Our image tokenizer is fine-tuned from flux VAE [32] with only reconstruction and perceptual losses. The tokenizer first encodes an image into 16-channel latents $z$, applying an 8$\times$ spatial downsampling factor. To stabilize and normalize the latent space, we apply channel-wise normalization, standardizing each channel to zero mean and unit variance. Furthermore, to enhance the robustness of the image tokenizer and encourage a more uniform latent distribution, we introduce a stochastic perturbation to the normalized latents. This technique is adapted from $\sigma$-VAE [69], where it was employed to prevent variance collapse. $$\begin{equation}
 \tilde{z}=\text{Normlization}(z)+\alpha \cdot \varepsilon, \quad \text{where}~ \alpha \sim \mathcal{U}[0,~\gamma] ~\text{and}~ \varepsilon\sim \mathcal{N}(0,~I)
 \end{equation}$$ where $\varepsilon$ is standard Gaussian noise, and its magnitude is scaled by a random factor $\alpha$ sampled uniformly from \[0, $\gamma$\]. The $\gamma$ is a hyperparameter controlling the maximum noise intensity.
 
@@ -57,15 +57,15 @@ The latents from the image tokenizer are pixel-shuffled into a more compact sequ
 
 #### Causal Transformer.
 
-We initialize our model from the decoder-only Qwen2.5-14B \[92\], leveraging its strong language understanding and reasoning capabilities for text-to-image generation. We organize the multimodal input sequence in the following format: $${\text{\{text\} <image\_area>h*w <boi> \{image\} <eoi>}}...$$ where $\text{\{text\}}$ denotes discrete text tokens, and $\text{\{image\}}$ represents continuous image tokens. and are special tokens marking the beginning-of-image and end-of-image. $\text{<image\_area>h*w}$ represents the metadata about the spatial dimensions of the 2D image tokens.
+We initialize our model from the decoder-only Qwen2.5-14B [92], leveraging its strong language understanding and reasoning capabilities for text-to-image generation. We organize the multimodal input sequence in the following format: $${\text{\{text\} <image\_area>h*w <boi> \{image\} <eoi>}}...$$ where $\text{\{text\}}$ denotes discrete text tokens, and $\text{\{image\}}$ represents continuous image tokens. and are special tokens marking the beginning-of-image and end-of-image. $\text{<image\_area>h*w}$ represents the metadata about the spatial dimensions of the 2D image tokens.
 
 Then the output hidden states from LLM are passed to two lightweight heads for modality-specific loss:
 
 - **Language Modeling Head.** We compute Cross-Entropy loss for hidden states of texts.
 
-- **Patch-wise Flow Matching Head.** Following  \[38\], we use each patch-wise image hidden states as condition, denoise target patch at timesteps t, and compute the patch-wise flow-matching loss \[41\] with a 157M, 12-layer, and 1536 hidden-dimensions MLP.
+- **Patch-wise Flow Matching Head.** Following  [38], we use each patch-wise image hidden states as condition, denoise target patch at timesteps t, and compute the patch-wise flow-matching loss [41] with a 157M, 12-layer, and 1536 hidden-dimensions MLP.
 
-For positional information, we use the standard 1D RoPE \[65\]. Despite the availability of more complex 2D or multimodal RoPE alternatives \[1, 80\], we found that the simple 1D formulation remains highly effective for mixed text-image sequences, and thus retain it for simplicity and efficiency.
+For positional information, we use the standard 1D RoPE [65]. Despite the availability of more complex 2D or multimodal RoPE alternatives [1, 80], we found that the simple 1D formulation remains highly effective for mixed text-image sequences, and thus retain it for simplicity and efficiency.
 
 # 3 Data
 
@@ -73,7 +73,7 @@ To comprehensively equip our model with broad and versatile capabilities, we con
 
 ## 3.1 Text-only Corpus
 
-To preserve the extensive language capabilities inherent in the large language model (LLM), we incorporate **400B text-only tokens** sampled from Step-3 \[77\] during training.
+To preserve the extensive language capabilities inherent in the large language model (LLM), we incorporate **400B text-only tokens** sampled from Step-3 [77] during training.
 
 ## 3.2 Image-Text Pair Data
 
@@ -89,15 +89,15 @@ This multi-stage pipeline yields a final dataset of **550M high-quality image-te
 
 ## 3.3 Instruction-Guided Image-to-Image Data
 
-To enable a wide range of practical applications, we curated a high-quality dataset for instruction-guided image-to-image tasks, such as visual perception \[30\], controllable image generation \[102\], image restoration \[33\], general image editing \[55\], and more.
+To enable a wide range of practical applications, we curated a high-quality dataset for instruction-guided image-to-image tasks, such as visual perception [30], controllable image generation [102], image restoration [33], general image editing [55], and more.
 
-For visual perception and controllable image generation tasks, we synthesized 1M samples by applying the annotator of ControlNet \[102\] to a part of our high-quality image-text pair data. For image restoration and general image editing, we collected 3.5M samples, comprising data from GPT-Image-Edit \[82\], Step1X-Edit \[43\], and a proprietary in-house dataset. Following Step1X-Edit \[43\], all editing data were subjected to a rigorous VLM-based filtering pipeline that assessed both image-pair quality, rationality, consistency, and instruction alignment, resulting in about **1M high-quality instruction-guided image-to-image data** for training.
+For visual perception and controllable image generation tasks, we synthesized 1M samples by applying the annotator of ControlNet [102] to a part of our high-quality image-text pair data. For image restoration and general image editing, we collected 3.5M samples, comprising data from GPT-Image-Edit [82], Step1X-Edit [43], and a proprietary in-house dataset. Following Step1X-Edit [43], all editing data were subjected to a rigorous VLM-based filtering pipeline that assessed both image-pair quality, rationality, consistency, and instruction alignment, resulting in about **1M high-quality instruction-guided image-to-image data** for training.
 
 ## 3.4 Interleaved data
 
 Interleaved data seamlessly integrates text and images, offering rich and nuanced sequential associations between modalities. Specifically, our knowledge-rich interleaved dataset is primarily composed of four distinct categories: general video-interleaved data, tutorials, character-centric scenes, and multi-view data.
 
-To endow our model with extensive world knowledge, we first constructed a large-scale, 80M-sample video-interleaved dataset. This was achieved through a meticulous curation pipeline, inspired by Step-Video \[47\], which encompasses frame extraction, deduplication, and captioning. Furthermore, following the methodology of mmtextbook \[103\], we collected and processed tutorial videos by leveraging ASR and OCR tools. This component specifically targets text-rich real-world scenes, enhancing the model’s textual understanding and generation in context. A key contribution, detailed in Figure 3, is our character-centric dataset, **NextStep-Video-Interleave-5M**. For this dataset, we extracted video frames centered around specific characters and generated rich, storytelling-style captions akin to \[51\], thereby significantly improving the model’s capacity for multi-turn interaction. Finally, to bolster geometric reasoning, we curated multiview data from two open-source datasets, MV-ImageNet-v2 \[28\] and Objaverse-XL \[14\], which enhances the model’s ability to maintain multiview consistency.
+To endow our model with extensive world knowledge, we first constructed a large-scale, 80M-sample video-interleaved dataset. This was achieved through a meticulous curation pipeline, inspired by Step-Video [47], which encompasses frame extraction, deduplication, and captioning. Furthermore, following the methodology of mmtextbook [103], we collected and processed tutorial videos by leveraging ASR and OCR tools. This component specifically targets text-rich real-world scenes, enhancing the model’s textual understanding and generation in context. A key contribution, detailed in Figure 3, is our character-centric dataset, **NextStep-Video-Interleave-5M**. For this dataset, we extracted video frames centered around specific characters and generated rich, storytelling-style captions akin to [51], thereby significantly improving the model’s capacity for multi-turn interaction. Finally, to bolster geometric reasoning, we curated multiview data from two open-source datasets, MV-ImageNet-v2 [28] and Objaverse-XL [14], which enhances the model’s ability to maintain multiview consistency.
 
 ![](images/6fe1b355fa466ebaf00ac3b6fa0bfa93db1c3c4db6ab4ebde82722eff5f8e3e1.webp)
 
@@ -107,7 +107,7 @@ Figure 3: Data processing of character-centric data.
 
 ## 4.1 Training Image Tokenizer
 
-Our image tokenizer is initialized from the Flux.1-dev VAE \[32\], selected for its strong reconstruction performance. We fine-tune this model on the image-text dataset detailed in Section 3.2 to adapt it to our specific data distribution. For optimization, we employ the AdamW optimizer \[44\] with $(\beta_1= 0.9, \beta_2 = 0.95, \varepsilon=1 \times 10^{-8})$ for its convergence stability. The model is trained for 50K steps with a total batch size of 512, using a constant learning rate of $1 \times 10^{-5}$ preceded by a linear warm-up of 1000 steps.
+Our image tokenizer is initialized from the Flux.1-dev VAE [32], selected for its strong reconstruction performance. We fine-tune this model on the image-text dataset detailed in Section 3.2 to adapt it to our specific data distribution. For optimization, we employ the AdamW optimizer [44] with $(\beta_1= 0.9, \beta_2 = 0.95, \varepsilon=1 \times 10^{-8})$ for its convergence stability. The model is trained for 50K steps with a total batch size of 512, using a constant learning rate of $1 \times 10^{-5}$ preceded by a linear warm-up of 1000 steps.
 
 |  | **Pre-Training** | **Post-Training** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -149,17 +149,17 @@ In the final stage of pre-training, we perform an annealing phase to sharpen the
 
 ## 4.3 Post-Training
 
-Following pre-training on a broad corpus to establish a generalist model, post-training serves to align the model’s output with human preferences and downstream tasks. We achieve this alignment via a two-stage process: Supervised Fine-Tuning (SFT) followed by Direct Preference Optimization (DPO) \[60\]. The hyperparameters for each stage are in Table 1.
+Following pre-training on a broad corpus to establish a generalist model, post-training serves to align the model’s output with human preferences and downstream tasks. We achieve this alignment via a two-stage process: Supervised Fine-Tuning (SFT) followed by Direct Preference Optimization (DPO) [60]. The hyperparameters for each stage are in Table 1.
 
 #### Supervised Fine-Tuning (SFT).
 
-The SFT stage enhances the model’s instruction-following capabilities and aligns its outputs with human preferences. The SFT dataset, comprising a total of 5M samples, is organized into three components: 1) a corpus of human-selected image-text pairs with high semantic consistency and visual appeal, augmented by images from other generative models to improve the model’s handling of complex and imaginative prompts through distillation; 2) Chain-of-Thought (CoT) data \[83, 15\], improving text-to-image generation by incorporating a language-based reasoning step before the final image is created; 3) high-quality instruction-guided image-to-image data from Section 3.3 to strengthen the model’s image editing capabilities.
+The SFT stage enhances the model’s instruction-following capabilities and aligns its outputs with human preferences. The SFT dataset, comprising a total of 5M samples, is organized into three components: 1) a corpus of human-selected image-text pairs with high semantic consistency and visual appeal, augmented by images from other generative models to improve the model’s handling of complex and imaginative prompts through distillation; 2) Chain-of-Thought (CoT) data [83, 15], improving text-to-image generation by incorporating a language-based reasoning step before the final image is created; 3) high-quality instruction-guided image-to-image data from Section 3.3 to strengthen the model’s image editing capabilities.
 
 #### Direct Policy Optimization (DPO).
 
-To align our model with human preferences, we employ Direct Policy Optimization (DPO)  \[61\], a method inspired by Diffusion-DPO  \[76\]. To this end, we construct two distinct types of preference datasets from a curated set of approximately 20,000 diverse prompts.
+To align our model with human preferences, we employ Direct Policy Optimization (DPO)  [61], a method inspired by Diffusion-DPO  [76]. To this end, we construct two distinct types of preference datasets from a curated set of approximately 20,000 diverse prompts.
 
-1.  Standard DPO Dataset: For each prompt $c$, we directly use the SFT model to generate 16 candidate images. These images is then scored by ImageReward \[91\] to form a preference pair $(y^{w}, y^{l})$, where the winning image $y^{w}$ is randomly sampled from the top 4 candidates, while the losing image $y^{l}$ is randomly sampled from the remaining 12.
+1.  Standard DPO Dataset: For each prompt $c$, we directly use the SFT model to generate 16 candidate images. These images is then scored by ImageReward [91] to form a preference pair $(y^{w}, y^{l})$, where the winning image $y^{w}$ is randomly sampled from the top 4 candidates, while the losing image $y^{l}$ is randomly sampled from the remaining 12.
 
 2.  Self-CoT DPO Dataset: To enhance the model’s reasoning capabilities, we introduce an explicit reasoning step. For each prompt $c$, we first prompt our model to generate a detailed textual CoT, which is then extended to the original prompt. Using this CoT-enhanced prompt, we follow the identical pipeline as above to form a preference pair $(y^{w}, y^{l})$.
 
@@ -167,70 +167,70 @@ To align our model with human preferences, we employ Direct Policy Optimization 
 |:---|:--:|:--:|:--:|:--:|
 |  |  | **      Basic      ** | **  Advanced  ** |  |
 | ***Proprietary*** |  |  |  |  |
-| DALL-E 3 \[3\] | 0.67 | *0.90* | 0.70 | 83.50 |
-| Seedream 3.0 \[22\] | 0.84 | \- | \- | *88.27* |
-| GPT4o \[53\] | 0.84 | \- | \- | 85.15 |
+| DALL-E 3 [3] | 0.67 | *0.90* | 0.70 | 83.50 |
+| Seedream 3.0 [22] | 0.84 | \- | \- | *88.27* |
+| GPT4o [53] | 0.84 | \- | \- | 85.15 |
 | ***Diffusion*** |  |  |  |  |
-| Stable Diffusion 1.5 \[62\] | 0.43 | \- | \- | \- |
-| Stable Diffusion XL \[56\] | 0.55 | 0.83 | 0.63 | 74.65 |
-| Stable Diffusion 3 Medium \[19\] | 0.74 | 0.88 | 0.65 | 84.08 |
-| Stable Diffusion 3.5 Large \[19\] | 0.71 | 0.88 | 0.66 | 83.38 |
-| PixArt-Alpha \[9\] | 0.48 | \- | \- | 71.11 |
-| Flux.1-dev \[32\] | 0.66 | 0.86 | 0.65 | 83.79 |
-| Transfusion \[105\] | 0.63 | \- | \- | \- |
-| CogView4 \[100\] | 0.73 | \- | \- | 85.13 |
-| Lumina-Image 2.0 \[57\] | 0.73 | \- | \- | *87.20* |
-| HiDream-I1-Full \[6\] | 0.83 | **0.91** | 0.66 | 85.89 |
-| Mogao \[39\] | **0.89** | \- | 0.68 | 84.33 |
-| BAGEL \[15\] | 0.82/*0.88*$^\dag$ | 0.89/0.86$^\dag$ | 0.69/**0.75**$^\dag$ | 85.07 |
-| Show-o2-7B \[90\] | 0.76 | \- | \- | 86.14 |
-| OmniGen2 \[85\] | 0.80/0.86\* | \- | \- | 83.57 |
-| Qwen-Image \[84\] | 0.87 | \- | \- | **88.32** |
+| Stable Diffusion 1.5 [62] | 0.43 | \- | \- | \- |
+| Stable Diffusion XL [56] | 0.55 | 0.83 | 0.63 | 74.65 |
+| Stable Diffusion 3 Medium [19] | 0.74 | 0.88 | 0.65 | 84.08 |
+| Stable Diffusion 3.5 Large [19] | 0.71 | 0.88 | 0.66 | 83.38 |
+| PixArt-Alpha [9] | 0.48 | \- | \- | 71.11 |
+| Flux.1-dev [32] | 0.66 | 0.86 | 0.65 | 83.79 |
+| Transfusion [105] | 0.63 | \- | \- | \- |
+| CogView4 [100] | 0.73 | \- | \- | 85.13 |
+| Lumina-Image 2.0 [57] | 0.73 | \- | \- | *87.20* |
+| HiDream-I1-Full [6] | 0.83 | **0.91** | 0.66 | 85.89 |
+| Mogao [39] | **0.89** | \- | 0.68 | 84.33 |
+| BAGEL [15] | 0.82/*0.88*$^\dag$ | 0.89/0.86$^\dag$ | 0.69/**0.75**$^\dag$ | 85.07 |
+| Show-o2-7B [90] | 0.76 | \- | \- | 86.14 |
+| OmniGen2 [85] | 0.80/0.86\* | \- | \- | 83.57 |
+| Qwen-Image [84] | 0.87 | \- | \- | **88.32** |
 | ***AutoRegressive*** |  |  |  |  |
-| SEED-X \[23\] | 0.49 | 0.86 | 0.70 | \- |
-| Show-o \[89\] | 0.53 | 0.70 | 0.60 | \- |
-| VILA-U \[86\] | \- | 0.76 | 0.64 | \- |
-| Emu3 \[81\] | 0.54/0.65\* | 0.78 | 0.60 | 80.60 |
-| SimpleAR \[79\] | 0.63 | \- | \- | 81.97 |
-| Fluid \[20\] | 0.69 | \- | \- | \- |
-| Infinity \[27\] | 0.79 | \- | \- | 86.60 |
-| Janus-Pro-7B \[11\] | 0.80 | 0.86 | 0.66 | 84.19 |
-| Token-Shuffle \[48\] | 0.62 | 0.78 | 0.67 | \- |
+| SEED-X [23] | 0.49 | 0.86 | 0.70 | \- |
+| Show-o [89] | 0.53 | 0.70 | 0.60 | \- |
+| VILA-U [86] | \- | 0.76 | 0.64 | \- |
+| Emu3 [81] | 0.54/0.65\* | 0.78 | 0.60 | 80.60 |
+| SimpleAR [79] | 0.63 | \- | \- | 81.97 |
+| Fluid [20] | 0.69 | \- | \- | \- |
+| Infinity [27] | 0.79 | \- | \- | 86.60 |
+| Janus-Pro-7B [11] | 0.80 | 0.86 | 0.66 | 84.19 |
+| Token-Shuffle [48] | 0.62 | 0.78 | 0.67 | \- |
 |  | 0.63/0.73$^\dag$ | 0.88/*0.90*$^\dag$ | 0.67/*0.74*$^\dag$ | 85.28 |
 
-Table 2: Comparison of image-text alignment on GenEval \[25\], GenAI-Bench \[40\], and DPG-Bench \[29\]. \* result is with rewriting. $\dag$ result is with Self-CoT.
+Table 2: Comparison of image-text alignment on GenEval [25], GenAI-Bench [40], and DPG-Bench [29]. \* result is with rewriting. $\dag$ result is with Self-CoT.
 
 | **Method** | **Alignment** | **Text** | **Reasoning** | **Style** | **Diversity** | **Overall$\uparrow$** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
 | ***Proprietary*** |  |  |  |  |  |  |
-| Imagen3 \[2\] | 0.843 | 0.343 | 0.313 | 0.359 | 0.188 | 0.409 |
-| Recraft V3 \[71\] | 0.810 | 0.795 | 0.323 | 0.378 | 0.205 | 0.502 |
-| Kolors 2.0 \[70\] | 0.820 | 0.427 | 0.262 | 0.360 | 0.300 | 0.434 |
-| Seedream 3.0 \[22\] | 0.818 | *0.865* | 0.275 | 0.413 | 0.277 | 0.530 |
-| Imagen4 \[13\] | *0.857* | 0.805 | *0.338* | 0.377 | 0.199 | 0.515 |
-| GPT-4o \[53\] | 0.851 | 0.857 | **0.345** | **0.462** | 0.151 | *0.533* |
+| Imagen3 [2] | 0.843 | 0.343 | 0.313 | 0.359 | 0.188 | 0.409 |
+| Recraft V3 [71] | 0.810 | 0.795 | 0.323 | 0.378 | 0.205 | 0.502 |
+| Kolors 2.0 [70] | 0.820 | 0.427 | 0.262 | 0.360 | 0.300 | 0.434 |
+| Seedream 3.0 [22] | 0.818 | *0.865* | 0.275 | 0.413 | 0.277 | 0.530 |
+| Imagen4 [13] | *0.857* | 0.805 | *0.338* | 0.377 | 0.199 | 0.515 |
+| GPT-4o [53] | 0.851 | 0.857 | **0.345** | **0.462** | 0.151 | *0.533* |
 | ***Diffusion*** |  |  |  |  |  |  |
-| Stable Diffusion 1.5 \[62\] | 0.565 | 0.010 | 0.207 | 0.383 | **0.429** | 0.319 |
-| Stable Diffusion XL \[56\] | 0.688 | 0.029 | 0.237 | 0.332 | 0.296 | 0.316 |
-| Stable Diffusion 3.5 Large \[64\] | 0.809 | 0.629 | 0.294 | 0.353 | 0.225 | 0.462 |
-| Flux.1-dev \[32\] | 0.786 | 0.523 | 0.253 | 0.368 | 0.238 | 0.434 |
-| CogView4 \[100\] | 0.786 | 0.641 | 0.246 | 0.353 | 0.205 | 0.446 |
-| SANA-1.5 1.6B (PAG) \[88\] | 0.762 | 0.054 | 0.209 | 0.387 | 0.222 | 0.327 |
-| SANA-1.5 4.8B (PAG) \[88\] | 0.765 | 0.069 | 0.217 | 0.401 | 0.216 | 0.334 |
-| Lumina-Image 2.0 \[57\] | 0.819 | 0.106 | 0.270 | 0.354 | 0.216 | 0.353 |
-| HiDream-I1-Full \[6\] | 0.829 | 0.707 | 0.317 | 0.347 | 0.186 | 0.477 |
-| BLIP3-o \[10\] | 0.711 | 0.013 | 0.223 | 0.361 | 0.229 | 0.307 |
-| BAGEL \[15\] | 0.769 | 0.244 | 0.173 | 0.367 | 0.251 | 0.361 |
-| Show-o2-1.5B \[90\] | 0.798 | 0.002 | 0.219 | 0.317 | 0.186 | 0.304 |
-| Show-o2-7B \[90\] | 0.817 | 0.002 | 0.226 | 0.317 | 0.177 | 0.308 |
-| OmniGen2 \[85\] | 0.804 | 0.680 | 0.271 | 0.377 | 0.242 | 0.475 |
-| Qwen-Image \[84\] | **0.882** | **0.891** | 0.306 | *0.418* | 0.197 | **0.539** |
+| Stable Diffusion 1.5 [62] | 0.565 | 0.010 | 0.207 | 0.383 | **0.429** | 0.319 |
+| Stable Diffusion XL [56] | 0.688 | 0.029 | 0.237 | 0.332 | 0.296 | 0.316 |
+| Stable Diffusion 3.5 Large [64] | 0.809 | 0.629 | 0.294 | 0.353 | 0.225 | 0.462 |
+| Flux.1-dev [32] | 0.786 | 0.523 | 0.253 | 0.368 | 0.238 | 0.434 |
+| CogView4 [100] | 0.786 | 0.641 | 0.246 | 0.353 | 0.205 | 0.446 |
+| SANA-1.5 1.6B (PAG) [88] | 0.762 | 0.054 | 0.209 | 0.387 | 0.222 | 0.327 |
+| SANA-1.5 4.8B (PAG) [88] | 0.765 | 0.069 | 0.217 | 0.401 | 0.216 | 0.334 |
+| Lumina-Image 2.0 [57] | 0.819 | 0.106 | 0.270 | 0.354 | 0.216 | 0.353 |
+| HiDream-I1-Full [6] | 0.829 | 0.707 | 0.317 | 0.347 | 0.186 | 0.477 |
+| BLIP3-o [10] | 0.711 | 0.013 | 0.223 | 0.361 | 0.229 | 0.307 |
+| BAGEL [15] | 0.769 | 0.244 | 0.173 | 0.367 | 0.251 | 0.361 |
+| Show-o2-1.5B [90] | 0.798 | 0.002 | 0.219 | 0.317 | 0.186 | 0.304 |
+| Show-o2-7B [90] | 0.817 | 0.002 | 0.226 | 0.317 | 0.177 | 0.308 |
+| OmniGen2 [85] | 0.804 | 0.680 | 0.271 | 0.377 | 0.242 | 0.475 |
+| Qwen-Image [84] | **0.882** | **0.891** | 0.306 | *0.418* | 0.197 | **0.539** |
 | ***AutoRegressive*** |  |  |  |  |  |  |
-| Emu3 \[81\] | 0.737 | 0.010 | 0.193 | 0.361 | 0.251 | 0.311 |
-| Janus-Pro \[11\] | 0.553 | 0.001 | 0.139 | 0.276 | *0.365* | 0.267 |
+| Emu3 [81] | 0.737 | 0.010 | 0.193 | 0.361 | 0.251 | 0.311 |
+| Janus-Pro [11] | 0.553 | 0.001 | 0.139 | 0.276 | *0.365* | 0.267 |
 |  | 0.826 | 0.507 | 0.224 | 0.332 | 0.199 | 0.417 |
 
-Table 3: Comparison on OneIG-Bench \[7\] in English prompts.
+Table 3: Comparison on OneIG-Bench [7] in English prompts.
 
 # 5 Model Performance
 
@@ -240,65 +240,65 @@ We comprehensively evaluate the text-to-image (T2I) generation performance of on
 
 #### Image–Text Alignment.
 
-As shown in Table 2, we assess ’s prompt-following ability across three key benchmarks. On GenEval \[25\], scores **0.63** (**0.73** with Self-CoT), demonstrating robust counting, grounding, and spatial alignment. Its strong compositional abilities are further validated on GenAI-Bench \[36\], where it achieves **0.88** on basic prompts and **0.67** on advanced prompts (**0.9** and **0.74** with Self-CoT). These results demonstrate as a great autoregressive image generation model, with performance competitive with some diffusion models such as Stable Diffusion 3.5 Large \[64\] and BAGEL \[15\]. Finally, when evaluated on DPG-Bench \[29\] for long-context, multi-object scenes, achieves **85.28**, confirming its reliable compositional fidelity under complex prompts.
+As shown in Table 2, we assess ’s prompt-following ability across three key benchmarks. On GenEval [25], scores **0.63** (**0.73** with Self-CoT), demonstrating robust counting, grounding, and spatial alignment. Its strong compositional abilities are further validated on GenAI-Bench [36], where it achieves **0.88** on basic prompts and **0.67** on advanced prompts (**0.9** and **0.74** with Self-CoT). These results demonstrate as a great autoregressive image generation model, with performance competitive with some diffusion models such as Stable Diffusion 3.5 Large [64] and BAGEL [15]. Finally, when evaluated on DPG-Bench [29] for long-context, multi-object scenes, achieves **85.28**, confirming its reliable compositional fidelity under complex prompts.
 
-To perform a fine-grained analysis, we evaluated our model on OneIG-Bench \[7\] with English prompts. This benchmark assesses performance across areas such as alignment, text rendering, reasoning and stylistic control. As shown in Table 3, achieves an overall score of **0.417**. This result significantly outperforms its autoregressive peers, such as Emu3 \[81\] (**0.311**) and Janus-Pro \[11\] (**0.267**).
+To perform a fine-grained analysis, we evaluated our model on OneIG-Bench [7] with English prompts. This benchmark assesses performance across areas such as alignment, text rendering, reasoning and stylistic control. As shown in Table 3, achieves an overall score of **0.417**. This result significantly outperforms its autoregressive peers, such as Emu3 [81] (**0.311**) and Janus-Pro [11] (**0.267**).
 
 #### World Knowledge.
 
-To evaluate ’s ability to integrate world knowledge into image generation, we use the WISE benchmark \[50\], which emphasizes factual grounding and semantic understanding. As shown in Table 4, achieves the best performance among autoregressive models with an overall score of **0.54** (**0.67** with Self-CoT), also exceeding most diffusion models. Notably, under the prompt rewrite protocol, its score increases to **0.79** (**0.83** with Self-CoT). Collectively, these results demonstrate ’s robust knowledge-aware semantic alignment and cross-domain reasoning capabilities.
+To evaluate ’s ability to integrate world knowledge into image generation, we use the WISE benchmark [50], which emphasizes factual grounding and semantic understanding. As shown in Table 4, achieves the best performance among autoregressive models with an overall score of **0.54** (**0.67** with Self-CoT), also exceeding most diffusion models. Notably, under the prompt rewrite protocol, its score increases to **0.79** (**0.83** with Self-CoT). Collectively, these results demonstrate ’s robust knowledge-aware semantic alignment and cross-domain reasoning capabilities.
 
 | **Model** | **Cultural** | **Time** | **Space** | **Biology** | **Physics** | **Chemistry** | **Overall$\uparrow$** | **Overall (Rewrite)$\uparrow$** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | ***Proprietary*** |  |  |  |  |  |  |  |  |
-| GPT-4o \[53\] | **0.81** | **0.71** | **0.89** | **0.83** | **0.79** | **0.74** | **0.80** | \- |
+| GPT-4o [53] | **0.81** | **0.71** | **0.89** | **0.83** | **0.79** | **0.74** | **0.80** | \- |
 | ***Diffusion*** |  |  |  |  |  |  |  |  |
-| Stable Diffusion 1.5 \[62\] | 0.34 | 0.35 | 0.32 | 0.28 | 0.29 | 0.21 | 0.32 | 0.50 |
-| Stable Diffusion XL \[56\] | 0.43 | 0.48 | 0.47 | 0.44 | 0.45 | 0.27 | 0.43 | 0.65 |
-| Stable Diffusion 3.5 Large \[64\] | 0.44 | 0.50 | 0.58 | 0.44 | 0.52 | 0.31 | 0.46 | 0.72 |
-| PixArt-Alpha \[9\] | 0.45 | 0.50 | 0.48 | 0.49 | 0.56 | 0.34 | 0.47 | 0.63 |
-| Playground v2.5 \[37\] | 0.49 | 0.58 | 0.55 | 0.43 | 0.48 | 0.33 | 0.49 | 0.71 |
-| Flux.1-dev \[32\] | 0.48 | 0.58 | 0.62 | 0.42 | 0.51 | 0.35 | 0.50 | 0.73 |
-| MetaQuery-XL \[54\] | 0.56 | 0.55 | 0.62 | 0.49 | 0.63 | 0.41 | 0.55 | \- |
-| BAGEL \[15\] | 0.44/*0.76*$^\dag$ | 0.55/*0.69*$^\dag$ | 0.68/0.75$^\dag$ | 0.44/*0.65*$^\dag$ | 0.60/*0.75*$^\dag$ | 0.39/*0.58*$^\dag$ | 0.52/*0.70*$^\dag$ | 0.71/0.77$^\dag$ |
-| Qwen-Image \[84\] | 0.62 | 0.63 | *0.77* | 0.57 | *0.75* | 0.40 | 0.62 | \- |
+| Stable Diffusion 1.5 [62] | 0.34 | 0.35 | 0.32 | 0.28 | 0.29 | 0.21 | 0.32 | 0.50 |
+| Stable Diffusion XL [56] | 0.43 | 0.48 | 0.47 | 0.44 | 0.45 | 0.27 | 0.43 | 0.65 |
+| Stable Diffusion 3.5 Large [64] | 0.44 | 0.50 | 0.58 | 0.44 | 0.52 | 0.31 | 0.46 | 0.72 |
+| PixArt-Alpha [9] | 0.45 | 0.50 | 0.48 | 0.49 | 0.56 | 0.34 | 0.47 | 0.63 |
+| Playground v2.5 [37] | 0.49 | 0.58 | 0.55 | 0.43 | 0.48 | 0.33 | 0.49 | 0.71 |
+| Flux.1-dev [32] | 0.48 | 0.58 | 0.62 | 0.42 | 0.51 | 0.35 | 0.50 | 0.73 |
+| MetaQuery-XL [54] | 0.56 | 0.55 | 0.62 | 0.49 | 0.63 | 0.41 | 0.55 | \- |
+| BAGEL [15] | 0.44/*0.76*$^\dag$ | 0.55/*0.69*$^\dag$ | 0.68/0.75$^\dag$ | 0.44/*0.65*$^\dag$ | 0.60/*0.75*$^\dag$ | 0.39/*0.58*$^\dag$ | 0.52/*0.70*$^\dag$ | 0.71/0.77$^\dag$ |
+| Qwen-Image [84] | 0.62 | 0.63 | *0.77* | 0.57 | *0.75* | 0.40 | 0.62 | \- |
 | ***AutoRegressive*** |  |  |  |  |  |  |  |  |
-| Show-o-512 \[89\] | 0.28 | 0.40 | 0.48 | 0.30 | 0.46 | 0.30 | 0.35 | 0.64 |
-| VILA-U \[86\] | 0.26 | 0.33 | 0.37 | 0.35 | 0.39 | 0.23 | 0.31 | \- |
-| Emu3 \[81\] | 0.34 | 0.45 | 0.48 | 0.41 | 0.45 | 0.27 | 0.39 | 0.63 |
-| Janus-Pro-7B \[11\] | 0.30 | 0.37 | 0.49 | 0.36 | 0.42 | 0.26 | 0.35 | 0.71 |
+| Show-o-512 [89] | 0.28 | 0.40 | 0.48 | 0.30 | 0.46 | 0.30 | 0.35 | 0.64 |
+| VILA-U [86] | 0.26 | 0.33 | 0.37 | 0.35 | 0.39 | 0.23 | 0.31 | \- |
+| Emu3 [81] | 0.34 | 0.45 | 0.48 | 0.41 | 0.45 | 0.27 | 0.39 | 0.63 |
+| Janus-Pro-7B [11] | 0.30 | 0.37 | 0.49 | 0.36 | 0.42 | 0.26 | 0.35 | 0.71 |
 |  | 0.51/0.70$^\dag$  | 0.54/0.65$^\dag$  | 0.61/0.69$^\dag$  | 0.52/0.63$^\dag$  | 0.63/0.73$^\dag$  | 0.48/0.52$^\dag$  | 0.54/0.67$^\dag$  | *0.79*/**0.83**$^\dag$  |
 
-Table 4: Comparison of world knowledge reasoning on WISE \[50\]. $\dag$ result is with Self-CoT.
+Table 4: Comparison of world knowledge reasoning on WISE [50]. $\dag$ result is with Self-CoT.
 
 | **Model** | **GEdit-Bench-EN (Full Set)$\uparrow$** | **GEdit-Bench-CN (Full Set)$\uparrow$** | **ImgEdit-Bench$\uparrow$** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | **G_SC** | **G_PQ** | **G_O** | **G_SC** | **G_PQ** | **G_O** |  |
 | ***Proprietary*** |  |  |  |  |  |  |  |
-| Gemini 2.0 \[24\] | 6.87 | 7.44 | 6.51 | 5.26 | 7.60 | 5.14 | \- |
-| Doubao \[63\] | 7.22 | 7.89 | 6.98 | 7.17 | *7.79* | 6.84 | \- |
-| GPT-4o \[53\] | **7.74** | **8.13** | **7.49** | *7.52* | **8.02** | **7.30** | **4.20** |
-| Flux.1-Kontext-pro \[34\] | 7.02 | *7.60* | 6.56 | 1.11 | 7.36 | 1.23 | \- |
+| Gemini 2.0 [24] | 6.87 | 7.44 | 6.51 | 5.26 | 7.60 | 5.14 | \- |
+| Doubao [63] | 7.22 | 7.89 | 6.98 | 7.17 | *7.79* | 6.84 | \- |
+| GPT-4o [53] | **7.74** | **8.13** | **7.49** | *7.52* | **8.02** | **7.30** | **4.20** |
+| Flux.1-Kontext-pro [34] | 7.02 | *7.60* | 6.56 | 1.11 | 7.36 | 1.23 | \- |
 | ***Open-source*** |  |  |  |  |  |  |  |
-| Instruct-Pix2Pix \[4\] | 3.30 | 6.19 | 3.22 | \- | \- | \- | 1.88 |
-| MagicBrush \[101\] | 4.52 | 6.37 | 4.19 | \- | \- | \- | 1.83 |
-| AnyEdit \[98\] | 3.05 | 5.88 | 2.85 | \- | \- | \- | 2.45 |
-| OmniGen \[87\] | 5.88 | 5.87 | 5.01 | \- | \- | \- | 2.96 |
-| OmniGen2 \[85\] | 7.16 | 6.77 | 6.41 | \- | \- | \- | 3.44 |
-| Step1X-Edit v1.0 \[43\] | 7.13 | 7.00 | 6.44 | 7.30 | 7.14 | 6.66 | 3.06 |
-| Step1X-Edit v1.1 \[43\] | *7.66* | 7.35 | 6.97 | **7.65** | 7.40 | *6.98* | \- |
-| BAGEL \[15\] | 7.36 | 6.83 | 6.52 | 7.34 | 6.85 | 6.50 | 3.42 |
-| Flux.1-Kontext-dev \[34\] | \- | \- | 6.26 | \- | \- | \- | 3.71 |
-| GPT-Image-Edit \[82\] | \- | \- | *7.24* | \- | \- | \- | *3.80* |
+| Instruct-Pix2Pix [4] | 3.30 | 6.19 | 3.22 | \- | \- | \- | 1.88 |
+| MagicBrush [101] | 4.52 | 6.37 | 4.19 | \- | \- | \- | 1.83 |
+| AnyEdit [98] | 3.05 | 5.88 | 2.85 | \- | \- | \- | 2.45 |
+| OmniGen [87] | 5.88 | 5.87 | 5.01 | \- | \- | \- | 2.96 |
+| OmniGen2 [85] | 7.16 | 6.77 | 6.41 | \- | \- | \- | 3.44 |
+| Step1X-Edit v1.0 [43] | 7.13 | 7.00 | 6.44 | 7.30 | 7.14 | 6.66 | 3.06 |
+| Step1X-Edit v1.1 [43] | *7.66* | 7.35 | 6.97 | **7.65** | 7.40 | *6.98* | \- |
+| BAGEL [15] | 7.36 | 6.83 | 6.52 | 7.34 | 6.85 | 6.50 | 3.42 |
+| Flux.1-Kontext-dev [34] | \- | \- | 6.26 | \- | \- | \- | 3.71 |
+| GPT-Image-Edit [82] | \- | \- | *7.24* | \- | \- | \- | *3.80* |
 |  | 7.15 | 7.01 | 6.58 | 6.88 | 7.02 | 6.40 | 3.71 |
 
-Table 5: Comparison of image editing performance on GEdit-Bench (Full Set) \[43\] and ImgEdit-Bench \[95\]. G_SC, G_PQ, and G_O refer to the metrics evaluated by GPT-4.1 \[52\]. Performance is evaluated based on the with 1:1 aspect ratio.
+Table 5: Comparison of image editing performance on GEdit-Bench (Full Set) [43] and ImgEdit-Bench [95]. G_SC, G_PQ, and G_O refer to the metrics evaluated by GPT-4.1 [52]. Performance is evaluated based on the with 1:1 aspect ratio.
 
 ## 5.2 Performance of Image Editing
 
 #### Quantitative Results on Editing Benchmarks.
 
-We developed by finetuning on 1M high-quality edit-only data in Section 3.3, demonstrates competitive performance against advanced diffusion-based models. As shown in Table 5, achieves scores of **6.58** on GEdit-Bench-EN \[43\] and **3.71** on ImgEdit-Bench \[95\], indicating its strong practical editing capabilities.
+We developed by finetuning on 1M high-quality edit-only data in Section 3.3, demonstrates competitive performance against advanced diffusion-based models. As shown in Table 5, achieves scores of **6.58** on GEdit-Bench-EN [43] and **3.71** on ImgEdit-Bench [95], indicating its strong practical editing capabilities.
 
 # 6 Discussions
 
@@ -308,7 +308,7 @@ We developed by finetuning on 1M high-quality edit-only data in Section 3.3, dem
 
 Figure 4: Images generated under different flow-matching heads.
 
-A key architectural distinction of our framework is its direct, autoregressive modeling of continuous image tokens using a flow matching objective. Prevailing autoregressive models for image generation  \[67, 68, 17, 105, 10\] typically rely on heavy diffusion models for an entire image: an autoregressive model first produces a semantic embedding, which is then used to condition a diffusion model that generates an entire image in a single denoising process. In contrast, our model autoregressively generates the image patch-by-patch \[31, 8, 21\], modeling the distribution of each patch with a significantly more lightweight flow matching model. We argue that this establishes our framework under the pure autoregressive paradigm with next-token prediction (NTP) modeling, rather than a diffusion model merely orchestrated by a Transformer.
+A key architectural distinction of our framework is its direct, autoregressive modeling of continuous image tokens using a flow matching objective. Prevailing autoregressive models for image generation  [67, 68, 17, 105, 10] typically rely on heavy diffusion models for an entire image: an autoregressive model first produces a semantic embedding, which is then used to condition a diffusion model that generates an entire image in a single denoising process. In contrast, our model autoregressively generates the image patch-by-patch [31, 8, 21], modeling the distribution of each patch with a significantly more lightweight flow matching model. We argue that this establishes our framework under the pure autoregressive paradigm with next-token prediction (NTP) modeling, rather than a diffusion model merely orchestrated by a Transformer.
 
 A key finding from our experiments is the model’s surprising insensitivity to the size of its flow-matching head. We ablated this on three heads with different sizes (small, base, and large). For each experiment, we re-initialized and trained only the head for 10k steps. Despite the significant variation in model size, all three heads produced remarkably similar results (Figure 4, Figure 4). This insensitivity to the head’s size strongly suggests that the transformer backbone performs the core generative modeling of the conditional distribution $p(x_i \mid x_{<i})$. The flow-matching head, akin to the LM head in language models, primarily acts as a lightweight sampler that translates the transformer’s contextual prediction into a continuous token. Consequently, the essential generative logic resides within the transformer’s autoregressive NTP process.
 
@@ -320,7 +320,7 @@ Figure 5: Evolution of per-token mean and variance over sampling steps under two
 
 #### Mitigating Instability under Strong Classifier-Free Guidance.
 
-A known failure mode in VAE-based autoregressive models is the emergence of visual artifacts, such as gray patches, particularly under strong classifier-free guidance scales \[20\]. While prior work hypothesized this instability stemmed from discontinuities in 1D positional embeddings, our analysis reveals that the root cause lies in the amplification of token-level distributional shifts under high guidance scales.
+A known failure mode in VAE-based autoregressive models is the emergence of visual artifacts, such as gray patches, particularly under strong classifier-free guidance scales [20]. While prior work hypothesized this instability stemmed from discontinuities in 1D positional embeddings, our analysis reveals that the root cause lies in the amplification of token-level distributional shifts under high guidance scales.
 
 At inference time, CFG is introduced to enhance conditional fidelity. The guided prediction $\tilde{v}$ is computed via an interpolation: $$\begin{equation}
 \tilde{v}(x|y) = (1-w)\ \cdot v_\theta(x | \varnothing) + w \cdot v_\theta(x|y)
@@ -340,28 +340,28 @@ Figure 7: Latent distributions in 16 channels for three VAE variants: Flux.1-dev
 
 A key finding of our work is a counterintuitive inverse correlation between the generation loss and the final synthesis quality of the autoregressive model. Specifically, applying higher noise intensity ($\gamma$ in Equation 3) during tokenizer training increases generation loss but paradoxically improves the quality of the generated images. For instance, uses a tokenizer trained at $\gamma=0.5$, which incurred the highest generation loss yet produced the highest-fidelity images. Conversely, tokenizers trained for low generation loss caused the autoregressive model to yield outputs resembling pure noise.
 
-We attribute this phenomenon to noise regularization, cultivating a well-conditioned latent space. This process enhances two key properties: the tokenizer decoder’s robustness to latent perturbations (Figure 6) and a more dispersed latent distribution (Figure 7), a property prior work has also found beneficial for generation \[93, 94, 69\]. While it remains unclear whether robustness or dispersion plays a critical role, these results underscore the practical benefits of noise-based regularization and highlight promising directions for future analysis.
+We attribute this phenomenon to noise regularization, cultivating a well-conditioned latent space. This process enhances two key properties: the tokenizer decoder’s robustness to latent perturbations (Figure 6) and a more dispersed latent distribution (Figure 7), a property prior work has also found beneficial for generation [93, 94, 69]. While it remains unclear whether robustness or dispersion plays a critical role, these results underscore the practical benefits of noise-based regularization and highlight promising directions for future analysis.
 
 #### Reconstruction Quality is the Upper Bound of Generation Quality.
 
 | **Tokenizer** | **Latent Shape** | **PSNR $\uparrow$** | **SSIM $\uparrow$** |
 |:---|:--:|:--:|:--:|
 | ***Discrete Tokenizer*** |  |  |  |
-| SBER-MoVQGAN (270M) \[104\] | 32x32 | 27.04 | 0.74 |
-| LlamaGen \[66\] | 32x32 | 24.44 | 0.77 |
-| VAR \[72\] | 680 | 22.12 | 0.62 |
-| TiTok-S-128 \[99\] | 128 | 17.52 | 0.44 |
-| Sefltok \[78\] | 1024 | 26.30 | 0.81 |
+| SBER-MoVQGAN (270M) [104] | 32x32 | 27.04 | 0.74 |
+| LlamaGen [66] | 32x32 | 24.44 | 0.77 |
+| VAR [72] | 680 | 22.12 | 0.62 |
+| TiTok-S-128 [99] | 128 | 17.52 | 0.44 |
+| Sefltok [78] | 1024 | 26.30 | 0.81 |
 | ***Continuous Tokenizer*** |  |  |  |
-| Stable Diffusion 1.5 \[62\] | 32x32x4 | 25.18 | 0.73 |
-| Stable Diffusion XL \[56\] | 32x32x4 | 26.22 | 0.77 |
-| Stable Diffusion 3 Medium \[19\] | 32x32x16 | 30.00 | 0.88 |
-| Flux.1-dev \[32\] | 32x32x16 | **31.64** | **0.91** |
+| Stable Diffusion 1.5 [62] | 32x32x4 | 25.18 | 0.73 |
+| Stable Diffusion XL [56] | 32x32x4 | 26.22 | 0.77 |
+| Stable Diffusion 3 Medium [19] | 32x32x16 | 30.00 | 0.88 |
+| Flux.1-dev [32] | 32x32x16 | **31.64** | **0.91** |
 |  | 32x32x16 | *30.60* | *0.89* |
 
-Table 8: Comparison of reconstruction performance on ImageNet-1K 256$\times$256 \[16\].
+Table 8: Comparison of reconstruction performance on ImageNet-1K 256$\times$256 [16].
 
-The reconstruction fidelity of the image tokenizer fundamentally determines the upper bound for the quality of the final generated image, particularly for fine details and textures. This principle has been validated in numerous recent studies \[19, 32, 12\], leading to a trend in the diffusion paradigm of building generative models on top of VAEs with exceptional reconstruction performance (e.g., PSNR \> 30). In contrast, VQ-based autoregressive models have historically struggled to surpass this threshold, as shown in Table 8. While a trade-off between reconstruction and generation quality is often debated \[94\], our work successfully applies autoregressive models to high-fidelity continuous VAEs, bridging this gap.
+The reconstruction fidelity of the image tokenizer fundamentally determines the upper bound for the quality of the final generated image, particularly for fine details and textures. This principle has been validated in numerous recent studies [19, 32, 12], leading to a trend in the diffusion paradigm of building generative models on top of VAEs with exceptional reconstruction performance (e.g., PSNR \> 30). In contrast, VQ-based autoregressive models have historically struggled to surpass this threshold, as shown in Table 8. While a trade-off between reconstruction and generation quality is often debated [94], our work successfully applies autoregressive models to high-fidelity continuous VAEs, bridging this gap.
 
 ## 6.3 Limitations and Challenges
 
@@ -377,7 +377,7 @@ Figure 8: Failure cases for high-dimensional continuous tokens.
 
 #### Inference Latency of Sequential Decoding.
 
-A theoretical analysis of per-token latency on an H100 GPU (983 TFLOPS, 3.36 TB/s bandwidth) with a batch size of 1, as detailed in Table 9, decomposes the contributions of individual components. The results show that the dominant bottleneck lies in the serial decoding of the LLM, while the multi-step sampling in the flow-matching head also constitutes a substantial portion of the per-token generation cost. These observations suggest two promising directions for accelerating inference. First, the efficiency of the flow matching head could be improved by reducing its parameter count, applying distillation to achieve few-step generation \[49\], or using more advanced few-step samplers \[45, 46\]. Second, the autoregressive backbone could be accelerated by adapting recent advances from the LLM field, such as speculative decoding \[35\] or multi-token prediction \[26\], to the domain of image token generation.
+A theoretical analysis of per-token latency on an H100 GPU (983 TFLOPS, 3.36 TB/s bandwidth) with a batch size of 1, as detailed in Table 9, decomposes the contributions of individual components. The results show that the dominant bottleneck lies in the serial decoding of the LLM, while the multi-step sampling in the flow-matching head also constitutes a substantial portion of the per-token generation cost. These observations suggest two promising directions for accelerating inference. First, the efficiency of the flow matching head could be improved by reducing its parameter count, applying distillation to achieve few-step generation [49], or using more advanced few-step samplers [45, 46]. Second, the autoregressive backbone could be accelerated by adapting recent advances from the LLM field, such as speculative decoding [35] or multi-token prediction [26], to the domain of image token generation.
 
 | **Sequence Length** | **Last-token Latency (ms)** | **Accumulated Latency (s)** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -390,7 +390,7 @@ Table 9: Inference latency breakdown at 983 TFLOP/s compute and 3.36 TB/s memor
 
 #### Challenges in High-Resolution Training.
 
-Our framework faces two primary challenges in scaling to high-resolution image generation, particularly when compared to diffusion models, which benefit from well-established techniques \[19, 9\] in this domain. First, the strictly sequential nature of autoregressive generation requires substantially more training steps to converge at higher resolutions. In contrast, diffusion models refine the entire image in parallel at each iteration, enabling more direct exploitation of 2D spatial inductive biases. Second, techniques recently developed for high-resolution diffusion models, such as timestep shift, are difficult to adapt to our setting. This limitation arises because the Flow Matching Head acts primarily as a lightweight sampler, while the transformer backbone performs the core generative modeling; thus, modifications to the sampling process have only a marginal impact on the final output. Designing high-resolution generation strategies specifically for patch-wise autoregressive models remains an important direction for future research.
+Our framework faces two primary challenges in scaling to high-resolution image generation, particularly when compared to diffusion models, which benefit from well-established techniques [19, 9] in this domain. First, the strictly sequential nature of autoregressive generation requires substantially more training steps to converge at higher resolutions. In contrast, diffusion models refine the entire image in parallel at each iteration, enabling more direct exploitation of 2D spatial inductive biases. Second, techniques recently developed for high-resolution diffusion models, such as timestep shift, are difficult to adapt to our setting. This limitation arises because the Flow Matching Head acts primarily as a lightweight sampler, while the transformer backbone performs the core generative modeling; thus, modifications to the sampling process have only a marginal impact on the final output. Designing high-resolution generation strategies specifically for patch-wise autoregressive models remains an important direction for future research.
 
 #### Challenges in SFT.
 

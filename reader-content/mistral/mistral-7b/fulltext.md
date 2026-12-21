@@ -26,11 +26,11 @@ We introduce Mistral 7B, a 7–billion-parameter language model engineered for 
 
 # 1 Introduction
 
-In the rapidly evolving domain of Natural Language Processing (NLP), the race towards higher model performance often necessitates an escalation in model size. However, this scaling tends to increase computational costs and inference latency, thereby raising barriers to deployment in practical, real-world scenarios. In this context, the search for balanced models delivering both high-level performance and efficiency becomes critically essential. Our model, Mistral 7B, demonstrates that a carefully designed language model can deliver high performance while maintaining an efficient inference. Mistral 7B outperforms the previous best 13B model (Llama 2, \[26\]) across all tested benchmarks, and surpasses the best 34B model (LLaMa 34B, \[25\]) in mathematics and code generation. Furthermore, Mistral 7B approaches the coding performance of Code-Llama 7B \[20\], without sacrificing performance on non-code related benchmarks.
+In the rapidly evolving domain of Natural Language Processing (NLP), the race towards higher model performance often necessitates an escalation in model size. However, this scaling tends to increase computational costs and inference latency, thereby raising barriers to deployment in practical, real-world scenarios. In this context, the search for balanced models delivering both high-level performance and efficiency becomes critically essential. Our model, Mistral 7B, demonstrates that a carefully designed language model can deliver high performance while maintaining an efficient inference. Mistral 7B outperforms the previous best 13B model (Llama 2, [26]) across all tested benchmarks, and surpasses the best 34B model (LLaMa 34B, [25]) in mathematics and code generation. Furthermore, Mistral 7B approaches the coding performance of Code-Llama 7B [20], without sacrificing performance on non-code related benchmarks.
 
-Mistral 7B leverages grouped-query attention (GQA) \[1\], and sliding window attention (SWA) \[6, 3\]. GQA significantly accelerates the inference speed, and also reduces the memory requirement during decoding, allowing for higher batch sizes hence higher throughput, a crucial factor for real-time applications. In addition, SWA is designed to handle longer sequences more effectively at a reduced computational cost, thereby alleviating a common limitation in LLMs. These attention mechanisms collectively contribute to the enhanced performance and efficiency of Mistral 7B.
+Mistral 7B leverages grouped-query attention (GQA) [1], and sliding window attention (SWA) [6, 3]. GQA significantly accelerates the inference speed, and also reduces the memory requirement during decoding, allowing for higher batch sizes hence higher throughput, a crucial factor for real-time applications. In addition, SWA is designed to handle longer sequences more effectively at a reduced computational cost, thereby alleviating a common limitation in LLMs. These attention mechanisms collectively contribute to the enhanced performance and efficiency of Mistral 7B.
 
-Mistral 7B is released under the Apache 2.0 license. This release is accompanied by a reference implementation[^1] facilitating easy deployment either locally or on cloud platforms such as AWS, GCP, or Azure using the vLLM \[17\] inference server and SkyPilot [^2]. Integration with Hugging Face [^3] is also streamlined for easier integration. Moreover, Mistral 7B is crafted for ease of fine-tuning across a myriad of tasks. As a demonstration of its adaptability and superior performance, we present a chat model fine-tuned from Mistral 7B that significantly outperforms the Llama 2 13B – Chat model.
+Mistral 7B is released under the Apache 2.0 license. This release is accompanied by a reference implementation[^1] facilitating easy deployment either locally or on cloud platforms such as AWS, GCP, or Azure using the vLLM [17] inference server and SkyPilot [^2]. Integration with Hugging Face [^3] is also streamlined for easier integration. Moreover, Mistral 7B is crafted for ease of fine-tuning across a myriad of tasks. As a demonstration of its adaptability and superior performance, we present a chat model fine-tuned from Mistral 7B that significantly outperforms the Llama 2 13B – Chat model.
 
 Mistral 7B takes a significant step in balancing the goals of getting high performance while keeping large language models efficient. Through our work, our aim is to help the community create more affordable, efficient, and high-performing language models that can be used in a wide range of real-world applications.
 
@@ -56,9 +56,9 @@ r0.275
 
 Table 1: **Model architecture.**
 
-Mistral 7B is based on a transformer architecture \[27\]. The main parameters of the architecture are summarized in Table 1. Compared to Llama, it introduces a few changes that we summarize below.
+Mistral 7B is based on a transformer architecture [27]. The main parameters of the architecture are summarized in Table 1. Compared to Llama, it introduces a few changes that we summarize below.
 
-**Sliding Window Attention.** SWA exploits the stacked layers of a transformer to attend information beyond the window size $W$. The hidden state in position $i$ of the layer $k$, $h_i$, attends to all hidden states from the previous layer with positions between $i-W$ and $i$. Recursively, $h_i$ can access tokens from the input layer at a distance of up to $W \times k$ tokens, as illustrated in Figure 1. At the last layer, using a window size of $W=4096$, we have a theoretical attention span of approximately $131K$ tokens. In practice, for a sequence length of 16K and $W=4096$, changes made to FlashAttention \[11\] and xFormers \[18\] yield a 2x speed improvement over a vanilla attention baseline.
+**Sliding Window Attention.** SWA exploits the stacked layers of a transformer to attend information beyond the window size $W$. The hidden state in position $i$ of the layer $k$, $h_i$, attends to all hidden states from the previous layer with positions between $i-W$ and $i$. Recursively, $h_i$ can access tokens from the input layer at a distance of up to $W \times k$ tokens, as illustrated in Figure 1. At the last layer, using a window size of $W=4096$, we have a theoretical attention span of approximately $131K$ tokens. In practice, for a sequence length of 16K and $W=4096$, changes made to FlashAttention [11] and xFormers [18] yield a 2x speed improvement over a vanilla attention baseline.
 
 **Rolling Buffer Cache.** A fixed attention span means that we can limit our cache size using a rolling buffer cache. The cache has a fixed size of $W$, and the keys and values for the timestep $i$ are stored in position $i \bmod W$ of the cache. As a result, when the position $i$ is larger than $W$, past values in the cache are overwritten, and the size of the cache stops increasing. We provide an illustration in Figure 2 for $W=3$. On a sequence length of 32k tokens, this reduces the cache memory usage by 8x, without impacting the model quality.
 
@@ -74,17 +74,17 @@ Figure 3: **Pre-fill and chunking.** During pre-fill of the cache, long sequence
 
 We compare Mistral 7B to Llama, and re-run all benchmarks with our own evaluation pipeline for fair comparison. We measure performance on a wide variety of tasks categorized as follow:
 
-- **Commonsense Reasoning (0-shot):** Hellaswag \[28\], Winogrande \[21\], PIQA \[4\], SIQA \[22\], OpenbookQA \[19\], ARC-Easy, ARC-Challenge \[9\], CommonsenseQA \[24\]
+- **Commonsense Reasoning (0-shot):** Hellaswag [28], Winogrande [21], PIQA [4], SIQA [22], OpenbookQA [19], ARC-Easy, ARC-Challenge [9], CommonsenseQA [24]
 
-- **World Knowledge (5-shot):** NaturalQuestions \[16\], TriviaQA \[15\]
+- **World Knowledge (5-shot):** NaturalQuestions [16], TriviaQA [15]
 
-- **Reading Comprehension (0-shot):** BoolQ \[8\], QuAC \[7\]
+- **Reading Comprehension (0-shot):** BoolQ [8], QuAC [7]
 
-- **Math:** GSM8K \[10\] (8-shot) with maj@8 and MATH \[13\] (4-shot) with maj@4
+- **Math:** GSM8K [10] (8-shot) with maj@8 and MATH [13] (4-shot) with maj@4
 
-- **Code:** Humaneval \[5\] (0-shot) and MBPP \[2\] (3-shot)
+- **Code:** Humaneval [5] (0-shot) and MBPP [2] (3-shot)
 
-- **Popular aggregated results:** MMLU \[12\] (5-shot), BBH \[23\] (3-shot), and AGI Eval \[29\] (3-5-shot, English multiple-choice questions only)
+- **Popular aggregated results:** MMLU [12] (5-shot), BBH [23] (3-shot), and AGI Eval [29] (3-5-shot, English multiple-choice questions only)
 
 Detailed results for Mistral 7B, Llama 2 7B/13B, and Code-Llama 7B are reported in Table 2. Figure 4 compares the performance of Mistral 7B with Llama 2 7B/13B, and Llama 1 34B[^4] in different categories. Mistral 7B surpasses Llama 2 13B across all metrics, and outperforms Llama 1 34B on most benchmarks. In particular, Mistral 7B displays a superior performance in code, mathematics, and reasoning benchmarks.
 
@@ -248,7 +248,7 @@ The use cases are vast, from moderating comments on social media or forums to br
 
 # 6 Conclusion
 
-Our work on Mistral 7B demonstrates that language models may compress knowledge more than what was previously thought. This opens up interesting perspectives: the field has so far put the emphasis on scaling laws in 2 dimensions (directly associating model capabilities to training cost, as in \[14\]); the problem is rather 3 dimensional (model capabilities, training cost, inference cost), and much remains to be explored to obtain the best performance with the smallest possible model.
+Our work on Mistral 7B demonstrates that language models may compress knowledge more than what was previously thought. This opens up interesting perspectives: the field has so far put the emphasis on scaling laws in 2 dimensions (directly associating model capabilities to training cost, as in [14]); the problem is rather 3 dimensional (model capabilities, training cost, inference cost), and much remains to be explored to obtain the best performance with the smallest possible model.
 
 # Acknowledgements
 

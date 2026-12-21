@@ -8,7 +8,7 @@
 
 | 类型 | 已收录报告 |
 | --- | ---: |
-| [技术报告](technical-reports/README_CN.md) | 44 |
+| [技术报告](technical-reports/README_CN.md) | 45 |
 | [模型卡](model-cards/README_CN.md) | 0 |
 | [系统卡](system-cards/README_CN.md) | 0 |
 
@@ -17,7 +17,11 @@
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
 | 2026-12-11 | [Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model](https://arxiv.org/abs/2612.18943) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2612.18943) |
+| 2026-12-09 | [Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation](https://arxiv.org/abs/2612.15631) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2612.15631) |
+| 2026-12-08 | Qwen-Audio-3.1-Understanding 音频语言模型 — 阿里云百炼（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-understanding) |
 | 2026-12-04 | Qwen4-35B-A3B (official Hugging Face model card, Qwen org)（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| 2026-12-02 | 模型上新｜Qwen-Audio-3.1-Captioner 音频全信息打标模型上线（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://qwenaudio.github.io/blog/qwen-audio-3-1-captioner/) |
+| 2026-11-23 | Qwen-Audio-3.1-Live 实时语音对话 — 阿里云百炼（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live) |
 | 2026-10-20 | [Qwen-Audio-3.1-ASR Technical Report](https://arxiv.org/abs/2610.28711) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.28711) |
 | 2026-09-22 | [Qwen3.8-Omni: Towards Native Omni-Modal Agents](https://arxiv.org/abs/2609.25611) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2609.25611) |
 | 2026-09-07 | [Qwen-Audio-3.0-ASR Technical Report](https://arxiv.org/abs/2609.07549) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2609.07549) |

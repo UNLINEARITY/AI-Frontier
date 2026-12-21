@@ -20,13 +20,13 @@ NVIDIA
 
 # 1 Introduction
 
-We introduce Nemotron Nano V2 VL, an efficient 12B vision–language model that achieves leading accuracy on OCRBench v2 \[32\] private data leaderboard[^1], along with strong performance in reasoning, document understanding, long-video comprehension, visual question answering, and STEM reasoning. Nemotron Nano V2 VL delivers substantial improvements over our previous model, Llama-3.1-Nemotron-Nano-VL-8B[^2], driven by enhancements in model architecture, dataset composition, and training methodology. These gains stem from the inclusion of higher-quality reasoning data, expanded OCR datasets, and additional long-context datasets.
+We introduce Nemotron Nano V2 VL, an efficient 12B vision–language model that achieves leading accuracy on OCRBench v2 [32] private data leaderboard[^1], along with strong performance in reasoning, document understanding, long-video comprehension, visual question answering, and STEM reasoning. Nemotron Nano V2 VL delivers substantial improvements over our previous model, Llama-3.1-Nemotron-Nano-VL-8B[^2], driven by enhancements in model architecture, dataset composition, and training methodology. These gains stem from the inclusion of higher-quality reasoning data, expanded OCR datasets, and additional long-context datasets.
 
 In addition to overall benchmark improvements, we extend the model’s context length from 16K to 128K, enabling better handling of long videos and complex reasoning tasks. Consistent with our prior open-source efforts, we release the model weights, along with substantial portions of the training datasets, recipes, and codebase, to support continued research and development.
 
-Nemotron Nano V2 VL builds on top of the Nemotron Nano V2 \[95\] 12B reasoning LLM and RADIOv2.5 vision encoder \[42\]. In addition, Nemotron Nano V2 VL adopts the multimodal fusion architecture, training recipe as well as data strategy similar to Eagle 2 and 2.5 \[68, 25\]. We use the open-source Megatron \[92\] framework to train the model in FP8 precision using Supervised Finetuning (SFT) across several vision and text domains, followed by additional SFT stages to further improve video understanding, long context performance, and recover text-only capabilities to achieve competitive results across many vision and text benchmarks.
+Nemotron Nano V2 VL builds on top of the Nemotron Nano V2 [95] 12B reasoning LLM and RADIOv2.5 vision encoder [42]. In addition, Nemotron Nano V2 VL adopts the multimodal fusion architecture, training recipe as well as data strategy similar to Eagle 2 and 2.5 [68, 25]. We use the open-source Megatron [92] framework to train the model in FP8 precision using Supervised Finetuning (SFT) across several vision and text domains, followed by additional SFT stages to further improve video understanding, long context performance, and recover text-only capabilities to achieve competitive results across many vision and text benchmarks.
 
-Compared to Llama-3.1-Nemotron-Nano-VL-8B, the hybrid Mamba-Transformer architecture of the LLM offers 35% higher throughput in long multi-page document understanding scenarios. Additionally, we employ Efficient Video Sampling (EVS) \[14\] to accelerate throughput in video understanding use cases by 2x or more with minimal or no impact on accuracy.
+Compared to Llama-3.1-Nemotron-Nano-VL-8B, the hybrid Mamba-Transformer architecture of the LLM offers 35% higher throughput in long multi-page document understanding scenarios. Additionally, we employ Efficient Video Sampling (EVS) [14] to accelerate throughput in video understanding use cases by 2x or more with minimal or no impact on accuracy.
 
 Furthermore, Nemotron Nano V2 VL supports both reasoning-on and reasoning-off modes, with the former enabling extended reasoning for tasks that require more complex problem-solving. This design enables a balanced trade-off between computational efficiency and task performance.
 
@@ -52,9 +52,9 @@ The remainder of this report is organized as follows: Section 2 describes the mo
 
 Figure 1: Visualization of our VLM architecture. For images, we extract a dynamic number of tiles based on the image aspect ratio. For videos, we uniformly extract frames. Tiles and frames are resized to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>512</mn><mo>×</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">512 \times 512</annotation></semantics></math> pixels, and go through the RADIO vision encoder and an MLP connector. The image and text embeddings are interleaved, and fed to the Nemotron-Nano-12B-V2 LLM.
 
-As illustrated in Figure  1, Nemotron Nano V2 VL consists of three modules: a vision encoder, an MLP projector, and a language model. We initialize the vision encoder using the c-RADIOv2-VLM-H version of the RADIOv2 vision encoder \[42\] and the language model with Nemotron-Nano-12B-V2 \[95\].
+As illustrated in Figure  1, Nemotron Nano V2 VL consists of three modules: a vision encoder, an MLP projector, and a language model. We initialize the vision encoder using the c-RADIOv2-VLM-H version of the RADIOv2 vision encoder [42] and the language model with Nemotron-Nano-12B-V2 [95].
 
-Inspired by InternVL \[22\], LLaVA-1.5 \[78\] and Eagle \[68, 25\], we adopt a tiling strategy to handle varying image resolutions. First, each image is resized following the aspect ratio matching strategy employed by InternVL \[22\] so that its width and height are multiples of $s$. Then it is divided into non-overlapping tiles of size $s\times s$. In this work, we set $s=512$. With a patch size of 16, this results in 1024 visual tokens per tile. For scalability, we employ pixel shuffle with 2x downsampling to reduce the token count further to 256. During training, we set the maximum number of tiles to 12. Additionally, we use a single-tile thumbnail of the image to capture global image context. For video inputs, we limit each input frame to a single tile.
+Inspired by InternVL [22], LLaVA-1.5 [78] and Eagle [68, 25], we adopt a tiling strategy to handle varying image resolutions. First, each image is resized following the aspect ratio matching strategy employed by InternVL [22] so that its width and height are multiples of $s$. Then it is divided into non-overlapping tiles of size $s\times s$. In this work, we set $s=512$. With a patch size of 16, this results in 1024 visual tokens per tile. For scalability, we employ pixel shuffle with 2x downsampling to reduce the token count further to 256. During training, we set the maximum number of tiles to 12. Additionally, we use a single-tile thumbnail of the image to capture global image context. For video inputs, we limit each input frame to a single tile.
 
 # 3 Training Recipe & Datasets
 
@@ -66,61 +66,61 @@ In this stage, we aim to warm up the MLP connector to establish cross-modal alig
 
 ## 3.2 SFT Stage 1: 16K context length
 
-In this and all subsequent stages, we unfreeze all model components for training. In SFT Stage 1, the maximum sequence length is set to 16,384 tokens. This stage is trained on approximately 32.5 million samples (about 112.5 billion tokens). To preserve the text comprehension capabilities of the Nemotron-Nano-V2 \[95\] LLM backbone, we incorporate a subset of the text reasoning data used in its Stage 1 SFT training, comprising approximately 6.5 million samples (around 40 billion tokens) spanning diverse domains and tasks such as mathematics, science, code, multilingual understanding, multi-turn dialogue, tool-use, and safety. In addition, we include multimodal datasets totaling 26 million samples (approximately 72 billion tokens) drawn from various tasks and sources, including:
+In this and all subsequent stages, we unfreeze all model components for training. In SFT Stage 1, the maximum sequence length is set to 16,384 tokens. This stage is trained on approximately 32.5 million samples (about 112.5 billion tokens). To preserve the text comprehension capabilities of the Nemotron-Nano-V2 [95] LLM backbone, we incorporate a subset of the text reasoning data used in its Stage 1 SFT training, comprising approximately 6.5 million samples (around 40 billion tokens) spanning diverse domains and tasks such as mathematics, science, code, multilingual understanding, multi-turn dialogue, tool-use, and safety. In addition, we include multimodal datasets totaling 26 million samples (approximately 72 billion tokens) drawn from various tasks and sources, including:
 
-1.  **Image Captioning**: OpenImages \[6\], TextCaps \[106\], TextVQA \[107\], PixMo-cap \[28\].
+1.  **Image Captioning**: OpenImages [6], TextCaps [106], TextVQA [107], PixMo-cap [28].
 
-2.  **Video Captioning**: Localized Narratives \[11\], YouCook2 \[151\], VaTeX \[120\].
+2.  **Video Captioning**: Localized Narratives [11], YouCook2 [151], VaTeX [120].
 
-3.  **General Visual QA**: TextVQA \[107\], VQAv2 \[36\], OK-VQA \[87\], GQA \[49\], CLEVR \[54\], CLEVR-Math \[71\], TallyQA \[12\], Dolly-15K \[5\], ScreenQA \[44\], VizWiz \[41\], MapQA \[19\], ScienceQA \[82\], PMC-VQA \[144\], MetaMathQA \[139\], UniGeo \[20\], CMM-Math \[77\], Geo-170K \[34\], VisualWebInstruct \[53\], LRV-Instruction \[79\], OCR-VQA \[4\], EST-VQA \[119\], ST-VQA \[17\], PixMo-AskModelAnything \[28\], ALLaVA-4v \[21\], SLAKE \[74\], VQA-RAD \[61\], DreamSim \[30\], Spot-the-Diff \[52\], NLVR2 \[110\].
+3.  **General Visual QA**: TextVQA [107], VQAv2 [36], OK-VQA [87], GQA [49], CLEVR [54], CLEVR-Math [71], TallyQA [12], Dolly-15K [5], ScreenQA [44], VizWiz [41], MapQA [19], ScienceQA [82], PMC-VQA [144], MetaMathQA [139], UniGeo [20], CMM-Math [77], Geo-170K [34], VisualWebInstruct [53], LRV-Instruction [79], OCR-VQA [4], EST-VQA [119], ST-VQA [17], PixMo-AskModelAnything [28], ALLaVA-4v [21], SLAKE [74], VQA-RAD [61], DreamSim [30], Spot-the-Diff [52], NLVR2 [110].
 
-4.  **Video QA**: CLEVRER \[137\], Perception Test \[97\], ALFRED \[105\], NextQA \[132\], VCG+112K \[8\].
+4.  **Video QA**: CLEVRER [137], Perception Test [97], ALFRED [105], NextQA [132], VCG+112K [8].
 
-5.  **Visual Grounding**: RefCOCO \[57\].
+5.  **Visual Grounding**: RefCOCO [57].
 
-6.  **OCR, Table & Document Extraction**: SynthDog-en \[59\], SynthTabNet \[94\], DocLayNet \[10\], WebSight \[63\], TabRecSet \[134\], FinTabNet \[149\], PubTables-1M \[109\], TextOCR \[108\], HierText \[81\], FUNSD \[51\], CASIA-HWDB2 \[72\], RCTW-17 \[104\], ReCTS-19 \[73\], human-annotated CommonCrawl [^3] samples, synthetically generated tables, arXiv paper annotations generated using the NVPDFTex[^4] pipeline and translated to several other languages using mBART-large-50 \[113\], and multilingual Wikimedia[^5] dumps.
+6.  **OCR, Table & Document Extraction**: SynthDog-en [59], SynthTabNet [94], DocLayNet [10], WebSight [63], TabRecSet [134], FinTabNet [149], PubTables-1M [109], TextOCR [108], HierText [81], FUNSD [51], CASIA-HWDB2 [72], RCTW-17 [104], ReCTS-19 [73], human-annotated CommonCrawl [^3] samples, synthetically generated tables, arXiv paper annotations generated using the NVPDFTex[^4] pipeline and translated to several other languages using mBART-large-50 [113], and multilingual Wikimedia[^5] dumps.
 
-7.  **Document, Chart, Table and GUI QA**: ChartQA \[88\], InfoVQA \[91\], AI2D \[58\], DocVQA \[90\], FigureQA \[55\], ECD-10K \[135\], ArXivQA \[66\], PlotQA \[93\], PixMo-Docs \[28\], TabMWP \[83\], SlideVQA \[112\], Docmatix \[62\], DocReason25K \[46\], UniChart \[89\], SimChart9K \[131\], MMTab \[150\], VisText \[1\], ScreenQA \[44\], WaveUI-25K \[13\], as well as synthetic QA labels generated for FinTabNet \[149\], HierText \[81\] and CommonCrawl PDF samples transcribed using Nemo Retriever Parse[^6] \[56\].
+7.  **Document, Chart, Table and GUI QA**: ChartQA [88], InfoVQA [91], AI2D [58], DocVQA [90], FigureQA [55], ECD-10K [135], ArXivQA [66], PlotQA [93], PixMo-Docs [28], TabMWP [83], SlideVQA [112], Docmatix [62], DocReason25K [46], UniChart [89], SimChart9K [131], MMTab [150], VisText [1], ScreenQA [44], WaveUI-25K [13], as well as synthetic QA labels generated for FinTabNet [149], HierText [81] and CommonCrawl PDF samples transcribed using Nemo Retriever Parse[^6] [56].
 
-8.  **Visual Grounding**: Visual7W \[154\], OpenImages \[6\].
+8.  **Visual Grounding**: Visual7W [154], OpenImages [6].
 
-9.  **Function Calling**: Glaive function calling \[35\], xLAM-60K \[76\].
+9.  **Function Calling**: Glaive function calling [35], xLAM-60K [76].
 
-We augment the corpus with both human-annotated reasoning traces and model-generated traces produced by Qwen2.5-VL-32B-Instruct \[99\], GLM-4.1V, and GLM-4.5V \[118\] across multiple datasets to reinforce the extended reasoning ability of our model in reasoning-on mode. Additionally, for datasets lacking explicit QA labels, we generate synthetic question–answer pairs from existing OCR extractions or captions using LLMs from the Qwen2.5 \[99\] and Qwen3 \[136\] families. A large portion of the training data in this stage is released at [Nemotron VLM Dataset V2](https://huggingface.co/datasets/nvidia/Nemotron-VLM-Dataset-v2).
+We augment the corpus with both human-annotated reasoning traces and model-generated traces produced by Qwen2.5-VL-32B-Instruct [99], GLM-4.1V, and GLM-4.5V [118] across multiple datasets to reinforce the extended reasoning ability of our model in reasoning-on mode. Additionally, for datasets lacking explicit QA labels, we generate synthetic question–answer pairs from existing OCR extractions or captions using LLMs from the Qwen2.5 [99] and Qwen3 [136] families. A large portion of the training data in this stage is released at [Nemotron VLM Dataset V2](https://huggingface.co/datasets/nvidia/Nemotron-VLM-Dataset-v2).
 
 ## 3.3 SFT Stage 2: 49K context extension
 
 In this stage, we extend the model’s context length to 49,152 tokens to enhance its capability for multi-image and video understanding. The model is trained on approximately 11M samples (around 55B tokens), including a subset of the Stage 1 dataset. We experimented with varying proportions of Stage 1 data and found that a 25% reuse ratio offers a good balance between training efficiency and maintaining accuracy across text, vision, multi-frame and video benchmarks.
 
-In addition to the reused Stage 1 subset, we curate video and multi-image datasets comprising approximately 1.4 million samples (around 17 billion tokens), covering a diverse range of tasks across several data sources, including: (1) **Video Classification**: Kinetics \[18\]; (2) **Dense Video Captioning**: YouCook2 \[151\], HiREST \[142\], ActivityNet \[3\]; (3) **Video Captioning**: EgoExoLearn \[47\]; (4) **Temporal Action Localization**: Breakfast Actions \[2\], Perception Test \[97\], HiREST \[142\], HACS Segment \[148\], FineAction \[75\], Ego4D-MQ \[37\], ActivityNet \[3\]; (5) **Video Temporal Grounding**: YouCook2 \[151\], QuerYD \[96\], MedVidQA \[40\], Ego4D-NLQ \[37\], DiDeMo \[43\]; (6) **General Video QA**: LLaVA-Video-178K \[145\], Ego4D \[37\], TVQA \[64\], Perception Test \[97\], NextQA \[132\], EgoExoLearn \[47\], CLEVRER \[137\], and relabeling of the following datasets with Qwen2.5-VL-72B-Instruct \[15\] into MCQ and open-ended questions: TAPOS \[103\], HC-STVG \[114\], EgoProceL \[16\], CrossTask \[155\]; (7) **Multi-page QA**: Synthetic multi-page QA data constructed from CommonCrawl PDF documents using Nemo Retriever Parse extractions; and (8) **Multi-image captions**: Mementos \[124\].
+In addition to the reused Stage 1 subset, we curate video and multi-image datasets comprising approximately 1.4 million samples (around 17 billion tokens), covering a diverse range of tasks across several data sources, including: (1) **Video Classification**: Kinetics [18]; (2) **Dense Video Captioning**: YouCook2 [151], HiREST [142], ActivityNet [3]; (3) **Video Captioning**: EgoExoLearn [47]; (4) **Temporal Action Localization**: Breakfast Actions [2], Perception Test [97], HiREST [142], HACS Segment [148], FineAction [75], Ego4D-MQ [37], ActivityNet [3]; (5) **Video Temporal Grounding**: YouCook2 [151], QuerYD [96], MedVidQA [40], Ego4D-NLQ [37], DiDeMo [43]; (6) **General Video QA**: LLaVA-Video-178K [145], Ego4D [37], TVQA [64], Perception Test [97], NextQA [132], EgoExoLearn [47], CLEVRER [137], and relabeling of the following datasets with Qwen2.5-VL-72B-Instruct [15] into MCQ and open-ended questions: TAPOS [103], HC-STVG [114], EgoProceL [16], CrossTask [155]; (7) **Multi-page QA**: Synthetic multi-page QA data constructed from CommonCrawl PDF documents using Nemo Retriever Parse extractions; and (8) **Multi-image captions**: Mementos [124].
 
-We convert all the non-QA data into QA formats. For video classification, temporal action localization and temporal grounding data, we use template questions to generate QA pairs. For video captioning and multi-page OCR captions, we use existing LLM models from the Qwen2.5 family \[99\] to synthesize both the questions and answers given the captions.
+We convert all the non-QA data into QA formats. For video classification, temporal action localization and temporal grounding data, we use template questions to generate QA pairs. For video captioning and multi-page OCR captions, we use existing LLM models from the Qwen2.5 family [99] to synthesize both the questions and answers given the captions.
 
 ## 3.4 SFT stage 3: 49K text recovery
 
-After SFT Stages 1 and 2, we observe a substantial drop in the LiveCodeBench score compared to the LLM backbone, despite including the text reasoning data from Nemotron Nano 2 \[95\]. To recover this loss, we introduce an additional SFT Stage 3 trained with a maximum sequence length of 49,152 using only code reasoning data totaling 1M samples or 15B tokens.
+After SFT Stages 1 and 2, we observe a substantial drop in the LiveCodeBench score compared to the LLM backbone, despite including the text reasoning data from Nemotron Nano 2 [95]. To recover this loss, we introduce an additional SFT Stage 3 trained with a maximum sequence length of 49,152 using only code reasoning data totaling 1M samples or 15B tokens.
 
 ## 3.5 SFT stage 4: 300K context extension
 
-Finally, we extend the model’s context further and incorporate long-context data from the Stage 3 SFT stage of Nemotron Nano 2 \[95\], accounting for around 74K samples or 12B tokens. The samples in this data are 160K tokens long on average, and we train with a maximum sequence length of 311,296 to accommodate the longest samples. We find that this stage helps improve the accuracy of the model in long-context benchmarks such as RULER \[45\].
+Finally, we extend the model’s context further and incorporate long-context data from the Stage 3 SFT stage of Nemotron Nano 2 [95], accounting for around 74K samples or 12B tokens. The samples in this data are 160K tokens long on average, and we train with a maximum sequence length of 311,296 to accommodate the longest samples. We find that this stage helps improve the accuracy of the model in long-context benchmarks such as RULER [45].
 
 ## 3.6 Training details
 
-At all stages, the model is trained with FP8 precision following a recipe similar to \[95\] to accelerate training. The same configuration is applied to the LLM, vision encoder, and vision projection MLP, with the first and last layers of the LLM and the transformer blocks of the vision encoder kept in BF16. We did not observe any training instabilities with this setup, and both the training loss curve and benchmark scores closely match those of a full-BF16 model. Additionally, experiments keeping either the vision encoder or vision projection in BF16 did not yield a significant difference.
+At all stages, the model is trained with FP8 precision following a recipe similar to [95] to accelerate training. The same configuration is applied to the LLM, vision encoder, and vision projection MLP, with the first and last layers of the LLM and the transformer blocks of the vision encoder kept in BF16. We did not observe any training instabilities with this setup, and both the training loss curve and benchmark scores closely match those of a full-BF16 model. Additionally, experiments keeping either the vision encoder or vision projection in BF16 did not yield a significant difference.
 
 For video inputs to the model, we extract 2 frames per second, with a maximum of 128 frames for each video. If a video is longer than 64 seconds, we uniformly sample 128 frames instead.
 
-As text-only, image and video samples vary significantly in sequence length, we find that sequence packing reduces training time by minimizing the number of padding tokens required for batching. We perform sequence packing online during training using a buffer containing several thousand samples. We employ the balance-aware data packing strategy described in \[68\].
+As text-only, image and video samples vary significantly in sequence length, we find that sequence packing reduces training time by minimizing the number of padding tokens required for batching. We perform sequence packing online during training using a buffer containing several thousand samples. We employ the balance-aware data packing strategy described in [68].
 
-To mitigate any bias towards shorter or longer sequences during training, we employ loss square-averaging, similar to InternVL \[26\]. We use the AdamW optimizer with $\beta_1$ and $\beta_2$ set to $0.9$ and $0.999$, respectively, and a cosine annealing schedule with a linear warmup. See Table 1 for an overview of the training hyperparameters.
+To mitigate any bias towards shorter or longer sequences during training, we employ loss square-averaging, similar to InternVL [26]. We use the AdamW optimizer with $\beta_1$ and $\beta_2$ set to $0.9$ and $0.999$, respectively, and a cosine annealing schedule with a linear warmup. See Table 1 for an overview of the training hyperparameters.
 
 #### Long Context Extension.
 
-For SFT stages 2, 3, and 4, we employ context parallelism in the LLM \[9\]. Context parallelism partitions the LLM input along the sequence dimension, mitigating out-of-memory issues at longer sequence lengths. We use 2-way and 8-way context parallelism for SFT stages 2–3 and stage 4, respectively. When using N-way context parallelism in the LLM, N replicas of the vision encoder and vision projection modules are instantiated. To efficiently utilize these replicas and further reduce GPU memory usage, we follow the approach of \[23\] and split the vision encoder and projection inputs into N shards along the batch dimension. The N vision projection outputs are then gathered before being passed to the LLM.
+For SFT stages 2, 3, and 4, we employ context parallelism in the LLM [9]. Context parallelism partitions the LLM input along the sequence dimension, mitigating out-of-memory issues at longer sequence lengths. We use 2-way and 8-way context parallelism for SFT stages 2–3 and stage 4, respectively. When using N-way context parallelism in the LLM, N replicas of the vision encoder and vision projection modules are instantiated. To efficiently utilize these replicas and further reduce GPU memory usage, we follow the approach of [23] and split the vision encoder and projection inputs into N shards along the batch dimension. The N vision projection outputs are then gathered before being passed to the LLM.
 
 #### Infrastructure.
 
-We train the model with the Megatron \[92\] framework[^7] using Transformer Engine[^8] and the Megatron Energon[^9] dataloader on NVIDIA H100 GPUs. Our training code is for large parts open-source. The training resources are summarized in Table 2.
+We train the model with the Megatron [92] framework[^7] using Transformer Engine[^8] and the Megatron Energon[^9] dataloader on NVIDIA H100 GPUs. Our training code is for large parts open-source. The training resources are summarized in Table 2.
 
 |  | **Stage 0** | **Stage 1** | **Stage 2** | **Stage 3** | **Stage 4** |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -144,25 +144,25 @@ Figure 2: Overview of the training stages for the VLM along with the model conte
 
 # 4 Experiments
 
-To comprehensively assess our model’s capabilities, we evaluate it across a broad suite of multimodal benchmarks covering diverse tasks. In Section 4.1, we compare its performance with our previous-generation multimodal model, Llama-3.1-Nemotron-Nano-VL-8B, and with state-of-the-art multimodal models of similar scale. In Section 4.2, we demonstrate the importance of our multi-stage training strategy in preserving the text reasoning abilities of the LLM backbone. We also investigate reasoning budget control and present the model’s behavior under different budget thresholds in Section 4.3. In Section 4.4, we investigate the efficiency gains achieved by applying Efficient Video Sampling (EVS) \[14\] to video inputs. Finally, we examine alternative approaches for processing image inputs in Section 4.5.
+To comprehensively assess our model’s capabilities, we evaluate it across a broad suite of multimodal benchmarks covering diverse tasks. In Section 4.1, we compare its performance with our previous-generation multimodal model, Llama-3.1-Nemotron-Nano-VL-8B, and with state-of-the-art multimodal models of similar scale. In Section 4.2, we demonstrate the importance of our multi-stage training strategy in preserving the text reasoning abilities of the LLM backbone. We also investigate reasoning budget control and present the model’s behavior under different budget thresholds in Section 4.3. In Section 4.4, we investigate the efficiency gains achieved by applying Efficient Video Sampling (EVS) [14] to video inputs. Finally, we examine alternative approaches for processing image inputs in Section 4.5.
 
 ## 4.1 Multimodal Evaluations
 
 We conduct a comprehensive evaluation of our model on 45 benchmarks over seven broad categories:
 
-1.  **General VQA**: MMBench V1.1 \[80\], MMStar \[24\], BLINK \[31\], MUIRBench \[126\], HallusionBench \[38\], ZeroBench \[102\], CRPE \[121\], POPE \[65\], MME-RealWorld \[146\], RealWorldQA[^10], MMT-Bench \[138\], R-Bench \[39\], WildVision \[85\].
+1.  **General VQA**: MMBench V1.1 [80], MMStar [24], BLINK [31], MUIRBench [126], HallusionBench [38], ZeroBench [102], CRPE [121], POPE [65], MME-RealWorld [146], RealWorldQA[^10], MMT-Bench [138], R-Bench [39], WildVision [85].
 
-2.  **STEM Reasoning**: MMMU \[140\], MMMU-Pro \[141\], MathVista-Mini \[84\], MathVision \[123\], MathVerse-Mini \[143\], DynaMath \[156\], LogicVista \[133\], WeMath \[98\]
+2.  **STEM Reasoning**: MMMU [140], MMMU-Pro [141], MathVista-Mini [84], MathVision [123], MathVerse-Mini [143], DynaMath [156], LogicVista [133], WeMath [98]
 
-3.  **Document Understanding, OCR & Charts**: MMLongBench-Doc \[86\], OCRBench \[7\], OCRBench-V2 \[32\], ChartQA \[88\], RDTableBench \[100\], AI2D \[58\], TextVQA \[107\], DocVQA \[90\], InfoVQA \[91\], OCR-Reasoning \[48\], VCR \[147\], SEED-Bench-2-Plus \[67\], CharXiv \[122\]
+3.  **Document Understanding, OCR & Charts**: MMLongBench-Doc [86], OCRBench [7], OCRBench-V2 [32], ChartQA [88], RDTableBench [100], AI2D [58], TextVQA [107], DocVQA [90], InfoVQA [91], OCR-Reasoning [48], VCR [147], SEED-Bench-2-Plus [67], CharXiv [122]
 
-4.  **Visual Grounding & Spatial Reasoning**: TreeBench \[128\], CV-Bench \[117\]
+4.  **Visual Grounding & Spatial Reasoning**: TreeBench [128], CV-Bench [117]
 
-5.  **GUI Understanding**: ScreenSpot \[27\], ScreenSpot-v2 \[130\], ScreenSpot Pro \[69\]
+5.  **GUI Understanding**: ScreenSpot [27], ScreenSpot-v2 [130], ScreenSpot Pro [69]
 
-6.  **Video Understanding**: LongVideoBench \[129\], MLVU \[153\], Video-MME \[33\]
+6.  **Video Understanding**: LongVideoBench [129], MLVU [153], Video-MME [33]
 
-7.  **Multimodal Multilingual Understanding**: MTVQA \[115\], MMMB \[111\], Multilingual MMBench \[111\]
+7.  **Multimodal Multilingual Understanding**: MTVQA [115], MMMB [111], Multilingual MMBench [111]
 
 | **Task** | **Benchmark** | **Nemotron Nano V2 VL** | **InternVL3.5** | **GLM-4.5V** | **Qwen3-VL** |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -213,7 +213,7 @@ We conduct a comprehensive evaluation of our model on 45 benchmarks over seven b
 
 We use the VLMEvalKit \[29\][^11] framework for our evaluations with a vLLM \[60\][^12] backend inference server. For the reasoning-off mode, we employ greedy decoding and cap the maximum number of generated tokens at 1,024 for all benchmarks except RDTableBench[^13] where we use a limit of 16,384 tokens. For reasoning-on evaluations, we set the temperature to 0.6, top-p to 0.95, and the maximum output length to 16,384 tokens.
 
-We present reasoning-off evaluation results on a subset of the benchmarks after each training stage in Table 4, along with a comparison to our previous generation multimodal model, Llama-3.1-Nemotron-Nano-VL-8B. We also compare our model against state-of-the-art open-source multimodal models of similar scale including InternVL3.5 (14B) \[127\], GLM-4.5V (106B-A12B) \[118\] and Qwen3-VL (8B) \[136\][^14] in Tables 3 and 5. Unless otherwise noted, we report the evaluation scores directly from the respective model reports. For benchmarks not covered therein, we independently evaluate the models using VLMEvalKit whenever possible.
+We present reasoning-off evaluation results on a subset of the benchmarks after each training stage in Table 4, along with a comparison to our previous generation multimodal model, Llama-3.1-Nemotron-Nano-VL-8B. We also compare our model against state-of-the-art open-source multimodal models of similar scale including InternVL3.5 (14B) [127], GLM-4.5V (106B-A12B) [118] and Qwen3-VL (8B) \[136\][^14] in Tables 3 and 5. Unless otherwise noted, we report the evaluation scores directly from the respective model reports. For benchmarks not covered therein, we independently evaluate the models using VLMEvalKit whenever possible.
 
 width=
 
@@ -245,7 +245,7 @@ width=
 
 #### Evaluation across training stages.
 
-Table 4 highlights the effectiveness of our long-context extension training introduced in SFT stages 2 and 4. We observe substantial gains on Video-MME \[33\] and MMLongBench-Doc \[86\] following SFT stage 2, and these improvements are retained in the final model after stage 4 training.
+Table 4 highlights the effectiveness of our long-context extension training introduced in SFT stages 2 and 4. We observe substantial gains on Video-MME [33] and MMLongBench-Doc [86] following SFT stage 2, and these improvements are retained in the final model after stage 4 training.
 
 #### Comparison with Llama-3.1-Nemotron-Nano-VL-8B.
 
@@ -270,7 +270,7 @@ As shown in Table 4, we observe consistent improvements across all benchmarks co
 
 ## 4.2 Pure Text Evaluations
 
-We conduct all pure-text evaluations using the NeMo-Skills[^15] framework with a maximum output length of 32,768 tokens, temperature set to 0.6, and top-p of 0.95. We report Pass@1 average of 16 runs for AIME-2025; an average of 4 runs for MATH-500 \[70\], GPQA-Diamond \[101\], LiveCodeBench (07/24 - 12/24) \[50\], IFEval \[152\]; and score of 1 run for SciCode \[116\] and RULER \[45\]. For MMLU-Pro \[125\], we report the accuracy on a 1000-sample subset.
+We conduct all pure-text evaluations using the NeMo-Skills[^15] framework with a maximum output length of 32,768 tokens, temperature set to 0.6, and top-p of 0.95. We report Pass@1 average of 16 runs for AIME-2025; an average of 4 runs for MATH-500 [70], GPQA-Diamond [101], LiveCodeBench (07/24 - 12/24) [50], IFEval [152]; and score of 1 run for SciCode [116] and RULER [45]. For MMLU-Pro [125], we report the accuracy on a 1000-sample subset.
 
 width=
 
@@ -311,13 +311,13 @@ Furthermore, we see a significant improvement in the RULER score across SFT stag
 
 Figure 7: Effect of reasoning budget control at 2K, 4K, 8K, and 12K tokens across multiple tasks. A budget value of 0 corresponds to reasoning-off evaluations, while 16,384 denotes unrestricted reasoning-on evaluations with a maximum generation length of 16,384 tokens. The highest reasoning-on score (including the unrestricted case) is indicated with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>★</mi><annotation encoding="application/x-tex">\bigstar</annotation></semantics></math> for each task.
 
-Following Nemotron-Nano-V2 \[95\], we experiment with varying reasoning budgets during inference. We evaluate the model’s behavior under budgets of 2K, 4K, 8K, and 12K tokens, each with a 500-token grace period, as shown in Figure 7.
+Following Nemotron-Nano-V2 [95], we experiment with varying reasoning budgets during inference. We evaluate the model’s behavior under budgets of 2K, 4K, 8K, and 12K tokens, each with a 500-token grace period, as shown in Figure 7.
 
 Our experiments indicate that tuning the reasoning budget can improve reasoning-on mode accuracy across multiple tasks, even in cases where the unrestricted reasoning-on score is lower than the reasoning-off score. These gains with budget control may arise from the early termination of malformed reasoning traces with repetition loops on out-of-distribution tasks, as well as the truncation of overly verbose reasoning chains for problems requiring minimal or straightforward reasoning.
 
 ## 4.4 Inference with Efficient Video Sampling
 
-Building upon **Efficient Video Sampling (EVS)** \[14\], we integrate it directly into our video-processing pipeline. EVS reduces the number of visual tokens by identifying and pruning *temporally static patches* – spatial regions that remain nearly unchanged between consecutive frames, while preserving positional identity and semantic consistency. This enables our model to process substantially longer videos with lower latency and memory consumption, without requiring architectural changes or retraining.
+Building upon **Efficient Video Sampling (EVS)** [14], we integrate it directly into our video-processing pipeline. EVS reduces the number of visual tokens by identifying and pruning *temporally static patches* – spatial regions that remain nearly unchanged between consecutive frames, while preserving positional identity and semantic consistency. This enables our model to process substantially longer videos with lower latency and memory consumption, without requiring architectural changes or retraining.
 
 We evaluate the model on two video benchmarks: **Video-MME** and **LongVideoBench**. Figure 8 presents EVS ablations for both BF16 and FP8 precision. The results demonstrate that EVS maintains strong performance on long-context video understanding tasks while significantly improving efficiency: as the EVS ratio increases, time-to-first-token (TTFT) decreases and throughput rises, with only a minor impact on accuracy.
 

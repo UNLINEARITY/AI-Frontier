@@ -2,11 +2,12 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **44 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **45 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
 | 2026-12-11 | [Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model](https://arxiv.org/abs/2612.18943) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2612.18943) |
+| 2026-12-09 | [Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation](https://arxiv.org/abs/2612.15631) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2612.15631) |
 | 2026-10-20 | [Qwen-Audio-3.1-ASR Technical Report](https://arxiv.org/abs/2610.28711) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.28711) |
 | 2026-09-22 | [Qwen3.8-Omni: Towards Native Omni-Modal Agents](https://arxiv.org/abs/2609.25611) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2609.25611) |
 | 2026-09-07 | [Qwen-Audio-3.0-ASR Technical Report](https://arxiv.org/abs/2609.07549) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2609.07549) |

@@ -19,11 +19,11 @@ $^1$DeepSeek-AI\
 
 # 1 Introduction
 
-The remarkable success of large language models (LLMs) \[57, 58, 4, 22\] has fueled the demand for a versatile interface that can handle multiple modalities beyond language. In response to this growing demand, we have seen an emergence of Large Multimodal Models (LMMs) like GPT-4V \[59\] and Gemini \[69\], which serve as versatile assistants capable of comprehending and acting upon instructions that span vision and language. These models exhibit considerable promise in executing complex, diverse real-world tasks, enabling more natural and human-like interactions.
+The remarkable success of large language models (LLMs) [57, 58, 4, 22] has fueled the demand for a versatile interface that can handle multiple modalities beyond language. In response to this growing demand, we have seen an emergence of Large Multimodal Models (LMMs) like GPT-4V [59] and Gemini [69], which serve as versatile assistants capable of comprehending and acting upon instructions that span vision and language. These models exhibit considerable promise in executing complex, diverse real-world tasks, enabling more natural and human-like interactions.
 
 Figure 1: DeepSeek-VL possesses general multimodal understanding capabilities, capable of processing logical diagrams, web pages, formula recognition, scientific literature, natural images, and embodied intelligence in complex scenarios.
 
-Recently, there has been a surge of open-source large multimodal models aimed at narrowing the gap with proprietary counterparts. Substantial strides have been made, especially in benchmark performance, yet a significant divide persists between the majority of open-source models and state-of-the-art closed-source models \[59, 7, 69, 6\] when it comes to real-world performance and user experience. It remains challenging for the open-source community to develop models with robust general multimodal capabilities for real-world applications.
+Recently, there has been a surge of open-source large multimodal models aimed at narrowing the gap with proprietary counterparts. Substantial strides have been made, especially in benchmark performance, yet a significant divide persists between the majority of open-source models and state-of-the-art closed-source models [59, 7, 69, 6] when it comes to real-world performance and user experience. It remains challenging for the open-source community to develop models with robust general multimodal capabilities for real-world applications.
 
 The performance gap between the most open-source models and the proprietary models is largely pronounced in real-world scenarios, primarily due to the following reasons:
 
@@ -33,7 +33,7 @@ The performance gap between the most open-source models and the proprietary mode
 
 - In terms of model architecture, prior works mostly adapt a vision transformer, typically text-aligned, to a pre-trained language model. However, most of these models operate on a relatively low resolution, e.g., 336$\times$336 or 448$\times$ 448. The intricacies of complex real-world scenarios, such as optical character recognition or tiny object discernment, demand high-resolution processing capability.
 
-- While some models \[67, 76, 1, 40\] have begun to exploit pretraining, they often overlook the preservation of language skills. Often, there is a degradation of language capability after prolonged multimodal training. Since we aim for a generalist that possesses strong capabilities in both modalities, there should be a training strategy that well preserves the language capability when developing the new modality ability.
+- While some models [67, 76, 1, 40] have begun to exploit pretraining, they often overlook the preservation of language skills. Often, there is a degradation of language capability after prolonged multimodal training. Since we aim for a generalist that possesses strong capabilities in both modalities, there should be a training strategy that well preserves the language capability when developing the new modality ability.
 
 In light of these, we present DeepSeek-VL, an open-source large multimodal model, which is built upon the DeepSeek language model series. We develop the model in the pursuit of adept performance in real-world scenarios, which involves extensive pretraining, careful data curation based on a use case taxonomy, model architecture design for high-resolution processing, and a training strategy that balances the multi-modalities. On top of these, we develop a training methodology that steers the model scaling, from 1B to 7B. These comprehensive explorations bring a significant performance advantage in practical settings, compared to other large multimodal models (LMMs) of similar size.
 
@@ -45,7 +45,7 @@ The visual module is designed to optimize the utilization of high-resolution vis
 
 During the pretraining of multimodal models, a common challenge encountered is the potential degradation of language capabilities when the training process is overly reliant on vision-language data. Our research reveals that maintaining a significant proportion of language data—specifically, at least 70%—is essential to preserve the integrity of language knowledge within the model. This balance is critical for achieving a robust multimodal capability that does not compromise language performance. Moreover, we introduce a novel “modality warm-up” strategy. This approach carefully adjusts the ratio of modalities during training, gradually incorporating more vision-language data. The careful tuning of the modality ratio along with the warm-up strategy results in a balanced performance of both modalities.
 
-When iterating on our model, We conduct experiments on a small scale before scaling to a larger model size. However, a smaller model, e.g., 1B model, cannot demonstrate reasonable performance on benchmarks \[61\] and faithfully reflect the model’s performance. We adopt two approaches to address this. First, we modify the evaluation protocol from multi-choice to compare the perplexity of options. Also, to prevent the instruction following ability from becoming the bottleneck, we mix a small proportion of instruction tuning data during the pretraining phase. In this way, we can achieve reasonable performance using the 1B model and more accurately measure the impact of each iteration during the experiment.
+When iterating on our model, We conduct experiments on a small scale before scaling to a larger model size. However, a smaller model, e.g., 1B model, cannot demonstrate reasonable performance on benchmarks [61] and faithfully reflect the model’s performance. We adopt two approaches to address this. First, we modify the evaluation protocol from multi-choice to compare the perplexity of options. Also, to prevent the instruction following ability from becoming the bottleneck, we mix a small proportion of instruction tuning data during the pretraining phase. In this way, we can achieve reasonable performance using the 1B model and more accurately measure the impact of each iteration during the experiment.
 
 Through extensive evaluations of general vision and language benchmarks, the DeepSeek-VL family showcases superior user experiences in real-world applications and achieves state-of-the-art or competitive performance across a wide range of visual-language benchmarks at the same model size, while maintaining robust language-centric performance. To foster innovation and enable a wide range of applications, we have made two versions of our ours, 1.3B and 7B, publicly accessible, in the hope of facilitating the needs of varying computational capabilities.
 
@@ -57,39 +57,39 @@ A diverse and large dataset is the most important ingredient of visual language 
 
 | **Category**           | **Dataset**                               | **Ratio** |
 |:-----------------------|:------------------------------------------|----------:|
-| Interleaved image-text | MMC4 \[90\]                               |     13.1% |
-|                        | Wikipedia EN& CN \[19\]                   |           |
-|                        | Wikihow \[78\]                            |           |
+| Interleaved image-text | MMC4 [90]                               |     13.1% |
+|                        | Wikipedia EN& CN [19]                   |           |
+|                        | Wikihow [78]                            |           |
 |                        | in-house PDF and Epub textbooks           |           |
-| Image caption          | Capsfusion \[80\]                         |     11.1% |
-|                        | TaiSu \[45\]                              |           |
-|                        | Detailed Caption \[18\]                   |           |
-| Table and chart        | Chart2text \[28\]                         |      2.1% |
-|                        | Geo170K \[20\]                            |           |
-|                        | Ureader \[79\]                            |           |
-|                        | Unichart \[54\]                           |           |
-|                        | M-paper \[26\]                            |           |
-|                        | ScienceQA \[51\]                          |           |
-|                        | ScreenQA \[25\]                           |           |
-|                        | SciGraphQA-295K \[36\]                    |           |
-|                        | Paper2figure100k \[60\]                   |           |
-|                        | Widget Captioning \[37\]                  |           |
-|                        | Screen2words \[74\]                       |           |
-|                        | Refexp \[53\]                             |           |
-| Web Code               | Websight \[27\]                           |      0.4% |
+| Image caption          | Capsfusion [80]                         |     11.1% |
+|                        | TaiSu [45]                              |           |
+|                        | Detailed Caption [18]                   |           |
+| Table and chart        | Chart2text [28]                         |      2.1% |
+|                        | Geo170K [20]                            |           |
+|                        | Ureader [79]                            |           |
+|                        | Unichart [54]                           |           |
+|                        | M-paper [26]                            |           |
+|                        | ScienceQA [51]                          |           |
+|                        | ScreenQA [25]                           |           |
+|                        | SciGraphQA-295K [36]                    |           |
+|                        | Paper2figure100k [60]                   |           |
+|                        | Widget Captioning [37]                  |           |
+|                        | Screen2words [74]                       |           |
+|                        | Refexp [53]                             |           |
+| Web Code               | Websight [27]                           |      0.4% |
 |                        | python plots scraped from GitHub notebook |           |
-| Scene text OCR         | ArT \[13\]                                |      1.2% |
-|                        | MLT-17 \[56\]                             |           |
-|                        | LSVT \[68\]                               |           |
-|                        | UberText \[87\]                           |           |
-|                        | Coco-text \[73\]                          |           |
-|                        | RCTW-17 \[63\]                            |           |
-|                        | ReCTS \[86\]                              |           |
-|                        | TextOCR \[65\]                            |           |
-|                        | OpenVINO \[32\]                           |           |
-|                        | HierText \[48\]                           |           |
-| Document OCR           | arXiv rendered markdown \[9\]             |      2.1% |
-| Text-only corpus       | DeepSeek-LLM 2T text copus \[16\]         |     70.0% |
+| Scene text OCR         | ArT [13]                                |      1.2% |
+|                        | MLT-17 [56]                             |           |
+|                        | LSVT [68]                               |           |
+|                        | UberText [87]                           |           |
+|                        | Coco-text [73]                          |           |
+|                        | RCTW-17 [63]                            |           |
+|                        | ReCTS [86]                              |           |
+|                        | TextOCR [65]                            |           |
+|                        | OpenVINO [32]                           |           |
+|                        | HierText [48]                           |           |
+| Document OCR           | arXiv rendered markdown [9]             |      2.1% |
+| Text-only corpus       | DeepSeek-LLM 2T text copus [16]         |     70.0% |
 
 Table 1: Summary of datasets used in the joint vision and language pretraining stage.
 
@@ -97,35 +97,35 @@ The pretraining dataset utilized in our study encompasses a diverse range of pub
 
 Furthermore, we present a detailed breakdown of the complete dataset, which is organized into the following categories:
 
-**Interleaved image-text** data enable the models to have a better capability for in-context learning of multi-modality inputs, and we utilize three public datasets MMC4 \[90\], Wiki \[10\], Wikihow \[78\] and Epub textbooks.
+**Interleaved image-text** data enable the models to have a better capability for in-context learning of multi-modality inputs, and we utilize three public datasets MMC4 [90], Wiki [10], Wikihow [78] and Epub textbooks.
 
-**Image caption** data come from three high-quality image-text paired datasets: Capsfusion \[80\], TaiSu \[45\] and Detailed Caption \[18\].
+**Image caption** data come from three high-quality image-text paired datasets: Capsfusion [80], TaiSu [45] and Detailed Caption [18].
 
-**Table and chart** data enable the models to learn the capability for general table and chart image understanding. It encompasses a diverse range of public data sources, including Chart2text \[28\], Geo170K \[20\], Unichart \[54\], Ureader \[79\], M-paper \[26\], ScienceQA \[51\], ScreenQA \[25\], SciGraphQA-295K \[36\], Paper2figure100k \[60\], Widget Captioning \[37\], Screen2words \[74\], and Refexp \[53\].
+**Table and chart** data enable the models to learn the capability for general table and chart image understanding. It encompasses a diverse range of public data sources, including Chart2text [28], Geo170K [20], Unichart [54], Ureader [79], M-paper [26], ScienceQA [51], ScreenQA [25], SciGraphQA-295K [36], Paper2figure100k [60], Widget Captioning [37], Screen2words [74], and Refexp [53].
 
-**Web Code** data empowers models with the capability to reconstruct code from graphical interfaces or visual plots. Leveraging Websight \[27\] for UI Inverse Rendering, we adopted a strategy akin to that used in MATCHA \[42\] for visual plots inverse rendering. This involved the processing of approximately 1.46 million Jupyter notebooks from the Stack dataset \[30\]. By extracting these notebooks and collating all diagrams along with their corresponding preceding code segments, we succeeded in curating a collection featuring 2 million pairs of images and codes. For better data quality, we filter 1.1 million instances, each comprising a singular image coupled with a minimum of 5 lines of code, to constitute our primary training dataset.
+**Web Code** data empowers models with the capability to reconstruct code from graphical interfaces or visual plots. Leveraging Websight [27] for UI Inverse Rendering, we adopted a strategy akin to that used in MATCHA [42] for visual plots inverse rendering. This involved the processing of approximately 1.46 million Jupyter notebooks from the Stack dataset [30]. By extracting these notebooks and collating all diagrams along with their corresponding preceding code segments, we succeeded in curating a collection featuring 2 million pairs of images and codes. For better data quality, we filter 1.1 million instances, each comprising a singular image coupled with a minimum of 5 lines of code, to constitute our primary training dataset.
 
-**Document Optical Character Recognition (OCR)** data facilitates the recognition of optical characters at the document level, even in challenging real-world scenarios. To the best of our knowledge, there is currently no publicly available large-scale dataset encompassing both English and Chinese documents. Despite the existence of the publicly accessible small-scale dataset Latex-OCR \[8\], we additionally constructed a comprehensive English and Chinese document OCR dataset. It is comprised of two parts: 1): **arXiv Articles:** We collected source code and compiled PDFs from 1.4 million arXiv articles. Utilizing pre-processing tools from Nougat \[9\], we rendered these articles into paired images and texts; 2): **E-books and Educational Materials:** We cleaned 860K English and 180K Chinese e-books from Anna’s Archive \[3\] alongside millions of K-12 education exam questions. Subsequently, we employed HTML rendering tools \[33\] to convert these HTML files with different templates into paired image and text formats.
+**Document Optical Character Recognition (OCR)** data facilitates the recognition of optical characters at the document level, even in challenging real-world scenarios. To the best of our knowledge, there is currently no publicly available large-scale dataset encompassing both English and Chinese documents. Despite the existence of the publicly accessible small-scale dataset Latex-OCR [8], we additionally constructed a comprehensive English and Chinese document OCR dataset. It is comprised of two parts: 1): **arXiv Articles:** We collected source code and compiled PDFs from 1.4 million arXiv articles. Utilizing pre-processing tools from Nougat [9], we rendered these articles into paired images and texts; 2): **E-books and Educational Materials:** We cleaned 860K English and 180K Chinese e-books from Anna’s Archive [3] alongside millions of K-12 education exam questions. Subsequently, we employed HTML rendering tools [33] to convert these HTML files with different templates into paired image and text formats.
 
-**Scene text OCR** data augment the capability of the model to recognize and extract text from images in which the text is integrated into the environment. The dataset is composed of multiple public datasets, including ArT \[13\], MLT-17 \[56\], LSVT \[68\], UberText \[87\], Coco-text \[73\], RCTW-17 \[63\], ReCTS \[86\], TextOCR \[65\], OpenVINO \[32\] and HierText \[48\].
+**Scene text OCR** data augment the capability of the model to recognize and extract text from images in which the text is integrated into the environment. The dataset is composed of multiple public datasets, including ArT [13], MLT-17 [56], LSVT [68], UberText [87], Coco-text [73], RCTW-17 [63], ReCTS [86], TextOCR [65], OpenVINO [32] and HierText [48].
 
-**Text-only corpus** serves to maintain proficiency in language-centric tasks. In this study, we employ the same text corpus with DeepSeek-LLM \[16\].
+**Text-only corpus** serves to maintain proficiency in language-centric tasks. In this study, we employ the same text corpus with DeepSeek-LLM [16].
 
 | **Class**              | **Dataset**                           | **Ratio** |
 |:-----------------------|:--------------------------------------|:---------:|
 | In-house Data          | SFT data based on taxonomy (Figure 3) |   10.5%   |
-| General Multi-modality | ShareGPT4V \[12\]                     |   35.5%   |
-|                        | LAION-GPTV \[34\]                     |           |
-|                        | LVIS-Instruct4V \[75\]                |           |
-|                        | textOCR-GPT4V \[11\]                  |           |
-|                        | LLaVA1.6-GPT4V \[43\]                 |           |
-|                        | IconQA \[49\]                         |           |
-| Table and chart        | Ureader \[79\]                        |   4.1%    |
-|                        | Geo170K \[20\]                        |           |
-|                        | ScienceQA \[51\]                      |           |
-| Web Code               | Screen-to-code \[2\]                  |   2.0%    |
-|                        | ScreenQA \[25\]                       |           |
-| Text-only SFT          | DeepSeek-LLM \[16\]                   |   47.9%   |
+| General Multi-modality | ShareGPT4V [12]                     |   35.5%   |
+|                        | LAION-GPTV [34]                     |           |
+|                        | LVIS-Instruct4V [75]                |           |
+|                        | textOCR-GPT4V [11]                  |           |
+|                        | LLaVA1.6-GPT4V [43]                 |           |
+|                        | IconQA [49]                         |           |
+| Table and chart        | Ureader [79]                        |   4.1%    |
+|                        | Geo170K [20]                        |           |
+|                        | ScienceQA [51]                      |           |
+| Web Code               | Screen-to-code [2]                  |   2.0%    |
+|                        | ScreenQA [25]                       |           |
+| Text-only SFT          | DeepSeek-LLM [16]                   |   47.9%   |
 
 Table 2: Summary of data used in our joint vision and language supervised fine-tuning stage.
 
@@ -155,7 +155,7 @@ Table 2: Summary of data used in our joint vision and language supervised fine-t
 
 ## 2.2 Supervised Fine-tuning Data
 
-The supervised fine-tuning datasets utilized in our study encompass a diverse range of multi-modality and language data sources, including well-known open-source shared gpt4v datasets such as ShareGPT4V \[12\], LAION-GPTV \[34\], LVIS-Instruct4V \[75\], textOCR-GPT4V \[11\], LLaVA1.6-GPT4V \[43\] and IconQA \[49\]. Additionally, we incorporate partial table and chart data extracted from pretraining datasets such as Ureader \[79\], ScreenQA \[25\], Geo170K \[20\], and ScienceQA \[51\]. Moreover, we integrate the UI Code dataset obtained from Screen-to-code \[2\] tasks. To enhance the quality of our multi-modality SFT data, we have also curated a portion of high-quality in-house multi-modality SFT data, some of which are in the Chinese language. Our in-house instruction-tuning dataset is meticulously designed to reflect real-world usage scenarios and cover a wide range of tasks. We start by collecting a diverse set of authentic test cases for GPT-4V and Gemini from various online sources. These test cases are then carefully analyzed and organized into a comprehensive taxonomy, which encompasses multiple categories, such as recognition, conversion, analysis, reasoning, evaluation, and safety, as detailed in Table 3. This structured taxonomy serves as a guideline for selecting representative prompts for each test image, ensuring that our instruction-tuning dataset is both practical and relevant to real-world applications. Moreover, this taxonomy is also employed to construct a balanced and comprehensive evaluation dataset, which allows us to effectively assess the model’s performance across different tasks and categories. By following this systematic approach, we ensure that the categories covered by our in-house multi-modality SFT data are well-aligned with the taxonomy and representative of real-world usage scenarios. Furthermore, we include the text-only SFT data employed in DeepSeek-LLM \[16\] as part of our joint vision and language SFT data.
+The supervised fine-tuning datasets utilized in our study encompass a diverse range of multi-modality and language data sources, including well-known open-source shared gpt4v datasets such as ShareGPT4V [12], LAION-GPTV [34], LVIS-Instruct4V [75], textOCR-GPT4V [11], LLaVA1.6-GPT4V [43] and IconQA [49]. Additionally, we incorporate partial table and chart data extracted from pretraining datasets such as Ureader [79], ScreenQA [25], Geo170K [20], and ScienceQA [51]. Moreover, we integrate the UI Code dataset obtained from Screen-to-code [2] tasks. To enhance the quality of our multi-modality SFT data, we have also curated a portion of high-quality in-house multi-modality SFT data, some of which are in the Chinese language. Our in-house instruction-tuning dataset is meticulously designed to reflect real-world usage scenarios and cover a wide range of tasks. We start by collecting a diverse set of authentic test cases for GPT-4V and Gemini from various online sources. These test cases are then carefully analyzed and organized into a comprehensive taxonomy, which encompasses multiple categories, such as recognition, conversion, analysis, reasoning, evaluation, and safety, as detailed in Table 3. This structured taxonomy serves as a guideline for selecting representative prompts for each test image, ensuring that our instruction-tuning dataset is both practical and relevant to real-world applications. Moreover, this taxonomy is also employed to construct a balanced and comprehensive evaluation dataset, which allows us to effectively assess the model’s performance across different tasks and categories. By following this systematic approach, we ensure that the categories covered by our in-house multi-modality SFT data are well-aligned with the taxonomy and representative of real-world usage scenarios. Furthermore, we include the text-only SFT data employed in DeepSeek-LLM [16] as part of our joint vision and language SFT data.
 
 # 3 Approach
 
@@ -163,9 +163,9 @@ The supervised fine-tuning datasets utilized in our study encompass a diverse ra
 
 Our system contains three modules: a hybrid vision encoder, a vision adaptor, and a language model. We introduce each part in this section.
 
-**Hybrid Vision Encoder.** We employ SigLIP as the vision encoder to extract high-level semantic feature representations from visual inputs. However, we observe that a single SigLIP encoder struggles to address all real-world questions comprehensively. Vision encoders in the CLIP family, including SigLIP, are primarily designed for semantic visual representations but are challenged by ambiguous encoding, resulting in visually distinct images being encoded as similar due to what is referred to as "CLIP-blind pairs" \[70\]. Meanwhile, the CLIP family of models is limited by its relatively low-resolution inputs (e.g., 224 x 224, 336 x 336, 384 x 384, 512 x 512), which hinders their ability to handle tasks requiring more detailed low-level features like dense OCR and visual grounding task.
+**Hybrid Vision Encoder.** We employ SigLIP as the vision encoder to extract high-level semantic feature representations from visual inputs. However, we observe that a single SigLIP encoder struggles to address all real-world questions comprehensively. Vision encoders in the CLIP family, including SigLIP, are primarily designed for semantic visual representations but are challenged by ambiguous encoding, resulting in visually distinct images being encoded as similar due to what is referred to as "CLIP-blind pairs" [70]. Meanwhile, the CLIP family of models is limited by its relatively low-resolution inputs (e.g., 224 x 224, 336 x 336, 384 x 384, 512 x 512), which hinders their ability to handle tasks requiring more detailed low-level features like dense OCR and visual grounding task.
 
-To address these limitations, recent researches \[77, 70, 41\] have advocated for the integration of additional vision-only self-supervised encoders, to enhance the visual grounding capabilities of multi-modality models. Building upon previous motivations, we additionally utilize a vision-only encoder based on the SAM-B \[29\], a pre-trained ViTDet \[38\] image encoder to process low-level features, which accepts high-resolution 1024 x 1024 image inputs. In addition to the SAM-B encoder, we retain the SigLIP-L vision encoder with low-resolution 384 x 384 image inputs. Consequently, our hybrid vision encoder combines the SAM-B and SigLIP-L encoders, efficiently encoding high-resolution 1024 x 1024 images while preserving both semantic and detailed information. Specifically, a high-resolution SAM-B vision encoder first resizes the image into 1024 x 1024 and results in a 64 x 64 x 256 feature map.
+To address these limitations, recent researches [77, 70, 41] have advocated for the integration of additional vision-only self-supervised encoders, to enhance the visual grounding capabilities of multi-modality models. Building upon previous motivations, we additionally utilize a vision-only encoder based on the SAM-B [29], a pre-trained ViTDet [38] image encoder to process low-level features, which accepts high-resolution 1024 x 1024 image inputs. In addition to the SAM-B encoder, we retain the SigLIP-L vision encoder with low-resolution 384 x 384 image inputs. Consequently, our hybrid vision encoder combines the SAM-B and SigLIP-L encoders, efficiently encoding high-resolution 1024 x 1024 images while preserving both semantic and detailed information. Specifically, a high-resolution SAM-B vision encoder first resizes the image into 1024 x 1024 and results in a 64 x 64 x 256 feature map.
 
 In the case of a high-resolution feature map of size, 64 x 64 x 256 generated by SAM-B, the VL Adaptor initially interpolates it into a size of 96 x 96 x 256. Subsequently, it employs two convolutional layers with a stride of 2, producing a feature map of 24 x 24 x 1024, and reshapes it to 576 x 1024. Alongside this, the low-resolution feature map of size 576 x 1024 generated by SigLIP-L is concatenated with the high-resolution features, resulting in 576 visual tokens with 2048 dimensions. These visual tokens possess a substantial capacity for enhancing high-level semantic visual recognition and low-level visual grounding tasks. Then they undergo GeLU activation and are directed through an embedding layer to establish a connection with the language model.
 
@@ -175,7 +175,7 @@ Figure 2: Visualization results. DeepSeek-VL is capable of capturing tiny object
 
 **Vision-Language Adaptor.** We employ a two-layer hybrid MLP to bridge the vision encoder and the LLM. Initially, distinct single-layer MLPs are used to process high-resolution features and low-resolution features separately. Subsequently, these features are concatenated along their dimensions and then transformed into the LLM’s input space through another layer of MLP.
 
-**Language Model.** Our language model is built upon DeepSeek LLM \[16\] whose micro design largely follows the design of LLaMA \[71, 72\], adopting a Pre-Norm structure with RMSNorm \[84\] function and using SwiGLU \[62\] as the activation function for the Feed-Forward Network (FFN), with an intermediate layer dimension of $\frac{8}{3}d_{model}$. It also incorporates Rotary Embedding \[66\] for positional encoding and uses the same tokenizer with DeepSeek-LLM. We introduce a family of DeepSeek-VL models. Given our objective of conducting joint pretraining with multimodal and language, we select an intermediate checkpoint from DeepSeek’s pretrained models to continue pretraining.
+**Language Model.** Our language model is built upon DeepSeek LLM [16] whose micro design largely follows the design of LLaMA [71, 72], adopting a Pre-Norm structure with RMSNorm [84] function and using SwiGLU [62] as the activation function for the Feed-Forward Network (FFN), with an intermediate layer dimension of $\frac{8}{3}d_{model}$. It also incorporates Rotary Embedding [66] for positional encoding and uses the same tokenizer with DeepSeek-LLM. We introduce a family of DeepSeek-VL models. Given our objective of conducting joint pretraining with multimodal and language, we select an intermediate checkpoint from DeepSeek’s pretrained models to continue pretraining.
 
 Specifically, the DeepSeek-VL-1B model is constructed based on the DeekSeek-LLM-1B model, which underwent training with an approximate corpus of 500 billion text tokens. And the DeekSeek-VL-7B model is developed leveraging the DeepSeek-LLM-7B model trained with an estimated 2 trillion text tokens.
 
@@ -189,7 +189,7 @@ We train our DeepSeek-VL in three consecutive stages as shown in Figure 3: visi
 
 ### 3.2.1 Stage 1: Training Vision-Language Adaptor
 
-The primary objective of this stage is to establish a conceptual link between visual and linguistic elements within the embedding space, thereby facilitating the comprehensive understanding of depicted entities in the images by the Large Language Model (LLM). Consistent with prior research conducted by LLaVA \[44\] and Instruct-BLIP \[15\], we adopt a similar approach in which both the vision encoder and the LLM remain frozen during this stage, while solely allowing the trainable parameters within the vision-language adaptor. We utilize a dataset comprising 1.25 million image-text paired captions obtained from ShareGPT4V, along with 2.5 million Document OCR rendering pairs to train the VL adaptor.
+The primary objective of this stage is to establish a conceptual link between visual and linguistic elements within the embedding space, thereby facilitating the comprehensive understanding of depicted entities in the images by the Large Language Model (LLM). Consistent with prior research conducted by LLaVA [44] and Instruct-BLIP [15], we adopt a similar approach in which both the vision encoder and the LLM remain frozen during this stage, while solely allowing the trainable parameters within the vision-language adaptor. We utilize a dataset comprising 1.25 million image-text paired captions obtained from ShareGPT4V, along with 2.5 million Document OCR rendering pairs to train the VL adaptor.
 
 Nevertheless, compared to Large Language Models (LLMs), vision-language adaptors (e.g., a 2-layer MLP) have a significantly smaller parameter capacity. This limitation in model capacity restricts the capabilities that can be learned during this stage. A natural question arises: **Can the law of data scaling be effective at this stage?** To address this question, we conducted a simple experiment in Table 8. The results demonstrate that expanding the data scale at this stage does not provide benefits and may even lead to inferior performance. Consequently, we proceed to unfreeze the Large Language Model (LLM) and investigate efficient vision-language pretraining approaches during stage 2.
 
@@ -209,7 +209,7 @@ Figure 4: Comparative performance results on different modality fusion ratio on 
 
 The analysis of the graph yields several key conclusions: (1). Integrating language data significantly alleviates the decline in language capabilities, demonstrating a substantial improvement in the model’s linguistic performance. (2). The inclusion of language data does not lead to a significant loss in multimodal performance, indicating that the model retains its multimodal processing abilities. (3). The performance of different modalities is strongly correlated with their respective proportions in the training dataset, substantiating the competitive relationship between the two modalities. Ultimately, we opt for a training ratio of language to multimodal data of roughly 7:3 for our final model. This ratio enables the model to maintain its language capabilities while simultaneously achieving better pretraining on multimodal data, effectively balancing the development of both language and multimodal proficiencies.
 
-**Scaling Vision-Language Pretraining** Nevertheless, the pretraining stage of the model incurs a substantial computational cost, and performing iterations on the 7B model requires an excessive amount of computing power and time. One suitable strategy involves conducting experiments on a smaller model, specifically the 1.3B model, and subsequently scaling it up to the 7B model. Fortunately, we have observed that a significant portion of the outcomes obtained from the 1.3B models can be effectively transferred to the 7B model through the utilization of SFT (e.g., the encoder design). However, during the stage 2 training phase, we have encountered considerable fluctuations in the generative metrics of the 1.3B model, rendering it challenging to supervise the training process effectively. And this has been discussed in  \[61\], "sharp and unpredictable changes might be induced by the researcher’s choice of measurement, even though the model family’s per-token error rate changes smoothly, continuously and predictably with increasing scale." Subsequent experiments have led us to identify the root causes of this issue: the limited capacity of the 1.3B model and the absence of SFT data within the training dataset, both of which hinder the model’s ability to accurately follow instructions. Even when the model possesses knowledge of the correct options, it struggles to generate them precisely.
+**Scaling Vision-Language Pretraining** Nevertheless, the pretraining stage of the model incurs a substantial computational cost, and performing iterations on the 7B model requires an excessive amount of computing power and time. One suitable strategy involves conducting experiments on a smaller model, specifically the 1.3B model, and subsequently scaling it up to the 7B model. Fortunately, we have observed that a significant portion of the outcomes obtained from the 1.3B models can be effectively transferred to the 7B model through the utilization of SFT (e.g., the encoder design). However, during the stage 2 training phase, we have encountered considerable fluctuations in the generative metrics of the 1.3B model, rendering it challenging to supervise the training process effectively. And this has been discussed in  [61], "sharp and unpredictable changes might be induced by the researcher’s choice of measurement, even though the model family’s per-token error rate changes smoothly, continuously and predictably with increasing scale." Subsequent experiments have led us to identify the root causes of this issue: the limited capacity of the 1.3B model and the absence of SFT data within the training dataset, both of which hinder the model’s ability to accurately follow instructions. Even when the model possesses knowledge of the correct options, it struggles to generate them precisely.
 
 To mitigate these challenges, we adopte a dual-pronged approach. Firstly, we employ the Multi-choice PPL methodology to monitor the model’s progress. This involves inputting not only the prompt and image into the network but also all the answer associated with the question. Subsequently, we calculate the PPL for each answer position (e.g., A, B, C, D) and select the option deemed correct by the model as the final answer. Secondly, we introduce SFT data into the training dataset at a minimal proportion, allowing the model to acquire some proficiency in following instructions. The combination of these two approaches ensures the maintenance of stable training metrics for the 1.3B model and bring better performance after stage3.
 
@@ -223,7 +223,7 @@ Figure 5: Visualization results. DeepSeek-VL can understand Python code and prov
 
 ## 3.3 Hyperparameters and Infrastructures
 
-The detailed hyperparameters of all stages are illustrated in Table 4. We train and evaluate our DeepSeek-VL with HAI-LLM \[24\], a lightweight and efficient distributed training framework. Since we use visual encoders to convert images into embedding vectors and then treat image embeddings and text embeddings uniformly, we can easily adapt pipeline parallelism to VL model training: all we need to do is to view visual encoders and text embedding as a single module and take it as the first layer of the resulting model. This very first layer has a complicated model structure and precludes standard tensor parallelism technique, but luckily it requires relatively small computation compared to upper standard transformer blocks. We therefore simply recompute the visual encoder forward pass in all tensor parallel ranks. The existence of visual encoders also leads to non-uniform execution time across model layers, so we re-divide model layers between pipeline parallelism ranks to achieve better load balance and throughput. The upper layers of DeepSeek-VL are exactly the same as those in DeepSeek-LLM. With such minor modification, we can now perform canonical 3D parallelism techniques as in Megatron \[64, 55, 31\] and overlap computation and communication as in DeepSeek-LLM \[16\]. DeepSeek-VL-7B consumed 5 days on a cluster of 64 nodes, each comprising 8 Nvidia A100 GPUs, while DeepSeek-VL-1B consumed 7 days on a setup involving 16 nodes.
+The detailed hyperparameters of all stages are illustrated in Table 4. We train and evaluate our DeepSeek-VL with HAI-LLM [24], a lightweight and efficient distributed training framework. Since we use visual encoders to convert images into embedding vectors and then treat image embeddings and text embeddings uniformly, we can easily adapt pipeline parallelism to VL model training: all we need to do is to view visual encoders and text embedding as a single module and take it as the first layer of the resulting model. This very first layer has a complicated model structure and precludes standard tensor parallelism technique, but luckily it requires relatively small computation compared to upper standard transformer blocks. We therefore simply recompute the visual encoder forward pass in all tensor parallel ranks. The existence of visual encoders also leads to non-uniform execution time across model layers, so we re-divide model layers between pipeline parallelism ranks to achieve better load balance and throughput. The upper layers of DeepSeek-VL are exactly the same as those in DeepSeek-LLM. With such minor modification, we can now perform canonical 3D parallelism techniques as in Megatron [64, 55, 31] and overlap computation and communication as in DeepSeek-LLM [16]. DeepSeek-VL-7B consumed 5 days on a cluster of 64 nodes, each comprising 8 Nvidia A100 GPUs, while DeepSeek-VL-1B consumed 7 days on a setup involving 16 nodes.
 
 |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -250,9 +250,9 @@ Table 4: Detailed hyperparameters of our DeepSeek-VL.
 
 We evaluate our models on a series of public benchmarks:
 
-**Multimodal comprehensive understanding** datasets: MMMU \[82\], CMMMU \[85\], MMBench \[46\], MMBench-CN \[46\], SeedBench \[35\] and MMV \[81\]. We compare DeepSeek-VL with competitors on MMB/MMC-dev as current official test download link is no longer active.
+**Multimodal comprehensive understanding** datasets: MMMU [82], CMMMU [85], MMBench [46], MMBench-CN [46], SeedBench [35] and MMV [81]. We compare DeepSeek-VL with competitors on MMB/MMC-dev as current official test download link is no longer active.
 
-**Chart/table understanding** datasets: OCRBench \[47\];
+**Chart/table understanding** datasets: OCRBench [47];
 
 |  | LLM | MMMU | CMMMU | MMB | MMC | SEED | OCRB | POPE | MathV | MMVet |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -287,9 +287,9 @@ Table 5: The comparison between different multi-modal models. The top half are p
 
 Table 6: The comparison between tiny multi-modal models.
 
-**Hallucination** datasets: POPE \[39\];
+**Hallucination** datasets: POPE [39];
 
-**Scientific problem** datasets: ScienceQA \[50\] and MathVista \[52\].
+**Scientific problem** datasets: ScienceQA [50] and MathVista [52].
 
 We apply generation-based evaluation with greedy decoding. The generation-based evaluation here refers to letting the model generate free texts and parsing results from generated texts. The comparative results, as illustrated in Table 5, show that DeepSeek-VL-7B surpasses most open-source models of similar size across a wide range of benchmarks.
 
@@ -301,11 +301,11 @@ Furthermore, as shown in Table 6, DeepSeek-VL-1.3B significantly outperforms mo
 
 We evaluate our models on the following public language benchmarks:
 
-**Multi-subject multiple-choice** datasets including MMLU \[23\].
+**Multi-subject multiple-choice** datasets including MMLU [23].
 
-**Language understanding and reasoning** datasets including HellaSwag \[83\].
+**Language understanding and reasoning** datasets including HellaSwag [83].
 
-**Language modeling** datasets including Pile \[21\].
+**Language modeling** datasets including Pile [21].
 
 |           |           |             |             |              |
 |:---------:|:---------:|:-----------:|:-----------:|:------------:|
@@ -320,11 +320,11 @@ We evaluate our models on the following public language benchmarks:
 
 Table 7: The performance on language benchmarks.
 
-**Math** datasets including GSM8K \[14\].
+**Math** datasets including GSM8K [14].
 
-**Code** datasets including MBPP \[5\].
+**Code** datasets including MBPP [5].
 
-**Standardized exams** including AGIEval \[89\].
+**Standardized exams** including AGIEval [89].
 
 We apply perplexity-based evaluation to datasets that require answers to be chosen from several options. These datasets include HellaSwag and MMLU. The perplexity-based evaluation here refers to calculating the perplexity of each option and selecting the lowest one as the model prediction. Perplexity-based evaluation helps to distinguish subtle probability difference between model predictions and avoids discontinuity of exact match style evaluation. We apply generation-based evaluation with greedy decoding for GSM8K and AGIEval. The generation-based evaluation here refers to letting the model generate free texts and parsing results from generated texts. We apply language-modeling-based evaluation for Pile-test, which means calculating the bits-per-byte on the test corpus. And the results are illustrated in Table 7
 
@@ -346,7 +346,7 @@ We compare our DeepSeek-VL-7B with InternLM-XComposer2-VL, CogVLM and GPT-4V as 
 
 Figure 7: GPT-4V-based Evaluation Results of DeepSeek-VL vs. Other Models: The chart depicts results from a GPT-4V-based assessment across 99 test samples, demonstrating DeepSeek-VL’s favorable outcomes against both open-source and proprietary models.
 
-In addition, we conduct a comparative assessment using GPT-4V to evaluate the performance of DeepSeek-VL against other models across a set of 99 test samples designed for human evaluation. Following \[88\], we show GPT-4V the question and the answers from two different models and ask GPT-4V to determine which one is better or declare a tie. The results indicate a preference for DeepSeek-VL’s responses in the majority of cases, as GPT-4V tends to rate the quality of DeepSeek-VL’s answers more favorably. As illustrated in Figure 7, DeepSeek-VL is judged to be superior in over 60% of instances when compared to open-source multimodal models, including Fuyu-8B, CogVLM-17B, and InternLM-XComposer2-VL. Moreover, in comparison with other proprietary models, such as GPT-4V itself, DeepSeek-VL demonstrates comparably exceptional performance.
+In addition, we conduct a comparative assessment using GPT-4V to evaluate the performance of DeepSeek-VL against other models across a set of 99 test samples designed for human evaluation. Following [88], we show GPT-4V the question and the answers from two different models and ask GPT-4V to determine which one is better or declare a tie. The results indicate a preference for DeepSeek-VL’s responses in the majority of cases, as GPT-4V tends to rate the quality of DeepSeek-VL’s answers more favorably. As illustrated in Figure 7, DeepSeek-VL is judged to be superior in over 60% of instances when compared to open-source multimodal models, including Fuyu-8B, CogVLM-17B, and InternLM-XComposer2-VL. Moreover, in comparison with other proprietary models, such as GPT-4V itself, DeepSeek-VL demonstrates comparably exceptional performance.
 
 ## 4.4 Ablation Study
 
@@ -397,7 +397,7 @@ Figure 10: Comparative analysis of different vision encoders on training losses 
 
 **Vision-Language Adaptor Design** To improve the efficiency of extracting information from the visual encoder while adhering to current token length constraints, adjustments can be made to the Vision-Language adaptor in two main ways: the method used to combine visual features and the design of the MLP adaptor.
 
-Previous studies \[70\] have indicated that combining visual features along the sequence dimension can lead to better model performance, although this comes with the trade-off of increased computational requirements due to a longer sequence of visual feature tokens. As demonstrated in the top section of Table 10, reducing the sequence length by stacking visual features along the image’s width or height dimensions before sequence concatenation, in order to keep the sequence length constant, does not achieve better results compared to simply merging them along the embedding dimension in most metrics. In terms of the adaptor architecture, employing separate MLP adaptors for each vision feature encoder allows for more precise adjustments to the specific values and distribution patterns of visual features, facilitating smoother model training. Conversely, using a shared MLP adaptor for different vision encoders contributes to adequate feature fusion. We adopt a mixed strategy and report stable and improved performance, as outlined in the lower section of Table 10.
+Previous studies [70] have indicated that combining visual features along the sequence dimension can lead to better model performance, although this comes with the trade-off of increased computational requirements due to a longer sequence of visual feature tokens. As demonstrated in the top section of Table 10, reducing the sequence length by stacking visual features along the image’s width or height dimensions before sequence concatenation, in order to keep the sequence length constant, does not achieve better results compared to simply merging them along the embedding dimension in most metrics. In terms of the adaptor architecture, employing separate MLP adaptors for each vision feature encoder allows for more precise adjustments to the specific values and distribution patterns of visual features, facilitating smoother model training. Conversely, using a shared MLP adaptor for different vision encoders contributes to adequate feature fusion. We adopt a mixed strategy and report stable and improved performance, as outlined in the lower section of Table 10.
 
 | Architecture | MMB | MMC | SEED | POPE | ScienceQA | MMMU | OCRB | Average |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|

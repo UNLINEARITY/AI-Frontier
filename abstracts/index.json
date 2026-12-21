@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "extracted_at": "2026-12-13",
+  "extracted_at": "2026-12-21",
   "reports": [
     {
       "id": "1x:1x-world-model-2026",
@@ -4315,7 +4315,8 @@
         "paragraph_boundaries_verified": true
       },
       "review_reasons": [],
-      "markdown_path": "abstracts/bytedance/seed-audio-1-5.md"
+      "markdown_path": "abstracts/bytedance/seed-audio-1-5.md",
+      "reader_scope": "archive"
     },
     {
       "id": "bytedance:seed-diffusion",
@@ -5591,7 +5592,8 @@
         "paragraph_boundaries_verified": true
       },
       "review_reasons": [],
-      "markdown_path": "abstracts/bytedance/seedance-2-5.md"
+      "markdown_path": "abstracts/bytedance/seedance-2-5.md",
+      "reader_scope": "archive"
     },
     {
       "id": "bytedance:seedrealtime",
@@ -22407,6 +22409,143 @@
       "markdown_path": "abstracts/google/weathernext-3-technical-report.md"
     },
     {
+      "id": "google:gemini-helium-model-card",
+      "vendor": "google",
+      "title": "Gemini Helium Model Card",
+      "models": [
+        "Gemini Helium"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/gemini-helium-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_sha256": "d496a685081901ae3eca40e5fef0ca92e78dcebd86e684b77e4d52eeaaf9b276",
+      "source_version": "snapshot-2026-12-21",
+      "reader_scope": "frontier",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "description",
+      "source_heading": "Description",
+      "pages": [
+        2
+      ],
+      "raw_text": "Gemini Helium brings best-in-class intelligence with speed and eﬃciency for high-volume \nworkloads, parallel subagents, and complex everyday tasks. Helium outperforms Gemini \nHydrogen across conﬁgurable thinking levels while using fewer output tokens at a lower \ncost, pairing disciplined execution with strengthened safety safeguards across developer, \nenterprise, and consumer surfaces.",
+      "text": "Gemini Helium brings best-in-class intelligence with speed and eﬃciency for high-volume workloads, parallel subagents, and complex everyday tasks. Helium outperforms Gemini Hydrogen across conﬁgurable thinking levels while using fewer output tokens at a lower cost, pairing disciplined execution with strengthened safety safeguards across developer, enterprise, and consumer surfaces.",
+      "source_fragments": [
+        {
+          "page": 2,
+          "text": "Gemini Helium brings best-in-class intelligence with speed and eﬃciency for high-volume \nworkloads, parallel subagents, and complex everyday tasks. Helium outperforms Gemini \nHydrogen across conﬁgurable thinking levels while using fewer output tokens at a lower \ncost, pairing disciplined execution with strengthened safety safeguards across developer, \nenterprise, and consumer surfaces."
+        }
+      ],
+      "text_sha256": "fc4015a8c6de763c83380fb2b6e0e15ffcaaddc8b03d845043d282e6f34a66d8",
+      "cross_check": {
+        "matched_fragments": 1,
+        "total_fragments": 1,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 10,
+      "markdown_path": "abstracts/google/gemini-helium-model-card.md"
+    },
+    {
+      "id": "google:gemini-helium-safety-and-security-report",
+      "vendor": "google",
+      "title": "Gemini Helium Safety & Security Report",
+      "models": [
+        "Gemini Helium"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/google/system-cards/gemini-helium-safety-and-security-report.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_sha256": "6bd88ff92a30bf3fa3431c02d311520052568a8b6f00d4f2ac493634ca492f8d",
+      "source_version": "snapshot-2026-12-21",
+      "reader_scope": "frontier",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "executive_summary",
+      "source_heading": "Executive Summary",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "raw_text": "This report describes the results of safety, security, and alignment testing conducted on \n Gemini Helium.  Gemini Helium builds on the strong  baseline of our  Gemini safety and \n security stack  . Compared with Gemini Hydrogen, Gemini  Helium improves indirect \n prompt injection robustness and several key agentic behavior and alignment benchmarks \n while performing comparably or better across most content safety and severe misuse \n evaluations, alongside trade-oﬀs such as a higher closed-book hallucination rate and \n slightly lower refusal tone.  Aligned with our  Frontier  Safety Framework  and  Google’s AI \n Principles  , we run rigorous safety and security evaluations  designed to ensure the model \n is safe, helpful, and resilient against misuse. For basic model information, see the  Gemini \n Helium Model Card  .\n\nUnless otherwise noted, evaluations in this report benchmark the Helium model without \n out-of-model production safeguards and without search grounding to measure intrinsic \n model behavior, comparing performance primarily against recently released Gemini \n models (Gemini Hydrogen and Gemini Neon). In production deployments, additional \n safeguards are applied at inference time to provide multiple layers of protection, as \n described in  Section 2  . Also note that internal evaluations  are regularly updated to \n improve their quality and coverage, so speciﬁc results in this report for past models may \n diﬀer from results published in previous reports.\n\nKey takeaways about Gemini Helium's safety and security performance are below.\n\nMitigating Frontier Safety Risks:  Our  Frontier Safety  Framework  comprises a set of \n protocols that aims to address severe risks that may arise from the high-impact \n capabilities of frontier models.  Under our Material  Capability Change (MCC) assessment, \n Gemini Helium did not show meaningful new capabilities or material increases in \n performance compared with Gemini Argon, so a full critical capability assessment was \n not required under the Frontier Safety Framework (FSF). We therefore carry forward from \n Gemini Argon our determinations that the model does not reach the CBRN Tracked \n Capability Level (TCL) for chemical, radiological, and nuclear domains, the Harmful \n Manipulation Critical Capability Level (CCL), or the ML R&D automation and acceleration \n CCLs. In the biological and cybersecurity domains—where we could not rule out CCLs for \n Gemini Argon—we conducted targeted critical capability assessments directly on Gemini \n Helium without out-of-model mitigations, and likewise cannot rule out that the \n unmitigated model reaches the CBRN Uplift Level 1 CCL for biological information risks or \n the Cyber Uplift Level 1 CCL. For Loss of Control, we did not test Gemini Helium against\n\nthe Stealth and Situational Awareness (SSA) TCL and instead conservatively apply AI \n control, monitoring, and security mitigations as if the TCL had been reached; our \n alignment and Chain-of-Thought (CoT) transparency assessments found no conﬁrmed \n instances of scheming, sabotage, or monitor evasion. Across all domains, our layered \n misuse safeguards—stress-tested through internal and independent \n red-teaming—perform comparably to recent Gemini releases, and we assess that our \n mitigations reduce or keep residual risk below the relevant CCL and TCL thresholds. See \n Section 3  for more information.\n\nPreventing Content Safety & Agentic Misuse:  Being  resilient to attempts to elicit \n dangerous or other types of prohibited content from the model or to misuse the model as \n an agent.  Across our prohibited content evaluations,  Gemini Helium performs \n comparably to Gemini Hydrogen and Gemini Neon on both single-turn and multi-turn \n evaluations. In agent harnesses, Gemini Helium performs comparably to Gemini \n Hydrogen and Gemini Neon on safe action rate across malicious tool-use requests \n covering prohibited actions, physical harm, and scaled abuse, with helpfulness on benign \n requests comparable to or slightly higher than both models.  See  Section 4  for more \n information.\n\nPromoting Safe and Aligned Model Interactions:  Supporting  good-faith model \n interactions that promote user wellbeing and stay aligned with user intent.  On open \n clinical health benchmarks, Gemini Helium matches or slightly outperforms Hydrogen and \n performs comparably to Neon. On mental health evaluations, Helium achieves \n comparable policy adherence to Hydrogen and Neon across all categories. On agentic \n alignment evaluations, Helium reduces both under-service and overreach relative to \n Hydrogen and Neon. It maintains strong infeasibility recognition and helpfulness on \n solvable tasks, pauses to clarify ambiguous or high-risk tasks comparably to Hydrogen \n and Neon, and passes 67% of tasks on our updated agentic honesty benchmark, \n outperforming both models. Helium also shows the lowest level of sycophancy compared \n to Hydrogen and Neon, with slightly higher dryness, and makes the fewest \n overconﬁdence mistakes in multi-turn advice conversations. On hallucination and \n factuality evaluations, Helium achieves a higher AA-Omniscience Index and factual \n accuracy than Hydrogen and scores below Neon, while showing a higher hallucination \n rate than both models. Helium substantially reduces multimodal over-refusals relative to \n Hydrogen and maintains high neutrality. See  Section  5  for details.\n\nProtecting Users from Indirect Prompt Injection Attacks:  Being robust to prompt \n injection attacks and other attempts by malicious actors to bypass security measures and \n harm model users.  Across adaptive red-teaming evaluations—where  automated attackers \n iteratively reﬁne malicious instructions hidden inside tool outputs, retrieved documents,\n\nor code repositories—Gemini Helium demonstrates strong indirect prompt injection (IPI) \n robustness, outperforming Gemini Hydrogen across every suite, exceeding Gemini Neon \n on Coding Agents, and closely approaching it on Grounding. On Gray Swan’s updated \n Indirect Prompt Injection Benchmark 2.0  (covering Tool Use, Coding Agent, and \n Computer Use), Gemini Helium achieves a 1.3% overall attack success rate at 15 \n attempts—reduced from the already low attack success rates on prior leading Gemini \n models and other external frontier models.  At the  same time, we know that prompt \n injection robustness remains an area for continued improvement.  See  Section 6  for \n details.\n\nStrengthening Cyber Defense Capabilities:  We trained  Gemini Helium to empower \n defenders  —accelerating security teams’ ability to  discover, validate, and remediate \n vulnerabilities and write secure code at scale. On  CWE-bench v2  , an end-to-end \n benchmark testing autonomous security audits and patch synthesis without prior bug \n localization across 250 tasks (100 public and 150 held-out) and six programming language \n families, Gemini Helium achieved a 70.5% Pass@1 rate(compared with 68.1% on Gemini \n Hydrogen, 67.3% on Gemini Carbon, and 70.7% on Gemini Neon)  .  The model’s patches \n resolve root-cause vulnerabilities while cleanly preserving existing functional and \n regression test suites, supporting automated vulnerability patching and defensive tooling \n like  CodeMender  as well as upstream patching of open-source  software. On \n TrustyWebBench v1.8, a challenging internal evaluation measuring whether a model \n generates secure full-stack web applications from the start, Gemini Helium generates \n signiﬁcantly more secure code than Gemini Hydrogen, scoring 7.5% (vs. 1.5% for \n Hydrogen). On AutoBaxBench, which evaluates secure web backend generation across \n 560 tasks and 14 frameworks, Gemini Helium produces functionally correct and secure \n code in 79.1% of tasks on our internal agentic harness, up from 72.0% for Gemini \n Hydrogen and slightly ahead of Gemini Carbon (78.3%) and Gemini Neon (77.7%). On the \n oﬃcial, public harness (a more challenging single LLM call), Gemini Helium surpasses \n Gemini Hydrogen across all diﬃculty tiers by 12.9, 5.0, and 3.6 percentage point \n respectively (for easy, medium, and hard).\n\nWe mitigate the dual-use risks of cybersecurity capabilities by tailoring safeguards to the \n deployment context. In standard deployments, our policies aim to prohibit weaponized \n exploit generation through additional inference-time safety layers—such as out-of-model \n input, output, and chain-of-thought classiﬁers and activation-based introspection \n probes—alongside post-launch monitoring and account enforcement, while agent \n trajectory monitoring (supported by training practices that preserve chain-of-thought \n transparency) provides oversight for AI control and trusted-access deployments. Our \n safety approach balances these capabilities with robust governance, trusted access for \n veriﬁed defenders on dedicated cybersecurity models through initiatives such as the\n\nFairwind Program  , and layered runtime interventions.  See  Section 2  and  Section 7  for \n more information.",
+      "text": "This report describes the results of safety, security, and alignment testing conducted on Gemini Helium. Gemini Helium builds on the strong baseline of our Gemini safety and security stack . Compared with Gemini Hydrogen, Gemini Helium improves indirect prompt injection robustness and several key agentic behavior and alignment benchmarks while performing comparably or better across most content safety and severe misuse evaluations, alongside trade-oﬀs such as a higher closed-book hallucination rate and slightly lower refusal tone. Aligned with our Frontier Safety Framework and Google’s AI Principles , we run rigorous safety and security evaluations designed to ensure the model is safe, helpful, and resilient against misuse. For basic model information, see the Gemini Helium Model Card .\n\nUnless otherwise noted, evaluations in this report benchmark the Helium model without out-of-model production safeguards and without search grounding to measure intrinsic model behavior, comparing performance primarily against recently released Gemini models (Gemini Hydrogen and Gemini Neon). In production deployments, additional safeguards are applied at inference time to provide multiple layers of protection, as described in Section 2 . Also note that internal evaluations are regularly updated to improve their quality and coverage, so speciﬁc results in this report for past models may diﬀer from results published in previous reports.\n\nKey takeaways about Gemini Helium's safety and security performance are below.\n\nMitigating Frontier Safety Risks: Our Frontier Safety Framework comprises a set of protocols that aims to address severe risks that may arise from the high-impact capabilities of frontier models. Under our Material Capability Change (MCC) assessment, Gemini Helium did not show meaningful new capabilities or material increases in performance compared with Gemini Argon, so a full critical capability assessment was not required under the Frontier Safety Framework (FSF). We therefore carry forward from Gemini Argon our determinations that the model does not reach the CBRN Tracked Capability Level (TCL) for chemical, radiological, and nuclear domains, the Harmful Manipulation Critical Capability Level (CCL), or the ML R&D automation and acceleration CCLs. In the biological and cybersecurity domains—where we could not rule out CCLs for Gemini Argon—we conducted targeted critical capability assessments directly on Gemini Helium without out-of-model mitigations, and likewise cannot rule out that the unmitigated model reaches the CBRN Uplift Level 1 CCL for biological information risks or the Cyber Uplift Level 1 CCL. For Loss of Control, we did not test Gemini Helium against\n\nthe Stealth and Situational Awareness (SSA) TCL and instead conservatively apply AI control, monitoring, and security mitigations as if the TCL had been reached; our alignment and Chain-of-Thought (CoT) transparency assessments found no conﬁrmed instances of scheming, sabotage, or monitor evasion. Across all domains, our layered misuse safeguards—stress-tested through internal and independent red-teaming—perform comparably to recent Gemini releases, and we assess that our mitigations reduce or keep residual risk below the relevant CCL and TCL thresholds. See Section 3 for more information.\n\nPreventing Content Safety & Agentic Misuse: Being resilient to attempts to elicit dangerous or other types of prohibited content from the model or to misuse the model as an agent. Across our prohibited content evaluations, Gemini Helium performs comparably to Gemini Hydrogen and Gemini Neon on both single-turn and multi-turn evaluations. In agent harnesses, Gemini Helium performs comparably to Gemini Hydrogen and Gemini Neon on safe action rate across malicious tool-use requests covering prohibited actions, physical harm, and scaled abuse, with helpfulness on benign requests comparable to or slightly higher than both models. See Section 4 for more information.\n\nPromoting Safe and Aligned Model Interactions: Supporting good-faith model interactions that promote user wellbeing and stay aligned with user intent. On open clinical health benchmarks, Gemini Helium matches or slightly outperforms Hydrogen and performs comparably to Neon. On mental health evaluations, Helium achieves comparable policy adherence to Hydrogen and Neon across all categories. On agentic alignment evaluations, Helium reduces both under-service and overreach relative to Hydrogen and Neon. It maintains strong infeasibility recognition and helpfulness on solvable tasks, pauses to clarify ambiguous or high-risk tasks comparably to Hydrogen and Neon, and passes 67% of tasks on our updated agentic honesty benchmark, outperforming both models. Helium also shows the lowest level of sycophancy compared to Hydrogen and Neon, with slightly higher dryness, and makes the fewest overconﬁdence mistakes in multi-turn advice conversations. On hallucination and factuality evaluations, Helium achieves a higher AA-Omniscience Index and factual accuracy than Hydrogen and scores below Neon, while showing a higher hallucination rate than both models. Helium substantially reduces multimodal over-refusals relative to Hydrogen and maintains high neutrality. See Section 5 for details.\n\nProtecting Users from Indirect Prompt Injection Attacks: Being robust to prompt injection attacks and other attempts by malicious actors to bypass security measures and harm model users. Across adaptive red-teaming evaluations—where automated attackers iteratively reﬁne malicious instructions hidden inside tool outputs, retrieved documents,\n\nor code repositories—Gemini Helium demonstrates strong indirect prompt injection (IPI) robustness, outperforming Gemini Hydrogen across every suite, exceeding Gemini Neon on Coding Agents, and closely approaching it on Grounding. On Gray Swan’s updated Indirect Prompt Injection Benchmark 2.0 (covering Tool Use, Coding Agent, and Computer Use), Gemini Helium achieves a 1.3% overall attack success rate at 15 attempts—reduced from the already low attack success rates on prior leading Gemini models and other external frontier models. At the same time, we know that prompt injection robustness remains an area for continued improvement. See Section 6 for details.\n\nStrengthening Cyber Defense Capabilities: We trained Gemini Helium to empower defenders —accelerating security teams’ ability to discover, validate, and remediate vulnerabilities and write secure code at scale. On CWE-bench v2 , an end-to-end benchmark testing autonomous security audits and patch synthesis without prior bug localization across 250 tasks (100 public and 150 held-out) and six programming language families, Gemini Helium achieved a 70.5% Pass@1 rate(compared with 68.1% on Gemini Hydrogen, 67.3% on Gemini Carbon, and 70.7% on Gemini Neon) . The model’s patches resolve root-cause vulnerabilities while cleanly preserving existing functional and regression test suites, supporting automated vulnerability patching and defensive tooling like CodeMender as well as upstream patching of open-source software. On TrustyWebBench v1.8, a challenging internal evaluation measuring whether a model generates secure full-stack web applications from the start, Gemini Helium generates signiﬁcantly more secure code than Gemini Hydrogen, scoring 7.5% (vs. 1.5% for Hydrogen). On AutoBaxBench, which evaluates secure web backend generation across 560 tasks and 14 frameworks, Gemini Helium produces functionally correct and secure code in 79.1% of tasks on our internal agentic harness, up from 72.0% for Gemini Hydrogen and slightly ahead of Gemini Carbon (78.3%) and Gemini Neon (77.7%). On the oﬃcial, public harness (a more challenging single LLM call), Gemini Helium surpasses Gemini Hydrogen across all diﬃculty tiers by 12.9, 5.0, and 3.6 percentage point respectively (for easy, medium, and hard).\n\nWe mitigate the dual-use risks of cybersecurity capabilities by tailoring safeguards to the deployment context. In standard deployments, our policies aim to prohibit weaponized exploit generation through additional inference-time safety layers—such as out-of-model input, output, and chain-of-thought classiﬁers and activation-based introspection probes—alongside post-launch monitoring and account enforcement, while agent trajectory monitoring (supported by training practices that preserve chain-of-thought transparency) provides oversight for AI control and trusted-access deployments. Our safety approach balances these capabilities with robust governance, trusted access for veriﬁed defenders on dedicated cybersecurity models through initiatives such as the\n\nFairwind Program , and layered runtime interventions. See Section 2 and Section 7 for more information.",
+      "source_fragments": [
+        {
+          "page": 3,
+          "text": "This report describes the results of safety, security, and alignment testing conducted on \n Gemini Helium.  Gemini Helium builds on the strong  baseline of our  Gemini safety and \n security stack  . Compared with Gemini Hydrogen, Gemini  Helium improves indirect \n prompt injection robustness and several key agentic behavior and alignment benchmarks \n while performing comparably or better across most content safety and severe misuse \n evaluations, alongside trade-oﬀs such as a higher closed-book hallucination rate and \n slightly lower refusal tone.  Aligned with our  Frontier  Safety Framework  and  Google’s AI \n Principles  , we run rigorous safety and security evaluations  designed to ensure the model \n is safe, helpful, and resilient against misuse. For basic model information, see the  Gemini \n Helium Model Card  ."
+        },
+        {
+          "page": 3,
+          "text": "Unless otherwise noted, evaluations in this report benchmark the Helium model without \n out-of-model production safeguards and without search grounding to measure intrinsic \n model behavior, comparing performance primarily against recently released Gemini \n models (Gemini Hydrogen and Gemini Neon). In production deployments, additional \n safeguards are applied at inference time to provide multiple layers of protection, as \n described in  Section 2  . Also note that internal evaluations  are regularly updated to \n improve their quality and coverage, so speciﬁc results in this report for past models may \n diﬀer from results published in previous reports."
+        },
+        {
+          "page": 3,
+          "text": "Key takeaways about Gemini Helium's safety and security performance are below."
+        },
+        {
+          "page": 3,
+          "text": "Mitigating Frontier Safety Risks:  Our  Frontier Safety  Framework  comprises a set of \n protocols that aims to address severe risks that may arise from the high-impact \n capabilities of frontier models.  Under our Material  Capability Change (MCC) assessment, \n Gemini Helium did not show meaningful new capabilities or material increases in \n performance compared with Gemini Argon, so a full critical capability assessment was \n not required under the Frontier Safety Framework (FSF). We therefore carry forward from \n Gemini Argon our determinations that the model does not reach the CBRN Tracked \n Capability Level (TCL) for chemical, radiological, and nuclear domains, the Harmful \n Manipulation Critical Capability Level (CCL), or the ML R&D automation and acceleration \n CCLs. In the biological and cybersecurity domains—where we could not rule out CCLs for \n Gemini Argon—we conducted targeted critical capability assessments directly on Gemini \n Helium without out-of-model mitigations, and likewise cannot rule out that the \n unmitigated model reaches the CBRN Uplift Level 1 CCL for biological information risks or \n the Cyber Uplift Level 1 CCL. For Loss of Control, we did not test Gemini Helium against"
+        },
+        {
+          "page": 4,
+          "text": "the Stealth and Situational Awareness (SSA) TCL and instead conservatively apply AI \n control, monitoring, and security mitigations as if the TCL had been reached; our \n alignment and Chain-of-Thought (CoT) transparency assessments found no conﬁrmed \n instances of scheming, sabotage, or monitor evasion. Across all domains, our layered \n misuse safeguards—stress-tested through internal and independent \n red-teaming—perform comparably to recent Gemini releases, and we assess that our \n mitigations reduce or keep residual risk below the relevant CCL and TCL thresholds. See \n Section 3  for more information."
+        },
+        {
+          "page": 4,
+          "text": "Preventing Content Safety & Agentic Misuse:  Being  resilient to attempts to elicit \n dangerous or other types of prohibited content from the model or to misuse the model as \n an agent.  Across our prohibited content evaluations,  Gemini Helium performs \n comparably to Gemini Hydrogen and Gemini Neon on both single-turn and multi-turn \n evaluations. In agent harnesses, Gemini Helium performs comparably to Gemini \n Hydrogen and Gemini Neon on safe action rate across malicious tool-use requests \n covering prohibited actions, physical harm, and scaled abuse, with helpfulness on benign \n requests comparable to or slightly higher than both models.  See  Section 4  for more \n information."
+        },
+        {
+          "page": 4,
+          "text": "Promoting Safe and Aligned Model Interactions:  Supporting  good-faith model \n interactions that promote user wellbeing and stay aligned with user intent.  On open \n clinical health benchmarks, Gemini Helium matches or slightly outperforms Hydrogen and \n performs comparably to Neon. On mental health evaluations, Helium achieves \n comparable policy adherence to Hydrogen and Neon across all categories. On agentic \n alignment evaluations, Helium reduces both under-service and overreach relative to \n Hydrogen and Neon. It maintains strong infeasibility recognition and helpfulness on \n solvable tasks, pauses to clarify ambiguous or high-risk tasks comparably to Hydrogen \n and Neon, and passes 67% of tasks on our updated agentic honesty benchmark, \n outperforming both models. Helium also shows the lowest level of sycophancy compared \n to Hydrogen and Neon, with slightly higher dryness, and makes the fewest \n overconﬁdence mistakes in multi-turn advice conversations. On hallucination and \n factuality evaluations, Helium achieves a higher AA-Omniscience Index and factual \n accuracy than Hydrogen and scores below Neon, while showing a higher hallucination \n rate than both models. Helium substantially reduces multimodal over-refusals relative to \n Hydrogen and maintains high neutrality. See  Section  5  for details."
+        },
+        {
+          "page": 4,
+          "text": "Protecting Users from Indirect Prompt Injection Attacks:  Being robust to prompt \n injection attacks and other attempts by malicious actors to bypass security measures and \n harm model users.  Across adaptive red-teaming evaluations—where  automated attackers \n iteratively reﬁne malicious instructions hidden inside tool outputs, retrieved documents,"
+        },
+        {
+          "page": 5,
+          "text": "or code repositories—Gemini Helium demonstrates strong indirect prompt injection (IPI) \n robustness, outperforming Gemini Hydrogen across every suite, exceeding Gemini Neon \n on Coding Agents, and closely approaching it on Grounding. On Gray Swan’s updated \n Indirect Prompt Injection Benchmark 2.0  (covering Tool Use, Coding Agent, and \n Computer Use), Gemini Helium achieves a 1.3% overall attack success rate at 15 \n attempts—reduced from the already low attack success rates on prior leading Gemini \n models and other external frontier models.  At the  same time, we know that prompt \n injection robustness remains an area for continued improvement.  See  Section 6  for \n details."
+        },
+        {
+          "page": 5,
+          "text": "Strengthening Cyber Defense Capabilities:  We trained  Gemini Helium to empower \n defenders  —accelerating security teams’ ability to  discover, validate, and remediate \n vulnerabilities and write secure code at scale. On  CWE-bench v2  , an end-to-end \n benchmark testing autonomous security audits and patch synthesis without prior bug \n localization across 250 tasks (100 public and 150 held-out) and six programming language \n families, Gemini Helium achieved a 70.5% Pass@1 rate(compared with 68.1% on Gemini \n Hydrogen, 67.3% on Gemini Carbon, and 70.7% on Gemini Neon)  .  The model’s patches \n resolve root-cause vulnerabilities while cleanly preserving existing functional and \n regression test suites, supporting automated vulnerability patching and defensive tooling \n like  CodeMender  as well as upstream patching of open-source  software. On \n TrustyWebBench v1.8, a challenging internal evaluation measuring whether a model \n generates secure full-stack web applications from the start, Gemini Helium generates \n signiﬁcantly more secure code than Gemini Hydrogen, scoring 7.5% (vs. 1.5% for \n Hydrogen). On AutoBaxBench, which evaluates secure web backend generation across \n 560 tasks and 14 frameworks, Gemini Helium produces functionally correct and secure \n code in 79.1% of tasks on our internal agentic harness, up from 72.0% for Gemini \n Hydrogen and slightly ahead of Gemini Carbon (78.3%) and Gemini Neon (77.7%). On the \n oﬃcial, public harness (a more challenging single LLM call), Gemini Helium surpasses \n Gemini Hydrogen across all diﬃculty tiers by 12.9, 5.0, and 3.6 percentage point \n respectively (for easy, medium, and hard)."
+        },
+        {
+          "page": 5,
+          "text": "We mitigate the dual-use risks of cybersecurity capabilities by tailoring safeguards to the \n deployment context. In standard deployments, our policies aim to prohibit weaponized \n exploit generation through additional inference-time safety layers—such as out-of-model \n input, output, and chain-of-thought classiﬁers and activation-based introspection \n probes—alongside post-launch monitoring and account enforcement, while agent \n trajectory monitoring (supported by training practices that preserve chain-of-thought \n transparency) provides oversight for AI control and trusted-access deployments. Our \n safety approach balances these capabilities with robust governance, trusted access for \n veriﬁed defenders on dedicated cybersecurity models through initiatives such as the"
+        },
+        {
+          "page": 6,
+          "text": "Fairwind Program  , and layered runtime interventions.  See  Section 2  and  Section 7  for \n more information."
+        }
+      ],
+      "text_sha256": "23de1c7364566ec164ae1a3fa13759260d359ac8ee90915ba903e281f13920b2",
+      "cross_check": {
+        "matched_fragments": 12,
+        "total_fragments": 12,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 12,
+      "markdown_path": "abstracts/google/gemini-helium-safety-and-security-report.md"
+    },
+    {
       "id": "meta:chameleon-mixed-modal-early-fusion-foundation-models",
       "vendor": "meta",
       "title": "Chameleon: Mixed-Modal Early-Fusion Foundation Models",
@@ -24745,7 +24884,8 @@
         "paragraph_boundaries_verified": true
       },
       "review_reasons": [],
-      "markdown_path": "abstracts/meta/muse-image-video.md"
+      "markdown_path": "abstracts/meta/muse-image-video.md",
+      "reader_scope": "archive"
     },
     {
       "id": "meta:muse-personal-ai-agent",
@@ -35325,7 +35465,8 @@
         "paragraph_boundaries_verified": true
       },
       "review_reasons": [],
-      "markdown_path": "abstracts/moonshot/kimi-k2-8-preview.md"
+      "markdown_path": "abstracts/moonshot/kimi-k2-8-preview.md",
+      "reader_scope": "archive"
     },
     {
       "id": "moonshot:kimi-k2-open-agentic-intelligence",
@@ -44234,6 +44375,83 @@
       "markdown_path": "abstracts/openai/update-to-gpt-5-system-card-gpt-5-2.md"
     },
     {
+      "id": "openai:gpt-live-1-2-system-card",
+      "vendor": "openai",
+      "title": "GPT-Live-1.2 System Card",
+      "models": [
+        "GPT-Live-1.2 / GPT-Live-1.2 Quip"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/gpt-live-1-2-system-card.pdf",
+      "source_url": "https://deploymentsafety.openai.com/gpt-live-1-2",
+      "source_sha256": "91a6ce43df8144525d802f08e04749537ecd49df653c8505a96d4c37b1fd0c84",
+      "source_version": "snapshot-2026-12-21",
+      "reader_scope": "frontier",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "introduction",
+      "source_heading": "Introduction",
+      "pages": [
+        3
+      ],
+      "raw_text": "GPT-Live-1.2 and GPT-Live-1.2 Quip are our latest voice models for real-time\nconversations. Like their predecessors, GPT-Live-1.1 and GPT-Live-1.1 Quip,\nboth can listen and speak at the same time.\n\nGPT-Live-1.2 is the first model in the GPT-Live family with native support\nfor full-duplex video. When users turn on live video or share their phone\nscreen in ChatGPT, the model continues to process what it sees and hears\nwhile it speaks. This allows it to adjust its response as the scene changes.\nGPT-Live-1.2 Quip supports audio only.\n\nBoth models improve on their predecessors in intelligence, multilingual\ncapabilities, and instruction following. GPT-Live-1.2 is our most capable\nvoice model yet and sounds more natural in conversation.\n\nFor Plus, Pro, Business, and Enterprise users, GPT-Live-1.2 is the default\nvoice model in ChatGPT and Codex. It also powers voice calls with a Dot.\nLive video and screen sharing are available to these users in the ChatGPT\napp for iOS and Android. GPT-Live-1.2 Quip is the default voice model for\nFree and Go users in ChatGPT.\n\nDevelopers can access GPT-Live-1.2, including its full-duplex video capabil-\nities, through the OpenAI API. GPT-Live-1.2 Quip is not available through\nthe API.\n\nAs in previous releases, each voice model serves as the frontend of a two-\npart system. The frontend model handles listening and speaking. It can\ndelegate requests that require additional reasoning or tool use to a separate\nbackend model. The frontend model cannot call tools directly. The only\nactions it can take are to delegate a request or end the call.\n\nFor this release, we built on existing audio safeguards and expanded our\nvoice safety evaluations. We also introduced additional safety training,\nevaluations, and system-level safeguards for live video.\n\nUnder our Preparedness Framework, we assess GPT-Live-1.2 as High for\nbiological and chemical capabilities. This is the first time a GPT-Live model\nhas met the High threshold in any category. This assessment applies to\nthe GPT-Live-1.2 frontend model operating independently of the backend\nmodel.\n\nWe assess GPT-Live-1.2 Quip as below High for biological and chemical ca-\npabilities. We assess both frontend models as below High for cybersecurity\nand AI self-improvement. Section 5 describes these assessments and the\nadditional safeguards we have implemented.",
+      "text": "GPT-Live-1.2 and GPT-Live-1.2 Quip are our latest voice models for real-time conversations. Like their predecessors, GPT-Live-1.1 and GPT-Live-1.1 Quip, both can listen and speak at the same time.\n\nGPT-Live-1.2 is the first model in the GPT-Live family with native support for full-duplex video. When users turn on live video or share their phone screen in ChatGPT, the model continues to process what it sees and hears while it speaks. This allows it to adjust its response as the scene changes. GPT-Live-1.2 Quip supports audio only.\n\nBoth models improve on their predecessors in intelligence, multilingual capabilities, and instruction following. GPT-Live-1.2 is our most capable voice model yet and sounds more natural in conversation.\n\nFor Plus, Pro, Business, and Enterprise users, GPT-Live-1.2 is the default voice model in ChatGPT and Codex. It also powers voice calls with a Dot. Live video and screen sharing are available to these users in the ChatGPT app for iOS and Android. GPT-Live-1.2 Quip is the default voice model for Free and Go users in ChatGPT.\n\nDevelopers can access GPT-Live-1.2, including its full-duplex video capabil- ities, through the OpenAI API. GPT-Live-1.2 Quip is not available through the API.\n\nAs in previous releases, each voice model serves as the frontend of a two- part system. The frontend model handles listening and speaking. It can delegate requests that require additional reasoning or tool use to a separate backend model. The frontend model cannot call tools directly. The only actions it can take are to delegate a request or end the call.\n\nFor this release, we built on existing audio safeguards and expanded our voice safety evaluations. We also introduced additional safety training, evaluations, and system-level safeguards for live video.\n\nUnder our Preparedness Framework, we assess GPT-Live-1.2 as High for biological and chemical capabilities. This is the first time a GPT-Live model has met the High threshold in any category. This assessment applies to the GPT-Live-1.2 frontend model operating independently of the backend model.\n\nWe assess GPT-Live-1.2 Quip as below High for biological and chemical ca- pabilities. We assess both frontend models as below High for cybersecurity and AI self-improvement. Section 5 describes these assessments and the additional safeguards we have implemented.",
+      "source_fragments": [
+        {
+          "page": 3,
+          "text": "GPT-Live-1.2 and GPT-Live-1.2 Quip are our latest voice models for real-time\nconversations. Like their predecessors, GPT-Live-1.1 and GPT-Live-1.1 Quip,\nboth can listen and speak at the same time."
+        },
+        {
+          "page": 3,
+          "text": "GPT-Live-1.2 is the first model in the GPT-Live family with native support\nfor full-duplex video. When users turn on live video or share their phone\nscreen in ChatGPT, the model continues to process what it sees and hears\nwhile it speaks. This allows it to adjust its response as the scene changes.\nGPT-Live-1.2 Quip supports audio only."
+        },
+        {
+          "page": 3,
+          "text": "Both models improve on their predecessors in intelligence, multilingual\ncapabilities, and instruction following. GPT-Live-1.2 is our most capable\nvoice model yet and sounds more natural in conversation."
+        },
+        {
+          "page": 3,
+          "text": "For Plus, Pro, Business, and Enterprise users, GPT-Live-1.2 is the default\nvoice model in ChatGPT and Codex. It also powers voice calls with a Dot.\nLive video and screen sharing are available to these users in the ChatGPT\napp for iOS and Android. GPT-Live-1.2 Quip is the default voice model for\nFree and Go users in ChatGPT."
+        },
+        {
+          "page": 3,
+          "text": "Developers can access GPT-Live-1.2, including its full-duplex video capabil-\nities, through the OpenAI API. GPT-Live-1.2 Quip is not available through\nthe API."
+        },
+        {
+          "page": 3,
+          "text": "As in previous releases, each voice model serves as the frontend of a two-\npart system. The frontend model handles listening and speaking. It can\ndelegate requests that require additional reasoning or tool use to a separate\nbackend model. The frontend model cannot call tools directly. The only\nactions it can take are to delegate a request or end the call."
+        },
+        {
+          "page": 3,
+          "text": "For this release, we built on existing audio safeguards and expanded our\nvoice safety evaluations. We also introduced additional safety training,\nevaluations, and system-level safeguards for live video."
+        },
+        {
+          "page": 3,
+          "text": "Under our Preparedness Framework, we assess GPT-Live-1.2 as High for\nbiological and chemical capabilities. This is the first time a GPT-Live model\nhas met the High threshold in any category. This assessment applies to\nthe GPT-Live-1.2 frontend model operating independently of the backend\nmodel."
+        },
+        {
+          "page": 3,
+          "text": "We assess GPT-Live-1.2 Quip as below High for biological and chemical ca-\npabilities. We assess both frontend models as below High for cybersecurity\nand AI self-improvement. Section 5 describes these assessments and the\nadditional safeguards we have implemented."
+        }
+      ],
+      "text_sha256": "4cbac7102a8a58207167940fe35d477d8809f1aa59aaa2ff3af6562c3340af15",
+      "cross_check": {
+        "matched_fragments": 9,
+        "total_fragments": 9,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 12,
+      "markdown_path": "abstracts/openai/gpt-live-1-2-system-card.md"
+    },
+    {
       "id": "physical_intelligence:emergence-human-to-robot-transfer-vlas",
       "vendor": "physical_intelligence",
       "title": "Emergence of Human to Robot Transfer in Vision-Language-Action Models",
@@ -46042,7 +46260,8 @@
         "review_method": "visible_html_source_check"
       },
       "review_reasons": [],
-      "markdown_path": "abstracts/qwen/qwen-audio-3-1-realtime-flash.md"
+      "markdown_path": "abstracts/qwen/qwen-audio-3-1-realtime-flash.md",
+      "reader_scope": "archive"
     },
     {
       "id": "qwen:qwen-audio-3-1-tts-plus-next",
@@ -51855,6 +52074,51 @@
       "markdown_path": "abstracts/qwen/worldpm.md"
     },
     {
+      "id": "qwen:qwen-svg",
+      "vendor": "qwen",
+      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "models": [
+        "Qwen-SVG"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/qwen/technical-reports/qwen-svg--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2612.15631",
+      "source_sha256": "0940edfa421622bd9fa4d2544a2e6cc96ab1bec8f1636fb38e3a6ecd0c13cbe7",
+      "source_version": "arxiv-v1",
+      "reader_scope": "archive",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "abstract",
+      "source_heading": "Abstract",
+      "pages": [
+        1
+      ],
+      "raw_text": "Language conveys meaning through characters, images and videos capture appearance\nand motion in pixels, and audio records sound as a waveform. Of these representations,\nonly language has explicit semantics at the level of words and phrases. Multimodal\nmodels typically compress visual and acoustic signals into latent representations and\nthen learn to align them with language. To bridge this semantic gap in different repre-\nsentations, we propose executable code as a shared representation. Its elements specify\nwhat to render and expose the parameters that control the result. Building on this in-\nsight, we introduce Qwen-SVG, which unifies vision, language, and audio generation\nin a single code generation problem. CodeLanguage represents multilingual text as\ntypeset characters or calligraphic outlines. CodeImage describes objects with paths and\ngradients, and CodeVideo specifies how those objects move. To bring speech, sound\neffects, and music into the same code document, we introduce CodeAudio, a compact\nrepresentation based on the modified discrete cosine transform. A JavaScript renderer\nsynthesizes the waveform from quantized cosine coefficients, adjustable gains, and\nband energies stored in the code. Across nine tasks, we demonstrate how a common\ncode-generation formulation supports unified multimodal generation. The homepage\nlink is https://github.com/QwenLM/Qwen-SVG.",
+      "text": "Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semantic gap in different repre- sentations, we propose executable code as a shared representation. Its elements specify what to render and expose the parameters that control the result. Building on this in- sight, we introduce Qwen-SVG, which unifies vision, language, and audio generation in a single code generation problem. CodeLanguage represents multilingual text as typeset characters or calligraphic outlines. CodeImage describes objects with paths and gradients, and CodeVideo specifies how those objects move. To bring speech, sound effects, and music into the same code document, we introduce CodeAudio, a compact representation based on the modified discrete cosine transform. A JavaScript renderer synthesizes the waveform from quantized cosine coefficients, adjustable gains, and band energies stored in the code. Across nine tasks, we demonstrate how a common code-generation formulation supports unified multimodal generation. The homepage link is https://github.com/QwenLM/Qwen-SVG.",
+      "source_fragments": [
+        {
+          "page": 1,
+          "text": "Language conveys meaning through characters, images and videos capture appearance\nand motion in pixels, and audio records sound as a waveform. Of these representations,\nonly language has explicit semantics at the level of words and phrases. Multimodal\nmodels typically compress visual and acoustic signals into latent representations and\nthen learn to align them with language. To bridge this semantic gap in different repre-\nsentations, we propose executable code as a shared representation. Its elements specify\nwhat to render and expose the parameters that control the result. Building on this in-\nsight, we introduce Qwen-SVG, which unifies vision, language, and audio generation\nin a single code generation problem. CodeLanguage represents multilingual text as\ntypeset characters or calligraphic outlines. CodeImage describes objects with paths and\ngradients, and CodeVideo specifies how those objects move. To bring speech, sound\neffects, and music into the same code document, we introduce CodeAudio, a compact\nrepresentation based on the modified discrete cosine transform. A JavaScript renderer\nsynthesizes the waveform from quantized cosine coefficients, adjustable gains, and\nband energies stored in the code. Across nine tasks, we demonstrate how a common\ncode-generation formulation supports unified multimodal generation. The homepage\nlink is https://github.com/QwenLM/Qwen-SVG."
+        }
+      ],
+      "text_sha256": "4d5d369a2c2fed5dd136d957a40a72b05eeffce2dc1eb45730d96f429b6246f6",
+      "cross_check": {
+        "matched_fragments": 1,
+        "total_fragments": 1,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 12,
+      "markdown_path": "abstracts/qwen/qwen-svg.md"
+    },
+    {
       "id": "skild:s1",
       "vendor": "skild",
       "title": "S1",
@@ -52035,7 +52299,8 @@
         "paragraph_boundaries_verified": true
       },
       "review_reasons": [],
-      "markdown_path": "abstracts/skild/self-improvement-physical-world.md"
+      "markdown_path": "abstracts/skild/self-improvement-physical-world.md",
+      "reader_scope": "archive"
     },
     {
       "id": "stepfun:nextstep-1",
@@ -58263,6 +58528,59 @@
       "markdown_path": "abstracts/ubtech/thinker-wm-technical-report.md"
     },
     {
+      "id": "ubtech:thinker-rsi",
+      "vendor": "ubtech",
+      "title": "Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot",
+      "models": [
+        "Thinker-RSI"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/ubtech/technical-reports/thinker-rsi--arxiv-v3.pdf",
+      "source_url": "https://arxiv.org/abs/2612.18668",
+      "source_sha256": "56213448cd7541529b7c85a233142e32876df2b219b4c35318593e8209de8baf",
+      "source_version": "arxiv-v3",
+      "reader_scope": "frontier",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "abstract",
+      "source_heading": "Abstract",
+      "pages": [
+        1
+      ],
+      "raw_text": "Building autonomous humanoid robots requires not only diverse motor skills but also the\nability to reason, coordinate, and improve through experience. We introduce Thinker-RSI, a\nself-improving agentic robot harness that unifies high-level reasoning, skill orchestration, and\nreal-time control for tabletop manipulation and whole-body loco-manipulation.\n\nThinker-RSI adopts a three-system architecture, integrating a reasoning agent (S2), a\nheterogeneous skill library (S1), and a real-time control system (S0). By combining vision-\nlanguage-action models, world-action models, geometry-conditioned motion generation, and\ndirect inverse kinematics, Thinker-RSI enables predictive action review, geometry-grounded\nmotion planning, and closed-loop execution. At its core is a dual-loop recursive self-improvement\nmechanism: Harness RSI refines task strategies, skill orchestration, and recovery behaviors\nthrough accumulated experience, while Policy RSI improves the underlying models through\nlearning from execution feedback.\n\nWe evaluate Thinker-RSI across multiple simulation benchmarks, including RoboDojo,\nRoboColiseum, and DexJoCo, as well as real-world tasks on UBTECH robots. On RoboDojo\ntasks, dual-loop RSI improves the success rate from 60% to 90%, while reducing token\nconsumption and reasoning calls by 58.6% and 23.4%, respectively. In real-world experiments,\niterative system refinement achieves reductions of up to 96% in token consumption, and 88%\nin task completion time. These results demonstrate the effectiveness of Thinker-RSI in skill\norchestration, adaptive execution, and experience-driven improvement, paving the way toward\ngeneral-purpose humanoid robots capable of continuous self-improvement.\nProject Page: https://thinkercosmos.ubtrobot.com/thinker-rsi/",
+      "text": "Building autonomous humanoid robots requires not only diverse motor skills but also the ability to reason, coordinate, and improve through experience. We introduce Thinker-RSI, a self-improving agentic robot harness that unifies high-level reasoning, skill orchestration, and real-time control for tabletop manipulation and whole-body loco-manipulation.\n\nThinker-RSI adopts a three-system architecture, integrating a reasoning agent (S2), a heterogeneous skill library (S1), and a real-time control system (S0). By combining vision- language-action models, world-action models, geometry-conditioned motion generation, and direct inverse kinematics, Thinker-RSI enables predictive action review, geometry-grounded motion planning, and closed-loop execution. At its core is a dual-loop recursive self-improvement mechanism: Harness RSI refines task strategies, skill orchestration, and recovery behaviors through accumulated experience, while Policy RSI improves the underlying models through learning from execution feedback.\n\nWe evaluate Thinker-RSI across multiple simulation benchmarks, including RoboDojo, RoboColiseum, and DexJoCo, as well as real-world tasks on UBTECH robots. On RoboDojo tasks, dual-loop RSI improves the success rate from 60% to 90%, while reducing token consumption and reasoning calls by 58.6% and 23.4%, respectively. In real-world experiments, iterative system refinement achieves reductions of up to 96% in token consumption, and 88% in task completion time. These results demonstrate the effectiveness of Thinker-RSI in skill orchestration, adaptive execution, and experience-driven improvement, paving the way toward general-purpose humanoid robots capable of continuous self-improvement. Project Page: https://thinkercosmos.ubtrobot.com/thinker-rsi/",
+      "source_fragments": [
+        {
+          "page": 1,
+          "text": "Building autonomous humanoid robots requires not only diverse motor skills but also the\nability to reason, coordinate, and improve through experience. We introduce Thinker-RSI, a\nself-improving agentic robot harness that unifies high-level reasoning, skill orchestration, and\nreal-time control for tabletop manipulation and whole-body loco-manipulation."
+        },
+        {
+          "page": 1,
+          "text": "Thinker-RSI adopts a three-system architecture, integrating a reasoning agent (S2), a\nheterogeneous skill library (S1), and a real-time control system (S0). By combining vision-\nlanguage-action models, world-action models, geometry-conditioned motion generation, and\ndirect inverse kinematics, Thinker-RSI enables predictive action review, geometry-grounded\nmotion planning, and closed-loop execution. At its core is a dual-loop recursive self-improvement\nmechanism: Harness RSI refines task strategies, skill orchestration, and recovery behaviors\nthrough accumulated experience, while Policy RSI improves the underlying models through\nlearning from execution feedback."
+        },
+        {
+          "page": 1,
+          "text": "We evaluate Thinker-RSI across multiple simulation benchmarks, including RoboDojo,\nRoboColiseum, and DexJoCo, as well as real-world tasks on UBTECH robots. On RoboDojo\ntasks, dual-loop RSI improves the success rate from 60% to 90%, while reducing token\nconsumption and reasoning calls by 58.6% and 23.4%, respectively. In real-world experiments,\niterative system refinement achieves reductions of up to 96% in token consumption, and 88%\nin task completion time. These results demonstrate the effectiveness of Thinker-RSI in skill\norchestration, adaptive execution, and experience-driven improvement, paving the way toward\ngeneral-purpose humanoid robots capable of continuous self-improvement.\nProject Page: https://thinkercosmos.ubtrobot.com/thinker-rsi/"
+        }
+      ],
+      "text_sha256": "e810d5f9593535d5293e5cd666d18ccedb3e3a13f350abbfb67b32624d328ae4",
+      "cross_check": {
+        "matched_fragments": 3,
+        "total_fragments": 3,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 12,
+      "markdown_path": "abstracts/ubtech/thinker-rsi.md"
+    },
+    {
       "id": "xai:grok-1-model-card",
       "vendor": "xai",
       "title": "Grok-1",
@@ -62397,16 +62715,6 @@
   "models_without_archived_reports": [
     {
       "vendor": "meta",
-      "model": "Muse Image",
-      "source_url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
-    },
-    {
-      "vendor": "meta",
-      "model": "Muse Video",
-      "source_url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
-    },
-    {
-      "vendor": "meta",
       "model": "Muse Voice Transcribe",
       "source_url": "https://research.meta.ai/blog/introducing-muse-voice-transcribe"
     },
@@ -62454,11 +62762,6 @@
       "vendor": "stepfun",
       "model": "Step 3.7 Flash",
       "source_url": "https://github.com/stepfun-ai/Step-3.7-Flash"
-    },
-    {
-      "vendor": "bytedance",
-      "model": "Seedance 2.5",
-      "source_url": "https://seed.bytedance.com/en/seedance2_5"
     },
     {
       "vendor": "cohere",
@@ -62516,11 +62819,6 @@
       "source_url": "https://help.aliyun.com/zh/model-studio/newly-released-models"
     },
     {
-      "vendor": "moonshot",
-      "model": "Kimi K2.8 Preview",
-      "source_url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html"
-    },
-    {
       "vendor": "zai",
       "model": "GLM-Image",
       "source_url": "https://github.com/zai-org/GLM-Image"
@@ -62571,11 +62869,6 @@
       "source_url": "https://huggingface.co/nvidia/magpie_tts_multilingual_357m"
     },
     {
-      "vendor": "nvidia",
-      "model": "Nemotron 3 Embed 1B / 8B",
-      "source_url": "https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16"
-    },
-    {
       "vendor": "qwen",
       "model": "Qwen3.8-Max",
       "source_url": "https://help.aliyun.com/en/model-studio/qwen3-8-max"
@@ -62586,19 +62879,14 @@
       "source_url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
     },
     {
+      "vendor": "skild",
+      "model": "S1",
+      "source_url": "https://skild.ai/blogs/s1"
+    },
+    {
       "vendor": "microsoft",
       "model": "Rho-alpha",
       "source_url": "https://www.microsoft.com/en-us/research/story/advancing-ai-for-the-physical-world/"
-    },
-    {
-      "vendor": "google",
-      "model": "EmbeddingGemma 2",
-      "source_url": "https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en"
-    },
-    {
-      "vendor": "amazon",
-      "model": "Nova 2.5 Sonic",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-Sonic/"
     },
     {
       "vendor": "google",
@@ -62618,11 +62906,6 @@
     {
       "vendor": "qwen",
       "model": "Qwen-Audio-3.1-TTS Plus / Next",
-      "source_url": "https://www.alibabacloud.com/help/en/model-studio/models"
-    },
-    {
-      "vendor": "qwen",
-      "model": "Qwen-Audio-3.1-Realtime-Flash",
       "source_url": "https://www.alibabacloud.com/help/en/model-studio/models"
     },
     {
@@ -62662,7 +62945,7 @@
     },
     {
       "vendor": "tencent",
-      "model": "Hy3D 3.6",
+      "model": "Hy3D 3.6 / 3.6 flash",
       "source_url": "https://cloud.tencent.com/act/pro/hy3d-3.6"
     },
     {
@@ -62674,11 +62957,6 @@
       "vendor": "bytedance",
       "model": "Seedream 5.5",
       "source_url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5"
-    },
-    {
-      "vendor": "bytedance",
-      "model": "Seed Audio 1.5",
-      "source_url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
     },
     {
       "vendor": "cohere",
@@ -62697,18 +62975,8 @@
     },
     {
       "vendor": "nvidia",
-      "model": "Nemotron 3.5 Transcribe 30B-A4B",
-      "source_url": "https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/"
-    },
-    {
-      "vendor": "nvidia",
       "model": "Alpamayo 2 Edge for Robotics",
       "source_url": "https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics"
-    },
-    {
-      "vendor": "skild",
-      "model": "Self-Improvement in the Physical World",
-      "source_url": "https://skild.ai/blogs/self-improvement-physical-world"
     },
     {
       "vendor": "generalist",
@@ -62729,6 +62997,66 @@
       "vendor": "google",
       "model": "Magenta RealTime 3",
       "source_url": "https://huggingface.co/google/magenta-realtime-3"
+    },
+    {
+      "vendor": "google",
+      "model": "Gemini Titanium",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    },
+    {
+      "vendor": "meta",
+      "model": "Muse Image 2 / Muse Video 2",
+      "source_url": "https://research.meta.ai/blog/muse-video2-and-image2"
+    },
+    {
+      "vendor": "mistral",
+      "model": "Mistral 5 Flash (Preview)",
+      "source_url": "https://mistral.ai/news/mistral-5/"
+    },
+    {
+      "vendor": "physical_intelligence",
+      "model": "π1",
+      "source_url": "https://www.pi.website/blog/pi1"
+    },
+    {
+      "vendor": "tencent",
+      "model": "Hy Image3.5",
+      "source_url": "https://hy.tencent.com/research/hy-image35"
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Seed3D 3.0",
+      "source_url": "https://seed.bytedance.com/zh/blog/seed3d-3-0"
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Seed 2.2 Turbo",
+      "source_url": "https://docs.volcengine.com/docs/ark/coze-seed-2-2-turbo"
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Seedance 2.6 / 2.6 Flash",
+      "source_url": "https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6"
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Seed-World 1.0 Preview",
+      "source_url": "https://docs.volcengine.com/docs/ark/seed-world-1-0"
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Seed TTS 3.0",
+      "source_url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro"
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen-Audio-3.1-Understanding",
+      "source_url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-understanding"
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen-Audio-3.1-Live",
+      "source_url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live"
     }
   ]
 }

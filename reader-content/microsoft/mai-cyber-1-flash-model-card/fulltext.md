@@ -5,7 +5,6 @@ source_url: https://microsoft.ai/models/mai-cyber-1-flash/
 source_sha256: e10050344fa3e591745c73ca4dca7a4dfbbf1c525ab5b3146f82e974a9b55ee2
 ocr_sha256: b81e7d516c303192a74188fc12ddd295abe62b006bc97a860f677a9990c09e29
 ---
-
 # MAI-Cyber-1-Flash Model Card
 
 ## Model summary
@@ -124,9 +123,4 @@ Finally, we invited an independent third party to conduct its own assessment of 
 
 ## 4. Data overview
 
-To read more about the data used to train MAI-Cyber-1-Flash please see the public data summary.
-
 ## 5. Contact
-
-Requests for additional information can be directed to MSFTAIActRequest@microsoft.com.
-Authorized representative: Microsoft Ireland Operations Limited 70 Sir John Rogerson's Quay, Dublin 2, D02 R296, Ireland

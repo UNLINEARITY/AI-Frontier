@@ -6,6 +6,7 @@
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-17 | Mistral 5. Nano and Flash (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://mistral.ai/news/mistral-5/) |
 | 2026-11-30 | Mistral-Multimodal-Embed-1B Model Card (Clipstral / Mistral Multimodal Embed) (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) |
 | 2026-10-29 | Mistral-Large-4-1T-A52B Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
 | Unknown | Timestral-209M Model Card (Mistral Time Series collection) (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/mistralai/Timestral-209M) |

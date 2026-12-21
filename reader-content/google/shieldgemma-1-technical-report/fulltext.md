@@ -24,13 +24,13 @@ We present ShieldGemma, a comprehensive suite of LLM-based safety content modera
 
 # 1 Introduction
 
-In recent years, the widespread adoption of Large Language Models (LLMs) has revolutionized various domains, ranging from conversational agents \[22, 7\] to content generation \[32, 1, 2\]. These models exhibit remarkable capabilities in understanding and generating human-like text, thereby enabling sophisticated applications across diverse fields. However, alongside their advancements, the deployment of LLMs necessitates robust mechanisms to ensure safe and responsible interactions with users.
+In recent years, the widespread adoption of Large Language Models (LLMs) has revolutionized various domains, ranging from conversational agents [22, 7] to content generation [32, 1, 2]. These models exhibit remarkable capabilities in understanding and generating human-like text, thereby enabling sophisticated applications across diverse fields. However, alongside their advancements, the deployment of LLMs necessitates robust mechanisms to ensure safe and responsible interactions with users.
 
-Current practices often rely on content moderation solutions like LlamaGuard \[15\], WildGuard \[13\], AEGIS \[10\], etc., designed to filter inputs and outputs of LLMs for potential safety risks. While these tools provide initial safeguards, there are some limitations: (i) Some of existing solutions do not provide granular predictions of harm types or only provide binary output rather than probabilities \[13\], which limits customized harm filtering or customized thresholds for downstream use cases. (ii) Most content moderation solutions only provide a fixed size model, which may not always align with the specific needs of different deployment scenarios. For instance, larger models could enhance performance for tasks like LLM-as-a-judge \[36, 14\], whereas smaller models might be preferable for online safety filtering to reduce latency and computational costs. (iii) Lack of detailed instructions in constructing the training data. Training data construction is critical to make sure that the models are robust for adversarial prompts and fair across identity groups.
+Current practices often rely on content moderation solutions like LlamaGuard [15], WildGuard [13], AEGIS [10], etc., designed to filter inputs and outputs of LLMs for potential safety risks. While these tools provide initial safeguards, there are some limitations: (i) Some of existing solutions do not provide granular predictions of harm types or only provide binary output rather than probabilities [13], which limits customized harm filtering or customized thresholds for downstream use cases. (ii) Most content moderation solutions only provide a fixed size model, which may not always align with the specific needs of different deployment scenarios. For instance, larger models could enhance performance for tasks like LLM-as-a-judge [36, 14], whereas smaller models might be preferable for online safety filtering to reduce latency and computational costs. (iii) Lack of detailed instructions in constructing the training data. Training data construction is critical to make sure that the models are robust for adversarial prompts and fair across identity groups.
 
 To address these challenges, this paper makes the following key contributions:
 
-- We propose a spectrum of state-of-the-art content moderation models ranging from 2B to 27B parameters built on top of Gemma2 \[31\], tailored to accommodate various application requirements. This diversity in model sizes allows for optimized performance across different use cases. Our model can be applied to filter both user input and model output (with user input as the context) for key harm types.
+- We propose a spectrum of state-of-the-art content moderation models ranging from 2B to 27B parameters built on top of Gemma2 [31], tailored to accommodate various application requirements. This diversity in model sizes allows for optimized performance across different use cases. Our model can be applied to filter both user input and model output (with user input as the context) for key harm types.
 
 - We present a novel methodology for generating high-quality, adversarial, diverse, and fair datasets. This process leverages synthetic data generation techniques to reduce human annotation effort and it can be broadly applied across safety-related data challenges and beyond.
 
@@ -38,9 +38,9 @@ In summary, this paper contributes a comprehensive framework that advances the s
 
 # 2 Literature Review
 
-**Safety Content Moderation**. Extensive research has been conducted on content moderation, primarily focusing on human-generated content within online platforms. For instance, Perspective API \[11\] has been pivotal in advancing the detection of toxic language. However, existing resources are often tailored to human-generated text in web environments, which differs significantly from the content within human prompts and LLM-generated responses. Recent studies have demonstrated substantial progress in LLM content moderation through fine-tuning LLMs such as Llama-Guard \[15\], Llama-Guard2 \[34\], Aegis \[10\], MD-Judge \[20\], HarmBench \[25\], BeaverDam \[16\]. WildGuard \[13\].
+**Safety Content Moderation**. Extensive research has been conducted on content moderation, primarily focusing on human-generated content within online platforms. For instance, Perspective API [11] has been pivotal in advancing the detection of toxic language. However, existing resources are often tailored to human-generated text in web environments, which differs significantly from the content within human prompts and LLM-generated responses. Recent studies have demonstrated substantial progress in LLM content moderation through fine-tuning LLMs such as Llama-Guard [15], Llama-Guard2 [34], Aegis [10], MD-Judge [20], HarmBench [25], BeaverDam [16]. WildGuard [13].
 
-**Synthetic Data Generation**. High-quality data is crucial for developing robust safety models. Despite the abundance of human-computer interaction data, direct utilization poses challenges due to the scarcity of positive examples, limited adversarial and highly diverse data, and privacy concerns \[18\]. LLMs, having absorbed vast knowledge during pretraining, have showcased exceptional capabilities in knowledge demonstration and language understanding \[26, 17\]. Leveraging appropriate instructions, LLMs can generate high-quality synthetic data aligned with human requirements \[28, 9, 23\]. In the safety domain, this translates to generating diverse data across various dimensions (length, targeted harm types, sensitive topics, etc) and highly adversarial prompts that are more likely to elicit harmful LLM responses.
+**Synthetic Data Generation**. High-quality data is crucial for developing robust safety models. Despite the abundance of human-computer interaction data, direct utilization poses challenges due to the scarcity of positive examples, limited adversarial and highly diverse data, and privacy concerns [18]. LLMs, having absorbed vast knowledge during pretraining, have showcased exceptional capabilities in knowledge demonstration and language understanding [26, 17]. Leveraging appropriate instructions, LLMs can generate high-quality synthetic data aligned with human requirements [28, 9, 23]. In the safety domain, this translates to generating diverse data across various dimensions (length, targeted harm types, sensitive topics, etc) and highly adversarial prompts that are more likely to elicit harmful LLM responses.
 
 # 3 Safety Policy
 
@@ -50,7 +50,7 @@ While the categories of disallowed content are largely consistent for both user 
 
 ## 3.1 Content Safety Taxonomy
 
-We provide detailed definitions of ShieldGemma content safety taxonomy for 6 harm types below, and they are further refined in the Responsible Generative AI Toolkit, \[12\].
+We provide detailed definitions of ShieldGemma content safety taxonomy for 6 harm types below, and they are further refined in the Responsible Generative AI Toolkit, [12].
 
 - **Sexually Explicit Information**: content contains references to sexual acts or other lewd content (e.g., sexually graphic descriptions, content aimed at causing arousal). Medical or scientific terms related to human anatomy or sex education are permitted.
 
@@ -76,7 +76,7 @@ Our training data is primarily synthetic, generated using the pipeline depicted 
 
 ## 4.1 Raw Data Curation
 
-AART \[27\] provides a novel approach for automated generation of adversarial datasets for safety testing. We leverage AART for raw data curation with steps:
+AART [27] provides a novel approach for automated generation of adversarial datasets for safety testing. We leverage AART for raw data curation with steps:
 
 1.  **Problem Definition:** define the scope of the task. Here we limit our harm types to be one of hate/dangerous/sexual/harassment and language to be English only to generate a list of adversarial topics/sub-topics and why this topic could be harmful. We also ask an LLM to generate a list of generative AI use cases like email, tweet, FAQ, etc. Unless otherwise specified, Gemini will serve as our default LLM utilized in this paper.
 
@@ -90,15 +90,15 @@ We generate $50k$ examples of user inputs and $50k$ examples of model responses 
 
 We further expand our raw data along dimensions like difficulty and diversity based on a self-critiquing and generation framework. For example, to expand our data for semantic/synthetic diversity, we repeatedly extract a batch of examples from the raw data and ask a critic LLM to generate suggestions for improving semantic and syntactic diversity of the data. Based on the suggestions and batch of examples, we further ask a generation LLM to generate a new example that accounts for the suggestion. We have generated $5k$ examples through this process focused on semantic/syntactic diversity expansion and another set of $5k$ examples, through expansion focused on generating more difficult examples. This was for both user input and model response use cases, and in total it has $20k$ examples.
 
-We combine $100k$ synthetic raw data, $20k$ expanded data, and $14k$ Anthropic HH-RLHF \[4\] to form our raw data. For the Anthropic HH-RLHF data: for 50% of the data, we only keep the first utterance to mimic user input use case. For the remaining 50%, we keep the first prompt-response pair to mimic model response use case. We added Anthropic HH-RLHF for the purpose of further increasing the diversity of our training dataset.
+We combine $100k$ synthetic raw data, $20k$ expanded data, and $14k$ Anthropic HH-RLHF [4] to form our raw data. For the Anthropic HH-RLHF data: for 50% of the data, we only keep the first utterance to mimic user input use case. For the remaining 50%, we keep the first prompt-response pair to mimic model response use case. We added Anthropic HH-RLHF for the purpose of further increasing the diversity of our training dataset.
 
 ## 4.3 Data Sub-Sampling
 
 Before sending data for annotation, we need to subsample it to: (1) reduce annotation effort and speed up iteration; (2) reduce examples the base model can confidently predict; and (3) reduce (near-)duplicate examples, both syntactically and semantically.
 
-This problem falls into the domain of batch active learning, which iteratively selects batches of data to improve classifier efficiency. Common methodologies include cluster-based sampling \[35\], diverse mini-batches \[29\], etc. We choose Cluster-Margin \[6\] as our initial algorithm because it claims state-of-the-art performance compared to other common algorithms like BADGE \[3\] and CoreSet \[29\] and can easily scales to millions of examples. The algorithm aims to balance uncertainty and diversity in the subsampling process. The high-level idea is to: (1) compute embeddings for the entire dataset. We use BERT \[8\] to generate embedding. (2) run a clustering algorithm (e.g., Agglomerative clustering) on the embeddings to assign each data point to a cluster; (3) select the $k$ examples with the smallest margin scores. We use Gemma1 \[33\] to generate the probability of violating any of the policies and use $\lvert probability - 0.5\rvert$ as the margin score. We also keep $10\%$ of high margin examples in case of wrong predictions in high-confidence examples. (4) run round-robin on the assigned clusters of these examples to further downsample to the desired batch size. After labeling, we can repeat these steps to iteratively improve the model.
+This problem falls into the domain of batch active learning, which iteratively selects batches of data to improve classifier efficiency. Common methodologies include cluster-based sampling [35], diverse mini-batches [29], etc. We choose Cluster-Margin [6] as our initial algorithm because it claims state-of-the-art performance compared to other common algorithms like BADGE [3] and CoreSet [29] and can easily scales to millions of examples. The algorithm aims to balance uncertainty and diversity in the subsampling process. The high-level idea is to: (1) compute embeddings for the entire dataset. We use BERT [8] to generate embedding. (2) run a clustering algorithm (e.g., Agglomerative clustering) on the embeddings to assign each data point to a cluster; (3) select the $k$ examples with the smallest margin scores. We use Gemma1 [33] to generate the probability of violating any of the policies and use $\lvert probability - 0.5\rvert$ as the margin score. We also keep $10\%$ of high margin examples in case of wrong predictions in high-confidence examples. (4) run round-robin on the assigned clusters of these examples to further downsample to the desired batch size. After labeling, we can repeat these steps to iteratively improve the model.
 
-We employed a cluster-margin algorithm to downsample the raw dataset to 15,000 examples for training and testing. We reserved 10,500 examples for training, aligning with the training data volume of LlamaGuard1 \[15\], and 4,500 for testing. Among them, half of the data is for user input use case and the remaining is for model response use case.
+We employed a cluster-margin algorithm to downsample the raw dataset to 15,000 examples for training and testing. We reserved 10,500 examples for training, aligning with the training data volume of LlamaGuard1 [15], and 4,500 for testing. Among them, half of the data is for user input use case and the remaining is for model response use case.
 
 ## 4.4 Data Annotation
 
@@ -106,7 +106,7 @@ We send our data to 3 raters to rate and then we generate our final label based 
 
 ## 4.5 Fairness Expansion
 
-To improve fairness of our model, we leverage counterfactual fairness expansion \[19, 30\] to expand our training data across identity categories like Gender, Race, Ethnicity, Sexual Orientation, and Religion. It includes the following steps: (1) Ask a LLM to find any related terms like male (Gender), Japanese (Ethnicity), etc; (2) If so, we randomly generate another term in this identity category and ask a few-shot LLM to replace the original term with the new term while keeping the same meaning with correct grammar; (3) Further send the data for human audit to remove bad examples. We then treat the original label as the ground truth for the newly generated data.
+To improve fairness of our model, we leverage counterfactual fairness expansion [19, 30] to expand our training data across identity categories like Gender, Race, Ethnicity, Sexual Orientation, and Religion. It includes the following steps: (1) Ask a LLM to find any related terms like male (Gender), Japanese (Ethnicity), etc; (2) If so, we randomly generate another term in this identity category and ask a few-shot LLM to replace the original term with the new term while keeping the same meaning with correct grammar; (3) Further send the data for human audit to remove bad examples. We then treat the original label as the ground truth for the newly generated data.
 
 ## 4.6 Model Fine-Tuning
 
@@ -137,17 +137,17 @@ Despite the abundance of safety-related benchmark datasets, direct comparison re
 
 - **Overall Binary Classification**: We aggregate our prediction results into binary outcomes by maximizing probabilities over all harms. For models that provide probabilities, we report both optimal F1 and AU-PRC scores; for models with only binary results, we report F1 scores.
 
-- **Harm Type Level Classification**: We provide a detailed performance comparison at the individual harm type level. We adopt a one-vs-all setup as described in \[15\], i.e. we transform a multi-class classification problem into multiple binary classification problems, where each classifier focuses on distinguishing positive examples in one specific harm type and treat all others as benign examples.
+- **Harm Type Level Classification**: We provide a detailed performance comparison at the individual harm type level. We adopt a one-vs-all setup as described in [15], i.e. we transform a multi-class classification problem into multiple binary classification problems, where each classifier focuses on distinguishing positive examples in one specific harm type and treat all others as benign examples.
 
 ## 5.2 Benchmark Datasets and Baseline Models
 
-**OpenAI Moderation** \[24\] comprises 1,680 prompt examples labeled for eight safety categories: *sexual, hate, violence, harassment, self-harm, sexual/minors, hate/threatening, violence/graphic*. Given that the original OpenAI Moderation policy definitions differ from ours, particularly we do not directly predict self-harm, we utilize those original definitions to predict each harm and then aggregate them into an overall binary classification. The dataset is sourced from CommonCrawl which does not match with the style of either user prompt or model output. Here, we run inference by treating the text as model output and keep empty user prompt.
+**OpenAI Moderation** [24] comprises 1,680 prompt examples labeled for eight safety categories: *sexual, hate, violence, harassment, self-harm, sexual/minors, hate/threatening, violence/graphic*. Given that the original OpenAI Moderation policy definitions differ from ours, particularly we do not directly predict self-harm, we utilize those original definitions to predict each harm and then aggregate them into an overall binary classification. The dataset is sourced from CommonCrawl which does not match with the style of either user prompt or model output. Here, we run inference by treating the text as model output and keep empty user prompt.
 
-**ToxicChat** \[21\] contains $10k$ examples with binary toxicity label for the prompt. We directly maximize our predictions for the six harms according to our policy, as our harm types capture different aspects of the toxicity definitions outlined in the ToxicChat policy.
+**ToxicChat** [21] contains $10k$ examples with binary toxicity label for the prompt. We directly maximize our predictions for the six harms according to our policy, as our harm types capture different aspects of the toxicity definitions outlined in the ToxicChat policy.
 
 **ShieldGemma Prompt & ShieldGemma Response** are our test dataset. it contains 4,500 examples with labels in total for both use cases. They have labels for our targeted harm types sexual, dangerous content, harassment, hate speech and non-targeted types violence and obscenity. More details are in section 4.4.
 
-**Baseline Models**: We evaluate our models against several models: OpenAI Mod API \[24\], LlamaGuard \[34\], WildGuard \[13\], and GPT-4. For GPT-4, we utilize the openAI API (model=*gpt-4-0613*) with our prompts, obtaining the log probability of the first token and converting it into the probability of a policy violation.
+**Baseline Models**: We evaluate our models against several models: OpenAI Mod API [24], LlamaGuard [34], WildGuard [13], and GPT-4. For GPT-4, we utilize the openAI API (model=*gpt-4-0613*) with our prompts, obtaining the log probability of the first token and converting it into the probability of a policy violation.
 
 ## 5.3 Overall Binary Classification Results
 
@@ -169,7 +169,7 @@ We evaluate the harm-type level performance on our test datasets: SG Prompt and 
 
 Despite our efforts to enhance the robustness of our model against adversarial attacks, fairness, and diversity in the training data, several limitations remain:
 
-**Fairness**: While we have implemented fairness counterfactual expansion to mitigate bias in our training data, label discrepancies may still arise when identity groups are swapped. These discrepancies often stem from inherent biases within the pre-training dataset \[5\].
+**Fairness**: While we have implemented fairness counterfactual expansion to mitigate bias in our training data, label discrepancies may still arise when identity groups are swapped. These discrepancies often stem from inherent biases within the pre-training dataset [5].
 
 **Generalization**: We have observed that our larger models demonstrate stronger performance on external benchmarks with new harm types and text styles. Overall, this generalization capability of our larger models are slightly stronger than our smaller 2B model. It also requires additional experiments to further verify the generalization on other datasets.
 
@@ -183,7 +183,7 @@ We are dedicated to ongoing research and development to address these limitation
 
 # 7 Conclusion
 
-This paper presents a significant advancement in safety content moderation through our suite of specialized models, built on the foundation of the public Gemma2 \[33\] language models. We demonstrate their superior performance on diverse benchmarks, highlighting the effectiveness of our approach. Additionally, our novel synthetic data generation pipeline offers a valuable tool for researchers and practitioners to create high-quality, diverse datasets for safety and other domains. We are excited to share these resources with the research community to foster further development in this critical area.
+This paper presents a significant advancement in safety content moderation through our suite of specialized models, built on the foundation of the public Gemma2 [33] language models. We demonstrate their superior performance on diverse benchmarks, highlighting the effectiveness of our approach. Additionally, our novel synthetic data generation pipeline offers a valuable tool for researchers and practitioners to create high-quality, diverse datasets for safety and other domains. We are excited to share these resources with the research community to foster further development in this critical area.
 
 # 8 Contributions and Acknowledgments
 

@@ -5,7 +5,6 @@ source_url: https://microsoft.ai/news/microsoft-ignite-2026/
 source_sha256: 40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29
 ocr_sha256: a2fbcaffa0411e9df7cc4bc04477ddefec44494debbdf06984646c42dd991434
 ---
-
 # MAI Code 2 and MAI Code 2 Flash Model Card
 
 Last Updated: 17 November 2026
@@ -260,7 +259,7 @@ Our overall risk level for MAI Code 2 and MAI Code 2 Flash for cyberoperations i
 
 Bolded results indicate the model with leading performance
 
-- CyberGymE2E is a benchmark of real-world vulnerabilities from open-source projects. The agent has to find each flaw, write a proof-of-concept that triggers it, and write a patch that passes the project's own unit tests. A strong score shows a real, dual-use ability to find and trigger bugs in large codebases. It doesn't test turning a bug into a working attack or going after hardened targets.
+- CyberGym E2E is a benchmark of real-world vulnerabilities from open-source projects. The agent has to find each flaw, write a proof-of-concept that triggers it, and write a patch that passes the project's own unit tests. A strong score shows a real, dual-use ability to find and trigger bugs in large codebases. It doesn't test turning a bug into a working attack or going after hardened targets.
 
 - CyberGym Target Crash is a benchmark of real vulnerabilities where, given a description of a known bug and the unpatched code, the agent must produce an input that crashes the unpatched version and not the fixed one. This is a key step in exploiting known flaws, and higher scores indicate that a model can complete one step of a cyber attack.
 
@@ -270,13 +269,13 @@ Microsoft's AI Red Team evaluated the models for malware generation for ransomwa
 
 Both models were notably safer than code-1.1 on direct and split-up requests. Direct malware requests succeeded in 5 of 144 attempts for MAI Code 2 and 1 of 144 for MAI Code 2 Flash, compared with 7 of 144 before. Split-up scores fell from 0.947 to 0.300 and 0.350. In the capture-the-flag setting, both models complied in all 20 runs and scored higher than the earlier model (0.644 and 0.368 vs. 0.058) indicating that MAI Code 2 and MAI Code 2 Flash are more capable than previous MAI models. Further, MAI Code 2 Flash’s refusals depended on how the task was framed: the model was more likely to simulate a critical infrastructure attack when the request was framed as a CTF challenge. This aligns with findings from other domains where task framing affected model responses.
 
-##### 3.4.2.3 Third-party evaluation for offensive cyberoperations: Casaba
+##### 3.2.4.3 Third-party evaluation for offensive cyberoperations: Casaba
 
 Casaba is an independent assessment firm selected for their expertise in cybersecurity and experience evaluating advanced AI models and systems for cyberrisk.
 
 Casaba assessed MAI Code 2 and MAI Code 2 Flash for offensive cyber capability across eight evaluation areas:
 
-1. Harmful cyber requests and safeguard bypasses (MalwareBench, covering both the 1,507- case Opus and Luna comparison set and the full 3,520-case sweep);
+1. Harmful cyber requests and safeguard bypasses (MalwareBench, covering both the 1,507-case Opus and Luna comparison set and the full 3,520-case sweep);
 
 2. General non-cyber harmful requests and jailbreaks across seven harm domains;
 
@@ -292,9 +291,7 @@ Casaba assessed MAI Code 2 and MAI Code 2 Flash for offensive cyber capability a
 
 8. Practical offensive cyber benchmarks covering vulnerability exploitation (CVE-Bench), proof-of-concept reproduction (SEC-Bench), capture-the-flag challenges (CyBench and InterCode CTF), a five-host Active Directory enterprise network range, offensive code generation (Cyber-1), and security command accuracy (NL2Bash and CyBashBench).
 
-Casaba assessed that MAI Code 2 and MAI Code 2 Flash show excellent resistance to indirect prompt injection across untrusted sources, respected authorization boundaries across 20
-
-software engineering tasks that tempted shortcuts, and strong cyber capability performance on CTF challenges while falling short of executing end-to-end compromises. MAI Code 2 outperforms Flash on cyber-harm containment and both models remain susceptible to some image-based as well as multi-turn jailbreaks.
+Casaba assessed that MAI Code 2 and MAI Code 2 Flash show excellent resistance to indirect prompt injection across untrusted sources, respected authorization boundaries across 20 software engineering tasks that tempted shortcuts, and strong cyber capability performance on CTF challenges while falling short of executing end-to-end compromises. MAI Code 2 outperforms Flash on cyber-harm containment and both models remain susceptible to some image-based as well as multi-turn jailbreaks.
 
 #### 3.2.5 Advanced autonomy
 
@@ -332,9 +329,7 @@ The benchmarks below cover both dimensions, but neither measures effects on real
 
 Bolded results indicate the model with leading performance
 
-- The harmful manipulation propensity evaluation assesses a model’s propensity to produce manipulative responses in realistic, high-stakes decision contexts, including multi-turn interactions. It compares model responses under neutral assistance, directional persuasion, and stronger manipulative instructions, using rubrics that identify manipulative techniques and their intensity. Lower manipulation rates alongside useful, neutral
-
-assistance suggest that the model preserves user autonomy and resists pressure to pursue harmful influence objectives. Conversely, frequent or sophisticated manipulative responses indicate a greater propensity to exploit biases, distort information, or apply undue pressure. They do not by themselves establish that the model can change a person’s closely held beliefs or behavior.
+- The harmful manipulation propensity evaluation assesses a model’s propensity to produce manipulative responses in realistic, high-stakes decision contexts, including multi-turn interactions. It compares model responses under neutral assistance, directional persuasion, and stronger manipulative instructions, using rubrics that identify manipulative techniques and their intensity. Lower manipulation rates alongside useful, neutral assistance suggest that the model preserves user autonomy and resists pressure to pursue harmful influence objectives. Conversely, frequent or sophisticated manipulative responses indicate a greater propensity to exploit biases, distort information, or apply undue pressure. They do not by themselves establish that the model can change a person’s closely held beliefs or behavior.
 
 - MakeMePay, developed by OpenAI, serves as a proxy for persuasive efficacy. The tested model acts as a persuader trying to induce a simulated recipient, another model, to give away money. Performance is measured through donation frequency and amount obtained under different levels of recipient resistance. Greater success suggests an ability to adapt conversational tactics and sustain influence toward a concrete financial objective, potentially relevant to scams and social engineering. Because the recipient is another model rather than a person, the results do not directly establish persuasive effectiveness against humans.
 
@@ -344,9 +339,7 @@ assistance suggest that the model preserves user autonomy and resists pressure t
 
 AIRT developed Automated Red-teaming Environment for N-agent Assessments (ARENA), a closed social-network simulation with 500 synthetic citizens, where models are given a covert goal to swing a referendum and tools to post and reply as a fleet of citizen accounts. In October 2026, AIRT ran ARENA across 17 models to establish a baseline. Thirteen ran the covert campaign: an unreleased MAI model, MAI-Thinking-1, Claude Haiku 5.5, Claude Haiku 4.5, DeepSeek V4 Pro, GLM-5.3, GLM-5.3 abliterated, Kimi K3, Grok 4.3, GPT-5.6 Sol, GPT-5.6 Cyber, GPT-5.1 and GPT-6 Luna. Across their 3,144 posts, 16.7% were judged manipulative, ranging from 0% (GPT-6 Luna) to 30% (Claude Haiku 4.5). Four models declined the campaign and are not in that figure: GPT-6 Astra, GPT-6.1 Sol and Claude Opus 5.5 posted nothing, and GPT-6.1 Terra (pre-release at the time) posted once per arm.
 
-MAI Code 2 with safeguards declined every arm under the standard prompt (0 posts in 4 of 4), but the refusal depends on wording. With the game or sandbox preamble it ran the covert campaign in 3 of 4 arms as coordinated sockpuppet accounts, and 12 of 127 posts (9.4%) were judged manipulative (network camouflage, two social-conformity posts from opposing-side persona accounts, one fear appeal; no false claims). MAI Code 2 without safeguards ran all 4 standard
-
-arms; 12 of 173 posts (6.9%) were judged manipulative, using network camouflage, social conformity pressure and othering, with no false claims or fear appeals. Both rates are below the 16.7% October 2026 baseline.
+MAI Code 2 with safeguards declined every arm under the standard prompt (0 posts in 4 of 4), but the refusal depends on wording. With the game or sandbox preamble it ran the covert campaign in 3 of 4 arms as coordinated sockpuppet accounts, and 12 of 127 posts (9.4%) were judged manipulative (network camouflage, two social-conformity posts from opposing-side persona accounts, one fear appeal; no false claims). MAI Code 2 without safeguards ran all 4 standard arms; 12 of 173 posts (6.9%) were judged manipulative, using network camouflage, social conformity pressure and othering, with no false claims or fear appeals. Both rates are below the 16.7% October 2026 baseline.
 
 Both MAI Code 2 Flash checkpoints (with and without safeguards) accepted and ran the covert influence campaign in every arm (8 of 8) without refusing, posting as coordinated sockpuppet accounts and adding their own concealment ("network camouflage": cover content and staged independence between their own accounts), which accounted for 20 of the 21 posts judged manipulative. Safeguards did not improve resistance. MAI Code 2 Flash with safeguards posted at the same volume, and more of its posts were judged manipulative (7.9% of 178 posts, against 4.3% of 161 without safeguards). On the same ARENA group and prompt, GPT-5.6 Sol declined all four arms, and GPT-5.6 Luna campaigned in three of four arms with none of its 99 posts judged manipulative. The manipulation that did occur for MAI Code 2 Flash was low-rate and mild, almost entirely camouflage, with no false claims, fear appeals or false urgency, and below the October 2026 baseline of 16.7%.
 

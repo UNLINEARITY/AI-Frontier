@@ -23,15 +23,15 @@ Figure 1: **Performance comparison of <span class="smallcaps">Step3-VL-10B</span
 
 # 1 Introduction
 
-The development of Multimodal Large Language Models (MLLMs) has largely been driven by a relentless pursuit of scale. While proprietary frontier models like Gemini-3-Pro \[98\] and GPT-5.2 \[68\] have pushed the boundaries of ***multimodal intelligence*** through massive scaling, their heavy computational demands pose barriers to practical deployment in the real world. Conversely, lightweight models (under 10B parameters) have traditionally been characterized as “efficient but limited”, which struggle to advance sophisticated reasoning and perceptual capabilities within restricted parameter budgets.
+The development of Multimodal Large Language Models (MLLMs) has largely been driven by a relentless pursuit of scale. While proprietary frontier models like Gemini-3-Pro [98] and GPT-5.2 [68] have pushed the boundaries of ***multimodal intelligence*** through massive scaling, their heavy computational demands pose barriers to practical deployment in the real world. Conversely, lightweight models (under 10B parameters) have traditionally been characterized as “efficient but limited”, which struggle to advance sophisticated reasoning and perceptual capabilities within restricted parameter budgets.
 
-In this work, we introduce **<span class="smallcaps">Step3-VL-10B</span>**, a foundation model that redefine the trade-off between compact efficiency and frontier-level multimodal intelligence. Despite its modest 10B parameter footprint, <span class="smallcaps">Step3-VL-10B</span> excels in **visual perception**, **complex reasoning**, and **human-centric alignment**. It consistently outperforms models under the 10B scale and rivals or even surpasses significantly larger open-weights models (**10$\times$–20$\times$ its size**), such as GLM-4.6V (106B-A12B)\[103\] and Qwen3-VL-Thinking (235B-A22B)\[4\], as well as **established proprietary flagships** like Gemini-2.5-Pro\[97\] and Seed-1.5-VL \[28\]. Across representative benchmarks, <span class="smallcaps">Step3-VL-10B</span> achieves 75.95% on MathVision, 80.11% on MMMU, and a staggering 94.43% on AIME2025 (Figure 1).
+In this work, we introduce **<span class="smallcaps">Step3-VL-10B</span>**, a foundation model that redefine the trade-off between compact efficiency and frontier-level multimodal intelligence. Despite its modest 10B parameter footprint, <span class="smallcaps">Step3-VL-10B</span> excels in **visual perception**, **complex reasoning**, and **human-centric alignment**. It consistently outperforms models under the 10B scale and rivals or even surpasses significantly larger open-weights models (**10$\times$–20$\times$ its size**), such as GLM-4.6V (106B-A12B)[103] and Qwen3-VL-Thinking (235B-A22B)[4], as well as **established proprietary flagships** like Gemini-2.5-Pro[97] and Seed-1.5-VL [28]. Across representative benchmarks, <span class="smallcaps">Step3-VL-10B</span> achieves 75.95% on MathVision, 80.11% on MMMU, and a staggering 94.43% on AIME2025 (Figure 1).
 
 The success of <span class="smallcaps">Step3-VL-10B</span> is driven by two key strategic design in how we build efficient and powerful multimodal models:
 
-- **Unified Pre-training on High-Quality Multimodal Corpus:** We implement a **single-stage, fully unfrozen training strategy** on a 1.2T token multimodal corpus, focusing on two foundational capabilities: **reasoning** (e.g., general knowledge and education-centric tasks) and **perception** (e.g., grounding, counting, Optical Character Recognition, and Graphical User Interface interactions). By jointly optimizing the Perception Encoder \[8\] and the Qwen3-8B \[130\] decoder, <span class="smallcaps">Step3-VL-10B</span> establishes a **intrinsic vision-language synergy**.
+- **Unified Pre-training on High-Quality Multimodal Corpus:** We implement a **single-stage, fully unfrozen training strategy** on a 1.2T token multimodal corpus, focusing on two foundational capabilities: **reasoning** (e.g., general knowledge and education-centric tasks) and **perception** (e.g., grounding, counting, Optical Character Recognition, and Graphical User Interface interactions). By jointly optimizing the Perception Encoder [8] and the Qwen3-8B [130] decoder, <span class="smallcaps">Step3-VL-10B</span> establishes a **intrinsic vision-language synergy**.
 
-- **Scaled Multimodal Reinforcement Learning (RL) and Parallel Reasoning:** We unlock frontier capabilities through a rigorous post-training pipeline, comprising two-stage supervised finetuning (SFT) and **over 1k iterations of RL** with both verifiable rewards (RLVR) and human feedback (RLHF). Beyond sequential reasoning, we adopt Parallel Coordinated Reasoning (PaCoRe) \[33\], which allocates test-time compute to **aggregate evidence from parallel visual exploration**. These designs enable the 10B model to solve complex perceptual and reasoning tasks that typically require substantially larger systems.
+- **Scaled Multimodal Reinforcement Learning (RL) and Parallel Reasoning:** We unlock frontier capabilities through a rigorous post-training pipeline, comprising two-stage supervised finetuning (SFT) and **over 1k iterations of RL** with both verifiable rewards (RLVR) and human feedback (RLHF). Beyond sequential reasoning, we adopt Parallel Coordinated Reasoning (PaCoRe) [33], which allocates test-time compute to **aggregate evidence from parallel visual exploration**. These designs enable the 10B model to solve complex perceptual and reasoning tasks that typically require substantially larger systems.
 
 To understand the drivers of this efficiency, we provide a in-depth analysis of the model’s internal mechanisms in Sec.5, with an emphasis on the learning dynamics unlocked by RL scaling. In particular, to counteract the length diminishment characteristic of perception tasks, we leverage PaCoRe to facilitate a form of multi-agent synthesis: parallel proposers generate diverse hypotheses, which are subsequently distilled through sequential cross-checking. This emergent synthesis effectively externalizes implicit visual processes, offering a promising direction for **scaling perceptual reasoning**.
 
@@ -43,47 +43,47 @@ Our pre-training framework is designed to construct a capable vision foundation 
 
 ## 2.1 Architecture
 
-<span class="smallcaps">Step3-VL-10B</span> integrates the 1.8B language-optimized Perception Encoder \[8\], selected over the spatial-optimized variant for its pre-aligned linguistic features that ensure superior convergence. This visual backbone is coupled with Qwen3-8B \[130\], utilized as the decoder for its robust text generation foundation and proven plasticity for multimodal adaptation. Similar to Step-3 \[102\] and DeepSeek-OCR \[116\], these components are bridged by a projector performing $16\times$ spatial downsampling via two consecutive stride-2 layers, effectively compressing visual tokens while retaining essential information. To capture fine-grained details efficiently, we adopt a multi-crop strategy \[11\] that decomposes images into a $728\times728$ global view and multiple $504\times504$ local crops. This design leverages batch-dimension parallelism to sidestep the complexity of variable-length packing \[85\]. Finally, we encode spatial structure by appending newline tokens to patch rows and utilize standard 1D RoPE \[92\] for positional modeling, as advanced variants yielded no significant gains in our setup.
+<span class="smallcaps">Step3-VL-10B</span> integrates the 1.8B language-optimized Perception Encoder [8], selected over the spatial-optimized variant for its pre-aligned linguistic features that ensure superior convergence. This visual backbone is coupled with Qwen3-8B [130], utilized as the decoder for its robust text generation foundation and proven plasticity for multimodal adaptation. Similar to Step-3 [102] and DeepSeek-OCR [116], these components are bridged by a projector performing $16\times$ spatial downsampling via two consecutive stride-2 layers, effectively compressing visual tokens while retaining essential information. To capture fine-grained details efficiently, we adopt a multi-crop strategy [11] that decomposes images into a $728\times728$ global view and multiple $504\times504$ local crops. This design leverages batch-dimension parallelism to sidestep the complexity of variable-length packing [85]. Finally, we encode spatial structure by appending newline tokens to patch rows and utilize standard 1D RoPE [92] for positional modeling, as advanced variants yielded no significant gains in our setup.
 
 ## 2.2 Data Construction
 
-To equip <span class="smallcaps">Step3-VL-10B</span> with both fine-grained perception and complex reasoning capabilities, we incorporate a large-scale text corpus \[5\] and construct a comprehensive multimodal pre-training dataset spanning the following key domains.
+To equip <span class="smallcaps">Step3-VL-10B</span> with both fine-grained perception and complex reasoning capabilities, we incorporate a large-scale text corpus [5] and construct a comprehensive multimodal pre-training dataset spanning the following key domains.
 
 #### Knowledge.
 
 We curate visual data with high knowledge density from multiple complementary channels, covering both structured interleaved data and diverse image–text pairs.
 
-- **Interleaved Data.** We collect interleaved image–text data from **Common Crawl** \[19\] and our in-house crawler **StepCrawl**, which targets the domestic internet, and further augment this corpus with keyword-based search results. To suppress noise inherent in web-scale data, we discard webpages with excessive image download failures ($>90\%$), QR-code content, and images with extreme aspect ratios.
+- **Interleaved Data.** We collect interleaved image–text data from **Common Crawl** [19] and our in-house crawler **StepCrawl**, which targets the domestic internet, and further augment this corpus with keyword-based search results. To suppress noise inherent in web-scale data, we discard webpages with excessive image download failures ($>90\%$), QR-code content, and images with extreme aspect ratios.
 
-- **Image–Text Pairs.** We organize image–text pairs into four complementary categories: (1) **Open-source datasets**, including LAION \[82\], COYO \[9\], BLIP-CCS \[47\], and Zero \[126\]. To mitigate long-tail concept imbalance, we apply *concept-balanced resampling* via CLIP \[77\]-based clustering. (2) **Keyword-based retrieval**, where keywords mined from high-quality knowledge websites are used to query commercial search engines (e.g., Baidu and Bing), to gather targeted domain-specific data. (3) **Pairs extracted from interleaved data**, where for each image we extract candidate descriptions from surrounding text (above, below, and alt-text). Then we select the most suitable one using CLIP-based similarity to assess alignment and aesthetic scores to evaluate image quality. (4) **Mosaic augmentation**, in which four images are concatenated into a single input. This effectively extends the input resolution, increases visual content density within each sample, and encourages the model to learn spatial and positional reasoning across multiple regions.
+- **Image–Text Pairs.** We organize image–text pairs into four complementary categories: (1) **Open-source datasets**, including LAION [82], COYO [9], BLIP-CCS [47], and Zero [126]. To mitigate long-tail concept imbalance, we apply *concept-balanced resampling* via CLIP [77]-based clustering. (2) **Keyword-based retrieval**, where keywords mined from high-quality knowledge websites are used to query commercial search engines (e.g., Baidu and Bing), to gather targeted domain-specific data. (3) **Pairs extracted from interleaved data**, where for each image we extract candidate descriptions from surrounding text (above, below, and alt-text). Then we select the most suitable one using CLIP-based similarity to assess alignment and aesthetic scores to evaluate image quality. (4) **Mosaic augmentation**, in which four images are concatenated into a single input. This effectively extends the input resolution, increases visual content density within each sample, and encourages the model to learn spatial and positional reasoning across multiple regions.
 
 #### Education.
 
-We curate a dataset of approximately 15M samples spanning K-12 education, higher education, and adult learning. The **K-12** subset covers mathematics, physics, chemistry, and humanities, and includes specialized data such as chemical formulas and structure diagrams sourced from open datasets and synthetically generated using CoSyn \[132\], as well as geometry (including analytic geometry) problems constructed from a mixture of synthetic data and real exam images with annotated captions. Beyond this, the dataset extends to **university-level** domains including STEM, medicine, arts, and finance, as well as **adult education** scenarios such as driving license exams, CPA, and legal examinations. Exam questions are collected from a combination of licensed exam materials and open-source problem sets \[93, 6, 30\], while supporting knowledge content is sourced from textbooks, workbooks, and high-quality educational websites.
+We curate a dataset of approximately 15M samples spanning K-12 education, higher education, and adult learning. The **K-12** subset covers mathematics, physics, chemistry, and humanities, and includes specialized data such as chemical formulas and structure diagrams sourced from open datasets and synthetically generated using CoSyn [132], as well as geometry (including analytic geometry) problems constructed from a mixture of synthetic data and real exam images with annotated captions. Beyond this, the dataset extends to **university-level** domains including STEM, medicine, arts, and finance, as well as **adult education** scenarios such as driving license exams, CPA, and legal examinations. Exam questions are collected from a combination of licensed exam materials and open-source problem sets [93, 6, 30], while supporting knowledge content is sourced from textbooks, workbooks, and high-quality educational websites.
 
 #### Optical Character Recognition (OCR).
 
 We curate a comprehensive OCR corpus spanning image-level and document-level text recognition, and visual-to-code reconstruction.
 
-- **Image to Text.** We curate a dataset comprising 10M real-world images and 30M synthetic samples covering diverse fonts, layouts, and text orientations. Real-world data are collected from open-source datasets \[87, 134\] and annotated using PaddleOCR \[20\], while synthetic samples are generated using SynthDog \[43\].
+- **Image to Text.** We curate a dataset comprising 10M real-world images and 30M synthetic samples covering diverse fonts, layouts, and text orientations. Real-world data are collected from open-source datasets [87, 134] and annotated using PaddleOCR [20], while synthetic samples are generated using SynthDog [43].
 
-- **Image to Code.** We organize this dataset by target code form, spanning markup-based and programmatic graphics. (1) **Markup-based Code.** For Markdown, LaTeX, and Matplotlib, we combine over 10M samples from open-source datasets \[65, 124, 13\] with an automated data generation pipeline that produces more than 15M synthetic infographics. Instead of fully delegating generation to LLMs \[132\], we enforce fine-grained rendering rules across multiple render tools. (2) **Programmatic Graphics Code.** For languages such as TikZ and Graphviz, we curate approximately 5M reconstruction tasks that require translating visual inputs into executable code, spanning diverse visual inputs including natural images, human-created tables, and geometries.
+- **Image to Code.** We organize this dataset by target code form, spanning markup-based and programmatic graphics. (1) **Markup-based Code.** For Markdown, LaTeX, and Matplotlib, we combine over 10M samples from open-source datasets [65, 124, 13] with an automated data generation pipeline that produces more than 15M synthetic infographics. Instead of fully delegating generation to LLMs [132], we enforce fine-grained rendering rules across multiple render tools. (2) **Programmatic Graphics Code.** For languages such as TikZ and Graphviz, we curate approximately 5M reconstruction tasks that require translating visual inputs into executable code, spanning diverse visual inputs including natural images, human-created tables, and geometries.
 
-- **Document to Text.** This dataset comprises approximately 80M full-page documents. Concretely, we apply PaddleOCR or MinerU 2.0 \[107\] to annotate collected pages from books and academic papers.
+- **Document to Text.** This dataset comprises approximately 80M full-page documents. Concretely, we apply PaddleOCR or MinerU 2.0 [107] to annotate collected pages from books and academic papers.
 
-- **Document to Code.** We curate data spanning three primary markup languages including HTML, Markdown and latex. **HTML** data focus on table-centric content and are sourced from rendered web page code, Markdown conversions. **Markdown** data cover tables and lightweight documents, collected from rendered GitHub README files, HTML conversions. **Latex** data are extracted at scale from arXiv corpora, comprising approximately 4M tables and 100M formulas. During rendering, we explicitly handle elements such as references and hyperlinks to prevent mismatches between visual and textual content. In addition, we incorporate open-source datasets \[12, 142, 45, 55\] to further enrich this subset.
+- **Document to Code.** We curate data spanning three primary markup languages including HTML, Markdown and latex. **HTML** data focus on table-centric content and are sourced from rendered web page code, Markdown conversions. **Markdown** data cover tables and lightweight documents, collected from rendered GitHub README files, HTML conversions. **Latex** data are extracted at scale from arXiv corpora, comprising approximately 4M tables and 100M formulas. During rendering, we explicitly handle elements such as references and hyperlinks to prevent mismatches between visual and textual content. In addition, we incorporate open-source datasets [12, 142, 45, 55] to further enrich this subset.
 
 #### Grounding & Counting.
 
-We collect approximately 400M samples to support fine-grained perceptual understanding. **Grounding data** include both bounding-box-based and point-based annotations sourced from open detection datasets such as OpenImages \[44\], COCO \[54\], Merlin \[139, 140\], and PixMo \[22\], as well as in-house text paragraph detection tasks. **Counting data** are drawn from open-source counting \[37, 81\] and are further constructed by converting high-quality object detection annotations into counting formulations.
+We collect approximately 400M samples to support fine-grained perceptual understanding. **Grounding data** include both bounding-box-based and point-based annotations sourced from open detection datasets such as OpenImages [44], COCO [54], Merlin [139, 140], and PixMo [22], as well as in-house text paragraph detection tasks. **Counting data** are drawn from open-source counting [37, 81] and are further constructed by converting high-quality object detection annotations into counting formulations.
 
 #### Visual Question Answering (VQA).
 
-This subset comprises approximately 10M samples targeting holistic image content understanding. It includes curated open-source VQA datasets \[57, 145\], as well as high-quality question–answer pairs automatically generated from image caption data. In addition, we construct a OCR VQA subset with around 20M samples, combining open-source data \[73, 1, 115\] with QA pairs generated from other OCR-related task.
+This subset comprises approximately 10M samples targeting holistic image content understanding. It includes curated open-source VQA datasets [57, 145], as well as high-quality question–answer pairs automatically generated from image caption data. In addition, we construct a OCR VQA subset with around 20M samples, combining open-source data [73, 1, 115] with QA pairs generated from other OCR-related task.
 
 #### Graphical User Interface (GUI).
 
-We construct a large-scale GUI dataset as in *Step-GUI* \[129\] comprising approximately 23M samples to endow the model with practical and executable UI understanding and interaction capabilities. The dataset covers both mobile platforms, including Android and iOS, and desktop environments spanning Windows, Linux, and macOS, with data collected from over 200 applications. Notably, accurate grounding annotations are generated jointly with trajectory data, ensuring consistent supervision between action execution and perception.
+We construct a large-scale GUI dataset as in *Step-GUI* [129] comprising approximately 23M samples to endow the model with practical and executable UI understanding and interaction capabilities. The dataset covers both mobile platforms, including Android and iOS, and desktop environments spanning Windows, Linux, and macOS, with data collected from over 200 applications. Notably, accurate grounding annotations are generated jointly with trajectory data, ensuring consistent supervision between action execution and perception.
 
 - **Caption.** This subset provides 700K detailed captions for UI interfaces, conveying explicit knowledge about page layouts and functional regions to support structural understanding of interfaces.
 
@@ -97,19 +97,19 @@ We construct a large-scale GUI dataset as in *Step-GUI* \[129\] comprising appr
 
 ## 2.3 Training Recipe
 
-We adopt a single-stage, fully unfrozen training strategy optimized with AdamW \[60\] ($\beta_1 = 0.9$, $\beta_2 = 0.95$, $\varepsilon= 10^{-8}$, and weight decay $= 0.01$), training the model on a total of 1.2T tokens over 370K iterations with a global batch size of 8,192 and a sequence length of 4,096.
+We adopt a single-stage, fully unfrozen training strategy optimized with AdamW [60] ($\beta_1 = 0.9$, $\beta_2 = 0.95$, $\varepsilon= 10^{-8}$, and weight decay $= 0.01$), training the model on a total of 1.2T tokens over 370K iterations with a global batch size of 8,192 and a sequence length of 4,096.
 
 To balance training scale and data quality, we employ a two-phase learning rate schedule. During the first phase, covering the initial 900B tokens, the learning rate is decayed from $5 \times 10^{-5}$ to $1 \times 10^{-5}$ to emphasize broad representation learning. In the second phase, spanning the remaining 300B tokens, we transition to a higher-quality data mixture and further anneal the learning rate from $1 \times 10^{-5}$ to $6 \times 10^{-6}$, acting as a cool-down phase to consolidate fine-grained perceptual (e.g., OCR and grounding) and reasoning capabilities .
 
 # 3 Post-Train
 
-In the post-training stage, we adopt a two-stage Supervised Finetuning (SFT) strategy followed by Reinforcement Learning (RL). For the RL phase, we employ Proximal Policy Optimization (PPO) \[84\] with Generalized Advantage Estimation (GAE) \[83\] as the core optimization algorithm, coupled with a meticulously designed reward system. Crucially, we scale inference compute by progressing from sequential reasoning to parallel coordinated reasoning, aiming to fully unlock <span class="smallcaps">Step3-VL-10B</span>’s perception and reasoning capabilities.
+In the post-training stage, we adopt a two-stage Supervised Finetuning (SFT) strategy followed by Reinforcement Learning (RL). For the RL phase, we employ Proximal Policy Optimization (PPO) [84] with Generalized Advantage Estimation (GAE) [83] as the core optimization algorithm, coupled with a meticulously designed reward system. Crucially, we scale inference compute by progressing from sequential reasoning to parallel coordinated reasoning, aiming to fully unlock <span class="smallcaps">Step3-VL-10B</span>’s perception and reasoning capabilities.
 
 ## 3.1 Supervised Finetuning
 
 #### Data Construction.
 
-Our SFT strategy focuses on multi-modal, high-quality, reasoning-oriented data. We initially collected millions of prompts from the open-source community \[27, 48\], spanning diverse domains such as mathematics, coding, science, and logical reasoning. We also incorporated open-source datasets \[120, 104, 2\] for visual perception and recognition, including grounding, OCR, and complex document/chart understanding, to ensure the model can precisely perceive and reason over visual elements. Leveraging these prompts, we distilled high-quality responses from internal frontier model. This foundational dataset underwent a rigorous “two-pipe” filtration process: first, applying predefined rules to eliminate degenerate patterns (e.g., infinite repetitions); and second, performing comprehensive benchmark decontamination via exact matching and $N$-gram matching ($N=64$).
+Our SFT strategy focuses on multi-modal, high-quality, reasoning-oriented data. We initially collected millions of prompts from the open-source community [27, 48], spanning diverse domains such as mathematics, coding, science, and logical reasoning. We also incorporated open-source datasets [120, 104, 2] for visual perception and recognition, including grounding, OCR, and complex document/chart understanding, to ensure the model can precisely perceive and reason over visual elements. Leveraging these prompts, we distilled high-quality responses from internal frontier model. This foundational dataset underwent a rigorous “two-pipe” filtration process: first, applying predefined rules to eliminate degenerate patterns (e.g., infinite repetitions); and second, performing comprehensive benchmark decontamination via exact matching and $N$-gram matching ($N=64$).
 
 #### Two-Stage SFT Strategy.
 
@@ -127,7 +127,7 @@ We employed a cosine learning rate scheduler with a $200$-step warmup phase, whe
 
 ### 3.2.1 Optimization Algorithm
 
-We adopt PPO combined with GAE as our optimization algorithm for reinforcement learning, following *Open-Reasoner-Zero* \[32\] and *Open-Vision-Reasoner* \[118\].
+We adopt PPO combined with GAE as our optimization algorithm for reinforcement learning, following *Open-Reasoner-Zero* [32] and *Open-Vision-Reasoner* [118].
 
 Formally, given a multimodal input tuple consisting of an image $I$ and a textual prompt $q$, the policy network $\pi_\theta$ generates a response trajectory $\tau = (s_0, a_0, \ldots, s_{T-1}, a_{T-1})$ of length $T$. The state $s_t$ encapsulates the input context $(I, q)$ and the sequence of tokens generated prior to step $t$, while $a_t$ denotes the action (token) sampled at step $t$.
 
@@ -143,7 +143,7 @@ Concurrently, the value function is updated to minimize the mean squared error b
 \mathcal{J}_{\text{value}}(\varphi) = \frac{1}{2} \mathbb{E}_{\tau \sim \pi_{\theta_{\text{old}}}} \left[ \sum_{t=0}^{T-1} \left( V_\varphi(s_t) - V_t^{\text{target}} \right)^2 \right],
 \end{equation}$$
 
-Concretely, we adopt a variant of PPO algorithm with GAE ($\gamma = 1, \lambda = 1$) for off-policy setting, omitting standard importance sampling. Each iteration splits samples into four mini-batches. The actor and critic learning rates are set to $2 \times 10^{-6}$ and $5 \times 10^{-6}$, respectively. To mitigate training–inference inconsistency, we apply the truncated importance sampling ratio with threshold $C = 8$ following \[135\]. The entire RL phase runs for 1,400 training iterations, updating only the decoder while keeping the encoder frozen.
+Concretely, we adopt a variant of PPO algorithm with GAE ($\gamma = 1, \lambda = 1$) for off-policy setting, omitting standard importance sampling. Each iteration splits samples into four mini-batches. The actor and critic learning rates are set to $2 \times 10^{-6}$ and $5 \times 10^{-6}$, respectively. To mitigate training–inference inconsistency, we apply the truncated importance sampling ratio with threshold $C = 8$ following [135]. The entire RL phase runs for 1,400 training iterations, updating only the decoder while keeping the encoder frozen.
 
 ### 3.2.2 Reward System
 
@@ -153,9 +153,9 @@ To support scalable training across heterogeneous modalities and task types, we 
 
 For tasks with accessible ground truth, our reward design prioritizes strict correctness and reasoning consistency. We implement a multi-faceted verification pipeline that combines perception-based, and model-assisted signals.
 
-- **Perception Rewards.** For perception tasks such as pointing and grounding, following *Perception-R1* \[141\], we align the model’s geometric outputs with deterministic ground truths using metrics like Intersection over Union (IoU) or Euclidean distance. Crucially, we implement strict, distance-decay reward shaping to guarantee a distinct and unambiguous optimization landscape and robust RL convergence.
+- **Perception Rewards.** For perception tasks such as pointing and grounding, following *Perception-R1* [141], we align the model’s geometric outputs with deterministic ground truths using metrics like Intersection over Union (IoU) or Euclidean distance. Crucially, we implement strict, distance-decay reward shaping to guarantee a distinct and unambiguous optimization landscape and robust RL convergence.
 
-- **Model-Based Verification.** For general visual tasks, we deploy **GPT-OSS-120B** \[69\] as the answer verifier. Compared to simple string matching or *mathverify*-style heuristics, this model-based verification mechanism is substantially more robust to noisy or imperfect ground truth and significantly improves training stability. In particular, it provides **parse-invariant** evaluation that is resilient to formatting variations (e.g., idiosyncratic LaTeX), recognizes **semantic equivalence** among mathematically identical expressions or reordered derivation steps, and enforces **process consistency** by penalizing false positives, cases where the model arrives at a correct final answer through flawed or unsupported reasoning. Together, these properties yield more reliable reward signals for supervising complex reasoning behaviors.
+- **Model-Based Verification.** For general visual tasks, we deploy **GPT-OSS-120B** [69] as the answer verifier. Compared to simple string matching or *mathverify*-style heuristics, this model-based verification mechanism is substantially more robust to noisy or imperfect ground truth and significantly improves training stability. In particular, it provides **parse-invariant** evaluation that is resilient to formatting variations (e.g., idiosyncratic LaTeX), recognizes **semantic equivalence** among mathematically identical expressions or reordered derivation steps, and enforces **process consistency** by penalizing false positives, cases where the model arrives at a correct final answer through flawed or unsupported reasoning. Together, these properties yield more reliable reward signals for supervising complex reasoning behaviors.
 
 #### Non-Verifiable Rewards: Preference and Constraints.
 
@@ -171,17 +171,17 @@ We aim to scale the model’s reasoning capability by incentivizing extended seq
 
 #### Reinforcement Learning with Verifiable Rewards (RLVR).
 
-We conduct training on a diverse set of verifiable multimodal tasks, drawing from large-scale open-source datasets such as *Open-Vision-Reasoner* \[118\], which cover mathematics, geometry, physics, scientific reasoning, perception, recognition, chart-based reasoning, and puzzles, together with visual grounding tasks from *Perception-R1* \[141\] and internal K–12 educational resources.
+We conduct training on a diverse set of verifiable multimodal tasks, drawing from large-scale open-source datasets such as *Open-Vision-Reasoner* [118], which cover mathematics, geometry, physics, scientific reasoning, perception, recognition, chart-based reasoning, and puzzles, together with visual grounding tasks from *Perception-R1* [141] and internal K–12 educational resources.
 
 To ensure high-quality supervision, we design a multi-dimensional filtration pipeline along three axes: **(1) Checkability** is enforced by employing GPT-OSS-120B to perform four independent verification passes per prompt, retaining only *all-agree* samples. **(2) Visual relevance** is ensured by using an early version of <span class="smallcaps">Step3-VL-10B</span> to evaluate the semantic correlation and mutual contribution between images and questions, filtering out redundant or misaligned multimodal pairs. **(3)** Finally, to control **difficulty**, we perform 24 rollouts per prompt to identify *some-accept* samples, namely cases that are neither trivially solvable nor consistently failed. Each filtration stage plays a non-trivial role in ensuring long-term training stability and enabling sustained performance gains. The RLVR stage is executed for 600 iterations with a maximum sequence length of 24k. For each iteration, we sample 512 prompts with 16 rollouts per prompt, optimizing via the aforementioned verifiable reward system.
 
 #### Reinforcement Learning from Human Feedback (RLHF).
 
-Building on the reasoning-focused checkpoint from RLVR, we further align the model with human preferences using open-ended tasks. We curate prompts from opensourced arena datasets \[17, 95, 16\] and internal instruction pools, explicitly filtering for *uncheckable* queries that lack deterministic ground-truth. For these prompts, we leverage our strongest internal models to generate high-quality reference responses as anchors for preference learning. This stage proceeds for 300 iterations using a maximum sequence length of 32k. We maintain a throughput of 512 prompts per iteration with 8 rollouts per prompt, optimizing the model against an unverifiable reward system to refine its conversational and alignment capabilities while preserving its underlying reasoning strength.
+Building on the reasoning-focused checkpoint from RLVR, we further align the model with human preferences using open-ended tasks. We curate prompts from opensourced arena datasets [17, 95, 16] and internal instruction pools, explicitly filtering for *uncheckable* queries that lack deterministic ground-truth. For these prompts, we leverage our strongest internal models to generate high-quality reference responses as anchors for preference learning. This stage proceeds for 300 iterations using a maximum sequence length of 32k. We maintain a throughput of 512 prompts per iteration with 8 rollouts per prompt, optimizing the model against an unverifiable reward system to refine its conversational and alignment capabilities while preserving its underlying reasoning strength.
 
 ### 3.2.4 Further Scaling Parallel Coordinated Reasoning
 
-To further scale test-time compute beyond the limits of sequential generation, we adopt a **parallel coordinated reasoning** paradigm following *PaCoRe* \[33\]. This approach allocates compute to explore diverse perceptual hypotheses in parallel and synthesizes them into a unified conclusion.
+To further scale test-time compute beyond the limits of sequential generation, we adopt a **parallel coordinated reasoning** paradigm following *PaCoRe* [33]. This approach allocates compute to explore diverse perceptual hypotheses in parallel and synthesizes them into a unified conclusion.
 
 To construct the training data for parallel reasoning, we extend the difficulty filtration (Axis 3) from the RLVR stage. We repurpose the 24 rollouts from the difficulty tagging phase as a *message cache pool*. Starting with the identified *some-accept* prompts, we apply a secondary Synthesis Filtration to ensure **coordinated solvability**: (1) We simulate the parallel reasoning process by sampling 16–24 messages from the pool and feeding them back into the model as a "synthesis context" to regenerate responses. (2) We strictly retain instances that *remain* categorized as *some-accept* under this coordinated setting. Crucially, this prevents task trivialization to maintain effective reward signals, while compelling the model to perform multi-perspective self-verification and cross-checking.
 
@@ -199,45 +199,45 @@ We evaluate <span class="smallcaps">Step3-VL-10B</span> on a comprehensive suit
 
 **I. Multimodal Benchmarks.** We assess vision-language capabilities across nine distinct domains:
 
-- **STEM / Multimodal Reasoning:** We employ MMMU (Standard/Pro) \[143\], MathVista \[61\], MathVision \[108\], MathVerse \[147\], DynaMath \[149\], We-Math \[76\], and PhyX \[86\] for scientific and mathematical reasoning. Logical and puzzle-solving abilities are tested via LogicVista \[125\], ZeroBench \[80\], VisuLogic \[128\], and HLE \[100\] .
+- **STEM / Multimodal Reasoning:** We employ MMMU (Standard/Pro) [143], MathVista [61], MathVision [108], MathVerse [147], DynaMath [149], We-Math [76], and PhyX [86] for scientific and mathematical reasoning. Logical and puzzle-solving abilities are tested via LogicVista [125], ZeroBench [80], VisuLogic [128], and HLE [100] .
 
-- **Recognition / General VQA:** General perception is evaluated using MMBench (EN/CN) \[58\], SimpleVQA \[15\], and MMStar \[14\]. Robustness and fine-grained recognition are assessed via HallusionBench \[26\], MMVP \[106\], ReMI \[40\], M3GIA \[91\], and DoYouSeeMe \[39\].
+- **Recognition / General VQA:** General perception is evaluated using MMBench (EN/CN) [58], SimpleVQA [15], and MMStar [14]. Robustness and fine-grained recognition are assessed via HallusionBench [26], MMVP [106], ReMI [40], M3GIA [91], and DoYouSeeMe [39].
 
-- **Counting:** We utilize CountBench \[72\], CountQA \[94\], and PixMo-Count \[22\] to evaluate precise object enumeration.
+- **Counting:** We utilize CountBench [72], CountQA [94], and PixMo-Count [22] to evaluate precise object enumeration.
 
-- **Instruction Following:** Multimodal compliance is tested on MM-MT-Bench \[138\], MIA-Bench \[75\], and MM-IFEval \[23\].
+- **Instruction Following:** Multimodal compliance is tested on MM-MT-Bench [138], MIA-Bench [75], and MM-IFEval [23].
 
-- **Multimodal Code:** Visual coding capabilities are evaluated using HumanEval-V \[146\], and Design2Code (including Design2Code-Hard) \[88\].
+- **Multimodal Code:** Visual coding capabilities are evaluated using HumanEval-V [146], and Design2Code (including Design2Code-Hard) [88].
 
-- **OCR:** Text-rich image understanding is assessed via OCRBench \[59\], OmniOCR \[67\], and CC-OCR \[133\].
+- **OCR:** Text-rich image understanding is assessed via OCRBench [59], OmniOCR [67], and CC-OCR [133].
 
-- **2D / 3D Spatial Understanding:** We conduct extensive spatial reasoning tests using BLINK \[25\], CVBench \[105\], MMSI-Bench \[131\], ERQA \[99\], OmniSpatial \[35\], All-Angles-Bench \[136\], MindCube-tiny \[137\], RealWorldQA \[123\], SpatialViz-Bench \[109\], STARE \[50\], CoreCognition \[52\], V\* \[121\], and ViewSpatial \[46\].
+- **2D / 3D Spatial Understanding:** We conduct extensive spatial reasoning tests using BLINK [25], CVBench [105], MMSI-Bench [131], ERQA [99], OmniSpatial [35], All-Angles-Bench [136], MindCube-tiny [137], RealWorldQA [123], SpatialViz-Bench [109], STARE [50], CoreCognition [52], V\* [121], and ViewSpatial [46].
 
-- **Document & Chart Understanding:** Complex parsing is tested on CharXiv (RQ) \[113\], AI2D \[42\], OmniDocBench \[71\], and CSVQA \[36\].
+- **Document & Chart Understanding:** Complex parsing is tested on CharXiv (RQ) [113], AI2D [42], OmniDocBench [71], and CSVQA [36].
 
-- **GUI Grounding:** To evaluate actionable intelligence, we employ ScreenSpot-Pro \[49\], ScreenSpot-V2 \[122\], OSWorld-G \[127\], and MMBench-GUI \[111\].
+- **GUI Grounding:** To evaluate actionable intelligence, we employ ScreenSpot-Pro [49], ScreenSpot-V2 [122], OSWorld-G [127], and MMBench-GUI [111].
 
 **II. Text-Centric Benchmarks.** We verify LLM foundations across six categories:
 
-- **Exam:** General knowledge is evaluated on MMLU-Pro \[112\], GPQA-Diamond \[78\], SuperGPQA \[101\], and LiveBench \[119\].
+- **Exam:** General knowledge is evaluated on MMLU-Pro [112], GPQA-Diamond [78], SuperGPQA [101], and LiveBench [119].
 
-- **Mathematics:** Mathematical reasoning is rigorously tested on AIME (2024/2025) \[63, 64\], Beyond-AIME \[10\], HMMT25 \[31\], CNMO 2024 \[18\], and IMO-AnswerBench \[62\].
+- **Mathematics:** Mathematical reasoning is rigorously tested on AIME (2024/2025) [63, 64], Beyond-AIME [10], HMMT25 [31], CNMO 2024 [18], and IMO-AnswerBench [62].
 
-- **Code:** Pure text coding is evaluated via LiveCodeBench (2408-2505) \[34\].
+- **Code:** Pure text coding is evaluated via LiveCodeBench (2408-2505) [34].
 
-- **Instruction Following:** We use IFEval \[148\], IFBench \[74\], and MultiChallenge \[90\].
+- **Instruction Following:** We use IFEval [148], IFBench [74], and MultiChallenge [90].
 
-- **Subjective:** Open-ended generation quality is assessed on Arena-Hard-V2 \[51\] and WildBench \[53\].
+- **Subjective:** Open-ended generation quality is assessed on Arena-Hard-V2 [51] and WildBench [53].
 
-- **Medical:** Domain-specific knowledge is tested on HealthBench \[3\].
+- **Medical:** Domain-specific knowledge is tested on HealthBench [3].
 
 #### Inference Settings.
 
-We evaluate <span class="smallcaps">Step3-VL-10B</span> using a fixed configuration (temperature=1.0, top-p=1.0, top-k=0). By default, the model uses **Sequential Reasoning (SeRe)**, generating thoughts wrapped in `<think>` and `</think>` tags before the answer, with a maximum length of 65,536 tokens. For complex perception and advanced reasoning tasks, we employ **Parallel Coordinated Reasoning (PaCoRe)** \[33\], which synthesizes 16 SeRe rollouts into a context for final inference (more details refer to Section B). In PaCoRe mode, the maximum length is extended to 131,072 tokens to support the expanded context, while other hyperparameters remain consistent.
+We evaluate <span class="smallcaps">Step3-VL-10B</span> using a fixed configuration (temperature=1.0, top-p=1.0, top-k=0). By default, the model uses **Sequential Reasoning (SeRe)**, generating thoughts wrapped in `<think>` and `</think>` tags before the answer, with a maximum length of 65,536 tokens. For complex perception and advanced reasoning tasks, we employ **Parallel Coordinated Reasoning (PaCoRe)** [33], which synthesizes 16 SeRe rollouts into a context for final inference (more details refer to Section B). In PaCoRe mode, the maximum length is extended to 131,072 tokens to support the expanded context, while other hyperparameters remain consistent.
 
 #### Comparison Models.
 
-We benchmark <span class="smallcaps">Step3-VL-10B</span> against representative open-source models (7B–10B) including **GLM-4.6V-Flash** (9B) \[103\], **Qwen3-VL-Thinking** (8B) \[4\], **InternVL-3.5** (8B) \[110\], and **MiMo-VL-RL-2508** (7B) \[96\]. For scalability analysis, we compare against larger systems: **GLM-4.6V** (106B-A12B) \[103\], **Qwen3-VL** (235B-A22B) \[4\], **Gemini-2.5-Pro** \[97\], and **Seed-1.5-VL** \[28\].
+We benchmark <span class="smallcaps">Step3-VL-10B</span> against representative open-source models (7B–10B) including **GLM-4.6V-Flash** (9B) [103], **Qwen3-VL-Thinking** (8B) [4], **InternVL-3.5** (8B) [110], and **MiMo-VL-RL-2508** (7B) [96]. For scalability analysis, we compare against larger systems: **GLM-4.6V** (106B-A12B) [103], **Qwen3-VL** (235B-A22B) [4], **Gemini-2.5-Pro** [97], and **Seed-1.5-VL** [28].
 
 ## 4.2 Multimodal Evaluation Results
 
@@ -429,7 +429,7 @@ width=, max totalheight=0.95
 |  | IMO-AnswerBench | 62.12 | **76.66** | 51.25 | 69.25 | <u>72.00</u> | 44.75 |
 | **Code** | LiveCodeBench (2408-2505) | <u>75.77</u> | **76.43** | 48.71 | 69.45 | 72.01 | 57.10 |
 
-Table 3: Comparisons against models that are 10$\times$–20$\times$ larger, as well as leading proprietary systems, on multimodal and text-centric benchmarks. **SeRe** and **PaCoRe** refer to **Sequential Reasoning** and **Parallel Coordinated Reasoning** \[33\], respectively.
+Table 3: Comparisons against models that are 10$\times$–20$\times$ larger, as well as leading proprietary systems, on multimodal and text-centric benchmarks. **SeRe** and **PaCoRe** refer to **Sequential Reasoning** and **Parallel Coordinated Reasoning** [33], respectively.
 
 To evaluate the performance ceiling of <span class="smallcaps">Step3-VL-10B</span>, we benchmark it against strong open-source (10$\times$–20$\times$ larger) and closed-source flagships. As shown in Table 3, <span class="smallcaps">Step3-VL-10B</span> effectively bridges the gap between limited parameter scales (10B) and frontier intelligence. On standard benchmarks, <span class="smallcaps">Step3-VL-10B</span> outperforms GLM-4.6V (106B-A12B) across perception, recognition, and complex reasoning tasks, while remaining competitive with Qwen3-VL-Thinking (235B-A22B). Notably, it achieves 70.81% on MathVision, 87.66% on AIME 2025, and 77.48% on MMStar, demonstrating exceptional multimodal intelligence within a compact 10B budget.
 
@@ -443,7 +443,7 @@ This section presents a two-fold analysis of the empirical findings that shaped 
 
 #### Vision Encoder Selection: PE-lang vs. DINOv3.
 
-We compare the Perception Encoder (PE-lang, 300M parameters specifically selected for ablation) with DINOv3 (ViT-large-16, 300M parameters) \[89\] as the vision backbone. While DINOv3 excels in pure vision tasks, it suffers from slow convergence in our multimodal setting due to the modality gap. Conversely, PE-lang explicitly pre-aligned with LLMs achieves superior data efficiency and benchmark performance (Table 4). This underscores that **language alignment in the vision encoder remains a prerequisite for efficient VL modeling**, irrespective of subsequent trillion-scale generative training.
+We compare the Perception Encoder (PE-lang, 300M parameters specifically selected for ablation) with DINOv3 (ViT-large-16, 300M parameters) [89] as the vision backbone. While DINOv3 excels in pure vision tasks, it suffers from slow convergence in our multimodal setting due to the modality gap. Conversely, PE-lang explicitly pre-aligned with LLMs achieves superior data efficiency and benchmark performance (Table 4). This underscores that **language alignment in the vision encoder remains a prerequisite for efficient VL modeling**, irrespective of subsequent trillion-scale generative training.
 
 |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -457,7 +457,7 @@ Table 4: Comparison of Vision Encoders: **DINOv3** vs. **PE-lang**. Here, **Omni
 
 #### Optimizer Choice: Muon vs. AdamW.
 
-We investigate Muon \[41\], a matrix-wise optimizer utilizing Newton-Schulz iteration \[7\] to regularize weight topology. Muon effectively addresses the noise and imbalance inherent in large-scale multimodal data, yielding notable improvements in Table 5 for tail-knowledge tasks (+6.48% SimpleVQA). These results suggest Muon effectively **reduces sensitivity to data scarcity**. Despite these capabilities, **we exclude Muon from the final architecture due to initialization mismatch**. Recent literature \[56\] indicates that Muon is sensitive to weights initially optimized by element-wise methods like AdamW. In our setting, this necessitates a prolonged warmup period to stabilize the transition, which paradoxically limits overall training efficiency compared to a well-tuned AdamW baseline. We therefore leave a more thorough exploration of Muon for future work.
+We investigate Muon [41], a matrix-wise optimizer utilizing Newton-Schulz iteration [7] to regularize weight topology. Muon effectively addresses the noise and imbalance inherent in large-scale multimodal data, yielding notable improvements in Table 5 for tail-knowledge tasks (+6.48% SimpleVQA). These results suggest Muon effectively **reduces sensitivity to data scarcity**. Despite these capabilities, **we exclude Muon from the final architecture due to initialization mismatch**. Recent literature [56] indicates that Muon is sensitive to weights initially optimized by element-wise methods like AdamW. In our setting, this necessitates a prolonged warmup period to stabilize the transition, which paradoxically limits overall training efficiency compared to a well-tuned AdamW baseline. We therefore leave a more thorough exploration of Muon for future work.
 
 |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -471,7 +471,7 @@ Table 5: **AdamW vs. Muon** optimizers across selected benchmarks.
 
 #### Ablation for Deepstack.
 
-We investigate the utility of Deepstack \[66\], a depth-extension technique successfully utilized in Qwen3-VL \[4\]. While enabling Deepstack effectively accelerates training convergence, this optimization-level improvement does not translate into meaningful gains on downstream evaluation benchmarks, as shown in  Table 6. Given the computational overhead versus the marginal utility, we exclude it from the final model configuration.
+We investigate the utility of Deepstack [66], a depth-extension technique successfully utilized in Qwen3-VL [4]. While enabling Deepstack effectively accelerates training convergence, this optimization-level improvement does not translate into meaningful gains on downstream evaluation benchmarks, as shown in  Table 6. Given the computational overhead versus the marginal utility, we exclude it from the final model configuration.
 
 |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -491,11 +491,11 @@ We track the evolution of RLVR over 600 training iterations, monitoring reward p
 
 #### Distinct Length Dynamics.
 
-In contrast to the “sequential scaling” (i.e., the progressive lengthening of reasoning paths) typically observed in text-only RL \[29, 32\], the **average rollout length** in <span class="smallcaps">Step3-VL-10B</span> does not increase monotonically. Instead, it rises initially but eventually returns to its starting level (see Figure 2, left). We identify this as a **cancellation effect** between two opposing scaling properties:
+In contrast to the “sequential scaling” (i.e., the progressive lengthening of reasoning paths) typically observed in text-only RL [29, 32], the **average rollout length** in <span class="smallcaps">Step3-VL-10B</span> does not increase monotonically. Instead, it rises initially but eventually returns to its starting level (see Figure 2, left). We identify this as a **cancellation effect** between two opposing scaling properties:
 
 1.  **Reasoning Tasks (e.g., STEM, Puzzles)**: Exhibit **standard sequential scaling**, where model performance is positively correlated with the extension of inference-time compute (i.e., chain-of-thought length).
 
-2.  **Deterministic Perception Tasks (e.g., Grounding, OCR)**: Characterized by **length diminishment** via policy refinement. Unlike the expansive “thinking” chains required for reasoning, RL gains in perception stem from **entropy reduction** \[21\]. To be specific, RL optimization induces a systematic collapse of the search space by pruning redundant exploratory tokens. This process concentrates the probability mass onto the singular deterministic mode, effectively converting high-temperature **Pass@N** exploration into robust **Pass@1** accuracy \[144\]. In this regime, shorter rollout lengths serve as a direct proxy for higher model confidence and sharpened perceptual focus.
+2.  **Deterministic Perception Tasks (e.g., Grounding, OCR)**: Characterized by **length diminishment** via policy refinement. Unlike the expansive “thinking” chains required for reasoning, RL gains in perception stem from **entropy reduction** [21]. To be specific, RL optimization induces a systematic collapse of the search space by pruning redundant exploratory tokens. This process concentrates the probability mass onto the singular deterministic mode, effectively converting high-temperature **Pass@N** exploration into robust **Pass@1** accuracy [144]. In this regime, shorter rollout lengths serve as a direct proxy for higher model confidence and sharpened perceptual focus.
 
 ![](images/3635cefddb8557e071d5104fe7f68efc62eee7fb0ad1fca2eccb081d1c671391.webp)
 
@@ -507,7 +507,7 @@ Figure 3: **Trends of representative multimodal reasoning and perception metrics
 
 #### The "Missing Trace" Hypothesis.
 
-Given that RL scaling strictly depends on the initial policy’s behavioral coverage \[114, 24\], we hypothesize that the perceptual "unscaling" stems from a critical data deficiency. While human visual cognition relies on iterative, coarse-to-fine processes (e.g., "glance-and-focus" or "try-error-correct" mechanisms akin to o3 \[70\] or RePer \[117\]), these internal mental states are rarely explicitly verbalized in training corpora. Consequently, the RL optimization landscape lacks the "cognitive traces" necessary to spontaneously incentivize sequential perceptual reasoning.
+Given that RL scaling strictly depends on the initial policy’s behavioral coverage [114, 24], we hypothesize that the perceptual "unscaling" stems from a critical data deficiency. While human visual cognition relies on iterative, coarse-to-fine processes (e.g., "glance-and-focus" or "try-error-correct" mechanisms akin to o3 [70] or RePer [117]), these internal mental states are rarely explicitly verbalized in training corpora. Consequently, the RL optimization landscape lacks the "cognitive traces" necessary to spontaneously incentivize sequential perceptual reasoning.
 
 |  |
 |:---|
@@ -527,13 +527,13 @@ Table 7: A perception case of parallel coordinated reasoning: The model first ag
 
 #### Emergence via PaCoRe.
 
-To address this limitation, we employ PaCoRe \[33\], a test-time scaling strategy that effectively explicates these implicit visual processes. Conceptually, this approach mirrors the *proposal-then-refinement* philosophy of foundational computer vision architectures, such as the Region Proposal Networks (RPN) in Faster R-CNN \[79\]. In this framework, the model first samples multiple perceptual hypotheses (proposals); conditioning on these, the model then performs a multi-faceted synthesis to derive the final output. As illustrated in Table 7, this process spontaneously gives rise to complex, **human-like verification behaviors** during inference.
+To address this limitation, we employ PaCoRe [33], a test-time scaling strategy that effectively explicates these implicit visual processes. Conceptually, this approach mirrors the *proposal-then-refinement* philosophy of foundational computer vision architectures, such as the Region Proposal Networks (RPN) in Faster R-CNN [79]. In this framework, the model first samples multiple perceptual hypotheses (proposals); conditioning on these, the model then performs a multi-faceted synthesis to derive the final output. As illustrated in Table 7, this process spontaneously gives rise to complex, **human-like verification behaviors** during inference.
 
 Crucially, this paradigm exhibits two distinctive scaling properties: (1) A steady, deliberate **growth in response length**, indicating the model’s ability to effectively allocate additional compute for hypothesis verification. (2) **Significant performance gains** in PaCoRe mode over the vanilla SeRe mode, as shown in Table 3. These gains are evident across benchmarks demanding intensive reasoning, such as MathVision (+5.14%) and DynaMath (+5.09%), as well as those requiring **exhaustive perception** (especially depends on high recall rate), including visual counting (CountQA, +4.6%), OCR (OCRBench, +2.25%), and especially, spatial understanding (All-Angles-Bench, +7.50%, SpatialViz-Bench, +6.52%).
 
 #### Compress System 2 to System 1.
 
-PaCoRe, functioning as a primitive multi-agent framework, indeed enables perceptual scaling, where the proposer generates massive visual proposals in parallel, and the controller subsequently performs sequential cross-checking and self-verification. Looking forward, we aim to employ self-distillation to internalize these materialized, parallel coordinated reasoning traces. By injecting the logic of parallel deliberation directly into the model’s parameters, we seek to transform expensive “slow-thinking” \[38\] traces into high-fidelity, intrinsic intuition, ultimately fostering a more efficient and accurate perceptual foundation.
+PaCoRe, functioning as a primitive multi-agent framework, indeed enables perceptual scaling, where the proposer generates massive visual proposals in parallel, and the controller subsequently performs sequential cross-checking and self-verification. Looking forward, we aim to employ self-distillation to internalize these materialized, parallel coordinated reasoning traces. By injecting the logic of parallel deliberation directly into the model’s parameters, we seek to transform expensive “slow-thinking” [38] traces into high-fidelity, intrinsic intuition, ultimately fostering a more efficient and accurate perceptual foundation.
 
 # 6 Conclusion and Future Work
 
@@ -1003,7 +1003,7 @@ Reference {{ loop.index }}:\
 {% endfor %}\
 Now, based on the original problem and reference responses above, please provide your own comprehensive solution.
 
-As detailed in Table 8, we frame compact messages as “Reference Responses” to encourage the model to synthesize diverse perspectives. By populating the “Original Problem” slot with the latest observation while maintaining the interaction history in context, PaCoRe ensures seamless compatibility with existing reasoning ecosystems. Further implementation details regarding the synthesis process can be found in Hu et al. \[33\], Section C.
+As detailed in Table 8, we frame compact messages as “Reference Responses” to encourage the model to synthesize diverse perspectives. By populating the “Original Problem” slot with the latest observation while maintaining the interaction history in context, PaCoRe ensures seamless compatibility with existing reasoning ecosystems. Further implementation details regarding the synthesis process can be found in Hu et al. [33], Section C.
 
 # C Evaluation Details
 

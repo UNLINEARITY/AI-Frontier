@@ -5,7 +5,6 @@ source_url: https://microsoft.ai/news/our-first-streaming-transcription-model/
 source_sha256: fb9d248dc8d3ae87637a3546acf11d1f9f8a3bb00d25918311e52b965b1f0c63
 ocr_sha256: cc3de7a5f2ca8618096f9e1164fc4b539c48aa865b75ac29c928c941d54ba933
 ---
-
 # MAI-Voice-2.1-Flash Model Card
 
 Last updated: October 1st, 2026
@@ -42,7 +41,7 @@ Steps to Access Personal Voice (Voice Cloning) with MAI-Voice-2.1-Flash:
 
 ## Use cases
 
-## Key use cases
+### Key use cases
 
 - Call Center Agents: Support real-time agent workflows with natural, expressive voice output.
 - Virtual Assistants and Chatbots: Power conversational agents across apps and devices with natural voices.
@@ -54,60 +53,34 @@ Steps to Access Personal Voice (Voice Cloning) with MAI-Voice-2.1-Flash:
 
 ## Pricing
 
-\$15 per 1M characters
+$15 per 1M characters
 
 ## Technical specs
 
-## Input formats
+### Input formats
 
 Transcript text with an optional speaker prompt for Voice Cloning (with 5-60s of audio), plus optional emotion tags like 'joyful' or 'relieved' via SSML.
 
-```txt
-SSML examples
+### SSML examples
+
 Basic SSML Example (Harper):
+
+```xml
 <speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xmlns:mstts='http://www.w3.org/2001/mstts'
 xml:lang='en-US'>
 <voice name='en-US-Harper:MAI-Voice-2.1-Flash'>
 Hello world, this is awesome!
 </voice>
 </speak>
+```
 
 Basic SSML Example (Grant):
-<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xmlns:mstts='http://www.w3.org/2001/mstts'
-xml:lang='en-US'>
-<voice name='en-US-Grant:MAI-Voice-2.1-Flash'>
-Hello world, this is awesome!
-</voice>
-</speak>
 
 Multilingual SSML Example (Harper):
-<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xmlns:mstts='http://www.w3.org/2001/mstts'
-xml:lang='en-US'>
-<voice name='en-US-Harper:MAI-Voice-2.1-Flash'>How are you? </voice>
-<voice name='hu-HU-Harper:MAI-Voice-2.1-Flash'>Hogy vagy? </voice>
-<voice name='vi-VN-Harper:MAI-Voice-2.1-Flash'>Bạn khoẻ không? </voice>
-<voice name='es-MX-Harper:MAI-Voice-2.1-Flash'>¿Cómo estás? </voice>
-</speak>
 
 Multilingual SSML Example (Grant):
-<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xmlns:mstts='http://www.w3.org/2001/mstts'
-xml:lang='en-US'>
-<voice name='en-US-Grant:MAI-Voice-2.1-Flash'>I am fine, thank you</voice>
-<voice name='hu-HU-Grant:MAI-Voice-2.1-Flash'>Jól vagyok, köszönöm.</voice>
-<voice name='vi-VN-Grant:MAI-Voice-2.1-Flash'>Tôi ổn, cảm ơn bạn.</voice>
-<voice name='es-MX-Grant:MAI-Voice-2.1-Flash'>Estoy bien gracias.</voice>
-</speak>
 
 Expressive Control with SSML `mstts:express-as`:
-<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xmlns:mstts='http://www.w3.org/2001/mstts'
-xml:lang='en-US'>
-<voice name='en-US-Grant:MAI-Voice-2.1-Flash'>
-<mstts:express-as style="excited">
-Hello world, this is awesome!
-</mstts:express-as>
-</voice>
-</speak>
-```
 
 ## Output
 

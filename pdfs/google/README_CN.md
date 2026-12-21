@@ -9,13 +9,17 @@
 | 类型 | 已收录报告 |
 | --- | ---: |
 | [技术报告](technical-reports/README_CN.md) | 52 |
-| [模型卡](model-cards/README_CN.md) | 41 |
-| [系统卡](system-cards/README_CN.md) | 4 |
+| [模型卡](model-cards/README_CN.md) | 42 |
+| [系统卡](system-cards/README_CN.md) | 5 |
 
 ## 全部报告
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-18 | [Gemini Helium Safety & Security Report](https://deepmind.google/models/model-cards/gemini-helium/) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-helium/) |
+| 2026-12-18 | [Gemini Helium Model Card](https://deepmind.google/models/model-cards/gemini-helium/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-helium/) |
+| 2026-12-16 | Advancing frontier cyber defense with Gemini Titanium（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) |
+| 2026-12-15 | Gemini Decision 2: A frontier decision model（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) |
 | 2026-12-08 | [Nano Banana 3 Model Card](https://deepmind.google/models/model-cards/nano-banana-3/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/nano-banana-3/) |
 | 2026-12-02 | [Gemini 4 Audio (Live, Live Translate) Model Card](https://deepmind.google/models/model-cards/gemini-4-audio/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-4-audio/) |
 | 2026-11-24 | [Gemini 4 Neon Safety & Security Report](https://deepmind.google/models/model-cards/gemini-4-neon/) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-4-neon/) |
@@ -23,6 +27,7 @@
 | 2026-11-18 | [Gemini 4 Neon Model Card](https://deepmind.google/models/model-cards/gemini-4-neon/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-4-neon/) |
 | 2026-11-12 | [Gemini 4 Hydrogen Safety & Security Report](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) |
 | 2026-11-12 | [Gemini 4 Hydrogen Model Card](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) |
+| 2026-11-11 | Gemini Decisions API: Fast, calibrated multimodal decisions (Gemini Decision 1)（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/) |
 | 2026-11-10 | [Gemini 4 Carbon Model Card](https://deepmind.google/models/model-cards/gemini-4-carbon/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-4-carbon/) |
 | 2026-11-05 | [Gemini Omni 1.2 Flash Model Card](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) |
 | 2026-11 | [Gemini 4 Carbon Safety & Security Report](https://deepmind.google/models/model-cards/gemini-4-carbon/) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-4-carbon/) |

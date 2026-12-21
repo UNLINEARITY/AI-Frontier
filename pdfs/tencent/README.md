@@ -16,7 +16,10 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-17 | Hy Image3.5 (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://hy.tencent.com/research/hy-image35) |
+| 2026-12-09 | Hy3D PolyGen 3.0 (3D topology model) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://cloud.tencent.com/act/pro/hy3d) |
 | 2026-12-08 | [Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations](https://arxiv.org/abs/2612.13810) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.13810) |
+| 2026-11-27 | Hy3D 3.6 (Pro / flash) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://cloud.tencent.com/act/pro/hy3d-3.6) |
 | 2026-11-20 | Hy4 System Card (Pending) | [System Card](../../reports/system-cards.md) | [Source](https://github.com/Tencent-Hunyuan/Hy4) |
 | 2026-11-20 | [Hy-MT3: More Accurate, Robust and Practical Multilingual Translation Models in the Wild](https://arxiv.org/abs/2611.27673) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.27673) |
 | 2026-11-09 | [HyInv Technical Report](https://arxiv.org/abs/2611.11997) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.11997) |

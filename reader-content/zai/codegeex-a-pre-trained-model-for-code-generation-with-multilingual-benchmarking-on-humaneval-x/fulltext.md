@@ -22,13 +22,13 @@ Large pre-trained code generation models, such as OpenAI Codex, can generate syn
 
 # 1 Introduction
 
-Given the description of a human intent, such as `‘‘write a factorial function’’`, can the machine automatically generate an executable program that addresses this need? This is the problem of *automatic program writing* that has been explored since the early days of computer science in the 1960s \[38, 32\]. From LISP-based pioneering deductive synthesis approaches \[38, 32\] to modern program synthesis systems \[31, 24\], to end-to-end code generation via deep neural networks \[20, 34, 33\], tremendous efforts have been made to enable machines to automatically write correct programs as part of the quest to artificial general intelligence.
+Given the description of a human intent, such as `‘‘write a factorial function’’`, can the machine automatically generate an executable program that addresses this need? This is the problem of *automatic program writing* that has been explored since the early days of computer science in the 1960s [38, 32]. From LISP-based pioneering deductive synthesis approaches [38, 32] to modern program synthesis systems [31, 24], to end-to-end code generation via deep neural networks [20, 34, 33], tremendous efforts have been made to enable machines to automatically write correct programs as part of the quest to artificial general intelligence.
 
-By treating programs as language sequences, neural sequential architectures, such as recurrent neural networks and transformer \[37\], can be naturally applied to code generation. In fact, transformer-based techniques \[34, 33\] have shown the potential of *automatic program writing* by starting to generate code that is both syntactically correct and consistent in 2020. This progress is significantly furthered when large language models (transformers with billions of parameters) meet the massive open-sourced code data.
+By treating programs as language sequences, neural sequential architectures, such as recurrent neural networks and transformer [37], can be naturally applied to code generation. In fact, transformer-based techniques [34, 33] have shown the potential of *automatic program writing* by starting to generate code that is both syntactically correct and consistent in 2020. This progress is significantly furthered when large language models (transformers with billions of parameters) meet the massive open-sourced code data.
 
-Notably, the OpenAI Codex \[7\] model (Python only) with 12 billion (12B) parameters pioneered and demonstrated the potential of large code generation models pre-trained on billions lines of public code. By using the generative pre-training (GPT) strategy, Codex can solve introductory-level programming problems in Python with a high probability. Research studies \[49\] also show that 88% of users of GitHub Copilot—a paid service powered by Codex—feel more productive when coding with it. Since then, large pre-trained code models have been extensively developed, including DeepMind AlphaCode \[18\], Salesforce CodeGen \[21\], Meta InCoder \[11\], and Google PaLM-Coder-540B \[8\].
+Notably, the OpenAI Codex [7] model (Python only) with 12 billion (12B) parameters pioneered and demonstrated the potential of large code generation models pre-trained on billions lines of public code. By using the generative pre-training (GPT) strategy, Codex can solve introductory-level programming problems in Python with a high probability. Research studies [49] also show that 88% of users of GitHub Copilot—a paid service powered by Codex—feel more productive when coding with it. Since then, large pre-trained code models have been extensively developed, including DeepMind AlphaCode [18], Salesforce CodeGen [21], Meta InCoder [11], and Google PaLM-Coder-540B [8].
 
-In this work, we present CodeGeeX, a multilingual code generation model with 13 billion parameters, pre-trained on a large code corpus of 23 programming languages. It was trained on more than 850 billion tokens on a cluster of 1,536 Ascend 910 AI Processors between April and June 2022, and was publicly released in Sep. 2022 (Cf. the GitHub repo). CodeGeeX has the following properties. First, different from Codex in \[7\], both CodeGeeX—the model itself—and how such scale of code models can be pre-trained are open-sourced, facilitating the understanding and advances in pre-trained code generation models. CodeGeeX also supports cross-platform inference on both Ascend and NVIDIA GPUs. Second, in addition to code generation and code completion as Codex and others, CodeGeeX supports the tasks of code explanation and code translation between language pairs (Cf. Figure 1 (a)). Third, it offers consistent performance advantages over well-known *multilingual* code generation models of the similar scale, including CodeGen-16B, GPT-NeoX-20B, InCode-6.7B, and GPT-J-6B (Cf. Figure 1 (b) and (c)).
+In this work, we present CodeGeeX, a multilingual code generation model with 13 billion parameters, pre-trained on a large code corpus of 23 programming languages. It was trained on more than 850 billion tokens on a cluster of 1,536 Ascend 910 AI Processors between April and June 2022, and was publicly released in Sep. 2022 (Cf. the GitHub repo). CodeGeeX has the following properties. First, different from Codex in [7], both CodeGeeX—the model itself—and how such scale of code models can be pre-trained are open-sourced, facilitating the understanding and advances in pre-trained code generation models. CodeGeeX also supports cross-platform inference on both Ascend and NVIDIA GPUs. Second, in addition to code generation and code completion as Codex and others, CodeGeeX supports the tasks of code explanation and code translation between language pairs (Cf. Figure 1 (a)). Third, it offers consistent performance advantages over well-known *multilingual* code generation models of the similar scale, including CodeGen-16B, GPT-NeoX-20B, InCode-6.7B, and GPT-J-6B (Cf. Figure 1 (b) and (c)).
 
 ![](images/688f725409ad9f13e6f520c281a3922fbfcabbf74054d39cc58d9acd27689a9f.webp)
 
@@ -371,7 +371,7 @@ Figure 1: Summary of CodeGeeX. <span class="medium">(a): In supported IDEs, user
 
 We also build the free CodeGeeX extensions in several IDEs, currently including Visual Studio Code, JetBrains, and Tencent Cloud Studio (a Web IDE). It supports several different modes—code completion, function-level generation, code translation, code explanation, and customizable prompting—to help users’ programming tasks in real time. Since its release, there are tens of thousands of daily active users, each of which on average makes 250+ API calls per weekday. As of this writing, the CodeGeeX model generates 4.7 billion tokens per week. Our user survey suggests that 83.4% of users feel the CodeGeeX extensions improve their programming efficiency.
 
-Finally, we develop the HumanEval-X benchmark for evaluating multilingual code models as 1) HumanEval \[7\]—developed by OpenAI for evaluating Codex—and other benchmarks \[2, 14, 21\] only consist of programming problems in a single language and 2) existing multilingual datasets \[29, 19, 48\] use string similarity metrics like BLEU \[22\] for evaluation rather than really verify the functional correctness of generated code. Specifically, for each problem—defined only for Python—in HumanEval, we manually rewrite its prompt, canonical solution, and test cases in C++, Java, JavaScript, and Go. In total, HumanEval-X covers 820 hand-written problem-solution pairs (164 problems, each having solutions in 5 languages). Importantly, HumanEval-X support the evaluation of both code generation and code translation between different languages.
+Finally, we develop the HumanEval-X benchmark for evaluating multilingual code models as 1) HumanEval [7]—developed by OpenAI for evaluating Codex—and other benchmarks [2, 14, 21] only consist of programming problems in a single language and 2) existing multilingual datasets [29, 19, 48] use string similarity metrics like BLEU [22] for evaluation rather than really verify the functional correctness of generated code. Specifically, for each problem—defined only for Python—in HumanEval, we manually rewrite its prompt, canonical solution, and test cases in C++, Java, JavaScript, and Go. In total, HumanEval-X covers 820 hand-written problem-solution pairs (164 problems, each having solutions in 5 languages). Importantly, HumanEval-X support the evaluation of both code generation and code translation between different languages.
 
 The contributions of this work can be summarized as follows:
 
@@ -385,11 +385,11 @@ The contributions of this work can be summarized as follows:
 
 CodeGeeX is a multilingual code generation model with 13 billion (13B) parameters, pre-trained on a large code corpus of 23 programming languages. As of June 22, 2022, CodeGeeX has been trained on more than 850 billion tokens on a cluster of 1,536 Ascend 910 AI Processors for over two months.
 
-We introduce the CodeGeeX model and its design choices. The consensus reality is that it is computationally unaffordable to test different architectural designs for large pre-trained models \[6, 8, 47, 45\], though they define the inductive bias of models.
+We introduce the CodeGeeX model and its design choices. The consensus reality is that it is computationally unaffordable to test different architectural designs for large pre-trained models [6, 8, 47, 45], though they define the inductive bias of models.
 
 ## 2.1 CodeGeeX’s Architecture
 
-**The Transformer Backbone.** Similar to recent pre-trained models, such as GPT-3 \[6\], PaLM \[8\], and Codex \[7\], CodeGeeX follows the generative pre-training (GPT) architecture \[26\] with the decoder-only style for autoregressive (programming) language modeling. The core architecture of CodeGeeX is a 39-layer transformer decoder. In each transformer layer (in Figure 2), we apply a multi-head self-attention mechanism \[37\] followed by MLP layers, together with layer normalization \[3\] and residual connection \[13\]. We use an approximation of GELU (Gaussian Linear Units) operation \[15\], namely FastGELU, which is more efficient under the Ascend 910 AI Processor: $$\begin{equation}
+**The Transformer Backbone.** Similar to recent pre-trained models, such as GPT-3 [6], PaLM [8], and Codex [7], CodeGeeX follows the generative pre-training (GPT) architecture [26] with the decoder-only style for autoregressive (programming) language modeling. The core architecture of CodeGeeX is a 39-layer transformer decoder. In each transformer layer (in Figure 2), we apply a multi-head self-attention mechanism [37] followed by MLP layers, together with layer normalization [3] and residual connection [13]. We use an approximation of GELU (Gaussian Linear Units) operation [15], namely FastGELU, which is more efficient under the Ascend 910 AI Processor: $$\begin{equation}
 \text{FastGELU}(X_i)=\frac{X_i}{1+\exp(-1.702*|X_i|)*\exp(0.851*(X_i-|X_i|))}
 \end{equation}$$
 
@@ -397,11 +397,11 @@ We introduce the CodeGeeX model and its design choices. The consensus reality is
 
 Figure 2: CodeGeeX’s model architecture. <span class="medium">CodeGeeX is a code generation model with 13B parameters, consisting of 39-layer left-to-right transformer decoders and a top query layer. It takes text/code tokens as input and outputs the probability of the next token autoregressively.</span>
 
-**Generative Pre-Training Objective.** By adopting the GPT paradigm \[27, 7\], we train the model on a large amount of unlabeled code data. The principle is to iteratively take code tokens as input, predict the next token, and compare it with the ground truth. Specifically, for any input sequence $\{x_1, x_2, ..., x_n\}$ of length $n$, the output of CodeGeeX is a probability distribution of the next token $\mathbb{P}(x_{n+1}|x_1, x_2, ..., x_{n}, \Theta)=p_{n+1}\in[0,1]^{1\times v}$, where $\Theta$ represents all parameters of the model and $v$ is the vocabulary size. By comparing it with the real distribution, *i.e.*, a one-hot vector $y_{n+1}\in\{0,1\}^{1\times v}$ of the ground-truth token, we can optimize the cumulative cross-entropy loss: $$\begin{equation}
+**Generative Pre-Training Objective.** By adopting the GPT paradigm [27, 7], we train the model on a large amount of unlabeled code data. The principle is to iteratively take code tokens as input, predict the next token, and compare it with the ground truth. Specifically, for any input sequence $\{x_1, x_2, ..., x_n\}$ of length $n$, the output of CodeGeeX is a probability distribution of the next token $\mathbb{P}(x_{n+1}|x_1, x_2, ..., x_{n}, \Theta)=p_{n+1}\in[0,1]^{1\times v}$, where $\Theta$ represents all parameters of the model and $v$ is the vocabulary size. By comparing it with the real distribution, *i.e.*, a one-hot vector $y_{n+1}\in\{0,1\}^{1\times v}$ of the ground-truth token, we can optimize the cumulative cross-entropy loss: $$\begin{equation}
 \mathcal{L}=-\sum_{n=1}^{N-1} y_{n+1}\log \mathbb{P}(x_{n+1}|x_1, x_2, ..., x_{n}, \Theta)
 \end{equation}$$
 
-**The Top Query Layer and Decoding.** The original GPT model uses a pooler function to obtain the final output. We use an extra query layer \[46\] on top of all other transformer layers to obtain the final embedding through attention. As shown in Figure 2, the input of the top query layer replaces the query input $X_{in}$ by the query embedding of position $n+1$. The final output is multiplied by the transpose of word embedding matrix to get the output probability. For decoding strategies, CodeGeeX supports greedy, temperature sampling, top-k sampling, top-p sampling, and beam search. Finally, detokenization will turn the selected token ID into an actual word.
+**The Top Query Layer and Decoding.** The original GPT model uses a pooler function to obtain the final output. We use an extra query layer [46] on top of all other transformer layers to obtain the final embedding through attention. As shown in Figure 2, the input of the top query layer replaces the query input $X_{in}$ by the query embedding of position $n+1$. The final output is multiplied by the transpose of word embedding matrix to get the output probability. For decoding strategies, CodeGeeX supports greedy, temperature sampling, top-k sampling, top-p sampling, and beam search. Finally, detokenization will turn the selected token ID into an actual word.
 
 ![](images/b6c3fbec27879da373c9fbfa69c4f92745eedbbb6eee760f14c01ade50fb614b.webp)
 
@@ -409,11 +409,11 @@ Figure 3: Language distribution and tags of CodeGeeX’s data.
 
 ## 2.2 Pre-Training Setup
 
-**Code Corpus.** The training corpus contains two parts. The first part is from open source code datasets, the Pile \[12\] and CodeParrot[^3]. The Pile contains a subset of public repositories with more than 100 stars on GitHub, from which we select files of 23 popular programming languages including C++, Python, Java, JavaScript, C, Go, and so on. We identify the programming language of each file based on its suffix and the major language of the repository it belongs to. CodeParrot is another public Python dataset from BigQuery. The second part is supplementary data of Python, Java, and C++ directly scraped from GitHub public repositories that do not appear in the first part. We choose repositories that have at least one star and a total size within 10MB, then we filter out files that: 1) have more than 100 characters per line on average, 2) are automatically generated, 3) have a ratio of alphabet less than 40%, 4) are bigger than 100KB or smaller than 1KB. We format Python code according to the PEP8 standards.
+**Code Corpus.** The training corpus contains two parts. The first part is from open source code datasets, the Pile [12] and CodeParrot[^3]. The Pile contains a subset of public repositories with more than 100 stars on GitHub, from which we select files of 23 popular programming languages including C++, Python, Java, JavaScript, C, Go, and so on. We identify the programming language of each file based on its suffix and the major language of the repository it belongs to. CodeParrot is another public Python dataset from BigQuery. The second part is supplementary data of Python, Java, and C++ directly scraped from GitHub public repositories that do not appear in the first part. We choose repositories that have at least one star and a total size within 10MB, then we filter out files that: 1) have more than 100 characters per line on average, 2) are automatically generated, 3) have a ratio of alphabet less than 40%, 4) are bigger than 100KB or smaller than 1KB. We format Python code according to the PEP8 standards.
 
 Figure 3 shows the composition of the 158B-token training data, containing 23 programming languages. We divide the training data into segments of equal length. To help the model distinguish between multiple languages, we add a language-specific tag before each segment in the form of `[Comment sign]language: [LANG]`, *e.g.*, `# language: Python`.
 
-**Tokenization.** The first step is to convert code snippets into numerical vectors. Considering that 1) there is a large number of natural language comments in code data, 2) the naming of variables, functions, and classes are often meaningful words, we treat code data the same as text data and apply the GPT-2 tokenizer \[27\]. It is a BPE (Byte Pair Encoding) \[30\] tokenizer that deals with the open-vocabulary problem using a fixed-size vocabulary with variable-length characters. The initial vocabulary size is 50,000, we encode multiple whitespaces as extra tokens following \[7\] to increase the encoding efficiency. Specifically, `L` whitespaces are represented by `<|extratoken_X|>`, where `X`=8+`L`. Since the vocabulary contains tokens from various natural languages, it allows CodeGeeX to process tokens in languages other than English, like Chinese, French, Russia, Japanese and more. The final vocabulary size is $v=52,224$. After tokenization, any code snippet or text description can be transformed into a vector of integers. More details can be found in Appendix A.2.
+**Tokenization.** The first step is to convert code snippets into numerical vectors. Considering that 1) there is a large number of natural language comments in code data, 2) the naming of variables, functions, and classes are often meaningful words, we treat code data the same as text data and apply the GPT-2 tokenizer [27]. It is a BPE (Byte Pair Encoding) [30] tokenizer that deals with the open-vocabulary problem using a fixed-size vocabulary with variable-length characters. The initial vocabulary size is 50,000, we encode multiple whitespaces as extra tokens following [7] to increase the encoding efficiency. Specifically, `L` whitespaces are represented by `<|extratoken_X|>`, where `X`=8+`L`. Since the vocabulary contains tokens from various natural languages, it allows CodeGeeX to process tokens in languages other than English, like Chinese, French, Russia, Japanese and more. The final vocabulary size is $v=52,224$. After tokenization, any code snippet or text description can be transformed into a vector of integers. More details can be found in Appendix A.2.
 
 **The Input Word and Positional Embeddings.** Given the tokens, the next step is to associate each token with a word embedding. By looking up the token ID in a word embedding matrix $W_{word}\in\mathbb{R}^{v\times h}$, where $h=5120$ is the hidden size, a learnable embedding $x_{word}\in\mathbb{R}^h$ is obtained for each token. To capture positional information, we also adopt learnable positional embedding that maps the current position ID to a learnable embedding $x_{pos}\in\mathbb{R}^h$, from $W_{pos}\in\mathbb{R}^{n_{max}\times h}$, where $n_{max}=2048$ is the maximum sequence length. Then, two embeddings are added to obtain the input embeddings $x_{in}=x_{word}+x_{pos}$ for the model. Finally, the entire sequence can be turned into input embeddings $X_{in}\in\mathbb{R}^{n\times h}$, where $n$ is the input sequence length.
 
@@ -457,9 +457,9 @@ Figure 3 shows the composition of the 158B-token training data, containing 23 p
 
 Table 2: Training configuration of CodeGeeX.
 
-To increase training efficiency, we adopt an 8-way model parallel training together with 192-way data parallel training, with ZeRO-2 \[28\] optimizer enabled to further reduce the memory consumption of optimizer states. Finally, the micro-batch size is 16 per node and the global batch size reaches 3,072.
+To increase training efficiency, we adopt an 8-way model parallel training together with 192-way data parallel training, with ZeRO-2 [28] optimizer enabled to further reduce the memory consumption of optimizer states. Finally, the micro-batch size is 16 per node and the global batch size reaches 3,072.
 
-Specifically, we use Adam optimizer \[16\] to optimize the loss in  2. The model weights are under FP16 format, except that we use FP32 for layer-norm and softmax for higher precision and stability. The model takes about 27GB of GPU memory. We start from an initial learning rate 1e-4, and apply a cosine learning rate decay by: $$\begin{equation}
+Specifically, we use Adam optimizer [16] to optimize the loss in  2. The model weights are under FP16 format, except that we use FP32 for layer-norm and softmax for higher precision and stability. The model takes about 27GB of GPU memory. We start from an initial learning rate 1e-4, and apply a cosine learning rate decay by: $$\begin{equation}
 lr_{current} = lr_{min} + 0.5 * (lr_{max} - lr_{min}) * (1 + \cos(\frac{n_{current}}{n_{decay}}\pi))
 \end{equation}$$ During the two-month training, the training loss of CodeGeeX continues to decrease as the training goes on. We evaluate the checkpoints on HumanEval-X code generation task and observe that the performance is continuously increasing. See details in Figures  14 and 14 in Appendix A.3.
 
@@ -518,7 +518,7 @@ Table 4: GPU memory and inference time of CodeGeeX w/ and w/o quantization on di
 
 Figure 4: CodeGeeX vs. its quantized version on code generation of HumanEval-X.
 
-**Acceleration.** After quantization, we further implement a faster version of CodeGeeX using the NVIDIA FasterTransformer (FastTrans). It supports highly-optimized operations by using layer fusion, GEMM autotuning, and hardware-accelerated functions. For INT8 quantized version, we also implement a custom kernel that accelerates the mixed precision matrix multiplication between INT8 weights and FP16 activation vectors. According to Table 4, the INT8 quantization plus FastTrans implementation achieves the fastest inference speed and the lowest GPU memory consumption on a single GPU. The inference time per token is within 13ms (1.61 seconds / 128 tokens). We also compare the inference speed with implementations in LLM.int() \[9\] and Oneflow \[44\].
+**Acceleration.** After quantization, we further implement a faster version of CodeGeeX using the NVIDIA FasterTransformer (FastTrans). It supports highly-optimized operations by using layer fusion, GEMM autotuning, and hardware-accelerated functions. For INT8 quantized version, we also implement a custom kernel that accelerates the mixed precision matrix multiplication between INT8 weights and FP16 activation vectors. According to Table 4, the INT8 quantization plus FastTrans implementation achieves the fastest inference speed and the lowest GPU memory consumption on a single GPU. The inference time per token is within 13ms (1.61 seconds / 128 tokens). We also compare the inference speed with implementations in LLM.int() [9] and Oneflow [44].
 
 # 3 The HumanEval-X Benchmark
 
@@ -526,7 +526,7 @@ We develop the HumanEval-X benchmark[^4] for evaluating multilingual code models
 
 ## 3.1 HumanEval-X: A Multilingual Benchmark
 
-HumanEval \[7\] has been developed to evaluate Codex by OpenAI. However, similar to MBPP \[2\] and APPS \[14\], it only consists of handcrafted programming problems in Python, thus cannot be directly applied to systematically evaluate the performance of multilingual code generation.
+HumanEval [7] has been developed to evaluate Codex by OpenAI. However, similar to MBPP [2] and APPS [14], it only consists of handcrafted programming problems in Python, thus cannot be directly applied to systematically evaluate the performance of multilingual code generation.
 
 To this end, we propose to develop a multilingual variant of HumanEval, referred to as HumanEval-X. This is not trivial. For each problem, defined only for Python, in HumanEval, we manually rewrite its prompt, canonical solution, and test cases in the other four languages—C++, Java, JavaScript, and Go. Altogether, we have 820 problem-solution pairs in total in HumanEval-X, each comprising the following parts:
 
@@ -556,7 +556,7 @@ In HumanEval-X, we evaluate two tasks: code generation and code translation.
 
 **Code Translation.** The task of code translation takes the implementation of a problem in the source language and generates its counterpart implementation in the target language. Precisely, its input includes the function declaration and a canonical solution in the source language (e.g., Python). The model should translate the solution to the target language. Adding declaration in the target language restricts function names and variable types, making the evaluation easier, especially under the zero-shot setting. To prevent the models from directly solving the problem rather than translating, we do not include the docstrings. HumanEval-X supports the translation between all pairs of 5 languages, that is, in total 20 source-target language pairs.
 
-**Metric.** For both tasks, we use test cases to evaluate the exact functional correctness of the generated code, measuring the performance with pass@$k$ \[17\], making it real-world useful and also completely different from the string similarity metrics like BLEU \[22\], and CodeBLEU \[29, 19, 48\]. Specifically, we use the unbiased method to estimate pass@$k$ \[7\]: $$\begin{equation}
+**Metric.** For both tasks, we use test cases to evaluate the exact functional correctness of the generated code, measuring the performance with pass@$k$ [17], making it real-world useful and also completely different from the string similarity metrics like BLEU [22], and CodeBLEU [29, 19, 48]. Specifically, we use the unbiased method to estimate pass@$k$ [7]: $$\begin{equation}
 
 \text{pass}@k:= \mathbb{E}[1-\frac{\tbinom{n-c}{k}}{\tbinom{n}{k}}], n=200, k\in\{1,10,100\}
 \end{equation}$$ where $n$ is the total number of generation ($n$=200 in this work), $k$ is the sampling budget (typically $k\in\{$1, 10, 100$\}$) and $c$ is the number of samples that pass all test cases. We average over the problem set to get the expectation. $1-\frac{\tbinom{n-c}{k}}{\tbinom{n}{k}}$ is the estimated pass$@k$ for a single problem, and $\mathbb{E}$ is the expectation of pass$@k$ over all problems. In practice, we average single-problem pass$@k$ among all test-set problems to get the expectation.
@@ -573,7 +573,7 @@ We evaluate CodeGeeX for the code generation and translation tasks on the multil
 
 ## 4.1 Evaluation Settings
 
-**Baselines.** We compare CodeGeeX with five competitive open-source baselines: GPT-J-6B \[39\], GPT-NeoX-20B \[4\], InCoder-6.7B \[11\], and CodeGen-Multi-6B/16B \[21\]. These models are all trained on multilingual code data, but is previously only evaluated in HumanEval (Python). And they are closer to the scale of CodeGeeX or even larger, while smaller models in the literature are ignored. For all baselines, we use the versions available on HuggingFace \[42\]. We follow the experimental settings of HumanEval-X in Section 3.2. Further details can be found in Appendix A.3.
+**Baselines.** We compare CodeGeeX with five competitive open-source baselines: GPT-J-6B [39], GPT-NeoX-20B [4], InCoder-6.7B [11], and CodeGen-Multi-6B/16B [21]. These models are all trained on multilingual code data, but is previously only evaluated in HumanEval (Python). And they are closer to the scale of CodeGeeX or even larger, while smaller models in the literature are ignored. For all baselines, we use the versions available on HuggingFace [42]. We follow the experimental settings of HumanEval-X in Section 3.2. Further details can be found in Appendix A.3.
 
 **Environment.** Experiments are conducted by using the NVIDIA A100-SXM-40GB GPUs with Linux system. We design a distributed framework for generation based on ZeroMQ to balance GPU loads. All generated codes are tested in language-specific environments with necessary packages installed.
 
@@ -873,7 +873,7 @@ Figure 6: Results of **code generation** task in HumanEval-X. <span>Left</span>:
 
 Table 6: Results of **code translation** task in HumanEval-X.
 
-**Cross-Lingual Code Translation.** Table 6 illustrates the results on code translation. For CodeGeeX, we evaluate both the original version CodeGeeX-13B and the fine-tuned CodeGeeX-13B-FT. CodeGeeX-13B-FT is first fine-tuned using the training set of code translation task in XLCoST \[48\], and then continuously fine-tuned by a small amount of Go data (since Go is missing in XLCoST). Among all translation pairs, CodeGeeX-13B-FT performs the best on pass@100 in 11 out of the 20, while CodeGen-Multi-16B is the best on 7 of them. We also observe a clear preference of languages by different models. CodeGeeX performs the best when translating other languages to Python and C++, while CodeGen-Multi-16B performs better when translating to JavaScript and Go.
+**Cross-Lingual Code Translation.** Table 6 illustrates the results on code translation. For CodeGeeX, we evaluate both the original version CodeGeeX-13B and the fine-tuned CodeGeeX-13B-FT. CodeGeeX-13B-FT is first fine-tuned using the training set of code translation task in XLCoST [48], and then continuously fine-tuned by a small amount of Go data (since Go is missing in XLCoST). Among all translation pairs, CodeGeeX-13B-FT performs the best on pass@100 in 11 out of the 20, while CodeGen-Multi-16B is the best on 7 of them. We also observe a clear preference of languages by different models. CodeGeeX performs the best when translating other languages to Python and C++, while CodeGen-Multi-16B performs better when translating to JavaScript and Go.
 
 **Test Result Analysis.** We group the samples’ test results into five categories: passing, wrong answer, runtime error, syntax/semantic error and unfinished generation, and calculate the proportion of results for each model. Runtime error includes out-of-bound index, wrong string format, etc; syntax/semantic error indicates errors detected by syntax or semantic check, like compilation error in compiled languages and syntax, undefined or type error in interpreted languages; unfinished generation means failing to complete one function within maximum length.
 
@@ -893,7 +893,7 @@ Figure 8: In HumanEval-X, each problem’s pass rate varies when generating in d
 
 We perform studies to understand whether and how multilingual pre-training can benefit problem-solving of CodeGeeX.
 
-**Exploration vs. Exploitation under Fixed Budgets.** Given a fixed budget $k$, pass@k evaluates the ability of models generating at least 1 correct solution under $k$ generations. Previous works \[7, 18\] have already discovered that there’s a trade-off between exploration and exploitation: When the budget is small, it is better to use a low temperature to ensure accuracy on easy problems. When the budget is large, instead, adjusting a higher temperature is vital, as it makes the model more likely to find at least one solution for difficult problems.
+**Exploration vs. Exploitation under Fixed Budgets.** Given a fixed budget $k$, pass@k evaluates the ability of models generating at least 1 correct solution under $k$ generations. Previous works [7, 18] have already discovered that there’s a trade-off between exploration and exploitation: When the budget is small, it is better to use a low temperature to ensure accuracy on easy problems. When the budget is large, instead, adjusting a higher temperature is vital, as it makes the model more likely to find at least one solution for difficult problems.
 
 **Pass Rate Distribution vs. Languages.** Unlike monolingual models, multilingual models can solve problems using various programming languages. In Figure 8, we observe that the pass rate distribution of problems against different languages are diverse. This inspires us to use budget allocation methods to help improve the diversity of the generated solutions.
 
@@ -993,7 +993,7 @@ First, we find that the model capacity is essential for multilingual programming
 
 Second, similar to others, CodeGeeX shows the reasoning potential as a model though its lack of strong generality. We demonstrate that CodeGeeX can solve problems in different languages. However, the pass rate distribution varies a lot among languages, *i.e.*, it is not able to solve the same problem using different languages on occasion. We assume that this could probably be related to some language-specific features (*e.g.*, some problems are easier to solve in Python), or it could be simply due to the appearance of a similar language-specific implementation in training data. Either case, there is a long way to go for the model to have a reliable reasoning ability.
 
-Third, the few-shot ability of CodeGeeX is worth exploration. Instead of using costly fine-tuning approaches, we may do priming using a few examples and make the model achieve comparable performance. Recent works like chain-of-thought (CoT) prompting \[41\] have shown impressive results using such an approach, inspiring us to examine CoT in code models.
+Third, the few-shot ability of CodeGeeX is worth exploration. Instead of using costly fine-tuning approaches, we may do priming using a few examples and make the model achieve comparable performance. Recent works like chain-of-thought (CoT) prompting [41] have shown impressive results using such an approach, inspiring us to examine CoT in code models.
 
 # Acknowledgement
 
@@ -1048,60 +1048,60 @@ The evaluation setting on HumanEval is the same as HumanEval-X. We show that amo
 
 | **Model** | **Size** | **Type** | **Available** | **pass@1** | **pass@10** | **pass@100** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| **CodeParrot** \[36\] | 1.5B | Multi | Yes | 4.00% | 8.70% | 17.90% |
-| **PolyCoder** \[43\] | 2.7B | Multi | Yes | 5.60% | 9.80% | 17.70% |
-| **GPT-J** \[39\] | 6B | Multi | Yes | 11.60% | 15.70% | 27.70% |
-| **CodeGen-Multi** \[21\] | 6.1B | Multi | Yes | 18.16% | 27.81% | 44.85% |
-| **InCoder** \[11\] | 6.7B | Multi | Yes | 15.20% | 27.80% | 47.00% |
-| **GPT-NeoX** \[4\] | 20B | Multi | Yes | 15.40% | 25.60% | 41.20% |
-| **LaMDA** \[35\] | 137B | Multi | No | 14.00%\* | \- | 47.30%\* |
-| **CodeGen-Multi** \[21\] | 16.1B | Multi | Yes | 19.22% | 34.64% | 55.17% |
-| **PaLM-Coder** \[8\] | 540B | Multi | No | **36.00%**\* | \- | **88.40%**\* |
-| **Codex** \[7\] | 12B | Mono | No | 28.81% | 46.81% | 72.31% |
-| **CodeGen-Mono** \[21\] | 16.1B | Mono | Yes | 29.28% | **49.86%** | 75.00% |
+| **CodeParrot** [36] | 1.5B | Multi | Yes | 4.00% | 8.70% | 17.90% |
+| **PolyCoder** [43] | 2.7B | Multi | Yes | 5.60% | 9.80% | 17.70% |
+| **GPT-J** [39] | 6B | Multi | Yes | 11.60% | 15.70% | 27.70% |
+| **CodeGen-Multi** [21] | 6.1B | Multi | Yes | 18.16% | 27.81% | 44.85% |
+| **InCoder** [11] | 6.7B | Multi | Yes | 15.20% | 27.80% | 47.00% |
+| **GPT-NeoX** [4] | 20B | Multi | Yes | 15.40% | 25.60% | 41.20% |
+| **LaMDA** [35] | 137B | Multi | No | 14.00%\* | \- | 47.30%\* |
+| **CodeGen-Multi** [21] | 16.1B | Multi | Yes | 19.22% | 34.64% | 55.17% |
+| **PaLM-Coder** [8] | 540B | Multi | No | **36.00%**\* | \- | **88.40%**\* |
+| **Codex** [7] | 12B | Mono | No | 28.81% | 46.81% | 72.31% |
+| **CodeGen-Mono** [21] | 16.1B | Mono | Yes | 29.28% | **49.86%** | 75.00% |
 | **CodeGeeX(ours)** | 13B | Multi | Yes | 22.89% | 39.57% | 60.92% |
 
-Table 10: The results of CodeGeeX on HumanEval benchmark. The metric is pass@$k$ introduced in \[7\] (\* use the biased pass@$k$ from \[8\]). Nucleus sampling is used with top-p=0.95 and sampling temperature being 0.2/0.6/0.8 for @1/@10/@100 respectively.
+Table 10: The results of CodeGeeX on HumanEval benchmark. The metric is pass@$k$ introduced in [7] (\* use the biased pass@$k$ from [8]). Nucleus sampling is used with top-p=0.95 and sampling temperature being 0.2/0.6/0.8 for @1/@10/@100 respectively.
 
 ### A.4.2 Evaluation on MBPP
 
-MBPP dataset is proposed by \[2\], containing 974 problems in Python. Due to specific input-output format, MBPP need to be evaluated under a few-shot setting. We follow the splitting in the original paper and use problems 11-510 for testing. Under 1-shot setting, we use problem 2 in prompts. Under 3-shot setting, we use problem 2,3,4 in prompts. The metric is pass@$k$, $k\in\{1, 10, 80\}$. For pass@1, the temperature is 0.2 and top-p is 0.95; for pass@10 and pass@ 80, the temperature is 0.8 and top-p is 0.95. For baselines, we consider LaMDA-137B, PaLM-540B, Code-davinci-002 (online API version of OpenAI Codex), PaLMCoder-540B and InCoder-6.7B.
+MBPP dataset is proposed by [2], containing 974 problems in Python. Due to specific input-output format, MBPP need to be evaluated under a few-shot setting. We follow the splitting in the original paper and use problems 11-510 for testing. Under 1-shot setting, we use problem 2 in prompts. Under 3-shot setting, we use problem 2,3,4 in prompts. The metric is pass@$k$, $k\in\{1, 10, 80\}$. For pass@1, the temperature is 0.2 and top-p is 0.95; for pass@10 and pass@ 80, the temperature is 0.8 and top-p is 0.95. For baselines, we consider LaMDA-137B, PaLM-540B, Code-davinci-002 (online API version of OpenAI Codex), PaLMCoder-540B and InCoder-6.7B.
 
-The results indicate that the model capacity is essential for multilingual code generation model. With significantly more parameters, PaLM and Codex outperform CodeGeeX with a large margin. Meanwhile, we find that more shot in the prompts harm the performance of CodeGeeX, the same phenomenon have also been discovered in InCoder \[11\]. We assume that it is because smaller models do not have enough reasoning ability to benefit from the few-shot setting.
+The results indicate that the model capacity is essential for multilingual code generation model. With significantly more parameters, PaLM and Codex outperform CodeGeeX with a large margin. Meanwhile, we find that more shot in the prompts harm the performance of CodeGeeX, the same phenomenon have also been discovered in InCoder [11]. We assume that it is because smaller models do not have enough reasoning ability to benefit from the few-shot setting.
 
 | **Method** | **Model**                  | **Pass@1** | **Pass@10** | **Pass@80** |     |
 |:----------:|:---------------------------|:----------:|:-----------:|:-----------:|:---:|
-|   3-shot   | **LaMDA-137B** \[2\]       |   14.80    |     \-      |    62.40    |     |
-|            | **PaLM-540B** \[8\]        |   36.80    |     \-      |    75.00    |     |
-|            | **Code-davinci-002** \[7\] | **50.40**  |     \-      |  **84.40**  |     |
-|            | **PaLMCoder-540B** \[8\]   |   47.00    |     \-      |    80.80    |     |
+|   3-shot   | **LaMDA-137B** [2]       |   14.80    |     \-      |    62.40    |     |
+|            | **PaLM-540B** [8]        |   36.80    |     \-      |    75.00    |     |
+|            | **Code-davinci-002** [7] | **50.40**  |     \-      |  **84.40**  |     |
+|            | **PaLMCoder-540B** [8]   |   47.00    |     \-      |    80.80    |     |
 |            | **CodeGeeX-13B (ours)**    |   22.44    |    43.24    |    63.52    |     |
-|   1-shot   | **InCoder-6.7B** \[11\]    |   19.40    |     \-      |     \-      |     |
+|   1-shot   | **InCoder-6.7B** [11]    |   19.40    |     \-      |     \-      |     |
 |            | **CodeGeeX-13B (ours)**    |   24.37    |    47.95    |    68.50    |     |
 
-Table 11: The results of CodeGeeX on MBPP dataset \[2\].
+Table 11: The results of CodeGeeX on MBPP dataset [2].
 
 ### A.4.3 Evaluation on CodeXGLUE
 
-CodeXGLUE is a benchmark proposed by \[19\], containing multiple datasets to support evaluation on multiple tasks, using similarity-based metrics like CodeBLEU, BLEU and accuracy for generation tasks. We test the performance of CodeGeeX on the **code summarization** task of CodeXGLUE. We first fine-tune the parameters of CodeGeeX on the given training set, mixing the training data in all languages to get one fine-tuned model. Then, we test the performance of the fine-tuned model on each language, using BLEU score for evaluation because the models generate natural language in summarization tasks.
+CodeXGLUE is a benchmark proposed by [19], containing multiple datasets to support evaluation on multiple tasks, using similarity-based metrics like CodeBLEU, BLEU and accuracy for generation tasks. We test the performance of CodeGeeX on the **code summarization** task of CodeXGLUE. We first fine-tune the parameters of CodeGeeX on the given training set, mixing the training data in all languages to get one fine-tuned model. Then, we test the performance of the fine-tuned model on each language, using BLEU score for evaluation because the models generate natural language in summarization tasks.
 
-For all languages, we set temperature to 0.2 and top-p to 0.95, and generate one summarization for each sample in the test set. We report the results in  12. CodeGeeX obtains an average BLEU score of 20.63, besting all baseline models. It is worth noting that CodeGeeX is not pre-trained on Ruby, and after removing the results on Ruby for all models, CodeGeeX outperforms the best baseline model (DistillCodeT5 from \[40\]) by 1.88 in the average BLEU score.
+For all languages, we set temperature to 0.2 and top-p to 0.95, and generate one summarization for each sample in the test set. We report the results in  12. CodeGeeX obtains an average BLEU score of 20.63, besting all baseline models. It is worth noting that CodeGeeX is not pre-trained on Ruby, and after removing the results on Ruby for all models, CodeGeeX outperforms the best baseline model (DistillCodeT5 from [40]) by 1.88 in the average BLEU score.
 
 | **Model** | **All** | **Ruby** | **JavaScript** | **Go** | **Python** | **Java** | **PHP** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| **CodeBERT** \[10\] | 17.83 | 12.16 | 14.90 | 18.07 | 19.06 | 17.65 | 25.16 |
-| **PLBART** \[1\] | 18.32 | 14.11 | 15.56 | 18.91 | 19.30 | 18.45 | 23.58 |
-| **ProphetNet-X** \[25\] | 18.54 | 14.37 | **16.60** | 18.43 | 17.87 | 19.39 | 24.57 |
-| **CoTexT** \[23\] | 18.55 | 14.02 | 14.96 | 18.86 | 19.73 | 19.06 | 24.68 |
-| **PolyglotCodeBERT** \[10\] | 19.06 | 14.75 | 15.80 | 18.77 | 18.71 | 20.11 | 26.23 |
-| **DistillCodeT5** \[40\] | 20.01 | **15.75** | 16.42 | 20.21 | 20.59 | **20.51** | 26.58 |
+| **CodeBERT** [10] | 17.83 | 12.16 | 14.90 | 18.07 | 19.06 | 17.65 | 25.16 |
+| **PLBART** [1] | 18.32 | 14.11 | 15.56 | 18.91 | 19.30 | 18.45 | 23.58 |
+| **ProphetNet-X** [25] | 18.54 | 14.37 | **16.60** | 18.43 | 17.87 | 19.39 | 24.57 |
+| **CoTexT** [23] | 18.55 | 14.02 | 14.96 | 18.86 | 19.73 | 19.06 | 24.68 |
+| **PolyglotCodeBERT** [10] | 19.06 | 14.75 | 15.80 | 18.77 | 18.71 | 20.11 | 26.23 |
+| **DistillCodeT5** [40] | 20.01 | **15.75** | 16.42 | 20.21 | 20.59 | **20.51** | 26.58 |
 | **CodeGeeX(ours)** | **20.63** | 10.05\* | 16.01 | **24.62** | **22.50** | 19.60 | **31.00** |
 
-Table 12: The results of CodeGeeX on **code summarization** in CodeXGLUE benchmark \[19\]. Six languages are considered, Ruby, JavaScript, Go, Python, Java, PHP. The metric is the BLEU score. \* We don’t have Ruby in the pretraining corpus.
+Table 12: The results of CodeGeeX on **code summarization** in CodeXGLUE benchmark [19]. Six languages are considered, Ruby, JavaScript, Go, Python, Java, PHP. The metric is the BLEU score. \* We don’t have Ruby in the pretraining corpus.
 
 ### A.4.4 Evaluation on XLCoST
 
-XLCoST is a benchmark proposed by \[48\], containing parallel multilingual code data, with code snippets aligned among different languages. For generation tasks, XLCoST uses CodeBLEU, BLEU for evaluation. We choose the **code translation** task of XLCoST for CodeGeeX evaluation. We first fine-tune the parameters of CodeGeeX on the given training set, combining the training data in all 42 languages pairs to obtain one fine-tuned model. Then, we test the performance of the fine-tuned model on each language pair with CodeBLEU score.
+XLCoST is a benchmark proposed by [48], containing parallel multilingual code data, with code snippets aligned among different languages. For generation tasks, XLCoST uses CodeBLEU, BLEU for evaluation. We choose the **code translation** task of XLCoST for CodeGeeX evaluation. We first fine-tune the parameters of CodeGeeX on the given training set, combining the training data in all 42 languages pairs to obtain one fine-tuned model. Then, we test the performance of the fine-tuned model on each language pair with CodeBLEU score.
 
 For all language pairs, we set temperature to 0.2 and top-p to 0.95, and generate one translation for each sample in the test set. We report the results in  13. CodeGeeX performs better than all baseline models on all language pairs except for: PHP to Python on program level, C++ to Python on snippet level, and PHP to Python on snippet level. On average, CodeGeeX outperforms the baseline by 4.10 on program level and by 1.99 on snippet level.
 
@@ -1138,7 +1138,7 @@ For all language pairs, we set temperature to 0.2 and top-p to 0.95, and generat
 |  | CodeT5 | 90.26 | 81.81 | 63.81 | 83.05 | 79.73 | 66.32 | – | 88.17 | 76.12 | 56.32 | 80.20 | 76.50 | 64.28 | – |
 |  | **CodeGeeX** | **91.30** | **85.58** | **71.52** | **87.52** | **84.91** | **68.52** | – | **88.21** | **82.46** | **69.78** | **85.56** | **81.21** | **68.80** | – |
 
-Table 13: The results of CodeGeeX on **code translation** in XLCoST benchmark. Six languages are considered, C++, Java, Python, C#, JavaScript, PHP, C. The metric is CodeBLEU \[29\]. The results of baselines are adopted from the original paper \[48\].
+Table 13: The results of CodeGeeX on **code translation** in XLCoST benchmark. Six languages are considered, C++, Java, Python, C#, JavaScript, PHP, C. The metric is CodeBLEU [29]. The results of baselines are adopted from the original paper [48].
 
 ## A.5 Examples of CodeGeeX Generation
 

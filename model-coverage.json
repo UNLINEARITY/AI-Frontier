@@ -558,11 +558,9 @@
       "note_en": "Official release/safety page located; no standalone report/card PDF verified in this bounded audit.",
       "note_cn": "已找到官方发布或安全说明页面；本轮尚未核实独立报告或卡片 PDF。",
       "report_slugs": [],
-      "latest_categories": [
-        "image"
-      ],
       "release_date": "2026-07-07",
-      "release_evidence": "Meta 2026-07-07 官方公告宣布推出 Muse Image"
+      "release_evidence": "Meta 2026-07-07 官方公告宣布推出 Muse Image；最新图像席位由 Muse Image 2（2026-12-16）接替，2026-12-21 复核。",
+      "groups": []
     },
     {
       "vendor": "meta",
@@ -572,11 +570,9 @@
       "note_en": "Official release/safety page located; no standalone report/card PDF verified in this bounded audit.",
       "note_cn": "已找到官方发布或安全说明页面；本轮尚未核实独立报告或卡片 PDF。",
       "report_slugs": [],
-      "latest_categories": [
-        "video"
-      ],
       "release_date": "2026-07-07",
-      "release_evidence": "【说明】Meta 2026-07-07 官方首次预览 Muse Video，注意并非开放使用日"
+      "release_evidence": "【说明】Meta 2026-07-07 官方首次预览 Muse Video，注意并非开放使用日；最新视频席位由 Muse Video 2（2026-12-16）接替，2026-12-21 复核。",
+      "groups": []
     },
     {
       "vendor": "meta",
@@ -616,15 +612,16 @@
       "model": "Grok 4.7",
       "source_url": "https://x.ai/safety",
       "status": "archived",
-      "note_en": "Original publisher PDF archived.",
-      "note_cn": "已收录厂商原始 PDF。",
+      "note_en": "Original publisher PDF archived. Grok 4.8 announced but not released as of 2026-12-21.",
+      "note_cn": "已收录厂商原始 PDF。Grok 4.8 已预告但截至 2026-12-21 尚未发布。",
       "report_slugs": [
         "grok-4-7-model-card"
       ],
       "latest_categories": [
         "general",
         "coding"
-      ]
+      ],
+      "release_evidence": "Scoped review 2026-12-21: Grok 4.8 was announced by xAI leadership for the following week (statements around 2026-12-17/18) but is not released as of 2026-12-21 (no model id, pricing or model card); Grok 4.7 remains the current model."
     },
     {
       "vendor": "xai",
@@ -972,15 +969,15 @@
       "report_slugs": [
         "deepseek-v4-1-flash-technical-report"
       ],
-      "note_en": "The 1017 snapshot was announced on 2026-10-17; the September technical report remains the report for this model.",
-      "note_cn": "1017 快照于 2026-10-17 公告；9 月的技术报告仍是该模型的报告。",
+      "note_en": "The 1017 (2026-10-17) and 1214 (2026-12-14) snapshots were announced on the official changelog under the unchanged deepseek-flash API name; the September technical report remains the report for this model.",
+      "note_cn": "官方更新日志先后公告 1017（2026-10-17）与 1214（2026-12-14）快照，API 名称 deepseek-flash 不变；9 月的技术报告仍是该模型的报告。",
       "latest_categories": [
         "general",
         "vision"
       ],
-      "reviewed_at": "2026-10-14",
+      "reviewed_at": "2026-12-21",
       "release_date": "2026-09-10",
-      "release_evidence": "【联网复核·官方首发确认】DeepSeek 官方日志明确 2026-09-10 发布 V4.1 Flash",
+      "release_evidence": "【联网复核·官方首发确认】DeepSeek 官方日志明确 2026-09-10 发布 V4.1 Flash；1214 快照 2026-12-21 复核。",
       "groups": [
         "language",
         "vision"
@@ -1217,17 +1214,14 @@
       "model": "Seed2.1",
       "source_url": "https://seed.bytedance.com/en/research",
       "status": "archived",
-      "note_en": "Latest official model-navigation text flagship; original Seed2.1 Model Card already indexed.",
-      "note_cn": "官方模型导航列出的最新文本旗舰；原始 Seed2.1 Model Card 已收录。",
+      "note_en": "Official Seed2.1 model card archived; the newest general/vision slots moved to Seed 2.2 Turbo (2026-12-16).",
+      "note_cn": "已收录 Seed2.1 官方模型卡；最新通用/视觉席位由 Seed 2.2 Turbo（2026-12-16）接替。",
       "report_slugs": [
         "seed2-1-model-card"
       ],
-      "latest_categories": [
-        "general",
-        "vision"
-      ],
       "release_date": "2026-06-23",
-      "release_evidence": "【联网复核·官方首发确认】Seed 2026-06-23 官方公告正式发布 Seed2.1"
+      "release_evidence": "【联网复核·官方首发确认】Seed 2026-06-23 官方公告正式发布 Seed2.1；席位 2026-12-21 复核。",
+      "groups": []
     },
     {
       "vendor": "bytedance",
@@ -1237,11 +1231,9 @@
       "note_en": "Official release 2026-07-31 and model page available; no original 2.5 report/card PDF located.",
       "note_cn": "2026-07-31 官方发布与模型页已提供；尚未找到 2.5 原始报告或模型卡 PDF。",
       "report_slugs": [],
-      "latest_categories": [
-        "video"
-      ],
       "release_date": "2026-07-31",
-      "release_evidence": "字节 Seed 官方文章当日宣布推出 Seedance 2.5"
+      "release_evidence": "字节 Seed 官方文章当日宣布推出 Seedance 2.5；最新视频席位由 Seedance 2.6（2026-12-16）接替，2026-12-21 复核。",
+      "groups": []
     },
     {
       "vendor": "bytedance",
@@ -2024,14 +2016,14 @@
       "source_url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
       "report_slugs": [],
       "status": "web_only",
-      "note_en": "Official Kimi Code rollout September 11 verified; service branch remains distinct from K3 flagship. No separate checkpoint/report verified.",
-      "note_cn": "已核实 9 月 11 日官方 Kimi Code 上线，服务分支与 K3 旗舰区分；未核实独立权重或报告。",
-      "latest_categories": [
-        "coding"
-      ],
+      "note_en": "Official Kimi Code rollout September 11 verified; service branch remains distinct from K3 flagship. No separate checkpoint/report verified. Kimi's official pricing page states the K2 series stopped onboarding new users on 2026-10-31 and is planned to be fully retired at the end of December 2026; migrate to K3.1 Pro.",
+      "note_cn": "已核实 9 月 11 日官方 Kimi Code 上线，服务分支与 K3 旗舰区分；未核实独立权重或报告。Kimi 官方定价页说明 K2 系列自 2026-10-31 起停止向新用户开放，计划 2026 年 12 月底全部下线；请迁移至 K3.1 Pro。",
       "reviewed_at": "2026-10-14",
       "release_date": "2026-09-11",
-      "release_evidence": "【第三轮联网复核·官方服务上线日】Kimi Code 官方模型更新日志 2026-09-11 写明 K2.8 Preview fully rolled out；特指 Kimi Code 渠道"
+      "release_evidence": "【第三轮联网复核·官方服务上线日】Kimi Code 官方模型更新日志 2026-09-11 写明 K2.8 Preview fully rolled out；特指 Kimi Code 渠道。Lifecycle 2026-12-21: platform.kimi.com/docs/pricing/chat K2 retirement notice.",
+      "lifecycle": "deprecated",
+      "lifecycle_source_url": "https://platform.kimi.com/docs/pricing/chat",
+      "groups": []
     },
     {
       "vendor": "moonshot",
@@ -2272,11 +2264,9 @@
       "status": "archived",
       "note_en": "Original report verified and archived.",
       "note_cn": "已核实并收录原始报告。",
-      "latest_categories": [
-        "image"
-      ],
       "release_date": "2025-09-28",
-      "release_evidence": "腾讯官方仓库 2025-09-28 开源公告明确公布模型权重与推理代码"
+      "release_evidence": "腾讯官方仓库 2025-09-28 开源公告明确公布模型权重与推理代码；最新图像席位由 Hy Image3.5（2026-12-17）接替，2026-12-21 复核。",
+      "groups": []
     },
     {
       "vendor": "tencent",
@@ -2671,19 +2661,17 @@
       "report_slugs": [
         "pi-0-7"
       ],
-      "note_en": "Archived π0.7 technical report; holds the Physical Intelligence robotics latest and frontier slots.",
-      "note_cn": "已收录 π0.7 技术报告；保持 Physical Intelligence 机器人类最新与前沿代表位置。",
+      "note_en": "Steerable generalist robotic foundation model released 2026-04-16; technical report archived. Newest robotics slot moved to π1 (2026-12-16).",
+      "note_cn": "可操控通用机器人基座模型，2026-04-16 发布；已收录技术报告。最新机器人席位由 π1（2026-12-16）接替。",
       "reviewed_at": "2026-10-13",
-      "latest_categories": [
-        "robotics"
-      ],
       "release_date": "2026-04-16",
       "groups": [
         "robotics"
       ],
       "frontier_categories": [
         "robotics"
-      ]
+      ],
+      "release_evidence": "Scoped review 2026-12-21."
     },
     {
       "vendor": "figure",
@@ -3085,14 +3073,9 @@
         "coding",
         "vision"
       ],
-      "note_en": "Public preview 2026-10-06 and open weights Mistral-Large-4-1T-A52B on 2026-10-29; technical report and model card archived.",
-      "note_cn": "2026-10-06 公测预览，2026-10-29 发布开放权重 Mistral-Large-4-1T-A52B；已收录技术报告与模型卡。",
-      "latest_categories": [
-        "general",
-        "coding",
-        "vision"
-      ],
-      "release_evidence": "Scoped review 2026-12-10.",
+      "note_en": "Public preview 2026-10-06 and open weights Mistral-Large-4-1T-A52B on 2026-10-29; technical report and model card archived. Remains a current flagship; the newest-release slots moved to the Mistral 5 Flash preview (2026-12-17).",
+      "note_cn": "2026-10-06 公测预览，2026-10-29 发布开放权重 Mistral-Large-4-1T-A52B；已收录技术报告与模型卡。仍是当前旗舰；最新发布席位由 Mistral 5 Flash 预览版（2026-12-17）接替。",
+      "release_evidence": "Scoped review 2026-12-10; slot re-checked 2026-12-21.",
       "groups": [
         "language",
         "vision"
@@ -3353,8 +3336,8 @@
       "model": "Gemini 4 Carbon / Hydrogen / Neon",
       "source_url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
       "status": "archived",
-      "note_en": "Gemini 4 series models released 2026-11-10, 2026-11-12 and 2026-11-18; model cards and safety and security reports archived.",
-      "note_cn": "Gemini 4 系列模型，分别于 2026-11-10、2026-11-12、2026-11-18 发布；已收录模型卡与安全报告。",
+      "note_en": "Gemini 4 series models released 2026-11-10, 2026-11-12 and 2026-11-18; model cards and safety and security reports archived. Hydrogen is succeeded by Gemini Helium (2026-12-18) as the fast tier and the security slot moved to Gemini Titanium (2026-12-16); the series remains the current flagship tier.",
+      "note_cn": "Gemini 4 系列模型，分别于 2026-11-10、2026-11-12、2026-11-18 发布；已收录模型卡与安全报告。Hydrogen 的快速档位由 Gemini Helium（2026-12-18）接替，安全席位移至 Gemini Titanium（2026-12-16）；该系列仍是当前旗舰档位。",
       "report_slugs": [
         "gemini-4-carbon-model-card",
         "gemini-4-hydrogen-model-card",
@@ -3363,12 +3346,6 @@
         "gemini-4-hydrogen-safety-and-security-report",
         "gemini-4-neon-safety-and-security-report"
       ],
-      "latest_categories": [
-        "general",
-        "coding",
-        "vision",
-        "security"
-      ],
       "frontier_categories": [
         "general",
         "coding",
@@ -3376,7 +3353,7 @@
         "security"
       ],
       "release_date": "2026-11-18",
-      "release_evidence": "DeepMind model-card index dates; safety reports linked from each card.",
+      "release_evidence": "DeepMind model-card index dates; safety reports linked from each card. Scoped review 2026-12-21.",
       "groups": [
         "language",
         "vision",
@@ -3714,12 +3691,9 @@
       "report_slugs": [
         "qwen-audio-3-1-asr"
       ],
-      "latest_categories": [
-        "transcription"
-      ],
       "frontier_categories": [],
       "release_date": "2026-10-20",
-      "release_evidence": "Scoped review 2026-12-10.",
+      "release_evidence": "Scoped review 2026-12-10; 最新转写席位由 Qwen-Audio-3.1-Understanding（2026-12-08）接替，2026-12-21 复核。",
       "groups": [
         "audio"
       ]
@@ -3750,12 +3724,9 @@
       "note_en": "Realtime speech model released 2026-10-27; no report found at the official sources checked on 2026-12-10.",
       "note_cn": "实时语音模型，2026-10-27 发布；截至 2026-12-10 在核查的官方来源中未找到报告。",
       "report_slugs": [],
-      "latest_categories": [
-        "realtime"
-      ],
       "frontier_categories": [],
       "release_date": "2026-10-27",
-      "release_evidence": "Scoped review 2026-12-10.",
+      "release_evidence": "Scoped review 2026-12-10; 最新实时语音席位由 Qwen-Audio-3.1-Live（2026-11-23）接替，2026-12-21 复核。",
       "groups": [
         "audio"
       ]
@@ -3806,7 +3777,8 @@
       "report_slugs": [],
       "latest_categories": [
         "general",
-        "vision"
+        "vision",
+        "coding"
       ],
       "frontier_categories": [
         "general",
@@ -3814,7 +3786,7 @@
         "vision"
       ],
       "release_date": "2026-10-24",
-      "release_evidence": "Scoped review 2026-12-10.",
+      "release_evidence": "Scoped review 2026-12-10; coding latest slot moved from the retiring K2.8 Preview on 2026-12-21.",
       "groups": [
         "language",
         "vision"
@@ -3901,7 +3873,7 @@
         "coding"
       ],
       "release_date": "2026-12-04",
-      "release_evidence": "Scoped review 2026-12-10.",
+      "release_evidence": "Scoped review 2026-12-10; 2026-12-21: MiniMax-M4-Highspeed (2026-12-17) is a faster API service tier of the same M4 model, not a new release.",
       "groups": [
         "language"
       ]
@@ -4021,18 +3993,20 @@
     },
     {
       "vendor": "tencent",
-      "model": "Hy3D 3.6",
+      "model": "Hy3D 3.6 / 3.6 flash",
       "source_url": "https://cloud.tencent.com/act/pro/hy3d-3.6",
-      "status": "unconfirmed",
-      "note_en": "Released 2026-11-27 with PolyGen 3.0; no report found at the official sources checked on 2026-12-10.",
-      "note_cn": "2026-11-27 发布，同日发布 PolyGen 3.0；截至 2026-12-10 在核查的官方来源中未找到报告。",
-      "report_slugs": [],
+      "status": "web_only",
+      "note_en": "Released 2026-11-27; Hy3D 3.6 flash followed on 2026-12-15. Tencent Cloud product page registered (Pro and flash); no report found at the official sources checked on 2026-12-21.",
+      "note_cn": "2026-11-27 发布；Hy3D 3.6 flash 于 2026-12-15 推出。已登记腾讯云产品页（Pro 与 flash）；截至 2026-12-21 在核查的官方来源中未找到报告。",
+      "report_slugs": [
+        "hy3d-3-6"
+      ],
       "latest_categories": [
         "3d"
       ],
       "frontier_categories": [],
       "release_date": "2026-11-27",
-      "release_evidence": "Scoped review 2026-12-10.",
+      "release_evidence": "Scoped review 2026-12-21.",
       "groups": [
         "image"
       ]
@@ -4241,12 +4215,9 @@
       "report_slugs": [
         "seed-audio-1-5"
       ],
-      "latest_categories": [
-        "speech"
-      ],
       "frontier_categories": [],
       "release_date": "2026-11-30",
-      "release_evidence": "Scoped review 2026-12-10.",
+      "release_evidence": "Scoped review 2026-12-10; 最新语音合成席位由 Seed TTS 3.0（2026-12-01）接替，2026-12-21 复核。",
       "groups": [
         "audio"
       ]
@@ -4798,17 +4769,14 @@
       "model": "GPT-Live-1.1 / GPT-Live-1.1 Quip",
       "source_url": "https://deploymentsafety.openai.com/gpt-live-1-1",
       "status": "archived",
-      "note_en": "Real-time speech models released 2026-10-15; system card archived.",
-      "note_cn": "实时语音模型，2026-10-15 发布；已收录系统卡。",
+      "note_en": "Real-time speech models released 2026-10-15; system card archived. Superseded as the newest real-time model by GPT-Live-1.2 (2026-12-18).",
+      "note_cn": "实时语音模型，2026-10-15 发布；已收录系统卡。实时语音最新席位由 GPT-Live-1.2（2026-12-18）接替。",
       "report_slugs": [
         "gpt-live-1-1-system-card"
       ],
-      "latest_categories": [
-        "realtime"
-      ],
       "frontier_categories": [],
       "release_date": "2026-10-15",
-      "release_evidence": "Scoped review 2026-12-10.",
+      "release_evidence": "Scoped review 2026-12-10; slot re-checked 2026-12-21.",
       "groups": [
         "audio"
       ]
@@ -4984,7 +4952,521 @@
       "release_date": "2026-12-11",
       "release_source_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
       "release_evidence": "OpenAI released GPT-6.3 Astra on December 11, 2026 in ChatGPT, Codex and the API. The system card is archived. Scoped review 2026-12-12."
+    },
+    {
+      "vendor": "openai",
+      "model": "GPT-Live-1.2 / GPT-Live-1.2 Quip",
+      "source_url": "https://deploymentsafety.openai.com/gpt-live-1-2",
+      "status": "archived",
+      "note_en": "Real-time voice models with native full-duplex video released 2026-12-18; GPT-Live-1.2 is the default ChatGPT/Codex voice model and Quip the Free/Go default; system card archived.",
+      "note_cn": "支持原生全双工视频的实时语音模型，2026-12-18 发布；GPT-Live-1.2 为 ChatGPT/Codex 默认语音模型，Quip 为 Free/Go 默认模型；已收录系统卡。",
+      "report_slugs": [
+        "gpt-live-1-2-system-card"
+      ],
+      "latest_categories": [
+        "realtime"
+      ],
+      "groups": [
+        "audio"
+      ],
+      "release_date": "2026-12-18",
+      "release_evidence": "Scoped review 2026-12-21.",
+      "release_source_url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    },
+    {
+      "vendor": "google",
+      "model": "Gemini Helium",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "status": "archived",
+      "note_en": "Fast-efficiency model released 2026-12-18 as the successor of Gemini 4 Hydrogen (Google drops the generation number for this model); model card and safety and security report archived.",
+      "note_cn": "速度效率型模型，2026-12-18 发布，接替 Gemini 4 Hydrogen（Google 对该模型取消代际编号）；已收录模型卡与安全报告。",
+      "report_slugs": [
+        "gemini-helium-model-card",
+        "gemini-helium-safety-and-security-report"
+      ],
+      "latest_categories": [
+        "general",
+        "coding",
+        "vision"
+      ],
+      "groups": [
+        "language",
+        "vision"
+      ],
+      "release_date": "2026-12-18",
+      "release_evidence": "Scoped review 2026-12-21.",
+      "release_source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    {
+      "vendor": "google",
+      "model": "Gemini Decision 2",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "status": "web_only",
+      "note_en": "Decision model on the Gemini Decisions API released 2026-12-15 (text, image, audio, video and PDF input; calibrated probabilities with zero output tokens); official announcement without a model card PDF.",
+      "note_cn": "Gemini Decisions API 决策模型，2026-12-15 发布（文本、图像、音频、视频与 PDF 输入；返回校准概率、零输出 token）；官方公告，无模型卡 PDF。",
+      "report_slugs": [
+        "gemini-decision-2"
+      ],
+      "groups": [
+        "language",
+        "vision",
+        "audio"
+      ],
+      "release_date": "2026-12-15",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "google",
+      "model": "Gemini Decision 1",
+      "source_url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+      "status": "web_only",
+      "note_en": "First Gemini decision model, released with the Gemini Decisions API on 2026-11-11; official announcement without a model card PDF.",
+      "note_cn": "首款 Gemini 决策模型，2026-11-11 随 Gemini Decisions API 发布；官方公告，无模型卡 PDF。",
+      "report_slugs": [
+        "gemini-decision-1"
+      ],
+      "groups": [
+        "language",
+        "vision",
+        "audio"
+      ],
+      "release_date": "2026-11-11",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "google",
+      "model": "Gemini Titanium",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "status": "web_only",
+      "note_en": "Frontier cybersecurity model introduced 2026-12-16; access limited to vetted partners through the Fairwind Beacon tier, no public API model id and no model card yet.",
+      "note_cn": "前沿网络安全模型，2026-12-16 发布；仅通过 Fairwind Beacon 计划向审核合作伙伴开放，无公开 API 模型 ID，尚无模型卡。",
+      "report_slugs": [
+        "gemini-titanium"
+      ],
+      "latest_categories": [
+        "security"
+      ],
+      "frontier_categories": [
+        "security"
+      ],
+      "groups": [
+        "specialized"
+      ],
+      "release_date": "2026-12-16",
+      "release_evidence": "Scoped review 2026-12-21.",
+      "release_source_url": "https://deepmind.google/fairwind-program/"
+    },
+    {
+      "vendor": "meta",
+      "model": "Muse Image 2 / Muse Video 2",
+      "source_url": "https://research.meta.ai/blog/muse-video2-and-image2",
+      "status": "web_only",
+      "note_en": "Creative generation models released 2026-12-16 on the Meta Model API and in Muse Code (Muse Video 2: clips up to 30 seconds with synced audio); official announcement without a model card PDF.",
+      "note_cn": "创意生成模型，2026-12-16 在 Meta Model API 与 Muse Code 发布（Muse Video 2 可生成 30 秒带同步音频的片段）；官方公告，无模型卡 PDF。",
+      "report_slugs": [
+        "muse-video-2-and-image-2"
+      ],
+      "latest_categories": [
+        "image",
+        "video"
+      ],
+      "groups": [
+        "image",
+        "video"
+      ],
+      "release_date": "2026-12-16",
+      "release_evidence": "Scoped review 2026-12-21.",
+      "release_source_url": "https://dev.meta.ai/resources/blog/build-with-muse-image-2-and-muse-video-2"
+    },
+    {
+      "vendor": "mistral",
+      "model": "Mistral 5 Flash (Preview)",
+      "source_url": "https://mistral.ai/news/mistral-5/",
+      "status": "web_only",
+      "note_en": "Open-weight preview released 2026-12-17 (422B total / 24B active; pre-trained with the Nemotron Coalition, post-trained by Mistral; Mistral Ecosystem Open-Weight 5 license); no model card PDF yet.",
+      "note_cn": "开放权重预览版，2026-12-17 发布（422B 总参数 / 24B 激活；与 Nemotron Coalition 联合预训练，Mistral 后训练；Mistral Ecosystem Open-Weight 5 许可）；尚无模型卡 PDF。",
+      "report_slugs": [
+        "mistral-5-nano-and-flash"
+      ],
+      "latest_categories": [
+        "general",
+        "coding",
+        "vision"
+      ],
+      "frontier_categories": [
+        "general",
+        "coding",
+        "vision"
+      ],
+      "groups": [
+        "language",
+        "vision"
+      ],
+      "release_date": "2026-12-17",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "mistral",
+      "model": "Mistral 5 Nano (Preview)",
+      "source_url": "https://mistral.ai/news/mistral-5/",
+      "status": "web_only",
+      "note_en": "Open-weight preview released 2026-12-17 (95B total / 7B active; runs on a single NVIDIA Hopper GPU); no model card PDF yet.",
+      "note_cn": "开放权重预览版，2026-12-17 发布（95B 总参数 / 7B 激活；可在单张 NVIDIA Hopper GPU 上运行）；尚无模型卡 PDF。",
+      "report_slugs": [
+        "mistral-5-nano-and-flash"
+      ],
+      "groups": [
+        "language"
+      ],
+      "release_date": "2026-12-17",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "nvidia",
+      "model": "Nemotron 3.5 Decision",
+      "source_url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "status": "web_only",
+      "note_en": "Open post-trainable 8B decision model released 2026-12-15 (returns calibrated option probabilities without generating text); Hugging Face model card, no PDF card.",
+      "note_cn": "开放可后训练的 8B 决策模型，2026-12-15 发布（不生成文本，直接返回各选项校准概率）；Hugging Face 模型卡，无 PDF 卡。",
+      "report_slugs": [
+        "nemotron-3-5-decision-8b-model-card"
+      ],
+      "groups": [
+        "language"
+      ],
+      "release_date": "2026-12-15",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "nvidia",
+      "model": "Nemotron-Labs Cascade-3",
+      "source_url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+      "status": "web_only",
+      "note_en": "Open 30B-A3B agentic coding model published 2026-12-18; Hugging Face model card registered, the technical report is announced for later release.",
+      "note_cn": "开放 30B-A3B 智能体编程模型，2026-12-18 发布；已登记 Hugging Face 模型卡，技术报告待发布。",
+      "report_slugs": [
+        "nemotron-cascade-3"
+      ],
+      "groups": [
+        "language"
+      ],
+      "release_date": "2026-12-18",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "nvidia",
+      "model": "Nemotron 4 (Super / Ultra / Lightning)",
+      "source_url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+      "status": "unconfirmed",
+      "note_en": "Announced 2026-12-01 at GTC Washington D.C.: Nemotron 4 Super is expected in early 2027, followed by Ultra and Lightning; no model is downloadable yet.",
+      "note_cn": "2026-12-01 于 GTC 华盛顿发布会公布：Nemotron 4 Super 预计 2027 年初发布，随后为 Ultra 与 Lightning；尚无可下载模型。",
+      "report_slugs": [],
+      "groups": [
+        "language"
+      ],
+      "release_date": "2026-12-01",
+      "release_evidence": "Scoped review 2026-12-21. Announcement only; no release date confirmed for Ultra/Lightning."
+    },
+    {
+      "vendor": "microsoft",
+      "model": "MAI Code 2.1",
+      "source_url": "https://www.linkedin.com/posts/microsoft-ai_building-with-ai-should-mean-access-to-strong-activity-7536825265365385217-6z4u",
+      "status": "unconfirmed",
+      "note_en": "Announced by Microsoft AI on 2026-12-10; said to arrive in GitHub Copilot and Microsoft Foundry \"very soon\", with no availability date, API model id or model card confirmed.",
+      "note_cn": "Microsoft AI 于 2026-12-10 公告；称将\"很快\"登陆 GitHub Copilot 与 Microsoft Foundry，尚无可用日期、API 模型 ID 或模型卡。",
+      "report_slugs": [],
+      "groups": [
+        "language"
+      ],
+      "release_date": "2026-12-10",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "physical_intelligence",
+      "model": "π1",
+      "source_url": "https://www.pi.website/blog/pi1",
+      "status": "pending",
+      "note_en": "Action-native multi-modal robot model released 2026-12-16 with a 33-page technical report; the official PDF is behind the publisher's bot checkpoint (HTTP 429 for archive clients), so the report is registered but not yet archived locally.",
+      "note_cn": "动作原生多模态机器人模型，2026-12-16 发布并附 33 页技术报告；官方 PDF 受发布方机器人校验拦截（归档客户端收到 HTTP 429），报告已登记但尚未本地归档。",
+      "report_slugs": [
+        "pi-1"
+      ],
+      "latest_categories": [
+        "robotics"
+      ],
+      "frontier_categories": [
+        "robotics"
+      ],
+      "groups": [
+        "robotics"
+      ],
+      "release_date": "2026-12-16",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "ubtech",
+      "model": "Thinker-RSI",
+      "source_url": "https://thinkercosmos.ubtrobot.com/thinker-rsi/",
+      "status": "archived",
+      "note_en": "Self-improving agentic robot harness (reasoning agent, heterogeneous skill library, real-time control) reported 2026-12-11 with arXiv v3 on 2026-12-15; technical report archived.",
+      "note_cn": "自改进具身智能体框架（推理智能体、异构技能库、实时控制），2026-12-11 发布技术报告、2026-12-15 更新 arXiv v3；已收录技术报告。",
+      "report_slugs": [
+        "thinker-rsi"
+      ],
+      "latest_categories": [
+        "embodied_reasoning"
+      ],
+      "frontier_categories": [
+        "embodied_reasoning"
+      ],
+      "groups": [
+        "robotics"
+      ],
+      "release_date": "2026-12-11",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "tencent",
+      "model": "Hy3D PolyGen 3.0 / flash",
+      "source_url": "https://cloud.tencent.com/act/pro/hy3d",
+      "status": "web_only",
+      "note_en": "3D topology model (Pro and flash) released 2026-12-09: image or high-poly mesh to artist-grade low-poly at 4K precision, up to 60K faces; official product page without a report PDF.",
+      "note_cn": "3D 拓扑模型（Pro 与 flash），2026-12-09 发布：图片或高模转美术级低模，4K 精度、最高 6 万面；官方产品页，无报告 PDF。",
+      "report_slugs": [
+        "hy3d-polygen-3-0"
+      ],
+      "groups": [
+        "image"
+      ],
+      "release_date": "2026-12-09",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "tencent",
+      "model": "Hy Image3.5",
+      "source_url": "https://hy.tencent.com/research/hy-image35",
+      "status": "web_only",
+      "note_en": "Image model officially released 2026-12-17 (preview 2026-09-22): text-to-image, image-to-image, multi-turn editing, transparent output, image sets and visual reference up to 2K; official page without a report PDF.",
+      "note_cn": "图像模型，2026-12-17 正式发布（预览版 2026-09-22）：文生图、图生图、多轮编辑、透明输出、组图与视觉参考，最高 2K；官方页面，无报告 PDF。",
+      "report_slugs": [
+        "hy-image-3-5"
+      ],
+      "latest_categories": [
+        "image"
+      ],
+      "groups": [
+        "image"
+      ],
+      "release_date": "2026-12-17",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "tencent",
+      "model": "Hy4.1 flash",
+      "source_url": "https://hy.tencent.com/research/hy4?langVersion=zh",
+      "status": "unconfirmed",
+      "note_en": "Lightweight model opened for public-beta application on 2026-12-21 (whitelist); no official model page, report or API documentation yet.",
+      "note_cn": "轻量模型，2026-12-21 开放公测申请（白名单）；尚无官方模型页、报告或 API 文档。",
+      "report_slugs": [],
+      "groups": [
+        "language"
+      ],
+      "release_date": "2026-12-21",
+      "release_evidence": "Scoped review 2026-12-21. Public beta, not general availability."
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Seed3D 3.0",
+      "source_url": "https://seed.bytedance.com/zh/blog/seed3d-3-0",
+      "status": "web_only",
+      "note_en": "3D generation model released 2026-12-14 with selectable precision, controllable viewpoints and repairable parts; official Seed post without a report PDF.",
+      "note_cn": "3D 生成模型，2026-12-14 发布，支持精度可选、视角可控、部件可修；Seed 官方文章，无报告 PDF。",
+      "report_slugs": [
+        "seed3d-3-0"
+      ],
+      "latest_categories": [
+        "3d"
+      ],
+      "groups": [
+        "image"
+      ],
+      "release_date": "2026-12-14",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Seed 2.2 Turbo",
+      "source_url": "https://docs.volcengine.com/docs/ark/coze-seed-2-2-turbo",
+      "status": "web_only",
+      "note_en": "General Seed tier (doubao-seed-2-2-turbo-261215) released at Volcano Engine FORCE on 2026-12-16 for office, agent and multimodal work; official Ark documentation without a report PDF.",
+      "note_cn": "通用模型档位（doubao-seed-2-2-turbo-261215），2026-12-16 于火山引擎 FORCE 大会发布，面向办公、Agent 与多模态任务；火山方舟官方文档，无报告 PDF。",
+      "report_slugs": [
+        "seed-2-2-turbo"
+      ],
+      "latest_categories": [
+        "general",
+        "vision",
+        "coding"
+      ],
+      "frontier_categories": [
+        "general",
+        "vision"
+      ],
+      "groups": [
+        "language",
+        "vision"
+      ],
+      "release_date": "2026-12-16",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Seed 2.2 Preview",
+      "source_url": "https://www.doubao.com/",
+      "status": "unconfirmed",
+      "note_en": "Preview rolled out in Doubao and Doubao Work on 2026-12-14 with audio input; no official model page, API model id or report yet.",
+      "note_cn": "预览版于 2026-12-14 在豆包与豆包工作上线，新增音频输入；尚无官方模型页、API 模型 ID 或报告。",
+      "report_slugs": [],
+      "groups": [
+        "language",
+        "vision",
+        "audio"
+      ],
+      "release_date": "2026-12-14",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Seedance 2.6 / 2.6 Flash",
+      "source_url": "https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6",
+      "status": "web_only",
+      "note_en": "Video model released at Volcano Engine FORCE on 2026-12-16 (doubao-seedance-2-6-261215 publicly available; flash listed with API coming soon): native 4K, 30-second coherent clips, multimodal references; official Ark documentation without a report PDF.",
+      "note_cn": "视频模型，2026-12-16 于火山引擎 FORCE 大会发布（doubao-seedance-2-6-261215 已公开可用；flash 已列出、API 即将开放）：原生 4K、30 秒连贯直出、全模态参考；火山方舟官方文档，无报告 PDF。",
+      "report_slugs": [
+        "seedance-2-6"
+      ],
+      "latest_categories": [
+        "video"
+      ],
+      "groups": [
+        "video"
+      ],
+      "release_date": "2026-12-16",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Seed-World 1.0 Preview",
+      "source_url": "https://docs.volcengine.com/docs/ark/seed-world-1-0",
+      "status": "web_only",
+      "note_en": "Real-time interactive world model (doubao-seed-world-1-0-preview-261215) announced at Volcano Engine FORCE on 2026-12-16; invite-only SDK access; official Ark documentation without a report PDF.",
+      "note_cn": "实时交互世界模型（doubao-seed-world-1-0-preview-261215），2026-12-16 于火山引擎 FORCE 大会发布；SDK 邀测接入；火山方舟官方文档，无报告 PDF。",
+      "report_slugs": [
+        "seed-world-1-0-preview"
+      ],
+      "latest_categories": [
+        "world"
+      ],
+      "groups": [
+        "world"
+      ],
+      "release_date": "2026-12-16",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Seed TTS 3.0",
+      "source_url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro",
+      "status": "web_only",
+      "note_en": "Speech synthesis model released 2026-12-01 (100+ languages, 17 Chinese dialects, 80+ emotion tags, 1,000+ voices, instant and professional voice cloning); official Volcano Engine documentation without a report PDF.",
+      "note_cn": "语音合成模型，2026-12-01 发布（100+ 语种、17 种中文方言、80+ 情感控制标签、1,000+ 官方音色、极速与专业声音复刻）；火山引擎官方文档，无报告 PDF。",
+      "report_slugs": [
+        "seed-tts-3-0"
+      ],
+      "latest_categories": [
+        "speech"
+      ],
+      "groups": [
+        "audio"
+      ],
+      "release_date": "2026-12-01",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen-SVG",
+      "source_url": "https://qwen.ai/blog?id=qwen-svg",
+      "status": "archived",
+      "note_en": "Research preview (2026-12-09) generating images, video, multilingual text and audio from one SVG code file; technical report archived, no weights or API released.",
+      "note_cn": "研究预览（2026-12-09），用单个 SVG 代码文件生成图像、视频、多语言文本与音频；已收录技术报告，未发布权重或 API。",
+      "report_slugs": [
+        "qwen-svg"
+      ],
+      "groups": [
+        "language",
+        "vision",
+        "image",
+        "video",
+        "audio"
+      ],
+      "release_date": "2026-12-09",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen-Audio-3.1-Understanding",
+      "source_url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-understanding",
+      "status": "web_only",
+      "note_en": "Hosted audio language model released 2026-12-08 on Alibaba Cloud Model Studio combining speech recognition, speaker-attributed transcription and general audio understanding; official model page without a report PDF.",
+      "note_cn": "托管音频语言模型，2026-12-08 上线阿里云百炼，集语音识别、分角色转写与通用音频理解于一体；官方模型页，无报告 PDF。",
+      "report_slugs": [
+        "qwen-audio-3-1-understanding"
+      ],
+      "latest_categories": [
+        "audio",
+        "transcription"
+      ],
+      "groups": [
+        "audio"
+      ],
+      "release_date": "2026-12-08",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen-Audio-3.1-Captioner",
+      "source_url": "https://qwenaudio.github.io/blog/qwen-audio-3-1-captioner/",
+      "status": "web_only",
+      "note_en": "Audio annotation model (speaker, speech, music, ambient and effect labeling with summaries and track separation) released 2026-11-23 on Model Studio; official blog without a report PDF.",
+      "note_cn": "音频全信息打标模型（按时间标注说话人、语音、音乐、环境声与音效，生成摘要并分离音轨），2026-11-23 上线百炼；官方博客，无报告 PDF。",
+      "report_slugs": [
+        "qwen-audio-3-1-captioner"
+      ],
+      "groups": [
+        "audio"
+      ],
+      "release_date": "2026-11-23",
+      "release_evidence": "Scoped review 2026-12-21."
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen-Audio-3.1-Live",
+      "source_url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live",
+      "status": "web_only",
+      "note_en": "Real-time voice conversation model released 2026-11-23 on Alibaba Cloud Model Studio (keeps talking while background tasks run); official model page without a report PDF.",
+      "note_cn": "实时语音对话模型，2026-11-23 上线阿里云百炼（后台处理任务时仍可对话并在完成后播报）；官方模型页，无报告 PDF。",
+      "report_slugs": [
+        "qwen-audio-3-1-live"
+      ],
+      "latest_categories": [
+        "realtime"
+      ],
+      "groups": [
+        "audio"
+      ],
+      "release_date": "2026-11-23",
+      "release_evidence": "Scoped review 2026-12-21."
     }
   ],
-  "updated_at": "2026-12-12"
+  "updated_at": "2026-12-21"
 }

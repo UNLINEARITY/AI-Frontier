@@ -90,6 +90,10 @@ def export(output, selections, reports):
             records.append(record)
             continue
         source = ROOT / report['source_pdf']
+        if not isinstance(selection.get('inspected_pages'), list):
+            # A bare record (no review recorded) must not crash or silently claim a review outcome.
+            raise ValueError(f"Selection without a recorded figure review (missing inspected_pages): {report['id']}; "
+                             "add a figure_review_pending record or review the figures")
         if sha(source) != report['source_sha256']:
             raise ValueError(f'Changed source PDF: {source}')
         with pymupdf.open(source) as document:
@@ -159,6 +163,8 @@ def main():
     args = parser.parse_args()
     reports = json.loads((ROOT / 'abstracts/index.json').read_text())['reports']
     selections = json.loads(args.selections.read_text())
+    # Crops are recorded relative to the repository root, so the output directory must be absolute.
+    args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=True)
     records = export(args.output, selections, reports)
     print(f"{len(records)} reports; {sum(len(r['figures']) for r in records)} figures exported")

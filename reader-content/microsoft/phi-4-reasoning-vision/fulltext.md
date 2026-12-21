@@ -38,7 +38,7 @@ Figure 2: Phi-4-reasoning-vision-15B presents a compelling option compared to ex
 
 Many popular vision–language models (VLMs) have trended towards growing in parameter count and the number of tokens they consume and generate. This leads to increased training and inference-time cost and latency, impeding their usability for downstream deployment, especially in resource-constrained or interactive settings.
 
-A growing countertrend towards smaller models aims to boost efficiency, enabled by careful model design and data curation—a goal pioneered by the Phi \[36\] family of models and furthered by Phi-4-reasoning-vision-15B. We specifically build on learnings from the Phi-4 \[37\] and Phi-4-Reasoning \[38\] language models and show how a multimodal model can be trained to cover a wide range of vision and language tasks without relying on extremely large training datasets, architectures, or excessive inference-time token generation. Our model is intended to be lightweight enough to run on modest hardware while remaining capable of structured reasoning when it is beneficial. Our model was trained with far less compute than many recent open-weight VLMs of similar size. We used just 200 billion tokens of multimodal data leveraging Phi-4-Reasoning (trained with 16 billion tokens) based on a core model Phi-4 (400 billion unique tokens), compared to more than 1 trillion tokens used for training multimodal models like Qwen 3 VL \[40\], Kimi-VL \[19\], and Gemma3 \[14\]. We therefore present a compelling option compared to existing models, pushing the Pareto frontier of the trade-off between accuracy and compute costs.
+A growing countertrend towards smaller models aims to boost efficiency, enabled by careful model design and data curation—a goal pioneered by the Phi [36] family of models and furthered by Phi-4-reasoning-vision-15B. We specifically build on learnings from the Phi-4 [37] and Phi-4-Reasoning [38] language models and show how a multimodal model can be trained to cover a wide range of vision and language tasks without relying on extremely large training datasets, architectures, or excessive inference-time token generation. Our model is intended to be lightweight enough to run on modest hardware while remaining capable of structured reasoning when it is beneficial. Our model was trained with far less compute than many recent open-weight VLMs of similar size. We used just 200 billion tokens of multimodal data leveraging Phi-4-Reasoning (trained with 16 billion tokens) based on a core model Phi-4 (400 billion unique tokens), compared to more than 1 trillion tokens used for training multimodal models like Qwen 3 VL [40], Kimi-VL [19], and Gemma3 [14]. We therefore present a compelling option compared to existing models, pushing the Pareto frontier of the trade-off between accuracy and compute costs.
 
 # 2 Architecture and Training
 
@@ -46,53 +46,53 @@ Training a multimodal reasoning model raises numerous questions and design decis
 
 ## 2.1 Early vs. Mid Fusion
 
-There are several options for model architecture based on when and how visual and textual information is fused. In late or mid-fusion models, a vision encoder first converts images into a compact set of visual tokens via a pretrained image encoder, which are then projected into the language embedding space and injected into a pretrained LLM \[21\]. This approach enables meaningful cross-modal reasoning while preserving the strengths and scalability of large unimodal models. This approach keeps training and inference costs manageable, as it can utilize the power of pretrained components that have typically been trained on trillions of tokens.
+There are several options for model architecture based on when and how visual and textual information is fused. In late or mid-fusion models, a vision encoder first converts images into a compact set of visual tokens via a pretrained image encoder, which are then projected into the language embedding space and injected into a pretrained LLM [21]. This approach enables meaningful cross-modal reasoning while preserving the strengths and scalability of large unimodal models. This approach keeps training and inference costs manageable, as it can utilize the power of pretrained components that have typically been trained on trillions of tokens.
 
-Early-fusion models, by contrast, process all image patches and text tokens into a single transformer, allowing unrestricted cross-attention across modalities throughout the network \[8\]. While this can yield richer joint representations and tighter visual–textual grounding, it significantly increases compute, memory, and data requirements. Given our goal of creating a highly performant model with less compute and data, we use a mid-fusion architecture. It offers a practical trade-off between expressivity and efficiency without the heavy cost of full early fusion.
+Early-fusion models, by contrast, process all image patches and text tokens into a single transformer, allowing unrestricted cross-attention across modalities throughout the network [8]. While this can yield richer joint representations and tighter visual–textual grounding, it significantly increases compute, memory, and data requirements. Given our goal of creating a highly performant model with less compute and data, we use a mid-fusion architecture. It offers a practical trade-off between expressivity and efficiency without the heavy cost of full early fusion.
 
 ## 2.2 Vision Encoder and Image Processing
 
-We build on the SigLIP-2 vision encoder \[44\] and the Phi-4-Reasoning backbone, as shown in Figure 3. In our previous work, we found that multimodal language models sometimes struggled to solve tasks, not because of a lack of reasoning proficiency, but rather because of an inability to identify and extract relevant perceptual information from the image \[3\]. This problem compounds when considering computer-use and multimodal grounding tasks. In particular, desktop screens and browsers are information-dense with relatively small interactive elements, making fine-grained high-resolution feature extraction a prerequisite for agentic applications.
+We build on the SigLIP-2 vision encoder [44] and the Phi-4-Reasoning backbone, as shown in Figure 3. In our previous work, we found that multimodal language models sometimes struggled to solve tasks, not because of a lack of reasoning proficiency, but rather because of an inability to identify and extract relevant perceptual information from the image [3]. This problem compounds when considering computer-use and multimodal grounding tasks. In particular, desktop screens and browsers are information-dense with relatively small interactive elements, making fine-grained high-resolution feature extraction a prerequisite for agentic applications.
 
 ![](images/cba05cb72d799dbd1f400ab24857b4f51f592f81aa75986dcf7e7442ad547107.webp)
 
 Figure 3: Overview of the Phi-4-reasoning-vision-15B mid-fusion architecture. Images are processed by a SigLIP-2 vision encoder and projected into the language embedding space via a cross-modality projector (MLP). The resulting visual “soft” tokens are interleaved with text tokens and fed into the Phi-4-Reasoning language model.
 
-With high-resolution multimodal benchmarks increasing in relevance, several open-source multimodal language models have adapted their methodologies accordingly, e.g., Gemma3 \[14\] uses pan-and-scan, NVILA \[32\] uses dynamic S$^2$, and Qwen3-VL \[40\] uses a bespoke vision encoder which operates at native resolution. However, their trade-offs are difficult to understand across different datasets and hyperparameters. To explore these options, we conducted a large-scale ablation of several vision encoder and image processing techniques, with the goal of understanding and maximizing grounding performance.
+With high-resolution multimodal benchmarks increasing in relevance, several open-source multimodal language models have adapted their methodologies accordingly, e.g., Gemma3 [14] uses pan-and-scan, NVILA [32] uses dynamic S<sup>2</sup>, and Qwen3-VL [40] uses a bespoke vision encoder which operates at native resolution. However, their trade-offs are difficult to understand across different datasets and hyperparameters. To explore these options, we conducted a large-scale ablation of several vision encoder and image processing techniques, with the goal of understanding and maximizing grounding performance.
 
-| **Method** | **Max Tokens** | **MathVista** | **ScreenSpot** | **ScreenSpot-Pro** | **V\*Bench** |
+| **Method** | **Max Tokens** | **MathVista** | **ScreenSpot** | **ScreenSpot-Pro** | **V*Bench** |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| Dynamic-S$^2$ | 3096 | 42.9 | 78.4 | 9.4 | 52.9 |
+| Dynamic-S<sup>2</sup> | 3096 | 42.9 | 78.4 | 9.4 | 52.9 |
 | Multi-crop | 3096 | 43.4 | 67.8 | 5.4 | 51.8 |
-| Multi-crop with S$^2$ | 2048 | 43.4 | **79.1** | **10.6** | **57.1** |
+| Multi-crop with S<sup>2</sup> | 2048 | 43.4 | **79.1** | **10.6** | **57.1** |
 | Dynamic resolution | 2048 | **45.2** | **81.5** | 9.2 | 51.3 |
 | Dynamic resolution | 3600 | **44.9** | 79.7 | **17.5** | **56.0** |
 
-Table 1: Results with different resolution handling approaches on MathVista \[26\], ScreenSpot \[42\], ScreenSpot-Pro \[41\], and V\*Bench \[49\]. We have **bolded** the top two configurations on each benchmark. These experiments are done on a smaller, 5B, variation of our model created for testing purposes.
+Table 1: Results with different resolution handling approaches on MathVista [26], ScreenSpot [42], ScreenSpot-Pro [41], and V*Bench [49]. We have **bolded** the top two configurations on each benchmark. These experiments are done on a smaller, 5B, variation of our model created for testing purposes.
 
 We trained a smaller (5B) variation of our model on a dataset of 10M image-text pairs, primarily composed of computer-use and GUI grounding data and experimented with several vision encoder configurations:
 
-- **Dynamic S$^2$** \[20\]: similar to S$^2$, but resizes to a rectangular resolution chosen to minimize distortion while admitting a tiling by $384 \times 384$ squares.
+- **Dynamic S<sup>2</sup>** [20]: similar to S<sup>2</sup>, but resizes to a rectangular resolution chosen to minimize distortion while admitting a tiling by $384 \times 384$ squares.
 
 - **Multi-crop**: crops the image into (potentially overlapping) $384 \times 384$ squares; sends each through the vision encoder and concatenates features on the token dimension.
 
-- **Multi-crop with S$^2$**: similar to multi-crop but uses S$^2$ to broaden the receptive field, i.e., crops the image into (potentially overlapping) $1536 \times 1536$ squares, performs S$^2$, and concatenates features on the token dimension.
+- **Multi-crop with S<sup>2</sup>**: similar to multi-crop but uses S<sup>2</sup> to broaden the receptive field, i.e., crops the image into (potentially overlapping) $1536 \times 1536$ squares, performs S<sup>2</sup>, and concatenates features on the token dimension.
 
-- **Dynamic resolution**: a natively dynamic resolution vision encoder; we primarily used the NaFlex variant of the SigLIP-2 encoder \[44\] and adjusted the minimum and maximum number of patches.
+- **Dynamic resolution**: a natively dynamic resolution vision encoder; we primarily used the NaFlex variant of the SigLIP-2 encoder [44] and adjusted the minimum and maximum number of patches.
 
-Our primary finding is that dynamic resolution vision encoders with a large number of visual tokens perform uniformly well, and the best on high-resolution datasets. It is particularly interesting to compare dynamic resolution with 2048 vs. 3600 maximum tokens: the latter roughly corresponds to native HD 720p resolution and enjoys a substantial boost on high-resolution benchmarks, particularly ScreenSpot-Pro. Reinforcing the high-resolution trend, we find that multi-crop with S$^2$ outperforms standard multi-crop despite using fewer visual tokens (i.e., fewer crops overall). Finally, it is worth noting that the dynamic resolution technique produces the most tokens on average; due to their tiling subroutine, S$^2$-based methods are constrained by the original image resolution and often only use about half the maximum tokens.
+Our primary finding is that dynamic resolution vision encoders with a large number of visual tokens perform uniformly well, and the best on high-resolution datasets. It is particularly interesting to compare dynamic resolution with 2048 vs. 3600 maximum tokens: the latter roughly corresponds to native HD 720p resolution and enjoys a substantial boost on high-resolution benchmarks, particularly ScreenSpot-Pro. Reinforcing the high-resolution trend, we find that multi-crop with S<sup>2</sup> outperforms standard multi-crop despite using fewer visual tokens (i.e., fewer crops overall). Finally, it is worth noting that the dynamic resolution technique produces the most tokens on average; due to their tiling subroutine, S<sup>2</sup>-based methods are constrained by the original image resolution and often only use about half the maximum tokens.
 
 #### Open research questions.
 
-While an increase in the resolution of the vision encoder substantially improves performance on high-resolution reasoning tasks, it comes at the cost of efficiency due to the quadratic complexity of attention with respect to the context length. With that said, each featurization technique we tested operates independently of the text prompt. It is an open question how to leverage text-conditioning to most efficiently tokenize the image—for example, if a specific question is asked about a high-resolution scene, the background could be encoded in a lower resolution to save on tokens. Similar ideas are present in the literature (e.g., the Q-Former from BLIP-2 \[5\]), but their initial promise has not yet been proven out for agentic tasks.
+While an increase in the resolution of the vision encoder substantially improves performance on high-resolution reasoning tasks, it comes at the cost of efficiency due to the quadratic complexity of attention with respect to the context length. With that said, each featurization technique we tested operates independently of the text prompt. It is an open question how to leverage text-conditioning to most efficiently tokenize the image—for example, if a specific question is asked about a high-resolution scene, the background could be encoded in a lower resolution to save on tokens. Similar ideas are present in the literature (e.g., the Q-Former from BLIP-2 [5]), but their initial promise has not yet been proven out for agentic tasks.
 
 | **Stage** | **MLP** | **Vision Encoder** | **LLM** | **Data** |
 |:---|:--:|:--:|:--:|:---|
-| 1.MLP Pretraining |  |  |  | Image–text alignment |
-| 2.Instruction Tuning |  |  |  | Single-image instruction tuning |
-| 3.Long Context & RAI |  |  |  | Long content, multi-image, RAI |
+| 1. MLP Pretraining | ✓ | × | × | Image–text alignment |
+| 2. Instruction Tuning | ✓ | ✓ | ✓ | Single-image instruction tuning |
+| 3. Long Context & RAI | ✓ | ✓ | ✓ | Long content, multi-image, RAI |
 
-Table 2: Training recipe for Phi-4-reasoning-vision-15B. Trainable modules are indicated with ; frozen modules with .
+Table 2: Training recipe for Phi-4-reasoning-vision-15B. Trainable modules are indicated with ✓; frozen modules with ×.
 
 | **Hyperparameter** | **Stage 1** | **Stage 2** | **Stage 3** |
 |:---|:--:|:--:|:--:|
@@ -130,7 +130,7 @@ Table 7 in the Appendix lists the public training data sources used across all 
 
 # 3 Training Data
 
-As with its language backbone Phi-4-Reasoning \[38\], Phi-4-reasoning-vision-15B was trained with a deliberate focus on data quality. Our final data mix consists of data primarily from three sources: open-source vision-language datasets which were meticulously filtered and improved, high-quality domain-specific data from other Microsoft teams, and high-quality data from targeted acquisitions. The overwhelming majority of our data lies in the first category: data which originated as open-source data, after which a significant amount of effort was dedicated to filtering and improving, whether by removing low-quality datasets or records, programmatically fixing errors in data formatting, or using open-source images as seeds to synthetically generate higher-quality accompanying text.
+As with its language backbone Phi-4-Reasoning [38], Phi-4-reasoning-vision-15B was trained with a deliberate focus on data quality. Our final data mix consists of data primarily from three sources: open-source vision-language datasets which were meticulously filtered and improved, high-quality domain-specific data from other Microsoft teams, and high-quality data from targeted acquisitions. The overwhelming majority of our data lies in the first category: data which originated as open-source data, after which a significant amount of effort was dedicated to filtering and improving, whether by removing low-quality datasets or records, programmatically fixing errors in data formatting, or using open-source images as seeds to synthetically generate higher-quality accompanying text.
 
 ![](images/2eca34222bab53042daad80c88eb423ca207badfebe0c649c155f34f227a9796.webp)
 
@@ -158,7 +158,7 @@ We employed a variety of techniques to get more mileage out of datasets, often w
 
 2.  Due to the limited amount of high-quality training data, we often asked our data to perform double-duty; for example, instead of having instruction-following data separate from the domain-specific data, we modified the text portion of data with ground-truth QA pairs to request and provide the answer in a specific format.
 
-3.  After generating high-quality caption data from open-source images, we created multi-image data by creating records in scrambled and caption-matching formats. For the former, ${\sim}5$ images are given, and then captions are requested in a random order, and occasionally additional images are sprinkled in later. For the latter, ${\sim}5$ images are given, and the request is to match captions to images. We believe that such data improves the model’s ability to attend to correct images in certain multi-image scenarios.
+3.  After generating high-quality caption data from open-source images, we created multi-image data by creating records in scrambled and caption-matching formats. For the former, $\sim 5$ images are given, and then captions are requested in a random order, and occasionally additional images are sprinkled in later. For the latter, $\sim 5$ images are given, and the request is to match captions to images. We believe that such data improves the model’s ability to attend to correct images in certain multi-image scenarios.
 
 4.  With a similar goal to item 3, we generated “what’s changed?” style data from pairs or triples of sequential screenshots, with the belief that such data improves the model’s ability to better navigate images in real-time, as is necessary for CUA or robotics scenarios.
 
@@ -174,9 +174,9 @@ Note that all spatial coordinates in our data are normalized to the range $[0.0,
 
 One of our goals was to train a model which was simultaneously proficient at both mathematics and computer-use. It is an open question in the research community to understand how datasets should be structured to induce generalizable representations across diverse reasoning tasks. Importantly, how data scale affects reasoning performance can lead to starkly different design decisions, e.g., training a single model on a large dataset vs. multiple models with targeted post-training for mathematics and computer use.
 
-Research on long-tailed classification robustness has suggested that balancing the data, or removing data from overrepresented tasks or subgroups, is an effective method for ensuring uniformly good performance \[6, 18, 10\]. Nevertheless, these insights are at odds with the scale-is-all-you-need data paradigm. We conducted a suite of experiments to better understand optimal data scale and ratios for multimodal reasoning tasks of math and science reasoning vs. computer use – our key focus areas for the model.
+Research on long-tailed classification robustness has suggested that balancing the data, or removing data from overrepresented tasks or subgroups, is an effective method for ensuring uniformly good performance [6, 18, 10]. Nevertheless, these insights are at odds with the scale-is-all-you-need data paradigm. We conducted a suite of experiments to better understand optimal data scale and ratios for multimodal reasoning tasks of math and science reasoning vs. computer use – our key focus areas for the model.
 
-We trained a smaller variation of our model (5B parameters), while varying the amount of mathematics and computer-use data for each run. Each dataset included the same subset of 1M general image-text pairs as a baseline. For mathematics data, we used the same dataset of 150K multimodal records, optionally duplicating each one 3 times. Next, we included up to 450K computer-use records, and optionally an additional 400K from Phi-Ground \[52\].
+We trained a smaller variation of our model (5B parameters), while varying the amount of mathematics and computer-use data for each run. Each dataset included the same subset of 1M general image-text pairs as a baseline. For mathematics data, we used the same dataset of 150K multimodal records, optionally duplicating each one 3 times. Next, we included up to 450K computer-use records, and optionally an additional 400K from Phi-Ground [52].
 
 Our finding is that it appears possible for a single model to have uniformly superior performance across multiple reasoning domains. In general, multimodal mathematics performance was not harmed by additional computer-use data, and vice versa. The most impressive improvements were obtained on ScreenSpot-V2 by including the Phi-Ground dataset; its high specialization to GUI grounding reinforces the importance of targeted novel data collection. It is also worth noting that increasing mathematics data while keeping computer-use data constant still improves computer-use benchmarks.
 
@@ -189,7 +189,7 @@ Our finding is that it appears possible for a single model to have uniformly sup
 | 1M | 150K | 150K | 1.3M | 44.2 | 36.9 | 29.8 |
 | 1M | 150K | 250K | 1.4M | **45.4** | 37.4 | 37.7 |
 
-Table 4: Varying the ratios of math and CUA data. Increasing math data by 3$\times$ while keeping computer-use data constant improves both math and computer-use benchmarks.
+Table 4: Varying the ratios of math and CUA data. Increasing math data by 3× while keeping computer-use data constant improves both math and computer-use benchmarks.
 
 #### Open research questions.
 
@@ -233,11 +233,11 @@ Figure 5: Phi-4-reasoning-vision-15B can interpret sequences of images, here rea
 
 # 5 Applications
 
-Phi-4-reasoning-vision-15B is a high-performing model across many vision-language tasks. It sees and understands the world by looking at a photo, document, chart, or screen and making sense of it. In practice that covers an enormous range of applications—just a few examples include: describing images and answering questions about them, interpreting changes and trends in image sequences, and recognizing objects, landmarks, and transcribing text. Several examples are shown in Figure 1 and  5.
+Phi-4-reasoning-vision-15B is a high-performing model across many vision-language tasks. It sees and understands the world by looking at a photo, document, chart, or screen and making sense of it. In practice that covers an enormous range of applications—just a few examples include: describing images and answering questions about them, interpreting changes and trends in image sequences, and recognizing objects, landmarks, and transcribing text. Several examples are shown in Figure 1 and 5.
 
 ## 5.1 Scientific and Mathematical Reasoning
 
-In addition to general vision and language tasks, Phi-4-reasoning-vision-15B was designed to excel at tasks that combine visual input with structured inference, such as solving math problems presented in visual form (e.g., handwritten or diagram-based questions), extracting and reasoning over quantitative information in documents and charts, and supporting multi-step reasoning in educational or scientific analysis contexts. Some examples are shown in Figure 6 and  7.
+In addition to general vision and language tasks, Phi-4-reasoning-vision-15B was designed to excel at tasks that combine visual input with structured inference, such as solving math problems presented in visual form (e.g., handwritten or diagram-based questions), extracting and reasoning over quantitative information in documents and charts, and supporting multi-step reasoning in educational or scientific analysis contexts. Some examples are shown in Figure 6 and 7.
 
 ![](images/4b6aacefce4b3a821bebd76247d5e546c4d4a94d6c4207d581b32123031d6161.webp)
 
@@ -263,9 +263,9 @@ Figure 8: Phi-4-reasoning-vision-15B can help navigate computer UIs, grounding i
 
 # 6 Evaluation
 
-Phi-4-reasoning-vision-15B was evaluated for accuracy and timing using two complementary open-source frameworks to ensure both rigorous and standardized analysis: Eureka ML Insights[^1] and VLMEvalKit[^2]. We report results on the following benchmarks: AI2D \[2\], ChartQA \[9\], HallusionBench \[15\], MathVerse \[24\], MathVision \[25\], MathVista \[26\], MMMU \[27\], MMStar \[29\], OCRBench \[33\], and ScreenSpot<sub>v2</sub>sc \[42\]. Accruacy results are presented for our model and compared to several current, open-weight non-thinking and thinking models in Tables 5 and 6, respectively.
+Phi-4-reasoning-vision-15B was evaluated for accuracy and timing using two complementary open-source frameworks to ensure both rigorous and standardized analysis: Eureka ML Insights[^1] and VLMEvalKit[^2]. We report results on the following benchmarks: AI2D [2], ChartQA [9], HallusionBench [15], MathVerse [24], MathVision [25], MathVista [26], MMMU [27], MMStar [29], OCRBench [33], and ScreenSpot<sub>v2</sub>sc [42]. Accruacy results are presented for our model and compared to several current, open-weight non-thinking and thinking models in Tables 5 and 6, respectively.
 
-| **Benchmark** | **Phi-4-reasoning-vision-15B** | **Phi-4-, reasoning-, vision-15B, –force, nothink** | **Phi-4-, mm-, instruct** | **Kimi-VL-, A3B-, Instruct** | **gemma-, 3-, 12b-it** | **Qwen3-, VL-8B-, Instruct, -4K** | **Qwen3-, VL-8B-, Instruct, -32K** | **Qwen3-, VL-32B-, Instruct, -4K** | **Qwen3-, VL-32B-, Instruct, -32K** |
+| **Benchmark** | **Phi-4-reasoning-vision-15B** | **Phi-4-reasoning-vision-15B–force nothink** | **Phi-4-mm-instruct** | **Kimi-VL-A3B-Instruct** | **gemma-3-12b-it** | **Qwen3-VL-8B-Instruct-4K** | **Qwen3-VL-8B-Instruct-32K** | **Qwen3-VL-32B-Instruct-4K** | **Qwen3-VL-32B-Instruct-32K** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | AI2D<sub>TEST</sub> | 84.8 | 84.7 | 68.6 | 84.6 | 80.4 | 82.7 | 83 | 84.8 | 85 |
 | ChartQA<sub>TEST</sub> | 83.3 | 76.5 | 23.5 | 87 | 39 | 83.1 | 83.2 | 84.3 | 84 |
@@ -280,7 +280,7 @@ Phi-4-reasoning-vision-15B was evaluated for accuracy and timing using two compl
 
 Table 5: Accuracy comparisons relative to popular open-weight, non-thinking models.
 
-| **Benchmark** | **Phi-4-reasoning-vision-15B** | **Phi-4-, reasoning-, vision-15B, –force, thinking** | **Kimi-VL-, A3B-, Thinking** | **gemma-, 3-12b-it** | **Qwen3-, VL-8B-, Thinking, -4K** | **Qwen3-, VL-8B-, Thinking, -40K** | **Qwen3-, VL-32B-, Thinking, -4K** | **Qwen3-, VL-32B-, Thinking, -40K** |
+| **Benchmark** | **Phi-4-reasoning-vision-15B** | **Phi-4-reasoning-vision-15B–force thinking** | **Kimi-VL-A3B-Thinking** | **gemma-3-12b-it** | **Qwen3-VL-8B-Thinking-4K** | **Qwen3-VL-8B-Thinking-40K** | **Qwen3-VL-32B-Thinking-4K** | **Qwen3-VL-32B-Thinking-40K** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | AI2D<sub>TEST</sub> | 84.8 | 79.7 | 81.2 | 80.4 | 83.5 | 83.9 | 86.9 | 87.2 |
 | ChartQA<sub>TEST</sub> | 83.3 | 82.9 | 73.3 | 39 | 78 | 78.6 | 78.5 | 79.1 |
@@ -303,13 +303,13 @@ To produce the accuracy-vs-compute plots in Figure 2, we randomly sampled 100 e
 
 Compared to recent popular, open-weight models, Phi-4-reasoning-vision-15B provides a desirable trade-off between accuracy and cost (as a function of inference time compute and output tokens).
 
-**Note:** All numbers here are the result of running benchmarks ourselves and may be lower than other previously shared numbers. Instead of quoting leaderboards, we performed our own benchmarking, so we could understand scaling performance as a function of output token counts for related models. We made our best effort to run fair evaluations and used recommended evaluation platforms with model-specific recommended settings and prompts provided for all third-party models. For Qwen models we use the recommended token counts and also ran evaluations matching our max output token count of 4096. For Phi-4-reasoning-vision-15B, we used our system prompt and chat template but did not do any custom user-prompting or parameter tuning, and we ran all evaluations with temperature${}=0.0$, greedy decoding, and 4096 max output tokens. These numbers are provided for comparison and analysis rather than as leaderboard claims. For maximum transparency and fairness, we will release all our evaluation logs publicly.
+**Note:** All numbers here are the result of running benchmarks ourselves and may be lower than other previously shared numbers. Instead of quoting leaderboards, we performed our own benchmarking, so we could understand scaling performance as a function of output token counts for related models. We made our best effort to run fair evaluations and used recommended evaluation platforms with model-specific recommended settings and prompts provided for all third-party models. For Qwen models we use the recommended token counts and also ran evaluations matching our max output token count of 4096. For Phi-4-reasoning-vision-15B, we used our system prompt and chat template but did not do any custom user-prompting or parameter tuning, and we ran all evaluations with temperature $= 0.0$, greedy decoding, and 4096 max output tokens. These numbers are provided for comparison and analysis rather than as leaderboard claims. For maximum transparency and fairness, we will release all our evaluation logs publicly.
 
 # 7 Safety
 
 As with other Phi models, Phi-4-reasoning-vision-15B was developed with safety as a core consideration throughout training and evaluation. The model was trained on a mixture of public safety datasets and internally generated examples designed to elicit behaviors the model should appropriately refuse, in alignment with Microsoft’s Responsible AI Principles. These safety-focused training signals help the model recognize and decline requests that fall outside intended or acceptable use.
 
-Specifically, Phase 3 of training (Section 2.3) incorporates dedicated open-source, responsible AI (RAI) data, including Hateful Memes \[16\], VLGuard \[48\], Think-in-Safety \[45\], WildGuard \[51\]. This data covers a range of safety-relevant scenarios such as hateful content detection, refusal of harmful requests, and safe reasoning under adversarial prompts.
+Specifically, Phase 3 of training (Section 2.3) incorporates dedicated open-source, responsible AI (RAI) data, including Hateful Memes [16], VLGuard [48], Think-in-Safety [45], WildGuard [51]. This data covers a range of safety-relevant scenarios such as hateful content detection, refusal of harmful requests, and safe reasoning under adversarial prompts.
 
 Phi-4-Reasoning-Vision-15B’s safety was evaluated using both quantitative and qualitative approaches. Automated red teaming was performed on Azure to assess safety risks across multiple risk categories, including disallowed content (sexual, violent, hateful, or self-harm content), copyright content and intellectual property, and jailbreak susceptibility. The evaluation assessed the model’s groundedness and its tendency to generate fabricated or misleading information. The safety evaluation built upon the established practices from the Phi-4-Reasoning model’s safety assessment. The multimodal nature of the model introduces additional safety considerations around visual content interpretation, and evaluations were conducted to assess the model’s behavior when presented with potentially harmful or misleading visual inputs.
 
@@ -406,7 +406,7 @@ We thank Rachel Ward for her extensive work on data collection and curation. We 
 
 [30] Junpeng Liu, Tianyue Ou, Yifan Song, Yuxiao Qu, Wai Lam, Chenyan Xiong, Wenhu Chen, Graham Neubig, and Xiang Yue. Harnessing webpage uis for text-rich visual understanding, 2024.
 
-[31] AI-MO Team. . <https://huggingface.co/AI-MO>, 2024.
+[31] AI-MO Team. NuminaMath. <https://huggingface.co/AI-MO>, 2024.
 
 [32] Zhijian Liu, Ligeng Zhu, Baifeng Shi, Zhuoyang Zhang, Yuming Lou, Shang Yang, Haocheng Xi, Shiyi Cao, Yuxian Gu, Dacheng Li, Xiuyu Li, Haotian Tang, Yunhao Fang, Yukang Chen, Cheng-Yu Hsieh, De-An Huang, An-Chieh Cheng, Jinyi Hu, Sifei Liu, Ranjay Krishna, Pavlo Molchanov, Jan Kautz, Hongxu Yin, Song Han, and Yao Lu. Nvila: Efficient frontier visual language models. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 4122–4134, June 2025.
 
@@ -444,7 +444,7 @@ We thank Rachel Ward for her extensive work on data collection and curation. We 
 
 [49] Penghao Wu and Saining Xie. V\*: Guided visual search as a core mechanism in multimodal llms, 2023.
 
-[50] HuggingFaceM4 Team. : A synthetic dataset for improving code generation of screenshot-to-code models. <https://huggingface.co/datasets/HuggingFaceM4/WebSight>, 2024.
+[50] HuggingFaceM4 Team. WebSight: A synthetic dataset for improving code generation of screenshot-to-code models. <https://huggingface.co/datasets/HuggingFaceM4/WebSight>, 2024.
 
 [51] Seungju Han, Kavel Rao, Allyson Ettinger, Liwei Jiang, Bill Yuchen Lin, Nathan Lambert, Yejin Choi, and Nouha Dziri. Wildguard: Open one-stop moderation tools for safety risks, jailbreaks, and refusals of llms, 2024.
 
@@ -454,27 +454,27 @@ We thank Rachel Ward for her extensive work on data collection and curation. We 
 
 | **Stage** | **Category** | **Datasets** |
 |:---|:---|:---|
-| **Stage 1: MLP Pretraining** | Image–Text Alignment | Bunny \[7\] |
-| **Stage 2: Single-Image Instruction Tuning** | Caption | Bunny \[7\] Recaptioned, Pixmo \[39\], LLaVA-OneVision \[22\] |
-|  | Diagram & Chart QA | LLaVA-OneVision \[22\], CoSyn \[11\] |
-|  | Document QA | Docmatix \[12\], LLaVA-OneVision \[22\] |
-|  | Object Detection | Open Images \[34\] |
-|  | OCR | LLaVA-OneVision \[22\], IAM \[17\] |
-|  | Perception | LLaVA-OneVision \[22\], VisOnlyQA \[46\] |
-|  | Text | NuminaMath \[31\], OpenThoughts \[35\] |
-|  | VQA | Bunny \[7\], LLaVA-OneVision \[22\], LLaVA-NeXT \[22\], ShareGPT4V \[43\], Pixmo \[39\] |
-|  | Math: OCR | NuminaMath \[31\] |
-|  | Math: Problem | LLaVA-OneVision \[22\], NuminaMath \[31\], MMR1 \[28\], Eedi \[13\] |
-|  | CUA: General | AGUVis \[1\], MultiUI \[30\], Pixmo \[39\], CoSyn \[11\], BigDocs \[4\] |
-|  | CUA: Grounding | PhiGround \[52\], SeeClick \[42\] |
-|  | CUA: HTML | WebSight \[50\] |
-|  | RAI | Hateful Memes \[16\], Think-in-Safety \[45\], WildGuard \[51\] |
-| **Stage 3: Long Context, Mulit-Image, and RAI** | Caption | Bunny \[7\] |
-|  | Document QA | Docmatix \[12\] |
-|  | VQA | M4-Instruct \[23\] |
-|  | Math & Science | VisualWebInstruct \[47\] |
-|  | CUA | AGUVis \[1\] |
-|  | RAI | Hateful Memes \[16\], VLGuard \[48\], Think-in-Safety \[45\], WildGuard \[51\] |
+| **Stage 1: MLP Pretraining** | Image–Text Alignment | Bunny [7] |
+| **Stage 2: Single-Image Instruction Tuning** | Caption | Bunny [7] Recaptioned, Pixmo [39], LLaVA-OneVision [22] |
+|  | Diagram & Chart QA | LLaVA-OneVision [22], CoSyn [11] |
+|  | Document QA | Docmatix [12], LLaVA-OneVision [22] |
+|  | Object Detection | Open Images [34] |
+|  | OCR | LLaVA-OneVision [22], IAM [17] |
+|  | Perception | LLaVA-OneVision [22], VisOnlyQA [46] |
+|  | Text | NuminaMath [31], OpenThoughts [35] |
+|  | VQA | Bunny [7], LLaVA-OneVision [22], LLaVA-NeXT [22], ShareGPT4V [43], Pixmo [39] |
+|  | Math: OCR | NuminaMath [31] |
+|  | Math: Problem | LLaVA-OneVision [22], NuminaMath [31], MMR1 [28], Eedi [13] |
+|  | CUA: General | AGUVis [1], MultiUI [30], Pixmo [39], CoSyn [11], BigDocs [4] |
+|  | CUA: Grounding | PhiGround [52], SeeClick [42] |
+|  | CUA: HTML | WebSight [50] |
+|  | RAI | Hateful Memes [16], Think-in-Safety [45], WildGuard [51] |
+| **Stage 3: Long Context, Mulit-Image, and RAI** | Caption | Bunny [7] |
+|  | Document QA | Docmatix [12] |
+|  | VQA | M4-Instruct [23] |
+|  | Math & Science | VisualWebInstruct [47] |
+|  | CUA | AGUVis [1] |
+|  | RAI | Hateful Memes [16], VLGuard [48], Think-in-Safety [45], WildGuard [51] |
 
 Table 7: Open-Source Training Data Sources for Stages 1–3.
 

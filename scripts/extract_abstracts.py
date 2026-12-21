@@ -357,6 +357,41 @@ def apply_passage_repairs(report):
     return report
 
 
+def retain_manual_reviews(reports, previous_path):
+    """Keep manual source reviews that no reviews.json entry can reproduce.
+
+    Alternate reading-order reviews and passage repairs are re-applied from reviews.json on every
+    run. A verbatim review recorded only in the previous index.json would otherwise be discarded
+    by a re-extraction. Only same-bytes sources are carried forward, and catalog-derived fields
+    are refreshed so the record stays bound to the current registration.
+    """
+    if not previous_path.exists():
+        return reports
+    previous = {r['id']: r for r in json.loads(previous_path.read_text())['reports'] if r.get('source_pdf')}
+    for report in reports:
+        old = previous.get(report['id'])
+        if (report.get('status') == 'source_reviewed' or not old
+                or old.get('status') != 'source_reviewed' or old.get('manual_review') is not True
+                or not isinstance(old.get('source_review'), dict)):
+            continue
+        review = old['source_review']
+        if (old.get('source_sha256') != report['source_sha256'] or review.get('source_sha256') != report['source_sha256']
+                or review.get('id') != report['id']
+                or hashlib.sha256(old['text'].encode()).hexdigest() != old.get('text_sha256')
+                or review.get('output_text_sha256') != old.get('text_sha256')
+                or not old.get('source_fragments')):
+            raise ValueError(f"Stale manual source review: {report['id']}")
+        carried = dict(old)
+        for key in ('title', 'document_type', 'source_url', 'source_version', 'models', 'reader_scope',
+                    'inspected_pages'):
+            if key in report:
+                carried[key] = report[key]
+        carried['manual_review'] = True
+        report.clear()
+        report.update(carried)
+    return reports
+
+
 def current_reports():
     models = json.loads((ROOT / 'model-coverage.json').read_text())['models']
     models = [m for m in models if m.get('lifecycle', 'active') == 'active'
@@ -552,6 +587,7 @@ def main():
     reports = [apply_passage_repairs(
         apply_source_review(extract_report(item, cache, args.scan_pages), cache, args.scan_pages))
         for item in items]
+    reports = retain_manual_reviews(reports, ROOT / 'abstracts/index.json')
     from web_sources import current_summaries
     web = current_summaries(ROOT, json.loads((ROOT / 'model-coverage.json').read_text())['models'])
     reports.extend(web)

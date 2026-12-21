@@ -14,19 +14,19 @@ Gemma Team, Google DeepMind
 
 # 1 Introduction
 
-The rapid evolution of large language models has driven the need for open-weight models with strong multimodal understanding, reasoning, and computational efficiency. Building upon the foundations of its predecessors \[10, 11, 12\], we introduce Gemma 4, the most capable and efficient generation in the Gemma model family to date. Gemma 4 offers natively multimodal architectures, capable of seamlessly processing text, images, and audio while achieving frontier-level performance on highly complex reasoning tasks. The Gemma 4 family is built to serve a variety of on-device hardware. The model suite includes both dense architectures (2.3B, 4.5B, 12B, and 31B parameters) and a Mixture-of-Experts \[20\] variant with 3.8B activated and 26B total parameters. We introduce several architectural and methodological innovations:
+The rapid evolution of large language models has driven the need for open-weight models with strong multimodal understanding, reasoning, and computational efficiency. Building upon the foundations of its predecessors [10, 11, 12], we introduce Gemma 4, the most capable and efficient generation in the Gemma model family to date. Gemma 4 offers natively multimodal architectures, capable of seamlessly processing text, images, and audio while achieving frontier-level performance on highly complex reasoning tasks. The Gemma 4 family is built to serve a variety of on-device hardware. The model suite includes both dense architectures (2.3B, 4.5B, 12B, and 31B parameters) and a Mixture-of-Experts [20] variant with 3.8B activated and 26B total parameters. We introduce several architectural and methodological innovations:
 
-- **Thinking mode for advanced reasoning:** We introduce a thinking mode \[30\] to Gemma 4 models. By outputting a reasoning trace before the response, models demonstrate improved capabilities in reasoning-heavy domains such as mathematics and coding.
+- **Thinking mode for advanced reasoning:** We introduce a thinking mode [30] to Gemma 4 models. By outputting a reasoning trace before the response, models demonstrate improved capabilities in reasoning-heavy domains such as mathematics and coding.
 
-- **Long-context efficiency:** Extended contexts lead to a memory explosion in the KV cache. We conserve a 5:1 ratio of local sliding window to global self-attention (4:1 for the 2.3B model) and use $p$-RoPE \[2\] as positional encoding. Combined with KV cache sharing \[38\] and the reuse of keys as values in global layers \[22\], these optimizations reduce the global KV cache footprint by up to 37.5%.
+- **Long-context efficiency:** Extended contexts lead to a memory explosion in the KV cache. We conserve a 5:1 ratio of local sliding window to global self-attention (4:1 for the 2.3B model) and use $p$-RoPE [2] as positional encoding. Combined with KV cache sharing [38] and the reuse of keys as values in global layers [22], these optimizations reduce the global KV cache footprint by up to 37.5%.
 
-- **Compute efficiency:** We release an autoregressive multi-token prediction (MTP) drafter head \[27\] designed for speculative decoding \[26\] to improve the decoding speed of our models.
+- **Compute efficiency:** We release an autoregressive multi-token prediction (MTP) drafter head [27] designed for speculative decoding [26] to improve the decoding speed of our models.
 
-- **Memory efficiency:** We provide quantized versions of our models trained with quantization-aware training \[19\] to reduce their parameter memory footprint and latency with minimal impact on quality.
+- **Memory efficiency:** We provide quantized versions of our models trained with quantization-aware training [19] to reduce their parameter memory footprint and latency with minimal impact on quality.
 
 - **Encoder-free architecture**: Gemma 4 models have frozen vision and audio encoders. We introduce a unified encoder-free architecture for the 12B model, which projects raw 40ms audio chunks and image patches into the LLM embedding space, alleviating the need for separate encoders and reducing memory fragmentation.
 
-In this technical report, we outline the different model architectures across model sizes as well as the pre-training and post-training recipe of Gemma 4. Through comprehensive benchmarks and human evaluations such as Arena \[5\], we demonstrate that Gemma 4 operates at a level comparable to larger, frontier open-source models across text, image, and audio modalities. We release the Gemma 4 models under an Apache 2.0 license, empowering developers and researchers everywhere to build upon, customize, and extend these capabilities.
+In this technical report, we outline the different model architectures across model sizes as well as the pre-training and post-training recipe of Gemma 4. Through comprehensive benchmarks and human evaluations such as Arena [5], we demonstrate that Gemma 4 operates at a level comparable to larger, frontier open-source models across text, image, and audio modalities. We release the Gemma 4 models under an Apache 2.0 license, empowering developers and researchers everywhere to build upon, customize, and extend these capabilities.
 
 | Model | Audio, Encoder | Vision, Encoder | Embedder | Einsums | Drafter |
 |:---|---:|---:|---:|---:|---:|
@@ -38,9 +38,9 @@ In this technical report, we outline the different model architectures across mo
 
 # 2 Model Architecture
 
-Gemma 4 models follow a decoder-only Transformer architecture \[43\]. Our models have pre-norm and post-norm with RMSNorm \[55\], and QKNorm \[16\].
+Gemma 4 models follow a decoder-only Transformer architecture [43]. Our models have pre-norm and post-norm with RMSNorm [55], and QKNorm [16].
 
-**Dense and MoE:** The Gemma 4 family of models comprises dense architectures, with effective 2.3B (**E2B**), effective 4.5B (**E4B**), **12B** and **31B** parameters, as well as an MoE model with 3.8B activated parameters for 26B total parameters (**26B-A4B**). E2B and E4B use per-layer embeddings as in Gemma 3n \[13\], making them 2.3B and 4.5B effective out of 5B and 8B total parameters respectively.
+**Dense and MoE:** The Gemma 4 family of models comprises dense architectures, with effective 2.3B (**E2B**), effective 4.5B (**E4B**), **12B** and **31B** parameters, as well as an MoE model with 3.8B activated parameters for 26B total parameters (**26B-A4B**). E2B and E4B use per-layer embeddings as in Gemma 3n [13], making them 2.3B and 4.5B effective out of 5B and 8B total parameters respectively.
 
 |               |     |         | Shards |     |         |
 |:--------------|:---:|:-------:|:------:|:---:|:-------:|
@@ -53,19 +53,19 @@ Gemma 4 models follow a decoder-only Transformer architecture \[43\]. Our model
 
 Table 2: Pre-training infrastructure with sharding by data, sequence (*Seq*), and replica.
 
-**Long-context efficiency:** Our local to global attention ratio patterns follow \[12\], that is, 4-to-1 local attention blocks for E2B and 5-to-1 for the rest. We improve memory efficiency by re-using keys as values in the global attention layers (except in E2B and E4B), *i*.*e*. , $\text{values} = \text{keys}$. We encode position with $p$-RoPE with $p=0.25$ on global attention layers and with RoPE on local attention layers, effectively reducing the global KV cache by 37.5%. The RoPE frequencies are set to 1M and 10k on global and local attention layers, respectively. Finally, we share the KV cache with ratios of 20/35 and 18/42 for the E2B and E4B model.
+**Long-context efficiency:** Our local to global attention ratio patterns follow [12], that is, 4-to-1 local attention blocks for E2B and 5-to-1 for the rest. We improve memory efficiency by re-using keys as values in the global attention layers (except in E2B and E4B), *i*.*e*. , $\text{values} = \text{keys}$. We encode position with $p$-RoPE with $p=0.25$ on global attention layers and with RoPE on local attention layers, effectively reducing the global KV cache by 37.5%. The RoPE frequencies are set to 1M and 10k on global and local attention layers, respectively. Finally, we share the KV cache with ratios of 20/35 and 18/42 for the E2B and E4B model.
 
 ## 2.1 Vision modality
 
-E2B and E4B Gemma models come with a 150M vision encoder, while larger models use a 550M encoder (except for the unified 12B). Both are Vision Transformers \[7\] with a patch size of 16, whose architectural differences are detailed in Table 10 in Appendix. Our vision encoders support variable aspect ratios (see Figure 2 and Algorithm 1) and incorporate both axial 2D-RoPE \[17\] with non-causal attention and 2D absolute positional embeddings. We restrict the maximum number of tokens, $N_\text{max}$ to the values $70,140, 280, 560$ and $1120$ (see Algorithm 1 for implementation details).
+E2B and E4B Gemma models come with a 150M vision encoder, while larger models use a 550M encoder (except for the unified 12B). Both are Vision Transformers [7] with a patch size of 16, whose architectural differences are detailed in Table 10 in Appendix. Our vision encoders support variable aspect ratios (see Figure 2 and Algorithm 1) and incorporate both axial 2D-RoPE [17] with non-causal attention and 2D absolute positional embeddings. We restrict the maximum number of tokens, $N_\text{max}$ to the values $70,140, 280, 560$ and $1120$ (see Algorithm 1 for implementation details).
 
 ## 2.2 Audio modality
 
-E2B and E4B Gemma models use a 305M audio encoder that processes audio in 40ms chunks with Mel filterbank inputs. The encoder architecture is based on the Universal Speech Model \[56\], consisting of two downsampling convolution layers followed by twelve Conformer layers \[15\]. While the architecture remains similar to that of Gemma 3n, we reduce the number of parameters by 55% (from 680M to 305M). We do not use vector quantization; the LLM ingests the continuous representations produced by the audio encoder. As with the vision encoder, we keep weights frozen during pre-training.
+E2B and E4B Gemma models use a 305M audio encoder that processes audio in 40ms chunks with Mel filterbank inputs. The encoder architecture is based on the Universal Speech Model [56], consisting of two downsampling convolution layers followed by twelve Conformer layers [15]. While the architecture remains similar to that of Gemma 3n, we reduce the number of parameters by 55% (from 680M to 305M). We do not use vector quantization; the LLM ingests the continuous representations produced by the audio encoder. As with the vision encoder, we keep weights frozen during pre-training.
 
 ## 2.3 Encoder-free architecture
 
-Gemma 4 12B is trained from scratch based on a new, unified, and encoder-free model paradigm, replacing the separate vision and audio encoders with lightweight projection modules. For the vision modality, Gemma 4 12B takes in 48$\times$48$\times$3 RGB patches, but replaces the 550M vision encoder by a single large matmul (35M parameters). Spatial awareness is maintained by adding 2D coordinate-based positional embeddings directly to the patch representations before a final LayerNorm layer \[1\].
+Gemma 4 12B is trained from scratch based on a new, unified, and encoder-free model paradigm, replacing the separate vision and audio encoders with lightweight projection modules. For the vision modality, Gemma 4 12B takes in 48$\times$48$\times$3 RGB patches, but replaces the 550M vision encoder by a single large matmul (35M parameters). Spatial awareness is maintained by adding 2D coordinate-based positional embeddings directly to the patch representations before a final LayerNorm layer [1].
 
 For audio, the 305M USM-based conformer encoder is *entirely discarded*. Raw audio is segmented into 40ms chunks at 16kHz, resulting in 640-dimensional vectors per chunk. These are projected directly into the LLM embedding space. Since audio is a temporal sequence, it does not require additional positional encoding.
 
@@ -89,7 +89,7 @@ We follow a similar pre-training as Gemma 3.
 
 Figure 1: The autoregressive MTP drafter (blue blocks on the right) is fed activations and KV cache from the main model (gray blocks).
 
-**Tokenizer.** We use the same tokenizer as Gemini Team \[9\] that is, a SentencePiece tokenizer \[24\] with split digits, preserved whitespace, and byte-level encodings. The vocabulary has 262k entries.
+**Tokenizer.** We use the same tokenizer as Gemini Team [9] that is, a SentencePiece tokenizer [24] with split digits, preserved whitespace, and byte-level encodings. The vocabulary has 262k entries.
 
 **Filtering.** We filter data to decontaminate benchmarks, and to reduce the risk of unwanted or unsafe utterances and the risk of recitation.
 
@@ -155,9 +155,9 @@ For the E2B and E4B drafters, we reduce the decoding overhead by replacing the p
 
 ## 2.7 Compute Infrastructure
 
-We train our models with TPUv4 and TPUv6e as outlined in Table 2. Each model configuration is optimized to minimize training step time. For our larger models, we leverage Slice-Granularity Elasticity \[9\], which allows continuous training with fewer “slices” of TPU chips when there is a localized failure. This reconfiguration reduces the delay caused by interruptions from many minutes to a few seconds.
+We train our models with TPUv4 and TPUv6e as outlined in Table 2. Each model configuration is optimized to minimize training step time. For our larger models, we leverage Slice-Granularity Elasticity [9], which allows continuous training with fewer “slices” of TPU chips when there is a localized failure. This reconfiguration reduces the delay caused by interruptions from many minutes to a few seconds.
 
-The optimizer state is sharded using an implementation of ZeRO-3 \[36\]. For multi-pod training, we perform a data replica reduction over the data center network, using the Pathways approach of Barham et al. \[3\]. We use the single controller programming paradigm of JAX \[37\] and Pathways, along with the GSPMD partitioner \[52\] and the MegaScale XLA compiler \[50\].
+The optimizer state is sharded using an implementation of ZeRO-3 [36]. For multi-pod training, we perform a data replica reduction over the data center network, using the Pathways approach of Barham et al. [3]. We use the single controller programming paradigm of JAX [37] and Pathways, along with the GSPMD partitioner [52] and the MegaScale XLA compiler [50].
 
 |                               | Gemma 4 |         | Gemma 3 |       |       |     |       |
 |:------------------------------|:-------:|:-------:|:-------:|:-----:|:-----:|:---:|:-----:|
@@ -182,7 +182,7 @@ In this section, we evaluate the IT models over a series of automated benchmarks
 
 ## 4.1 Human evaluation
 
-We report the performance of our 31B and 26B-A4B models on Arena \[5\] in blind side-by-side evaluations by human raters against other state-of-the-art models. We report Elo scores in Table 4. Gemma 4 31B is the top open model in the dense category, and both Gemma 4 31B and 26B-A4B show performance equal to much larger open models.
+We report the performance of our 31B and 26B-A4B models on Arena [5] in blind side-by-side evaluations by human raters against other state-of-the-art models. We report Elo scores in Table 4. Gemma 4 31B is the top open model in the dense category, and both Gemma 4 31B and 26B-A4B show performance equal to much larger open models.
 
 | *CoVoST (CorpusBLEU $\uparrow$ )* |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -210,7 +210,7 @@ As open models become central to enterprise infrastructure, provenance and secur
 
 ## 5.1 Governance & Assessment
 
-Our approach to assessing the benefits and risks of Gemma 4 reflects the foundation established in prior models, updated to account for its expanded multimodal capabilities. We maintain the belief that openness in AI can spread the benefits of these technologies across society, but this must be continuously evaluated against the risk of malicious uses that can cause individual and institutional harm \[48\].
+Our approach to assessing the benefits and risks of Gemma 4 reflects the foundation established in prior models, updated to account for its expanded multimodal capabilities. We maintain the belief that openness in AI can spread the benefits of these technologies across society, but this must be continuously evaluated against the risk of malicious uses that can cause individual and institutional harm [48].
 
 Gemma 4 models were developed in partnership with internal safety and responsible AI teams. Releasing these models required careful scrutiny of the evolving risks associated with LLMs and an understanding of how models are deployed in the wild. While an open model shares innovation across the AI ecosystem, we remain committed to providing educational resources to users and monitoring downstream model usage.
 
@@ -386,7 +386,7 @@ To mitigate these risks, Gemma 4 models underwent careful input data pre-process
 
 We conduct rigorous automated and human evaluations to understand the potential harms our models might cause. For all areas of safety testing, we saw major improvements in every category of content safety relative to previous Gemma models. Overall, Gemma 4 models significantly outperform Gemma 3 and 3n models in improving safety, while keeping unjustified refusals low.
 
-Importantly, all testing was conducted without safety filters to accurately evaluate the model’s inherent capabilities and behaviors. For both text-to-text and image-to-text modalities, and across all model sizes, the models produced minimal policy violations. We balance development speed with targeted safety testing, upholding the commitments laid out in our Frontier Safety Framework \[14\].
+Importantly, all testing was conducted without safety filters to accurately evaluate the model’s inherent capabilities and behaviors. For both text-to-text and image-to-text modalities, and across all model sizes, the models produced minimal policy violations. We balance development speed with targeted safety testing, upholding the commitments laid out in our Frontier Safety Framework [14].
 
 ## 5.4 Ethical Considerations and Risk Mitigation
 

@@ -19,13 +19,13 @@ Autoformalization aims to translate natural-language mathematical statements int
 
 # 1 Introduction
 
-Autoformalization aims to translate natural-language mathematical statements into formally verifiable statements in formal languages such as Lean \[26\], Coq \[3\], and Isabelle \[30\]. With recent advances in automated theorem proving \[17\] and formal verification \[4\], it has garnered growing interest \[41\] for underpinning data synthesis for theorem provers \[45, 46, 19, 53, 39, 32, 12\], the validation of informal mathematical reasoning \[56\], and the generation of verifiable code \[18, 37, 25\].
+Autoformalization aims to translate natural-language mathematical statements into formally verifiable statements in formal languages such as Lean [26], Coq [3], and Isabelle [30]. With recent advances in automated theorem proving [17] and formal verification [4], it has garnered growing interest [41] for underpinning data synthesis for theorem provers [45, 46, 19, 53, 39, 32, 12], the validation of informal mathematical reasoning [56], and the generation of verifiable code [18, 37, 25].
 
-The current mainstream approaches for autoformalization involve employing an LLM to translate informal mathematical problems into their corresponding formal statements. These approaches can be categorized into two types: (1) Directly distilling or prompting general-purpose LLMs, such as FormalMATH \[52\], which generates autoformalization training data using GPT-4, and FMC \[44\], which directly employs DeepSeek-R1\[9\] as the translation model. (2) Training a specialized model for the autoformalization task from scratch, starting with existing manually annotated informal-formal pairs and followed by supervision from human experts, such as Lean Workbook \[49\] and Kimina-Autoformalizer \[39\]. However, these two types of methods suffer from low accuracy and require substantial human effort to check and revise the human-generated formal statements \[52, 54\].
+The current mainstream approaches for autoformalization involve employing an LLM to translate informal mathematical problems into their corresponding formal statements. These approaches can be categorized into two types: (1) Directly distilling or prompting general-purpose LLMs, such as FormalMATH [52], which generates autoformalization training data using GPT-4, and FMC [44], which directly employs DeepSeek-R1[9] as the translation model. (2) Training a specialized model for the autoformalization task from scratch, starting with existing manually annotated informal-formal pairs and followed by supervision from human experts, such as Lean Workbook [49] and Kimina-Autoformalizer [39]. However, these two types of methods suffer from low accuracy and require substantial human effort to check and revise the human-generated formal statements [52, 54].
 
 Figure 1: **A case study to demonstrate the impact of formal knowledge and informal-to-formal reasoning capability on autoformalization models.** It shows that general-purpose models without formal knowledge make mistakes in code implementation, while specialized ones without reasoning capability struggle with problem understanding and informal-formal alignment. StepFun-Formalizer improves autoformalization performance by combining these two capabilities.
 
-We identify two key abilities for effective autoformalization models: **(1) Comprehensive mastery of domain knowledge in formal language.** A model must know how to express every mathematical concept in the target formal language. For instance, without familiarity with the Lean 4 definition of Euler’s totient function, it cannot formalize related problems (see Appendix E.1 in the FormalMATH paper \[52\]). Because formal data are scarce in general corpus \[45\] and significant differences exist between versions of formal languages (e.g., Lean 3 and Lean 4 \[8\]), general-purpose LLMs often mislearn or overlook crucial language details, limiting their performance (e.g., Claude4-thinking in Figure 1). **(2) Reasoning capability of natural language problem understanding and informal-formal alignment.** Models tackling real‐world problems must first grasp the intended meaning, which is something specialized models with annotated data in narrow scenarios struggle with (e.g., Kimina-Autoformalizer in Figure 1). Moreover, informal problem statements often omit details (e.g., type hints) that must be made explicit in formal language for rigorous verification. Overcoming these gaps requires strong informal‐to‐formal reasoning abilities, as demonstrated by StepFun-Formalizer(Figure 1) and earlier studies \[23, 47, 44\]. Quantitatively, we leveraged GPT-4o \[27\] to classify errors in roughly 10K generated outputs and had human experts annotate a 100-example subset from two autoformalization models (Figure 2, see Appendix B for more details). The results show that Kimina-Autoformalizer suffers a high rate of these two types of errors as an evidence of weak reasoning, whereas our model alleviates these problems.
+We identify two key abilities for effective autoformalization models: **(1) Comprehensive mastery of domain knowledge in formal language.** A model must know how to express every mathematical concept in the target formal language. For instance, without familiarity with the Lean 4 definition of Euler’s totient function, it cannot formalize related problems (see Appendix E.1 in the FormalMATH paper [52]). Because formal data are scarce in general corpus [45] and significant differences exist between versions of formal languages (e.g., Lean 3 and Lean 4 [8]), general-purpose LLMs often mislearn or overlook crucial language details, limiting their performance (e.g., Claude4-thinking in Figure 1). **(2) Reasoning capability of natural language problem understanding and informal-formal alignment.** Models tackling real‐world problems must first grasp the intended meaning, which is something specialized models with annotated data in narrow scenarios struggle with (e.g., Kimina-Autoformalizer in Figure 1). Moreover, informal problem statements often omit details (e.g., type hints) that must be made explicit in formal language for rigorous verification. Overcoming these gaps requires strong informal‐to‐formal reasoning abilities, as demonstrated by StepFun-Formalizer(Figure 1) and earlier studies [23, 47, 44]. Quantitatively, we leveraged GPT-4o [27] to classify errors in roughly 10K generated outputs and had human experts annotate a 100-example subset from two autoformalization models (Figure 2, see Appendix B for more details). The results show that Kimina-Autoformalizer suffers a high rate of these two types of errors as an evidence of weak reasoning, whereas our model alleviates these problems.
 
 To equip the model with these two abilities, we introduce ThinkingF, the first data synthesis and training pipeline for the autoformalization model with both domain knowledge and informal-to-formal reasoning capability. We implement this through two key components: (1) large-scale distillation and selection of data with formal knowledge from specialized models, and (2) informal-to-formal reasoning trajectories synthesis guided by an expert-designed autoformalization template.
 
@@ -33,21 +33,21 @@ To equip the model with these two abilities, we introduce ThinkingF, the first d
 
 Figure 2: **Categorical analysis for errors in autoformalization model.** “Kimina-Auto” refers to Kimina-Autoformalizer. It illustrates the proportion of two error types in autoformalization, both of which are mitigated in StepFun-Formalizer.
 
-Specifically, we first construct two datasets to respectively supplement domain knowledge and enhance the model’s reasoning ability. For domain knowledge, we collect informal-formal data pairs by employing a specialized model (e.g., Kimina-Autoformalizer) to translate a large number of natural language mathematical problems in public datasets (e.g., NuminaMath-1.5) into formal statements, followed by majority voting and an LLM-based judge to ensure data quality. For reasoning ability, we propose a reasoning template that involves problem decomposition and mathematical object mapping. With this template, we leverage a strong instruction-following model (e.g., Claude 3.7 Sonnet) to synthesize the reasoning process for each informal-formal data pair in existing human-annotated datasets. Next, we use the two datasets to perform supervised fine-tuning on a general-purpose LLM with strong informal mathematical and coding capabilities (e.g. DeepSeek-R1-Distill-Qwen), thereby integrating domain knowledge and informal-to-formal reasoning ability into a unified model. Finally, we apply reinforcement learning to the fine-tuned model to further promote the fusion of the two capabilities, using the BEq equivalence verification \[23\] as a verifiable reward (RLVR). The overview of ThinkingF is shown in Figure 3.
+Specifically, we first construct two datasets to respectively supplement domain knowledge and enhance the model’s reasoning ability. For domain knowledge, we collect informal-formal data pairs by employing a specialized model (e.g., Kimina-Autoformalizer) to translate a large number of natural language mathematical problems in public datasets (e.g., NuminaMath-1.5) into formal statements, followed by majority voting and an LLM-based judge to ensure data quality. For reasoning ability, we propose a reasoning template that involves problem decomposition and mathematical object mapping. With this template, we leverage a strong instruction-following model (e.g., Claude 3.7 Sonnet) to synthesize the reasoning process for each informal-formal data pair in existing human-annotated datasets. Next, we use the two datasets to perform supervised fine-tuning on a general-purpose LLM with strong informal mathematical and coding capabilities (e.g. DeepSeek-R1-Distill-Qwen), thereby integrating domain knowledge and informal-to-formal reasoning ability into a unified model. Finally, we apply reinforcement learning to the fine-tuned model to further promote the fusion of the two capabilities, using the BEq equivalence verification [23] as a verifiable reward (RLVR). The overview of ThinkingF is shown in Figure 3.
 
-Based on this pipeline, we develop two sizes of autoformalization LLMs, StepFun-Formalizer-7B and StepFun-Formalizer-32B. We evaluate them using the BEq verification on mainstream benchmarks, including FormalMATH-Lite\[52\], ProverBench\[32\] and CombiBench\[21\]. Specifically, StepFun-Formalizer-32B achieves 40.5% on FormalMATH-Lite and 26.7% on ProverBench in BEq@1 score \[23\], setting new SOTA results among both specialized and general-purpose models.
+Based on this pipeline, we develop two sizes of autoformalization LLMs, StepFun-Formalizer-7B and StepFun-Formalizer-32B. We evaluate them using the BEq verification on mainstream benchmarks, including FormalMATH-Lite[52], ProverBench[32] and CombiBench[21]. Specifically, StepFun-Formalizer-32B achieves 40.5% on FormalMATH-Lite and 26.7% on ProverBench in BEq@1 score [23], setting new SOTA results among both specialized and general-purpose models.
 
 # 2 Related Work
 
 #### Large Language Models for Autoformalization.
 
-Autoformalization is the process of converting mathematical expressions from natural language into their formal language representations \[41\]. Traditional rule-based autoformalization methods are complex to implement and difficult to generalize \[13\]. Therefore, we mainly focus on LLM-based methods. Earlier works enhance the autoformalization capability of existing LLMs by in-context learning \[43\], data synthesis with back-translation \[13, 2, 42\], retrieval-augmented generation \[23\], natural language inference \[49\], and expert iteration with LLM judgers \[39\]. Mathesis \[47\] is the first autoformalization model with reinforcement learning in its training process, but it does not perform informal-to-formal reasoning during translation, resulting in informal-formal misalignment. Moreover, since Mathesis’s model and evaluation methods are not publicly available, we are unable to make a performance comparison. For other public works, we compare with them in Section 5.
+Autoformalization is the process of converting mathematical expressions from natural language into their formal language representations [41]. Traditional rule-based autoformalization methods are complex to implement and difficult to generalize [13]. Therefore, we mainly focus on LLM-based methods. Earlier works enhance the autoformalization capability of existing LLMs by in-context learning [43], data synthesis with back-translation [13, 2, 42], retrieval-augmented generation [23], natural language inference [49], and expert iteration with LLM judgers [39]. Mathesis [47] is the first autoformalization model with reinforcement learning in its training process, but it does not perform informal-to-formal reasoning during translation, resulting in informal-formal misalignment. Moreover, since Mathesis’s model and evaluation methods are not publicly available, we are unable to make a performance comparison. For other public works, we compare with them in Section 5.
 
 The main difference between our method and the aforementioned works is that we equipped the model with both domain knowledge of formal language and informal-to-formal reasoning capabilities, thereby significantly improving its autoformalization capability.
 
 #### Reasoning-Enhanced Large Language Models.
 
-Inspired by the powerful and effective RL paradigm of general reasoning LLMs like OpenAI-o1 \[28\], DeepSeek-R1 \[9\], and Kimi-K1.5 \[14\], some previous works attempt to integrate reasoning capabilities from general-purpose LLMs into domain-specific LLMs to enhance their performance in solving complex problems, such as Fin-R1 \[24\], Table-R1 \[48\], CodeV-R1 \[57\], and R1-Code-Interpreter \[7\].
+Inspired by the powerful and effective RL paradigm of general reasoning LLMs like OpenAI-o1 [28], DeepSeek-R1 [9], and Kimi-K1.5 [14], some previous works attempt to integrate reasoning capabilities from general-purpose LLMs into domain-specific LLMs to enhance their performance in solving complex problems, such as Fin-R1 [24], Table-R1 [48], CodeV-R1 [57], and R1-Code-Interpreter [7].
 
 Since prior works rely on abundant corpora and general LLMs with rich domain knowledge, they typically distil these models to obtain domain-specific reasoning data, but distillation often limits performance below teacher models. In contrast, we first enhance the general model with formal knowledge, then train for reasoning, achieving performance that matches or exceeds both specialized and general models.
 
@@ -61,7 +61,7 @@ Given an informal mathematical problem $x$ as the input to an autoformalization 
 
 \(2\) $y$ is semantically equivalent to $x$.
 
-Due to the difficulty of automating the strict judgment of semantic equivalence between a model-generated formal statement and an informal problem, we use human-annotated formal statements as the ground truth. We then assess correctness by checking if the model’s formalization is equivalent to the human-annotated ground truth using the proof assistant, as in previous work \[23\]:
+Due to the difficulty of automating the strict judgment of semantic equivalence between a model-generated formal statement and an informal problem, we use human-annotated formal statements as the ground truth. We then assess correctness by checking if the model’s formalization is equivalent to the human-annotated ground truth using the proof assistant, as in previous work [23]:
 
 Two formal statements $y_1$ and $y_2$ are bidirectional extended definitional equivalence (denoted as $y_1 \sim y_2$) if and only if there exists a formal proof that derives $y_2$ from $y_1$ using semantics-preserving tactics, and vice versa.
 
@@ -79,7 +79,7 @@ The data synthesis and training pipeline of ThinkingF consists of 4 stages (Figu
 
 ### 4.1.1 Informal Problem Preparation
 
-Our distillation pipeline begins with the informal mathematical problems $\{x_i\}$ from an open-source dataset, NuminaMath-1.5. Following Kimina-Autoformalizer\[39\], we first filter the dataset by manual rules (see Appendix A for details), resulting in approximately 256K informal problems.
+Our distillation pipeline begins with the informal mathematical problems $\{x_i\}$ from an open-source dataset, NuminaMath-1.5. Following Kimina-Autoformalizer[39], we first filter the dataset by manual rules (see Appendix A for details), resulting in approximately 256K informal problems.
 
 ### 4.1.2 Formal Statement Generation and Selection
 
@@ -87,7 +87,7 @@ We prompt Kimina-Autoformalizer to generate 16 candidate formal statements $\{y_
 
 **(1) Syntax Check.** We use the Lean4 REPL to perform syntax checking on the formal statements $\{y_{ij}\}_{j=1}^{16}$, and retain the syntactic correct statements, denoted as $\{y^*_{ij}\}_{j=1}^{m_i}$, where $m_i$ is the number of syntactically correct statements..
 
-**(2) Majority Voting.** It is observed that majority voting can significantly improve the performance of autoformalization models (Table 1), just as it does in coding \[16\] and informal math \[40\] tasks.
+**(2) Majority Voting.** It is observed that majority voting can significantly improve the performance of autoformalization models (Table 1), just as it does in coding [16] and informal math [40] tasks.
 
 | Metrics | FormalMATH-Lite | ProverBench | CombiBench |
 |:--------|:---------------:|:-----------:|:----------:|
@@ -116,15 +116,15 @@ According to the previous error analysis of LLM-based autoformalization, we prop
 
 **(1) Informal Problem Understanding.** Before delving into the details of formal languages, the model needs to deeply understand the natural language problem, including rephrasing the original question, analyzing its high-level logical structure with the decomposition of the mathematical concepts and corresponding objects involved.
 
-**(2) Informal-to-Formal Analysis.** To bridge the misalignment between natural and formal language, the model should first consider the tricky issues that may arise during formalization. Then, following a divide-and-conquer paradigm \[6\], the model maps the natural language mathematical objects to formal language.
+**(2) Informal-to-Formal Analysis.** To bridge the misalignment between natural and formal language, the model should first consider the tricky issues that may arise during formalization. Then, following a divide-and-conquer paradigm [6], the model maps the natural language mathematical objects to formal language.
 
 ### 4.2.2 Synthesizing reasoning trajectories upon existing human-annotated data.
 
-To maximize the correctness of the model’s reasoning, we use informal problems with a human-annotated ground-truth formal statement (denoted as $\{(\hat{x}_i, \hat{y}_i)\}$) as seed data. Following previous work \[39, 19\], the human-annotated data mainly comes from the matched informal-formal statements in automated theorem-proving datasets (see Section 5.1 for details). With the annotated data pairs $\{(\hat{x}_i, \hat{y}_i)\}$, we prompt Claude 3.7 Sonnet(since it has strong instruction-following capabilities) to generate a reasoning trajectory $\hat{c}_i$ from $\hat{x}_i$ to $\hat{y}_i$ following our reasoning template. In total, we synthesize 5.8K instances of informal-to-formal reasoning data.
+To maximize the correctness of the model’s reasoning, we use informal problems with a human-annotated ground-truth formal statement (denoted as $\{(\hat{x}_i, \hat{y}_i)\}$) as seed data. Following previous work [39, 19], the human-annotated data mainly comes from the matched informal-formal statements in automated theorem-proving datasets (see Section 5.1 for details). With the annotated data pairs $\{(\hat{x}_i, \hat{y}_i)\}$, we prompt Claude 3.7 Sonnet(since it has strong instruction-following capabilities) to generate a reasoning trajectory $\hat{c}_i$ from $\hat{x}_i$ to $\hat{y}_i$ following our reasoning template. In total, we synthesize 5.8K instances of informal-to-formal reasoning data.
 
 ## 4.3 Two-Stage Supervised Fine-tuning
 
-With the knowledge-distilled dataset $\{(x_i, y_i)\}$ and the reasoning dataset $\{(\hat{x}_i, \hat{c}_i, \hat{y}_i)\}$, we conduct two-stage supervised fine-tuning (SFT) on DeepSeek-R1-Distill-Qwen, known for its strong reasoning performance in informal mathematics and coding. Specifically, in the first stage of supervised fine-tuning, $x_i$ is used as the input, and special tokens `<think></think>` are inserted before the corresponding output $y_i$ to ensure internal format consistency within the model \[31\] and maintain its reasoning capability. During the second-stage supervised fine-tuning, we follow the standard format for reasoning models \[9\] by enclosing the reasoning trajectory $\hat{c}_i$ within `<think>` and `</think>` in the output, i.e., `<think>` $\hat{c}_i$ `</think>` $\hat{y}_i$. After the two-stage supervised fine-tuning, we obtain a preliminary model, StepFun-Formalizer-SFT, equipped with both formal domain knowledge and informal-to-formal reasoning capability.
+With the knowledge-distilled dataset $\{(x_i, y_i)\}$ and the reasoning dataset $\{(\hat{x}_i, \hat{c}_i, \hat{y}_i)\}$, we conduct two-stage supervised fine-tuning (SFT) on DeepSeek-R1-Distill-Qwen, known for its strong reasoning performance in informal mathematics and coding. Specifically, in the first stage of supervised fine-tuning, $x_i$ is used as the input, and special tokens `<think></think>` are inserted before the corresponding output $y_i$ to ensure internal format consistency within the model [31] and maintain its reasoning capability. During the second-stage supervised fine-tuning, we follow the standard format for reasoning models [9] by enclosing the reasoning trajectory $\hat{c}_i$ within `<think>` and `</think>` in the output, i.e., `<think>` $\hat{c}_i$ `</think>` $\hat{y}_i$. After the two-stage supervised fine-tuning, we obtain a preliminary model, StepFun-Formalizer-SFT, equipped with both formal domain knowledge and informal-to-formal reasoning capability.
 
 ## 4.4 Reinforcement Learning With Verifiable Reward
 
@@ -134,7 +134,7 @@ To further enhance the model’s reasoning capability, we perform RL on StepFun-
 0, & \text{otherwise}
 \end{cases}$$
 
-Taking both training speed and performance into account, we choose Group Relative Policy Optimization (GRPO) algorithm \[35\] in reinforcement learning training, which eliminates the value function and estimates the advantage in a group-relative manner. We also incorporate several improvements from Dynamic Sampling Policy Optimization (DAPO) \[51\], including dynamic sampling and token-level loss.
+Taking both training speed and performance into account, we choose Group Relative Policy Optimization (GRPO) algorithm [35] in reinforcement learning training, which eliminates the value function and estimates the advantage in a group-relative manner. We also incorporate several improvements from Dynamic Sampling Policy Optimization (DAPO) [51], including dynamic sampling and token-level loss.
 
 # 5 Experiments
 
@@ -144,14 +144,14 @@ In this section, we present the implementation details of ThinkingF(Sec. 5.1). W
 
 |            | Dataset                 | Size |
 |:----------:|:------------------------|:----:|
-|  Training  | MiniF2F \[55\]          | 488  |
-|            | ProofNet \[2\]          | 357  |
-|            | PutnamBench \[38\]      | 659  |
-|            | Compfiles \[33\]        | 115  |
-|            | FormalMATH-Train \[52\] | 5135 |
-| Evaluation | FormalMATH-Lite \[52\]  | 425  |
-|            | ProverBench \[32\]      | 174  |
-|            | CombiBench \[21\]       | 100  |
+|  Training  | MiniF2F [55]          | 488  |
+|            | ProofNet [2]          | 357  |
+|            | PutnamBench [38]      | 659  |
+|            | Compfiles [33]        | 115  |
+|            | FormalMATH-Train [52] | 5135 |
+| Evaluation | FormalMATH-Lite [52]  | 425  |
+|            | ProverBench [32]      | 174  |
+|            | CombiBench [21]       | 100  |
 
 Table 2: **Data partitions and sizes.** We select a subset of the three most recent datasets for evaluation to ensure fairness, with the remaining datasets for training. Specifically, we use a subset of FormalMATH (FormalMATH-Lite) for evaluation, and the remaining (FormalMATH-Train) for training.
 
@@ -179,23 +179,23 @@ Table 2: **Data partitions and sizes.** We select a subset of the three most rec
 
 #### Datasets.
 
-The datasets we use for reasoning synthesis, RL training, and evaluation are all collected from automated theorem-proving problem sets (Table 2), which contain informal math problems paired with human-annotated (or model-generated with manually reviewed) formal statements. For problems containing multiple subproblems or lemmas, we retain only the last one. To prevent data contamination, we perform 13-gram decontamination \[5\] and remove training-evaluation overlaps based on problem names.
+The datasets we use for reasoning synthesis, RL training, and evaluation are all collected from automated theorem-proving problem sets (Table 2), which contain informal math problems paired with human-annotated (or model-generated with manually reviewed) formal statements. For problems containing multiple subproblems or lemmas, we retain only the last one. To prevent data contamination, we perform 13-gram decontamination [5] and remove training-evaluation overlaps based on problem names.
 
 #### Training.
 
-We start our training process with DeepSeek-R1-Distill-Qwen-7B / 32B. In SFT, we train the models for 2 epochs with a learning rate of $2.0 \times 10^{-5}$ and a batch size of 128 in the first stage, and 8 in the second stage. In RL, we use a batch size of 128, a learning rate of $1.0 \times 10^{-6}$, and train 450 steps for the 7B model and 350 steps for the 32B model. The rollout temperature is 1.0. We use the Kimina Lean Server \[34\], equipped with 100 CPU cores and 400 GB of memory, under a 60-second time limit for equivalence verification. The SFT and RL stages are respectively executed on 8 and 32 A800-80G GPUs. The context lengths are 16384. The training of 7B and 32B takes 45.38 hours and 55.85 hours. After training, we obtain StepFun-Formalizer-7B / 32B.
+We start our training process with DeepSeek-R1-Distill-Qwen-7B / 32B. In SFT, we train the models for 2 epochs with a learning rate of $2.0 \times 10^{-5}$ and a batch size of 128 in the first stage, and 8 in the second stage. In RL, we use a batch size of 128, a learning rate of $1.0 \times 10^{-6}$, and train 450 steps for the 7B model and 350 steps for the 32B model. The rollout temperature is 1.0. We use the Kimina Lean Server [34], equipped with 100 CPU cores and 400 GB of memory, under a 60-second time limit for equivalence verification. The SFT and RL stages are respectively executed on 8 and 32 A800-80G GPUs. The context lengths are 16384. The training of 7B and 32B takes 45.38 hours and 55.85 hours. After training, we obtain StepFun-Formalizer-7B / 32B.
 
 ## 5.2 Experimental Settings
 
 #### Benchmarks and Baselines
 
-To show the performance of StepFun-Formalizer, we evaluate it on both in-domain and out-of-distribution (OOD) benchmarks. For in-domain evaluation, we use FormalMATH-Lite \[52\], which shares a similar distribution with our training data (Table 2). For OOD evaluation, we use ProverBench \[32\] and CombiBench \[21\]. Some formal statements in these two datasets include additional definitions, functions, and lemmas. We provide them as prompts and ask the model to generate main theorems, to evaluate its generalizability. The benchmarks encompass various areas, including algebra, number theory, and calculus, with difficulty levels ranging from high school to undergraduate.
+To show the performance of StepFun-Formalizer, we evaluate it on both in-domain and out-of-distribution (OOD) benchmarks. For in-domain evaluation, we use FormalMATH-Lite [52], which shares a similar distribution with our training data (Table 2). For OOD evaluation, we use ProverBench [32] and CombiBench [21]. Some formal statements in these two datasets include additional definitions, functions, and lemmas. We provide them as prompts and ask the model to generate main theorems, to evaluate its generalizability. The benchmarks encompass various areas, including algebra, number theory, and calculus, with difficulty levels ranging from high school to undergraduate.
 
-We compare StepFun-Formalizer with advanced general-purpose LLMs, including o3-pro \[29\], Claude4-thinking \[1\], Gemini-2.5-thinking \[11\], DeepSeek-R1 and DeepSeek-R1-Distill-Qwen-7B \[9\]. Besides, we also evaluate specialized models, including LeanFormalizer \[36\], Herald Translator \[10\], Goedel-Formalizer \[19\] and Kimina-Autoformalizer\[39\].
+We compare StepFun-Formalizer with advanced general-purpose LLMs, including o3-pro [29], Claude4-thinking [1], Gemini-2.5-thinking [11], DeepSeek-R1 and DeepSeek-R1-Distill-Qwen-7B [9]. Besides, we also evaluate specialized models, including LeanFormalizer [36], Herald Translator [10], Goedel-Formalizer [19] and Kimina-Autoformalizer[39].
 
 #### Metrics.
 
-We use the BEq@$k$ \[23\] metric to evaluate the models, which is the portion of samples where predicted statements are BEq to ground-truths at least once in $k$ attempts: $$\begin{align*}
+We use the BEq@$k$ [23] metric to evaluate the models, which is the portion of samples where predicted statements are BEq to ground-truths at least once in $k$ attempts: $$\begin{align*}
     &\text{BEq@}k = \frac{1}{N} \sum_{i=1}^{N} \max_{j \in \{1, \cdots, k\}} \mathds{1}{(}y_{i,j} \sim \hat{y}_{i})
 \end{align*}$$
 
@@ -233,7 +233,7 @@ Table 4: Comparison of the roles of the two training datasets of the SFT stage.
 
 #### The designed reasoning template helps the model better perform informal-to-formal translation.
 
-To show the effectiveness of the reasoning template, we replace the reasoning data in SFT with reasoning trajectories directly distilled from a general-purpose LLM. Specifically, we prompt Claude4-thinking \[1\], a reasoning model of the same series as Claude 3.7 Sonnet, which we used to synthesize reasoning trajectories, to translate the problems in annotated datasets into formal statements, and use BEq to select the correct translations along with reasoning. The training results are shown in Table 5. It indicates that the reasoning process produced by Claude4-thinking causes a significant decline in the model’s performance. We observe that, during formalization, the general reasoning model devotes its efforts to *solving* the informal problem instead of *formalizing* it, and thereby constraining its overall learning capability (refer to Appendix B for examples).
+To show the effectiveness of the reasoning template, we replace the reasoning data in SFT with reasoning trajectories directly distilled from a general-purpose LLM. Specifically, we prompt Claude4-thinking [1], a reasoning model of the same series as Claude 3.7 Sonnet, which we used to synthesize reasoning trajectories, to translate the problems in annotated datasets into formal statements, and use BEq to select the correct translations along with reasoning. The training results are shown in Table 5. It indicates that the reasoning process produced by Claude4-thinking causes a significant decline in the model’s performance. We observe that, during formalization, the general reasoning model devotes its efforts to *solving* the informal problem instead of *formalizing* it, and thereby constraining its overall learning capability (refer to Appendix B for examples).
 
 |                     |             |            |         |          |
 |:--------------------|:-----------:|:----------:|:-------:|:--------:|
@@ -256,7 +256,7 @@ To show the performance improvement brought by reinforcement learning, we evalua
 
 Figure 5: The proportion (%) of provable formal statements among 10K problems from NuminaMath-1.5 in each domain.
 
-We conduct a simulation experiment to show the performance of StepFun-Formalizer in end-to-end theorem proving from natural language \[47\]. Specifically, we randomly select 10K problems in NuminaMath-1.5, translate them into formal statements using StepFun-Formalizer-7B and Kimina-Autoformalizer-7B, and then use Kimina-Prover-7B \[39\] to generate 16 proofs for each statement. The results show that Kimina-Prover proves 4940 formal statements from StepFun-Formalizer-7B and 4549 from Kimina-Autoformalizer-7B. Detailed statistics of provable statements in each domain are shown in Figure 5. Our model generates a higher proportion of provable formal statements across all domains except inequalities, highlighting its effectiveness in end-to-end theorem proving.
+We conduct a simulation experiment to show the performance of StepFun-Formalizer in end-to-end theorem proving from natural language [47]. Specifically, we randomly select 10K problems in NuminaMath-1.5, translate them into formal statements using StepFun-Formalizer-7B and Kimina-Autoformalizer-7B, and then use Kimina-Prover-7B [39] to generate 16 proofs for each statement. The results show that Kimina-Prover proves 4940 formal statements from StepFun-Formalizer-7B and 4549 from Kimina-Autoformalizer-7B. Detailed statistics of provable statements in each domain are shown in Figure 5. Our model generates a higher proportion of provable formal statements across all domains except inequalities, highlighting its effectiveness in end-to-end theorem proving.
 
 # 6 Conclusion
 
@@ -386,7 +386,7 @@ This work is partially supported by the Strategic Priority Research Program of t
 
 ## A.1 Informal Problem Preparation
 
-To obtain high-quality informal mathematical problems for knowledge distillation (Section 4.1), we use manual rules to filter the problems in NuminaMath-1.5\[15\]. Specifically, we retain data samples that satisfy the following requirements:
+To obtain high-quality informal mathematical problems for knowledge distillation (Section 4.1), we use manual rules to filter the problems in NuminaMath-1.5[15]. Specifically, we retain data samples that satisfy the following requirements:
 
 1.  The problem needs to be complete and should not contain multiple sub-questions, which can be determined by the `problem_is_valid` field.
 
@@ -398,7 +398,7 @@ After filtering, we collect 256K informal problems from the 896K data in NuminaM
 
 ## A.2 Dataset Construction
 
-In the knowledge distillation stage (Section 4.1), we follow Kimina-Autoformalizer\[39\], using the same prompts (Figure 6(a)) and inference hyperparameters. In the reasoning trajectory synthesis stage (Section 4.2), we use the reasoning template (Figure 12, Page 15) with few-shot examples (Figure 13$\sim$15, Page 16$\sim$21) to prompt `claude-3-7-sonnet-20250219` for reasoning synthesis. We set the temperature to 0.6, and the maximum context length is 16384.
+In the knowledge distillation stage (Section 4.1), we follow Kimina-Autoformalizer[39], using the same prompts (Figure 6(a)) and inference hyperparameters. In the reasoning trajectory synthesis stage (Section 4.2), we use the reasoning template (Figure 12, Page 15) with few-shot examples (Figure 13$\sim$15, Page 16$\sim$21) to prompt `claude-3-7-sonnet-20250219` for reasoning synthesis. We set the temperature to 0.6, and the maximum context length is 16384.
 
 ![](images/c740a89fd6edeb29cbc59cbb11c5008a0308135918a5b7e08de8dc33b4c4dc10.webp)
 
@@ -422,13 +422,13 @@ We align the hyperparameters of the evaluated specialized models with those they
 
 #### Prompts.
 
-For a specialized model, if its training prompt has been released, we use the released prompt for evaluation, such as Goedel-Formalizer \[19\]. Otherwise, we use the prompt in Figure 6(a). Following EvalPlus \[22\], we prepend the header in benchmarks as the response prefix for specialized models to maximize their performance. For general-purpose models, since some of them do not understand the autoformalization task well (e.g., DeepSeek-R1-Distill-Qwen-7B), we add additional instructions (Figure 6(c)) to prevent them from generating a formal proof. For StepFun-Formalizer, we keep the evaluation prompt consistent with RL training, i.e. Figure 6(a)(b).
+For a specialized model, if its training prompt has been released, we use the released prompt for evaluation, such as Goedel-Formalizer [19]. Otherwise, we use the prompt in Figure 6(a). Following EvalPlus [22], we prepend the header in benchmarks as the response prefix for specialized models to maximize their performance. For general-purpose models, since some of them do not understand the autoformalization task well (e.g., DeepSeek-R1-Distill-Qwen-7B), we add additional instructions (Figure 6(c)) to prevent them from generating a formal proof. For StepFun-Formalizer, we keep the evaluation prompt consistent with RL training, i.e. Figure 6(a)(b).
 
 ## A.5 BEq Verification
 
 #### Using an additional theorem-proving model to check the equivalence of formal statements incurs significant computational overhead, while providing only marginal accuracy gains.
 
-We randomly sample 320 formal statements generated by the model and conduct equivalence checking with the ground truth using both Lean4’s built-in search tactic `exact?` and InternLM-Math-Plus-20B \[50\], as in the BEq paper \[23\]. The results show that the latter identified only 3 more correct formal statements than the former, while taking approximately 4 times longer time cost (3 min vs 12 min) and requiring additional GPU resources (CPU only vs 8 A100-80G GPUs). Considering the computational cost of RL training and large-scale evaluation, we choose to use only `exact?` for equivalence checking.
+We randomly sample 320 formal statements generated by the model and conduct equivalence checking with the ground truth using both Lean4’s built-in search tactic `exact?` and InternLM-Math-Plus-20B [50], as in the BEq paper [23]. The results show that the latter identified only 3 more correct formal statements than the former, while taking approximately 4 times longer time cost (3 min vs 12 min) and requiring additional GPU resources (CPU only vs 8 A100-80G GPUs). Considering the computational cost of RL training and large-scale evaluation, we choose to use only `exact?` for equivalence checking.
 
 # B Further Analysis
 
@@ -454,7 +454,7 @@ To identify the key factors affecting the performance of the autoformalization m
 
 We further abstract the first three types of errors as **Natural Language Misunderstanding**, where the model misinterprets certain natural language concepts *before* converting them into formal language. The last three types of errors are summarized as **Informal-Formal Misalignment**, where the natural language problem is correctly understood, but mistakes in formal language occur *during* the translation process.
 
-Then, we used GPT-4o to conduct error analysis on roughly 10K formal statements generated by Kimina-Autoformalizer\[39\] and StepFun-Formalizer across three benchmarks. Based on the analysis, we identified the distribution of two main errors. The detailed statistical results are shown in Figure 7. It demonstrates that these two types of errors can be mitigated by StepFun-Formalizer. The evaluation prompts are elaborated in Figure 8.
+Then, we used GPT-4o to conduct error analysis on roughly 10K formal statements generated by Kimina-Autoformalizer[39] and StepFun-Formalizer across three benchmarks. Based on the analysis, we identified the distribution of two main errors. The detailed statistical results are shown in Figure 7. It demonstrates that these two types of errors can be mitigated by StepFun-Formalizer. The evaluation prompts are elaborated in Figure 8.
 
 ![](images/e51cfd80254ee95adc61cbe4830ca7ddbb37e4f2088e49fc1447c28c305144f4.webp)
 
@@ -520,9 +520,9 @@ We observe that general-purpose reasoning models like Claude4-thinking tend to e
 
 #### Our model can be used to synthesize more diverse verifiable formal statements, thereby facilitating the training of theorem-proving models.
 
-Inspired by Goedel-Formalizer \[19\], we attempt to combine the formalization capabilities of StepFun-Formalizer and Kimina-Autoformalizer to provide more diverse training data for theorem-proving models.
+Inspired by Goedel-Formalizer [19], we attempt to combine the formalization capabilities of StepFun-Formalizer and Kimina-Autoformalizer to provide more diverse training data for theorem-proving models.
 
-We conduct an experiment to simulate the process of distilling the theorem-proving ability from a larger model into a smaller one. Specifically, we employ StepFun-Formalizer and Kimina-Autoformalizer to formalize the 256K problems from NuminaMath-1.5, and then employ Kimina-Prover-7B to generate the corresponding formal proofs. We merge and *deduplicate* the data from two models and verify the proofs by Lean 4 REPL. The verified proofs are used to fine-tune Qwen2.5-Math-1.5B-Instruct, which is the base model of Kimina-Prover-1.5B. We use FormalMATH-Lite \[52\] and CombiBench \[21\] to evaluate the theorem-proving performance of the models fine-tuned with 4 different kinds of synthetic datasets (Table 8):
+We conduct an experiment to simulate the process of distilling the theorem-proving ability from a larger model into a smaller one. Specifically, we employ StepFun-Formalizer and Kimina-Autoformalizer to formalize the 256K problems from NuminaMath-1.5, and then employ Kimina-Prover-7B to generate the corresponding formal proofs. We merge and *deduplicate* the data from two models and verify the proofs by Lean 4 REPL. The verified proofs are used to fine-tune Qwen2.5-Math-1.5B-Instruct, which is the base model of Kimina-Prover-1.5B. We use FormalMATH-Lite [52] and CombiBench [21] to evaluate the theorem-proving performance of the models fine-tuned with 4 different kinds of synthetic datasets (Table 8):
 
 |                    |            |                 |            |         |         |
 |:-------------------|:----------:|:---------------:|:----------:|:-------:|:-------:|
@@ -547,7 +547,7 @@ The results demonstrate that the combined dataset generated from StepFun-Formali
 
 ## B.8 Distribution Differences Across Benchmarks
 
-Since we use a subset of FormalMATH \[52\] (FormalMATH-Lite) for evaluation and the remaining portion for training, we consider FormalMATH-Lite as an in-domain benchmark. To highlight the differences between FormalMATH-Lite and ProverBench \[32\], we compute the n-gram perplexities within each dataset and between the two datasets:
+Since we use a subset of FormalMATH [52] (FormalMATH-Lite) for evaluation and the remaining portion for training, we consider FormalMATH-Lite as an in-domain benchmark. To highlight the differences between FormalMATH-Lite and ProverBench [32], we compute the n-gram perplexities within each dataset and between the two datasets:
 
 | Training Dataset | Test Dataset    | Perplexity |
 |:-----------------|:----------------|:----------:|
@@ -562,7 +562,7 @@ Specifically, we train an n-gram model on the dataset in the first column (Train
 
 ## B.9 Comparison with Goedel-Formalizer-V2
 
-We compare StepFun-Formalizer with the concurrent work Goedel-Formalizer-V2 (2025-08-05) \[20\], which distils 50K reasoning data from Claude Sonnet 4, at a cost substantially higher than that of our data synthesis method. The evaluation results are shown in Table 10:
+We compare StepFun-Formalizer with the concurrent work Goedel-Formalizer-V2 (2025-08-05) [20], which distils 50K reasoning data from Claude Sonnet 4, at a cost substantially higher than that of our data synthesis method. The evaluation results are shown in Table 10:
 
 |                               |             |            |         |          |
 |:------------------------------|:-----------:|:----------:|:-------:|:--------:|

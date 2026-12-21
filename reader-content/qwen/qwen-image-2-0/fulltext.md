@@ -26,7 +26,7 @@ Figure 4: Image editing showcase with Qwen-Image-2.0.
 
 # 1 Introduction
 
-Image generation has progressed substantially, driven by the rapid advances in the research of multimodal foundation models \[13, 5, 9\]. Diffusion and flow-based generative models \[24, 42, 33, 32\], Transformer-based visual generation architectures \[51, 23, 15, 27, 58, 11\], and their advanced variants \[39, 12, 16, 37\] that combine the generative capacity of diffusion processes with the scalability of Transformer backbones have collectively established a powerful foundation for high-fidelity visual synthesis. The field has evolved from early latent diffusion models \[42, 40\] through diffusion Transformers \[16, 18, 17, 30, 31\], and more recent frameworks \[54, 50, 3, 26, 1, 10\] have adopted vision-language foundation models as conditional encoders, whose stronger semantic grounding and multimodal world knowledge enable more precise instruction following and text-image alignment. Meanwhile, commercial systems \[19, 21, 46, 45, 22, 38\] have further pushed the frontier of generation quality and user experience. Together, these efforts have advanced the field to a point where high-fidelity image synthesis, visual text rendering, and instruction-based editing are becoming increasingly viable for real-world deployment.
+Image generation has progressed substantially, driven by the rapid advances in the research of multimodal foundation models [13, 5, 9]. Diffusion and flow-based generative models [24, 42, 33, 32], Transformer-based visual generation architectures [51, 23, 15, 27, 58, 11], and their advanced variants [39, 12, 16, 37] that combine the generative capacity of diffusion processes with the scalability of Transformer backbones have collectively established a powerful foundation for high-fidelity visual synthesis. The field has evolved from early latent diffusion models [42, 40] through diffusion Transformers [16, 18, 17, 30, 31], and more recent frameworks [54, 50, 3, 26, 1, 10] have adopted vision-language foundation models as conditional encoders, whose stronger semantic grounding and multimodal world knowledge enable more precise instruction following and text-image alignment. Meanwhile, commercial systems [19, 21, 46, 45, 22, 38] have further pushed the frontier of generation quality and user experience. Together, these efforts have advanced the field to a point where high-fidelity image synthesis, visual text rendering, and instruction-based editing are becoming increasingly viable for real-world deployment.
 
 Despite these progress, several bottlenecks persist when these models are deployed in real-world creative workflows. First, Ultra-long text rendering remains fragile: as the number of rendered characters grows, current models exhibit escalating glyph distortion, character omission, and layout collapse, limiting their utility for text-dense applications such as slides, infographics, and posters. Second, multilingual typography is underdeveloped; most systems are trained predominantly on English or Chinese glyphs and struggle to produce accurate characters, consistent spacing, or correct reading order for other scripts. At higher resolutions, photorealistic generation also deteriorates—models often introduce repeated textures, incoherent lighting, and loss of fine-grained detail at 2K resolution and above, even when they can nominally produce large-canvas outputs. For complex instruction following, prompts involving multiple entities, spatial constraints, or compositional logic frequently lead to concept omission or visual hallucination, revealing gaps in semantic understanding. Moreover, the computational cost of current architectures poses a significant efficiency bottleneck that constrains deployment in latency-sensitive and resource-limited settings.
 
@@ -34,9 +34,9 @@ Beyond these individual limitations, a more fundamental challenge lies in unifyi
 
 To address these challenges, we present **Qwen-Image-2.0**, an image generation foundation model that unifies text-to-image generation and image editing within a single framework. Qwen-Image-2.0 is grounded in a comprehensive data infrastructure built around a fine-grained captioning framework tailored to different task types and image characteristics. A multi-stage, multi-resolution data pipeline progressively incorporates filtered corpora, editing pairs, synthetic data, and curated high-resolution samples, while an automated data flywheel leverages evaluation signals and user feedback to identify failure modes and drive iterative refinement.
 
-Architecturally, the model couples a Qwen3-VL encoder \[9\] with a Multimodal Diffusion Transformer (MMDiT, \[16\]) backbone. To enable native high-resolution generation, we introduce a high-compression Variational Autoencoder (VAE, \[28\]) with a 16$\times$ spatial downsampling ratio, incorporating residual autoencoding, enlarged latent channels, and a semantic alignment loss to balance compression efficiency, reconstruction fidelity, and latent diffusability. The MMDiT jointly models text and image tokens with MSRoPE \[54\] for cross-modal positional encoding, while using RMSNorm QK normalization, bias-free modulation, and SwiGLU activations to stabilize joint text-image training.
+Architecturally, the model couples a Qwen3-VL encoder [9] with a Multimodal Diffusion Transformer (MMDiT, [16]) backbone. To enable native high-resolution generation, we introduce a high-compression Variational Autoencoder (VAE, [28]) with a 16× spatial downsampling ratio, incorporating residual autoencoding, enlarged latent channels, and a semantic alignment loss to balance compression efficiency, reconstruction fidelity, and latent diffusability. The MMDiT jointly models text and image tokens with MSRoPE [54] for cross-modal positional encoding, while using RMSNorm QK normalization, bias-free modulation, and SwiGLU activations to stabilize joint text-image training.
 
-To bring these components together, we adopt a progressive multi-stage training recipe spanning large-scale pretraining, continual pretraining, supervised fine-tuning, and Reinforcement Learning from Human Feedback (RLHF). A resolution curriculum gradually scales from lower to higher resolutions, stabilizing optimization while improving detail fidelity and high-resolution coherence. For preference alignment, the RLHF stage uses task-specific reward models for aesthetics, text-image alignment, portrait quality, instruction following, and visual consistency, then optimizes the generation policy with a diffusion RL framework built on Group Relative Policy Optimization (GRPO, \[35, 60\]).
+To bring these components together, we adopt a progressive multi-stage training recipe spanning large-scale pretraining, continual pretraining, supervised fine-tuning, and Reinforcement Learning from Human Feedback (RLHF). A resolution curriculum gradually scales from lower to higher resolutions, stabilizing optimization while improving detail fidelity and high-resolution coherence. For preference alignment, the RLHF stage uses task-specific reward models for aesthetics, text-image alignment, portrait quality, instruction following, and visual consistency, then optimizes the generation policy with a diffusion RL framework built on Group Relative Policy Optimization (GRPO, [35, 60]).
 
 Together, these design choices yield a model that addresses the aforementioned bottlenecks in a unified architecture. The main contributions of Qwen-Image-2.0 are summarized as follows:
 
@@ -94,11 +94,11 @@ For images with complex relationships and numerous elements, such as relation gr
 
 Figure 6: Overview of the Qwen-Image-2.0 data pipeline.
 
-To ensure high-quality and well-curated training data throughout the iterative development of our visual generation model. Based on Qwen-Image \[54\], we designed a multi-stage filtering pipeline consisting of six sequential stages, as illustrated in Figure 6. These filtering stages are applied progressively throughout the training process, with data distributions continuously refined over time.
+To ensure high-quality and well-curated training data throughout the iterative development of our visual generation model. Based on Qwen-Image [54], we designed a multi-stage filtering pipeline consisting of six sequential stages, as illustrated in Figure 6. These filtering stages are applied progressively throughout the training process, with data distributions continuously refined over time.
 
 #### Stage 1: 256P T2I pre-training
 
-In the first stage, the raw T2I data undergoes a comprehensive set of eight sequential filters to establish a clean foundation for training. Since this stage targets training data at a 256$\times$ 256 resolution, we first apply a **Broken Files Filter** to remove corrupted or unreadable samples, followed by a **Resolution Filter** to discard images that cannot satisfy the required 256×256 resolution standard. A **Deduplication Filter** is then applied to eliminate redundant samples. Subsequently, a **NSFW Filter** removes inappropriate content, and a **Rotation Filter** corrects or discards images with improper orientations. An **Entropy Filter** is used to filter out images with abnormally low or high information content, and a **CLIP Filter** ensures strong image-text alignment by removing pairs with low similarity scores. Finally, a **Token Length Filter** removes samples whose text descriptions exceed the acceptable token length range.
+In the first stage, the raw T2I data undergoes a comprehensive set of eight sequential filters to establish a clean foundation for training. Since this stage targets training data at a 256×256 resolution, we first apply a **Broken Files Filter** to remove corrupted or unreadable samples, followed by a **Resolution Filter** to discard images that cannot satisfy the required 256×256 resolution standard. A **Deduplication Filter** is then applied to eliminate redundant samples. Subsequently, a **NSFW Filter** removes inappropriate content, and a **Rotation Filter** corrects or discards images with improper orientations. An **Entropy Filter** is used to filter out images with abnormally low or high information content, and a **CLIP Filter** ensures strong image-text alignment by removing pairs with low similarity scores. Finally, a **Token Length Filter** removes samples whose text descriptions exceed the acceptable token length range.
 
 #### Stage 2: 256P T2I & TI2I pre-training
 
@@ -148,51 +148,63 @@ In summary, this data flywheel system provides a highly automated closed-loop fr
 
 Figure 8: Overview of the Qwen-Image-2.0 architecture. The model adopts a MMDiT architecture, with input representations provided by a frozen Qwen3-VL and a VAE encoder. It uses RMSNorm [59] for QK-Norm, while all other normalization layers use LayerNorm. The unified stream, comprising both text and image modalities, employs the joint positional calculation with MSRoPE encoding introduced in Qwen-Image [54]. SwiGLU is adopted as the non-linear activation function in the MLP layers to improve expressivity and enhance training stability.
 
-As shown in Figure 8, the Qwen-Image-2.0 architecture comprises three core, tightly coupled functional components that work in concert to enable high-fidelity, controllable, and efficient T2I generation. The first is a Multimodal Large Language Model (**MLLM**), instantiated as Qwen3-VL \[9\] in our implementation, which serves as the condition encoder and extracts semantic features from user inputs. The second is a **VAE**, which encodes images into latent representations and decodes generated latents back into the image space. The third is a **MMDiT**, which performs the core denoising process in the latent space conditioned on the multimodal representations.
+As shown in Figure 8, the Qwen-Image-2.0 architecture comprises three core, tightly coupled functional components that work in concert to enable high-fidelity, controllable, and efficient T2I generation. The first is a Multimodal Large Language Model (**MLLM**), instantiated as Qwen3-VL [9] in our implementation, which serves as the condition encoder and extracts semantic features from user inputs. The second is a **VAE**, which encodes images into latent representations and decodes generated latents back into the image space. The third is a **MMDiT**, which performs the core denoising process in the latent space conditioned on the multimodal representations.
 
 ## 3.1 Variational AutoEncoder
 
-High-compression VAEs are crucial for native high-resolution image synthesis, as they substantially reduce diffusion training costs by projecting images into compact latent representations. Whereas existing open-source VAEs \[52, 29, 54\] typically adopt an 8$\times$ compression ratio, we employ a 16$\times$ ratio to further accelerate DiT training.
+High-compression VAEs are crucial for native high-resolution image synthesis, as they substantially reduce diffusion training costs by projecting images into compact latent representations. Whereas existing open-source VAEs [52, 29, 54] typically adopt an 8$\times$ compression ratio, we employ a 16$\times$ ratio to further accelerate DiT training.
 
 However, high-compression VAEs inevitably confront a three-way trade-off among compression ratio, reconstruction fidelity, and diffusability (*i.e.*, the ease with which the latent space can be modeled by diffusion). On the one hand, aggressive compression introduces severe information bottlenecks, thereby compromising reconstruction quality. On the other hand, preserving information by increasing the number of latent channels yields high-dimensional latent manifolds that are difficult to diffuse, resulting in slower convergence and degraded generation quality.
 
-To mitigate the reconstruction bottleneck, we adopt a residual autoencoder architecture \[2\], which incorporates non-parametric shortcut connections to better preserve fine-grained spatial details. In addition, we increase the latent dimensionality to 64 channels. This $f16c64$ configuration preserves the same total channel bottleneck as the standard $f8c16$ baseline, enabling high-fidelity reconstruction under a higher compression ratio. To further improve reconstruction quality in text-dense scenarios, we train the model on a large-scale internal corpus of text-rich images. The corpus includes real-world documents (*e.g.*, PDFs, presentation slides, and posters) as well as synthetic paragraphs, covering both alphabetic scripts such as English and logographic scripts such as Chinese.
+To mitigate the reconstruction bottleneck, we adopt a residual autoencoder architecture [2], which incorporates non-parametric shortcut connections to better preserve fine-grained spatial details. In addition, we increase the latent dimensionality to 64 channels. This $f16c64$ configuration preserves the same total channel bottleneck as the standard $f8c16$ baseline, enabling high-fidelity reconstruction under a higher compression ratio. To further improve reconstruction quality in text-dense scenarios, we train the model on a large-scale internal corpus of text-rich images. The corpus includes real-world documents (*e.g.*, PDFs, presentation slides, and posters) as well as synthetic paragraphs, covering both alphabetic scripts such as English and logographic scripts such as Chinese.
 
-To enhance latent-space diffusability, we follow VA-VAE \[6\] and introduce a semantic alignment loss in addition to conventional reconstruction objectives. Specifically, we align the learned latent space with semantic representations over a broad image collection spanning diverse domains, aspect ratios, and resolutions. The VAE is optimized with reconstruction, perceptual, and semantic alignment losses. During optimization, we make two key observations. First, dynamic semantic alignment is highly effective: imposing strong semantic alignment constraints in early training is essential for establishing a diffusable latent space, while gradually relaxing this constraint later enables a better balance between reconstruction fidelity and diffusability. Second, adversarial loss is largely redundant in large-scale VAE training, consistent with recent findings \[54\]. We therefore remove the adversarial objective to improve training stability.
+To enhance latent-space diffusability, we follow VA-VAE [6] and introduce a semantic alignment loss in addition to conventional reconstruction objectives. Specifically, we align the learned latent space with semantic representations over a broad image collection spanning diverse domains, aspect ratios, and resolutions. The VAE is optimized with reconstruction, perceptual, and semantic alignment losses. During optimization, we make two key observations. First, dynamic semantic alignment is highly effective: imposing strong semantic alignment constraints in early training is essential for establishing a diffusable latent space, while gradually relaxing this constraint later enables a better balance between reconstruction fidelity and diffusability. Second, adversarial loss is largely redundant in large-scale VAE training, consistent with recent findings [54]. We therefore remove the adversarial objective to improve training stability.
 
 #### VAE reconstruction performance
 
-We quantitatively compare Qwen-Image-2.0-VAE with state-of-the-art image tokenizers using Peak Signal-to-Noise Ratio (PSNR) and Structural Similarity Index Measure (SSIM) as reconstruction metrics. Following prior work, we evaluate general-domain reconstruction on the ImageNet-1k \[14\] validation set at 256$\times$256 resolution. To assess fidelity on small and dense text, we further report results on an in-house text-rich corpus \[54\] comprising diverse text sources and languages. As shown in Table 1, Qwen-Image 2.0-VAE achieves state-of-the-art performance across all metrics under a 16$\times$ compression ratio.
+We quantitatively compare Qwen-Image-2.0-VAE with state-of-the-art image tokenizers using Peak Signal-to-Noise Ratio (PSNR) and Structural Similarity Index Measure (SSIM) as reconstruction metrics. Following prior work, we evaluate general-domain reconstruction on the ImageNet-1k [14] validation set at 256$\times$256 resolution. To assess fidelity on small and dense text, we further report results on an in-house text-rich corpus [54] comprising diverse text sources and languages. As shown in Table 1, Qwen-Image 2.0-VAE achieves state-of-the-art performance across all metrics under a 16$\times$ compression ratio.
 
 | **Model** | **Setting** | **\# Params (M)** | **Imagenet_256x256** | **Text_256x256** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | Enc | Dec | PSNR | SSIM | PSNR | SSIM |
-| SD-3.5 \[16\] | f8c16 | 34 | 50 | 31.22 | 0.8839 | 29.93 | 0.9658 |
-| Cosmos-CI8x8 \[7\] | f8c16 | 31 | 46 | 32.23 | 0.9010 | 30.62 | 0.9664 |
-| Wan2.1 \[52\] | f8c16 | 54 | 73 | 31.29 | 0.8870 | 26.77 | 0.9386 |
-| HunyuanVideo \[29\] | f8c16 | 100 | 146 | 33.21 | 0.9143 | 32.83 | 0.9773 |
-| FLUX.1-dev \[18\] | f8c16 | 34 | 50 | 32.84 | 0.9155 | 32.65 | 0.9792 |
-| **Qwen-Image** \[54\] | f8c16 | 54 | 73 | **33.42** | **0.9159** | **36.63** | **0.9839** |
-| HunyuanImage-3.0 \[1\] | f16c32 | 389 | 871 | 31.08 | 0.8655 | 29.23 | 0.9521 |
-| Wan2.2 \[52\] | f16c48 | 150 | 555 | 31.30 | 0.8784 | 28.19 | 0.9508 |
-| Stepvideo-T2V \[4\] | f16c64 | 110 | 389 | 31.54 | 0.8973 | 29.62 | 0.9641 |
+| SD-3.5 [16] | f8c16 | 34 | 50 | 31.22 | 0.8839 | 29.93 | 0.9658 |
+| Cosmos-CI8x8 [7] | f8c16 | 31 | 46 | 32.23 | 0.9010 | 30.62 | 0.9664 |
+| Wan2.1 [52] | f8c16 | 54 | 73 | 31.29 | 0.8870 | 26.77 | 0.9386 |
+| HunyuanVideo [29] | f8c16 | 100 | 146 | 33.21 | 0.9143 | 32.83 | 0.9773 |
+| FLUX.1-dev [18] | f8c16 | 34 | 50 | 32.84 | 0.9155 | 32.65 | 0.9792 |
+| **Qwen-Image** [54] | f8c16 | 54 | 73 | **33.42** | **0.9159** | **36.63** | **0.9839** |
+| HunyuanImage-3.0 [1] | f16c32 | 389 | 871 | 31.08 | 0.8655 | 29.23 | 0.9521 |
+| Wan2.2 [52] | f16c48 | 150 | 555 | 31.30 | 0.8784 | 28.19 | 0.9508 |
+| Stepvideo-T2V [4] | f16c64 | 110 | 389 | 31.54 | 0.8973 | 29.62 | 0.9641 |
 | **Qwen-Image-2.0** | f16c64 | 79 | 259 | **33.42** | **0.9225** | **32.81** | **0.9795** |
 
 Table 1: Quantitative evaluation results of VAEs under different settings.
 
 ## 3.2 Multi-modal Diffusion Transformer
 
-Figure 8 illustrates the overall architecture of Qwen-Image-2.0, a unified framework for T2I and TI2I generation that naturally supports interleaved multi-image inputs. To jointly and efficiently model textual and visual modalities, it adopts a MMDiT \[16\] architecture, where text and image tokens are processed within a shared transformer backbone.
+Figure 8 illustrates the overall architecture of Qwen-Image-2.0, a unified framework for T2I and TI2I generation that naturally supports interleaved multi-image inputs. To jointly and efficiently model textual and visual modalities, it adopts a MMDiT [16] architecture, where text and image tokens are processed within a shared transformer backbone.
 
-Specifically, given visual inputs $\bm{x}$ and textual inputs $\bm{y}$, Qwen3-VL \[9\] first encodes them into modality-aware representations $\bm{h}_{\bm{x}}$ and $\bm{h}_{\bm{y}}$, respectively. The visual representation $\bm{h}_{\bm{x}}$ is then replaced by the latent representation extracted by the variational autoencoder, denoted as $\mathcal{E}_{\bm{x}}$. The resulting multimodal sequence is constructed by concatenation: $$\begin{equation}
-    \bm{h} = \mathrm{Concat}\left(\mathcal{E}_{\bm{x}}, h_{\bm{y}}\right),
-\end{equation}$$ which is subsequently fed into the Qwen-Image-2.0 block. To encode positional information across both textual and visual tokens in a unified manner, we employ MSRoPE \[54\] within the attention module. For the modulation module, we remove the bias term and adopt a purely multiplicative modulation formulation: $$\begin{equation}
-    \bm{h}^{\prime} = \alpha \bm{h},
-\end{equation}$$ instead of the conventional affine form $\bm{h}^{\prime} = \alpha \bm{h} + \beta$, where $\alpha$ and $\beta$ denote scalar modulation parameters.
+Specifically, given visual inputs $\boldsymbol{x}$ and textual inputs $\boldsymbol{y}$, Qwen3-VL [9] first encodes them into modality-aware representations $\boldsymbol{h}_{\boldsymbol{x}}$ and $\boldsymbol{h}_{\boldsymbol{y}}$, respectively. The visual representation $\boldsymbol{h}_{\boldsymbol{x}}$ is then replaced by the latent representation extracted by the variational autoencoder, denoted as $\mathcal{E}_{\boldsymbol{x}}$. The resulting multimodal sequence is constructed by concatenation:
 
-In practice, we observe that joint text-image training may induce excessively large activation magnitudes, leading to premature neuron saturation in the model \[49\]. To alleviate this issue, we introduce a SwiGLU module into the Multilayer Perceptron (MLP) layers. Given a latent representation $\bm{x}$, the SwiGLU transformation is formulated as $$\begin{equation}
-    \bm{h} = \Phi_{1}\left(\bm{x}\right) \otimes \sigma\left(\Phi_{2}\left(\bm{x}\right)\right),
-\end{equation}$$ where $\Phi_{1}(\cdot)$ and $\Phi_{2}(\cdot)$ denote linear projection functions, $\sigma(\cdot)$ is the SiLU activation function, and $\otimes$ represents element-wise multiplication.
+$$
+\boldsymbol{h} = \mathrm{Concat}\left(\mathcal{E}_{\boldsymbol{x}}, h_{\boldsymbol{y}}\right),
+$$
+
+which is subsequently fed into the Qwen-Image-2.0 block. To encode positional information across both textual and visual tokens in a unified manner, we employ MSRoPE [54] within the attention module. For the modulation module, we remove the bias term and adopt a purely multiplicative modulation formulation:
+
+$$
+\boldsymbol{h}^{\prime} = \alpha \boldsymbol{h},
+$$
+
+instead of the conventional affine form $\boldsymbol{h}^{\prime} = \alpha \boldsymbol{h} + \beta$, where $\alpha$ and $\beta$ denote scalar modulation parameters.
+
+In practice, we observe that joint text-image training may induce excessively large activation magnitudes, leading to premature neuron saturation in the model [49]. To alleviate this issue, we introduce a SwiGLU module into the Multilayer Perceptron (MLP) layers. Given a latent representation $\boldsymbol{x}$, the SwiGLU transformation is formulated as
+
+$$
+\boldsymbol{h} = \Phi_{1}\left(\boldsymbol{x}\right) \otimes \sigma\left(\Phi_{2}\left(\boldsymbol{x}\right)\right),
+$$
+
+where $\Phi_{1}(\cdot)$ and $\Phi_{2}(\cdot)$ denote linear projection functions, $\sigma(\cdot)$ is the SiLU activation function, and $\otimes$ represents element-wise multiplication.
 
 ## 3.3 Prompt Enhancer
 
@@ -208,9 +220,9 @@ This construction naturally yields an inverse reasoning chain, *i.e.*, a Chain-o
 
 #### PE Training
 
-The PE module is initialized from Qwen3.5-9B \[41\] and trained as a unified prompt enhancement model for both image generation and image editing. The training process consists of two consecutive stages: SFT followed by RL. This two-stage design first equips the model with stable rewriting behavior from curated supervision, and then further aligns the rewritten prompts with downstream image generation quality.
+The PE module is initialized from Qwen3.5-9B [41] and trained as a unified prompt enhancement model for both image generation and image editing. The training process consists of two consecutive stages: SFT followed by RL. This two-stage design first equips the model with stable rewriting behavior from curated supervision, and then further aligns the rewritten prompts with downstream image generation quality.
 
-During SFT, the model is trained on the constructed dataset with the standard next-token prediction objective, learning prompt enhancement capabilities for intent preservation, scene enrichment, and compositional organization across both generation and editing scenarios. While generation prompts require richer visual elaboration, editing prompts demand faithful instruction preservation and sensitivity to the existing visual context. Since SFT relies on static textual references and cannot directly optimize downstream image quality, we further introduce an RL stage based on GRPO \[47\]. The PE model generates candidate enhanced prompts, which are fed into a frozen image generator, and is optimized with rewards combining MLLM-based visual consistency, MLLM-based aesthetic quality, and rule-based textual constraints. This end-to-end training encourages rewrites that better align with user intent while improving the visual outcomes of the generated images.
+During SFT, the model is trained on the constructed dataset with the standard next-token prediction objective, learning prompt enhancement capabilities for intent preservation, scene enrichment, and compositional organization across both generation and editing scenarios. While generation prompts require richer visual elaboration, editing prompts demand faithful instruction preservation and sensitivity to the existing visual context. Since SFT relies on static textual references and cannot directly optimize downstream image quality, we further introduce an RL stage based on GRPO [47]. The PE model generates candidate enhanced prompts, which are fed into a frozen image generator, and is optimized with rewards combining MLLM-based visual consistency, MLLM-based aesthetic quality, and rule-based textual constraints. This end-to-end training encourages rewrites that better align with user intent while improving the visual outcomes of the generated images.
 
 By combining supervised rewriting objectives with generation-aware reinforcement learning, the PE module is grounded in both textual supervision and downstream visual feedback. As a result, it produces enhanced prompts that are more faithful, expressive, and effective for image generation and editing. As illustrated in Figure 9, the PE module consistently improves generation quality, prompt following, and reasoning performance.
 
@@ -276,7 +288,7 @@ All reward models are calibrated to operate on comparable scales, and their weig
 
 #### Training
 
-We optimize the base diffusion model using an adapted GRPO framework \[35, 53, 60\]. A key design consideration in diffusion-based reinforcement learning is whether Classifier-free Guidance (CFG, \[25\]) should be employed during rollout sampling and policy optimization. Existing studies adopt divergent strategies: some methods apply CFG in both rollout and training stages \[35, 53\], whereas others omit it entirely \[60\]. In our RLHF pipeline, we adopt a hybrid strategy: CFG is used during rollout sampling to generate high-quality candidates for reward evaluation, while the unconditional branch is excluded from the policy optimization objective. This design preserves the visual fidelity and structural coherence of sampled images, thereby providing more reliable reward signals, while substantially reducing the computational overhead associated with optimizing the unconditional model. The resulting RL-aligned model is denoted as **Qwen-Image-2.0-RL**. In practice, we further refine the optimization process by dynamically adjusting the prompt distribution across tasks and calibrating the relative weights of individual reward models, leading to improved final visual quality.
+We optimize the base diffusion model using an adapted GRPO framework [35, 53, 60]. A key design consideration in diffusion-based reinforcement learning is whether Classifier-free Guidance (CFG, [25]) should be employed during rollout sampling and policy optimization. Existing studies adopt divergent strategies: some methods apply CFG in both rollout and training stages [35, 53], whereas others omit it entirely [60]. In our RLHF pipeline, we adopt a hybrid strategy: CFG is used during rollout sampling to generate high-quality candidates for reward evaluation, while the unconditional branch is excluded from the policy optimization objective. This design preserves the visual fidelity and structural coherence of sampled images, thereby providing more reliable reward signals, while substantially reducing the computational overhead associated with optimizing the unconditional model. The resulting RL-aligned model is denoted as **Qwen-Image-2.0-RL**. In practice, we further refine the optimization process by dynamically adjusting the prompt distribution across tasks and calibrating the relative weights of individual reward models, leading to improved final visual quality.
 
 #### Results
 
@@ -286,30 +298,49 @@ Qualitative evaluations indicate that the proposed RLHF pipeline produces consis
 
 We aim to distill our multi-step model into a few-step variant that is more efficient, while preserving visual quality and prompt-following ability. However, due to the architectural complexity of large multimodal models, such distillation remains highly challenging, especially when the goal is to retain the model’s full capabilities across diverse scenarios, such as portrait generation, landscape synthesis, and text rendering, under an extremely limited number of function evaluations (NFEs).
 
-Recent advances in diffusion distillation have explored a broad spectrum of techniques, including trajectory-based optimization \[48, 36, 20\] and distribution-level matching \[43, 44, 34, 55\]. However, most existing studies are confined to class-conditional settings, predominantly on ImageNet \[14\], leaving their efficacy in broader and more practically relevant scenarios, including T2I generation and image editing, largely underexplored. Among advanced diffusion distillation paradigms, we employ Distribution Matching Distillation (DMD; \[57, 56\]), motivated by its strong empirical stability and consistent effectiveness on heterogeneous visual generative architectures (*e.g.*, Stable Diffusion, \[42\]), as well as its demonstrated versatility in diverse generation scenarios.
+Recent advances in diffusion distillation have explored a broad spectrum of techniques, including trajectory-based optimization [48, 36, 20] and distribution-level matching [43, 44, 34, 55]. However, most existing studies are confined to class-conditional settings, predominantly on ImageNet [14], leaving their efficacy in broader and more practically relevant scenarios, including T2I generation and image editing, largely underexplored. Among advanced diffusion distillation paradigms, we employ Distribution Matching Distillation (DMD; [57, 56]), motivated by its strong empirical stability and consistent effectiveness on heterogeneous visual generative architectures (*e.g.*, Stable Diffusion, [42]), as well as its demonstrated versatility in diverse generation scenarios.
 
-Concretely, given a conditional few-step student generator $G_{\bm{\theta}}$ parameterized by $\bm{\theta}$, an initial Gaussian noise vector $\bm{\epsilon}\sim\mathcal{N}(\mathbf{0},\mathbf{I})$, and a condition $\bm c\sim p(\bm c)$, we denote the corresponding clean-state prediction as $\bm{x}_{\bm{\theta}} = G_{\bm{\theta}}(\bm{\epsilon}, \bm c).$ Here, $G_{\bm{\theta}}$ is used broadly: $\bm{x}_{\bm{\theta}}$ may be the final clean sample obtained after the full few-step student trajectory, or a clean state directly predicted from an intermediate student state conditioned on $\bm c$. The gradient of the DMD objective $\ell_{\text{DMD}}(\bm{\theta})$ with respect to the student parameters $\bm{\theta}$ is then given by $$\begin{equation}
-\nabla_{\bm \theta} \ell_{\text{DMD}}(\bm\theta)
+Concretely, given a conditional few-step student generator $G_{\boldsymbol{\theta}}$ parameterized by $\boldsymbol{\theta}$, an initial Gaussian noise vector $\boldsymbol{\epsilon}\sim\mathcal{N}(\mathbf{0},\mathbf{I})$, and a condition $\boldsymbol{c}\sim p(\boldsymbol{c})$, we denote the corresponding clean-state prediction as $\boldsymbol{x}_{\boldsymbol{\theta}} = G_{\boldsymbol{\theta}}(\boldsymbol{\epsilon}, \boldsymbol{c}).$ Here, $G_{\boldsymbol{\theta}}$ is used broadly: $\boldsymbol{x}_{\boldsymbol{\theta}}$ may be the final clean sample obtained after the full few-step student trajectory, or a clean state directly predicted from an intermediate student state conditioned on $\boldsymbol{c}$. The gradient of the DMD objective $\ell_{\text{DMD}}(\boldsymbol{\theta})$ with respect to the student parameters $\boldsymbol{\theta}$ is then given by
+$$
+\nabla_{\boldsymbol{\theta}} \ell_{\text{DMD}}(\boldsymbol{\theta})
 =
-\mathbb{E}_{\bm c\sim p(\bm c),\,
-\bm{\epsilon}\sim\mathcal{N}(\mathbf{0}, \mathbf{I}),\,
-\bm{\xi}\sim\mathcal{N}(\mathbf{0}, \mathbf{I}),\,
+\mathbb{E}_{\boldsymbol{c}\sim p(\boldsymbol{c}),\,
+\boldsymbol{\epsilon}\sim\mathcal{N}(\mathbf{0}, \mathbf{I}),\,
+\boldsymbol{\xi}\sim\mathcal{N}(\mathbf{0}, \mathbf{I}),\,
 t\sim p(t)}
 \Big[
 \big(
-\bm s_{\text{fake}}(\bm{x}_t, t, \bm c)
+\boldsymbol{s}_{\text{fake}}(\boldsymbol{x}_t, t, \boldsymbol{c})
 -
-\bm s_{\text{real}}(\bm{x}_t, t, \bm c)
+\boldsymbol{s}_{\text{real}}(\boldsymbol{x}_t, t, \boldsymbol{c})
 \big)
-\nabla_{\bm\theta} \bm{x}_{\bm{\theta}}
+\nabla_{\boldsymbol{\theta}} \boldsymbol{x}_{\boldsymbol{\theta}}
 \Big],
-\end{equation}$$ where $\bm{\xi}$ denotes an independent Gaussian noise vector, $t\in[0,1]$ is the diffusion time sampled from a prescribed distribution $p(t)$ (*e.g.*, a logit-normal distribution), and $\bm{x}_t$ is obtained by linearly interpolating between the conditionally generated clean sample $\bm{x}_{\bm{\theta}}$ and the noise vector $\bm{\xi}$: $$\begin{equation}
-\bm{x}_t=(1-t)\bm{x}_{\bm{\theta}}+t\bm{\xi}.
-\end{equation}$$ Here, $$\bm s_{\text{fake}}(\bm{x}_t, t, \bm c)
+$$
+
+where $\boldsymbol{\xi}$ denotes an independent Gaussian noise vector, $t\in[0,1]$ is the diffusion time sampled from a prescribed distribution $p(t)$ (*e.g.*, a logit-normal distribution), and $\boldsymbol{x}_t$ is obtained by linearly interpolating between the conditionally generated clean sample $\boldsymbol{x}_{\boldsymbol{\theta}}$ and the noise vector $\boldsymbol{\xi}$:
+
+$$
+\boldsymbol{x}_t=(1-t)\boldsymbol{x}_{\boldsymbol{\theta}}+t\boldsymbol{\xi}.
+$$
+
+Here,
+
+$$
+\boldsymbol{s}_{\text{fake}}(\boldsymbol{x}_t, t, \boldsymbol{c})
 =
-\nabla_{\bm{x}_t}\log p_{\text{fake}, t}(\bm{x}_t \mid \bm c)$$ denotes the conditional score function associated with the student-induced distribution at noise level $t$; in practice, this score is estimated by an auxiliary fake score model trained on conditionally generated student samples using a flow-matching objective. Meanwhile, $$\bm s_{\text{real}}(\bm{x}_t, t, \bm c)
+\nabla_{\boldsymbol{x}_t}\log p_{\text{fake}, t}(\boldsymbol{x}_t \mid \boldsymbol{c})
+$$
+
+denotes the conditional score function associated with the student-induced distribution at noise level $t$; in practice, this score is estimated by an auxiliary fake score model trained on conditionally generated student samples using a flow-matching objective. Meanwhile,
+
+$$
+\boldsymbol{s}_{\text{real}}(\boldsymbol{x}_t, t, \boldsymbol{c})
 =
-\nabla_{\bm{x}_t}\log p_{\text{real}, t}(\bm{x}_t \mid \bm c)$$ denotes the conditional target score provided by the pretrained teacher diffusion model at the same noise level.
+\nabla_{\boldsymbol{x}_t}\log p_{\text{real}, t}(\boldsymbol{x}_t \mid \boldsymbol{c})
+$$
+
+denotes the conditional target score provided by the pretrained teacher diffusion model at the same noise level.
 
 ![](images/9f330dddd1082b8f410199ca470705d2ea84c9bf9a76420b61040b187bbdd5e7.webp)
 
@@ -317,15 +348,15 @@ Figure 11: Qualitative comparison between the multi-step teacher and the few-ste
 
 #### Results
 
-Starting from Qwen-Image-2.0-Base as the multi-step teacher, we apply the above distillation procedure to obtain **Qwen-Image-2.0-Distillation** as the few-step student optimized for efficient inference. As shown in Figure 11, the distilled $4$-NFE student produces results visually comparable to the $40$-step teacher across diverse prompts and visual domains. It preserves detailed appearance, coherent composition, and faithful semantic alignment, while substantially reducing the number of function evaluations. These comparisons show that our DMD-based distillation effectively compresses the sampling trajectory while maintaining perceptual quality and prompt-following capability.
+Starting from Qwen-Image-2.0-Base as the multi-step teacher, we apply the above distillation procedure to obtain **Qwen-Image-2.0-Distillation** as the few-step student optimized for efficient inference. As shown in Figure 11, the distilled 4-NFE student produces results visually comparable to the 40-step teacher across diverse prompts and visual domains. It preserves detailed appearance, coherent composition, and faithful semantic alignment, while substantially reducing the number of function evaluations. These comparisons show that our DMD-based distillation effectively compresses the sampling trajectory while maintaining perceptual quality and prompt-following capability.
 
 # 5 Benchmark and Qualitative Evaluation
 
 ## 5.1 LMArena Benchmark Evaluation
 
-To assess the image generation capability of Qwen-Image-2.0, we evaluate it on LMArena \[8\], a leading benchmark grounded in real-world user preferences. On the T2I leaderboard, users anonymously compare images produced by different models from the same prompt, without knowing the identity of the generation model. This blind evaluation protocol promotes fairness, while the ELO-based ranking system offers a preference-oriented measure of model performance.
+To assess the image generation capability of Qwen-Image-2.0, we evaluate it on LMArena [8], a leading benchmark grounded in real-world user preferences. On the T2I leaderboard, users anonymously compare images produced by different models from the same prompt, without knowing the identity of the generation model. This blind evaluation protocol promotes fairness, while the ELO-based ranking system offers a preference-oriented measure of model performance.
 
-As shown in Figure 12, Qwen-Image-2.0 achieves strong performance on this widely recognized image generation benchmark, ranking \#9 globally and \#1 among Chinese models. In direct comparison with leading international models, Qwen-Image-2.0 reaches the top tier with an ELO score of 1168 and outperforms Nano Banana. As shown in Figure 1, Qwen-Image-2.0 delivers substantial improvements over previous Qwen-Image series models in both image generation and editing, demonstrating clear advances in overall visual quality, editing capability, and practical usability.
+As shown in Figure 12, Qwen-Image-2.0 achieves strong performance on this widely recognized image generation benchmark, ranking #9 globally and #1 among Chinese models. In direct comparison with leading international models, Qwen-Image-2.0 reaches the top tier with an ELO score of 1168 and outperforms Nano Banana. As shown in Figure 1, Qwen-Image-2.0 delivers substantial improvements over previous Qwen-Image series models in both image generation and editing, demonstrating clear advances in overall visual quality, editing capability, and practical usability.
 
 Figure 12: Results from LMArena (accessed April 22, 2026).
 
@@ -469,43 +500,21 @@ In this work, we present **Qwen-Image-2.0**, a versatile image generation founda
 
 [38] Google. . <https://blog.google/innovation-and-ai/products/nano-banana-pro/>, 2025.
 
-[39] William Peebles and Saining Xie. Scalable diffusion models with transformers. In *Proceedings of the IEEE/CVF international conference on computer vision*, pages 4195–4205, 2023.
-
-[40] Dustin Podell, Zion English, Kyle Lacey, Andreas Blattmann, Tim Dockhorn, Jonas Müller, Joe Penna, and Robin Rombach. Sdxl: Improving latent diffusion models for high-resolution image synthesis. In *International Conference on Learning Representations*, volume 2024, pages 1862–1874, 2024.
-
 [41] Qwen Team. Qwen3.5: Accelerating productivity with native multimodal agents, February 2026.
-
-[42] Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer. High-resolution image synthesis with latent diffusion models. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pages 10684–10695, 2022.
-
-[43] Axel Sauer, Dominik Lorenz, Andreas Blattmann, and Robin Rombach. Adversarial diffusion distillation. In *European Conference on Computer Vision*, pages 87–103, 2024.
-
-[44] Axel Sauer, Frederic Boesel, Tim Dockhorn, Andreas Blattmann, Patrick Esser, and Robin Rombach. Fast high-resolution image synthesis with latent adversarial diffusion distillation. In *ACM SIGGRAPH Conference*, pages 1–11, 2024.
 
 [45] ByteDance Seed. . <https://seed.bytedance.com/en/seedream5_0_lite>, 2025.
 
-[46] Team Seedream, Yunpeng Chen, Yu Gao, Lixue Gong, Meng Guo, Qiushan Guo, Zhiyao Guo, Xiaoxia Hou, Weilin Huang, Yixuan Huang, et al. Seedream 4.0: Toward next-generation multimodal image generation. , 2025.
-
 [47] Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, YK Li, Yang Wu, et al. Deepseekmath: Pushing the limits of mathematical reasoning in open language models. , 2024.
 
-[48] Yang Song, Prafulla Dhariwal, Mark Chen, and Ilya Sutskever. Consistency models. In *International Conference on Machine Learning*, 2023.
-
-[49] Mingjie Sun, Xinlei Chen, J Zico Kolter, and Zhuang Liu. Massive activations in large language models. In *First Conference on Language Modeling*, 2024.
-
 [50] Meituan LongCat Team, Hanghang Ma, Haoxian Tan, Jiale Huang, Junqiang Wu, Jun-Yan He, Lishuai Gao, Songlin Xiao, Xiaoming Wei, Xiaoqi Ma, et al. Longcat-image technical report. , 2025.
-
-[51] Keyu Tian, Yi Jiang, Zehuan Yuan, Bingyue Peng, and Liwei Wang. Visual autoregressive modeling: Scalable image generation via next-scale prediction. , 37:84839–84865, 2024.
 
 [52] Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al. Wan: Open and advanced large-scale video generative models. , 2025.
 
 [53] Jing Wang, Jiajun Liang, Jie Liu, Henglin Liu, Gongye Liu, Jun Zheng, Wanyuan Pang, Ao Ma, Zhenyu Xie, Xintao Wang, et al. Grpo-guard: Mitigating implicit over-optimization in flow matching via regulated clipping. , 2025.
 
-[54] Chenfei Wu, Jiahao Li, Jingren Zhou, Junyang Lin, Kaiyuan Gao, Kun Yan, Sheng-ming Yin, Shuai Bai, Xiao Xu, Yilei Chen, et al. Qwen-image technical report. , 2025.
-
 [55] Tianhe Wu, Ruibin Li, Lei Zhang, and Kede Ma. Diversity-preserved distribution matching distillation for fast visual synthesis. , 2026.
 
 [56] Tianwei Yin, Michaël Gharbi, Taesung Park, Richard Zhang, Eli Shechtman, Fredo Durand, and Bill Freeman. Improved distribution matching distillation for fast image synthesis. In *Advances in Neural Information Processing Systems*, pages 47455–47487, 2024.
-
-[57] Tianwei Yin, Michaël Gharbi, Richard Zhang, Eli Shechtman, Fredo Durand, William T Freeman, and Taesung Park. One-step diffusion with distribution matching distillation. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 6613–6623, 2024.
 
 [58] Jiahui Yu, Yuanzhong Xu, Jing Yu Koh, Thang Luong, Gunjan Baid, Zirui Wang, Vijay Vasudevan, Alexander Ku, Yinfei Yang, Burcu Karagol Ayan, et al. Scaling autoregressive models for content-rich text-to-image generation. , 2(3):5, 2022.
 

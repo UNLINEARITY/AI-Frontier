@@ -14,19 +14,19 @@ Gemma Team, Google DeepMind
 
 # 1 Introduction
 
-We present Gemma, a family of open models based on Google’s Gemini models \[18\].
+We present Gemma, a family of open models based on Google’s Gemini models [18].
 
 We trained Gemma models on up to 6T tokens of text, using architectures, data, and training recipes inspired by the Gemini model family. Like Gemini, these models achieve strong generalist capabilities in text domains, alongside state-of-the-art understanding and reasoning skills at scale. With this work, we release both pre-trained and fine-tuned checkpoints, as well as an open-source codebase for inference and serving.
 
 Gemma comes in two sizes: a 7 billion parameter model for efficient deployment and development on GPU and TPU, and a 2 billion parameter model for CPU and on-device applications. Each size is designed to address different computational constraints, applications, and developer requirements. At each scale, we release raw, pretrained checkpoints, as well as checkpoints fine-tuned for dialogue, instruction-following, helpfulness, and safety. We thoroughly evaluate the shortcomings of our models on a suite of quantitative and qualitative benchmarks. We believe the release of both pretrained and fine-tuned checkpoints will enable thorough research and investigation into the impact of current instruction-tuning regimes, as well as the development of increasingly safe and responsible model development methodologies.
 
-Gemma advances state-of-the-art performance relative to comparable-scale (and some larger), open models \[22, 47, 46, 1\] across a wide range of domains including both automated benchmarks and human evaluation. Example domains include question answering \[13, 27\], commonsense reasoning \[37, 44\], mathematics and science \[15, 19\], and coding \[4, 10\]. See complete details in the 6 section.
+Gemma advances state-of-the-art performance relative to comparable-scale (and some larger), open models [22, 47, 46, 1] across a wide range of domains including both automated benchmarks and human evaluation. Example domains include question answering [13, 27], commonsense reasoning [37, 44], mathematics and science [15, 19], and coding [4, 10]. See complete details in the 6 section.
 
 ![](images/82ef1d377dad3e068f747979623005acc9ebbab1fc89e05fc11b167375edeb0d.webp)
 
 Figure 1: Language understanding and generation performance of Gemma 7B across different capabilities compared to similarly sized open models. We group together standard academic benchmark evaluations by capability and average the respective scores; see Table 6 for a detailed breakdown of performance.
 
-Like Gemini, Gemma builds on recent work on sequence models \[43\] and transformers \[48\], deep learning methods based on neural networks \[28\], and techniques for large-scale training on distributed systems \[6, 36, 16\]. Gemma also builds on Google’s long history of open models and ecosystems, including Word2Vec \[29\], the Transformer \[48\], BERT \[17\], and T5 \[34\] and T5X \[35\].
+Like Gemini, Gemma builds on recent work on sequence models [43] and transformers [48], deep learning methods based on neural networks [28], and techniques for large-scale training on distributed systems [6, 36, 16]. Gemma also builds on Google’s long history of open models and ecosystems, including Word2Vec [29], the Transformer [48], BERT [17], and T5 [34] and T5X [35].
 
 We believe the responsible release of LLMs is critical for improving the safety of frontier models, for ensuring equitable access to this breakthrough technology, for enabling rigorous evaluation and analysis of current techniques, and for enabling the development of the next wave of innovations. While thorough testing of all Gemma models has been conducted, testing cannot cover all applications and scenarios in which Gemma may be used. With this in mind, all Gemma users should conduct rigorous safety testing specific to their use case before deployment or use. More details on our approach to safety can be found in section 7.
 
@@ -34,7 +34,7 @@ In this technical report, we provide a detailed overview of the model architectu
 
 # 2 Model Architecture
 
-The Gemma model architecture is based on the transformer decoder \[48\]. The core parameters of the architecture are summarized in Table 1. Models are trained on a context length of 8192 tokens. We also utilize several improvements proposed after the original transformer paper, and list them below:
+The Gemma model architecture is based on the transformer decoder [48]. The core parameters of the architecture are summarized in Table 1. Models are trained on a context length of 8192 tokens. We also utilize several improvements proposed after the original transformer paper, and list them below:
 
 | Parameters              | **2B** | **7B** |
 |:------------------------|-------:|-------:|
@@ -48,17 +48,17 @@ The Gemma model architecture is based on the transformer decoder \[48\]. The cor
 
 Table 1: Key model parameters.
 
-**Multi-Query Attention** \[39\]. Notably, the 7B model uses multi-head attention while the 2B checkpoints use multi-query attention (with $num\_kv\_heads = 1$), based on ablations that showed that multi-query attention works well at small scales \[39\].
+**Multi-Query Attention** [39]. Notably, the 7B model uses multi-head attention while the 2B checkpoints use multi-query attention (with $num\_kv\_heads = 1$), based on ablations that showed that multi-query attention works well at small scales [39].
 
-**RoPE Embeddings** \[42\]. Rather than using absolute positional embeddings, we use rotary positional embeddings in each layer; we also share embeddings across our inputs and outputs to reduce model size.
+**RoPE Embeddings** [42]. Rather than using absolute positional embeddings, we use rotary positional embeddings in each layer; we also share embeddings across our inputs and outputs to reduce model size.
 
-**GeGLU Activations** \[40\]. The standard ReLU non-linearity is replaced by the approximated version of the GeGLU activation function.
+**GeGLU Activations** [40]. The standard ReLU non-linearity is replaced by the approximated version of the GeGLU activation function.
 
-**RMSNorm**. We normalize the input of each transformer sub-layer, the attention layer and the feedforward layer, with RMSNorm \[53\] to stabilize the training.
+**RMSNorm**. We normalize the input of each transformer sub-layer, the attention layer and the feedforward layer, with RMSNorm [53] to stabilize the training.
 
 # 3 Training Infrastructure
 
-We train the Gemma models using TPUv5e; TPUv5e are deployed in pods of 256 chips, configured into a 2D torus of 16 x 16 chips. For the 7B model, we train our model across 16 pods, totaling to 4096 TPUv5e. We pretrain the 2B model across 2 pods, totaling 512 TPUv5e. Within a pod, we use 16-way model sharding and 16-way data replication for the 7B model. For the 2B, we simply use 256-way data replication. The optimizer state is further sharded using techniques similar to ZeRO-3. Beyond a pod, we perform data-replica reduce over the data-center network, using Pathways approach of \[6\].
+We train the Gemma models using TPUv5e; TPUv5e are deployed in pods of 256 chips, configured into a 2D torus of 16 x 16 chips. For the 7B model, we train our model across 16 pods, totaling to 4096 TPUv5e. We pretrain the 2B model across 2 pods, totaling 512 TPUv5e. Within a pod, we use 16-way model sharding and 16-way data replication for the 7B model. For the 2B, we simply use 256-way data replication. The optimizer state is further sharded using techniques similar to ZeRO-3. Beyond a pod, we perform data-replica reduce over the data-center network, using Pathways approach of [6].
 
 | Model  | Embedding, Parameters | Non-embedding, Parameters |
 |:-------|----------------------:|--------------------------:|
@@ -67,7 +67,7 @@ We train the Gemma models using TPUv5e; TPUv5e are deployed in pods of 256 chips
 
 Table 2: Parameter counts for the Gemma models. We inherit from the large Gemini vocabulary (256k entries), that is designed to work on large quantities of languages, hence, the larger embedding parameter counts compared to models that are limited to one or a few languages.
 
-We follow Gemini and we leverage the ’single controller’ programming paradigm of Jax \[36\] and Pathways \[6\]. This simplifies the development process by enabling a single Python process to orchestrate the entire training run; we also leverage the GSPMD partitioner \[52\] for the training step computation and the MegaScale XLA compiler \[51\].
+We follow Gemini and we leverage the ’single controller’ programming paradigm of Jax [36] and Pathways [6]. This simplifies the development process by enabling a single Python process to orchestrate the entire training run; we also leverage the GSPMD partitioner [52] for the training step computation and the MegaScale XLA compiler [51].
 
 ## 3.1 Carbon Footprint
 
@@ -81,13 +81,13 @@ In addition, Google data centers are carbon neutral, achieved through a combinat
 
 Gemma 2B and 7B are trained on 3T and 6T tokens respectively of primarily-English data from web documents, mathematics, and code. Unlike Gemini, these models are not multimodal, nor are they trained for state-of-the-art performance on multilingual tasks.
 
-We use a subset of the SentencePiece tokenizer \[25\] of Gemini for compatibility. It splits digits, does not remove extra whitespace, and relies on byte-level encodings for unknown tokens, following the techniques used for both \[11\] and \[18\]. The vocabulary size is 256k tokens.
+We use a subset of the SentencePiece tokenizer [25] of Gemini for compatibility. It splits digits, does not remove extra whitespace, and relies on byte-level encodings for unknown tokens, following the techniques used for both [11] and [18]. The vocabulary size is 256k tokens.
 
 ## 4.2 Filtering
 
 We filter the pre-training dataset to reduce the risk of unwanted or unsafe utterances, and filter out certain personal information or other sensitive data. This includes both heuristics and model-based classifiers to remove harmful or low-quality content. Further, we filter all evaluation sets from our pre-training data mixture, run targeted contamination analyses to check against evaluation set leakage, and reduce the risk of recitation by minimizing proliferation of sensitive outputs.
 
-The final data mixture was determined through a series of ablations on both the 2B and 7B models. Similar to the approach advocated in \[18\], we stage training to alter the corpus mixture throughout training to increase the weight of relevant, high-quality data towards the end of training.
+The final data mixture was determined through a series of ablations on both the 2B and 7B models. Similar to the approach advocated in [18], we stage training to alter the corpus mixture throughout training to increase the weight of relevant, high-quality data towards the end of training.
 
 # 5 Instruction Tuning
 
@@ -95,7 +95,7 @@ We finetune Gemma 2B and 7B with supervised fine-tuning (SFT) on a mix of text-o
 
 ## 5.1 Supervised Fine-Tuning
 
-We selected our data mixtures for supervised fine-tuning based on LM-based side-by-side evaluations \[54\]. Given a set of held-out prompts, we generate responses from a test model, generate responses on the same prompts from a baseline model, shuffle these randomly, and ask a larger, high capability model to express a preference between two responses. Different prompt sets are constructed to highlight specific capabilities, such as instruction following, factuality, creativity, and safety. Our LM-based judges employ a number of known strategies, such as chain-of-thought prompting \[49\], rubrics and constitutions \[5\], to be aligned with human preferences.
+We selected our data mixtures for supervised fine-tuning based on LM-based side-by-side evaluations [54]. Given a set of held-out prompts, we generate responses from a test model, generate responses on the same prompts from a baseline model, shuffle these randomly, and ask a larger, high capability model to express a preference between two responses. Different prompt sets are constructed to highlight specific capabilities, such as instruction following, factuality, creativity, and safety. Our LM-based judges employ a number of known strategies, such as chain-of-thought prompting [49], rubrics and constitutions [5], to be aligned with human preferences.
 
 ## 5.2 Filtering
 
@@ -133,7 +133,7 @@ Table 4: Example dialogue with user and model control tokens.
 
 ## 5.4 Reinforcement Learning from Human Feedback
 
-We further finetuned the supervised fine-tuned model using RLHF \[12, 31\]. We collected pairs of preferences from human raters and trained a reward function under the Bradley-Terry model \[8\], similarly to Gemini. The policy was trained to optimize this reward function using a novel reinforcement learning algorithm. Similar to the SFT phase, and in order to tune hyperparameters and additionally mitigate reward hacking \[2, 41\] we relied on a high capacity model as an automatic rater and computed side-by-side comparisons against baseline models.
+We further finetuned the supervised fine-tuned model using RLHF [12, 31]. We collected pairs of preferences from human raters and trained a reward function under the Bradley-Terry model [8], similarly to Gemini. The policy was trained to optimize this reward function using a novel reinforcement learning algorithm. Similar to the SFT phase, and in order to tune hyperparameters and additionally mitigate reward hacking [2, 41] we relied on a high capacity model as an automatic rater and computed side-by-side comparisons against baseline models.
 
 # 6 Evaluation
 
@@ -141,7 +141,7 @@ We evaluate Gemma across a broad range of domains, using both automated benchmar
 
 ## 6.1 Human Preference Evaluations
 
-In addition to running standard academic benchmarks on the finetuned models, we sent final release candidates to human evaluation studies to be compared against the Mistral v0.2 7B Instruct model \[22\].
+In addition to running standard academic benchmarks on the finetuned models, we sent final release candidates to human evaluation studies to be compared against the Mistral v0.2 7B Instruct model [22].
 
 On a held-out collection of around 1000 prompts oriented toward asking models to follow instructions across creative writing tasks, coding, and following instructions, Gemma 7B IT has a 61.2% positive win rate and Gemma 2B IT has a 45% win rate over Mistral v0.2 7B Instruct. On a held-out collection of around 400 prompts oriented towards testing basic safety protocols, Gemma 7B IT has a 63.5% win rate, while Gemma 2B IT has a 60.1% win rate. We report the corresponding numbers in Table 5.
 
@@ -181,7 +181,7 @@ Table 5: Win rate of Gemma 1.1 IT models versus Mistral 7B v0.2 Instruct with 95
 | BBH |  | 32.6 | 39.4 | **56.1**$^*$ | 35.2 | 55.1 |
 | Average |  | 46.9 | 52.4 | 54.5 | 45.0 | **56.9** |
 
-We measure Gemma models’ performance on domains including physical reasoning \[7\], social reasoning \[38\], question answering \[13, 27\], coding \[4, 10\], mathematics \[15\], commonsense reasoning \[37\], language modeling \[33\], reading comprehension \[23\], and more.
+We measure Gemma models’ performance on domains including physical reasoning [7], social reasoning [38], question answering [13, 27], coding [4, 10], mathematics [15], commonsense reasoning [37], language modeling [33], reading comprehension [23], and more.
 
 |            |          |          |
 |:-----------|:--------:|:--------:|
@@ -197,13 +197,13 @@ We measure Gemma models’ performance on domains including physical reasoning \
 
 Table 7: HuggingFace H6 benchmark. The performance of small models are sensitive to small modifications in prompts and we further validate the quality of our models on an independent implementation of multiple known benchmarks. All evaluations were run by HuggingFace.
 
-For most automated benchmarks we use the same evaluation methodology as in Gemini. Specifically for those where we report performance compared with Mistral, we replicated methodology from the Mistral technical report as closely as possible. These specific benchmarks are: ARC \[14\], CommonsenseQA \[45\], Big Bench Hard \[44\], and AGI Eval (English-only) \[55\]. Due to restrictive licensing, we were unable to run any evaluations on LLaMA-2 and cite only those metrics previously reported \[47\].
+For most automated benchmarks we use the same evaluation methodology as in Gemini. Specifically for those where we report performance compared with Mistral, we replicated methodology from the Mistral technical report as closely as possible. These specific benchmarks are: ARC [14], CommonsenseQA [45], Big Bench Hard [44], and AGI Eval (English-only) [55]. Due to restrictive licensing, we were unable to run any evaluations on LLaMA-2 and cite only those metrics previously reported [47].
 
 We compare Gemma 2B and 7B models to several external open-source (OSS) LLMs across a series of academic benchmarks, reported in Table 6 and Table 7.
 
-On MMLU \[19\], Gemma 7B outperforms all OSS alternatives at the same or smaller scale; it also outperforms several larger models, including LLaMA2 13B. However, human expert performance is gauged at 89.8% by the benchmark authors; as Gemini Ultra is the first model to exceed this threshold, there is significant room for continued improvements to achieve Gemini and human-level performance.
+On MMLU [19], Gemma 7B outperforms all OSS alternatives at the same or smaller scale; it also outperforms several larger models, including LLaMA2 13B. However, human expert performance is gauged at 89.8% by the benchmark authors; as Gemini Ultra is the first model to exceed this threshold, there is significant room for continued improvements to achieve Gemini and human-level performance.
 
-Gemma models demonstrate particularly strong performance on mathematics and coding benchmarks. On mathematics tasks, which are often used to benchmark the general analytical capabilities of models, Gemma models outperform other models by at least 10 points on GSM8K \[15\] and the more difficult MATH \[20\] benchmark. Similarly, they outperform alternate open models by at least 6 points on HumanEval \[10\]. They even surpass the performance of the code-fine-tuned CodeLLaMA-7B models on MBPP (CodeLLaMA achieves a score of 41.4% where Gemma 7B achieves 44.4%).
+Gemma models demonstrate particularly strong performance on mathematics and coding benchmarks. On mathematics tasks, which are often used to benchmark the general analytical capabilities of models, Gemma models outperform other models by at least 10 points on GSM8K [15] and the more difficult MATH [20] benchmark. Similarly, they outperform alternate open models by at least 6 points on HumanEval [10]. They even surpass the performance of the code-fine-tuned CodeLLaMA-7B models on MBPP (CodeLLaMA achieves a score of 41.4% where Gemma 7B achieves 44.4%).
 
 |  |  | Mistral v0.2 | Gemma 1.1 IT |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -221,13 +221,13 @@ Gemma models demonstrate particularly strong performance on mathematics and codi
 
 ## 6.3 Memorization Evaluations
 
-Recent work has shown that aligned models may be vulnerable to new adversarial attacks that can bypass alignment \[30\]. These attacks can cause models to diverge, and sometimes regurgitate memorized training data in the process. We focus on discoverable memorization, which serves as a reasonable upper-bound on the memorization of a model \[30\] and has been the common definition used in several studies \[9, 3, 26\].
+Recent work has shown that aligned models may be vulnerable to new adversarial attacks that can bypass alignment [30]. These attacks can cause models to diverge, and sometimes regurgitate memorized training data in the process. We focus on discoverable memorization, which serves as a reasonable upper-bound on the memorization of a model [30] and has been the common definition used in several studies [9, 3, 26].
 
 ![](images/3ef64d86b9919450b6db4020b134f26d9a6caac6d742bcb6a0231ca272c87f4c.webp)
 
 Figure 2: Comparing average memorization rates across model families. We compare the Gemma pretrained models to PaLM and PaLM 2 models of comparable size and find similarly low rates of memorization.
 
-We test for memorization[^1] of the Gemma pretrained models with the same methodology performed in Anil et al. \[3\]. We sample 10,000 documents from each corpus and use the first 50 tokens as a prompt for the model. We focus mainly on exact memorization, where we classify texts as memorized if the subsequent 50 tokens generated by the model exactly match the ground truth continuation in the text. However, to better capture potential paraphrased memorizations, we include approximate memorization \[21\] using an 10% edit distance threshold. In Figure 2, we compare the results of our evaluation with the closest sized PaLM \[11\] and PaLM 2 models \[3\].
+We test for memorization[^1] of the Gemma pretrained models with the same methodology performed in Anil et al. [3]. We sample 10,000 documents from each corpus and use the first 50 tokens as a prompt for the model. We focus mainly on exact memorization, where we classify texts as memorized if the subsequent 50 tokens generated by the model exactly match the ground truth continuation in the text. However, to better capture potential paraphrased memorizations, we include approximate memorization [21] using an 10% edit distance threshold. In Figure 2, we compare the results of our evaluation with the closest sized PaLM [11] and PaLM 2 models [3].
 
 #### Verbatim Memorization
 
@@ -253,7 +253,7 @@ In Figure 4, we observe that roughly 50% more data is approximately memorized (
 
 # 7 Responsible Deployment
 
-In line with previous releases of Google’s AI technologies \[18, 24\], we follow a structured approach to responsible development and deployment of our models, in order to identify, measure, and manage foreseeable downstream societal impacts. As with our recent Gemini release, these are informed by prior academic literature on language model risks \[50\], findings from similar prior exercises conducted across the industry \[3\], ongoing engagement with experts internally and externally, and unstructured attempts to discover new model vulnerabilities.
+In line with previous releases of Google’s AI technologies [18, 24], we follow a structured approach to responsible development and deployment of our models, in order to identify, measure, and manage foreseeable downstream societal impacts. As with our recent Gemini release, these are informed by prior academic literature on language model risks [50], findings from similar prior exercises conducted across the industry [3], ongoing engagement with experts internally and externally, and unstructured attempts to discover new model vulnerabilities.
 
 ## 7.1 Benefits
 
@@ -261,11 +261,11 @@ We believe that openness in AI science and technology can bring significant bene
 
 Google has long committed to providing broader access to successful research innovations (GraphCast, Transformer, BERT, T5, Word2Vec), and we believe that releasing Gemma into the AI development ecosystem will enable downstream developers to create a host of beneficial applications, in areas such as science, education and the arts. Our instruction-tuned offerings should encourage a range of developers to leverage Gemma’s chat and code capabilities to support their own beneficial applications, while allowing for custom fine-tuning to specialize the model’s capabilities for specific use cases. To ensure Gemma supports a wide range of developer needs, we are also releasing two model sizes to optimally support different environments, and have made these models available across a number of platforms (see [Kaggle](https://www.kaggle.com/models/google/gemma/frameworks/flax/variations/7b-it) for details). Providing broad access to Gemma in this way should reduce the economic and technical barriers that newer ventures or independent developers face when incorporating these technologies into their workstreams.
 
-As well as serving developers with our instruction-tuned models, we have also provided access to corresponding base pretrained models. By doing so, it is our intention to encourage further AI safety research and community innovation, providing a wider pool of models available to developers to build on various methods of transparency and interpretability research that the community has already benefited from \[32, 56\].
+As well as serving developers with our instruction-tuned models, we have also provided access to corresponding base pretrained models. By doing so, it is our intention to encourage further AI safety research and community innovation, providing a wider pool of models available to developers to build on various methods of transparency and interpretability research that the community has already benefited from [32, 56].
 
 ## 7.2 Risks
 
-In addition to bringing benefits to the AI development ecosystem, we are aware that malicious uses of LLMs, such as the creation of deepfake imagery, AI-generated disinformation, and illegal and disturbing material can cause harm on both an individual and institutional levels \[50\]. Providing access to model weights, rather than releasing models behind an API, also raises new challenges for responsible deployment.
+In addition to bringing benefits to the AI development ecosystem, we are aware that malicious uses of LLMs, such as the creation of deepfake imagery, AI-generated disinformation, and illegal and disturbing material can cause harm on both an individual and institutional levels [50]. Providing access to model weights, rather than releasing models behind an API, also raises new challenges for responsible deployment.
 
 First, we cannot prevent bad actors from fine tuning Gemma for malicious intent, despite their use being subject to Terms of Use that prohibit the use of Gemma models in ways that contravene our Gemma Prohibited Use Policy. However, we are cognizant that further work is required to build more robust mitigation strategies against intentional misuse of open models, which Google DeepMind will continue to explore both internally and in collaboration with the AI community.
 

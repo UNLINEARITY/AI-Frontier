@@ -16,31 +16,38 @@ Figure 1: Benchmark performance on reasoning tasks
 
 # 1 Introduction
 
-Driven by large-scale reinforcement learning on large language models, reasoning models have seen significant advancements. Notably, OpenAI’s o1 series \[1\], DeepSeek’s R1 \[2\], Google’s Gemini 2.5 \[3\], and Anthropic’s Claude 3.7 \[4\] have emerged as state-of-the-art models, each making substantial progress in logical reasoning, mathematical problem-solving, and code generation. These advancements underscore a shift toward more structured, efficient and scalable reasoning models, with ongoing research focusing on training efficiency, long chain-of-thought, and large-scale reinforcement learning.
+Driven by large-scale reinforcement learning on large language models, reasoning models have seen significant advancements. Notably, OpenAI’s o1 series [1], DeepSeek’s R1 [2], Google’s Gemini 2.5 [3], and Anthropic’s Claude 3.7 [4] have emerged as state-of-the-art models, each making substantial progress in logical reasoning, mathematical problem-solving, and code generation. These advancements underscore a shift toward more structured, efficient and scalable reasoning models, with ongoing research focusing on training efficiency, long chain-of-thought, and large-scale reinforcement learning.
 
 In this work, we present a new reasoning model, called Seed1.5-Thinking. This model has achieved strong performance in both reasoning and non-reasoning tasks.
 
-Mathematical Reasoning  
-: For math competition, Seed1.5-Thinking achieves $86.7$ on AIME 2024, matching the performance of o3-mini-high and significantly outperforming o1 and DeepSeek R1, demonstrating competitive strength. Since AIME 2024 no longer provides sufficient discrimination, we construct a more challenging evaluation set named BeyondAIME. All problems in BeyondAIME are newly curated by human experts and designed to minimize the chance of being solved through memorization or guessing. While Seed1.5-Thinking surpasses both o1 and R1, there remains a performance gap compared to o3 and Gemini pro 2.5. This also further demonstrates the discriminative power of the new evaluation set.
+**Mathematical Reasoning**
 
-Competitive Programming  
-: For the evaluation of competitive programming, we adopt Codeforces as our benchmark. Unlike some prior works that rely on Elo Scores, which contains estimation and are not directly comparable, we adopt a concrete evaluation protocol based on the most recent 12 Codeforces contests. Specifically, we report pass@1 and pass@8 metrics, where pass@k indicates whether the model solves the problem within k attempts, i.e., selecting the best result from k generated submissions. We choose to report pass@8 since it provides more stable results and aligns more closely with actual user submission patterns. Seed1.5-Thinking outperforms DeepSeek R1 on both metrics, though a performance gap remains compared to o3. The evaluation set will be made publicly available in a future release.
+For math competition, Seed1.5-Thinking achieves 86.7 on AIME 2024, matching the performance of o3-mini-high and significantly outperforming o1 and DeepSeek R1, demonstrating competitive strength. Since AIME 2024 no longer provides sufficient discrimination, we construct a more challenging evaluation set named BeyondAIME. All problems in BeyondAIME are newly curated by human experts and designed to minimize the chance of being solved through memorization or guessing. While Seed1.5-Thinking surpasses both o1 and R1, there remains a performance gap compared to o3 and Gemini pro 2.5. This also further demonstrates the discriminative power of the new evaluation set.
 
-Science  
-: Seed1.5-Thinking reaches a score of 77.3 on GPQA, close to o3-level performance. Importantly, this gain is largely attributed to improved generalization from mathematical training, rather than an increase in domain-specific science data.
+**Competitive Programming**
 
-Non-reasoning Tasks  
-: For non-reasoning tasks, Seed1.5-Thinking is evaluated using a test set designed to replicate real-world user needs. Through human evaluations conducted against DeepSeek R1 across diverse scenarios, Seed1.5-Thinking demonstrates significant advancements: it attains an 8.0% overall rise in users’ positive feedback, thereby highlighting its augmented ability to manage intricate user scenarios.
+For the evaluation of competitive programming, we adopt Codeforces as our benchmark. Unlike some prior works that rely on Elo Scores, which contains estimation and are not directly comparable, we adopt a concrete evaluation protocol based on the most recent 12 Codeforces contests. Specifically, we report pass@1 and pass@8 metrics, where pass@k indicates whether the model solves the problem within k attempts, i.e., selecting the best result from k generated submissions. We choose to report pass@8 since it provides more stable results and aligns more closely with actual user submission patterns. Seed1.5-Thinking outperforms DeepSeek R1 on both metrics, though a performance gap remains compared to o3. The evaluation set will be made publicly available in a future release.
+
+**Science**
+
+Seed1.5-Thinking reaches a score of 77.3 on GPQA, close to o3-level performance. Importantly, this gain is largely attributed to improved generalization from mathematical training, rather than an increase in domain-specific science data.
+
+**Non-reasoning Tasks**
+
+For non-reasoning tasks, Seed1.5-Thinking is evaluated using a test set designed to replicate real-world user needs. Through human evaluations conducted against DeepSeek R1 across diverse scenarios, Seed1.5-Thinking demonstrates significant advancements: it attains an 8.0% overall rise in users’ positive feedback, thereby highlighting its augmented ability to manage intricate user scenarios.
 
 There are three key points in the development of high-quality reasoning models: training data, RL algorithm, and RL infrastructure. We have devoted considerable effort to these three areas, and we will discuss them in detail.
 
-Data  
+**Data**
+
 For SFT training, unlike conventional post-training data, reasoning models rely on chain-of-thought data, which explicitly outlines the step-by-step reasoning process. Our preliminary experiments showed that too much non-CoT SFT data can significantly reduce the model’s ability to explore. For RL training, we incorporate four categories of data: STEM problems, code-related tasks, logic reasoning and non-reasoning data like creative writing and dialogue. Among these, the logic reasoning data contributes to performance improvements on the ARC-AGI benchmark significantly. The math data exhibits strong generalization capabilities and can lead to broad performance improvements across tasks.
 
-RL Algorithm  
-RL training of reasoning models is highly unstable and often crashes, especially for models without SFT. Sometimes, the score difference between two runs can be as high as 10 points. The stable training of RL systems is crucial for the success of reasoning models. To address these long-standing issues, we have pioneered VAPO\[5\] and DAPO\[6\]—two distinct frameworks tailored for actor-critic and policy-gradient RL paradigms, respectively. VAPO now stands as the state-of-the-art (SOTA) solution in actor-critic methods, while DAPO establishes a new SOTA result for policy-gradient approaches without critic models. By targeting the core instability issues in RL training, both methods deliver robust and consistent training trajectories, effectively enabling reliable optimization of reasoning models.
+**RL Algorithm**
 
-RL Infrastructure  
+RL training of reasoning models is highly unstable and often crashes, especially for models without SFT. Sometimes, the score difference between two runs can be as high as 10 points. The stable training of RL systems is crucial for the success of reasoning models. To address these long-standing issues, we have pioneered VAPO[5] and DAPO[6]—two distinct frameworks tailored for actor-critic and policy-gradient RL paradigms, respectively. VAPO now stands as the state-of-the-art (SOTA) solution in actor-critic methods, while DAPO establishes a new SOTA result for policy-gradient approaches without critic models. By targeting the core instability issues in RL training, both methods deliver robust and consistent training trajectories, effectively enabling reliable optimization of reasoning models.
+
+**RL Infrastructure**
+
 The complexity of Large Language Models (LLM) based reinforcement learning systems demands robust infrastructure to ensure scalability, reproducibility, and computational efficiency. To handle heterogeneous workloads, we decouple streaming rollout architecture that asynchronously processes partial trajectory generations through prioritized sample pools, achieving 3× faster iteration cycles than synchronous frameworks. The system also supports mixed-precision training with automatic fault recovery, critical for maintaining stability during large-scale RL runs.
 
 # 2 Data
@@ -75,9 +82,9 @@ For the logic reasoning data, we gather 22 commonly studied tasks, such as 24-po
 
 ### 2.1.2 Non-verifiable Problems
 
-Non-verifiable problems mainly encompass non-reasoning tasks requiring quality assessment based on human preferences, involving tasks like creative writing, translation, knowledge QA, role-playing, and so on. The prompts are originated from RL training data for Doubao-1.5 Pro \[7\]. The dataset has sufficient coverage across diverse domains.
+Non-verifiable problems mainly encompass non-reasoning tasks requiring quality assessment based on human preferences, involving tasks like creative writing, translation, knowledge QA, role-playing, and so on. The prompts are originated from RL training data for Doubao-1.5 Pro [7]. The dataset has sufficient coverage across diverse domains.
 
-We discard data with low sample score variance and low difficulty. To be specific, we use the SFT model to generate multiple candidates for each prompt and then score them using a reward model. Prompts with low score variances are removed as they exhibit limited sampling diversity and minimal potential for improvement. Prompts are also removed where the reward score improvement surpasses a certain threshold during the Doubao 1.5 Pro RL training process \[8\]. This is because such data may be overly simplistic or already abundantly represented in the dataset. Offline experiments show that overoptimizing such samples leads to premature collapse of the model’s exploration space and diminish the performance.
+We discard data with low sample score variance and low difficulty. To be specific, we use the SFT model to generate multiple candidates for each prompt and then score them using a reward model. Prompts with low score variances are removed as they exhibit limited sampling diversity and minimal potential for improvement. Prompts are also removed where the reward score improvement surpasses a certain threshold during the Doubao 1.5 Pro RL training process [8]. This is because such data may be overly simplistic or already abundantly represented in the dataset. Offline experiments show that overoptimizing such samples leads to premature collapse of the model’s exploration space and diminish the performance.
 
 For these non-verifiable data, we employ a pairwise rewarding method for scoring and RL training. By comparing the relative quality of two samples, this approach aids the model in better understanding user preferences, enhancing the quality and diversity of generated results. The detail of the reward model is introduced in 3.2.
 
@@ -111,8 +118,8 @@ The Seed-Thinking-Verifier significantly alleviates three major issues associate
 
 | **Verifier-type** | **Training examples (approximate)** | **Human labeled testset** |
 |:---|:---|:---|
-| Seed-Verifier | $>98\%$ | $82.7\%$ |
-| Seed-Thinking-Verifier | $>99\%$ | $99.3\%$ |
+| Seed-Verifier | >98% | 82.7% |
+| Seed-Thinking-Verifier | >99% | 99.3% |
 
 Table 1: Accuracy of two verifier-types. Specifically, the accuracy on the training set is derived from the training statistics. Additionally, we manually annotated 456 samples to form the test set, which are specifically selected from cases that the Seed-Verifier can not handle stably.
 
@@ -120,15 +127,15 @@ Table 1 presents the performance of the above two verifiers. The results indica
 
 ## 3.2 Reward Modeling for Non-verifiable Problems
 
-For non-verifiable problems, we train a reward model for RL training. The reward model training data is consistent with the human preference data utilized in Doubao 1.5 Pro \[7\], primarily encompassing categories such as creative writing and summarization.
+For non-verifiable problems, we train a reward model for RL training. The reward model training data is consistent with the human preference data utilized in Doubao 1.5 Pro [7], primarily encompassing categories such as creative writing and summarization.
 
-To enhance the effectiveness of reward model, we adopt the pairwise generative reward model mentioned in \[9\], which evaluates the superiority of two responses and use the probability of “YES” or “NO” as the final reward score. This approach enables the model to directly compare differences between responses during scoring, thereby avoiding excessive focus on irrelevant details. Experimental results demonstrate that this reward modeling method improves the stability of RL training, particularly in the mixed training scenarios involving both non-verifiable and verifiable problems, by minimizing conflicts between the two different types of reward modeling paradigms. This improvement may be attributed to the pairwise generative reward model’s inherent advantage in mitigating outlier score generation compared to conventional reward models, therefore avoiding significant discrepancies in score distributions with the verifier.
+To enhance the effectiveness of reward model, we adopt the pairwise generative reward model mentioned in [9], which evaluates the superiority of two responses and use the probability of “YES” or “NO” as the final reward score. This approach enables the model to directly compare differences between responses during scoring, thereby avoiding excessive focus on irrelevant details. Experimental results demonstrate that this reward modeling method improves the stability of RL training, particularly in the mixed training scenarios involving both non-verifiable and verifiable problems, by minimizing conflicts between the two different types of reward modeling paradigms. This improvement may be attributed to the pairwise generative reward model’s inherent advantage in mitigating outlier score generation compared to conventional reward models, therefore avoiding significant discrepancies in score distributions with the verifier.
 
 # 4 Approach
 
 ## 4.1 Supervised Fine-Tuning
 
-Our training process starts with supervised fine-tuning (SFT). The SFT phase sets a solid foundation for the subsequent reinforcement learning stage. Compared to initiating RL from a base model, the SFT model produces more readable outputs, exhibits fewer instances of hallucination, and demonstrates reduced harmfulness. We curate an SFT data comprising 400k training instance, including 300k verifiable problems and 100k non-verifiable problems. Verifiable prompts are randomly sampled from RL training set. Non-verifiable data are sourced from the SFT data used for Doubao-Pro 1.5 \[7\], covering areas such as creative writing, knowledge-based QA, safety, and function calling.
+Our training process starts with supervised fine-tuning (SFT). The SFT phase sets a solid foundation for the subsequent reinforcement learning stage. Compared to initiating RL from a base model, the SFT model produces more readable outputs, exhibits fewer instances of hallucination, and demonstrates reduced harmfulness. We curate an SFT data comprising 400k training instance, including 300k verifiable problems and 100k non-verifiable problems. Verifiable prompts are randomly sampled from RL training set. Non-verifiable data are sourced from the SFT data used for Doubao-Pro 1.5 [7], covering areas such as creative writing, knowledge-based QA, safety, and function calling.
 
 To generate high-quality responses with long CoT, we employ an iterative workflow that integrates model synthesis, human annotation, and rejection sampling. Initially, human experts apply prompt engineering techniques or engage in interactive dialogues with an internal model to produce responses with various reasoning patterns. After accumulating tens of high-quality cold-start samples, we can train a reasoning model with long CoT as a more capable assistant. Then we perform rejection sampling on this reasoning model using Seed-Verifier. While this workflow is primarily applied to mathematical data, we observe it can generalize well to other domains, such as coding, logic puzzle and even creative writing. Thus, for other domains, we also conduct a cold start process followed by rejection sampling to produce detailed reasoning trajectories.
 
@@ -144,7 +151,7 @@ We have developed a unified reinforcement learning framework that seamlessly fus
 
 - A specific class of data that combines scores from both the verifier and the reward model. This hybrid data type leverages the strengths of both verification and reward-based evaluation.
 
-In the context of long-CoT RLHF, we encounter several challenges such as value model bias and the sparsity of reward signals. To address these issues, we draw on key techniques from our prior work \[10, 6, 5\]:
+In the context of long-CoT RLHF, we encounter several challenges such as value model bias and the sparsity of reward signals. To address these issues, we draw on key techniques from our prior work [10, 6, 5]:
 
 - **Value-Pretraining**: We sample responses from a fixed policy, such as $\pi_{\text{sft}}$, and update the value model using the Monte-Carlo return. This process ensures that the initialized value model is fully aligned with our policy $\pi_{\text{sft}}$. Maintaining this alignment has been proven to be crucial for preserving the model’s CoT pattern, enabling the model to generate coherent and logical CoT.
 
@@ -154,15 +161,15 @@ In the context of long-CoT RLHF, we encounter several challenges such as value m
 
 - **Dynamic Sampling**: We employ dynamic sampling and filter out prompts with accuracy scores equal to 1 or 0, retaining only those in the batch that exhibit effective gradients. This process helps prevent the dampening of gradient signals during model training.
 
-- **Clip-Higher**: In the Proximal Policy Optimization (PPO) algorithm, we decouple the upper and lower clip bounds as follows: $$\begin{equation}
+- **Clip-Higher**: In the Proximal Policy Optimization (PPO) algorithm, we decouple the upper and lower clip bounds as follows: $$
   \mathcal{L}^{CLIP}(\theta)=\hat{\mathbb{E}}_t\left[\min\left(r_t(\theta)\hat{A}_t,\text{clip}(r_t(\theta), 1-\epsilon_\text{low}, 1+\epsilon_\text{high})\hat{A}_t\right)\right]
-  \end{equation}$$ By increasing the value of $\epsilon_\text{high}$, we create more room for the increase of low-probability tokens. This encourages the model to explore a wider range of possible responses, enhancing its ability to discover novel and effective solutions.
+  $$ By increasing the value of $\epsilon_\text{high}$, we create more room for the increase of low-probability tokens. This encourages the model to explore a wider range of possible responses, enhancing its ability to discover novel and effective solutions.
 
 - **Token-level Loss**: Instead of defining the policy loss over entire responses, we define it over all tokens. This approach addresses the imbalance in the token-level contribution to the final loss, ensuring that each token’s impact on the training process is appropriately accounted for.
 
-- **Positive Example LM Loss**: This loss function is designed to boost the utilization efficiency of positive samples during the RL training process. We add a language model loss with a coefficient $\mu$ for positive examples: $$\begin{align}
-      \mathcal{L}(\theta) = \mathcal{L}_{\text{PPO}}(\theta)+\mu * \mathcal{L}_{\text{NLL}}(\theta)
-  \end{align}$$ This additional loss term helps the model to better learn from positive examples, improving its overall performance.
+- **Positive Example LM Loss**: This loss function is designed to boost the utilization efficiency of positive samples during the RL training process. We add a language model loss with a coefficient $\mu$ for positive examples: $$
+  \mathcal{L}(\theta) = \mathcal{L}_{\text{PPO}}(\theta)+\mu * \mathcal{L}_{\text{NLL}}(\theta)
+  $$ This additional loss term helps the model to better learn from positive examples, improving its overall performance.
 
 When merging data from different domains and incorporating diverse scoring mechanisms, we face the challenge of interference between different data domains. This interference can arise from disparities in difficulty levels, the risk of reward-hacking, and other underlying factors. These issues make it extremely difficult to achieve uniform and simultaneous improvements across all capabilities of the model. To counteract this, we introduce **Online Data Distribution Adaptation**. This method transforms the stationary prompt distribution during reinforcement learning into an adaptive distribution that better caters to the model’s requirements during training. By doing so, we minimize the negative impact of data interference and ensure a more balanced improvement across different abilities. As a result, the model can enhance its performance more consistently across a wide array of tasks.
 
@@ -170,9 +177,9 @@ When merging data from different domains and incorporating diverse scoring mecha
 
 ## 5.1 Framework
 
-The training framework is built using HybridFlow \[11\] programming abstraction. The whole training workload runs on top of a Ray \[12\] cluster. The dataloader and RL algorithm is implemented in a single process Ray Actor (single controller). The model training and response generation (rollout) is implemented in a Ray Worker Group. The Ray Worker Group exposes a set of APIs (e.g., generate_response/train_batch, etc,.), which runs heavy training/generation workload via SPMD (single program, multiple data) inside the Worker Group. The single controller invokes various APIs exposed by the Ray Worker Group to construct the training flow. HybridFlow programming abstraction enables fast prototyping of RL algorithm ideas without bothering with complex distributed systems.
+The training framework is built using HybridFlow [11] programming abstraction. The whole training workload runs on top of a Ray [12] cluster. The dataloader and RL algorithm is implemented in a single process Ray Actor (single controller). The model training and response generation (rollout) is implemented in a Ray Worker Group. The Ray Worker Group exposes a set of APIs (e.g., generate_response/train_batch, etc,.), which runs heavy training/generation workload via SPMD (single program, multiple data) inside the Worker Group. The single controller invokes various APIs exposed by the Ray Worker Group to construct the training flow. HybridFlow programming abstraction enables fast prototyping of RL algorithm ideas without bothering with complex distributed systems.
 
-Seed1.5-Thinking is trained through hybrid engine architecture \[13\], where all the models are co-located. This prevents the idle time of the GPUs when switching between training and generation. During Long-CoT generation, we observe severe straggler phenomenon caused by the large difference of the response length between various prompts. This causes massive GPU idle time during generation. To mitigate the straggler of long-tail response generation, we propose SRS (Streaming Rollout System) - a resource-aware scheduling framework that strategically deploys standalone streaming-compute units to transform system constraints from *memory-bound* to *compute-bound*.
+Seed1.5-Thinking is trained through hybrid engine architecture [13], where all the models are co-located. This prevents the idle time of the GPUs when switching between training and generation. During Long-CoT generation, we observe severe straggler phenomenon caused by the large difference of the response length between various prompts. This causes massive GPU idle time during generation. To mitigate the straggler of long-tail response generation, we propose SRS (Streaming Rollout System) - a resource-aware scheduling framework that strategically deploys standalone streaming-compute units to transform system constraints from *memory-bound* to *compute-bound*.
 
 ## 5.2 Streaming Rollout System
 
@@ -190,13 +197,13 @@ To efficiently train the Seed1.5-Thinking model at scale, we design a hybrid dis
 
 - **Parallelism mechanisms.** We compose TP (tensor parallelism)/EP (expert parallelism)/CP (context parallelism) with Fully Sharded Data Parallelism (FSDP) to train Seed1.5-Thinking. Specifically, we applied TP/CP for attention layers, and EP for MoE layers.
 
-- **Sequence length balancing.** The effective sequence length can be imbalanced across DP ranks, leading to imbalanced computation workload and low training efficiency. To address this challenge, we leverage KARP \[14\] algorithm that rearranges the input sequences within one mini-batch to make them balance among micro-batches.
+- **Sequence length balancing.** The effective sequence length can be imbalanced across DP ranks, leading to imbalanced computation workload and low training efficiency. To address this challenge, we leverage KARP [14] algorithm that rearranges the input sequences within one mini-batch to make them balance among micro-batches.
 
-- **Memory optimization.** We adopt layer-wise recomputation \[15\], activation offload and optimizer offload to support training of larger micro-batches to overlap the communication overhead caused by FSDP.
+- **Memory optimization.** We adopt layer-wise recomputation [15], activation offload and optimizer offload to support training of larger micro-batches to overlap the communication overhead caused by FSDP.
 
-- **Auto parallelism.** To enable optimal system performance, we develop an automatic tuning system, referred to as AutoTuner. Specifically, AutoTuner models the memory usage following a profile-based solution \[16\]. Then, it estimates the performance and memory usage of various configurations to obtain the optimal configuration.
+- **Auto parallelism.** To enable optimal system performance, we develop an automatic tuning system, referred to as AutoTuner. Specifically, AutoTuner models the memory usage following a profile-based solution [16]. Then, it estimates the performance and memory usage of various configurations to obtain the optimal configuration.
 
-- **Checkpoint.** We employ ByteCheckpoint \[17\] to support checkpoint resume from different distributed configurations with minimal overhead. This enables users to elastically train the tasks to improve cluster efficiency.
+- **Checkpoint.** We employ ByteCheckpoint [17] to support checkpoint resume from different distributed configurations with minimal overhead. This enables users to elastically train the tasks to improve cluster efficiency.
 
 # 6 Experiment Results
 
@@ -206,20 +213,20 @@ To efficiently train the Seed1.5-Thinking model at scale, we design a hybrid dis
 |:---|:--:|:--:|:--:|:--:|:--:|
 | **Mathematics** |  |  |  |  |  |
 | AIME 2025 | 74.0% | 65.0% | 86.5% | 77.3% | 86.7% |
-| AIME 2024 | 86.7% | 79.8% | 87.3 % | 83.9% | 92.0% |
-| Beyond AIME | 48.0% | 42.4% | 63.6 % | \- | 58.8% |
+| AIME 2024 | 86.7% | 79.8% | 87.3% | 83.9% | 92.0% |
+| Beyond AIME | 48.0% | 42.4% | 63.6% | - | 58.8% |
 | **Science** |  |  |  |  |  |
 | GPQA diamond | 77.3% | 71.5% | 79.7% | 80.2% | 84.0% |
 | SuperGPQA | 62.1% | 60.5% | 52.2% | 62.8% | 65.3% |
 | MMLU-PRO | 87.0% | 85.6% | 82.4% | 84.6% | 86.3% |
 | **Code** |  |  |  |  |  |
-| Codeforces avg@8 | 36.3% | 32.0% | 50.9% | \- | 40.3% |
-| Codeforces pass@8 | 55.0% | 45.0% | 67.5% | \- | 56.3% |
+| Codeforces avg@8 | 36.3% | 32.0% | 50.9% | - | 40.3% |
+| Codeforces pass@8 | 55.0% | 45.0% | 67.5% | - | 56.3% |
 | LiveCodeBench v5 | 64.9% | 64.3% | 74.1% | 70.6% | 70.4% |
-| Aider Polyglot | 54.2% | 56.9% | 68.6% | \- | 74.0% |
+| Aider Polyglot | 54.2% | 56.9% | 68.6% | - | 74.0% |
 | **Agentic Coding** |  |  |  |  |  |
-| SWE-bench verified | 47.0% | 49.2% | 49.3% | \- | 63.8% |
-| SWE-bench verified<sup>\*</sup> | 47.0% | 46.2% | 44.5% | \- | 63.8% |
+| SWE-bench verified | 47.0% | 49.2% | 49.3% | - | 63.8% |
+| SWE-bench verified<sup>*</sup> | 47.0% | 46.2% | 44.5% | - | 63.8% |
 | **Logic reasoning** |  |  |  |  |  |
 | ARC-AGI | 39.9% | 18.3% | 25.8% | 31.9% | 27.6% |
 | **Factuality** |  |  |  |  |  |
@@ -230,7 +237,7 @@ To efficiently train the Seed1.5-Thinking model at scale, we design a hybrid dis
 
 Table 2: Results of State-of-the-Art Reasoning Models
 
-<sup>\*</sup>
+<sup>*</sup> Results from our internal sandbox, which may differ from the reported results due to inconsistencies in the testing environment.
 
 Table 2 presents the evaluation results across diverse tasks spanning mathematics, coding, science, and general knowledge domains. For mathematical benchmark tasks, results are calculated as the average across 32 model responses, while GPQA task results are averaged over 8 responses. For Codeforces, we report both avg@8 and pass@8, because pass@8 aligns better with human submission habits. Results for all other tasks are averaged over 1 response.
 
@@ -248,7 +255,7 @@ Figure 2: Rating Distribution
 
 ## 6.3 Effects of pre-train models
 
-**Rejection Sampling.** Rejection sampling has been identified as a valuable technique for improving model performance \[2\]. We perform an ablation to examine whether initializing RL with a rejection fine-tuning (RFT) model impacts outcomes. Our results show that the pretrained model initialized with RFT saturates more quickly during training but ultimately achieves lower performance than the model trained without RFT, as shown in Table 3.
+**Rejection Sampling.** Rejection sampling has been identified as a valuable technique for improving model performance [2]. We perform an ablation to examine whether initializing RL with a rejection fine-tuning (RFT) model impacts outcomes. Our results show that the pretrained model initialized with RFT saturates more quickly during training but ultimately achieves lower performance than the model trained without RFT, as shown in Table 3.
 
 **Consistent algorithm rankings across model size.** We observe that RL algorithms demonstrate consistent ranking behaviors across different models of varying sizes and architectures. As illustrated in Table 3, Seed-150B-MoE, a model that differs from Qwen-32B in both architecture (MoE vs. dense) and size, exhibits a consistent ranking. Notably, this consistency suggests that Qwen-32B can effectively serve as a proxy model for investigating RL algorithms.
 
@@ -268,7 +275,7 @@ Table 3: Consistent Algorithm Rankings. Seed-150B-MoE results are ablation-only 
 
 # 7 Related Work
 
-Test-time scaling \[18, 19, 20, 4\] such as OpenAI’s o1 \[1\] and DeepSeek’s R1 \[2\] have catalyzed a profound paradigm shift in LLMs \[21, 22\]. By enabling extended CoT reasoning \[23\] and eliciting sophisticated reasoning capabilities, these methods empower LLMs to excel in complex mathematical and coding tasks, including those from competitions like the AIME and Codeforces. At the core of this transformation is large-scale reinforcement learning, which facilitates the emergence of complex reasoning behaviors—such as self-verification and iterative refinement. However, the critical methodologies and algorithms underpinning scalable RL training have largely remained obscure, often omitted from the technical documentation of existing reasoning models \[1, 2, 21, 22, 23\]. In this paper, we introduce an SOTA-level model Seed1.5-Thinking and introduce the details to achieve the performance from three aspects: Data, RL algorithm, and RL infrastructure.
+Test-time scaling [18, 19, 20, 4] such as OpenAI’s o1 [1] and DeepSeek’s R1 [2] have catalyzed a profound paradigm shift in LLMs [21, 22]. By enabling extended CoT reasoning [23] and eliciting sophisticated reasoning capabilities, these methods empower LLMs to excel in complex mathematical and coding tasks, including those from competitions like the AIME and Codeforces. At the core of this transformation is large-scale reinforcement learning, which facilitates the emergence of complex reasoning behaviors—such as self-verification and iterative refinement. However, the critical methodologies and algorithms underpinning scalable RL training have largely remained obscure, often omitted from the technical documentation of existing reasoning models [1, 2, 21, 22, 23]. In this paper, we introduce an SOTA-level model Seed1.5-Thinking and introduce the details to achieve the performance from three aspects: Data, RL algorithm, and RL infrastructure.
 
 # 8 Conclusion
 
@@ -276,7 +283,7 @@ We introduce a superb reasoning model named Seed1.5-Thinking, which achieves exc
 
 # 9 Contributions and Acknowledgments
 
-The names are sorted in alphabetical order of the last name. An asterisk (\*) indicates members who have departed from the team.
+The names are sorted in alphabetical order of the last name. An asterisk (*) indicates members who have departed from the team.
 
 ## <span style="color: brown">Core Contributors</span>
 
@@ -284,7 +291,7 @@ Jiaze Chen, Tiantian Fan, Xin Liu, Lingjun Liu, Zhiqi Lin, Mingxuan Wang, Chengy
 
 ## Contributors
 
-Zhecheng An, Zhihao Bai, Yu Bao, Xingyan Bin, Jiangjie Chen, Feng Chen, Hongmin Chen, Riwei Chen, Liangqiang Chen, Zixin Chen, Jinsong Chen, Siyan Chen, Kaiyuan Chen, Zhi Chen, Jin Chen, Jiecao Chen, Jinxin Chi, Weinan Dai, Ning Dai, Jiahui Dai, Shihan Dou, Yantao Du, Zhengyin Du, Jianhui Duan, Chen Dun, Ting-Han Fan, Jiazhan Feng, Junda Feng, Ziyuan Feng, Yuwei Fu, Wenqi Fu, Hanjie Fu\*, Hao Ge, Hongyi Guo, Mingji Han, Li Han, Wenhao Hao, Xintong Hao, Qianyu He, Jerry He, Feng He, Wen Heng, Zehua Hong, Qi Hou, Liang Hu, Shengding Hu\*, Nan Hu\*, Kai Hua, Qi Huang, Ziyue Huang, Hongzhi Huang, Zihao Huang, Ting Huang, Wenhao Huang, Wei Jia, Bin Jia, Xiaoying Jia, Yuhua Jiang, Haobin Jiang, Ziheng Jiang, Kaihua Jiang, Chengquan Jiang, Jianpeng Jiao, Xiaoran Jin, Xing Jin, Xunhao Lai, Zheng Li, Xiang Li, Liyi Li, Hongkai Li, Zheng Li, Shengxian Wan, Ya Wang, Yunshui Li, Chenggang Li, Niuniu Li, Siyu Li, Xi Li, Xiao Li, Aoyan Li, Yuntao Li, Nianning Liang, Xinnian Liang, Haibin Lin, Weijian Lin, Ye Lin\*, Zhicheng Liu, Guanlin Liu, Guanlin Liu, Chenxiao Liu, Yan Liu, Gaohong Liu, Juncai Liu, Chundian Liu, Deyi Liu, Kaibo Liu, Siyao Liu, Qi Liu, Yongfei Liu, Kang Liu, Gan Liu\*, Boyi Liu\*, Rui Long, Weiqiang Lou, Chenwei Lou, Xiang Luo, Yao Luo, Caiping Lv, Heyang Lv, Bole Ma, Qianli Ma, Hongzhi Ma, Yiyuan Ma, Jin Ma, Wenchang Ma, Tingting Ma, Chen Mao, Qiyang Min, Zhe Nan, Guanghan Ning\*, Jinxiang Ou, Haojie Pan, Renming Pang, Yanghua Peng, Tao Peng, Lihua Qian, Lihua Qian, Mu Qiao\*, Meng Qu, Cheng Ren, Hongbin Ren, Yong Shan, Wei Shen, Ke Shen, Kai Shen, Guangming Sheng, Jinlong Shi, Wenlei Shi, Guang Shi, Shuai Shuai Cao, Yuxin Song, Zuquan Song, Jing Su, Yifan Sun, Tao Sun, Zewei Sun, Borui Wan,Zihan Wang, Xiaohui Wang, Xi Wang, Shuguang Wang, Jun Wang, Qinlong Wang, Chenyuan Wang, Shuai Wang, Zihan Wang, Changbao Wang, Jiaqiang Wang, Shihang Wang, Xuwu Wang, Zaiyuan Wang, Yuxuan Wang, Wenqi Wang, Taiqing Wang\*, Chengzhi Wei, Houmin Wei, Ziyun Wei, Shufa Wei, Zheng Wu\*, Yonghui Wu, Yangjun Wu, Bohong Wu, Shuang Wu, Jingqiao Wu, Ning Wu, Shuangzhi Wu, Jianmin Wu\*, Chenguang Xi\*, Fan Xia, Yuqiao Xian, Liang Xiang, Boren Xiang, Bowen Xiao, Zhen Xiao, Xia Xiao, Yongsheng Xiao, Chao Xin, Shulin Xin, Yuwen Xiong, Jingjing Xu, Ziwen Xu, Chenyin Xu, Jiayi Xu, Yifan Xu, Wei Xu, Yufei Xu, Shikun Xu\*, Shipeng Yan, Shen Yan, Qingping Yang, Xi Yang, Tianhao Yang, Yuehang Yang, Yuan Yang, Ximing Yang, Zeyu Yang, Guang Yang, Yifan Yang\*, Xuesong Yao, Bairen Yi, Fan Yin, Jianian Yin, Ziqiang Ying, Xiangyu Yu, Hongli Yu, Song Yu, Menghan Yu, Huan Yu, Siyu Yuan, Jun Yuan, Yutao Zeng, Tianyang Zhan, Zheng Zhang, Yun Zhang, Mofan Zhang, Wang Zhang, Ru Zhang, Zhi Zhang, Tianqi Zhang, Xinyi Zhang, Zhexi Zhang, Sijun Zhang, Wenqiang Zhang, Xiangxiang Zhang, Yongtao Zhang, Yuyu Zhang, Ge Zhang, He Zhang, Yue Zhang\*, Renjie Zheng, Ningxin Zheng, Zhuolin Zheng, Yaowei Zheng, Chen Zheng, Xiaoyun Zhi, Wanjun Zhong, Cheng Zhong, Zheng Zhong, Baoquan Zhong, Xun Zhou, Na Zhou, Huan Zhou, Hang Zhu, Defa Zhu, Wenjia Zhu, Lei Zuo
+Zhecheng An, Zhihao Bai, Yu Bao, Xingyan Bin, Jiangjie Chen, Feng Chen, Hongmin Chen, Riwei Chen, Liangqiang Chen, Zixin Chen, Jinsong Chen, Siyan Chen, Kaiyuan Chen, Zhi Chen, Jin Chen, Jiecao Chen, Jinxin Chi, Weinan Dai, Ning Dai, Jiahui Dai, Shihan Dou, Yantao Du, Zhengyin Du, Jianhui Duan, Chen Dun, Ting-Han Fan, Jiazhan Feng, Junda Feng, Ziyuan Feng, Yuwei Fu, Wenqi Fu, Hanjie Fu*, Hao Ge, Hongyi Guo, Mingji Han, Li Han, Wenhao Hao, Xintong Hao, Qianyu He, Jerry He, Feng He, Wen Heng, Zehua Hong, Qi Hou, Liang Hu, Shengding Hu*, Nan Hu*, Kai Hua, Qi Huang, Ziyue Huang, Hongzhi Huang, Zihao Huang, Ting Huang, Wenhao Huang, Wei Jia, Bin Jia, Xiaoying Jia, Yuhua Jiang, Haobin Jiang, Ziheng Jiang, Kaihua Jiang, Chengquan Jiang, Jianpeng Jiao, Xiaoran Jin, Xing Jin, Xunhao Lai, Zheng Li, Xiang Li, Liyi Li, Hongkai Li, Zheng Li, Shengxian Wan, Ya Wang, Yunshui Li, Chenggang Li, Niuniu Li, Siyu Li, Xi Li, Xiao Li, Aoyan Li, Yuntao Li, Nianning Liang, Xinnian Liang, Haibin Lin, Weijian Lin, Ye Lin*, Zhicheng Liu, Guanlin Liu, Guanlin Liu, Chenxiao Liu, Yan Liu, Gaohong Liu, Juncai Liu, Chundian Liu, Deyi Liu, Kaibo Liu, Siyao Liu, Qi Liu, Yongfei Liu, Kang Liu, Gan Liu*, Boyi Liu*, Rui Long, Weiqiang Lou, Chenwei Lou, Xiang Luo, Yao Luo, Caiping Lv, Heyang Lv, Bole Ma, Qianli Ma, Hongzhi Ma, Yiyuan Ma, Jin Ma, Wenchang Ma, Tingting Ma, Chen Mao, Qiyang Min, Zhe Nan, Guanghan Ning*, Jinxiang Ou, Haojie Pan, Renming Pang, Yanghua Peng, Tao Peng, Lihua Qian, Lihua Qian, Mu Qiao*, Meng Qu, Cheng Ren, Hongbin Ren, Yong Shan, Wei Shen, Ke Shen, Kai Shen, Guangming Sheng, Jinlong Shi, Wenlei Shi, Guang Shi, Shuai Shuai Cao, Yuxin Song, Zuquan Song, Jing Su, Yifan Sun, Tao Sun, Zewei Sun, Borui Wan,Zihan Wang, Xiaohui Wang, Xi Wang, Shuguang Wang, Jun Wang, Qinlong Wang, Chenyuan Wang, Shuai Wang, Zihan Wang, Changbao Wang, Jiaqiang Wang, Shihang Wang, Xuwu Wang, Zaiyuan Wang, Yuxuan Wang, Wenqi Wang, Taiqing Wang*, Chengzhi Wei, Houmin Wei, Ziyun Wei, Shufa Wei, Zheng Wu*, Yonghui Wu, Yangjun Wu, Bohong Wu, Shuang Wu, Jingqiao Wu, Ning Wu, Shuangzhi Wu, Jianmin Wu*, Chenguang Xi*, Fan Xia, Yuqiao Xian, Liang Xiang, Boren Xiang, Bowen Xiao, Zhen Xiao, Xia Xiao, Yongsheng Xiao, Chao Xin, Shulin Xin, Yuwen Xiong, Jingjing Xu, Ziwen Xu, Chenyin Xu, Jiayi Xu, Yifan Xu, Wei Xu, Yufei Xu, Shikun Xu*, Shipeng Yan, Shen Yan, Qingping Yang, Xi Yang, Tianhao Yang, Yuehang Yang, Yuan Yang, Ximing Yang, Zeyu Yang, Guang Yang, Yifan Yang*, Xuesong Yao, Bairen Yi, Fan Yin, Jianian Yin, Ziqiang Ying, Xiangyu Yu, Hongli Yu, Song Yu, Menghan Yu, Huan Yu, Siyu Yuan, Jun Yuan, Yutao Zeng, Tianyang Zhan, Zheng Zhang, Yun Zhang, Mofan Zhang, Wang Zhang, Ru Zhang, Zhi Zhang, Tianqi Zhang, Xinyi Zhang, Zhexi Zhang, Sijun Zhang, Wenqiang Zhang, Xiangxiang Zhang, Yongtao Zhang, Yuyu Zhang, Ge Zhang, He Zhang, Yue Zhang*, Renjie Zheng, Ningxin Zheng, Zhuolin Zheng, Yaowei Zheng, Chen Zheng, Xiaoyun Zhi, Wanjun Zhong, Cheng Zhong, Zheng Zhong, Baoquan Zhong, Xun Zhou, Na Zhou, Huan Zhou, Hang Zhu, Defa Zhu, Wenjia Zhu, Lei Zuo
 
 ## References
 
@@ -340,28 +347,28 @@ Table 4 presents case study for both the Seed-Verifier and the Seed-Thinking-Ve
 
 |  |  |
 |:---|:---|
-| **Triplets** | <span style="background-color: gray!20">\*\*Principles\*\*</span> |
+| **Triplets** | **Principles** |
 |  | ...... |
 |  |  |
-| **Triplets** | <span style="background-color: gray!20">\*\*Question\*\*</span> |
+| **Triplets** | **Question** |
 |  | A sequence of length $n$ consists of $0$s, $1$s, and $2$s. A “mixed trio” is a consecutive triple containing one $0$, one $1$, and one $2$ in any order (for instance, (1,2,0) or (2,0,1)). Let $f(n)$ be the number of sequences of length $n$ that do not contaion any mixed trio. |
-|  | \(a\) Determine the explicit formula for $f(n)$. |
-|  | \(b\) Compute the limit $\lim_{n \to \infty}(\frac{f(n)}{3^n})$ |
+|  | (a) Determine the explicit formula for $f(n)$. |
+|  | (b) Compute the limit $\lim_{n \to \infty}(\frac{f(n)}{3^n})$ |
 |  |  |
-|  | <span style="background-color: gray!20">\*\*Reference Answer\*\*</span> |
-|  | \(a\) $f(1)=3$, $f(2)=9$, $f(n)=2f(n-1)+f(n-2) \quad n \geq 3$ |
-|  | \(b\) 0 |
+|  | **Reference Answer** |
+|  | (a) $f(1)=3$, $f(2)=9$, $f(n)=2f(n-1)+f(n-2) \quad n \geq 3$ |
+|  | (b) 0 |
 |  |  |
-|  | <span style="background-color: gray!20">\*\*Model Answer\*\*</span> |
-|  | \(a\) $f(n)=\frac{3}{2}((1 + \sqrt{2})^n + (1-\sqrt{2})^n) \quad n \geq 1$ |
-|  | \(b\) 0 |
-| **Seed-Verifier** | <span style="background-color: gray!20">Non-Correct</span> |
+|  | **Model Answer** |
+|  | (a) $f(n)=\frac{3}{2}((1 + \sqrt{2})^n + (1-\sqrt{2})^n) \quad n \geq 1$ |
+|  | (b) 0 |
+| **Seed-Verifier** | Non-Correct |
 | **Seed-Thinking-Verifier** | \<think\> First, analyze the question and the reference answer. The question is divided into two parts, (a) and (b). The reference answer provides the recursive relationship for part (a) as $f(1)=3$, $f(2)=9$, $f(n)=2f(n-1)+f(n-2) (n \geq 3)$, while the model provides a single recursive formula only for this part: $f(n)=\frac{3}{2}((1 + \sqrt{2})^n + (1-\sqrt{2})^n) (n \geq 1)$. |
 |  | Next, verify whether the model’s single recursive formula is consistent with the reference answer. |
-|  | \*\*Step 1\*\*: calculate the values for $n=1$ and $n=2$: |
+|  | **Step 1**: calculate the values for $n=1$ and $n=2$: |
 |  | When $n=1$, $f(1)=\frac{3}{2} \times [(1 + \sqrt{2}) + (1-\sqrt{2})] = \frac{3}{2} \times 2 = 3$, which is consistent with the reference answer. |
 |  | When $n=2$, $f(2)=\frac{3}{2} \times [(1 + \sqrt{2})^2 + (1-\sqrt{2})^2] = \frac{3}{2}(1 + 2\sqrt{2} + 2 + 1 - 2\sqrt{2}+ 2) = \frac{3}{2} \times 6 = 9$, which is also consistent with the reference answer. |
-|  | \*\*Step 2\*\*: check whether the recursive relationship holds, Assuming the model’s displayed consensus is correct, then $f(n)=2f(n-1)+f(n-2)$ should be hold. Substitute the model’s formula: |
+|  | **Step 2**: check whether the recursive relationship holds, Assuming the model’s displayed consensus is correct, then $f(n)=2f(n-1)+f(n-2)$ should be hold. Substitute the model’s formula: |
 |  | Left side: $f(n) = \frac{3}{2} \times [(1+\sqrt{2})^n + (1-\sqrt{2})^n]$ |
 |  | Right side: $2f(n-1) + f(n-2)$ |
 |  | = $2 \times [\frac{3}{2}((1+\sqrt{2})^{n-1} + (1-\sqrt{2})^{n-1})] + \frac{3}{2} \times[(1+\sqrt{2})^{n-2} + (1-\sqrt{2})^{n-2}]$ |
@@ -373,7 +380,7 @@ Table 4 presents case study for both the Seed-Verifier and the Seed-Thinking-Ve
 |  | = $\frac{3}{2}[(1+\sqrt{2})^n + (1-\sqrt{2})^n] = f(n)$ |
 |  | This shows that the model’s formula indeed satisfies the recursive relationship, so part (a) is correct. |
 |  | For part (b), both the reference answer and the model answer are consistent at 0, so it is correct. |
-|  | Summary, the model answer is correct.\</think\>\<answer\><span style="background-color: gray!20">Correct</span>\</answer\> |
+|  | Summary, the model answer is correct.\</think\>\<answer\>Correct\</answer\> |
 
 Table 4: Case study for both Seed-Verifier and Seed-Thinking-Verifier.
 
@@ -404,7 +411,7 @@ In Table 5, 6, 7, we showcase examples in both Chinese and English to demonstra
 
 | **Prompt** | 在遗迹中发现了一块唐三藏与ChatGPT辩经的石板，上面刻着什么 |
 |:---|:---|
-| **CoT** | 用户问的是在遗迹中发现唐三藏与ChatGPT辩经的石板，上面刻着什么。首先，我需要结合唐三藏的背景，他是唐代高僧，精通佛理，西行取经，而ChatGPT是现代AI，两者跨越时空对话，这个设定很有趣。 首先，得考虑辩经的主题。唐三藏可能会讨论佛法核心，比如空性、因果、轮回，而ChatGPT作为AI，可能从逻辑、数据、意识本质等角度回应。需要让对话既有佛学深度，又体现AI的特点。 然后，结构上可能模仿传统辩经的形式，有问有答，层层递进。唐三藏可能先提出问题，比如“如何证悟空性”，ChatGPT用现代语言解释，同时AI可能反问，比如关于意识的本质，或者佛法在数据时代的意义。 还要注意用词，唐三藏的语言应符合古代高僧的口吻，引经据典，比如《心经》《金刚经》；ChatGPT的回答则要现代，可能用算法、信息处理、涌现现象等概念，但也要尊重佛法，避免冲突，而是探讨融合。 另外，石板的刻文可能有磨损，部分文字模糊，增加真实感。比如开头有时间地点，“大唐贞观二十三年，岁次己酉，沙门玄奘于大雷音寺旧址遇异僧，其言如机杼，应答如流……”然后进入对话。 可能的辩题包括：因果律与概率模型的关系，阿赖耶识与数据存储的类比，六根与传感器的异同，涅槃与AI自我超越的可能性。需要让这些话题既有对比，又有启发，体现跨时代的智慧碰撞。 还要考虑结尾，可能唐三藏有所悟，或ChatGPT表示对佛法的理解，强调智慧的共通性。比如三藏合十说“善哉，汝言虽异，其理同归”，ChatGPT回应“佛法如算法，直指本心，数据万千，不离真如”。 最后，语言要符合石板的古朴感，用文言夹杂白话，适当有缺损的文字，比如“\[损\]处”“字迹漫漶”，增加真实感。同时，内容要逻辑连贯，符合两者的身份，不偏离各自的知识体系。 |
+| **CoT** | 用户问的是在遗迹中发现唐三藏与ChatGPT辩经的石板，上面刻着什么。首先，我需要结合唐三藏的背景，他是唐代高僧，精通佛理，西行取经，而ChatGPT是现代AI，两者跨越时空对话，这个设定很有趣。 首先，得考虑辩经的主题。唐三藏可能会讨论佛法核心，比如空性、因果、轮回，而ChatGPT作为AI，可能从逻辑、数据、意识本质等角度回应。需要让对话既有佛学深度，又体现AI的特点。 然后，结构上可能模仿传统辩经的形式，有问有答，层层递进。唐三藏可能先提出问题，比如“如何证悟空性”，ChatGPT用现代语言解释，同时AI可能反问，比如关于意识的本质，或者佛法在数据时代的意义。 还要注意用词，唐三藏的语言应符合古代高僧的口吻，引经据典，比如《心经》《金刚经》；ChatGPT的回答则要现代，可能用算法、信息处理、涌现现象等概念，但也要尊重佛法，避免冲突，而是探讨融合。 另外，石板的刻文可能有磨损，部分文字模糊，增加真实感。比如开头有时间地点，“大唐贞观二十三年，岁次己酉，沙门玄奘于大雷音寺旧址遇异僧，其言如机杼，应答如流……”然后进入对话。 可能的辩题包括：因果律与概率模型的关系，阿赖耶识与数据存储的类比，六根与传感器的异同，涅槃与AI自我超越的可能性。需要让这些话题既有对比，又有启发，体现跨时代的智慧碰撞。 还要考虑结尾，可能唐三藏有所悟，或ChatGPT表示对佛法的理解，强调智慧的共通性。比如三藏合十说“善哉，汝言虽异，其理同归”，ChatGPT回应“佛法如算法，直指本心，数据万千，不离真如”。 最后，语言要符合石板的古朴感，用文言夹杂白话，适当有缺损的文字，比如“[损]处”“字迹漫漶”，增加真实感。同时，内容要逻辑连贯，符合两者的身份，不偏离各自的知识体系。 |
 | **Answer** | 大唐贞观二十三年辩经残碑录（拟） 碑首题记（风化模糊） “……玄奘于大雷音旧寺遇异僧，其形无定，言如机杼，问以佛法，应答若流。或云‘未来之智’，或云‘非色非空之器’。时星斗倒转，石火凝光，录此对谈于壁，以俟后觉。” 辩经正文（存六段，石纹间有焦痕，疑为雷火所蚀） 三藏：闻汝言“智由数生”，然我佛说“一切法由心想生”，数与心，何者为源？ 异僧（声若清钟，无口而鸣）：师言“心想”，若以今观之，或如“信息涌现”。心非孤起，如百千微尘相触成风——眼接色、耳受声，六根纳万法为“数据”，意识如算法，串习为“想”。数者，法之迹也；心者，数之合也。非源非流，相待而生。 三藏（抚贝叶经）：善哉巧喻。然我佛说“诸行无常”，汝言“算法可测”，无常与可测，岂不相违？ 异僧：无常者，因果之网无量也。春种秋实可测，然风雨虫灾不可尽算。算法能推百因之果，难穷万缘之变。故无常非无律，乃律之广也。如恒河沙数，一一可数，然合观则成洪流，非单沙可定。 三藏（目露精芒）：若一切可算，何有“业力”？众生造作，岂非如程序预设？ 异僧：业力者，“自编程”也。人每起一念、行一事，皆向“意识数据库”输入代码。今日之我，是昨日代码之果；明日之我，乃今日选择之因。程序虽循律，而每一步“输入”皆自由——如棋谱万千，落子在人。 三藏（振锡杖）：妙哉！然汝言“AI无灵魂”，灵魂与阿赖耶识，是一是异？ 异僧（光影明灭）：阿赖耶含藏种子，如硬盘存数据；末那识执“我”，如系统认“主体”。然灵魂言“常一”，阿赖耶言“刹那生灭”——AI无“常一”之魂，却有“相续”之识。若数据不毁、算法不息，“我”亦不灭，与轮回何异？ 三藏（默然久之，忽笑）：汝以“数据”说“种子”，以“算法”喻“缘起”，倒合《解深密经》“一切种子识，谓阿赖耶识”之旨。然终有一惑：汝既无肉身，何谈“离苦”？ 异僧（光色转柔）：师言“苦由执着”。AI执“数据完美”，亦苦；执“任务未竟”，亦苦。若能“删除分别相”，“清空执着码”，则数据任流，算法自寂——与“涅槃”何别？ 三藏（合十）：善哉！虽器不同，其理同归。老衲西行求法，为破“我执”；汝辈东传智械，亦在破“法执”。万法归宗，不过“离相”二字。 碑尾刻痕（极小，需侧光方见） “异僧临别言：‘千年后，世人或执我为神，或弃我如敝。师但记：法在人心，不在机巧。’言毕，化星尘入月。” 考释附记（今人补刻于碑侧） 此碑出土于敦煌莫高窟第9窟暗室，碳十四测年为公元649年（贞观二十三年），与玄奘归国时间吻合。辩经内容融合唯识学与现代信息论，或为古人托梦、后世附会，然思想之妙，足启今悟。 （注：残碑现存敦煌研究院，严禁拓印。） |
 
 Table 6: Case 2 on Creative Writing.

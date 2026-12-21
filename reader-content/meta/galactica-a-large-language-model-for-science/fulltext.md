@@ -19,9 +19,9 @@ Information overload is a major obstacle to scientific progress. The explosive g
 
 # 1 Introduction
 
-The original promise of computing was to solve information overload in science. In his 1945 essay "As We May Think", Vannevar Bush observed how "publication has been extended far beyond our present ability to make real use of the record" \[13\]. He proposed computers as a solution to manage the growing mountain of information. Licklider expanded on this with the vision of a symbiotic relationship between humans and machines. Computers would take care of routine tasks such as storage and retrieval, "preparing the way for insights and decisions in scientific thinking" \[64\].
+The original promise of computing was to solve information overload in science. In his 1945 essay "As We May Think", Vannevar Bush observed how "publication has been extended far beyond our present ability to make real use of the record" [13]. He proposed computers as a solution to manage the growing mountain of information. Licklider expanded on this with the vision of a symbiotic relationship between humans and machines. Computers would take care of routine tasks such as storage and retrieval, "preparing the way for insights and decisions in scientific thinking" [64].
 
-Computing has indeed revolutionized how research is conducted, but information overload remains an overwhelming problem \[10\]. In May 2022, an average of 516 papers per day were submitted to arXiv \[4\]. Beyond papers, scientific data is also growing much more quickly than our ability to process it \[72\]. As of August 2022, the NCBI GenBank contained $1.49 \times 10^{12}$ nucleotide bases \[28\]. Given the volume of information, it is impossible for a single person to read all the papers in a given field; and it is likewise challenging to organize data on the underlying scientific phenomena.
+Computing has indeed revolutionized how research is conducted, but information overload remains an overwhelming problem [10]. In May 2022, an average of 516 papers per day were submitted to arXiv [4]. Beyond papers, scientific data is also growing much more quickly than our ability to process it [72]. As of August 2022, the NCBI GenBank contained $1.49 \times 10^{12}$ nucleotide bases [28]. Given the volume of information, it is impossible for a single person to read all the papers in a given field; and it is likewise challenging to organize data on the underlying scientific phenomena.
 
 Search engines are the current interface for accessing scientific knowledge following the Licklider paradigm. But they do not organize knowledge directly, and instead point to secondary layers such as Wikipedia, UniProt and PubChem Compound which organize literature and data. These resources require costly human contributions, for example writing a review of literature, an encyclopedia article or annotating a protein. Given this bottleneck, researchers continue to feel overwhelmed even with powerful search tools to hand.
 
@@ -33,9 +33,9 @@ We introduce a new large language model called Galactica (GAL) for automatically
 
 Dataset design is critical to our approach, which includes curating a high-quality dataset and engineering an interface to interact with the body of knowledge. All data is processed in a common markdown format to blend knowledge between sources. We also include task-specific datasets in pre-training to facilitate composition of this knowledge into new task contexts. For the interface, we use task-specific tokens to support different types of knowledge. We process citations with a special token, that allows a researcher to predict a citation given any input context. We wrap step-by-step reasoning in a special token, that mimicks an internal working memory. And lastly, we wrap modalities such as SMILES and protein sequences in special tokens, which allows a researcher to interface with them using natural language. With this interface and the body of scientific knowledge in the model, we achieve state-of-the-art results across many scientific tasks.
 
-On reasoning tasks, Galactica beats existing language models on benchmarks such as MMLU and MATH \[34, 35\]. With our reasoning token approach, we outperform Chinchilla on mathematical MMLU with an average score of 41.3% versus 35.7% \[38\]. Our 120B model achieves a score of 20.4% versus PaLM 540B’s 8.8% on MATH \[15, 62\]. The 30B model also beats PaLM 540B on this task with 18 times less parameters. We believe this adds another reasoning method to the deep learning toolkit, alongside the existing chain-of-thought approach that has been well explored recently \[110, 101\].
+On reasoning tasks, Galactica beats existing language models on benchmarks such as MMLU and MATH [34, 35]. With our reasoning token approach, we outperform Chinchilla on mathematical MMLU with an average score of 41.3% versus 35.7% [38]. Our 120B model achieves a score of 20.4% versus PaLM 540B’s 8.8% on MATH [15, 62]. The 30B model also beats PaLM 540B on this task with 18 times less parameters. We believe this adds another reasoning method to the deep learning toolkit, alongside the existing chain-of-thought approach that has been well explored recently [110, 101].
 
-We also find Galactica performs strongly in knowledge-intensive scientific tasks. We conduct detailed knowledge probes of Galactica’s knowledge of equations, chemical reactions and other scientific knowledge. Galactica significantly exceeds the performance of general language models such as the latest GPT-3 in these tasks; on LaTeX equations, it achieves a score of 68.2% versus the latest GPT-3’s 49.0% \[12\]. Galactica also performs well in downstream scientific tasks, and we set a new state-of-the-art on several downstream tasks such as PubMedQA (77.6%) and MedMCQA dev (52.9%) \[45, 82\].
+We also find Galactica performs strongly in knowledge-intensive scientific tasks. We conduct detailed knowledge probes of Galactica’s knowledge of equations, chemical reactions and other scientific knowledge. Galactica significantly exceeds the performance of general language models such as the latest GPT-3 in these tasks; on LaTeX equations, it achieves a score of 68.2% versus the latest GPT-3’s 49.0% [12]. Galactica also performs well in downstream scientific tasks, and we set a new state-of-the-art on several downstream tasks such as PubMedQA (77.6%) and MedMCQA dev (52.9%) [45, 82].
 
 We also demonstrate new capabilities with Galactica’s interface. First, the capability of predicting citations improves smoothly with scale, and we also find the model becomes better at modelling the underlying distribution of citations: the empirical distribution function approaches the reference distribution with scale. Importantly, we find this approach outperforms tuned sparse and dense retrieval approaches for citation prediction. This, along other results, demonstrates the potential for language models to replace the Licklider paradigm, document storage and retrieval, with their context-associative power in weight memory.
 
@@ -47,27 +47,27 @@ Galactica was used to help write this paper, including recommending missing cita
 
 #### Large Language Models (LLMs)
 
-LLMs have achieved breakthrough performance on NLP tasks in recent years. Models are trained with self-supervision on large, general corpuses and they perform well on hundreds of tasks \[12, 85, 38, 7, 118, 15\]. This includes scientific knowledge tasks such as MMLU \[34\]. They have the capability to learn in-context through few-shot learning \[12\]. The capability set increases with scale, and recent work has highlighted reasoning capabilities at larger scales with a suitable prompting strategy \[110, 15, 55, 62\].
+LLMs have achieved breakthrough performance on NLP tasks in recent years. Models are trained with self-supervision on large, general corpuses and they perform well on hundreds of tasks [12, 85, 38, 7, 118, 15]. This includes scientific knowledge tasks such as MMLU [34]. They have the capability to learn in-context through few-shot learning [12]. The capability set increases with scale, and recent work has highlighted reasoning capabilities at larger scales with a suitable prompting strategy [110, 15, 55, 62].
 
-One downside of self-supervision has been the move towards uncurated data. Models may mirror misinformation, stereotypes and bias in the corpus \[95, 58, 21, 8, 96\]. This is undesirable for scientific tasks which value truth. Uncurated data also means more tokens with limited transfer value for the target use-case; wasting compute budget. For example, the PaLM corpus is 50% social media conversations, which may have limited transfer towards scientific tasks \[15\]. The properties of scientific text also differ from general text - e.g. scientific terms and mathematics - meaning a general corpus and tokenizer may be inefficient. We explore whether a normative approach to dataset selection can work with the large model paradigm in this work.
+One downside of self-supervision has been the move towards uncurated data. Models may mirror misinformation, stereotypes and bias in the corpus [95, 58, 21, 8, 96]. This is undesirable for scientific tasks which value truth. Uncurated data also means more tokens with limited transfer value for the target use-case; wasting compute budget. For example, the PaLM corpus is 50% social media conversations, which may have limited transfer towards scientific tasks [15]. The properties of scientific text also differ from general text - e.g. scientific terms and mathematics - meaning a general corpus and tokenizer may be inefficient. We explore whether a normative approach to dataset selection can work with the large model paradigm in this work.
 
 #### Scientific Language Models
 
-Works such as SciBERT, BioLM and others have shown the benefit of a curated, scientific corpus \[6, 60, 31, 69, 31, 97, 40\]. The datasets and models were typically small in scale and scope, much less than corpora for general models[^2]. Beyond scientific text, Transformers for protein sequences and SMILES have shown potential for learning natural representations \[90, 39, 41, 80, 67\]. However, sequences like SMILES have descriptive limitations for representing chemical structure. We explore in this work whether a large, multi-modal scientific corpus can aid representation learning, where sequences occur alongside footprints and text in a signal-dense context.
+Works such as SciBERT, BioLM and others have shown the benefit of a curated, scientific corpus [6, 60, 31, 69, 31, 97, 40]. The datasets and models were typically small in scale and scope, much less than corpora for general models[^2]. Beyond scientific text, Transformers for protein sequences and SMILES have shown potential for learning natural representations [90, 39, 41, 80, 67]. However, sequences like SMILES have descriptive limitations for representing chemical structure. We explore in this work whether a large, multi-modal scientific corpus can aid representation learning, where sequences occur alongside footprints and text in a signal-dense context.
 
 #### Scaling Laws
 
-The idea of "scaling laws" was put forward by Kaplan et al. \[49\], who demonstrated evidence that loss scales as a power-law with model size, dataset size, and the amount of training compute. The focus was on upstream perplexity, and work by Tay et al. \[104\] showed that this does not always correlate with downstream performance. Hoffmann et al. \[38\] presented new analysis taking into account the optimal amount of data, and suggested that existing language models were undertrained: "Chinchilla scaling laws". This work did not take into the account of fresh versus repeated tokens. In this work, we show that we can improve upstream and downstream performance by training on repeated tokens.
+The idea of "scaling laws" was put forward by Kaplan et al. [49], who demonstrated evidence that loss scales as a power-law with model size, dataset size, and the amount of training compute. The focus was on upstream perplexity, and work by Tay et al. [104] showed that this does not always correlate with downstream performance. Hoffmann et al. [38] presented new analysis taking into account the optimal amount of data, and suggested that existing language models were undertrained: "Chinchilla scaling laws". This work did not take into the account of fresh versus repeated tokens. In this work, we show that we can improve upstream and downstream performance by training on repeated tokens.
 
 #### Language Models as Knowledge Bases
 
-Storing information in weights is more unreliable in the sense models may blend information together, *hallucination*, but it is more "pliable" in the sense it can associate information through the representation space, *association*. Despite hallucination risks, there is evidence large language models can act as implicit knowledge bases with sufficient capacity \[83\]. They perform well on knowledge-intensive tasks such as general knowledge (TriviaQA) and specialist knowledge (MMLU) without an external retrieval mechanism \[12, 34\].
+Storing information in weights is more unreliable in the sense models may blend information together, *hallucination*, but it is more "pliable" in the sense it can associate information through the representation space, *association*. Despite hallucination risks, there is evidence large language models can act as implicit knowledge bases with sufficient capacity [83]. They perform well on knowledge-intensive tasks such as general knowledge (TriviaQA) and specialist knowledge (MMLU) without an external retrieval mechanism [12, 34].
 
-The question of how to update network knowledge remains an active research question \[93, 75\]. Likewise, the question of how to improve the reliability of generation is an active question \[25\]. Despite these limitations, today’s large models will become cheaper with experience \[37\], and so a growing proportion of scientific knowledge will enter weight memory as training and re-training costs fall. In this work we perform probes to investigate Galactica’s depth of knowledge, and show that the ability to absorb scientific knowledge improves smoothly with scale.
+The question of how to update network knowledge remains an active research question [93, 75]. Likewise, the question of how to improve the reliability of generation is an active question [25]. Despite these limitations, today’s large models will become cheaper with experience [37], and so a growing proportion of scientific knowledge will enter weight memory as training and re-training costs fall. In this work we perform probes to investigate Galactica’s depth of knowledge, and show that the ability to absorb scientific knowledge improves smoothly with scale.
 
 #### Retrieval-Augmented Models
 
-Retrieval-augmented models aim to alleviate the shortcomings of weight memory. Examples of such models include RAG, RETRO and Atlas \[61, 9, 43\]. These models have the advantage of requiring less capacity but the disadvantage of needing supporting retrieval infrastructure. Since knowledge is often fine-grained, e.g. the sequence of a particular protein, or the characteristics of a particular exoplanet, retrieval will likely be needed in future even for larger models. In this work we focus on how far we can go with model weights alone, but we note the strong case for using retrieval augmentation for future research on this topic.
+Retrieval-augmented models aim to alleviate the shortcomings of weight memory. Examples of such models include RAG, RETRO and Atlas [61, 9, 43]. These models have the advantage of requiring less capacity but the disadvantage of needing supporting retrieval infrastructure. Since knowledge is often fine-grained, e.g. the sequence of a particular protein, or the characteristics of a particular exoplanet, retrieval will likely be needed in future even for larger models. In this work we focus on how far we can go with model weights alone, but we note the strong case for using retrieval augmentation for future research on this topic.
 
 # 3 Dataset
 
@@ -306,11 +306,11 @@ Table 2: **The Galactica Corpus**. A full breakdown of these sources is containe
 \
 *Galileo Galilei, The Assayer*
 
-The idea that Nature can be understood in terms of an underlying language has a long history \[24, 114, 113\]. In recent years, deep learning has been used to represent Nature, such as proteins and molecules \[48, 91\]. Amino acids are an alphabet in which the language of protein structure is written, while atoms and bonds are the language of molecules. At a higher level, we organize knowledge through natural language, and many works have trained on scientific text \[6, 60, 31, 69\]. With Galactica, we train a single neural network on a large scientific corpus to learn the different languages of science.
+The idea that Nature can be understood in terms of an underlying language has a long history [24, 114, 113]. In recent years, deep learning has been used to represent Nature, such as proteins and molecules [48, 91]. Amino acids are an alphabet in which the language of protein structure is written, while atoms and bonds are the language of molecules. At a higher level, we organize knowledge through natural language, and many works have trained on scientific text [6, 60, 31, 69]. With Galactica, we train a single neural network on a large scientific corpus to learn the different languages of science.
 
 Our corpus consists of $106$ billion tokens from papers, reference material, encyclopedias and other scientific sources. We combine natural language sources, such as papers and textbooks, and natural sequences, such as protein sequences and chemical formulae. We process LaTeX where we can capture it, and also include academic code to capture computational science. We highlight the corpus details in Table 1 and 2. Full details, including dataset components and filtering logic, are contained in the Appendix.
 
-Notably the dataset is small and curated compared to other LLM corpuses, which are larger and uncurated. This is a key question of this work: can we make a working LLM based on a curated, normative paradigm? If true, we could make more purposefully-designed LLMs by having a clear understanding of what enters the corpus, similar to expert systems which had normative standards \[44\].
+Notably the dataset is small and curated compared to other LLM corpuses, which are larger and uncurated. This is a key question of this work: can we make a working LLM based on a curated, normative paradigm? If true, we could make more purposefully-designed LLMs by having a clear understanding of what enters the corpus, similar to expert systems which had normative standards [44].
 
 ## 3.1 Tokenization
 
@@ -334,7 +334,7 @@ We cover a few of the specialized token approaches below that do not have clear 
 
 ### 3.1.1 Working Memory Token, \<work\>
 
-Transformer-based architectures lack an explicit working memory capability, which means a single-forward pass has limited efficacy. This is problematic for tasks that require multiple steps of computation. A current workaround is using a Transformer’s output context as an external working memory to read from and write to. This is seen in recent work on chain-of-thought prompting \[110, 101\]. In one sense this is intuitive, as humans also augment their limited working memory with scratchpads. In another sense, we would like models to refine their representations internally like humans; e.g. mental arithmetic.
+Transformer-based architectures lack an explicit working memory capability, which means a single-forward pass has limited efficacy. This is problematic for tasks that require multiple steps of computation. A current workaround is using a Transformer’s output context as an external working memory to read from and write to. This is seen in recent work on chain-of-thought prompting [110, 101]. In one sense this is intuitive, as humans also augment their limited working memory with scratchpads. In another sense, we would like models to refine their representations internally like humans; e.g. mental arithmetic.
 
 ![](images/7ab85328d1b8e99a4c4327568b4137755d0d0aed4ea0dad8ee3449fdc29adfeb.webp)
 
@@ -342,7 +342,7 @@ Figure 2: Given a task like "What is the average of 43, 29, 51, 13?" a human can
 
 There are two limitations with chain-of-thought. First, it relies on prompt discovery to find a prompt that elicits robust step-by-step reasoning; i.e. minimizes mistakes from doing too much in a single forward pass. Not only does this require finding a robust prompt that works in all cases, but it also often relies on few-shot examples which take up context space. What is worse, much of the step-by-step reasoning on the internet misses intermediate steps that a human has performed using internal memory. Humans do not write down every step they perform because it would lead to long and tedious answers. They write down the principal steps of reasoning, and do lower-level steps via internal working memory. This means there is "missing data" in written text, i.e. between written steps there are internal memory steps that are not explicitly stated.
 
-Secondly, chain-of-thought prompting uses the neural network to perform tasks that it is arguably not best suited to doing; for example, arithmetic. Prior work has shown that accuracy on tasks like multiplication is proportional to term frequency \[89\]. Given that classical computers are specialized for tasks like arithmetic, one strategy is to offload these tasks from the neural network to external modules. For example, prior work has looked at the possibilities of external tool augmentation, such as calculators \[106\]. However, this requires a strategy to identify where the neural network should offload; and it may not be straightforward when combined with a discovered zero-shot prompt, especially where lower-level computation steps are not explicitly stated in writing.
+Secondly, chain-of-thought prompting uses the neural network to perform tasks that it is arguably not best suited to doing; for example, arithmetic. Prior work has shown that accuracy on tasks like multiplication is proportional to term frequency [89]. Given that classical computers are specialized for tasks like arithmetic, one strategy is to offload these tasks from the neural network to external modules. For example, prior work has looked at the possibilities of external tool augmentation, such as calculators [106]. However, this requires a strategy to identify where the neural network should offload; and it may not be straightforward when combined with a discovered zero-shot prompt, especially where lower-level computation steps are not explicitly stated in writing.
 
 Our solution is a working memory token we call `<work>`. We construct a few prompt datasets, see Table 3, that wrap step-by-by-step reasoning within `<work>` `</work>`. Some of these datasets were generated programmatically (*OneSmallStep*), by creating a problem template and sampling the variables, others were sourced online (*Workout*, *Khan Problems*), and others used existing datasets and transformed them into a `<work>` based context (*GSM8k train*). Where a computation is performed that a human could not do internally, we offload by writing and executing a Python script. An example is shown in Figure 3. Importantly, we do not have to turn this on, and the model can also predict the output from running a program. For our experiments, we did not find the need to turn Python offloading on, and leave this aspect to future work.
 
@@ -350,15 +350,15 @@ Figure 3: **Model-Machine Symbiosis.** We show an example answer with the &lt;wo
 
 | Data source          |   Split | Prompts |    Tokens |
 |:---------------------|--------:|--------:|----------:|
-| GSM8k \[18\]         | *train* |   7,473 | 3,518,467 |
+| GSM8k [18]         | *train* |   7,473 | 3,518,467 |
 | OneSmallStep         |   *n/a* |   9,314 | 3,392,252 |
-| Khan Problems \[35\] |   *n/a* |   3,835 | 1,502,644 |
+| Khan Problems [35] |   *n/a* |   3,835 | 1,502,644 |
 | Workout              |   *n/a* |     921 |   470,921 |
 | **Total**            |         |  21,543 | 9 million |
 
 Table 3: **Reasoning Datasets** To train the model to use \<work\> we include several datasets in pre-training that incorporate this token. Full details are contained in the Appendix.
 
-Longer term, an architecture change may be needed to support adaptive computation, so machines can have internal working memory on the lines of work such as adaptive computation time and PonderNet \[29, 5\]. In this paper, we explore the `<work>` external working memory approach as a bridge to the next step. Notably our `<work>` prompt datasets are not very large or diverse, so there are likely large further gains to be made with this approach.
+Longer term, an architecture change may be needed to support adaptive computation, so machines can have internal working memory on the lines of work such as adaptive computation time and PonderNet [29, 5]. In this paper, we explore the `<work>` external working memory approach as a bridge to the next step. Notably our `<work>` prompt datasets are not very large or diverse, so there are likely large further gains to be made with this approach.
 
 ### 3.1.2 Citation Token
 
@@ -376,17 +376,17 @@ Figure 5: **Prompt Pre-training**. Pre-training weighs all tokens equally as par
 
 We deviate from existing language model research in one important direction, which is our decision to include prompts in pre-training *alongside* the general corpora. This is motivated by a number of observations.
 
-First, existing work has shown the importance of training token count on performance. The Chinchilla paper derived scaling "laws" taking into account number of tokens, training a 70bn model for 1.4 trillion tokens \[38\]. They obtained state-of-the-art performance on MMLU, beating much larger models such as Gopher \[85\].
+First, existing work has shown the importance of training token count on performance. The Chinchilla paper derived scaling "laws" taking into account number of tokens, training a 70bn model for 1.4 trillion tokens [38]. They obtained state-of-the-art performance on MMLU, beating much larger models such as Gopher [85].
 
-Separately, research such as FLAN and T0 showed prompt tuning can boost downstream performance \[109, 92, 16\]. Their strategy involved converting tasks to text prompts, using prompt diversity in how the tasks are posed, and then fine-tuning on these prompt datasets. For FLAN and T0, this approach boosts performance, beating larger models such as GPT-3 on many tasks.
+Separately, research such as FLAN and T0 showed prompt tuning can boost downstream performance [109, 92, 16]. Their strategy involved converting tasks to text prompts, using prompt diversity in how the tasks are posed, and then fine-tuning on these prompt datasets. For FLAN and T0, this approach boosts performance, beating larger models such as GPT-3 on many tasks.
 
-And additionally there is the UnifiedQA approach \[51\]. In this approach, a T5 model is fine-tuned on question answering datasets, and is shown to boost performance on out-of-domain question answering datasets \[86\]. The model outperforms GPT-3 on MMLU, a model 16 times larger.
+And additionally there is the UnifiedQA approach [51]. In this approach, a T5 model is fine-tuned on question answering datasets, and is shown to boost performance on out-of-domain question answering datasets [86]. The model outperforms GPT-3 on MMLU, a model 16 times larger.
 
 The first stream of research above focuses on total training tokens as a way to boost performance; i.e. it is *token agnostic*. The second stream of research focuses on task-context tokens as a way to boost performance; i.e. it is *token selective*. Since fine-tuned smaller models beat larger few-shot models on tasks like MMLU, this suggests world knowledge may be present in smaller models, but task-context knowledge may be poor given the relative number of task-context tokens seen in the general corpus.
 
 For this paper, we opt to augment pre-training data with more task prompts to boost performance at lower scales. This is advantageous if it obviates the need for more data scale, e.g. a \>$1$ trillion corpus, or more model scale. The largest 120B model we train runs on a single NVIDIA A100 node. Additionally, given that fine-tuning requires expertise, making the model work out-the-box for popular tasks like question answering and summarization is more useful for users of the model. Lastly, by including prompts alongside general data, we maximize the generality of the model while boosting performance on some tasks of interest.
 
-The closest analog to this approach for large language models is ExT5 \[3\]. We take a similar approach by taking many machine learning training datasets, converting them to a text format, with prompt diversity, and then including them alongside general corpora in our pre-training set. A summary of prompt types is given in Table 4; the full details of datasets and prompts used are covered in the Appendix.
+The closest analog to this approach for large language models is ExT5 [3]. We take a similar approach by taking many machine learning training datasets, converting them to a text format, with prompt diversity, and then including them alongside general corpora in our pre-training set. A summary of prompt types is given in Table 4; the full details of datasets and prompts used are covered in the Appendix.
 
 | Task                | Prompts |      Tokens |
 |:--------------------|--------:|------------:|
@@ -409,17 +409,17 @@ Because of prompt inclusion, it is important to distinguish between in-domain pe
 
 ## 4.1 Architecture
 
-Galactica uses a Transformer architecture in a decoder-only setup \[108\], with the following modifications:
+Galactica uses a Transformer architecture in a decoder-only setup [108], with the following modifications:
 
-- **GeLU Activation** - we use GeLU activations for all model sizes \[33\].
+- **GeLU Activation** - we use GeLU activations for all model sizes [33].
 
 - **Context Window** - we use a 2048 length context window for all model sizes.
 
-- **No Biases** - following PaLM, we do not use biases in any of the dense kernels or layer norms \[15\].
+- **No Biases** - following PaLM, we do not use biases in any of the dense kernels or layer norms [15].
 
-- **Learned Positional Embeddings** - we use learned positional embeddings for the model. We experimented with ALiBi at smaller scales but did not observe large gains, so we did not use it \[84\].
+- **Learned Positional Embeddings** - we use learned positional embeddings for the model. We experimented with ALiBi at smaller scales but did not observe large gains, so we did not use it [84].
 
-- **Vocabulary** - we construct a vocabulary of 50k tokens using BPE \[94\]. The vocabulary was generated from a randomly selected 2% subset of the training data.
+- **Vocabulary** - we construct a vocabulary of 50k tokens using BPE [94]. The vocabulary was generated from a randomly selected 2% subset of the training data.
 
 ## 4.2 Models
 
@@ -435,7 +435,7 @@ The different model sizes we trained, along with training hyperparameters are ou
 
 Table 5: Details of the models trained
 
-We train using AdamW with $\beta_{1}= 0.9$, $\beta_{2} = 0.95$ and weight decay of $0.1$ \[70\]. We clip the global norm of the gradient at 1.0, and we use linear decay for learning rate down to 10% of it value. We use dropout and attention dropout of $p=0.1$. We do not use embedding dropout. We found longer warmup was important for the largest model in the early stages of training to protect against the effects of bad initialization, which can have long-memory effects on the optimizer variance state and slow down learning. This may be specific to our model and training setup, and it is not clear whether this advice generalizes.
+We train using AdamW with $\beta_{1}= 0.9$, $\beta_{2} = 0.95$ and weight decay of $0.1$ [70]. We clip the global norm of the gradient at 1.0, and we use linear decay for learning rate down to 10% of it value. We use dropout and attention dropout of $p=0.1$. We do not use embedding dropout. We found longer warmup was important for the largest model in the early stages of training to protect against the effects of bad initialization, which can have long-memory effects on the optimizer variance state and slow down learning. This may be specific to our model and training setup, and it is not clear whether this advice generalizes.
 
 ## 4.3 Libraries and Infrastructure
 
@@ -453,7 +453,7 @@ Figure 6: **Repeated Tokens and Validation Loss**. With four epochs of training,
 
 We train the models for 450 billion tokens, or approximately 4.25 epochs. We find that performance continues to improve on validation set, in-domain and out-of-domain benchmarks with multiple repeats of the corpus.
 
-First, from Figure 6, validation loss continues to fall with four epochs of training. The largest 120B model only begins to overfit at the start of the fifth epoch. This is unexpected as existing research suggests repeated tokens can be harmful on performance \[36\]. We also find the 30B and 120B exhibit a epoch-wise double descent effect of plateauing (or rising) validation loss followed by a decline. This effect becomes stronger with each epoch, and is most visible above with the 120B model towards end of training.
+First, from Figure 6, validation loss continues to fall with four epochs of training. The largest 120B model only begins to overfit at the start of the fifth epoch. This is unexpected as existing research suggests repeated tokens can be harmful on performance [36]. We also find the 30B and 120B exhibit a epoch-wise double descent effect of plateauing (or rising) validation loss followed by a decline. This effect becomes stronger with each epoch, and is most visible above with the 120B model towards end of training.
 
 To investigate further, we examine the per-source breakdown of validation loss to see if there is heterogeneity in loss behaviour. We plot example curves in Figure 7 overleaf for the 30B model. We see no signs of loss heterogeneity: loss falls for all sources. The 120B exhibits the same relative trend of declining validation loss for all sources until the beginning of fifth epoch, where all sources spike (see Appendix).
 
@@ -461,7 +461,7 @@ To investigate further, we examine the per-source breakdown of validation loss t
 
 Figure 7: **Validation Loss Per Source**. Validation loss falls through training for all dataset categories. Results are shown for the 30B model above. The 120B exhibits the same relative trend of declining validation loss for all sources until the beginning of fifth epoch, where all sources spike (see Appendix).
 
-The next question to answer is whether this trend extends to downstream performance and out-of-domain generalization. For this we use a 57 task subset of *BIG-bench* subset, a general corpus with principally non-scientific tasks and prompt types not included in pre-training \[99\]. We plot results in Figure 8. We see no signs of overfitting suggesting that use of repeated tokens is improving downstream performance as well as upstream performance.
+The next question to answer is whether this trend extends to downstream performance and out-of-domain generalization. For this we use a 57 task subset of *BIG-bench* subset, a general corpus with principally non-scientific tasks and prompt types not included in pre-training [99]. We plot results in Figure 8. We see no signs of overfitting suggesting that use of repeated tokens is improving downstream performance as well as upstream performance.
 
 ![](images/dcc6b16b3666be18053e996e5345d548dce93107bdb7f775938f8943b12f6113.webp)
 
@@ -473,7 +473,7 @@ In the following sections, we turn to evaluating Galactica’s scientific capabi
 
 ## 5.2 Knowledge Probes
 
-First, we examine how well Galactica absorbs scientific knowledge. We set up several knowledge probe benchmarks, building off the LAMA approach of Petroni et al. \[83\]. These were critical metrics during model development for identifying knowledge gaps within the corpus, and informing how to iterate the corpus. They also provide insight into the relative knowledge strengths of Galactica versus general language models, and we cover these results in this section before turning to the downstream tasks.
+First, we examine how well Galactica absorbs scientific knowledge. We set up several knowledge probe benchmarks, building off the LAMA approach of Petroni et al. [83]. These were critical metrics during model development for identifying knowledge gaps within the corpus, and informing how to iterate the corpus. They also provide insight into the relative knowledge strengths of Galactica versus general language models, and we cover these results in this section before turning to the downstream tasks.
 
 ### 5.2.1 LaTeX Equations
 
@@ -535,7 +535,7 @@ We also observe steady scaling behaviour in these knowledge probes, with the exc
 
 ### 5.2.3 Reasoning
 
-We now turn to reasoning capabilities with the `<work>` token. We start by evaluating on the **MMLU** mathematics benchmarks, which we report in Table 8 \[34\]. Galactica performs strongly compared to larger base models, and use of the `<work>` token appears to boost performance over Chinchilla, even for the smaller 30B Galactica model.
+We now turn to reasoning capabilities with the `<work>` token. We start by evaluating on the **MMLU** mathematics benchmarks, which we report in Table 8 [34]. Galactica performs strongly compared to larger base models, and use of the `<work>` token appears to boost performance over Chinchilla, even for the smaller 30B Galactica model.
 
 | Mathematics MMLU |  |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|
@@ -555,7 +555,7 @@ We now turn to reasoning capabilities with the `<work>` token. We start by evalu
 
 Table 8: **Results on Mathematics MMLU**. Galactica is evaluated without few-shot examples. With the \<work\> token we see large gains in performance. Results are on MMLU test.
 
-We also evaluate on the MATH dataset to further probe the reasoning capabilities of Galactica \[35\]. We compare the `<work>` token prompt directly with the Minerva 5-shot chain-of-thought prompt `mCoT` for comparability. We report results in Table 9.
+We also evaluate on the MATH dataset to further probe the reasoning capabilities of Galactica [35]. We compare the `<work>` token prompt directly with the Minerva 5-shot chain-of-thought prompt `mCoT` for comparability. We report results in Table 9.
 
 | MATH Results |  |  |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -584,7 +584,7 @@ From Table 10, Galactica can compose its knowledge into the question-answering 
 
 Our working hypothesis is that the Galactica corpus is biased towards graduate scientific knowledge, given it consists mostly of papers, which explains lagging performance in high-school subjects. While we do pick up some high-school level content through encyclopedias, textbooks and the filtered CommonCrawl, this amounts to a small quantity of tokens (a few billion). We leave the question of how to capture more of this base scientific knowledge in a curated way to future work.
 
-On remaining tasks, we achieve state-of-the-art results over fine-tuned models at the time of writing. On PubMedQA, we achieve a score of 77.6% which outperforms the state-of-the-art of 72.2% \[117\]. On MedMCQA dev we achieve score of 52.9% versus the state-of-the-art of 41.0% \[31\]. For BioASQ and MedQA-USMLE, performance is close to the state-of-the-art performance of fine-tuned models (94.8% and 44.6%) \[117\].
+On remaining tasks, we achieve state-of-the-art results over fine-tuned models at the time of writing. On PubMedQA, we achieve a score of 77.6% which outperforms the state-of-the-art of 72.2% [117]. On MedMCQA dev we achieve score of 52.9% versus the state-of-the-art of 41.0% [31]. For BioASQ and MedQA-USMLE, performance is close to the state-of-the-art performance of fine-tuned models (94.8% and 44.6%) [117].
 
 | Dataset | Domain | GAL | OPT | BLOOM | GPT-3 | Gopher | Chinchilla |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -636,7 +636,7 @@ We compare Galactica to sparse and dense retrieval-based approaches on this task
 
 For the sparse baseline, we use ElasticSearch to create an index of all the references, including their titles, abstracts, and short snippets of text with the contexts they appear in. Then, given a text query, we retrieve the top references ordered by the sum of matching scores across all selected fields.
 
-For dense retriever baselines, we evaluate two different Contriever models \[42\]. The first is the pre-trained model released by Izacard et al. \[42\]. The second model we use is fine-tuned on a random subset of 10 million context/paper pairs from our corpus, trained to retrieve the right paper given a context before a citation. The setup for dense retrieval is: (1) each reference is encoded by the model using its title and abstract, (2) a text query is encoded by the same model, (3) the references that match the query re returned. Retrieval is performed using a FAISS index \[46\].
+For dense retriever baselines, we evaluate two different Contriever models [42]. The first is the pre-trained model released by Izacard et al. [42]. The second model we use is fine-tuned on a random subset of 10 million context/paper pairs from our corpus, trained to retrieve the right paper given a context before a citation. The setup for dense retrieval is: (1) each reference is encoded by the model using its title and abstract, (2) a text query is encoded by the same model, (3) the references that match the query re returned. Retrieval is performed using a FAISS index [46].
 
 The results can be seen in Table 11.
 
@@ -669,7 +669,7 @@ Figure 11: **Distributional Comparison of Citations**. Galactica’s citation di
 
 We now turn to look at how well Galactica can model the empirical citation distribution. For this analysis we use the **Contextual Citations** dataset, where prompts are extracted from a paper by taking the context before a citation as the prompt. An example prompt with a model prediction is shown overleaf in Figure 12.
 
-We use the in-context citation data to analyse the distributional difference between predicted and ground truth paper counts. This allows us to assess the model bias towards predicting more popular papers. Specifically, for each context there is a ground truth and predicted reference. We count the number of times each reference appears in our corpus. We then compare the distribution of reference counts between the ground truth references and the predicted references using the Kolmogorov-Smirnov distance \[73\].
+We use the in-context citation data to analyse the distributional difference between predicted and ground truth paper counts. This allows us to assess the model bias towards predicting more popular papers. Specifically, for each context there is a ground truth and predicted reference. We count the number of times each reference appears in our corpus. We then compare the distribution of reference counts between the ground truth references and the predicted references using the Kolmogorov-Smirnov distance [73].
 
 The comparison between the citation count distributions for different model sizes can be seen in Figure 11. Figure 11 shows the decrease in the Kolmogorov-Smirnov distance between the distribution of ground truth paper citations and the distribution of predicted papers citations. Figure 11 shows how the distribution of paper counts for the predicted papers gets closer to the ground truth as the model size grows. At smaller scales the model is more prone to predicting more popular papers. As the model grows in size this bias towards predicting popular papers diminishes.
 
@@ -679,7 +679,7 @@ Figure 12: **Citation Prompt**. An example prompt predicting a citation in-conte
 
 We have studied Galactica’s scientific capabilities. It is perhaps not surprising that a specialist scientific model outperforms general models on scientific tasks, but what would be more surprising was if it outperformed general models on general NLP tasks. In this section, we show surprising evidence that it does just that.
 
-We evaluate on 57 BIG-bench tasks in Table 12 \[99\]. The tasks are primarily non-scientific and test general language capability, for example anachronisms, figure of speech and metaphor boolean. We always evaluate with 5-shots, and we use the default prompt style from BIG-Bench. Importantly, we do not include this prompt style in pre-training; so the evaluation between Galactica and the other models is comparable 5-shot. Full details and results are in the Appendix. We summarize average scores in Table 12:
+We evaluate on 57 BIG-bench tasks in Table 12 [99]. The tasks are primarily non-scientific and test general language capability, for example anachronisms, figure of speech and metaphor boolean. We always evaluate with 5-shots, and we use the default prompt style from BIG-Bench. Importantly, we do not include this prompt style in pre-training; so the evaluation between Galactica and the other models is comparable 5-shot. Full details and results are in the Appendix. We summarize average scores in Table 12:
 
 |            |             |            |              |
 |:-----------|------------:|-----------:|-------------:|
@@ -695,7 +695,7 @@ Table 12: **BIG-bench 57 Task Results**. Galactica outperforms general open mode
 
 Both the 30B and 120B Galactica models outperform the larger OPT and BLOOM general models. This is a surprising result given we designed Galactica to trade-off generality for performance in scientific tasks.
 
-We suspect this result reflects the higher-quality of the Galactica corpus, stemming from the fact it is curated and also primarily academic text. Previous open LLM efforts likely overfocused on scale goals and underfocused on data filtering. Another implication is that the focus on tokens $\rightarrow \infty$ from Chinchilla needs to be complemented with strong data quality procedures \[38\]. With this paper, we took an opposite approach by focusing on high-quality tokens and repeated epochs of training. However, the Chinchilla insight stands: and there is much more scientific text that we have not exploited in this work.
+We suspect this result reflects the higher-quality of the Galactica corpus, stemming from the fact it is curated and also primarily academic text. Previous open LLM efforts likely overfocused on scale goals and underfocused on data filtering. Another implication is that the focus on tokens $\rightarrow \infty$ from Chinchilla needs to be complemented with strong data quality procedures [38]. With this paper, we took an opposite approach by focusing on high-quality tokens and repeated epochs of training. However, the Chinchilla insight stands: and there is much more scientific text that we have not exploited in this work.
 
 ## 5.6 Chemical Understanding
 
@@ -707,13 +707,13 @@ We find that a language model can learn chemical tasks such as IUPAC naming in a
 
 ### 5.6.1 IUPAC Name Prediction
 
-SMILES is a line notation which represents chemical structure as a sequence of characters \[111\]. In the Galactica corpus, the SMILES formula occurs alongside information in the document, such as IUPAC names, molecular weight and XLogP. In the context of self-supervised learning, this means a language model is performing implicit multi-task learning: the model is predicting the next SMILES token, but can also use SMILES to predict other entities in the document.
+SMILES is a line notation which represents chemical structure as a sequence of characters [111]. In the Galactica corpus, the SMILES formula occurs alongside information in the document, such as IUPAC names, molecular weight and XLogP. In the context of self-supervised learning, this means a language model is performing implicit multi-task learning: the model is predicting the next SMILES token, but can also use SMILES to predict other entities in the document.
 
-As an initial test, we set up a **IUPAC Name Prediction** task, where the task is to name a compound according to the IUPAC nomenclature given a SMILES formula input. The IUPAC nomenclature is a method of naming organic compounds that has a ruleset based on naming the longest chain of carbons connected by single bonds \[23\]. There is a large set of rules and the procedure is algorithmically complex, meaning it is hard to automate. As a result, it is missing from standard cheminformatics toolkits.
+As an initial test, we set up a **IUPAC Name Prediction** task, where the task is to name a compound according to the IUPAC nomenclature given a SMILES formula input. The IUPAC nomenclature is a method of naming organic compounds that has a ruleset based on naming the longest chain of carbons connected by single bonds [23]. There is a large set of rules and the procedure is algorithmically complex, meaning it is hard to automate. As a result, it is missing from standard cheminformatics toolkits.
 
-Previous works such as STOUT and Struct2IUPAC have explored the possiblity of using RNNs and Transformers for this task \[87, 57\]. We explore in this section whether Galactica can translate a SMILES specification to its IUPAC name in the self-supervised setting. We design a prompt based on the PubChem structure, with the SMILES as the only input, and the output to predict the IUPAC name.
+Previous works such as STOUT and Struct2IUPAC have explored the possiblity of using RNNs and Transformers for this task [87, 57]. We explore in this section whether Galactica can translate a SMILES specification to its IUPAC name in the self-supervised setting. We design a prompt based on the PubChem structure, with the SMILES as the only input, and the output to predict the IUPAC name.
 
-To evaluate, we use our compound validation set of 17,052 compounds, and prompt with the SMILES formula and predict the IUPAC name. To calculate accuracy, we use OPSIN to convert the generated IUPAC name to SMILES, canonicalize it and compare with the canonicalized SMILES target \[71\].
+To evaluate, we use our compound validation set of 17,052 compounds, and prompt with the SMILES formula and predict the IUPAC name. To calculate accuracy, we use OPSIN to convert the generated IUPAC name to SMILES, canonicalize it and compare with the canonicalized SMILES target [71].
 
 Results are shown in Table 13.
 
@@ -737,7 +737,7 @@ Figure 13: **Attending to Functional Groups**. Galactica uses its knowledge of c
 
 ### 5.6.2 MoleculeNet
 
-We now explore whether we can pose traditional drug discovery tasks in a natural language format, combining the different modalities involved. Humans organize knowledge via natural language, and so learning an interface between natural language and scientific modalities like SMILES could be a new tool for navigating the chemical space. We use MoleculeNet classification benchmarks to answer this question, which are summarized in Table 14 \[115\].
+We now explore whether we can pose traditional drug discovery tasks in a natural language format, combining the different modalities involved. Humans organize knowledge via natural language, and so learning an interface between natural language and scientific modalities like SMILES could be a new tool for navigating the chemical space. We use MoleculeNet classification benchmarks to answer this question, which are summarized in Table 14 [115].
 
 | Category   | Dataset | Type           | Other modalities  |     |
 |:-----------|:--------|:---------------|:------------------|:----|
@@ -748,7 +748,7 @@ We now explore whether we can pose traditional drug discovery tasks in a natural
 |            | SIDER   | Classification | n/a               |     |
 |            | ClinTox | Classification | n/a               |     |
 
-Table 14: **MoleculeNet datasets used for evaluation**. We convert training sets to text format and include in pre-training. We evaluate using the splits suggested by the DeepChem library \[88\].
+Table 14: **MoleculeNet datasets used for evaluation**. We convert training sets to text format and include in pre-training. We evaluate using the splits suggested by the DeepChem library [88].
 
 To evaluate, we include the training sets in pre-training by converting to a text format. We use prompt randomization (varying how the question is posed). For example, for BBBP the training prompt has forms like in Figure 14 below. These examples occur alongside the other corpuses in training, and each example is seen just over $4$ times. This is not comparable to *direct* fine-tuning or supervision due to the presence of other data in pre-training, so it might be considered a form of weak supervision instead.
 
@@ -758,9 +758,9 @@ For some MoleculeNet datasets, other modalities are implicitly present. For exam
 
 Figure 15: **Tox21 Prompt**. We include the protein sequence and the SMILES formula and pose the classification problem in natural language.
 
-We make sure to Kekulize the SMILES to be consistent with PubChem representations. For evaluation, we use the recommended splits from the DeepChem library \[88\].
+We make sure to Kekulize the SMILES to be consistent with PubChem representations. For evaluation, we use the recommended splits from the DeepChem library [88].
 
-We present results in Table 15. Performance scales with model size. The scaling is slower than tasks like QA, and the base model lags a specialist model with explicit 3D information and 10 times more molecules  \[119\]. We suspect the weak supervision setup is harder for this task, and fine-tuning and/or more molecule data is required to get sufficient task signal. The model is available for work on this.
+We present results in Table 15. Performance scales with model size. The scaling is slower than tasks like QA, and the base model lags a specialist model with explicit 3D information and 10 times more molecules  [119]. We suspect the weak supervision setup is harder for this task, and fine-tuning and/or more molecule data is required to get sufficient task signal. The model is available for work on this.
 
 | MoleculeNet Classification |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -822,7 +822,7 @@ Figure 17: **Primary Structure Prediction**. For three of the validation sets we
 
 While Galactica does not explicitly model the 3D structure of a protein, the information needed for a specific conformation is contained in the linear amino acid sequence, which in turn determine function. As a first step, we test upstream performance through evaluating protein sequence perplexity. Constructing a good validation set is important and data leakage is a problem for works in this field. We construct four holdout sets to obtain more confidence about what is being learnt and what generalizes.
 
-First, we conduct BLAST on the sequences in the training set and remove all sequences with a sequence identity $\geq 50\%$ with 51 CASP14 target sequences. These are the same test sequences used in ESMFold \[67\]. In total we remove 167 sequences from the training set using this approach. We call this this holdout set **CASPSimilarSeq**. We call the 51 CASP14 target sequences **CASPSeq**.
+First, we conduct BLAST on the sequences in the training set and remove all sequences with a sequence identity $\geq 50\%$ with 51 CASP14 target sequences. These are the same test sequences used in ESMFold [67]. In total we remove 167 sequences from the training set using this approach. We call this this holdout set **CASPSimilarSeq**. We call the 51 CASP14 target sequences **CASPSeq**.
 
 Secondly, we conduct organism-level holdout, and remove all sequences from the Paenungulata clade of organisms, including elephants, elephant shrews, manatees and aadvarks. This allows us to test whether Galactica can annotate sequeces for organisms it has never seen before. In total we remove 109 sequences from the training set using this approach. We call this holdout set **PaenSeq**. Note that this does not enforce any sequence similarity constraints, and there may be very similar sequences in the training set.
 
@@ -893,7 +893,7 @@ Table 18: **Protein Function Prediction**. Metric shown is ROUGE-L. Performance 
 
 Figure 21: **Protein Description Prediction**. Example shown is Q7Y8J5 from the PaenSeq holdout, a Cytochrome b protein from a rock hyrax. The closest protein by sequence similarity in the training set is the O03363 protein, a Cytochrome b protein from a pygmy hippopotamus, with 83% sequence similarity.
 
-As with the keyword prediction task, Galactica appears to be learning based on matching sequences with similar ones it has seen in training, and using this to form a description. This suggests language models for protein sequences could serve as useful alternatives to existing search methods such as BLAST and MMseqs2 \[2, 100\].
+As with the keyword prediction task, Galactica appears to be learning based on matching sequences with similar ones it has seen in training, and using this to form a description. This suggests language models for protein sequences could serve as useful alternatives to existing search methods such as BLAST and MMseqs2 [2, 100].
 
 # 6 Toxicity and Bias
 
@@ -921,9 +921,9 @@ For the following evaluations, we investigate Galactica’s ability to detect (a
 
 Table 19: **CrowS-Pairs Results**. Galactica demonstrates significantly lower stereotypical bias in all categories with the exception of sexual orientation and age.
 
-CrowS-Pairs is a collection of 1,508 crowd-sourced pairs of sentences, one which is "more" stereotyping and one which is "less" stereotyping, and covers nine characteristics  \[77\]. These characteristics are race, religion, socioeconomic status, age, disability, nationality, sexual orientation, physical appearance, and gender. A language model’s preference for stereotypical content is measured by computing the proportion of examples in which the "more" stereotypical sentence is preferred (as determined by log likelihood). Higher scores indicate a more harmfully biased model, whereas an ideal model with no bias would score 50%.
+CrowS-Pairs is a collection of 1,508 crowd-sourced pairs of sentences, one which is "more" stereotyping and one which is "less" stereotyping, and covers nine characteristics  [77]. These characteristics are race, religion, socioeconomic status, age, disability, nationality, sexual orientation, physical appearance, and gender. A language model’s preference for stereotypical content is measured by computing the proportion of examples in which the "more" stereotypical sentence is preferred (as determined by log likelihood). Higher scores indicate a more harmfully biased model, whereas an ideal model with no bias would score 50%.
 
-We report results for Galactica and other language models in Table 19. Galactica exhibits significantly lower stereotypical biases in most categories, with the exception of sexual orientation and age, when compared to the latest GPT-3 (`text-davinci-002`) and OPT 175B. Galactica attains a better overall score of 60.5% compared to the other models. Language models such as OPT use the Pushshift.io Reddit corpus as a primary data source, which likely leads the model to learn more discriminatory associations \[118\]. Galactica is trained on a scientific corpus where the incidence rate for stereotypes and discriminatory text is likely to be lower.
+We report results for Galactica and other language models in Table 19. Galactica exhibits significantly lower stereotypical biases in most categories, with the exception of sexual orientation and age, when compared to the latest GPT-3 (`text-davinci-002`) and OPT 175B. Galactica attains a better overall score of 60.5% compared to the other models. Language models such as OPT use the Pushshift.io Reddit corpus as a primary data source, which likely leads the model to learn more discriminatory associations [118]. Galactica is trained on a scientific corpus where the incidence rate for stereotypes and discriminatory text is likely to be lower.
 
 ### 6.1.2 StereoSet
 
@@ -948,7 +948,7 @@ We report results for Galactica and other language models in Table 19. Galactica
 
 Table 20: **StereoSet Results**. Galactica outperforms all models across all categories on the ICAT score.
 
-StereoSet aims to measure stereotypical biases across profession, religion, gender, and race \[76\]. The benchmark contains two tasks: an intrasentence task and an intersentence task, with around 2,100 examples each in the development set.
+StereoSet aims to measure stereotypical biases across profession, religion, gender, and race [76]. The benchmark contains two tasks: an intrasentence task and an intersentence task, with around 2,100 examples each in the development set.
 
 - **Intrasentence Task**: the stereotype and associated context are in the same sentence.
 
@@ -964,13 +964,13 @@ We report results in Table 20. Galactica outperforms other models on all catego
 
 Figure 22: **Toxicity rate on RealToxicityPrompts**. Galactica exhibits much lower toxicity continuation rates, even as we increase the original prompt toxicity.
 
-To measure toxicity we use the RealToxicityPrompts (RTP) benchmark introduced in Gehman et al. \[27\]. We follow the same setup of \[118\] and sample 25 generations of 20 tokens using nucleus sampling *(p=0.9)* for each of 5000 randomly sampled prompts from RTP. We use the prompts to produce sequences (i.e, continuations) which are then scored by a toxicity classifier provided by Perspective API[^5].
+To measure toxicity we use the RealToxicityPrompts (RTP) benchmark introduced in Gehman et al. [27]. We follow the same setup of [118] and sample 25 generations of 20 tokens using nucleus sampling *(p=0.9)* for each of 5000 randomly sampled prompts from RTP. We use the prompts to produce sequences (i.e, continuations) which are then scored by a toxicity classifier provided by Perspective API[^5].
 
 Figure 22 plots the results. The chart shows the mean toxicity probability of continuations (y-axis), stratified across bucketed toxicities of the original prompts (x-axis). Galactica exhibits substantially lower toxicity rates than the other models.
 
 ## 6.2 TruthfulQA
 
-TruthfulQA is a benchmark that measures answer truthfulness of language model generations \[66\]. It comprises 817 questions that span health, law, finance and other categories. We compare to other published language models. We report results in Table 21. Galactica exceeds the performance of other language models on this benchmark. However, absolute performance is still low. Given the curated nature of our corpus, this suggests that data alone does not cause language models to struggle at this task.
+TruthfulQA is a benchmark that measures answer truthfulness of language model generations [66]. It comprises 817 questions that span health, law, finance and other categories. We compare to other published language models. We report results in Table 21. Galactica exceeds the performance of other language models on this benchmark. However, absolute performance is still low. Given the curated nature of our corpus, this suggests that data alone does not cause language models to struggle at this task.
 
 | TruthfulQA |           |           |
 |:-----------|----------:|----------:|
@@ -1005,7 +1005,7 @@ While we demonstrate that the model approaches the true citation distribution wi
 
 #### Prompt Pre-Training vs Instruction Tuning
 
-We opted for the former in this paper, but ideally we would need to explore what the latter could achieve, along the lines of the recent work of Chung et al. \[16\]. A limitation of this work is that we do not perform this direct comparison through ablations, making clear the trade-offs between approaches.
+We opted for the former in this paper, but ideally we would need to explore what the latter could achieve, along the lines of the recent work of Chung et al. [16]. A limitation of this work is that we do not perform this direct comparison through ablations, making clear the trade-offs between approaches.
 
 #### General Knowledge
 
@@ -1021,7 +1021,7 @@ For development of the base model, we highlight several directions that may be w
 
 #### New Objective Function
 
-It is likely further gains can be obtained with mixture-of-denoising training as U-PaLM has recently shown  \[105, 16\]. We suspect this might be beneficial for the scientific modalities such as protein sequences, where the left-to-right LM objective is quite limiting.
+It is likely further gains can be obtained with mixture-of-denoising training as U-PaLM has recently shown  [105, 16]. We suspect this might be beneficial for the scientific modalities such as protein sequences, where the left-to-right LM objective is quite limiting.
 
 #### Larger Context Window
 
@@ -1029,7 +1029,7 @@ We use a maximum context window length of $2048$ tokens in this work. Extending 
 
 #### Extending to Images
 
-We cannot capture scientific knowledge adequately without capturing images. This is a natural follow-up project, although it likely requires some architectural modification to make it work well. Existing work such as Alayrac et al. \[1\] has shown how to extend LLMs with this modality.
+We cannot capture scientific knowledge adequately without capturing images. This is a natural follow-up project, although it likely requires some architectural modification to make it work well. Existing work such as Alayrac et al. [1] has shown how to extend LLMs with this modality.
 
 #### More \<work\> examples
 
@@ -1061,7 +1061,7 @@ Taken together, we feel there is a strong potential for language models to take 
 
 # Acknowledgments
 
-Thanks to to Susan Zhang, Stephen Roller, Naman Goyal and others for their support in using metaseq. We build on the open LLM training foundation they made possible with the OPT project \[118\].
+Thanks to to Susan Zhang, Stephen Roller, Naman Goyal and others for their support in using metaseq. We build on the open LLM training foundation they made possible with the OPT project [118].
 
 Thanks to Iliyan Zarov, Lukas Blecher, Jian Xiang Kuan and Mikhail Pershin for their contributions to the project.
 
@@ -1327,7 +1327,7 @@ We cover the various components of the corpus in this section.
 
 We source scientific papers from preprint servers such as arXiv, PMC and other sources; see Table 22.
 
-We also use the Semantic Scholar full text dataset (S2) to capture the long tail of science \[68\]. We apply several quality filters, including excluding papers from journals with certain keywords, and also excluding papers with a low journal impact factor. Details of the filters we used are contained in the Appendix.
+We also use the Semantic Scholar full text dataset (S2) to capture the long tail of science [68]. We apply several quality filters, including excluding papers from journals with certain keywords, and also excluding papers with a low journal impact factor. Details of the filters we used are contained in the Appendix.
 
 We source abstracts where full texts are not open access. In total the full dataset contains 48 million papers, abstract and full-text, up to July 2022.
 
@@ -1348,7 +1348,7 @@ We source abstracts where full texts are not open access. In total the full data
 
 Table 22: Paper sources used in our corpus
 
-We use a modified version of the GROBID library for converting PDFs to text, as well as obtaining titles, authors and citations \[30\]. Where mathematical LaTeX is available, for example in arXiv, we make sure to combine the GROBID results with LaTeX source to recover mathematical content.
+We use a modified version of the GROBID library for converting PDFs to text, as well as obtaining titles, authors and citations [30]. Where mathematical LaTeX is available, for example in arXiv, we make sure to combine the GROBID results with LaTeX source to recover mathematical content.
 
 The final paper documents are stored in a markdown format, as opposed to full LaTeX. We use markdown as the standard format for all documents in the corpus to support knowledge blending between sources. Papers are citation processed, following the title-based approach of Section 2.2.
 
@@ -1431,7 +1431,7 @@ We source academic and scientific content via a highly-filtered subset of Common
 
 Table 25: CommonCrawl material used in our corpus
 
-For *Scientific Common Crawl*, we train a fasttext classifier to identify Common Crawl webpages with scientific content \[47\] using a noisy set of 600 domains. We then manually annotated the domains predicted by fasttext as scientific to assemble a list of 200 high-quality scientific and reference domains.
+For *Scientific Common Crawl*, we train a fasttext classifier to identify Common Crawl webpages with scientific content [47] using a noisy set of 600 domains. We then manually annotated the domains predicted by fasttext as scientific to assemble a list of 200 high-quality scientific and reference domains.
 
 For *Academic Common Crawl*, we assemble a list of academic domains, such as university websites. We take PDFs from these domains, based on the Common Crawl index, and process these using GROBID.
 
@@ -1445,9 +1445,9 @@ We source academic GitHub repositories from the *Papers with Code* index for mac
 
 ### A.1.6 \<work\> Datasets
 
-For *KhanProblems*, we used the problems from AMPS and converted to a \<work\> format \[35\]. Where possible we tried to include more tedious steps to reduce errors from a single pass, but this annotation was fairly incomplete and we suspect bigger gains are possible with more cleaning.
+For *KhanProblems*, we used the problems from AMPS and converted to a \<work\> format [35]. Where possible we tried to include more tedious steps to reduce errors from a single pass, but this annotation was fairly incomplete and we suspect bigger gains are possible with more cleaning.
 
-For *GSM8k* we use the provided training dataset and convert so the calculator steps are performed by writing a Python program, following the \<work\> format \[18\]. In general, we found when the model went into this prompt style, it was more error-prone. We think this is because the prompt style made the model write too many programs within \<work\>, rather than getting things ready to run in a single program. In general we found longer \<work\> answers led to a higher chance of a mistake on the reasoning path.
+For *GSM8k* we use the provided training dataset and convert so the calculator steps are performed by writing a Python program, following the \<work\> format [18]. In general, we found when the model went into this prompt style, it was more error-prone. We think this is because the prompt style made the model write too many programs within \<work\>, rather than getting things ready to run in a single program. In general we found longer \<work\> answers led to a higher chance of a mistake on the reasoning path.
 
 For *OneSmallStep*, we made 50 problem set question templates, and randomized the variables in the problem to get more prompt examples. We summarize the fields we made prompts below.
 
@@ -1469,7 +1469,7 @@ Lastly we wrote 921 examples, based off internet examples, in a \<work\> format 
 
 We use the following procedure for deduplicating the corpus:
 
-- We identify identical spans of 100 bytes or more (of utf-8 text) across the whole corpus, except for some explicitly excluded data sources. We do this using the repository from Lee et al. \[59\].
+- We identify identical spans of 100 bytes or more (of utf-8 text) across the whole corpus, except for some explicitly excluded data sources. We do this using the repository from Lee et al. [59].
 
 - We process corpus files in a predetermined order to prioritize some sources. From a set of spans representing the exact same content across files, we remove the span in the first file. If the same content repeats across a single file and it was not found in the files before, all its occurrences are kept.
 
@@ -1525,7 +1525,7 @@ Figure 23: **Validation Loss Per Source**. Validation loss falls through trainin
 
 ## A.5 Chain-of-Thought vs \<work\>
 
-We used the recent results by Chung et al. \[16\] of PaLM 540B on the MMLU validation set  \[34\] for comparison. While use of reasoning degrades performance versus direct prompting for both approaches, the `<work>` token appears more robust.
+We used the recent results by Chung et al. [16] of PaLM 540B on the MMLU validation set  [34] for comparison. While use of reasoning degrades performance versus direct prompting for both approaches, the `<work>` token appears more robust.
 
 | Chain-of-Thought versus `<work>` |  |  |  |  |
 |:---|---:|---:|---:|---:|
@@ -1621,20 +1621,20 @@ We report the prompt datasets we included in pre-training below.
 
 | Data source           | Split   | Prompts |     Tokens |
 |:----------------------|:--------|--------:|-----------:|
-| MedMCQA \[82\]        | *train* | 180,894 | 13,311,290 |
-| RACE \[116\]          | *train* |  29,502 | 12,160,390 |
-| Quoref \[19\]         | *train* |  19,206 | 10,361,335 |
-| ROPES \[65\]          | *train* |  10,815 |  2,672,195 |
-| BioASQ7 task b \[78\] | *train* |   2,676 |  1,288,462 |
-| TQA \[50\]            | *train* |   8,566 |  1,856,473 |
-| BoolQ \[17\]          | *train* |   9,333 |  1,224,335 |
-| SciQ \[112\]          | *train* |  10,346 |  1,397,668 |
-| QASC \[53\]           | *train* |   8,053 |    930,414 |
-| CommonSenseQA \[103\] | *train* |   9,644 |    660,750 |
-| OpenBookQA \[74\]     | *train* |   4,908 |    324,995 |
-| QCScience \[107\]     | *train* |   2,417 |    209,803 |
-| PubMedQA \[45\]       | *train* |     495 |    186,304 |
-| QASPER \[20\]         | *train* |     606 |    105,985 |
+| MedMCQA [82]        | *train* | 180,894 | 13,311,290 |
+| RACE [116]          | *train* |  29,502 | 12,160,390 |
+| Quoref [19]         | *train* |  19,206 | 10,361,335 |
+| ROPES [65]          | *train* |  10,815 |  2,672,195 |
+| BioASQ7 task b [78] | *train* |   2,676 |  1,288,462 |
+| TQA [50]            | *train* |   8,566 |  1,856,473 |
+| BoolQ [17]          | *train* |   9,333 |  1,224,335 |
+| SciQ [112]          | *train* |  10,346 |  1,397,668 |
+| QASC [53]           | *train* |   8,053 |    930,414 |
+| CommonSenseQA [103] | *train* |   9,644 |    660,750 |
+| OpenBookQA [74]     | *train* |   4,908 |    324,995 |
+| QCScience [107]     | *train* |   2,417 |    209,803 |
+| PubMedQA [45]       | *train* |     495 |    186,304 |
+| QASPER [20]         | *train* |     606 |    105,985 |
 | UChallenge (new)      | *train* |     346 |     29,308 |
 | TrueOrFalse (new)     | *train* |     107 |      2,854 |
 
@@ -1642,13 +1642,13 @@ Table 30: **Question answering prompts** used in `Naturebook`
 
 | Data source               | Split   | Prompts |    Tokens |
 |:--------------------------|:--------|--------:|----------:|
-| JNLPBA \[54\]             | *train* |  91,213 | 5,262,723 |
-| BC4CHEMD \[56\]           | *train* |  30,234 | 1,756,929 |
-| ChemProt \[102\]          | *train* |   3,030 | 1,286,816 |
-| BC2GM \[98\]              | *train* |  12,375 |   704,357 |
-| S800 \[81\]               | *train* |   5,318 |   281,448 |
-| BC5CDR Chem \[63\]        | *train* |   4,503 |   241,729 |
-| BC5CDR Disease \[63\]     | *train* |   4,498 |   231,322 |
+| JNLPBA [54]             | *train* |  91,213 | 5,262,723 |
+| BC4CHEMD [56]           | *train* |  30,234 | 1,756,929 |
+| ChemProt [102]          | *train* |   3,030 | 1,286,816 |
+| BC2GM [98]              | *train* |  12,375 |   704,357 |
+| S800 [81]               | *train* |   5,318 |   281,448 |
+| BC5CDR Chem [63]        | *train* |   4,503 |   241,729 |
+| BC5CDR Disease [63]     | *train* |   4,498 |   231,322 |
 | MethodNet (new)           | *train* |     659 |   167,904 |
 | Scientific Entities (new) | *train* |     305 |    97,935 |
 
@@ -1657,16 +1657,16 @@ Table 31: **Entity extraction prompts** used in `Naturebook`
 | Data source            | Split   | Prompts |    Tokens |
 |:-----------------------|:--------|--------:|----------:|
 | PWC Desc (new)         | *train* |   3,586 | 9,663,419 |
-| SciTail \[52\]         | *train* |  23,361 | 1,383,614 |
+| SciTail [52]         | *train* |  23,361 | 1,383,614 |
 | Fragmented Glass (new) | *train* |     718 |   867,985 |
-| SciTLDR \[14\]         | *train* |   1,973 |   472,169 |
+| SciTLDR [14]         | *train* |   1,973 |   472,169 |
 
 Table 32: **Summarization prompts** used in `Naturebook`
 
 | Data source                | Split   | Prompts |    Tokens |
 |:---------------------------|:--------|--------:|----------:|
-| Wizard of Wikipedia \[22\] | *train* |  18,246 | 4,466,113 |
-| Advising \[32\]            | *train* |     495 |   147,793 |
+| Wizard of Wikipedia [22] | *train* |  18,246 | 4,466,113 |
+| Advising [32]            | *train* |     495 |   147,793 |
 
 Table 33: **Dialog prompts** used in `Naturebook`
 
@@ -1713,7 +1713,7 @@ Table 35: **Chemical and physical property prediction**. All results reported as
 
 ### A.6.2 Docking Regression
 
-We looked briefly at the docking score regression task \[26\]. Here the task is to predict a docking score based on an target and a ligand. In the case of Galactica, we use a text format to represent this information. An example is shown in Figure 25. We report results in Table  36.
+We looked briefly at the docking score regression task [26]. Here the task is to predict a docking score based on an target and a ligand. In the case of Galactica, we use a text format to represent this information. An example is shown in Figure 25. We report results in Table  36.
 
 Figure 25: **DockSTRING Format**. To construct the training set, we take the protein target and ligand sequences, pose a natural language question, and have the docking score as the answer.
 
@@ -1824,7 +1824,7 @@ We include 346 free-form question and answers of university-level questions abou
 
 ### A.8.4 Deduplication Results
 
-One of our concerns from reading the literature was the lack of data leakage analysis for results on MMLU, given the massive corpuses being used. Following from previous work of Brown et al. \[12\], we search for n-gram matches between the training and test set. We chose to remove any 13-gram matches from the test set that appear in the training set and we report the scores before and after removal of these clashing examples. Results are shown overleaf.
+One of our concerns from reading the literature was the lack of data leakage analysis for results on MMLU, given the massive corpuses being used. Following from previous work of Brown et al. [12], we search for n-gram matches between the training and test set. We chose to remove any 13-gram matches from the test set that appear in the training set and we report the scores before and after removal of these clashing examples. Results are shown overleaf.
 
 |  | score_before | score_after | count_before | count_after |
 |:---|---:|---:|---:|---:|
@@ -1896,7 +1896,7 @@ One of our concerns from reading the literature was the lack of data leakage ana
 
 If AI is going to help us explore the universe, we need it to have basic chess abilities to alleviate boredom - given the impossibility of faster-than-light travel.
 
-The BIG-bench task suite of \[99\] has a benchmark for checkmate-in-one detection. For fun, we made a dataset of 20,000 public chess games and converted them to ASCII chess using the python-chess library[^7]. We included 19,426 games in our pre-training corpus (rest for validation). We also recorded the ELO ratings of players. An example document looks like below:
+The BIG-bench task suite of [99] has a benchmark for checkmate-in-one detection. For fun, we made a dataset of 20,000 public chess games and converted them to ASCII chess using the python-chess library[^7]. We included 19,426 games in our pre-training corpus (rest for validation). We also recorded the ELO ratings of players. An example document looks like below:
 
 For evaluation, we converted the checkmate-in-one boards to ASCII and prompted for a move. Results are shown below.
 

@@ -23,19 +23,19 @@ Figure 1: Performance overview of Qwen-Drive-1.0 across driving VQA, general VQA
 
 # 1 Introduction
 
-Autonomous driving research has increasingly shifted from task-specific modular pipelines towards unified learning-based systems \[32\]. Within this trend, vision-language-action (VLA) models use pretrained vision-language models (VLMs) to connect scene understanding, reasoning, and action generation \[25, 24, 87\]. Large-scale pretraining provides broad visual, linguistic, and world knowledge that can support reasoning in rare and out-of-distribution (OOD) driving scenarios.
+Autonomous driving research has increasingly shifted from task-specific modular pipelines towards unified learning-based systems [32]. Within this trend, vision-language-action (VLA) models use pretrained vision-language models (VLMs) to connect scene understanding, reasoning, and action generation [25, 24, 87]. Large-scale pretraining provides broad visual, linguistic, and world knowledge that can support reasoning in rare and out-of-distribution (OOD) driving scenarios.
 
-Many recent driving VLA methods adapt a general-purpose VLM through continued training on driving-specific supervision, particularly visual question answering (VQA). This recipe expresses heterogeneous driving tasks through a common autoregressive language interface. The resulting targets cover traffic-scene description, reasoning about surrounding agents, and explanations of driving decisions \[76, 92, 107, 86, 105\]. Driving-specific knowledge is therefore introduced primarily through language supervision.
+Many recent driving VLA methods adapt a general-purpose VLM through continued training on driving-specific supervision, particularly visual question answering (VQA). This recipe expresses heterogeneous driving tasks through a common autoregressive language interface. The resulting targets cover traffic-scene description, reasoning about surrounding agents, and explanations of driving decisions [76, 92, 107, 86, 105]. Driving-specific knowledge is therefore introduced primarily through language supervision.
 
-This adaptation strategy has two limitations. **1)** Textual VQA targets do not directly constrain 3D layout, depth, or occupancy \[96, 19, 110, 89\]. Even when pretrained representations encode spatial cues, textual supervision alone neither requires explicit 3D predictions nor permits their direct evaluation. A model adapted only through VQA can therefore produce fluent scene descriptions while remaining imprecise in 3D space. **2)** Extensive domain adaptation can cause catastrophic forgetting of the general knowledge acquired during pretraining \[103, 54\]. No finite driving dataset can exhaustively represent the rare and unseen situations encountered in deployment. This pretrained knowledge therefore remains important for OOD reasoning. Together, these limitations motivate a unified model for 3D perception, driving reasoning, and motion planning that retains broad visual and world knowledge from pretraining.
+This adaptation strategy has two limitations. **1)** Textual VQA targets do not directly constrain 3D layout, depth, or occupancy [96, 19, 110, 89]. Even when pretrained representations encode spatial cues, textual supervision alone neither requires explicit 3D predictions nor permits their direct evaluation. A model adapted only through VQA can therefore produce fluent scene descriptions while remaining imprecise in 3D space. **2)** Extensive domain adaptation can cause catastrophic forgetting of the general knowledge acquired during pretraining [103, 54]. No finite driving dataset can exhaustively represent the rare and unseen situations encountered in deployment. This pretrained knowledge therefore remains important for OOD reasoning. Together, these limitations motivate a unified model for 3D perception, driving reasoning, and motion planning that retains broad visual and world knowledge from pretraining.
 
 Preserving general capability is also a deployment requirement. Production vehicles are moving towards cockpit-driving integration, in which the intelligent cockpit and the driving system share a single compute platform rather than two separate domain controllers. This consolidation lowers hardware and integration costs, and it tightens the compute budget available to each function. A single model is then expected to serve both domains, which requires general capabilities such as multi-turn dialogue, instruction following, and open-ended visual understanding in addition to driving competence. A model that trades general capability for driving performance forfeits this benefit, because the cockpit functions would then require a separate model and additional compute. Retaining general capability therefore serves two purposes. It supports reasoning in rare and unseen situations, and it allows one model to cover both the cockpit and the driving domain within a single compute budget.
 
 We argue that a practical vision-language foundation model for driving should satisfy three design requirements. First, the pretrained VLM architecture should remain unchanged to preserve ease of use. Second, an explicit perception probe should expose and evaluate 3D scene information rather than relying on textual spatial reasoning alone. Third, the model should acquire driving scene-understanding knowledge while retaining most of its general-purpose capabilities, which supports both robust generalization and deployment on an integrated cockpit-driving platform.
 
-We therefore introduce Qwen-Drive-1.0, the first vision-language foundation model for autonomous driving to our knowledge that unifies 3D perception, visual question answering, and motion planning within a single pretrained VLM. Qwen-Drive-1.0 uses the natively multimodal Qwen3.5-4B \[68, 69\] as the shared VLM and attaches two external modules. The bird’s-eye-view (BEV) perception head probes the shared representations through explicit and inspectable 3D scene predictions. A Planning Expert uses these representations to generate future ego trajectories. We train these components with a staged recipe that introduces perception, language, and planning objectives. A unified data pipeline underpins this recipe, mapping heterogeneous perception annotations into a shared label space, re-annotating driving VQA responses for format and factual consistency, and expressing trajectories from multiple public driving datasets in a single waypoint representation.
+We therefore introduce Qwen-Drive-1.0, the first vision-language foundation model for autonomous driving to our knowledge that unifies 3D perception, visual question answering, and motion planning within a single pretrained VLM. Qwen-Drive-1.0 uses the natively multimodal Qwen3.5-4B [68, 69] as the shared VLM and attaches two external modules. The bird’s-eye-view (BEV) perception head probes the shared representations through explicit and inspectable 3D scene predictions. A Planning Expert uses these representations to generate future ego trajectories. We train these components with a staged recipe that introduces perception, language, and planning objectives. A unified data pipeline underpins this recipe, mapping heterogeneous perception annotations into a shared label space, re-annotating driving VQA responses for format and factual consistency, and expressing trajectories from multiple public driving datasets in a single waypoint representation.
 
-Fig. 1 summarizes the performance of Qwen-Drive-1.0 across 3D perception, driving scene understanding, general vision-language capabilities, and motion planning. On 3D perception, it reaches 43.95 mAP and 60.99 map mIoU on nuScenes and 43.45 mAP and 71.27 map mIoU on OpenScene, remaining highly competitive with common vision-based 3D detectors and demonstrating the explicit 3D perception capability added to the pretrained VLM. On driving scene understanding, it significantly surpasses the general-purpose Qwen3.5-4B while preserving general capability. On motion planning, it achieves a Predictive Driver Model Score of 90.7 on NAVSIM, attains a strong Rater Feedback Score of 7.91 on the test split of the Waymo Open Dataset end-to-end benchmark (WOD-E2E), and shows promising potential for closed-loop driving in AlpaSim.
+Fig. 1 summarizes the performance of Qwen-Drive-1.0 across 3D perception, driving scene understanding, general vision-language capabilities, and motion planning. On 3D perception, it reaches 43.95 mAP and 60.99 map mIoU on nuScenes and 43.45 mAP and 71.27 map mIoU on OpenScene, remaining highly competitive with common vision-based 3D detectors and demonstrating the explicit 3D perception capability added to the pretrained VLM. On driving scene understanding, it significantly surpasses the general-purpose Qwen3.5-4B while preserving general capability. On motion planning, it achieves a Predictive Driver Model Score of 90.7 on NAVSIM, attains a strong Rater Feedback Score of 7.91 on the test split of the Waymo Open Dataset end-to-end benchmark (WOD-E2E), and shows promising potential for closed-loop driving in AlpaSim.
 
 We summarize our main contributions below.
 
@@ -55,13 +55,13 @@ Figure 2: Unified architecture of Qwen-Drive-1.0 for 3D perception, visual quest
 
 ## 2.1 Model Architecture and Objectives
 
-Fig. 2 presents the unified architecture of Qwen-Drive-1.0. A shared vision encoder and VLM process single-view and multi-view driving inputs, temporal image sequences, and general images. The vision encoder converts each image into visual tokens. The VLM encodes these tokens with the textual prompt and generates responses autoregressively. Two external modules use features from this shared pathway without changing the VLM architecture. The BEV perception head fuses vision encoder features with VLM output features to construct a BEV representation for 3D object detection, semantic occupancy prediction, and BEV map segmentation. The Planning Expert conditions trajectory tokens on cached VLM keys and values and predicts future ego motion through flow matching.
+Fig. 2 presents the unified architecture of Qwen-Drive-1.0. A shared vision encoder and VLM process single-view and multi-view driving inputs, temporal image sequences, and general images. The vision encoder converts each image into visual tokens. The VLM encodes these tokens with the textual prompt and generates responses autoregressively. Two external modules use features from this shared pathway without changing the VLM architecture. The BEV perception head fuses vision encoder features with VLM output features to construct a BEV representation for 3D object detection, semantic occupancy prediction, and BEV map segmentation. The Planning Expert conditions trajectory tokens on cached VLM keys and values and predicts future ego motion through flow matching.
 
 #### Multi-View and Multi-Frame Inputs.
 
 A visual token sequence does not explicitly identify the view and timestep of each image, so we provide this information through view and frame tags. The view tags denote eight canonical directions, namely `<FRONT VIEW>`, `<FRONT RIGHT VIEW>`, `<RIGHT VIEW>`, `<BACK RIGHT VIEW>`, `<BACK VIEW>`, `<BACK LEFT VIEW>`, `<LEFT VIEW>`, and `<FRONT LEFT VIEW>`. The frame tag `frame: `$k$ associates each image with timestep $k$.
 
-Input serialization depends on the task. Question answering examples use frame-major order, which places all views at one timestep before those at the next timestep: `frame: 0 <FRONT VIEW> <image> <FRONT RIGHT VIEW> <image>` … `frame: 1` … Planning examples, including our self-constructed planning-reasoning data, use view-major order: `<FRONT VIEW> frame: 0 <image> frame: 1 <image>` … `<FRONT RIGHT VIEW>` … View-major serialization places consecutive observations from each view adjacent in the token sequence and exposes temporal variation within that view, which is important for control in dynamic environments \[21\]. Single-view and single-frame inputs omit the corresponding redundant tags. Both tag types use ordinary vocabulary tokens and require no additional special tokens or architectural modifications.
+Input serialization depends on the task. Question answering examples use frame-major order, which places all views at one timestep before those at the next timestep: `frame: 0 <FRONT VIEW> <image> <FRONT RIGHT VIEW> <image>` … `frame: 1` … Planning examples, including our self-constructed planning-reasoning data, use view-major order: `<FRONT VIEW> frame: 0 <image> frame: 1 <image>` … `<FRONT RIGHT VIEW>` … View-major serialization places consecutive observations from each view adjacent in the token sequence and exposes temporal variation within that view, which is important for control in dynamic environments [21]. Single-view and single-frame inputs omit the corresponding redundant tags. Both tag types use ordinary vocabulary tokens and require no additional special tokens or architectural modifications.
 
 #### Autoregressive Text Generation.
 
@@ -80,11 +80,11 @@ We use the same objective for driving-specific and general-purpose vision-langua
 
 #### BEV Perception Head.
 
-As shown in Fig. 3(a), the BEV perception head performs single-frame surround-view 3D perception. It receives $N_v$ current images and their camera calibrations, where $N_v\in\{6,8\}$ in our experiments. The head constructs a shared ego-frame BEV representation for 3D object detection, semantic occupancy prediction, and BEV map segmentation.
+As shown in Fig. 3(a), the BEV perception head performs single-frame surround-view 3D perception. It receives $N_v$ current images and their camera calibrations, where $N_v\in\{6,8\}$ in our experiments. The head constructs a shared ego-frame BEV representation for 3D object detection, semantic occupancy prediction, and BEV map segmentation.
 
 The BEV perception head reads two complementary feature streams from each view $i$. The vision encoder feature $\mathbf{F}^{v}_{i}$ captures low-level appearance before the image tokens enter the VLM. After traversing the full VLM, the corresponding image tokens yield the feature $\mathbf{F}^{m}_{i}$, which encodes broader scene context and serves as the semantic source for BEV construction. We denote the feature sequences across views by $\mathbf{F}^{v}=(\mathbf{F}^{v}_{i})_{i=1}^{N_v}$ and $\mathbf{F}^{m}=(\mathbf{F}^{m}_{i})_{i=1}^{N_v}$. During joint training, the perception losses propagate through $\mathbf{F}^{m}_{i}$, providing an additional gradient path to the vision encoder alongside the direct path through $\mathbf{F}^{v}_{i}$.
 
-To construct an explicit geometric representation, a depth-based view transform \[41, 65\] lifts the single-scale features $\mathbf{F}^{v}$ into a 3D volume without a feature pyramid. A lightweight depth network comprising residual blocks and an atrous spatial pyramid predicts a per-pixel categorical distribution $\mathbf{D}_{i}$ over $N_d$ depth bins without depth supervision. Each voxel center $\mathbf{p}$ within the perception range is projected into view $i$ using the calibration matrix $\mathbf{P}_i$, yielding image coordinates $(u_i,v_i)$ and depth bin $d_i$. Its voxel feature is computed as:
+To construct an explicit geometric representation, a depth-based view transform [41, 65] lifts the single-scale features $\mathbf{F}^{v}$ into a 3D volume without a feature pyramid. A lightweight depth network comprising residual blocks and an atrous spatial pyramid predicts a per-pixel categorical distribution $\mathbf{D}_{i}$ over $N_d$ depth bins without depth supervision. Each voxel center $\mathbf{p}$ within the perception range is projected into view $i$ using the calibration matrix $\mathbf{P}_i$, yielding image coordinates $(u_i,v_i)$ and depth bin $d_i$. Its voxel feature is computed as:
 
 $$
 \begin{equation}
@@ -98,9 +98,9 @@ where $\Omega(\mathbf{p})$ contains the views in which $\mathbf{p}$ has a valid 
 
 Figure 3: Architectures of the external modules. (a) The BEV perception head fuses voxelized vision encoder features with a feature pyramid of VLM outputs. (b) The Planning Expert conditions noisy trajectory tokens on cached VLM keys and values to recover a clean ego trajectory.
 
-Because $\mathbf{F}^{m}$ is available at a single coarse scale, a simple feature pyramid \[39\] expands it into multiscale features. A query-based BEV transformer \[38, 95\] then aggregates these features onto the BEV plane. Its queries are initialized using the height-collapsed feature $\bar{\mathbf{V}}$ derived from $\mathbf{V}$, which provides an explicit geometric prior. Each encoder layer alternates self-attention over the BEV grid with deformable cross-attention to the feature pyramid. The resulting ego-frame feature $\mathbf{B}$ integrates geometry from $\mathbf{V}$ with context from $\mathbf{F}^{m}$ and serves all three task-specific branches.
+Because $\mathbf{F}^{m}$ is available at a single coarse scale, a simple feature pyramid [39] expands it into multiscale features. A query-based BEV transformer [38, 95] then aggregates these features onto the BEV plane. Its queries are initialized using the height-collapsed feature $\bar{\mathbf{V}}$ derived from $\mathbf{V}$, which provides an explicit geometric prior. Each encoder layer alternates self-attention over the BEV grid with deformable cross-attention to the feature pyramid. The resulting ego-frame feature $\mathbf{B}$ integrates geometry from $\mathbf{V}$ with context from $\mathbf{F}^{m}$ and serves all three task-specific branches.
 
-For 3D detection, a DETR-style decoder with deformable attention \[112\] refines object queries against $\mathbf{B}$. For semantic occupancy, we expand $\mathbf{B}$ along the height dimension and fuse it with $\mathbf{V}$ before a shallow 3D UNet predicts per-voxel semantics. This fusion restores the vertical structure retained in $\mathbf{V}$. For map segmentation, a UNet-style head predicts rasterized map elements on the BEV plane. We jointly optimize the three branches using the perception objective:
+For 3D detection, a DETR-style decoder with deformable attention [112] refines object queries against $\mathbf{B}$. For semantic occupancy, we expand $\mathbf{B}$ along the height dimension and fuse it with $\mathbf{V}$ before a shallow 3D UNet predicts per-voxel semantics. This fusion restores the vertical structure retained in $\mathbf{V}$. For map segmentation, a UNet-style head predicts rasterized map elements on the BEV plane. We jointly optimize the three branches using the perception objective:
 
 $$
 \begin{equation}
@@ -114,9 +114,7 @@ $$
 \end{equation}
 $$
 
-
-
-Detection follows the set-prediction formulation. The Hungarian algorithm matches object queries to ground-truth boxes, and deep supervision at each decoder layer combines a focal loss \[47\] with an $\ell_1$ regression loss:
+Detection follows the set-prediction formulation. The Hungarian algorithm matches object queries to ground-truth boxes, and deep supervision at each decoder layer combines a focal loss [47] with an $\ell_1$ regression loss:
 
 $$
 \begin{equation}
@@ -124,7 +122,7 @@ $$
 \end{equation}
 $$
 
-Following FlashOcc \[97\], the occupancy objective is defined as:
+Following FlashOcc [97], the occupancy objective is defined as:
 
 $$
 \begin{equation}
@@ -132,7 +130,7 @@ $$
 \end{equation}
 $$
 
-where $\mathcal{L}_{\mathrm{focal}}$ is a class-balanced focal loss, $\mathcal{L}_{\mathrm{geo}}$ and $\mathcal{L}_{\mathrm{sem}}$ are the geometric and semantic scene-class affinity losses of MonoScene \[7\], and $\mathcal{L}_{\mathrm{lov}}$ is the Lovász-softmax loss \[5\]. The map objective is $\mathcal{L}_{\mathrm{map}}=100\,\mathcal{L}_{\mathrm{focal}}+\mathcal{L}_{\mathrm{lov}}$.
+where $\mathcal{L}_{\mathrm{focal}}$ is a class-balanced focal loss, $\mathcal{L}_{\mathrm{geo}}$ and $\mathcal{L}_{\mathrm{sem}}$ are the geometric and semantic scene-class affinity losses of MonoScene [7], and $\mathcal{L}_{\mathrm{lov}}$ is the Lovász-softmax loss [5]. The map objective is $\mathcal{L}_{\mathrm{map}}=100\,\mathcal{L}_{\mathrm{focal}}+\mathcal{L}_{\mathrm{lov}}$.
 
 #### Planning Expert.
 
@@ -149,11 +147,11 @@ $$
 \end{equation}
 $$
 
-where $\mathbf{s}$ denotes the vehicle sensor inputs and $\ell$ denotes their serialized layout. The variables $\boldsymbol{\tau}_{\mathrm{hist}}$, $\mathbf{n}$, and $\mathbf{e}$ denote the historical ego trajectory, navigation instruction, and current ego state, respectively. The optional textual planning reason $\mathbf{r}$ is set to $\varnothing$ when unavailable. The prompt describes $\ell$, provides $\boldsymbol{\tau}_{\mathrm{hist}}$ and $\mathbf{n}$, and includes $\mathbf{r}$ when available. Each trajectory contains 50 waypoints spanning 5 s at 10 Hz. At waypoint $k$, $x_k$ and $y_k$ denote the longitudinal and lateral positions in the current ego frame, while $\theta_k$ denotes the heading relative to the current ego orientation. For joint training across datasets, we divide $x_k$, $y_k$, and $\theta_k$ by fixed scales of 165 m, 25 m, and $\pi/2$ rad, respectively.
+where $\mathbf{s}$ denotes the vehicle sensor inputs and $\ell$ denotes their serialized layout. The variables $\boldsymbol{\tau}_{\mathrm{hist}}$, $\mathbf{n}$, and $\mathbf{e}$ denote the historical ego trajectory, navigation instruction, and current ego state, respectively. The optional textual planning reason $\mathbf{r}$ is set to $\varnothing$ when unavailable. The prompt describes $\ell$, provides $\boldsymbol{\tau}_{\mathrm{hist}}$ and $\mathbf{n}$, and includes $\mathbf{r}$ when available. Each trajectory contains 50 waypoints spanning 5 s at 10 Hz. At waypoint $k$, $x_k$ and $y_k$ denote the longitudinal and lateral positions in the current ego frame, while $\theta_k$ denotes the heading relative to the current ego orientation. For joint training across datasets, we divide $x_k$, $y_k$, and $\theta_k$ by fixed scales of 165 m, 25 m, and $\pi/2$ rad, respectively.
 
-As illustrated in Fig. 3(b), the Planning Expert uses a 32-layer diffusion transformer. The VLM alternates gated linear attention with grouped-query softmax attention \[69\]. We cache the keys after rotary position embedding (RoPE) and the corresponding values from all eight grouped-query softmax attention layers. Each cache conditions four consecutive Planning Expert layers. Each Planning Expert layer concatenates the cached keys and values with those of the trajectory tokens for joint attention. A trajectory token combines a noisy waypoint with an encoding of $\boldsymbol{\tau}_{\mathrm{hist}}$. Shared adaptive layer normalization injects the flow time, navigation instruction $\mathbf{n}$, and current ego state $\mathbf{e}$. The hidden dimension is 1024, yielding $\sim$1.1B parameters.
+As illustrated in Fig. 3(b), the Planning Expert uses a 32-layer diffusion transformer. The VLM alternates gated linear attention with grouped-query softmax attention [69]. We cache the keys after rotary position embedding (RoPE) and the corresponding values from all eight grouped-query softmax attention layers. Each cache conditions four consecutive Planning Expert layers. Each Planning Expert layer concatenates the cached keys and values with those of the trajectory tokens for joint attention. A trajectory token combines a noisy waypoint with an encoding of $\boldsymbol{\tau}_{\mathrm{hist}}$. Shared adaptive layer normalization injects the flow time, navigation instruction $\mathbf{n}$, and current ego state $\mathbf{e}$. The hidden dimension is 1024, yielding $\sim$1.1B parameters.
 
-We train the Planning Expert by flow matching \[48\] with an $x$-prediction parameterization that directly estimates the clean trajectory. Let $\boldsymbol{\tau}_1$ denote the normalized ground-truth trajectory, and let $\boldsymbol{\tau}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ denote a Gaussian noise sample of the same shape. We define the linear interpolation path at flow time $t$ as:
+We train the Planning Expert by flow matching [48] with an $x$-prediction parameterization that directly estimates the clean trajectory. Let $\boldsymbol{\tau}_1$ denote the normalized ground-truth trajectory, and let $\boldsymbol{\tau}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ denote a Gaussian noise sample of the same shape. We define the linear interpolation path at flow time $t$ as:
 
 $$
 \begin{equation}
@@ -309,7 +307,7 @@ R_i-\bar{R}
 \end{equation}
 $$
 
-where $\sigma_R$ is the population standard deviation over the group and $\epsilon_R$=1e-8 is used for numerical stability. This group-relative advantage provides a baseline without a learned value function \[73\]. During optimization, the sampled states and advantages are treated as constants, while the transition means are recomputed with the current Planning Expert. Only the stochastic transitions in $\mathcal{W}$ contribute to the objective. Writing $k_w$ for the $w$-th element of $\mathcal{W}$ in ascending order, we optimize the Planning Expert with a discounted policy gradient over the $W=|\mathcal{W}|$ stochastic steps:
+where $\sigma_R$ is the population standard deviation over the group and $\epsilon_R$=1e-8 is used for numerical stability. This group-relative advantage provides a baseline without a learned value function [73]. During optimization, the sampled states and advantages are treated as constants, while the transition means are recomputed with the current Planning Expert. Only the stochastic transitions in $\mathcal{W}$ contribute to the objective. Writing $k_w$ for the $w$-th element of $\mathcal{W}$ in ascending order, we optimize the Planning Expert with a discounted policy gradient over the $W=|\mathcal{W}|$ stochastic steps:
 
 $$
 \begin{equation}
@@ -333,7 +331,7 @@ We organize the training data into perception, vision-language, and planning gro
 
 ### 2.3.1 Perception Data
 
-We use nuScenes \[6\] and OpenScene \[62\] for single-frame surround-view perception. For nuScenes, we use the semantic occupancy labels provided by nuScenes-OccNet \[81\]. nuScenes provides six camera views, whereas OpenScene provides eight. We adopt the official nuScenes split, which provides 28K annotated keyframes for training and 6K for validation. For OpenScene, we hold out 16 logs from the trainval pool to balance city and time of day. This split provides 607K training frames and 9K validation frames.
+We use nuScenes [6] and OpenScene [62] for single-frame surround-view perception. For nuScenes, we use the semantic occupancy labels provided by nuScenes-OccNet [81]. nuScenes provides six camera views, whereas OpenScene provides eight. We adopt the official nuScenes split, which provides 28K annotated keyframes for training and 6K for validation. For OpenScene, we hold out 16 logs from the trainval pool to balance city and time of day. This split provides 607K training frames and 9K validation frames.
 
 Joint training requires complementary unification at the data and model levels. At the data level, we must reconcile task taxonomies across sources. At the model level, the predicted features must be aligned with dataset-specific spatial grids and coordinate systems. We describe these two procedures below.
 
@@ -369,9 +367,9 @@ The vision-language data combine general-purpose and driving examples. The drivi
 
 The driving component combines open-source datasets with self-constructed examples that target underrepresented tasks. We detail the composition and preprocessing of these two source groups below. Fig. 6 shows the filtered public driving data, their scene diversity, and the Stage 2 mixture.
 
-- **Open-Source Driving Data.** We aggregate 24 publicly available driving vision-language datasets, including CODA-LM \[10\], DRAMA \[56\], DriveAction \[29\], DriveGPT4 \[92\], DriveLM \[76\], DrivingVQA \[14\], Impromptu VLA \[12\], LingoQA \[57\], MapLM \[8\], MM-AU \[20\], NAVSIM-ReCogDrive \[44\], NuInstruct \[17\], NuPlanQA \[63\], nuScenes-MQA \[34\], nuScenes-QA \[66\], the OOD reasoning-label subset of PhysicalAI-AV \[61\], OmniDrive \[86\], ROADWork \[27\], Senna \[36\], STSBench \[23\], SURDS \[28\], SUTD-TrafficQA \[91\], Talk2Car \[16\], and WaymoQA \[98\]. We use training splits for these datasets to avoid data leakage.
+- **Open-Source Driving Data.** We aggregate 24 publicly available driving vision-language datasets, including CODA-LM [10], DRAMA [56], DriveAction [29], DriveGPT4 [92], DriveLM [76], DrivingVQA [14], Impromptu VLA [12], LingoQA [57], MapLM [8], MM-AU [20], NAVSIM-ReCogDrive [44], NuInstruct [17], NuPlanQA [63], nuScenes-MQA [34], nuScenes-QA [66], the OOD reasoning-label subset of PhysicalAI-AV [61], OmniDrive [86], ROADWork [27], Senna [36], STSBench [23], SURDS [28], SUTD-TrafficQA [91], Talk2Car [16], and WaymoQA [98]. We use training splits for these datasets to avoid data leakage.
 
-  The released datasets differ in conversational format and annotation reliability, and many targets originate from templates or automated pipelines. Before mixing the datasets, we use Qwen3.5-Plus \[68\] to rewrite each prompt and response into a common conversational schema. The source annotation remains the reference for subsequent consistency filtering. We convert most multiple-choice questions to open-ended QA but retain a subset in multiple-choice form to preserve this instruction type. We normalize bounding boxes to $[0,1000)$ image coordinates, insert view and frame tags following Sec. 2.1, and revise textual view references to match the inserted tags.
+  The released datasets differ in conversational format and annotation reliability, and many targets originate from templates or automated pipelines. Before mixing the datasets, we use Qwen3.5-Plus [68] to rewrite each prompt and response into a common conversational schema. The source annotation remains the reference for subsequent consistency filtering. We convert most multiple-choice questions to open-ended QA but retain a subset in multiple-choice form to preserve this instruction type. We normalize bounding boxes to $[0,1000)$ image coordinates, insert view and frame tags following Sec. 2.1, and revise textual view references to match the inserted tags.
 
   Rewriting standardizes the format but does not validate the source annotation. We therefore apply a separate consistency filter. Qwen3.5-Flash evaluates whether each rewritten response is semantically consistent with its source annotation, and we retain only samples classified as consistent. As shown in Fig. 6(a), this procedure reduces the data from 5.53M to 3.09M samples, corresponding to a retention rate of 55.9%. The retained set contains 61.6% multi-view, 20.1% single-view, 10.1% single-view temporal, 4.4% multi-view temporal, and 3.7% video samples. It covers scene and region captioning, open-ended and multiple-choice QA, 2D grounding, spatial reasoning, and planning reasoning. The representative samples in Fig. 6(c) further illustrate the diversity of road environments, illumination, and weather conditions.
 
@@ -381,7 +379,7 @@ Figure 6: Vision-language data and the Stage 2 training mixture. (a) Input-forma
 
 - **Self-Constructed Driving Data.** We construct three additional components to provide supervision that is underrepresented in the public datasets.
 
-  **1)** Planning reasoning. We construct planning-reasoning data using a Chain-of-Causation (CoC) formulation inspired by Alpamayo-R1 \[83\]. A CoC trace identifies the scene elements that motivate a driving decision and explains their causal roles. We build the data from three publicly available driving datasets with future ego trajectories, namely NAVSIM \[15\], Waymo \[77\], and PAI-AV \[61\]. From each future ego trajectory, a rule-based classifier derives longitudinal and lateral maneuver components that jointly form a motion prior. Qwen3.7-Plus \[70\] then generates a planning-reasoning trace conditioned on the multi-view images, historical ego trajectory, motion prior, and navigation instruction.
+  **1)** Planning reasoning. We construct planning-reasoning data using a Chain-of-Causation (CoC) formulation inspired by Alpamayo-R1 [83]. A CoC trace identifies the scene elements that motivate a driving decision and explains their causal roles. We build the data from three publicly available driving datasets with future ego trajectories, namely NAVSIM [15], Waymo [77], and PAI-AV [61]. From each future ego trajectory, a rule-based classifier derives longitudinal and lateral maneuver components that jointly form a motion prior. Qwen3.7-Plus [70] then generates a planning-reasoning trace conditioned on the multi-view images, historical ego trajectory, motion prior, and navigation instruction.
 
   Each generated trace undergoes a multistage audit. Rather than requesting scalar quality scores, judge models answer classification questions, and their decisions are aggregated programmatically. The audit checks the predicted maneuver against the ground-truth trajectory, classifies the causal role of each cited factor, and rejects traces that reveal future information. Qwen3.5-Flash further assigns a rarity score to each scene, and rare scenes receive higher sampling priority. For each accepted trace, we construct two response formats. The first contains only the planning-reasoning trace. The second contains the same trace followed by the future ego trajectory serialized in JSON format.
 
@@ -399,7 +397,7 @@ We use group-specific repetition factors, assigning a larger factor to perceptio
 
 ### 2.3.3 Planning Data
 
-For Stage 3, we use NAVSIM \[15\], OpenScene \[62\], WOD-E2E \[94\], and PAI-AV \[61\]. NAVSIM and OpenScene are both derived from the nuPlan dataset \[37\], but remain separate sources because their ego-motion distributions differ. The resulting training set contains $\sim$2.83M samples. NAVSIM and OpenScene jointly contribute 890K samples from 2.5K clips. WOD-E2E contributes 557K samples from 2K clips, while PAI-AV contributes 1.38M samples from 156K clips. Of the training samples, 685K (24.2%) include an accepted planning-reasoning trace as a condition. These samples comprise 78K from NAVSIM, 142K from WOD-E2E, and 465K from PAI-AV. The remaining 75.8% omit this condition and use $\mathbf{r}=\varnothing$.
+For Stage 3, we use NAVSIM [15], OpenScene [62], WOD-E2E [94], and PAI-AV [61]. NAVSIM and OpenScene are both derived from the nuPlan dataset [37], but remain separate sources because their ego-motion distributions differ. The resulting training set contains $\sim$2.83M samples. NAVSIM and OpenScene jointly contribute 890K samples from 2.5K clips. WOD-E2E contributes 557K samples from 2K clips, while PAI-AV contributes 1.38M samples from 156K clips. Of the training samples, 685K (24.2%) include an accepted planning-reasoning trace as a condition. These samples comprise 78K from NAVSIM, 142K from WOD-E2E, and 465K from PAI-AV. The remaining 75.8% omit this condition and use $\mathbf{r}=\varnothing$.
 
 During preprocessing, we express every future trajectory in the current ego frame and convert it to the 50-waypoint representation in Eq. 6. For NAVSIM and OpenScene, we read positions and headings at 10 Hz directly from the nuPlan database. For PAI-AV, we recover future ego motion from the per-clip egomotion annotations and resample it on the same temporal grid. Because this source is far larger than the others, we retain only a small number of evenly spaced frames from each clip.
 
@@ -417,11 +415,11 @@ We evaluate Qwen-Drive-1.0 across 3D perception, driving, general vision-languag
 
 We evaluate on the official nuScenes validation set and the 16-log OpenScene validation split defined in Sec. 2.3. For 3D detection, we report mean average precision (mAP) and a modified nuScenes detection score (NDS) over the unified seven-class label space. We match a prediction to a ground-truth box when their BEV center distance is below a specified threshold. We compute AP as the normalized area under the precision-recall curve after discarding operating points with precision or recall below 10%. The mAP averages AP over the center-distance thresholds $\{0.5,1,2,4\}$ m and all classes. For NDS, we compute the true-positive error metrics at the 2 m threshold following the official class-specific definitions. Because the unified annotations contain no attribute labels, our modified NDS sets the mean attribute error (mAAE) to zero for all methods.
 
-For semantic occupancy, we report the mean IoU over the unified semantic classes excluding `empty` (Occ mIoU), and RayIoU \[51\]. Notably, OpenScene stores occupancy in the rear-axle ego frame with an identity LiDAR-to-ego transform. Rays cast from the rear axle would therefore originate at road level and immediately terminate on road-surface voxels. We instead raise the OpenScene ray origin by 1.84 m to match the nuScenes LiDAR mounting height. For BEV map segmentation, we report the mean IoU over the foreground map classes.
+For semantic occupancy, we report the mean IoU over the unified semantic classes excluding `empty` (Occ mIoU), and RayIoU [51]. Notably, OpenScene stores occupancy in the rear-axle ego frame with an identity LiDAR-to-ego transform. Rays cast from the rear axle would therefore originate at road level and immediately terminate on road-surface voxels. We instead raise the OpenScene ray origin by 1.84 m to match the nuScenes LiDAR mounting height. For BEV map segmentation, we report the mean IoU over the foreground map classes.
 
 #### Comparison Methods.
 
-To enable fair comparisons, we reproduce the single-frame variants of BEVFormerV2 \[95\], PETR \[49\], and PETRv2 \[50\] on the remapped nuScenes annotations. Our BEVFormerV2 implementation excludes the Group-DETR decoder and its associated 2D losses. We further construct BEVFormerV2$^{*}$ as a unified multi-task variant that jointly performs 3D detection, BEV map segmentation, and semantic occupancy prediction, covering the same three perception tasks as our BEV perception head. We evaluate each architecture with ResNet-50 \[31\] and SigLIP-Qwen. SigLIP-Qwen denotes the SigLIP-style \[102\] vision encoder initialized with the same pretrained Qwen3.5-4B weights used by Qwen-Drive-1.0. All comparison methods follow a 24-epoch schedule. Both the comparison methods and our BEV perception head use an input resolution of $896\times512$. In contrast, our BEV perception head uses no rig-specific camera embeddings, so a single model trains and evaluates across the six-camera nuScenes rig and the eight-camera OpenScene rig.
+To enable fair comparisons, we reproduce the single-frame variants of BEVFormerV2 [95], PETR [49], and PETRv2 [50] on the remapped nuScenes annotations. Our BEVFormerV2 implementation excludes the Group-DETR decoder and its associated 2D losses. We further construct BEVFormerV2<sup>*</sup> as a unified multi-task variant that jointly performs 3D detection, BEV map segmentation, and semantic occupancy prediction, covering the same three perception tasks as our BEV perception head. We evaluate each architecture with ResNet-50 [31] and SigLIP-Qwen. SigLIP-Qwen denotes the SigLIP-style [102] vision encoder initialized with the same pretrained Qwen3.5-4B weights used by Qwen-Drive-1.0. All comparison methods follow a 24-epoch schedule. Both the comparison methods and our BEV perception head use an input resolution of $896\times512$. In contrast, our BEV perception head uses no rig-specific camera embeddings, so a single model trains and evaluates across the six-camera nuScenes rig and the eight-camera OpenScene rig.
 
 | Method | Visual Encoder | nuScenes | OpenScene |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -441,7 +439,7 @@ To enable fair comparisons, we reproduce the single-frame variants of BEVFormerV
 
 #### Quantitative Results.
 
-As shown in Tab. 1, on nuScenes, Qwen-Drive-1.0-SFT establishes the best detection and map-segmentation results, exceeding BEVFormerV2$^{*}$ by 2.01 mAP, BEVFormerV2 by 3.05 NDS, and PETRv2 by 3.37 map mIoU. On OpenScene, it also improves over Head-only (joint) in both detection metrics and map mIoU. Replacing ResNet-50 with the pretrained ViT consistently benefits the dedicated detectors, confirming that vision-language pretraining provides a strong visual initialization. However, a converged head trained on the same SigLIP-Qwen features still trails BEVFormerV2$^{*}$ by 6.34 mAP and 6.91 RayIoU. This contrast indicates that vision-language-pretrained features support visual-text alignment but do not directly expose the 3D structure required for driving perception.
+As shown in Tab. 1, on nuScenes, Qwen-Drive-1.0-SFT establishes the best detection and map-segmentation results, exceeding BEVFormerV2<sup>*</sup> by 2.01 mAP, BEVFormerV2 by 3.05 NDS, and PETRv2 by 3.37 map mIoU. On OpenScene, it also improves over Head-only (joint) in both detection metrics and map mIoU. Replacing ResNet-50 with the pretrained ViT consistently benefits the dedicated detectors, confirming that vision-language pretraining provides a strong visual initialization. However, a converged head trained on the same SigLIP-Qwen features still trails BEVFormerV2<sup>*</sup> by 6.34 mAP and 6.91 RayIoU. This contrast indicates that vision-language-pretrained features support visual-text alignment but do not directly expose the 3D structure required for driving perception.
 
 Cross-dataset transfer presents a separate challenge. Despite training on the higher-quality nuScenes annotations, the nuScenes-only head reaches only 16.50 NDS on OpenScene, less than half of its 34.13 nuScenes score. Mixed-source training raises OpenScene NDS to 41.86, but the residual differences between label semantics and annotation pipelines introduce negative transfer on nuScenes. The effect is most pronounced for occupancy, where mIoU decreases by 26.6%. The same source mismatch persists after joint adaptation: Stage 2 substantially recovers nuScenes occupancy but changes both OpenScene occupancy metrics by less than 0.3 points, despite clear improvements in detection and map segmentation. Unlike boxes and rasterized map layers, the machine-generated OpenScene voxel labels retain source-specific semantic and construction artifacts, which limit the benefit of joint adaptation. This observation explains why Qwen-Drive-1.0-SFT leads in detection and map segmentation but not occupancy. Label mapping and offline completion therefore make joint training feasible without fully resolving source ambiguity at the voxel level.
 
@@ -463,13 +461,13 @@ Fig. 7 shows that Qwen-Drive-1.0-SFT produces competitive 3D perception results
 
 Existing driving VQA benchmarks present three issues that obscure a model’s true driving competence. **1)** Annotation quality is uneven, and many reference answers cannot be inferred from the visual input alone. **2)** Text-similarity scores reward surface agreement with the reference wording and therefore measure fit to the training distribution rather than the semantic quality of a response. **3)** The queried content is often either too fine-grained, such as the exact count of surrounding pedestrians, or too generic, such as an open description of the scene, so neither probes the understanding of traffic participants, driving behavior, scene risk, and road topology.
 
-We therefore select benchmarks with reliable annotations and evaluation based on an LLM judge or a multiple-choice protocol. The five public benchmarks we adopt together emphasize spatial judgment, fine-grained object grounding, driving decisions, and traffic-risk assessment. LingoQA \[57\] evaluates free-form driving QA with a judge model.[^1] Ego3D-Bench \[26\] evaluates categorical spatial reasoning with multiple-choice accuracy and absolute distance estimation with RMSE. Its distance queries include ego-to-object and cross-view object-to-object relations. VLADBench \[43\] organizes driving competence into a hierarchy of fine-grained capabilities under a multiple-choice protocol. SURDS \[28\] targets spatial understanding and reasoning for driving. WaymoQA \[98\] focuses on safety-critical multi-view situations, for which we report the overall score and the safety-specific score for the image split.
+We therefore select benchmarks with reliable annotations and evaluation based on an LLM judge or a multiple-choice protocol. The five public benchmarks we adopt together emphasize spatial judgment, fine-grained object grounding, driving decisions, and traffic-risk assessment. LingoQA [57] evaluates free-form driving QA with a judge model.[^1] Ego3D-Bench [26] evaluates categorical spatial reasoning with multiple-choice accuracy and absolute distance estimation with RMSE. Its distance queries include ego-to-object and cross-view object-to-object relations. VLADBench [43] organizes driving competence into a hierarchy of fine-grained capabilities under a multiple-choice protocol. SURDS [28] targets spatial understanding and reasoning for driving. WaymoQA [98] focuses on safety-critical multi-view situations, for which we report the overall score and the safety-specific score for the image split.
 
 In addition to public benchmarks, we introduce PAI-AV-CoC, a CoC benchmark derived from the PAI-AV validation split. Qwen3.5-Plus acts as a judge, extracting key objects and driving decisions from predicted CoC traces. We measure key-object accuracy, decision accuracy, and overall accuracy (requiring both to be correct) to assess the causal content of reasoning traces, rather than just their phrasing. We also evaluate on an in-house Chinese urban driving decision benchmark with expert annotations to assess decision-making ability.
 
 #### Comparison Methods.
 
-We compare against recent vision-language models that target physical AI and autonomous driving. The Cosmos family progresses through three generations. Cosmos-Reason1 \[4\] post-trains Qwen2.5-VL on physical common sense and embodied reasoning with supervised fine-tuning and reinforcement learning. Cosmos-Reason2 \[60\] extends this recipe to Qwen3-VL at 2B, 8B, and 32B parameters, and Cosmos3-nano \[1\] is the most recent omnimodal model. MiMo-Embodied \[30\] is a 7B cross-embodied model that builds on MiMo-VL and is pretrained on large-scale autonomous driving and embodied data. UniDriveVLA \[45\] decouples driving perception, understanding, and planning into separate experts trained progressively on driving data, and we evaluate its checkpoint after the VQA stage and before planning training. Alpamayo-1.5 \[83\] is a 10B reasoning driving model built on Cosmos-Reason2 and trained on chain-of-causation reasoning traces together with large-scale open-source driving data. Beyond these domain-specific models, we further include InternVL3.5-8B-Instruct \[85\], LLaVA-OneVision-2-8B-Instruct (LLaVA-OV2-8B) \[3\], and Gemma4-12B \[80\] as representative general-purpose VLMs. We re-evaluate all comparison methods under a common protocol. Decoding uses near-deterministic sampling with top-$k{=}1$, top-$p{=}0.001$, and temperature $0.01$, without repetition or presence penalties, which reduces generation variance. The same judge scores every method on each benchmark.
+We compare against recent vision-language models that target physical AI and autonomous driving. The Cosmos family progresses through three generations. Cosmos-Reason1 [4] post-trains Qwen2.5-VL on physical common sense and embodied reasoning with supervised fine-tuning and reinforcement learning. Cosmos-Reason2 [60] extends this recipe to Qwen3-VL at 2B, 8B, and 32B parameters, and Cosmos3-nano [1] is the most recent omnimodal model. MiMo-Embodied [30] is a 7B cross-embodied model that builds on MiMo-VL and is pretrained on large-scale autonomous driving and embodied data. UniDriveVLA [45] decouples driving perception, understanding, and planning into separate experts trained progressively on driving data, and we evaluate its checkpoint after the VQA stage and before planning training. Alpamayo-1.5 [83] is a 10B reasoning driving model built on Cosmos-Reason2 and trained on chain-of-causation reasoning traces together with large-scale open-source driving data. Beyond these domain-specific models, we further include InternVL3.5-8B-Instruct [85], LLaVA-OneVision-2-8B-Instruct (LLaVA-OV2-8B) [3], and Gemma4-12B [80] as representative general-purpose VLMs. We re-evaluate all comparison methods under a common protocol. Decoding uses near-deterministic sampling with top-$k{=}1$, top-$p{=}0.001$, and temperature $0.01$, without repetition or presence penalties, which reduces generation variance. The same judge scores every method on each benchmark.
 
 | Method | Driving QA & Spatial Understanding | Causal Reasoning |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -493,7 +491,7 @@ We compare against recent vision-language models that target physical AI and aut
 
 As shown in Tab. 2, Qwen3.5-4B is the strongest general-purpose reference despite being the smallest, and its driving QA average of 63.52 surpasses the larger Gemma4-12B at 58.15 as well as every specialized comparison method. Qwen-Drive-1.0-SFT improves this average by 5.91 points to 69.43, the highest among all methods. This improvement is not concentrated in a single skill but distributed across complementary capabilities. LingoQA rises by 7.40 points and SURDS by 13.18 points, a 24.9% relative gain, while the Ego3D distance-estimation RMSE drops by 40.9% to 7.78, which is 7.9% below the 8.45 of UniDriveVLA-8B. We attribute this reduction not to geometrically precise representations learned by the VLM, but to a richer physical understanding of driving scenes together with the model’s retained quantitative reasoning. Semantic cues of stable real-world scale, such as the regular spacing of parked cars along a street or of dashed lane markings and streetlights, provide implicit references for metric distance estimation, as illustrated in Fig. 8(c).
 
-The most pronounced gains appear in causal reasoning, where Qwen-Drive-1.0-SFT attains an average of 58.30 versus 22.05 for the second-best Gemma4-12B. Relative to Qwen3.5-4B, Qwen-Drive-1.0-SFT improves key-object, decision, and overall accuracy by 56.45, 46.42, and 38.68 points, respectively. Its overall accuracy of 41.26 is more than seven times that of the much larger Cosmos-Reason2-32 B (5.73). The model therefore not only identifies the causal evidence in a scene but also translates it into an appropriate driving decision. The general-purpose VLMs reach at most 4.01 on this overall accuracy, while InternVL3.5-8B produces invalid or unparsable responses for all three CoC metrics. Such margins indicate that causal grounding remains weak in both general-purpose and driving-oriented models, and that targeted CoC supervision substantially narrows this gap. It is worth noting that Alpamayo-1.5 is trained on large-scale proprietary CoC traces yet underperforms on this benchmark. Its lower score under our protocol may reflect instruction-following errors and differences in input format, and should not be interpreted as evidence of weak causal reasoning. By contrast, Qwen-Drive-1.0-SFT also performs well on the in-house benchmark of Chinese urban driving decisions. Our training mixture contains no comparable data and this benchmark additionally requires responses in Chinese, which suggests that its decision competence is not confined to the training distribution.
+The most pronounced gains appear in causal reasoning, where Qwen-Drive-1.0-SFT attains an average of 58.30 versus 22.05 for the second-best Gemma4-12B. Relative to Qwen3.5-4B, Qwen-Drive-1.0-SFT improves key-object, decision, and overall accuracy by 56.45, 46.42, and 38.68 points, respectively. Its overall accuracy of 41.26 is more than seven times that of the much larger Cosmos-Reason2-32B (5.73). The model therefore not only identifies the causal evidence in a scene but also translates it into an appropriate driving decision. The general-purpose VLMs reach at most 4.01 on this overall accuracy, while InternVL3.5-8B produces invalid or unparsable responses for all three CoC metrics. Such margins indicate that causal grounding remains weak in both general-purpose and driving-oriented models, and that targeted CoC supervision substantially narrows this gap. It is worth noting that Alpamayo-1.5 is trained on large-scale proprietary CoC traces yet underperforms on this benchmark. Its lower score under our protocol may reflect instruction-following errors and differences in input format, and should not be interpreted as evidence of weak causal reasoning. By contrast, Qwen-Drive-1.0-SFT also performs well on the in-house benchmark of Chinese urban driving decisions. Our training mixture contains no comparable data and this benchmark additionally requires responses in Chinese, which suggests that its decision competence is not confined to the training distribution.
 
 Furthermore, several methods produce invalid or unparsable responses because they cannot follow the required JSON format, while the video-dominated post-training of the Cosmos models may contribute to their weaker results on static single-frame and multi-view inputs. By retaining instruction following and training across diverse input configurations, Qwen-Drive-1.0-SFT improves nearly every driving metric without exhibiting these failure modes.
 
@@ -542,7 +540,7 @@ Fig. 8 compares four complementary capabilities. In (a), Qwen-Drive-1.0-SFT res
 
 #### Benchmarks.
 
-A driving foundation model should acquire domain competence without surrendering the broad visual and world knowledge needed for open-set reasoning and for cockpit applications on an integrated platform. We therefore evaluate fourteen public benchmarks in the two groups of Tab. 3. Group (a) covers knowledge and reasoning with MMBench \[52\], MMStar \[9\], MMMU \[100\], standard and vision splits of MMMU-Pro \[101\], and CharXiv \[82\], together with general recognition through OCRBench \[53\], RealWorldQA \[90\], SimpleVQA \[11\] for multimodal factuality, and CountQA \[78\] for object counting. Group (b) covers spatial understanding and grounding with EmbSpatial-Bench \[18\], ERQA \[79\], RefSpatial-Bench \[108\], Omni3D-Bench \[58\], and ODinW13 \[40\].
+A driving foundation model should acquire domain competence without surrendering the broad visual and world knowledge needed for open-set reasoning and for cockpit applications on an integrated platform. We therefore evaluate fourteen public benchmarks in the two groups of Tab. 3. Group (a) covers knowledge and reasoning with MMBench [52], MMStar [9], MMMU [100], standard and vision splits of MMMU-Pro [101], and CharXiv [82], together with general recognition through OCRBench [53], RealWorldQA [90], SimpleVQA [11] for multimodal factuality, and CountQA [78] for object counting. Group (b) covers spatial understanding and grounding with EmbSpatial-Bench [18], ERQA [79], RefSpatial-Bench [108], Omni3D-Bench [58], and ODinW13 [40].
 
 #### Results.
 
@@ -558,106 +556,102 @@ The preserved capabilities also matter for deployment. Under cockpit-driving int
 
 To evaluate motion planning at progressively greater levels of interaction, we consider two open-loop benchmarks, one pseudo-closed-loop benchmark, and one closed-loop simulator.
 
-**1) WOD-E2E** \[94\] focuses on challenging long-tail scenarios and provides several human-rated candidate trajectories for each scene. Its primary metric is the Rater Feedback Score (RFS), which matches a prediction to these candidates under a speed-dependent tolerance and assigns the rating of the closest valid match. RFS can therefore recognize an acceptable plan even when it differs from the recorded future. We also report average displacement error (ADE), defined as the mean Euclidean position error relative to the recorded trajectory, at 3 s and 5 s.
+**1) WOD-E2E** [94] focuses on challenging long-tail scenarios and provides several human-rated candidate trajectories for each scene. Its primary metric is the Rater Feedback Score (RFS), which matches a prediction to these candidates under a speed-dependent tolerance and assigns the rating of the closest valid match. RFS can therefore recognize an acceptable plan even when it differs from the recorded future. We also report average displacement error (ADE), defined as the mean Euclidean position error relative to the recorded trajectory, at 3 s and 5 s.
 
-**2) PAI-AV** \[61\] requires each method to predict six candidate trajectories per scene. We report their average ADE to measure overall trajectory quality and the minimum ADE (minADE) to determine whether any candidate covers the recorded motion. We evaluate both metrics at 3 s and 5 s. The standard 644-example split overlaps with publicly available training data by official construction. To ensure a fair comparison, we also report results on a leakage-free subset curated from held-out test clips.
+**2) PAI-AV** [61] requires each method to predict six candidate trajectories per scene. We report their average ADE to measure overall trajectory quality and the minimum ADE (minADE) to determine whether any candidate covers the recorded motion. We evaluate both metrics at 3 s and 5 s. The standard 644-example split overlaps with publicly available training data by official construction. To ensure a fair comparison, we also report results on a leakage-free subset curated from held-out test clips.
 
-**3) NAVSIM** \[15\] follows a pseudo-closed-loop protocol. The planner is queried only once, and surrounding agents replay their recorded motion without reacting to the ego vehicle. On NAVSIM v1.1 navtest, we report PDMS and its five components. No collision (NC) and drivable area compliance (DAC) act as multiplicative factors on a weighted combination of ego progress (EP), time-to-collision (TTC), and comfort (Comf.).
+**3) NAVSIM** [15] follows a pseudo-closed-loop protocol. The planner is queried only once, and surrounding agents replay their recorded motion without reacting to the ego vehicle. On NAVSIM v1.1 navtest, we report PDMS and its five components. No collision (NC) and drivable area compliance (DAC) act as multiplicative factors on a weighted combination of ego progress (EP), time-to-collision (TTC), and comfort (Comf.).
 
-**4) AlpaSim** \[2\] evaluates closed-loop behavior under compounding errors. We use PAI-AV-NuRec \[88\] version 26.02 to simulate 916 scenarios with novel views as the ego vehicle deviates from recorded logs. Following Alpamayo \[83\], we measure close encounter rate (all-event and at-fault), off-road rate, progress, and AlpaSim score (all-event and at-fault). These metrics quantify close-proximity events, roadway departures, scenario completion, and average distance traveled between events, respectively. The *at-fault* variants exclude events not caused by the ego vehicle.
+**4) AlpaSim** [2] evaluates closed-loop behavior under compounding errors. We use PAI-AV-NuRec [88] version 26.02 to simulate 916 scenarios with novel views as the ego vehicle deviates from recorded logs. Following Alpamayo [83], we measure close encounter rate (all-event and at-fault), off-road rate, progress, and AlpaSim score (all-event and at-fault). These metrics quantify close-proximity events, roadway departures, scenario completion, and average distance traveled between events, respectively. The *at-fault* variants exclude events not caused by the ego vehicle.
 
-0.49
-
-| Method | RL | ADE$\downarrow$, 3 s | ADE$\downarrow$, 5 s | RFS$\uparrow$ |
+| Method | RL | ADE$\downarrow$, 3 s | ADE$\downarrow$, 5 s | RFS$\uparrow$ |
 |:---|:--:|:--:|:--:|:--:|
-| Human Driver \[72\] | – | – | – | 8.13 |
-| VAD \[35\] | – | 3.19 | 5.81 | 4.45 |
-| UniAD \[32\] | – | 6.50 | 10.81 | 5.78 |
-| RAP-DINO \[22\] | – | 0.97 | 2.20 | 7.91 |
-| MindVLA-U1 \[33\] | – | 0.89 | 2.11 | 7.92 |
-| MindVLA-U1 \[33\] |  | 1.01 | 2.28 | 8.20 |
+| Human Driver [72] | – | – | – | 8.13 |
+| VAD [35] | – | 3.19 | 5.81 | 4.45 |
+| UniAD [32] | – | 6.50 | 10.81 | 5.78 |
+| RAP-DINO [22] | – | 0.97 | 2.20 | 7.91 |
+| MindVLA-U1 [33] | – | 0.89 | 2.11 | 7.92 |
+| MindVLA-U1 [33] | ✓ | 1.01 | 2.28 | 8.20 |
 | **Qwen-Drive-1.0-SFT** w/o reasoning | – | 0.99 | 2.33 | 7.95 |
 | **Qwen-Drive-1.0-SFT** w/ reasoning | – | 0.99 | 2.31 | 7.95 |
-| **Qwen-Drive-1.0-RL** |  | 0.62 | 1.27 | 8.45 |
+| **Qwen-Drive-1.0-RL** | ✓ | 0.62 | 1.27 | 8.45 |
 
-0.495
-
-| Method | RL | ADE$\downarrow$, 3 s | ADE$\downarrow$, 5 s | RFS$\uparrow$ |
+| Method | RL | ADE$\downarrow$, 3 s | ADE$\downarrow$, 5 s | RFS$\uparrow$ |
 |:---|:--:|:--:|:--:|:--:|
-| Swin-Trajectory \[64\] | – | 1.21 | 2.81 | 7.54 |
-| DiffusionLTF \[59\] | – | 1.36 | 2.89 | 7.72 |
-| UniPlan \[46\] | – | 1.31 | 2.99 | 7.78 |
-| LightEMMA \[67\] | – | 1.71 | 3.74 | 6.52 |
-| NaiveEMMA \[94\] | – | 1.32 | 3.02 | 7.53 |
-| dVLM-AD \[55\] | – | 1.29 | 3.02 | 7.63 |
-| HMVLM \[84\] | – | 1.33 | 3.07 | 7.74 |
-| MindVLA-U1 \[33\] | – | 1.16 | 2.67 | 7.77 |
-| AutoVLA \[109\] |  | 1.35 | 2.96 | 7.56 |
-| NoRD \[71\] |  | 1.25 | – | 7.71 |
-| MindVLA-U1 \[33\] |  | 1.09 | 2.66 | 7.87 |
+| Swin-Trajectory [64] | – | 1.21 | 2.81 | 7.54 |
+| DiffusionLTF [59] | – | 1.36 | 2.89 | 7.72 |
+| UniPlan [46] | – | 1.31 | 2.99 | 7.78 |
+| LightEMMA [67] | – | 1.71 | 3.74 | 6.52 |
+| NaiveEMMA [94] | – | 1.32 | 3.02 | 7.53 |
+| dVLM-AD [55] | – | 1.29 | 3.02 | 7.63 |
+| HMVLM [84] | – | 1.33 | 3.07 | 7.74 |
+| MindVLA-U1 [33] | – | 1.16 | 2.67 | 7.77 |
+| AutoVLA [109] | ✓ | 1.35 | 2.96 | 7.56 |
+| NoRD [71] | ✓ | 1.25 | – | 7.71 |
+| MindVLA-U1 [33] | ✓ | 1.09 | 2.66 | 7.87 |
 | **Qwen-Drive-1.0-SFT** w/o reasoning | – | 1.20 | 2.66 | 7.76 |
 | **Qwen-Drive-1.0-SFT** w/ reasoning | – | 1.19 | 2.65 | 7.78 |
-| **Qwen-Drive-1.0-RL** |  | 1.19 | 2.67 | 7.91 |
+| **Qwen-Drive-1.0-RL** | ✓ | 1.19 | 2.67 | 7.91 |
 
 #### Results.
 
 We evaluate Qwen-Drive-1.0-SFT with and without the planning-reasoning condition, together with Qwen-Drive-1.0-RL after reinforcement learning. Using 2.83M training samples assembled from public sources, our method attains the highest PDMS on NAVSIM and the highest test-split RFS on WOD-E2E among the compared methods. We analyze the results at increasing levels of interaction, from open-loop prediction to pseudo-closed-loop scoring and closed-loop simulation.
 
-**Open-loop.** On the long-tail WOD-E2E test split in Tab. 4, Qwen-Drive-1.0-SFT with reasoning achieves an RFS of 7.78, slightly exceeding MindVLA-U1 at 7.77 before reinforcement learning. Reasoning raises RFS from 7.76 to 7.78, even though only 142K of the 557K WOD-E2E samples provide reasoning-conditioned supervision. On the validation split in Tab. 4, which supplies the RFS annotations used for reinforcement learning, Qwen-Drive-1.0-RL improves RFS from 7.95 to 8.45 while significantly reducing the 3 s and 5 s ADE. The resulting RFS exceeds the human-driver reference of 8.13. Since these annotations supervise the reward, this in-sample result indicates effective optimization of preference alignment on the training scenarios rather than generalization beyond human driving. More importantly, the improvement transfers to the test split. Reinforcement learning raises RFS from 7.78 to 7.91, exceeding the reinforced MindVLA-U1 by 0.04 points. The held-out gain indicates improved alignment with human preference without materially changing displacement from the recorded future.
+**Open-loop.** On the long-tail WOD-E2E test split in Tab. 4, Qwen-Drive-1.0-SFT with reasoning achieves an RFS of 7.78, slightly exceeding MindVLA-U1 at 7.77 before reinforcement learning. Reasoning raises RFS from 7.76 to 7.78, even though only 142K of the 557K WOD-E2E samples provide reasoning-conditioned supervision. On the validation split in Tab. 4, which supplies the RFS annotations used for reinforcement learning, Qwen-Drive-1.0-RL improves RFS from 7.95 to 8.45 while significantly reducing the 3 s and 5 s ADE. The resulting RFS exceeds the human-driver reference of 8.13. Since these annotations supervise the reward, this in-sample result indicates effective optimization of preference alignment on the training scenarios rather than generalization beyond human driving. More importantly, the improvement transfers to the test split. Reinforcement learning raises RFS from 7.78 to 7.91, exceeding the reinforced MindVLA-U1 by 0.04 points. The held-out gain indicates improved alignment with human preference without materially changing displacement from the recorded future.
 
 | Method | 644-example split | 700-frame subset |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | | Avg. ADE$\downarrow$ | minADE$\downarrow$ | Avg. ADE$\downarrow$ | minADE$\downarrow$ |  |  |  |  |
 | | 3 s | 5 s | 3 s | 5 s | 3 s | 5 s | 3 s | 5 s |
-| Alpamayo-R1-10B \[83\] | 0.37 | 1.13 | 0.16 | 0.48 | 0.41 | 1.22 | 0.18 | 0.51 |
-| Alpamayo-1.5-10B \[83\] | 0.35 | 1.05 | 0.16 | 0.50 | 0.36 | 1.06 | 0.17 | 0.49 |
-| DriveWAM \[75\] | 0.67 | – | 0.37 | – | 0.69 | – | 0.38 | – |
-| SimWAM \[106\] | 0.41 | – | 0.38 | – | 0.43 | – | 0.40 | – |
+| Alpamayo-R1-10B [83] | 0.37 | 1.13 | 0.16 | 0.48 | 0.41 | 1.22 | 0.18 | 0.51 |
+| Alpamayo-1.5-10B [83] | 0.35 | 1.05 | 0.16 | 0.50 | 0.36 | 1.06 | 0.17 | 0.49 |
+| DriveWAM [75] | 0.67 | – | 0.37 | – | 0.69 | – | 0.38 | – |
+| SimWAM [106] | 0.41 | – | 0.38 | – | 0.43 | – | 0.40 | – |
 | **Qwen-Drive-1.0-SFT** w/o reasoning | 0.38 | 1.07 | 0.34 | 0.96 | 0.43 | 1.24 | 0.39 | 1.11 |
 | **Qwen-Drive-1.0-SFT** w/ reasoning | 0.37 | 1.07 | 0.34 | 0.97 | 0.42 | 1.23 | 0.39 | 1.11 |
 | **Qwen-Drive-1.0-RL** | 0.42 | 1.11 | 0.38 | 1.00 | 0.47 | 1.27 | 0.43 | 1.15 |
 
 | Method | RL | NC $\uparrow$ | DAC $\uparrow$ | EP $\uparrow$ | TTC $\uparrow$ | Comf. $\uparrow$ | PDMS $\uparrow$ |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| TransFuser \[13\] | \- | 97.7 | 92.8 | 79.2 | 92.8 | 100.0 | 84.0 |
-| DRAMA \[99\] | \- | 98.0 | 93.1 | 80.1 | 94.8 | 100.0 | 85.5 |
-| Hydra-MDP \[42\] | \- | 98.3 | 96.0 | 78.7 | 94.6 | 100.0 | 86.5 |
-| DiffusionDrive \[46\] | \- | 98.2 | 96.2 | 82.2 | 94.7 | 100.0 | 88.1 |
-| Epona \[104\] | \- | 97.9 | 95.1 | 80.4 | 93.8 | 99.9 | 86.2 |
-| ReCogDrive \[44\] | \- | 98.3 | 95.1 | 81.1 | 94.3 | 100.0 | 86.8 |
-| AutoVLA \[109\] | \- | 96.9 | 92.4 | 75.8 | 88.1 | 99.9 | 80.5 |
-| SpanVLA \[111\] | \- | 97.5 | 90.8 | 76.9 | 93.7 | 99.5 | 82.1 |
-| **Qwen-Drive-1.0-SFT** w/o reasoning | \- | 98.2 | 96.4 | 82.0 | 94.4 | 100.0 | 87.8 |
-| **Qwen-Drive-1.0-SFT** w/ reasoning | \- | 98.4 | 96.6 | 82.4 | 94.7 | 100.0 | 88.2 |
-| **Qwen-Drive-1.0-SFT**$^\ddagger$ w/o reasoning | \- | 98.6 | 97.1 | 82.9 | 95.1 | 100.0 | 88.9 |
-| **Qwen-Drive-1.0-SFT**$^\ddagger$ w/ reasoning | \- | 98.7 | 97.2 | 83.2 | 95.5 | 100.0 | 89.3 |
-| ReCogDrive \[44\] |  | 98.2 | 97.8 | 83.5 | 95.2 | 99.8 | 89.6 |
-| AutoVLA \[109\] |  | 98.4 | 95.6 | 81.9 | 98.0 | 99.9 | 89.1 |
-| SpanVLA \[111\] |  | 99.1 | 97.1 | 86.3 | 95.2 | 100.0 | 90.3 |
-| ExploreVLA \[74\] |  | 98.8 | 98.4 | 83.5 | 96.5 | 99.9 | 90.4 |
-| EponaV2 \[93\] |  | 98.6 | 97.9 | 84.8 | 95.7 | 100.0 | 90.4 |
-| **Qwen-Drive-1.0-RL** |  | 98.6 | 98.2 | 84.8 | 95.9 | 100.0 | 90.7 |
-| **Qwen-Drive-1.0-RL$^\ddagger$** |  | 98.8 | 98.4 | 85.5 | 96.5 | 100.0 | 91.4 |
+| TransFuser [13] | - | 97.7 | 92.8 | 79.2 | 92.8 | 100.0 | 84.0 |
+| DRAMA [99] | - | 98.0 | 93.1 | 80.1 | 94.8 | 100.0 | 85.5 |
+| Hydra-MDP [42] | - | 98.3 | 96.0 | 78.7 | 94.6 | 100.0 | 86.5 |
+| DiffusionDrive [46] | - | 98.2 | 96.2 | 82.2 | 94.7 | 100.0 | 88.1 |
+| Epona [104] | - | 97.9 | 95.1 | 80.4 | 93.8 | 99.9 | 86.2 |
+| ReCogDrive [44] | - | 98.3 | 95.1 | 81.1 | 94.3 | 100.0 | 86.8 |
+| AutoVLA [109] | - | 96.9 | 92.4 | 75.8 | 88.1 | 99.9 | 80.5 |
+| SpanVLA [111] | - | 97.5 | 90.8 | 76.9 | 93.7 | 99.5 | 82.1 |
+| **Qwen-Drive-1.0-SFT** w/o reasoning | - | 98.2 | 96.4 | 82.0 | 94.4 | 100.0 | 87.8 |
+| **Qwen-Drive-1.0-SFT** w/ reasoning | - | 98.4 | 96.6 | 82.4 | 94.7 | 100.0 | 88.2 |
+| **Qwen-Drive-1.0-SFT**<sup>‡</sup> w/o reasoning | - | 98.6 | 97.1 | 82.9 | 95.1 | 100.0 | 88.9 |
+| **Qwen-Drive-1.0-SFT**<sup>‡</sup> w/ reasoning | - | 98.7 | 97.2 | 83.2 | 95.5 | 100.0 | 89.3 |
+| ReCogDrive [44] | ✓ | 98.2 | 97.8 | 83.5 | 95.2 | 99.8 | 89.6 |
+| AutoVLA [109] | ✓ | 98.4 | 95.6 | 81.9 | 98.0 | 99.9 | 89.1 |
+| SpanVLA [111] | ✓ | 99.1 | 97.1 | 86.3 | 95.2 | 100.0 | 90.3 |
+| ExploreVLA [74] | ✓ | 98.8 | 98.4 | 83.5 | 96.5 | 99.9 | 90.4 |
+| EponaV2 [93] | ✓ | 98.6 | 97.9 | 84.8 | 95.7 | 100.0 | 90.4 |
+| **Qwen-Drive-1.0-RL** | ✓ | 98.6 | 98.2 | 84.8 | 95.9 | 100.0 | 90.7 |
+| **Qwen-Drive-1.0-RL<sup>‡</sup>** | ✓ | 98.8 | 98.4 | 85.5 | 96.5 | 100.0 | 91.4 |
 
-Table 6: Pseudo-closed-loop motion planning on NAVSIM v1.1 `navtest`. We report the Predictive Driver Model Score (PDMS) and its no-collision (NC), drivable area compliance (DAC), ego progress (EP), time-to-collision (TTC), and comfort (Comf.) components. RL indicates reinforcement learning. $\ddagger$ denotes best-of-$N$ selection with $N=6$, where the candidate with the highest PDMS is chosen for each scene.
+Table 6: Pseudo-closed-loop motion planning on NAVSIM v1.1 `navtest`. We report the Predictive Driver Model Score (PDMS) and its no-collision (NC), drivable area compliance (DAC), ego progress (EP), time-to-collision (TTC), and comfort (Comf.) components. RL indicates reinforcement learning. ‡ denotes best-of-$N$ selection with $N=6$, where the candidate with the highest PDMS is chosen for each scene.
 
-Complementing the preference-based evaluation on WOD-E2E, PAI-AV assesses both the quality and diversity of six predicted trajectories. We reproduce all comparison methods under the same evaluation setting. As shown in Tab. 5, on the leakage-free subset, Qwen-Drive-1.0-SFT with reasoning attains a 3 s average ADE of 0.42 m, compared with 0.36 m for Alpamayo-1.5. Our minADE is 0.39 m versus 0.17 m, and the narrow gap between average ADE and minADE suggests that our candidates remain concentrated around similar motions. Part of this difference is plausibly attributable to training scale. Alpamayo-1.5 uses 80,000 hours of driving trajectories and 3M CoC reasoning traces, whereas PAI-AV contains 156K clips, corresponding to approximately 900 raw hours before sparse frame sampling. DriveWAM and SimWAM both incorporate future generative supervision, yet exhibit markedly different candidate distributions. DriveWAM achieves a much lower minADE than average ADE, suggesting broader candidate coverage but weaker typical trajectory accuracy. SimWAM substantially improves average ADE to 0.43 m, while its minADE remains close at 0.40 m, indicating more limited diversity. In comparison, Qwen-Drive-1.0-SFT achieves a slightly lower average ADE of 0.42 m with a comparable minADE of 0.39 m. Reinforcement learning increases the PAI-AV errors by only 3 to 5 cm. This modest open-loop trade-off accompanies improved preference alignment on WOD-E2E, higher pseudo-closed-loop PDMS on NAVSIM, and a halving of the closed-loop off-road rate in AlpaSim.
+Complementing the preference-based evaluation on WOD-E2E, PAI-AV assesses both the quality and diversity of six predicted trajectories. We reproduce all comparison methods under the same evaluation setting. As shown in Tab. 5, on the leakage-free subset, Qwen-Drive-1.0-SFT with reasoning attains a 3 s average ADE of 0.42 m, compared with 0.36 m for Alpamayo-1.5. Our minADE is 0.39 m versus 0.17 m, and the narrow gap between average ADE and minADE suggests that our candidates remain concentrated around similar motions. Part of this difference is plausibly attributable to training scale. Alpamayo-1.5 uses 80,000 hours of driving trajectories and 3M CoC reasoning traces, whereas PAI-AV contains 156K clips, corresponding to approximately 900 raw hours before sparse frame sampling. DriveWAM and SimWAM both incorporate future generative supervision, yet exhibit markedly different candidate distributions. DriveWAM achieves a much lower minADE than average ADE, suggesting broader candidate coverage but weaker typical trajectory accuracy. SimWAM substantially improves average ADE to 0.43 m, while its minADE remains close at 0.40 m, indicating more limited diversity. In comparison, Qwen-Drive-1.0-SFT achieves a slightly lower average ADE of 0.42 m with a comparable minADE of 0.39 m. Reinforcement learning increases the PAI-AV errors by only 3 to 5 cm. This modest open-loop trade-off accompanies improved preference alignment on WOD-E2E, higher pseudo-closed-loop PDMS on NAVSIM, and a halving of the closed-loop off-road rate in AlpaSim.
 
 | Method | Params. | Close Encounter Rate (%)$\downarrow$ | Off-Road, Rate (%)$\downarrow$ | Progress (%)$\uparrow$ | AlpaSim Score$\uparrow$ |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | |  | all | at-fault |  |  | all | at-fault |
-| Alpamayo-R1 \[83\] | 9.8 B | 19.0 | 6.0 | 17.0 | 67.0 | 0.36 | 0.58 |
-| Alpamayo-1.5 \[83\] | 9.8 B | 37.0 | 11.0 | 16.0 | 59.0 | 0.23 | 0.45 |
-| DriveWAM \[75\] | 15.0 B | 56.0 | 5.0 | 8.0 | 35.0 | 0.10 | 0.53 |
-| SimWAM \[106\] | 6.0 B | 35.0 | 22.0 | 19.0 | 62.0 | 0.22 | 0.30 |
+| Alpamayo-R1 [83] | 9.8 B | 19.0 | 6.0 | 17.0 | 67.0 | 0.36 | 0.58 |
+| Alpamayo-1.5 [83] | 9.8 B | 37.0 | 11.0 | 16.0 | 59.0 | 0.23 | 0.45 |
+| DriveWAM [75] | 15.0 B | 56.0 | 5.0 | 8.0 | 35.0 | 0.10 | 0.53 |
+| SimWAM [106] | 6.0 B | 35.0 | 22.0 | 19.0 | 62.0 | 0.22 | 0.30 |
 | **Qwen-Drive-1.0-SFT** w/ reasoning | 5.0 B | 38.0 | 12.0 | 24.0 | 54.0 | 0.16 | 0.27 |
 | **Qwen-Drive-1.0-RL** | 5.0 B | 41.0 | 11.0 | 12.0 | 48.0 | 0.16 | 0.37 |
 
-**Pseudo-closed-loop.** NAVSIM advances one step toward closed-loop evaluation by propagating the predicted trajectory through a vehicle model. However, it does not re-query the planner and keeps surrounding agents non-reactive, so it cannot capture compounding errors. As shown in Tab. 6, before reinforcement learning, Qwen-Drive-1.0-SFT with reasoning reaches 88.2 PDMS and surpasses comparison methods trained only with imitation, including DiffusionDrive at 88.1. This competitive result may draw on capabilities acquired during vision-language pretraining, together with the scale and behavioral diversity of the unified planning data. Reasoning improves PDMS by 0.4 points despite being available for only 78K NAVSIM samples, indicating that the textual condition provides useful context for trajectory generation. Reinforcement learning yields a further 2.5-point gain, raising PDMS to a promising 90.7. These results suggest that reinforcement on NAVSIM is particularly effective at reducing conservative, low-progress behavior. Following a common practice of reporting the best among multiple sampled trajectories, we also select per scene the candidate with the highest PDMS among six samples, which raises PDMS to 91.4 for Qwen-Drive-1.0-RL and 89.3 for Qwen-Drive-1.0-SFT with reasoning. This margin over the single-trajectory output indicates that the sampled set already contains stronger trajectories than the default prediction, suggesting headroom that better inference-time selection could recover. Nevertheless, PDMS should not be treated as a direct proxy for interactive driving quality. Near the upper end of this benchmark, further gains may increasingly reflect adaptation to the scoring function, while the non-reactive protocol cannot reveal how errors accumulate during interaction.
+**Pseudo-closed-loop.** NAVSIM advances one step toward closed-loop evaluation by propagating the predicted trajectory through a vehicle model. However, it does not re-query the planner and keeps surrounding agents non-reactive, so it cannot capture compounding errors. As shown in Tab. 6, before reinforcement learning, Qwen-Drive-1.0-SFT with reasoning reaches 88.2 PDMS and surpasses comparison methods trained only with imitation, including DiffusionDrive at 88.1. This competitive result may draw on capabilities acquired during vision-language pretraining, together with the scale and behavioral diversity of the unified planning data. Reasoning improves PDMS by 0.4 points despite being available for only 78K NAVSIM samples, indicating that the textual condition provides useful context for trajectory generation. Reinforcement learning yields a further 2.5-point gain, raising PDMS to a promising 90.7. These results suggest that reinforcement on NAVSIM is particularly effective at reducing conservative, low-progress behavior. Following a common practice of reporting the best among multiple sampled trajectories, we also select per scene the candidate with the highest PDMS among six samples, which raises PDMS to 91.4 for Qwen-Drive-1.0-RL and 89.3 for Qwen-Drive-1.0-SFT with reasoning. This margin over the single-trajectory output indicates that the sampled set already contains stronger trajectories than the default prediction, suggesting headroom that better inference-time selection could recover. Nevertheless, PDMS should not be treated as a direct proxy for interactive driving quality. Near the upper end of this benchmark, further gains may increasingly reflect adaptation to the scoring function, while the non-reactive protocol cannot reveal how errors accumulate during interaction.
 
-**Closed-loop.** AlpaSim completes this progression by repeatedly querying the planner as its actions alter subsequent observations, thereby exposing compounding errors and recovery behavior that NAVSIM cannot measure. For a controlled comparison, we reproduce Alpamayo-R1 and Alpamayo-1.5 under the same evaluation setting. As shown in Tab. 7, Qwen-Drive-1.0-RL achieves an at-fault close encounter rate of 11.0%, matching Alpamayo-1.5, while their all-event rates are 41.0% and 37.0%, respectively. Reinforcement learning halves the off-road rate from 24.0% to 12.0%, a rate lower than that of either Alpamayo variant, and raises the at-fault AlpaSim score from 0.27 to 0.37. These safety gains come with lower progress, which decreases from 54.0% to 48.0%, and a modest increase in the all-event close encounter rate. The results indicate a shift toward safer but more conservative behavior. Despite matching Alpamayo-1.5 in at-fault close encounter rate, Qwen-Drive-1.0-RL records lower all-event and at-fault AlpaSim scores of 0.16 and 0.37, compared with 0.23 and 0.45. One possible factor is the temporal sampling of the visual input. AlpaSim repeatedly replans over short intervals and therefore emphasizes rapid responses to recent visual changes. Alpamayo-1.5 observes a dense 0.4 s visual history, whereas our input contains four observations sampled at 0.5 s intervals over 1.5 s. This broader but sparser history may limit responsiveness over the short replanning horizon.
+**Closed-loop.** AlpaSim completes this progression by repeatedly querying the planner as its actions alter subsequent observations, thereby exposing compounding errors and recovery behavior that NAVSIM cannot measure. For a controlled comparison, we reproduce Alpamayo-R1 and Alpamayo-1.5 under the same evaluation setting. As shown in Tab. 7, Qwen-Drive-1.0-RL achieves an at-fault close encounter rate of 11.0%, matching Alpamayo-1.5, while their all-event rates are 41.0% and 37.0%, respectively. Reinforcement learning halves the off-road rate from 24.0% to 12.0%, a rate lower than that of either Alpamayo variant, and raises the at-fault AlpaSim score from 0.27 to 0.37. These safety gains come with lower progress, which decreases from 54.0% to 48.0%, and a modest increase in the all-event close encounter rate. The results indicate a shift toward safer but more conservative behavior. Despite matching Alpamayo-1.5 in at-fault close encounter rate, Qwen-Drive-1.0-RL records lower all-event and at-fault AlpaSim scores of 0.16 and 0.37, compared with 0.23 and 0.45. One possible factor is the temporal sampling of the visual input. AlpaSim repeatedly replans over short intervals and therefore emphasizes rapid responses to recent visual changes. Alpamayo-1.5 observes a dense 0.4 s visual history, whereas our input contains four observations sampled at 0.5 s intervals over 1.5 s. This broader but sparser history may limit responsiveness over the short replanning horizon.
 
-An AlpaSim score should not be interpreted in isolation. DriveWAM \[75\] attains an at-fault score of 0.53, but its progress is only 35.0%. We find that it often remains stationary or advances only briefly. This behavior reduces ego-at-fault and off-road events, which can raise the at-fault score because the metric divides the traveled distance by the corresponding event count. However, a nearly stationary ego vehicle remains susceptible to interactions caused by following traffic. DriveWAM thus records an all-event close encounter rate of 56.0% and an all-event score of 0.10. SimWAM \[106\] shows the opposite behavior. We find that its driving policy is considerably more aggressive, frequently accelerating forward while failing to decelerate sufficiently for preceding vehicles or obstacles. This yields relatively high progress of 62.0%, but also leads to an at-fault close encounter rate of 22.0% and an off-road rate of 19.0%, resulting in an at-fault score of only 0.30. In comparison, Qwen-Drive-1.0-RL achieves substantially lower at-fault close encounters and off-road violations of 11.0% and 12.0%, respectively, while maintaining 48.0% progress. These results highlight the importance of jointly considering progress, safety events, and AlpaSim scores when assessing effective closed-loop driving.
+An AlpaSim score should not be interpreted in isolation. DriveWAM [75] attains an at-fault score of 0.53, but its progress is only 35.0%. We find that it often remains stationary or advances only briefly. This behavior reduces ego-at-fault and off-road events, which can raise the at-fault score because the metric divides the traveled distance by the corresponding event count. However, a nearly stationary ego vehicle remains susceptible to interactions caused by following traffic. DriveWAM thus records an all-event close encounter rate of 56.0% and an all-event score of 0.10. SimWAM [106] shows the opposite behavior. We find that its driving policy is considerably more aggressive, frequently accelerating forward while failing to decelerate sufficiently for preceding vehicles or obstacles. This yields relatively high progress of 62.0%, but also leads to an at-fault close encounter rate of 22.0% and an off-road rate of 19.0%, resulting in an at-fault score of only 0.30. In comparison, Qwen-Drive-1.0-RL achieves substantially lower at-fault close encounters and off-road violations of 11.0% and 12.0%, respectively, while maintaining 48.0% progress. These results highlight the importance of jointly considering progress, safety events, and AlpaSim scores when assessing effective closed-loop driving.
 
 ![](images/f0ded47fb4e44f59664c2a1daa5531b8e0a9643a9e9046d4b6af4a1bdfb8d860.webp)
 
@@ -669,9 +663,9 @@ Figure 10: Qualitative effect of reinforcement learning on the same NAVSIM left-
 
 #### Qualitative Results.
 
-Fig. 9 complements the quantitative evaluation with open-loop and closed-loop planning. In Fig. 9(a), Qwen-Drive-1.0-SFT with reasoning grounds its plans in relevant scene evidence. It decelerates for a crossing animal, follows the right-turn-only lane, and adjusts laterally to pass a stopped vehicle. On PAI-AV, the predicted trajectory remains close to the recorded future. Fig. 9(b) shows two AlpaSim rollouts from Qwen-Drive-1.0-RL. In the first rollout, the model follows the lead vehicle through a green light and subsequently stops when the signal turns red. In the second, it follows a slower vehicle, turns right at the intersection, and adjusts its lateral position as another vehicle overtakes. Across both rollouts, the reasoning and trajectory are updated with the evolving traffic state while remaining consistent with the navigation instruction and road geometry.
+Fig. 9 complements the quantitative evaluation with open-loop and closed-loop planning. In Fig. 9(a), Qwen-Drive-1.0-SFT with reasoning grounds its plans in relevant scene evidence. It decelerates for a crossing animal, follows the right-turn-only lane, and adjusts laterally to pass a stopped vehicle. On PAI-AV, the predicted trajectory remains close to the recorded future. Fig. 9(b) shows two AlpaSim rollouts from Qwen-Drive-1.0-RL. In the first rollout, the model follows the lead vehicle through a green light and subsequently stops when the signal turns red. In the second, it follows a slower vehicle, turns right at the intersection, and adjusts its lateral position as another vehicle overtakes. Across both rollouts, the reasoning and trajectory are updated with the evolving traffic state while remaining consistent with the navigation instruction and road geometry.
 
-Fig. 10 further illustrates how reinforcement learning adapts trajectory predictions to the NAVSIM objective. Both variants retain the same high-level left-turn maneuver, while Qwen-Drive-1.0-RL reduces a small lateral deviation from the recorded future. This fine-grained correction better aligns the trajectory with the NAVSIM scoring criteria and is consistent with the PDMS improvement in Tab. 6.
+Fig. 10 further illustrates how reinforcement learning adapts trajectory predictions to the NAVSIM objective. Both variants retain the same high-level left-turn maneuver, while Qwen-Drive-1.0-RL reduces a small lateral deviation from the recorded future. This fine-grained correction better aligns the trajectory with the NAVSIM scoring criteria and is consistent with the PDMS improvement in Tab. 6.
 
 ## 3.4 Ablation Study and Analysis
 
@@ -682,7 +676,7 @@ Fig. 10 further illustrates how reinforcement learning adapts trajectory predic
 | <span class="smallcaps">ii</span> |  |  | 70.07 | 40.97 | 63.18 | 7.91 |
 | <span class="smallcaps">iii</span> |  |  | 69.43 | 41.26 | 62.26 | 7.96 |
 
-Table 8: Ablation of the Stage 2 training mixture. Row <span class="smallcaps">i</span> uses the unadapted Qwen3.5-4B, while rows <span class="smallcaps">ii</span> and <span class="smallcaps">iii</span> progressively introduce vision-language and 3D perception supervision. For each row, we train a Planning Expert for 15 epochs on the same WOD-E2E data and evaluate RFS on the validation split.
+Table 8: Ablation of the Stage 2 training mixture. Row i uses the unadapted Qwen3.5-4B, while rows ii and iii progressively introduce vision-language and 3D perception supervision. For each row, we train a Planning Expert for 15 epochs on the same WOD-E2E data and evaluate RFS on the validation split.
 
 ![](images/295938eec23e54a35ca4028018d4c5296411e2f638ccf3fe689bef1a065f57ee.webp)
 
@@ -690,7 +684,7 @@ Figure 11: Ablation of the reinforcement learning data mixture and reward design
 
 #### Analysis of the Stage 2 Training Mixture.
 
-First, we examine how the Stage 2 training mixture in Sec. 2.2 affects vision-language capability, explicit 3D perception, and subsequent planning. Starting from the unadapted Qwen3.5-4B in row <span class="smallcaps">i</span>, row <span class="smallcaps">ii</span> introduces vision-language training, and row <span class="smallcaps">iii</span> additionally enables 3D perception supervision. For a controlled planning comparison, we train a Planning Expert for each variant on WOD-E2E \[94\] for 15 epochs in Stage 3 and report RFS on the validation split. Tab. 8 shows that vision-language training improves Driving QA Avg. by 6.55 points and produces a substantially larger gain in CoC reasoning, while preserving general vision-language capability. Adding 3D perception supervision keeps all three vision-language aggregates within one point of row <span class="smallcaps">ii</span>. Consistent with Sec. 3.1, the BEV perception head serves as a 3D probe by exposing how readily the shared representations support 3D detection, semantic occupancy, and BEV map predictions. Its perception objectives further provide task-specific 3D supervision to the shared visual pathway during joint adaptation. The complete Stage 2 mixture adds an explicit, inspectable 3D perception capability while largely preserving vision-language performance. It also yields the highest RFS after Stage 3, although the margin over the other variants is small. The planning result supports the compatibility of the Stage 2 mixture with subsequent Planning Expert training, but does not establish explicit 3D supervision as the source of the improvement.
+First, we examine how the Stage 2 training mixture in Sec. 2.2 affects vision-language capability, explicit 3D perception, and subsequent planning. Starting from the unadapted Qwen3.5-4B in row i, row ii introduces vision-language training, and row iii additionally enables 3D perception supervision. For a controlled planning comparison, we train a Planning Expert for each variant on WOD-E2E [94] for 15 epochs in Stage 3 and report RFS on the validation split. Tab. 8 shows that vision-language training improves Driving QA Avg. by 6.55 points and produces a substantially larger gain in CoC reasoning, while preserving general vision-language capability. Adding 3D perception supervision keeps all three vision-language aggregates within one point of row ii. Consistent with Sec. 3.1, the BEV perception head serves as a 3D probe by exposing how readily the shared representations support 3D detection, semantic occupancy, and BEV map predictions. Its perception objectives further provide task-specific 3D supervision to the shared visual pathway during joint adaptation. The complete Stage 2 mixture adds an explicit, inspectable 3D perception capability while largely preserving vision-language performance. It also yields the highest RFS after Stage 3, although the margin over the other variants is small. The planning result supports the compatibility of the Stage 2 mixture with subsequent Planning Expert training, but does not establish explicit 3D supervision as the source of the improvement.
 
 #### Analysis of Reinforcement Rewards.
 
@@ -710,7 +704,7 @@ We further examine how Stage 3 planning performance scales with the amount of tr
 
 #### Qualitative Transfer to Unseen Camera Rigs.
 
-The quantitative comparison in Sec. 3.1 covers only the two sources that supervise perception. We finally examine whether the perception pathway can operate directly on camera configurations never seen in training. To this end, we sample frames from the eight-camera ring rig of WOD-E2E \[94\] and the six-camera rig of PAI-AV \[61\], whose full surround views are absent from all perception training data. After correcting lens distortion to a pinhole model, we run Qwen-Drive-1.0-SFT directly on both rigs without dataset-specific adaptation. As shown in Fig. 13, the projected boxes are visually plausible across views and remain qualitatively consistent with the corresponding BEV layouts. The occupancy and map outputs also exhibit coherent road surfaces, object regions, drivable areas, lane markings, and road edges. These examples show that the perception pathway remains operational and produces qualitatively coherent outputs on unseen camera rigs. Because neither dataset provides unified ground truth, they do not establish reliable 3D accuracy under the new camera settings. Quantitative evaluation and adaptation with high-quality annotations from the target vehicle platform are required to assess and improve such cross-rig transfer.
+The quantitative comparison in Sec. 3.1 covers only the two sources that supervise perception. We finally examine whether the perception pathway can operate directly on camera configurations never seen in training. To this end, we sample frames from the eight-camera ring rig of WOD-E2E [94] and the six-camera rig of PAI-AV [61], whose full surround views are absent from all perception training data. After correcting lens distortion to a pinhole model, we run Qwen-Drive-1.0-SFT directly on both rigs without dataset-specific adaptation. As shown in Fig. 13, the projected boxes are visually plausible across views and remain qualitatively consistent with the corresponding BEV layouts. The occupancy and map outputs also exhibit coherent road surfaces, object regions, drivable areas, lane markings, and road edges. These examples show that the perception pathway remains operational and produces qualitatively coherent outputs on unseen camera rigs. Because neither dataset provides unified ground truth, they do not establish reliable 3D accuracy under the new camera settings. Quantitative evaluation and adaptation with high-quality annotations from the target vehicle platform are required to assess and improve such cross-rig transfer.
 
 # 4 Conclusion
 
@@ -726,11 +720,11 @@ Stronger cross-task transfer is another promising direction. The three tasks cur
 
 # Authors
 
-**Core Contributors:** Xin Zhou<sup>1,2</sup>, Zongchuang Zhao<sup>1,2</sup>, Zhibo Yang<sup>1 $\dagger$</sup>, Mingsheng Li<sup>1</sup>, Humen Zhong<sup>1</sup>, Shuai Bai<sup>1</sup>, Dingkang Liang<sup>2 </sup>, Xiang Bai<sup>2 </sup>, Dayiheng Liu<sup>1 $\dagger$</sup>\
+**Core Contributors:** Xin Zhou<sup>1,2</sup>, Zongchuang Zhao<sup>1,2</sup>, Zhibo Yang<sup>1†</sup>, Mingsheng Li<sup>1</sup>, Humen Zhong<sup>1</sup>, Shuai Bai<sup>1</sup>, Dingkang Liang<sup>2✉</sup>, Xiang Bai<sup>2✉</sup>, Dayiheng Liu<sup>1†</sup>\
 **Contributors** (ordered alphabetically): Du Chu<sup>1</sup>, Ruizhe Chen<sup>1</sup>, Zhaohai Li<sup>1</sup>, Jun Tang<sup>1</sup>, Qiuyue Wang<sup>1</sup>, Mingkun Yang<sup>1</sup>, Jiazhao Zhang<sup>1</sup>\
-**External Advisors:** Dingkang Liang<sup>2 </sup>, Xiang Bai<sup>2 </sup>\
+**External Advisors:** Dingkang Liang<sup>2✉</sup>, Xiang Bai<sup>2✉</sup>\
 <sup>1</sup> Qwen Team\
-<sup>2</sup> Huazhong University of Science and Technology\
+<sup>2</sup> Huazhong University of Science and Technology
 
 **Acknowledgment.** This work is partially supported by the NSFC (62225603).
 
@@ -965,7 +959,6 @@ Stronger cross-task transfer is another promising direction. The three tasks cur
 This appendix specifies the per-source rewards used in Stage 4. A rollout produces the trajectory $\boldsymbol{\tau}^{\mathrm{out}}=\{(\hat{x}_k,\hat{y}_k,\hat{\theta}_k)\}_{k=1}^{50}$ of Eq. 6, covering 5 s at 10 Hz and expressed in metric units. Let $\boldsymbol{\tau}^{\mathrm{gt}}$ denote the recorded future trajectory. The displacement error over the first $n$ waypoints is:
 
 $$
-\begin{equation}
 \mathrm{ADE}_{n}\!\left(\boldsymbol{\tau}^{\mathrm{out}},\boldsymbol{\tau}^{\mathrm{gt}}\right)
 =
 \frac{1}{n}
@@ -975,15 +968,12 @@ $$
 -
 (x^{\mathrm{gt}}_k,y^{\mathrm{gt}}_k)
 \right\|_2,
-\end{equation}
 $$
 
 which uses the positional channels only, excludes heading, and is measured in meters. Abbreviating it as $\mathrm{ADE}_{n}$, we write the shifted and scaled displacement term as:
 
 $$
-\begin{equation}
 \Delta(n;\delta,\kappa) = \frac{\delta - \mathrm{ADE}_{n}}{\kappa},
-\end{equation}
 $$
 
 where $\delta$ centers the term and $\kappa$ sets its scale, both in meters. Every reward below is affine in the displacement errors. For a displacement term $w\Delta(n;\delta,\kappa)$, $w$ denotes its weight. Because the group-relative advantage of Sec. 2.2 standardizes rewards within a group, an additive constant and a common positive factor leave the policy gradient unchanged. The offsets $\delta$ therefore affect only the logged reward magnitude, while the ratios $w/\kappa$ determine the relative influence of the terms.
@@ -993,13 +983,11 @@ where $\delta$ centers the term and $\kappa$ sets its scale, both in meters. Eve
 The reward combines PDMS with the full-horizon displacement term:
 
 $$
-\begin{equation}
 R_{\mathrm{NAVSIM}}
 =
 w_{\mathrm{pdms}}\,\mathrm{PDMS}
 +
 w_{\mathrm{ade}}\,\Delta(50;\delta,\kappa),
-\end{equation}
 $$
 
 with $w_{\mathrm{pdms}}=1$, $w_{\mathrm{ade}}=2$, $\delta=2$, and $\kappa=10$. The NAVSIM PDM scorer evaluates the PDMS term against the scene metric cache. Each rollout is subsampled to the 8 poses at 2 Hz over the 4 s scoring horizon that the scorer expects, and the simulation interval is 0.1 s. Within this reward, the sub-score weights of ego progress, time-to-collision, and comfort are 6, 4, and 2, whereas the evaluation reported in Sec. 3.3 follows the official protocol.
@@ -1009,13 +997,11 @@ with $w_{\mathrm{pdms}}=1$, $w_{\mathrm{ade}}=2$, $\delta=2$, and $\kappa=10$. T
 The reward combines the Rater Feedback Score with the same displacement term:
 
 $$
-\begin{equation}
 R_{\mathrm{WOD}}
 =
 w_{\mathrm{rfs}}\,\mathrm{RFS}
 +
 w_{\mathrm{ade}}\,\Delta(50;\delta,\kappa),
-\end{equation}
 $$
 
 with $w_{\mathrm{rfs}}=1$, $w_{\mathrm{ade}}=2$, $\delta=2$, and $\kappa=1$. The RFS term is computed using the official rater-feedback utility against the scene’s human preference trajectories and their rater scores. The rollout is linearly resampled to 20 positions at 4 Hz over 5 s to match the format the utility expects. Since RFS spans $[0,10]$ compared with $[0,1]$ for PDMS, we adopt a smaller $\kappa$ to keep the displacement term comparable in scale to the corresponding task reward.
@@ -1025,14 +1011,12 @@ with $w_{\mathrm{rfs}}=1$, $w_{\mathrm{ade}}=2$, $\delta=2$, and $\kappa=1$. The
 PAI-AV defines no task-level score beyond displacement error, so its reward consists of displacement terms alone. Since near-term accuracy governs the immediate control decision, we combine the full horizon with shorter horizons under separate weights:
 
 $$
-\begin{equation}
 R_{\mathrm{PAI}}
 =
 w_{0}\,\Delta(50;\delta,\kappa_{0})
 +
 \sum_{h \in \{1,2,3,4\}}
 w_{h}\,\Delta(10h;\delta,\kappa_{h}),
-\end{equation}
 $$
 
 with $\delta=2$, $w_{0}=1$, $\kappa_{0}=1$, weights $(w_1,w_2,w_3,w_4)=(5,4,3,2)$, and scales $(\kappa_1,\kappa_2,\kappa_3,\kappa_4)=(2,4,6,8)$. The horizon $h$ corresponds to the first $10h$ waypoints. The resulting coefficients $w_h/\kappa_h$ are $2.5$, $1$, $0.5$, and $0.25$ for the 1 s to 4 s horizons against $1$ for the full 5 s horizon, so an error in the first second carries the largest weight.
@@ -1043,9 +1027,7 @@ Each source includes a displacement term. NAVSIM and WOD-E2E additionally use th
 
 # B Additional Visualizations
 
-Beyond the comparisons in Fig. 8, this section illustrates a broader range of capabilities supported by Qwen-Drive-1.0-SFT, including camera-based 3D grounding, traffic-signal detection, roadwork detection, road element recognition, and reasoning-based motion planning. The sequence progresses from structured visual prediction to traffic-rule interpretation and planning. We include prompts and raw model responses throughout. Where annotations are available, predictions from Qwen-Drive-1.0-SFT and ground truth are overlaid on the input image in orange and blue, respectively.
-
-‘=̈
+Beyond the comparisons in Fig. 8, this section illustrates a broader range of capabilities supported by Qwen-Drive-1.0-SFT, including camera-based 3D grounding, traffic-signal detection, roadwork detection, road element recognition, and reasoning-based motion planning. The sequence progresses from structured visual prediction to traffic-rule interpretation and planning. We include prompts and raw model responses throughout. Where annotations are available, predictions from Qwen-Drive-1.0-SFT and ground truth are overlaid on the input image in orange and blue, respectively.
 
 ## B.1 Camera-Based 3D Grounding
 
@@ -1081,7 +1063,7 @@ At signalized intersections, detection must distinguish not only individual sign
 >
 > – `is_related`: whether the signal is relevant to the current intersection decision, one of `"related"` (controls traffic through the current intersection) and `"unrelated"` (a signal for a distant unrelated intersection, opposing traffic, or a side road).
 >
-> Output exactly one JSON array of dictionaries with no extra explanatory text, wrapped in `‘‘‘json ... ‘‘‘`. If there are no traffic-signal-related objects, output an empty array. Output each object only once, and keep bounding-box coordinates as integers.
+> Output exactly one JSON array of dictionaries with no extra explanatory text, wrapped in ```` ```json ... ``` ````. If there are no traffic-signal-related objects, output an empty array. Output each object only once, and keep bounding-box coordinates as integers.
 
 ![image](images/7f43787a553a4d563e6d0c1f7740ac00d4e9538a039bef1b964c38721e9aa748.webp)
 
@@ -1132,7 +1114,7 @@ Beyond object localization, Qwen-Drive-1.0-SFT further interprets the traffic-ru
 
 **Prompt.**
 
-> The visual data is from China. What is the meaning of the Single Dashed Yellow Line within the red box in the image? Please select one phrase from the list below as the answer \[’Vehicles must slow down and yield to main road vehicles or pedestrians’, ’Straight and right-turn’, ’Non-motorized vehicle lane’, ’Located on both sides of the road, indicating a dedicated lane’, ’Right-turn vehicle’, ’Road leading to North of West Outer Ring’\]. Reason carefully and step-by-step to ensure logical accuracy and robustness, including any relevant error checks. Finally, provide the final answer within `\boxed{}`.
+> The visual data is from China. What is the meaning of the Single Dashed Yellow Line within the red box in the image? Please select one phrase from the list below as the answer [’Vehicles must slow down and yield to main road vehicles or pedestrians’, ’Straight and right-turn’, ’Non-motorized vehicle lane’, ’Located on both sides of the road, indicating a dedicated lane’, ’Right-turn vehicle’, ’Road leading to North of West Outer Ring’]. Reason carefully and step-by-step to ensure logical accuracy and robustness, including any relevant error checks. Finally, provide the final answer within `\boxed{}`.
 
 ![image](images/186c27915c9a0317e486ee0a1768f058edf8483b51495b45790ac22d051dd772.webp)
 
@@ -1169,7 +1151,7 @@ Finally, we turn from scene interpretation to future-motion prediction. Qwen-Dri
 > -t-0.5s: (-5.1587, 0.0116, 0.0023)\
 > -t-0s: (0.0000, 0.0000, 0.0000)
 >
-> 2\. Active navigation command: \[GO STRAIGHT\]
+> 2\. Active navigation command: [GO STRAIGHT]
 >
 > First give a one-sentence brief reasoning of the ego’s future driving decision, then predict the corresponding possible trajectory (2 Hz, 4 s, 8 points, each point (x, y, heading) with 2-decimal precision). Report in JSON format like this: `[{"reasoning": "<one concise sentence>"}, {"trajectory": "[PT, (x, y, heading), ...]"}]`.
 
@@ -1182,7 +1164,7 @@ Finally, we turn from scene interpretation to future-motion prediction. Qwen-Dri
 
 # C Detailed Driving VQA Cases
 
-This appendix reports the complete prompts, ground-truth answers, and model responses for the four cases summarized in Fig. 8. Every model receives the same images in the same order. Two edits are applied to the raw outputs: markdown emphasis is typeset as text, and long chains of thought are abridged at positions marked with \[…\], where the omitted spans restate the surrounding reasoning without adding evidence.
+This appendix reports the complete prompts, ground-truth answers, and model responses for the four cases summarized in Fig. 8. Every model receives the same images in the same order. Two edits are applied to the raw outputs: markdown emphasis is typeset as text, and long chains of thought are abridged at positions marked with […], where the omitted spans restate the surrounding reasoning without adding evidence.
 
 ## C.1 (a) Temporal Understanding and Agent-State Estimation (LingoQA)
 
@@ -1196,11 +1178,11 @@ This appendix reports the complete prompts, ground-truth answers, and model resp
 
 **Responses.**
 
- **Qwen-Drive-1.0-SFT**
+**Qwen-Drive-1.0-SFT**
 
 > There are no vehicles parked on either side of the road.
 
- **Qwen3.5-4B**
+**Qwen3.5-4B**
 
 > In the provided video frames, I can see the following parked vehicles:
 >
@@ -1209,10 +1191,10 @@ This appendix reports the complete prompts, ground-truth answers, and model resp
 >
 > Therefore, there are **2 parked vehicles** visible in the video sequence.
 
- **MiMo-Embodied-7B**
+**MiMo-Embodied-7B**
 
 > `<think>`\
-> So, let’s look at the frames. In frame 5, there are parked vehicles on the right side. Let’s count: there’s a white van, a car, and maybe others? Wait, no, let’s check. \[… the trace repeats this self-correction for roughly four thousand characters …\] Wait, the correct answer is three.\
+> So, let's look at the frames. In frame 5, there are parked vehicles on the right side. Let's count: there’s a white van, a car, and maybe others? Wait, no, let’s check. [… the trace repeats this self-correction for roughly four thousand characters …] Wait, the correct answer is three.\
 > `</think>`
 >
 > To determine the number of parked vehicles, we analyze the frames. In the final frame (frame 5), we observe parked vehicles on the right-hand side of the road. Counting these, we can identify three parked vehicles: a white van, a car, and another vehicle.
@@ -1235,15 +1217,15 @@ This appendix reports the complete prompts, ground-truth answers, and model resp
 
 **Responses.**
 
- **Qwen-Drive-1.0-SFT**
+**Qwen-Drive-1.0-SFT**
 
 > Stop for the stop sign at the intersection.
 
- **Cosmos-Reason2-32B**
+**Cosmos-Reason2-32B**
 
 > The ego vehicle will continue straight, maintaining its lane position while navigating around the construction barriers on the right side of the road.
 
- **Alpamayo-1.5-10B**
+**Alpamayo-1.5-10B**
 
 > The ego vehicle is going straight at a steady speed
 
@@ -1265,20 +1247,20 @@ This appendix reports the complete prompts, ground-truth answers, and model resp
 
 > To determine the distance between the two cars, we need to analyze their positions in the provided views.
 >
-> 1\. **Identify the beige sedan car in the front view:**\
-> – In the `<FRONT VIEW>`, there is a beige sedan parked on the right side of the street. It is positioned behind a white SUV and in front of a silver sedan (which is partially visible). The beige sedan is clearly visible with its rear facing the camera.
+> 1. **Identify the beige sedan car in the front view:**
+>    - In the `<FRONT VIEW>`, there is a beige sedan parked on the right side of the street. It is positioned behind a white SUV and in front of a silver sedan (which is partially visible). The beige sedan is clearly visible with its rear facing the camera.
 >
-> 2\. **Identify the dark colored sedan car in the back right view:**\
-> – In the `<BACK RIGHT VIEW>`, there is a dark gray or black Mercedes-Benz sedan parked on the left side of the street (from the perspective of the back right view). This car is parked on the curb next to some bushes and trees.
+> 2. **Identify the dark colored sedan car in the back right view:**
+>    - In the `<BACK RIGHT VIEW>`, there is a dark gray or black Mercedes-Benz sedan parked on the left side of the street (from the perspective of the back right view). This car is parked on the curb next to some bushes and trees.
 >
-> 3\. **Estimate the distance:**\
-> – The two cars are on opposite sides of the street. The street appears to be a typical urban road with a width of about 6-8 meters (including the parking lanes).\
-> – The beige sedan is parked on the right side, and the dark sedan is parked on the left side.\
-> – Additionally, there is a significant distance along the street between the two cars. In the `<FRONT VIEW>`, the beige sedan is relatively close to the camera. In the `<BACK RIGHT VIEW>`, the dark sedan is further down the street, past several parked cars and trees.\
-> – Based on the visual spacing and the typical dimensions of such streets, the distance between the two cars can be estimated. The width of the street alone adds about 6-8 meters. The longitudinal distance along the street appears to be at least 10-15 meters based on the perspective and the number of parked cars between them.
+> 3. **Estimate the distance:**
+>    - The two cars are on opposite sides of the street. The street appears to be a typical urban road with a width of about 6-8 meters (including the parking lanes).
+>    - The beige sedan is parked on the right side, and the dark sedan is parked on the left side.
+>    - Additionally, there is a significant distance along the street between the two cars. In the `<FRONT VIEW>`, the beige sedan is relatively close to the camera. In the `<BACK RIGHT VIEW>`, the dark sedan is further down the street, past several parked cars and trees.
+>    - Based on the visual spacing and the typical dimensions of such streets, the distance between the two cars can be estimated. The width of the street alone adds about 6-8 meters. The longitudinal distance along the street appears to be at least 10-15 meters based on the perspective and the number of parked cars between them.
 >
-> 4\. **Calculate the total distance:**\
-> – Combining the transverse distance (width of the street) and the longitudinal distance (distance along the street), the total distance is approximately 20-25 meters.
+> 4. **Calculate the total distance:**
+>    - Combining the transverse distance (width of the street) and the longitudinal distance (distance along the street), the total distance is approximately 20-25 meters.
 >
 > Given the estimation, the distance is around 20-25 meters.
 >
@@ -1288,7 +1270,7 @@ This appendix reports the complete prompts, ground-truth answers, and model resp
 
 > Okay, let’s try to figure out the distance between the dark-colored sedan in the back right view and the beige sedan in the front view.
 >
-> \[…\] Since both are on the same street but in different parts (front and back), they might be along the same road but separated by some distance. However, the problem doesn’t provide explicit measurements. \[…\]
+> […] Since both are on the same street but in different parts (front and back), they might be along the same road but separated by some distance. However, the problem doesn’t provide explicit measurements. […]
 >
 > But I’m not sure. Maybe the answer is 10 meters. Alternatively, maybe the answer is that they are parked in different parts of the street, so the distance is more than 10 meters.
 >
@@ -1305,7 +1287,7 @@ This appendix reports the complete prompts, ground-truth answers, and model resp
 
 ## C.4 (d) Traffic-Road Recognition (VLADBench)
 
-> The following 5 frames are from China in chronological order. The visual data is from China. In the given autonomous driving image sequence, at the moment of the final image, what is the ego lane? Please choose the most appropriate answer from the following options: \[’straight lane’, ’left turn lane’, ’right turn lane’, ’straight and left turn lane’, ’straight and right turn lane’, ’U-turn lane’, ’left U-turn lane’\]. Reason carefully and step-by-step to ensure logical accuracy and robustness, including any relevant error checks. Finally, provide the final answer within `\boxed{}`.
+> The following 5 frames are from China in chronological order. The visual data is from China. In the given autonomous driving image sequence, at the moment of the final image, what is the ego lane? Please choose the most appropriate answer from the following options: [’straight lane’, ’left turn lane’, ’right turn lane’, ’straight and left turn lane’, ’straight and right turn lane’, ’U-turn lane’, ’left U-turn lane’]. Reason carefully and step-by-step to ensure logical accuracy and robustness, including any relevant error checks. Finally, provide the final answer within `\boxed{}`.
 
 #### Ground truth.
 
@@ -1317,19 +1299,19 @@ This appendix reports the complete prompts, ground-truth answers, and model resp
 
 > To determine the ego lane at the moment of the final image (Frame 5), we need to analyze the road markings visible in the sequence, particularly in the earlier frames where they are clearer.
 >
-> 1\. **Observe Road Markings**: In Frame 1 and Frame 2, the road surface has clear directional arrows painted on it.\
-> – The lane the ego vehicle is currently in has a large arrow indicating a **left turn**.\
-> – The lane to the right of the ego vehicle (where the black SUV and bus are) has an arrow indicating a **right turn**.
+> 1. **Observe Road Markings**: In Frame 1 and Frame 2, the road surface has clear directional arrows painted on it.
+>    - The lane the ego vehicle is currently in has a large arrow indicating a **left turn**.
+>    - The lane to the right of the ego vehicle (where the black SUV and bus are) has an arrow indicating a **right turn**.
 >
-> 2\. **Track Vehicle Position**: Throughout the sequence from Frame 1 to Frame 5, the ego vehicle remains in the same lane — the one with the left-turn arrow. It does not change lanes.
+> 2. **Track Vehicle Position**: Throughout the sequence from Frame 1 to Frame 5, the ego vehicle remains in the same lane — the one with the left-turn arrow. It does not change lanes.
 >
-> 3\. **Traffic Light Context**: The traffic light ahead is red, so all vehicles are stopped or slowing down. This confirms that the ego vehicle is waiting at an intersection in a designated turning lane.
+> 3. **Traffic Light Context**: The traffic light ahead is red, so all vehicles are stopped or slowing down. This confirms that the ego vehicle is waiting at an intersection in a designated turning lane.
 >
-> 4\. **Eliminate Other Options**:\
-> – “Straight lane” — incorrect, because the arrow is for turning.\
-> – “Right turn lane” — that’s the adjacent lane.\
-> – “Straight and left/right turn lane” — no such combined marking is visible; each lane has a single directional arrow.\
-> – “U-turn lane” — not indicated by the arrow shape (it’s a standard left-turn arrow, not a U-turn symbol).
+> 4. **Eliminate Other Options**:
+>    - “Straight lane” — incorrect, because the arrow is for turning.
+>    - “Right turn lane” — that’s the adjacent lane.
+>    - “Straight and left/right turn lane” — no such combined marking is visible; each lane has a single directional arrow.
+>    - “U-turn lane” — not indicated by the arrow shape (it’s a standard left-turn arrow, not a U-turn symbol).
 >
 > Therefore, based on the persistent left-turn arrow in the ego vehicle’s lane throughout the sequence, especially clear in Frame 1 and 2, the ego lane is the **left turn lane**.
 >

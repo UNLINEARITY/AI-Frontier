@@ -4,9 +4,10 @@
 
 **0 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
-No documents of this type have been added yet. Contributions with official source links are welcome.
-
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-17 | Hy Image3.5 (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://hy.tencent.com/research/hy-image35) |
+| 2026-12-09 | Hy3D PolyGen 3.0 (3D topology model) (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://cloud.tencent.com/act/pro/hy3d) |
+| 2026-11-27 | Hy3D 3.6 (Pro / flash) (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://cloud.tencent.com/act/pro/hy3d-3.6) |
 
 Archive versions, checksums, retrieval times, and revision dates: [catalog.csv](../../../catalog.csv).

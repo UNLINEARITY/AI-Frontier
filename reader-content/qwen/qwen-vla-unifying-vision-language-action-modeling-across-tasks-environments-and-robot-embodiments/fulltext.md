@@ -22,9 +22,9 @@ Figure 1: Overview of Qwen-VLA, a unified embodied model trained on mixed manipu
 
 # 1 Introduction
 
-Embodied intelligence \[98, 62\] aims to build agents that can perceive the physical world, understand natural-language instructions, reason over spatial and temporal context, and execute actions to accomplish goals. Recent progress in vision-language models (VLMs) \[2, 68, 80, 8, 69\] has substantially improved open-world visual understanding and language grounding, while diffusion- or flow-based policies \[10, 11, 36\] have shown strong potential for modeling continuous, high-dimensional robot actions. However, most existing embodied systems \[61, 54, 88\] remain specialized to a narrow task family, robot embodiment, or evaluation setting. Manipulation models \[36\] are often trained for tabletop or dexterous control, and navigation models \[92, 93, 16\] are designed around waypoint or action prediction in indoor environments. This fragmentation limits transfer across tasks, environments, and embodiments, and makes it difficult to scale embodied learning in the same way as general-purpose vision-language pretraining.
+Embodied intelligence [98, 62] aims to build agents that can perceive the physical world, understand natural-language instructions, reason over spatial and temporal context, and execute actions to accomplish goals. Recent progress in vision-language models (VLMs) [2, 68, 80, 8, 69] has substantially improved open-world visual understanding and language grounding, while diffusion- or flow-based policies [10, 11, 36] have shown strong potential for modeling continuous, high-dimensional robot actions. However, most existing embodied systems [61, 54, 88] remain specialized to a narrow task family, robot embodiment, or evaluation setting. Manipulation models [36] are often trained for tabletop or dexterous control, and navigation models [92, 93, 16] are designed around waypoint or action prediction in indoor environments. This fragmentation limits transfer across tasks, environments, and embodiments, and makes it difficult to scale embodied learning in the same way as general-purpose vision-language pretraining.
 
-A central challenge is that embodied decision-making problems appear heterogeneous on the surface. Robot manipulation may require predicting end-effector poses \[10, 95, 94\], joint positions \[29, 61\], gripper states, or dexterous-hand configurations \[54\]; navigation may require predicting waypoints or discrete movement decisions \[60, 82, 84\]; egocentric human demonstrations may provide wrist and hand trajectories rather than robot control signals. These tasks also differ in observation format, control frequency, prediction horizon, action dimensionality, and evaluation protocol. Nevertheless, they share a common computational structure: an embodied agent must condition on visual observations, language instructions, and embodiment-specific constraints, then predict future actions or trajectories that are physically and semantically aligned with the task. This observation motivates a unified formulation for embodied modeling. We leverage this insight to design a joint pretraining framework that absorbs manipulation, navigation, egocentric human demonstrations, and vision-language reasoning into a single vision-language-action model. The resulting model generalizes across embodiments and task settings.
+A central challenge is that embodied decision-making problems appear heterogeneous on the surface. Robot manipulation may require predicting end-effector poses [10, 95, 94], joint positions [29, 61], gripper states, or dexterous-hand configurations [54]; navigation may require predicting waypoints or discrete movement decisions [60, 82, 84]; egocentric human demonstrations may provide wrist and hand trajectories rather than robot control signals. These tasks also differ in observation format, control frequency, prediction horizon, action dimensionality, and evaluation protocol. Nevertheless, they share a common computational structure: an embodied agent must condition on visual observations, language instructions, and embodiment-specific constraints, then predict future actions or trajectories that are physically and semantically aligned with the task. This observation motivates a unified formulation for embodied modeling. We leverage this insight to design a joint pretraining framework that absorbs manipulation, navigation, egocentric human demonstrations, and vision-language reasoning into a single vision-language-action model. The resulting model generalizes across embodiments and task settings.
 
 In this work, we present **Qwen-VLA**, a unified vision-language-action model for heterogeneous embodied decision-making. Qwen-VLA is built upon Qwen3.5-4B, a natively multimodal backbone from Qwen families that has demonstrated state-of-the-art performance across a wide range of vision-language benchmarks. The backbone brings strong fine-grained visual perception, robust referential grounding, multilingual instruction following, and structured reasoning capabilities, which are critical for embodied tasks that require interpreting spatial relations, identifying referred objects, and following complex multi-step instructions. On top of the backbone, we attach a DiT-based flow-matching action decoder that specializes in fine-grained continuous action generation. Instead of designing separate output heads or task-specific architectures for different embodiments, Qwen-VLA represents manipulation actions, navigation waypoints, and human egocentric motions in a shared action-and-trajectory prediction space. This design allows a single model to absorb supervision from diverse embodied datasets while preserving a unified inference interface.
 
@@ -52,9 +52,13 @@ Our contributions are summarized as follows:
 
 We study a broad family of embodied decision-making tasks, including robot manipulation, vision-and-language navigation, trajectory prediction, and human egocentric action modeling. We propose to address these tasks within a unified embodied model, motivated by their shared computational structure: despite differences in output format and evaluation protocol, all tasks require an agent to ground language in visual observations, reason over spatial and temporal context, and predict future actions or trajectories.
 
-We formulate all tasks in a unified conditional prediction framework. At time step $t$, the model receives a visual context $o_{t}$, a language instruction $x$, an embodiment description $e$, and an optional task identifier $z$. Here, $o_{t}$ may consist of one or multiple image frames, video observations, or history windows; $x$ specifies the task instruction; $e$ is a textual prompt describing the current robot platform and control convention; and $z$ identifies the task family when needed. The model is trained to predict a target sequence $y_{t:t+H-1}$ over a prediction horizon $H$: $$p_\theta(y_{t:t+H-1} \mid o_{t}, x, e, z).$$
+We formulate all tasks in a unified conditional prediction framework. At time step $t$, the model receives a visual context $o_{t}$, a language instruction $x$, an embodiment description $e$, and an optional task identifier $z$. Here, $o_{t}$ may consist of one or multiple image frames, video observations, or history windows; $x$ specifies the task instruction; $e$ is a textual prompt describing the current robot platform and control convention; and $z$ identifies the task family when needed. The model is trained to predict a target sequence $y_{t:t+H-1}$ over a prediction horizon $H$:
 
-The target sequence $y_{t:t+H-1}$ is task-dependent but represented in a unified action-and-trajectory space. For manipulation tasks, it corresponds to future robot actions like end-effector positions; for navigation tasks, it represents navigation decisions or waypoints; for trajectory-centric tasks such as autonomous driving or motion forecasting, it denotes the precise future spatial trajectory of the agent or surrounding entities in continuous coordinate space; and for egocentric embodied data, it captures human body or hand motion trajectories represented in structured pose spaces such as MANO \[1\] or skeletal joint sequences. This unified formulation enables joint optimization across heterogeneous embodied datasets within a single model, facilitating transferable visual grounding, spatial reasoning, and action generation across task families. The formulation is also extensible along both the input and output axes: on the input side, augmenting the conditioning context $o_{t}$ with episodic memory or persistent state would enable long-horizon planning and failure recovery; on the output side, co-predicting future visual states alongside actions would unify action generation with world modeling, allowing the agent to anticipate the consequences of its actions.
+$$
+p_\theta(y_{t:t+H-1} \mid o_{t}, x, e, z).
+$$
+
+The target sequence $y_{t:t+H-1}$ is task-dependent but represented in a unified action-and-trajectory space. For manipulation tasks, it corresponds to future robot actions like end-effector positions; for navigation tasks, it represents navigation decisions or waypoints; for trajectory-centric tasks such as autonomous driving or motion forecasting, it denotes the precise future spatial trajectory of the agent or surrounding entities in continuous coordinate space; and for egocentric embodied data, it captures human body or hand motion trajectories represented in structured pose spaces such as MANO [1] or skeletal joint sequences. This unified formulation enables joint optimization across heterogeneous embodied datasets within a single model, facilitating transferable visual grounding, spatial reasoning, and action generation across task families. The formulation is also extensible along both the input and output axes: on the input side, augmenting the conditioning context $o_{t}$ with episodic memory or persistent state would enable long-horizon planning and failure recovery; on the output side, co-predicting future visual states alongside actions would unify action generation with world modeling, allowing the agent to anticipate the consequences of its actions.
 
 ## 2.2 Model Architecture
 
@@ -62,11 +66,11 @@ Our model comprises a vision-language backbone for high-level understanding and 
 
 #### Vision-language backbone.
 
-We adopt Qwen3.5 \[69\] as the backbone. Qwen3.5 is a natively multimodal model trained with early vision-language fusion: visual tokens produced by a ViT with spatial merging are interleaved directly into the text token stream, enabling unified processing of images, videos, and language within a single transformer. Its hybrid attention design combines gated linear attention in the majority of layers with grouped-query softmax attention at regular intervals, allowing efficient encoding of long multimodal sequences while retaining full-precision global reasoning where needed.
+We adopt Qwen3.5 [69] as the backbone. Qwen3.5 is a natively multimodal model trained with early vision-language fusion: visual tokens produced by a ViT with spatial merging are interleaved directly into the text token stream, enabling unified processing of images, videos, and language within a single transformer. Its hybrid attention design combines gated linear attention in the majority of layers with grouped-query softmax attention at regular intervals, allowing efficient encoding of long multimodal sequences while retaining full-precision global reasoning where needed.
 
 #### Action expert.
 
-We attach a single-stream DiT-style \[26\] flow matching policy as an action expert for predicting precise actions across both robot and human embodied data \[38, 17, 6, 10\]. The action expert concatenates VLM hidden states with a noisy action chunk into one sequence and processes them through joint self-attention with AdaLN timestep conditioning \[63\] and multi-section RoPE aligned with the backbone. This decoupled design lets the action expert specialize in fine-grained action generation and naturally handle the multimodality and high-frequency dynamics of embodied action distributions, while preserving the backbone’s pretrained capabilities. The expert is trained with a flow-matching objective \[51\] and produces action sequences via a few Euler integration steps at inference, enabling low-latency real-time control. In total, our action expert contains approximately 1.15B parameters: 16 DiT blocks account for the bulk (70.8M each, 1.13B combined), with the remaining parameters distributed among action projection MLPs that map between the raw action dimension and the DiT latent space (4.9M), a linear layer that transforms VLM hidden states to the DiT channel dimension (3.9M), timestep embedding (2.8M), and output AdaLN modulation (4.7M).
+We attach a single-stream DiT-style [26] flow matching policy as an action expert for predicting precise actions across both robot and human embodied data [38, 17, 6, 10]. The action expert concatenates VLM hidden states with a noisy action chunk into one sequence and processes them through joint self-attention with AdaLN timestep conditioning [63] and multi-section RoPE aligned with the backbone. This decoupled design lets the action expert specialize in fine-grained action generation and naturally handle the multimodality and high-frequency dynamics of embodied action distributions, while preserving the backbone’s pretrained capabilities. The expert is trained with a flow-matching objective [51] and produces action sequences via a few Euler integration steps at inference, enabling low-latency real-time control. In total, our action expert contains approximately 1.15B parameters: 16 DiT blocks account for the bulk (70.8M each, 1.13B combined), with the remaining parameters distributed among action projection MLPs that map between the raw action dimension and the DiT latent space (4.9M), a linear layer that transforms VLM hidden states to the DiT channel dimension (3.9M), timestep embedding (2.8M), and output AdaLN modulation (4.7M).
 
 ## 2.3 Embodiment-aware Prompt Conditioning
 
@@ -98,30 +102,46 @@ We train the entire model end-to-end with a weighted sum of two objectives that 
 
 #### Flow-matching action loss.
 
-For all samples with continuous control targets (manipulation, VLN trajectory waypoints, and human egocentric data after action alignment), we supervise the action expert with a conditional flow-matching objective \[51\]. Given a clean target $\mathbf{Y}_0 \in \mathbb{R}^{H \times K}$ and noise $\mathbf{Y}_1 \sim \mathcal{N}(0, \mathbf{I})$, we form the linear interpolant $\mathbf{Y}_\tau = (1-\tau)\mathbf{Y}_0 + \tau \mathbf{Y}_1$ with $\tau \in [0,1]$, and train the expert $v_\theta$ to predict the conditional velocity field.
+For all samples with continuous control targets (manipulation, VLN trajectory waypoints, and human egocentric data after action alignment), we supervise the action expert with a conditional flow-matching objective [51]. Given a clean target $\mathbf{Y}_0 \in \mathbb{R}^{H \times K}$ and noise $\mathbf{Y}_1 \sim \mathcal{N}(0, \mathbf{I})$, we form the linear interpolant $\mathbf{Y}_\tau = (1-\tau)\mathbf{Y}_0 + \tau \mathbf{Y}_1$ with $\tau \in [0,1]$, and train the expert $v_\theta$ to predict the conditional velocity field.
 
-To avoid the gradient being dominated by padding, we apply a *per-channel, per-step* loss with two levels of averaging. For a sample whose control mode activates $c$ channels and $H_{\text{task}}$ time steps, let $\mathbf{M} \in \{0,1\}^{H \times K}$ be the validity mask defined in Sec. 2.4. We first compute the mean squared error for each active channel $k < c$: $$\begin{equation}
+To avoid the gradient being dominated by padding, we apply a *per-channel, per-step* loss with two levels of averaging. For a sample whose control mode activates $c$ channels and $H_{\text{task}}$ time steps, let $\mathbf{M} \in \{0,1\}^{H \times K}$ be the validity mask defined in Sec. 2.4. We first compute the mean squared error for each active channel $k < c$:
+
+$$
 \ell_k = \frac{
     \displaystyle\sum_{h=1}^{H} M_{h,k}
     \left\| \bigl(v_\theta(\mathbf{Y}_\tau, \tau \mid o_{1:t}, x, e, z) - (\mathbf{Y}_1 - \mathbf{Y}_0)\bigr)_{h,k} \right\|_2^2
 }{
     \displaystyle\sum_{h=1}^{H} M_{h,k}
 },
-\end{equation}$$ and then average uniformly over the $c$ active channels: $$\begin{equation}
+$$
+
+and then average uniformly over the $c$ active channels:
+
+$$
 \mathcal{L}_{\text{act}} = \mathbb{E}_{\tau,\mathbf{Y}_0,\mathbf{Y}_1} \left[ \frac{1}{c} \sum_{k=0}^{c-1} \ell_k \right].
-\end{equation}$$ This two-level averaging ensures that each control dimension contributes equally to the gradient regardless of how many channels a given embodiment uses, and that padded positions are fully excluded. At inference, action chunks are produced by a few Euler integration steps from $\tau=1$ to $\tau=0$.
+$$
+
+This two-level averaging ensures that each control dimension contributes equally to the gradient regardless of how many channels a given embodiment uses, and that padded positions are fully excluded. At inference, action chunks are produced by a few Euler integration steps from $\tau=1$ to $\tau=0$.
 
 #### Vision-language loss.
 
-To preserve and strengthen the multimodal capabilities of the backbone, we keep a standard next-token prediction loss on auxiliary vision-language data, fine-grained embodied action captions, autonomous driving VQA, and general VL pretraining corpora: $$\begin{equation}
+To preserve and strengthen the multimodal capabilities of the backbone, we keep a standard next-token prediction loss on auxiliary vision-language data, fine-grained embodied action captions, autonomous driving VQA, and general VL pretraining corpora:
+
+$$
 \mathcal{L}_{\text{vl}} = - \sum_{i} \log p_\theta(w_i \mid w_{<i}, o_{1:t}),
-\end{equation}$$ where $w_i$ are text tokens. This objective stabilizes language grounding under heavy embodied co-training and prevents catastrophic forgetting of perception and reasoning skills.
+$$
+
+where $w_i$ are text tokens. This objective stabilizes language grounding under heavy embodied co-training and prevents catastrophic forgetting of perception and reasoning skills.
 
 #### Joint objective.
 
-The overall training loss is a weighted combination $$\begin{equation}
+The overall training loss is a weighted combination
+
+$$
 \mathcal{L} = \lambda_{\text{act}} \mathcal{L}_{\text{act}} + \lambda_{\text{vl}} \mathcal{L}_{\text{vl}},
-\end{equation}$$ where the weights $\lambda_{\text{act}}, \lambda_{\text{vl}}$ are tuned to balance the gradient magnitudes of the two objectives. Within each mini-batch we mix samples from all task families according to a fixed sampling ratio, so that every optimization step jointly updates the backbone and the action expert with manipulation, VLN trajectory, and vision-language signals.
+$$
+
+where the weights $\lambda_{\text{act}}, \lambda_{\text{vl}}$ are tuned to balance the gradient magnitudes of the two objectives. Within each mini-batch we mix samples from all task families according to a fixed sampling ratio, so that every optimization step jointly updates the backbone and the action expert with manipulation, VLN trajectory, and vision-language signals.
 
 # 3 Large-Scale Joint Pretraining
 
@@ -179,9 +199,9 @@ Real and simulated robot manipulation trajectories form the core of our pretrain
 
 #### Public datasets.
 
-To improve data scale, diversity, and cross-embodiment generalization, we train on a broad mixture of publicly available real-robot datasets, including RobotSet \[5\], Galaxea \[30\], AgiBot World \[7\], RoboCOIN \[70\], RoboMIND V1/V2 \[72, 73\], RDT-1B \[3\], DROID \[24\], BridgeData V2 \[12\], RH20T \[4\], RT-1 \[75\], and BC-Z \[9\]. These datasets cover diverse robotic settings, including tabletop manipulation, mobile manipulation, bimanual manipulation, dexterous hand control, and in-the-wild task execution, amounting to over 10,000 hours of interaction data across heterogeneous embodiments and task scenarios. This large-scale mixture provides complementary supervision over robot morphologies, camera viewpoints, object categories, backgrounds, language instructions, and action distributions, thereby reducing overfitting to any single embodiment or environment and improving robustness under distribution shifts.
+To improve data scale, diversity, and cross-embodiment generalization, we train on a broad mixture of publicly available real-robot datasets, including RobotSet [5], Galaxea [30], AgiBot World [7], RoboCOIN [70], RoboMIND V1/V2 [72, 73], RDT-1B [3], DROID [24], BridgeData V2 [12], RH20T [4], RT-1 [75], and BC-Z [9]. These datasets cover diverse robotic settings, including tabletop manipulation, mobile manipulation, bimanual manipulation, dexterous hand control, and in-the-wild task execution, amounting to over 10,000 hours of interaction data across heterogeneous embodiments and task scenarios. This large-scale mixture provides complementary supervision over robot morphologies, camera viewpoints, object categories, backgrounds, language instructions, and action distributions, thereby reducing overfitting to any single embodiment or environment and improving robustness under distribution shifts.
 
-In addition to real-robot data, we include simulation-based manipulation trajectories from InternData-A1 \[37\] and GR00T-X-Embodiment-Sim \[61\], which are generated through motion planning in diverse virtual environments. These simulated trajectories augment scene and object diversity, especially for long-tail object configurations and task layouts. Before training, all real and simulated datasets are curated and converted into a unified observation-action format while preserving their original task semantics, enabling scalable training over heterogeneous robot experience.
+In addition to real-robot data, we include simulation-based manipulation trajectories from InternData-A1 [37] and GR00T-X-Embodiment-Sim [61], which are generated through motion planning in diverse virtual environments. These simulated trajectories augment scene and object diversity, especially for long-tail object configurations and task layouts. Before training, all real and simulated datasets are curated and converted into a unified observation-action format while preserving their original task semantics, enabling scalable training over heterogeneous robot experience.
 
 #### Proprietary datasets.
 
@@ -209,11 +229,15 @@ Table 2: Representative robot embodiments in the pretraining corpus. “EEF” =
 
 #### Action representation.
 
-Different datasets adopt different action conventions: some provide absolute end-effector poses in Cartesian space \[86\], others provide delta end-effector commands, and others use absolute or relative joint-space control signals. We preserve each dataset’s original action format rather than converting to a shared representation, relying on embodiment-aware prompt conditioning to inform the model of the current control convention.
+Different datasets adopt different action conventions: some provide absolute end-effector poses in Cartesian space [86], others provide delta end-effector commands, and others use absolute or relative joint-space control signals. We preserve each dataset's original action format rather than converting to a shared representation, relying on embodiment-aware prompt conditioning to inform the model of the current control convention.
 
-All action dimensions are normalized per dataset using quantile statistics. For each action dimension $d$ in dataset $k$, we compute the 1st and 99th percentiles $q^k_{01}$ and $q^k_{99}$ over all trajectories and apply a linear mapping: $$\begin{equation}
-    \tilde{a}_d = 2 \cdot \frac{a_d - q^k_{01}}{q^k_{99} - q^k_{01}} - 1,
-\end{equation}$$ clipping the result to $[-1, 1]$. This per-dataset quantile normalization removes scale differences across embodiments and action spaces while preserving relative motion structure within each source.
+All action dimensions are normalized per dataset using quantile statistics. For each action dimension $d$ in dataset $k$, we compute the 1st and 99th percentiles $q^k_{01}$ and $q^k_{99}$ over all trajectories and apply a linear mapping:
+
+$$
+\tilde{a}_d = 2 \cdot \frac{a_d - q^k_{01}}{q^k_{99} - q^k_{01}} - 1,
+$$
+
+clipping the result to $[-1, 1]$. This per-dataset quantile normalization removes scale differences across embodiments and action spaces while preserving relative motion structure within each source.
 
 #### Language instructions.
 
@@ -233,23 +257,23 @@ We apply a multi-stage filtering pipeline to remove trajectories with corrupted 
 
 ### 3.2.2 Egocentric Human Data
 
-Compared with teleoperated robot trajectories, egocentric human demonstrations offer a more abundant and scalable source of real-world manipulation experience. Humans interact with diverse objects in open-world environments every day, naturally producing dexterous manipulation behaviours that span a much broader range of scenes, objects, and task semantics than robot teleoperation. Recent studies demonstrate that training on large-scale egocentric human videos endows vision-language-action models with richer manipulation priors and improves generalization to downstream robot tasks \[41, 54, 48, 55, 96, 34\]. Motivated by these findings, we incorporate a diverse collection of egocentric human manipulation datasets (6.0% of the total pretraining mixture) to provide the model with broad manipulation priors that complement the robot trajectory data.
+Compared with teleoperated robot trajectories, egocentric human demonstrations offer a more abundant and scalable source of real-world manipulation experience. Humans interact with diverse objects in open-world environments every day, naturally producing dexterous manipulation behaviours that span a much broader range of scenes, objects, and task semantics than robot teleoperation. Recent studies demonstrate that training on large-scale egocentric human videos endows vision-language-action models with richer manipulation priors and improves generalization to downstream robot tasks [41, 54, 48, 55, 96, 34]. Motivated by these findings, we incorporate a diverse collection of egocentric human manipulation datasets (6.0% of the total pretraining mixture) to provide the model with broad manipulation priors that complement the robot trajectory data.
 
 #### Data sources.
 
-Our egocentric corpus is drawn from four publicly available datasets, each contributing complementary coverage in terms of task diversity, scene variety, and annotation granularity. **(1)** We adopt the Ego4D \[31\] and EPIC-KITCHENS \[22\] subsets processed by VITRA \[48\], which applies an automated pipeline to segment egocentric human videos into atomic manipulation trajectories and generate fine-grained language annotations, together with framewise 3D hand and camera motion trajectories. **(2)** EgoDex \[33\] is a large-scale dexterous manipulation dataset captured with Apple Vision Pro, comprising 829 hours of egocentric video with paired 3D hand and finger tracking across 194 diverse tabletop tasks. **(3)** EgoVerse \[66\] is a collaborative egocentric demonstration platform spanning over 1,300 hours across 1,965 tasks and 240 scenes, with standardized formats and manipulation-relevant annotations. **(4)** Xperience \[74\] is a large-scale egocentric multimodal dataset providing synchronized first-person recordings with depth, hand and body motion capture, and hierarchical language annotations.
+Our egocentric corpus is drawn from four publicly available datasets, each contributing complementary coverage in terms of task diversity, scene variety, and annotation granularity. **(1)** We adopt the Ego4D [31] and EPIC-KITCHENS [22] subsets processed by VITRA [48], which applies an automated pipeline to segment egocentric human videos into atomic manipulation trajectories and generate fine-grained language annotations, together with framewise 3D hand and camera motion trajectories. **(2)** EgoDex [33] is a large-scale dexterous manipulation dataset captured with Apple Vision Pro, comprising 829 hours of egocentric video with paired 3D hand and finger tracking across 194 diverse tabletop tasks. **(3)** EgoVerse [66] is a collaborative egocentric demonstration platform spanning over 1,300 hours across 1,965 tasks and 240 scenes, with standardized formats and manipulation-relevant annotations. **(4)** Xperience [74] is a large-scale egocentric multimodal dataset providing synchronized first-person recordings with depth, hand and body motion capture, and hierarchical language annotations.
 
 #### Action representation.
 
-The model receives an egocentric image at an arbitrary time step together with a language instruction and predicts an action chunk comprising future bimanual wrist motion and hand articulation over a fixed prediction horizon. For each hand, the wrist motion is represented as the SE(3) transformation of the wrist coordinate frame at a future time step relative to the initial frame. During training, this relative action is represented with a translation vector and an axis-angle rotation, yielding 6 wrist action dimensions per hand. To represent hand articulation compactly, we perform principal component analysis (PCA) on the 45-dimensional axis-angle joint pose of the hand across all human datasets and retain the weights of the first 10 principal components. These low-dimensional coefficients, dubbed *eigengrasps* \[19, 91\], capture the dominant modes of human hand-pose variation while discarding per-joint redundancy. The model predicts relative wrist actions and 10 eigengrasp coefficients per hand, yielding a total of 32 action dimensions per time step for egocentric human data.
+The model receives an egocentric image at an arbitrary time step together with a language instruction and predicts an action chunk comprising future bimanual wrist motion and hand articulation over a fixed prediction horizon. For each hand, the wrist motion is represented as the SE(3) transformation of the wrist coordinate frame at a future time step relative to the initial frame. During training, this relative action is represented with a translation vector and an axis-angle rotation, yielding 6 wrist action dimensions per hand. To represent hand articulation compactly, we perform principal component analysis (PCA) on the 45-dimensional axis-angle joint pose of the hand across all human datasets and retain the weights of the first 10 principal components. These low-dimensional coefficients, dubbed *eigengrasps* [19, 91], capture the dominant modes of human hand-pose variation while discarding per-joint redundancy. The model predicts relative wrist actions and 10 eigengrasp coefficients per hand, yielding a total of 32 action dimensions per time step for egocentric human data.
 
 ### 3.2.3 Synthetic Simulation Data
 
-To improve the coverage, controllability, and robustness of embodied supervision, we construct a large-scale synthetic simulation data pipeline with two complementary components: (1) *vision-language-action data*, where the model predicts actions from both task instructions and image observations, and (2) *language-action data*, where the model predicts actions from language alone. These two sources of supervision play different but synergistic roles. The text-only component encourages the model to acquire high-level task abstractions and language-action regularities without depending on visual appearance, while the vision-conditioned component grounds those abstractions in realistic perceptual observations, scene variations, and embodied interaction dynamics. We developed our pipeline based on IsaacLab \[57\] for our simulation environment and cuRobo \[79\] for collision-avoidance motion planning.
+To improve the coverage, controllability, and robustness of embodied supervision, we construct a large-scale synthetic simulation data pipeline with two complementary components: (1) *vision-language-action data*, where the model predicts actions from both task instructions and image observations, and (2) *language-action data*, where the model predicts actions from language alone. These two sources of supervision play different but synergistic roles. The text-only component encourages the model to acquire high-level task abstractions and language-action regularities without depending on visual appearance, while the vision-conditioned component grounds those abstractions in realistic perceptual observations, scene variations, and embodied interaction dynamics. We developed our pipeline based on IsaacLab [57] for our simulation environment and cuRobo [79] for collision-avoidance motion planning.
 
 #### Vision-language-action data.
 
-For the vision-conditioned synthetic data, we use an internal early version of <span class="smallcaps">RoboInF</span> \[71\] to generate standard VLA-style supervision, where the model receives a language instruction and image observations as input and predicts robot actions as output. <span class="smallcaps">RoboInF</span> constructs manipulation scenes, generates scene-conditioned tasks, synthesizes executable success checks, produces robot motion programs through simulator feedback, and rolls out successful trajectories under domain randomization. Since the full technical details of the pipeline are provided in our <span class="smallcaps">RoboInF</span> blog post, we only summarize the dataset composition and diversity here.
+For the vision-conditioned synthetic data, we use an internal early version of <span class="smallcaps">RoboInF</span> [71] to generate standard VLA-style supervision, where the model receives a language instruction and image observations as input and predicts robot actions as output. <span class="smallcaps">RoboInF</span> constructs manipulation scenes, generates scene-conditioned tasks, synthesizes executable success checks, produces robot motion programs through simulator feedback, and rolls out successful trajectories under domain randomization. Since the full technical details of the pipeline are provided in our <span class="smallcaps">RoboInF</span> blog post, we only summarize the dataset composition and diversity here.
 
 In this release, we focus on the random-placement scene generation setting for simplicity. We construct 20 tabletop scenes, each augmented with 10 different object initial-pose configurations, resulting in 200 base scene configurations. These scenes contain diverse everyday objects arranged in physically valid tabletop layouts, providing varied visual and spatial contexts for manipulation.
 
@@ -273,7 +297,7 @@ Specifically, we define six task template families that span the core single-arm
 
 To ensure broad coverage of embodiment-specific kinematics and workspace geometry, we instantiate all six task templates across six single-arm robot configurations (Franka Panda, UR10e, UR5e, Kinova Gen3, TM12, and xArm7) spanning different degrees of freedom, arm morphologies, and reachable workspaces. For each robot–task pair, we generate approximately 200k trajectories, yielding roughly 7.2M trajectories and over 14,000 hours of simulated robot trajectory data in total. Trajectory synthesis proceeds without physics simulation or scene rendering: for each instance, we sample end-effector goal poses within the robot’s reachable workspace bounds, randomizing positions, orientations, and inter-pose distances, and compute collision-free joint-space paths using a GPU-accelerated batch motion planner. The generation pipeline is parallelized across multiple GPUs, with each worker independently sampling target configurations, planning motions, and writing successful trajectories. Only kinematically valid trajectories for which the planner produces feasible, collision-free solutions across all required motion segments are retained.
 
-Each trajectory records joint positions, joint velocities, end-effector poses (position and orientation), and gripper states at 50 Hz, providing a rich and flexible supervision signal that can support a variety of action representations and control modes during training.
+Each trajectory records joint positions, joint velocities, end-effector poses (position and orientation), and gripper states at 50 Hz, providing a rich and flexible supervision signal that can support a variety of action representations and control modes during training.
 
 During training, this dataset serves as the primary corpus for Stage I T2A pretraining (Sec. 3.1), where the DiT action decoder is initialized on language–action correspondences before visual grounding is introduced. By exposing the decoder to a large and diverse set of language–action pairs without visual conditioning, this component pre-empts visual shortcuts and establishes a strong action prior that transfers to and complements the downstream vision-conditioned training stages.
 
@@ -311,7 +335,7 @@ Building on the annotated data, we further fine-tune a dedicated VLM for embodie
 
 #### Autonomous driving VQA.
 
-We incorporate autonomous-driving visual question-answering data (2.4%) as a complementary source of visually grounded, decision-oriented supervision. This mixture focuses on four transferable capabilities: (1) *Temporal scene understanding*: driving scenes evolve under ego-motion, dynamic agents, and changing hazards. We include LingoQA \[56\], DriveAction \[32\], and MMAU \[27\] to strengthen event understanding and future-state prediction. (2) *Surround-view spatial reasoning*: multi-camera observations provide wide-field geometric context. We include Impromptu-VLA \[18\], nuScenes-QA \[67\], nuScenes-MQA \[35\], MapLM \[13\], and WaymoQA \[90\] to improve viewpoint-robust localization and spatial-relation understanding across diverse vehicles, sensors, and road layouts. (3) *Language-grounded localization*: embodied agents must bind language to objects, regions, and spatial relations before acting. We include CODA-LM \[14\], Talk2Car \[23\], DrivingVQA \[21\], DriveLM \[77\], W3DA \[97\], and GRAID \[25\] for object-level grounding and region-aware question answering. (4) *Planning-aware reasoning*: safe decision making requires linking perception to route, lane, and trajectory constraints. We include Bench2Drive-VL \[39\], DriveGPT4 \[87\], OmniDrive \[81\], Senna \[40\], NAVSIM-RecogDrive \[47\], and NAVSIM-Traj to provide supervision for maneuver selection and future trajectory prediction. Prior to pretraining, all data sources undergo standardization into a unified conversational format. We convert multiple-choice annotations into free-form QA supervision and normalize bounding boxes to a 1000-scale coordinate system. Additionally, multi-frame samples receive frame tags to maintain temporal order, while surround-view samples are assigned view tags to explicitly denote camera identity. Collectively, these structured sources offer transferable supervision for object-centric grounding, temporal state estimation, intent prediction, and goal-conditioned decision-making. This comprehensively complements the manipulation and navigation data utilized in our embodied pretraining.
+We incorporate autonomous-driving visual question-answering data (2.4%) as a complementary source of visually grounded, decision-oriented supervision. This mixture focuses on four transferable capabilities: (1) *Temporal scene understanding*: driving scenes evolve under ego-motion, dynamic agents, and changing hazards. We include LingoQA [56], DriveAction [32], and MMAU [27] to strengthen event understanding and future-state prediction. (2) *Surround-view spatial reasoning*: multi-camera observations provide wide-field geometric context. We include Impromptu-VLA [18], nuScenes-QA [67], nuScenes-MQA [35], MapLM [13], and WaymoQA [90] to improve viewpoint-robust localization and spatial-relation understanding across diverse vehicles, sensors, and road layouts. (3) *Language-grounded localization*: embodied agents must bind language to objects, regions, and spatial relations before acting. We include CODA-LM [14], Talk2Car [23], DrivingVQA [21], DriveLM [77], W3DA [97], and GRAID [25] for object-level grounding and region-aware question answering. (4) *Planning-aware reasoning*: safe decision making requires linking perception to route, lane, and trajectory constraints. We include Bench2Drive-VL [39], DriveGPT4 [87], OmniDrive [81], Senna [40], NAVSIM-RecogDrive [47], and NAVSIM-Traj to provide supervision for maneuver selection and future trajectory prediction. Prior to pretraining, all data sources undergo standardization into a unified conversational format. We convert multiple-choice annotations into free-form QA supervision and normalize bounding boxes to a 1000-scale coordinate system. Additionally, multi-frame samples receive frame tags to maintain temporal order, while surround-view samples are assigned view tags to explicitly denote camera identity. Collectively, these structured sources offer transferable supervision for object-centric grounding, temporal state estimation, intent prediction, and goal-conditioned decision-making. This comprehensively complements the manipulation and navigation data utilized in our embodied pretraining.
 
 #### Spatial grounding.
 
@@ -335,7 +359,7 @@ Across both stages, we use cosine-decayed learning rates with separate group-wis
 
 #### Data.
 
-The SFT data mixture comprises three categories: general vision-language samples, vision-language navigation episodes, and robotic manipulation demonstrations. First, we curate a set of vision-language samples—covering visual question answering, spatial grounding, and action captioning—to maintain the backbone’s visual understanding throughout fine-tuning. Second, we collect robotic manipulation demonstrations from simulation, including trajectories across a diverse set of platforms spanning single-arm, dual-arm, and humanoid robots, all using a prediction horizon of 16 action steps per chunk \[20\]. Following the same embodiment-aware prompt design used in pretraining (Section 2.3), every training sample is prefixed with a textual prompt that specifies the robot platform, arm configuration, control frequency, and prediction horizon. Third, we collect vision-language navigation episodes from continuous control environments, covering varied indoor scenes and instruction styles. We retain only successfully completed episodes, with a prediction horizon of 8 waypoints per chunk.
+The SFT data mixture comprises three categories: general vision-language samples, vision-language navigation episodes, and robotic manipulation demonstrations. First, we curate a set of vision-language samples—covering visual question answering, spatial grounding, and action captioning—to maintain the backbone’s visual understanding throughout fine-tuning. Second, we collect robotic manipulation demonstrations from simulation, including trajectories across a diverse set of platforms spanning single-arm, dual-arm, and humanoid robots, all using a prediction horizon of 16 action steps per chunk [20]. Following the same embodiment-aware prompt design used in pretraining (Section 2.3), every training sample is prefixed with a textual prompt that specifies the robot platform, arm configuration, control frequency, and prediction horizon. Third, we collect vision-language navigation episodes from continuous control environments, covering varied indoor scenes and instruction styles. We retain only successfully completed episodes, with a prediction horizon of 8 waypoints per chunk.
 
 #### Objective.
 
@@ -343,20 +367,26 @@ The SFT stage jointly optimizes two losses: next-token prediction on vision-lang
 
 ## 4.2 Reinforcement Learning
 
-Likelihood-based SFT optimizes a surrogate that measures how well the policy *imitates* demonstrations, but the quantity that ultimately matters in embodied control is closed-loop *task success*: whether the executed trajectory achieves the goal. These two objectives can diverge: a policy may assign high likelihood to plausible actions yet fail when its own outputs shift the state distribution away from the demonstration support. The RL stage closes this gap by directly optimizing a task-success-driven reward on trajectories rolled out by the policy itself, producing the final model. We implement this stage using the RLinf framework \[89\].
+Likelihood-based SFT optimizes a surrogate that measures how well the policy *imitates* demonstrations, but the quantity that ultimately matters in embodied control is closed-loop *task success*: whether the executed trajectory achieves the goal. These two objectives can diverge: a policy may assign high likelihood to plausible actions yet fail when its own outputs shift the state distribution away from the demonstration support. The RL stage closes this gap by directly optimizing a task-success-driven reward on trajectories rolled out by the policy itself, producing the final model. We implement this stage using the RLinf framework [89].
 
 #### Policy optimization objective.
 
-We adopt Proximal Policy Optimization (PPO) \[65\] with Generalized Advantage Estimation (GAE) \[76\] as the RL algorithm. Let $\pi_\theta$ denote the current policy and $\pi_{\theta_\text{old}}$ the policy that generated the rollout batch. The clipped surrogate objective is $$\begin{equation}
+We adopt Proximal Policy Optimization (PPO) [65] with Generalized Advantage Estimation (GAE) [76] as the RL algorithm. Let $\pi_\theta$ denote the current policy and $\pi_{\theta_\text{old}}$ the policy that generated the rollout batch. The clipped surrogate objective is
 
+$$
 \mathcal{L}^\text{actor}(\theta) = -\,\mathbb{E}_{t}\Big[\min\!\Big(
-    r_t(\theta)\,\hat{A}_t,\;
-    \text{clip}\!\big(r_t(\theta),\,1{-}\epsilon,\,1{+}\epsilon\big)\,\hat{A}_t
+r_t(\theta)\,\hat{A}_t,\;
+\text{clip}\!\big(r_t(\theta),\,1{-}\epsilon,\,1{+}\epsilon\big)\,\hat{A}_t
 \Big)\Big],
-\end{equation}$$ where $r_t(\theta) = \pi_\theta(a_t \mid s_t)\,/\,\pi_{\theta_\text{old}}(a_t \mid s_t)$ is the importance ratio, with $s_t = (o_t, x, e)$ the current state (visual observation, task instruction, and embodiment prompt following Sec. 2.3) and $a_t$ the predicted action chunk of horizon $H$, $\hat{A}_t$ is the GAE advantage estimate with discount $\gamma{=}0.99$ and trace-decay $\lambda{=}0.95$, and $\epsilon{=}0.2$ is the clipping threshold applied symmetrically. The total loss combines the policy surrogate with a value-function regression term: $$\begin{equation}
+$$
 
+where $r_t(\theta) = \pi_\theta(a_t \mid s_t)\,/\,\pi_{\theta_\text{old}}(a_t \mid s_t)$ is the importance ratio, with $s_t = (o_t, x, e)$ the current state (visual observation, task instruction, and embodiment prompt following Sec. 2.3) and $a_t$ the predicted action chunk of horizon $H$, $\hat{A}_t$ is the GAE advantage estimate with discount $\gamma{=}0.99$ and trace-decay $\lambda{=}0.95$, and $\epsilon{=}0.2$ is the clipping threshold applied symmetrically. The total loss combines the policy surrogate with a value-function regression term:
+
+$$
 \mathcal{L}(\theta) = \mathcal{L}^\text{actor}(\theta) + c_v\,\mathcal{L}^\text{value}(\theta),
-\end{equation}$$ where $\mathcal{L}^\text{value}$ is a loss on value predictions and $c_v{=}1$. We perform four optimization epochs per rollout batch.
+$$
+
+where $\mathcal{L}^\text{value}$ is a loss on value predictions and $c_v{=}1$. We perform four optimization epochs per rollout batch.
 
 #### Value estimation.
 
@@ -364,7 +394,7 @@ Rather than training a separate critic network, we attach a lightweight value he
 
 #### Log-probability estimation under flow matching.
 
-A key challenge in applying PPO to our flow-matching action decoder is computing the log-probability $\log\pi_\theta(a_t \mid s_t)$ required for the importance ratio $r_t(\theta)$. Unlike autoregressive token-based policies where log-probabilities are directly available from the softmax output, flow-matching models define an implicit density through a learned velocity field and iterative denoising. We convert the deterministic probability-flow ODE into a corresponding SDE by injecting controlled noise at each Euler denoising step \[78\], so that each transition becomes an explicit Gaussian whose log-probability can be computed analytically without numerical ODE integration. During rollout we store the intermediate denoising states; at the PPO update we re-evaluate the velocity field under the current parameters and recompute the Gaussian log-probability, yielding the importance ratio at negligible additional cost. By default we randomly select a single denoising step per rollout for the log-probability estimate, requiring only one extra DiT forward pass during recomputation. Both log-probabilities and advantages are computed at the *action-chunk* level: each chunk of $H{=}16$ action steps receives a single scalar reward and a single advantage estimate, matching the temporal granularity of the flow-matching decoder’s output.
+A key challenge in applying PPO to our flow-matching action decoder is computing the log-probability $\log\pi_\theta(a_t \mid s_t)$ required for the importance ratio $r_t(\theta)$. Unlike autoregressive token-based policies where log-probabilities are directly available from the softmax output, flow-matching models define an implicit density through a learned velocity field and iterative denoising. We convert the deterministic probability-flow ODE into a corresponding SDE by injecting controlled noise at each Euler denoising step [78], so that each transition becomes an explicit Gaussian whose log-probability can be computed analytically without numerical ODE integration. During rollout we store the intermediate denoising states; at the PPO update we re-evaluate the velocity field under the current parameters and recompute the Gaussian log-probability, yielding the importance ratio at negligible additional cost. By default we randomly select a single denoising step per rollout for the log-probability estimate, requiring only one extra DiT forward pass during recomputation. Both log-probabilities and advantages are computed at the *action-chunk* level: each chunk of $H{=}16$ action steps receives a single scalar reward and a single advantage estimate, matching the temporal granularity of the flow-matching decoder’s output.
 
 #### Reward design.
 
@@ -386,7 +416,7 @@ We conduct extensive experiments to evaluate the performance of Qwen-VLA in both
 
 ### 5.1.1 Manipulation Results in Simulation
 
-To comprehensively evaluate the manipulation capabilities of Qwen-VLA, we benchmark on four simulation environments covering single-arm and dual-arm settings: LIBERO \[52\], Simpler \[46\], RoboCasa-GR1 Tabletop Tasks \[59\], and RoboTwin 2.0 \[58\].
+To comprehensively evaluate the manipulation capabilities of Qwen-VLA, we benchmark on four simulation environments covering single-arm and dual-arm settings: LIBERO [52], Simpler [46], RoboCasa-GR1 Tabletop Tasks [59], and RoboTwin 2.0 [58].
 
 - **LIBERO** is a single-arm tabletop benchmark comprising diverse tasks across four splits: Libero-Spatial, Libero-Object, Libero-Goal, and Libero-Long.
 
@@ -396,18 +426,18 @@ To comprehensively evaluate the manipulation capabilities of Qwen-VLA, we benchm
 
 - **RoboTwin 2.0** is a dual-arm benchmark with 50 bimanual tasks divided into Easy and Hard difficulty tiers.
 
-Together, these benchmarks test a wide range of manipulation skills from tabletop pick-and-place to long-horizon bimanual kitchen tasks. For all benchmarks, we set the action chunk length $H=16$ and report the average success rate following the standard evaluation protocol in StarVLA \[20\].
+Together, these benchmarks test a wide range of manipulation skills from tabletop pick-and-place to long-horizon bimanual kitchen tasks. For all benchmarks, we set the action chunk length $H=16$ and report the average success rate following the standard evaluation protocol in StarVLA [20].
 
 |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|
 | **Method** | **Type** | **Benchmark** |  |  |  |  |
 |  |  | **LIBERO** | **RoboCasa-GR1** | **Simpler-WidowX** | **RoboTwin-Easy** | **RoboTwin-Hard** |
-| $\pi_0$ \[10\] | **Specialist** | 94.4 | – | – | 65.9 | 58.4 |
-| StarVLA-OFT \[20\] |  | 96.6 | 48.8 | <u>64.6</u> | 50.4 | – |
-| GR00T N1.6 \[61\] |  | 97.2 | 49.9 | 63.2 | 47.6 | – |
-| $\pi_{0.5}$ \[11\] |  | 97.6 | 37.0 | 46.9 | 82.7 | 76.8 |
-| ABot-M0 \[88\] |  | **98.6** | **58.3** | – | <u>86.0</u> | <u>85.0</u> |
-| Being-H0.5 \[55\] |  | 97.6 | 53.3 | – | – | – |
+| $\pi_0$ [10] | **Specialist** | 94.4 | – | – | 65.9 | 58.4 |
+| StarVLA-OFT [20] |  | 96.6 | 48.8 | <u>64.6</u> | 50.4 | – |
+| GR00T N1.6 [61] |  | 97.2 | 49.9 | 63.2 | 47.6 | – |
+| $\pi_{0.5}$ [11] |  | 97.6 | 37.0 | 46.9 | 82.7 | 76.8 |
+| ABot-M0 [88] |  | **98.6** | **58.3** | – | <u>86.0</u> | <u>85.0</u> |
+| Being-H0.5 [55] |  | 97.6 | 53.3 | – | – | – |
 | **Qwen-VLA-Base** | **Generalist** | 90.8 | 40.4 | 64.3 | 64.3 | 66.4 |
 | **Qwen-VLA-Instruct** |  | <u>97.9</u> | <u>56.7</u> | **73.7** | **86.1** | **87.2** |
 
@@ -466,8 +496,8 @@ The OOD evaluation includes five settings that assess different types of general
 | Model | Short-horizon Tasks | Long-horizon Tasks | Avg. |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | Pick and Place | Table Cleaning | Bowl Stacking | Bowl Pick & Place | Towel Folding | Fine-grained Manipulation |  |
-| GR00T N1.6 \[61\] | 30.8 | 38.5 | 53.8 | 19.2 | 19.2 | 10.3 | 28.6 |
-| $\pi_{0.5}$ \[11\] | 73.1 | 84.6 | 88.5 | 69.2 | **80.8** | 33.3 | 71.6 |
+| GR00T N1.6 [61] | 30.8 | 38.5 | 53.8 | 19.2 | 19.2 | 10.3 | 28.6 |
+| $\pi_{0.5}$ [11] | 73.1 | 84.6 | 88.5 | 69.2 | **80.8** | 33.3 | 71.6 |
 | ${\text{Qwen-VLA-aloha}}_{\text{w/o pretrain}}$ | 30.8 | 53.8 | 61.5 | 64.1 | 50.0 | 30.8 | 48.5 |
 | ${\text{Qwen-VLA-aloha}}_{\text{w/ pretrain}}$ | **96.2** | **92.3** | **98.7** | **87.2** | 65.4 | **61.5** | **83.6** |
 
@@ -475,8 +505,8 @@ Table 5: **In-domain performance across short-horizon and long-horizon task cate
 
 | Model | Color | Instance | Position | Background | Instruction | Avg. |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| GR00T N1.6 \[61\] | 46.2 | 38.5 | 3.8 | 19.2 | 19.2 | 25.4 |
-| $\pi_{0.5}$ \[11\] | 57.7 | 61.5 | 19.2 | 26.9 | 42.3 | 41.5 |
+| GR00T N1.6 [61] | 46.2 | 38.5 | 3.8 | 19.2 | 19.2 | 25.4 |
+| $\pi_{0.5}$ [11] | 57.7 | 61.5 | 19.2 | 26.9 | 42.3 | 41.5 |
 | ${\text{Qwen-VLA-aloha}}_{\text{w/o pretrain}}$ | 42.3 | 30.8 | 34.6 | 30.8 | 42.3 | 36.2 |
 | ${\text{Qwen-VLA-aloha}}_{\text{w/ pretrain}}$ | **88.5** | **76.9** | **53.8** | **80.8** | **84.6** | **76.9** |
 
@@ -484,11 +514,11 @@ Table 6: **OOD performance across generalization categories.** ${\text{Qwen-VLA-
 
 #### Results on in-domain tasks.
 
-Table 5 summarises in-domain results. ${\text{Qwen-VLA-aloha}}_{\text{w/ pretrain}}$ achieves the best average success rate of 83.6%, outperforming strong baselines including GR00T N1.6 \[61\] and $\pi_{0.5}$ \[11\] on most task categories. The benefit of large-scale pretraining is evident from the comparison with ${\text{Qwen-VLA-aloha}}_{\text{w/o pretrain}}$: fine-tuning from Qwen-VLA-Base raises the average success rate from 48.5% to 83.6%, with particularly large gains on Pick and Place, Table Cleaning, Bowl Stacking, Bowl Pick & Place, and Fine-grained Manipulation. These results confirm that pretraining provides a strong foundation for real-world manipulation that transfers effectively across diverse in-domain tasks.
+Table 5 summarises in-domain results. ${\text{Qwen-VLA-aloha}}_{\text{w/ pretrain}}$ achieves the best average success rate of 83.6%, outperforming strong baselines including GR00T N1.6 [61] and $\pi_{0.5}$ [11] on most task categories. The benefit of large-scale pretraining is evident from the comparison with ${\text{Qwen-VLA-aloha}}_{\text{w/o pretrain}}$: fine-tuning from Qwen-VLA-Base raises the average success rate from 48.5% to 83.6%, with particularly large gains on Pick and Place, Table Cleaning, Bowl Stacking, Bowl Pick & Place, and Fine-grained Manipulation. These results confirm that pretraining provides a strong foundation for real-world manipulation that transfers effectively across diverse in-domain tasks.
 
 #### Results on OOD tasks.
 
-Table 6 reports the OOD generalization performance. ${\text{Qwen-VLA-aloha}}_{\text{w/ pretrain}}$ consistently achieves the best results across all five generalization settings, including color, instance, position, background, and instruction generalization. Its average OOD success rate reaches 76.9%, substantially outperforming $\pi_{0.5}$ \[11\] by 35.4 percentage points and ${\text{Qwen-VLA-aloha}}_{\text{w/o pretrain}}$ by 40.7 percentage points. The improvement is particularly significant under background and instruction generalization, where ${\text{Qwen-VLA-aloha}}_{\text{w/ pretrain}}$ achieves 80.8% and 84.6%, respectively. These results suggest that pretraining not only improves in-domain performance but also provides stronger robustness to unseen visual conditions, object instances, positions, and instruction variations.
+Table 6 reports the OOD generalization performance. ${\text{Qwen-VLA-aloha}}_{\text{w/ pretrain}}$ consistently achieves the best results across all five generalization settings, including color, instance, position, background, and instruction generalization. Its average OOD success rate reaches 76.9%, substantially outperforming $\pi_{0.5}$ [11] by 35.4 percentage points and ${\text{Qwen-VLA-aloha}}_{\text{w/o pretrain}}$ by 40.7 percentage points. The improvement is particularly significant under background and instruction generalization, where ${\text{Qwen-VLA-aloha}}_{\text{w/ pretrain}}$ achieves 80.8% and 84.6%, respectively. These results suggest that pretraining not only improves in-domain performance but also provides stronger robustness to unseen visual conditions, object instances, positions, and instruction variations.
 
 #### Overall analysis.
 
@@ -496,16 +526,16 @@ Overall, the results demonstrate that pretraining plays a critical role in real-
 
 ### 5.1.3 Navigation Results
 
-We evaluate the navigation capabilities of Qwen-VLA on the vision-and-language navigation in continuous environments (VLN-CE \[44, 45\]). Specifically, we test Qwen-VLA Base and Instruct versions on the Val-Unseen split of the R2R and RxR benchmarks, and compare them with the open-source baselines. We use the default setting of VLN-CE and, in particular, implement a `sliding-window` waypoint action compatible with the predicted trajectory of Qwen-VLA.
+We evaluate the navigation capabilities of Qwen-VLA on the vision-and-language navigation in continuous environments (VLN-CE [44, 45]). Specifically, we test Qwen-VLA Base and Instruct versions on the Val-Unseen split of the R2R and RxR benchmarks, and compare them with the open-source baselines. We use the default setting of VLN-CE and, in particular, implement a `sliding-window` waypoint action compatible with the predicted trajectory of Qwen-VLA.
 
 |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | **Method** | **R2R Val-Unseen** | **RxR Val-Unseen** |  |  |  |  |  |  |
 |  | NE$\downarrow$ | OS$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ | NE$\downarrow$ | SR$\uparrow$ | SPL$\uparrow$ | nDTW$\uparrow$ |
-| NaVid \[92\] | 5.7 | 49.2 | 41.9 | 36.5 | **5.7** | 45.7 | 38.2 | – |
-| Uni-NaVid \[93\] | 5.6 | 53.3 | 47.0 | 42.7 | 6.2 | 48.7 | 40.9 | – |
-| NaVILA \[16\] | 5.2 | 62.5 | 54.0 | 49.0 | 6.8 | 49.3 | 44.0 | <u>58.8</u> |
-| StreamVLN \[84\] | **5.0** | <u>64.2</u> | <u>56.9</u> | **51.9** | 6.2 | 52.9 | <u>46.0</u> | **61.9** |
+| NaVid [92] | 5.7 | 49.2 | 41.9 | 36.5 | **5.7** | 45.7 | 38.2 | – |
+| Uni-NaVid [93] | 5.6 | 53.3 | 47.0 | 42.7 | 6.2 | 48.7 | 40.9 | – |
+| NaVILA [16] | 5.2 | 62.5 | 54.0 | 49.0 | 6.8 | 49.3 | 44.0 | <u>58.8</u> |
+| StreamVLN [84] | **5.0** | <u>64.2</u> | <u>56.9</u> | **51.9** | 6.2 | 52.9 | <u>46.0</u> | **61.9** |
 | **Qwen-VLA-Base** | 5.2 | 61.7 | 53.8 | 49.4 | 6.4 | <u>55.1</u> | 45.8 | 56.2 |
 | **Qwen-VLA-Instruct** | <u>5.1</u> | **69.0** | **57.5** | <u>51.2</u> | <u>5.8</u> | **59.6** | **47.8** | 57.1 |
 
@@ -535,7 +565,7 @@ As shown in Table 8, Qwen-VLA-Instruct achieves the highest average success rat
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | **Method** | **OOD Task** | **Avg.** |  |  |  |  |  |
 |  | MoveAway | MoveRight | PlaceNear | PlaceRight | PutFront | StackYellow |  |
-| $\pi_{0.5}$ \[11\] | 26.1 | 0.0 | 0.0 | 32.1 | **13.0** | 4.2 | 12.6 |
+| $\pi_{0.5}$ [11] | 26.1 | 0.0 | 0.0 | 32.1 | **13.0** | 4.2 | 12.6 |
 | **Qwen-VLA-Base** | <u>31.3</u> | <u>31.6</u> | <u>16.7</u> | <u>47.1</u> | <u>6.3</u> | <u>18.8</u> | <u>25.3</u> |
 | **Qwen-VLA-Instruct** | **43.8** | **33.3** | **39.6** | **47.9** | 4.2 | **22.9** | **32.0** |
 
@@ -543,30 +573,30 @@ Table 8: **OOD generalization results on SimplerEnv-OOD.** **Bold**: best; <u>un
 
 ### 5.1.5 Out-of-Distribution Evaluation on Dynamic Manipulation
 
-Deploying robots in complex environments requires mastering dynamic manipulation and necessitating adaptation to independent object motion \[50\]. To systematically evaluate this critical capability, the recently introduced DOMINO benchmark \[28\] pioneers a comprehensive evaluation paradigm. It innovatively introduces a hierarchical motion design and a continuous Manipulation Score to capture execution quality under unpredictable constraints. These unique features make DOMINO an exceptional stress test for determining whether a vision-language-action model possesses generalizable spatial-to-kinematic mapping capabilities rather than merely executing memorized static routines. We evaluated Qwen-VLA in a zero-shot setting across all 35 DOMINO suites and report the Success Rate (SR) alongside the Manipulation Score (MS).
+Deploying robots in complex environments requires mastering dynamic manipulation and necessitating adaptation to independent object motion [50]. To systematically evaluate this critical capability, the recently introduced DOMINO benchmark [28] pioneers a comprehensive evaluation paradigm. It innovatively introduces a hierarchical motion design and a continuous Manipulation Score to capture execution quality under unpredictable constraints. These unique features make DOMINO an exceptional stress test for determining whether a vision-language-action model possesses generalizable spatial-to-kinematic mapping capabilities rather than merely executing memorized static routines. We evaluated Qwen-VLA in a zero-shot setting across all 35 DOMINO suites and report the Success Rate (SR) alongside the Manipulation Score (MS).
 
-As shown in Table 9, Qwen-VLA establishes the best overall performance on the DOMINO benchmark. Qwen-VLA-Instruct achieves the highest SR (26.6%) and MS (39.5). In the zero-shot category, our model demonstrates a substantial advantage over standard vision-language-action architectures by surpassing both OpenVLA-OFT \[43\] and $\pi_{0.5}$ \[11\] by over 19 percentage points in SR. Furthermore, it edges out the representative WAM-style method LingBot-VA \[49\] while demonstrating stronger continuous execution quality under moving-object dynamics. Crucially, Qwen-VLA outperforms the entire suite of baselines explicitly fine-tuned for dynamic manipulation. For example, the advanced method PUMA \[28\] relies on DOMINO-specific fine-tuning and temporal motion inputs to maintain dynamic awareness. Despite lacking these tailored adaptations and relying solely on current-frame observations, Qwen-VLA-Instruct surpasses PUMA by 9.4 percentage points in SR and 4.5 points in MS. Our model achieves these impressive gains at inference using only current-frame observations, without any dynamic-manipulation fine-tuning. This result highlights the advantage of our unified action-and-trajectory pretraining strategy in learning transferable spatial-to-kinematic priors.
+As shown in Table 9, Qwen-VLA establishes the best overall performance on the DOMINO benchmark. Qwen-VLA-Instruct achieves the highest SR (26.6%) and MS (39.5). In the zero-shot category, our model demonstrates a substantial advantage over standard vision-language-action architectures by surpassing both OpenVLA-OFT [43] and $\pi_{0.5}$ [11] by over 19 percentage points in SR. Furthermore, it edges out the representative WAM-style method LingBot-VA [49] while demonstrating stronger continuous execution quality under moving-object dynamics. Crucially, Qwen-VLA outperforms the entire suite of baselines explicitly fine-tuned for dynamic manipulation. For example, the advanced method PUMA [28] relies on DOMINO-specific fine-tuning and temporal motion inputs to maintain dynamic awareness. Despite lacking these tailored adaptations and relying solely on current-frame observations, Qwen-VLA-Instruct surpasses PUMA by 9.4 percentage points in SR and 4.5 points in MS. Our model achieves these impressive gains at inference using only current-frame observations, without any dynamic-manipulation fine-tuning. This result highlights the advantage of our unified action-and-trajectory pretraining strategy in learning transferable spatial-to-kinematic priors.
 
 We attribute this out-of-distribution generalization to the combination of decisive action generation and broad embodied pretraining. The flow-matching action decoder produces coherent action chunks. This mechanism reduces hesitation and helps the policy act precisely within narrow temporal windows. Additionally, large-scale joint pretraining across manipulation, navigation, trajectory prediction, and vision-language data provides transferable priors over visual grounding, spatial reasoning, and continuous control. These robust priors enable Qwen-VLA to generalize effectively to moving-object manipulation despite the complete absence of dynamic training data.
 
 | **Method** | **SR (%)$\uparrow$** | **MS$\uparrow$** |
 |:---|:--:|:--:|
 | *Fine-tuned on dynamic manipulation data* |  |  |
-| OpenVLA \[42\] | 1.5 | 6.1 |
-| RDT-1B \[53\] | 5.3 | 17.7 |
-| $\pi_0$ \[10\] | 8.2 | 24.0 |
-| $\pi_{0.5}$ \[11\] | 9.6 | 26.2 |
-| InternVLA-M1 \[15\] | 5.4 | 27.6 |
-| VLA-Adapter \[83\] | 4.4 | 24.3 |
-| $\pi_0$-FAST \[64\] | 3.5 | 20.9 |
-| OpenVLA-OFT \[43\] | 9.1 | 24.1 |
-| StarVLA-OFT \[20\] | 10.9 | 30.5 |
-| PUMA \[28\] | 17.2 | 35.0 |
+| OpenVLA [42] | 1.5 | 6.1 |
+| RDT-1B [53] | 5.3 | 17.7 |
+| $\pi_0$ [10] | 8.2 | 24.0 |
+| $\pi_{0.5}$ [11] | 9.6 | 26.2 |
+| InternVLA-M1 [15] | 5.4 | 27.6 |
+| VLA-Adapter [83] | 4.4 | 24.3 |
+| $\pi_0$-FAST [64] | 3.5 | 20.9 |
+| OpenVLA-OFT [43] | 9.1 | 24.1 |
+| StarVLA-OFT [20] | 10.9 | 30.5 |
+| PUMA [28] | 17.2 | 35.0 |
 | *Zero-shot to dynamic manipulation* |  |  |
-| OpenVLA-OFT \[43\] | 6.7 | 20.0 |
-| $\pi_{0.5}$ \[11\] | 7.5 | 20.4 |
-| LingBot-VLA w/ depth \[85\] | 11.8 | 26.7 |
-| LingBot-VA \[49\] | <u>24.1</u> | 36.1 |
+| OpenVLA-OFT [43] | 6.7 | 20.0 |
+| $\pi_{0.5}$ [11] | 7.5 | 20.4 |
+| LingBot-VLA w/ depth [85] | 11.8 | 26.7 |
+| LingBot-VA [49] | <u>24.1</u> | 36.1 |
 | **Qwen-VLA-Base** | 21.1 | <u>37.4</u> |
 | **Qwen-VLA-Instruct** | **26.6** | **39.5** |
 
@@ -608,7 +638,7 @@ T2A acquires action priors from language alone, so its data composition directly
 
 ![](images/0d5fbcf058226b260b9cb366eeb88500a9ecfa7ae8ea0e04a8288ac7440ee820.webp)
 
-Figure 6: T2A pretraining ablations. **(a) Data composition and prediction mode.** SFT success rate (%) vs. synthetic data ratio in the T2A corpus. The dashed line marks the baseline without T2A (60.9%). Full-sequence prediction with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>20% synthetic + 80% real data achieves the best result (71.1%, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math>10.2 pp over no T2A). Chunk prediction consistently underperforms full-sequence (e.g. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math>4.9 pp at 10% synthetic), and including image tokens during T2A further hurts chunk-mode performance (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math>2.9 pp), confirming that images should be fully suppressed at T2A. **(b) Flow-matching timestep distribution.** The combination of Sigmoid-Normal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(\tau)</annotation></semantics></math> at T2A and Beta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(\tau)</annotation></semantics></math> at SFT achieves the highest success rate (71.1%); reversing the choice at either stage degrades performance. **(c) T2A training duration.** Performance peaks at 2<span>,</span>000 steps (71.1%) and plateaus through 10<span>,</span>000 steps; 40<span>,</span>000 steps causes a slight drop due to overfitting to the T2A corpus.
+Figure 6: T2A pretraining ablations. **(a) Data composition and prediction mode.** SFT success rate (%) vs. synthetic data ratio in the T2A corpus. The dashed line marks the baseline without T2A (60.9%). Full-sequence prediction with $\sim$20% synthetic + 80% real data achieves the best result (71.1%, $+$10.2 pp over no T2A). Chunk prediction consistently underperforms full-sequence (e.g. $+$4.9 pp at 10% synthetic), and including image tokens during T2A further hurts chunk-mode performance ($-$2.9 pp), confirming that images should be fully suppressed at T2A. **(b) Flow-matching timestep distribution.** The combination of Sigmoid-Normal $p(\tau)$ at T2A and Beta $p(\tau)$ at SFT achieves the highest success rate (71.1%); reversing the choice at either stage degrades performance. **(c) T2A training duration.** Performance peaks at 2,000 steps (71.1%) and plateaus through 10,000 steps; 40,000 steps causes a slight drop due to overfitting to the T2A corpus.
 
 As shown in Fig. 6(a), purely real T2A data yields 51.0%, while purely synthetic data reaches 64.1%—better, but still suboptimal. Mixing $\sim$20% synthetic with 80% real achieves the best result (**71.1%**), a $+$10.2 pp gain over the no-T2A baseline (60.9%). Syn broadens the coverage of language–action correspondences that the decoder can learn, while Real anchors the prior in physically plausible dynamics.
 
@@ -646,7 +676,7 @@ Although vision-language supervision operates in discrete token space while acti
 
 ![](images/606b591fcbb66456fdfc3409e955cae77bb91a39abc67e30bd82ca3064c7a8aa.webp)
 
-Figure 7: Vision-language co-training ablations. **(a) Impact of VL data on action learning.** Task-average success rate (%) across four benchmarks for VLA-Only (action data only) vs. VL+VLA (action + vision-language data co-training). On simpler benchmarks (Libero, Simpler-WidowX) the two configurations perform comparably, confirming that VL co-training introduces no interference. On benchmarks that demand fine-grained object recognition and compositional instruction parsing, VL+VLA yields clear gains: +4.9 pp on RoboCasa-GR1 (51.1% <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> 56.0%) and +4.6 pp on RoboTwin-2.0 (81.8% <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> 86.4%). **(b) Transferability of pretrained DiT.** SFT success rate (%) on RoboCasa-GR1 vs. training steps (k) when pairing the original Qwen3.5 VLM backbone with a DiT decoder initialised from scratch vs. a pretrained DiT. The pretrained DiT converges faster and reaches a higher peak.
+Figure 7: Vision-language co-training ablations. **(a) Impact of VL data on action learning.** Task-average success rate (%) across four benchmarks for VLA-Only (action data only) vs. VL+VLA (action + vision-language data co-training). On simpler benchmarks (Libero, Simpler-WidowX) the two configurations perform comparably, confirming that VL co-training introduces no interference. On benchmarks that demand fine-grained object recognition and compositional instruction parsing, VL+VLA yields clear gains: +4.9 pp on RoboCasa-GR1 (51.1% $\to$ 56.0%) and +4.6 pp on RoboTwin-2.0 (81.8% $\to$ 86.4%). **(b) Transferability of pretrained DiT.** SFT success rate (%) on RoboCasa-GR1 vs. training steps (k) when pairing the original Qwen3.5 VLM backbone with a DiT decoder initialised from scratch vs. a pretrained DiT. The pretrained DiT converges faster and reaches a higher peak.
 
 As shown in Fig. 7 (a), mixing VL data into training yields clear benefits on manipulation benchmarks. On Libero and Simpler-WidowX, VLA-Only and VL+VLA achieve nearly identical success rates. On RoboCasa-GR1, which requires whole-body control in cluttered kitchen scenes with diverse objects and spatial configurations, VL+VLA improves over VLA-Only by **+4.9%** absolute (51.1% $\to$ 56.0%). Moreover, we attach the pretrained DiT to a fresh Qwen3.5-4B VLM and compare against a from-scratch baseline where the DiT is randomly initialised. As shown in Fig. 7 (b), the pretrained DiT consistently outperforms the from-scratch baseline throughout training, converging faster in early stages and reaching a higher peak success.
 
@@ -668,7 +698,7 @@ Different robot platforms have different action dimensionalities and semantics (
 
 Table 10: **Projection design ablation.** Results are task-average success rates (%). All co-training variants share the same training recipe.
 
-As shown in Table 10, all co-training projection designs achieve performance comparable to the single-embodiment baselines on both benchmarks (Bridge single-train 62.8% vs. co-train $\sim$63%; Robocasa single-train 53.4% vs. co-train 52–53%), confirming that multi-embodiment co-training introduces no significant penalty relative to training on each dataset independently. Among the three designs, performance differences are marginal ($<$1.2% absolute on both benchmarks), indicating that the choice of projection architecture has limited impact on task success once a shared latent space is established. However, Zero-Padding is architecturally the lightest: it requires only $2h\,d_{\max}$ projection parameters compared with $2h\sum_i d_i$ for Multi-MLP and Concatenation. We therefore adopt **Zero-Padding** as the default projection design.
+As shown in Table 10, all co-training projection designs achieve performance comparable to the single-embodiment baselines on both benchmarks (Bridge single-train 62.8% vs. co-train $\sim$63%; Robocasa single-train 53.4% vs. co-train 52–53%), confirming that multi-embodiment co-training introduces no significant penalty relative to training on each dataset independently. Among the three designs, performance differences are marginal (&lt;1.2% absolute on both benchmarks), indicating that the choice of projection architecture has limited impact on task success once a shared latent space is established. However, Zero-Padding is architecturally the lightest: it requires only $2h\,d_{\max}$ projection parameters compared with $2h\sum_i d_i$ for Multi-MLP and Concatenation. We therefore adopt **Zero-Padding** as the default projection design.
 
 ### 5.2.3 Effect of RL Post-Training
 
@@ -685,7 +715,7 @@ Table 11: **Cumulative effect of post-training stages.** Each row adds one stage
 
 As shown in Table 11, each post-training stage provides complementary gains. SFT delivers large improvements across all benchmarks by specializing the general-purpose CPT representations to downstream task distributions. RL then provides a further uplift on top of SFT, with the largest gain on SimplerEnv (+2.9 pp, from 70.8% to 73.7%), the environment in which RL rollouts are collected. This confirms that directly optimizing closed-loop task success captures policy improvements that the imitation objective alone cannot.
 
-More importantly, the RL gains are not confined to the training environment. On benchmarks that are *not* part of the RL rollout distribution, performance is preserved or mildly improved: RoboCasa increases by 0.7 pp, RoboTwin-Hard by 0.1 pp, LIBERO by 0.1 pp, and the OOD evaluation on SimplerEnv-OOD by 0.4 pp. RoboTwin-Easy exhibits negligible changes ($<$0.6 pp), confirming that RL does not cause catastrophic forgetting on held-out tasks. On the DOMINO dynamic manipulation benchmark, which tests zero-shot generalization to moving objects, both SR (25.7% $\to$ 26.6%) and MS (39.1 $\to$ 39.5) improve despite the complete absence of dynamic manipulation data during RL training. These results indicate that task-success optimization in simulation preserves performance with mild positive transfer: the policy learns to execute more decisively and recover from compounding errors, benefits that generalize across evaluation settings.
+More importantly, the RL gains are not confined to the training environment. On benchmarks that are *not* part of the RL rollout distribution, performance is preserved or mildly improved: RoboCasa increases by 0.7 pp, RoboTwin-Hard by 0.1 pp, LIBERO by 0.1 pp, and the OOD evaluation on SimplerEnv-OOD by 0.4 pp. RoboTwin-Easy exhibits negligible changes (&lt;0.6 pp), confirming that RL does not cause catastrophic forgetting on held-out tasks. On the DOMINO dynamic manipulation benchmark, which tests zero-shot generalization to moving objects, both SR (25.7% $\to$ 26.6%) and MS (39.1 $\to$ 39.5) improve despite the complete absence of dynamic manipulation data during RL training. These results indicate that task-success optimization in simulation preserves performance with mild positive transfer: the policy learns to execute more decisively and recover from compounding errors, benefits that generalize across evaluation settings.
 
 ### 5.2.4 State Conditioning
 
@@ -705,7 +735,7 @@ Many robot learning methods condition the policy on explicit proprioceptive stat
 
 Table 12: State conditioning ablation on RoboTwin-2.0 (success rates, %).
 
-As shown in Table 12, incorporating proprioceptive state yields only marginal gains regardless of the injection strategy: at most +0.7 pp on Easy and +1.3 pp on Hard relative to the vision-only baseline. The two injection strategies perform comparably ($\leq$0.4 pp difference), suggesting that neither the VLM’s semantic processing nor the DiT’s continuous conditioning offers a clear advantage for encoding joint-angle information. We attribute the limited impact of state conditioning to two factors. First, the multi-view visual observations already provide sufficient information about the robot’s current configuration, especially for tasks where the end-effector is visible in at least one camera view. Second, the flow-matching action decoder predicts relative action displacements rather than absolute poses, reducing the need for an explicit current-state reference. Given the limited benefits and the additional complexity of maintaining embodiment-specific state interfaces across diverse platforms, we opt not to include state conditioning in our default framework, keeping the embodiment-aware text prompt as the sole platform-specific input.
+As shown in Table 12, incorporating proprioceptive state yields only marginal gains regardless of the injection strategy: at most +0.7 pp on Easy and +1.3 pp on Hard relative to the vision-only baseline. The two injection strategies perform comparably ($\leq$0.4 pp difference), suggesting that neither the VLM's semantic processing nor the DiT's continuous conditioning offers a clear advantage for encoding joint-angle information. We attribute the limited impact of state conditioning to two factors. First, the multi-view visual observations already provide sufficient information about the robot's current configuration, especially for tasks where the end-effector is visible in at least one camera view. Second, the flow-matching action decoder predicts relative action displacements rather than absolute poses, reducing the need for an explicit current-state reference. Given the limited benefits and the additional complexity of maintaining embodiment-specific state interfaces across diverse platforms, we opt not to include state conditioning in our default framework, keeping the embodiment-aware text prompt as the sole platform-specific input.
 
 # 6 Conclusion
 
@@ -721,30 +751,30 @@ These limitations motivate several future directions. Scaling real-world interac
 
 ## Core Contributors
 
-@LLLLL@ Qiuyue Wang$^{*}$ & Mingsheng Li$^{*}$ & Jian Guan$^{*}$ & Jinhui Ye & Sicheng Xie\
-Yitao Liu & Junhao Chen & Zhixuan Liang & Jie Zhang & Xintong Hu\
-Xuhong Huang & Pei Lin & Junyang Lin & Dayiheng Liu & Shuai Bai$^{\dagger}$\
-Jingren Zhou & & & &\
+Qiuyue Wang<sup>*</sup>, Mingsheng Li<sup>*</sup>, Jian Guan<sup>*</sup>, Jinhui Ye, Sicheng Xie\
+Yitao Liu, Junhao Chen, Zhixuan Liang, Jie Zhang, Xintong Hu\
+Xuhong Huang, Pei Lin, Junyang Lin, Dayiheng Liu, Shuai Bai<sup>†</sup>\
+Jingren Zhou
 
 ## Contributors
 
-@LLLLL@ Jiazhao Zhang & Haoqi Yuan & Gengze Zhou & Hang Yin & Ye Wang\
-Yiyang Huang & Zixing Lei & Wujian Peng & Delin Chen & Yingming Zheng\
-Jingyang Fan & Xianwei Zhuang & Xin Zhou & Haoyang Li & Anzhe Chen\
-Tong Zhang & Xuejing Liu & Yuchong Sun & Ruizhe Chen & Zhaohai Li\
-Chenxu Lü & Zhibo Yang & Tao Yu & Xionghui Chen &\
+Jiazhao Zhang, Haoqi Yuan, Gengze Zhou, Hang Yin, Ye Wang\
+Yiyang Huang, Zixing Lei, Wujian Peng, Delin Chen, Yingming Zheng\
+Jingyang Fan, Xianwei Zhuang, Xin Zhou, Haoyang Li, Anzhe Chen\
+Tong Zhang, Xuejing Liu, Yuchong Sun, Ruizhe Chen, Zhaohai Li\
+Chenxu Lü, Zhibo Yang, Tao Yu, Xionghui Chen
 
 ## Acknowledgements
 
 We thank Jun Huang, Jianlou Si, Chao Wang, and Nana Jiang for their strong support on simulation environments and reinforcement learning.
 
-$^{*}$Equal contribution. $^{\dagger}$Corresponding author.
+<sup>*</sup>Equal contribution. <sup>†</sup>Corresponding author.
 
 ## References
 
-[1] Javier Romero, Dimitrios Tzionas, and Michael J Black. Embodied hands: modeling and capturing hands and bodies together. , 36(6):1–17, 2017.
+[1] Javier Romero, Dimitrios Tzionas, and Michael J Black. Embodied hands: modeling and capturing hands and bodies together. ACM Transactions on Graphics (TOG), 36(6):1–17, 2017.
 
-[2] Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Yang Fan, Kai Dang, Mengfei Du, Xuancheng Ren, Rui Men, Dayiheng Liu, Chang Zhou, Jingren Zhou, and Junyang Lin. Qwen2-vl: Enhancing vision-language model’s perception of the world at any resolution. , 2024.
+[2] Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Yang Fan, Kai Dang, Mengfei Du, Xuancheng Ren, Rui Men, Dayiheng Liu, Chang Zhou, Jingren Zhou, and Junyang Lin. Qwen2-vl: Enhancing vision-language model's perception of the world at any resolution. arXiv:2409.12191, 2024.
 
 [3] Songming Liu, Lingxuan Wu, Bangguo Li, Hengkai Tan, Huayu Chen, Zhengyi Wang, Ke Xu, Hang Su, and Jun Zhu. Rdt-1b: a diffusion foundation model for bimanual manipulation, 2025.
 
@@ -756,13 +786,13 @@ $^{*}$Equal contribution. $^{\dagger}$Corresponding author.
 
 [7] AgiBot-World-Contributors, Qingwen Bu, Jisong Cai, Li Chen, et al. Agibot world colosseo: A large-scale manipulation platform for scalable and intelligent embodied systems, 2025.
 
-[8] Shuai Bai, Yuxuan Cai, Ruizhe Chen, Keqin Chen, Xionghui Chen, Zesen Cheng, Lianghao Deng, Wei Ding, Chang Gao, Chunjiang Ge, et al. Qwen3-vl technical report. , 2025.
+[8] Shuai Bai, Yuxuan Cai, Ruizhe Chen, Keqin Chen, Xionghui Chen, Zesen Cheng, Lianghao Deng, Wei Ding, Chang Gao, Chunjiang Ge, et al. Qwen3-vl technical report. arXiv preprint arXiv:2511.21631, 2025.
 
 [9] Eric Jang, Alex Irpan, Mohi Khansari, Daniel Kappler, Frederik Ebert, Corey Lynch, Sergey Levine, and Chelsea Finn. Bc-z: Zero-shot task generalization with robotic imitation learning, 2022.
 
-[10] Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom, Karol Hausman, Brian Ichter, et al. $\pi_0$: A vision-language-action flow model for general robot control. , 2024.
+[10] Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom, Karol Hausman, Brian Ichter, et al. $\pi_0$: A vision-language-action flow model for general robot control. arXiv preprint arXiv:2410.24164, 2024.
 
-[11] Kevin Black, Noah Brown, James Darpinian, Karan Dhabalia, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Manuel Galliker, Dibya Ghosh, Lachy Groom, Karol Hausman, Brian Ichter, Szymon Jakubczak, Tim Jones, Liyiming Ke, Devin LeBlanc, Sergey Levine, Adrian Li-Bell, Mohith Mothukuri, Suraj Nair, Karl Pertsch, Allen Ren, Lucy Xiaoyang Shi, Laura Smith, Jost Tobias Springenberg, Kyle Stachowicz, James Tanner, Quan Vuong, Homer Walke, Anna Walling, Haohuan Wang, Lili Yu, and Ury Zhilinsky. $\pi$0.5: A vision-language-action flow model for general robot control. Technical report, Physical Intelligence, 2025.
+[11] Kevin Black, Noah Brown, James Darpinian, Karan Dhabalia, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Manuel Galliker, Dibya Ghosh, Lachy Groom, Karol Hausman, Brian Ichter, Szymon Jakubczak, Tim Jones, Liyiming Ke, Devin LeBlanc, Sergey Levine, Adrian Li-Bell, Mohith Mothukuri, Suraj Nair, Karl Pertsch, Allen Ren, Lucy Xiaoyang Shi, Laura Smith, Jost Tobias Springenberg, Kyle Stachowicz, James Tanner, Quan Vuong, Homer Walke, Anna Walling, Haohuan Wang, Lili Yu, and Ury Zhilinsky. $\pi_{0.5}$: A vision-language-action flow model for general robot control. Technical report, Physical Intelligence, 2025.
 
 [12] Homer Walke, Kevin Black, Abraham Lee, Moo Jin Kim, Max Du, Chongyi Zheng, Tony Zhao, Philippe Hansen-Estruch, Quan Vuong, Andre He, Vivek Myers, Kuan Fang, Chelsea Finn, and Sergey Levine. Bridgedata v2: A dataset for robot learning at scale, 2024.
 
@@ -770,9 +800,9 @@ $^{*}$Equal contribution. $^{\dagger}$Corresponding author.
 
 [14] Kai Chen, Yanze Li, Wenhua Zhang, Yanxin Liu, Pengxiang Li, Ruiyuan Gao, Lanqing Hong, Meng Tian, Xinhai Zhao, Zhenguo Li, et al. Automated evaluation of large vision-language models on self-driving corner cases. In *IEEE/CVF Winter Conference on Applications of Computer Vision*, pages 7817–7826, 2025.
 
-[15] Xinyi Chen, Yilun Chen, Yanwei Fu, Ning Gao, Jiaya Jia, Weiyang Jin, Hao Li, Yao Mu, Jiangmiao Pang, Yu Qiao, et al. Internvla-m1: A spatially guided vision-language-action framework for generalist robot policy. , 2025.
+[15] Xinyi Chen, Yilun Chen, Yanwei Fu, Ning Gao, Jiaya Jia, Weiyang Jin, Hao Li, Yao Mu, Jiangmiao Pang, Yu Qiao, et al. Internvla-m1: A spatially guided vision-language-action framework for generalist robot policy. arXiv preprint arXiv:2510.13778, 2025.
 
-[16] An-Chieh Cheng, Yandong Ji, Zhaojing Yang, Xueyan Zou, Jan Kautz, Erdem Biyik, Hongxu Yin, Sifei Liu, and Xiaolong Wang. : Legged robot vision-language-action model for navigation. In *Robotics: Science and Systems (RSS)*, 2025.
+[16] An-Chieh Cheng, Yandong Ji, Zhaojing Yang, Xueyan Zou, Jan Kautz, Erdem Biyik, Hongxu Yin, Sifei Liu, and Xiaolong Wang. NaVILA: Legged robot vision-language-action model for navigation. In *Robotics: Science and Systems (RSS)*, 2025.
 
 [17] Cheng Chi, Zhenjia Xu, Siyuan Feng, Eric Cousineau, Yilun Du, Benjamin Burchfiel, Russ Tedrake, and Shuran Song. Diffusion policy: Visuomotor policy learning via action diffusion. In *Robotics: Science and Systems (RSS)*, 2023.
 
@@ -780,31 +810,31 @@ $^{*}$Equal contribution. $^{\dagger}$Corresponding author.
 
 [19] Matei Ciocarlie, Corey Goldfeder, and Peter Allen. Dexterous grasping via eigengrasps: A low-dimensional approach to a high-complexity problem. In *Robotics: Science and systems manipulation workshop-sensing and adapting to the real world*, 2007.
 
-[20] StarVLA Community. Starvla: A lego-like codebase for vision-language-action model developing. , 2026.
+[20] StarVLA Community. Starvla: A lego-like codebase for vision-language-action model developing. arXiv preprint arXiv:2604.05014, 2026.
 
-[21] Charles Corbiere, Simon Roburin, Syrielle Montariol, Antoine Bosselut, and Alexandre Alahi. Retrieval-based interleaved visual chain-of-thought in real-world driving scenarios. , 2025.
+[21] Charles Corbiere, Simon Roburin, Syrielle Montariol, Antoine Bosselut, and Alexandre Alahi. Retrieval-based interleaved visual chain-of-thought in real-world driving scenarios. arXiv preprint arXiv:2501.04671, 2025.
 
-[22] Dima Damen, Hazel Doughty, Giovanni Maria Farinella, Sanja Fidler, Antonino Furnari, Evangelos Kazakos, Davide Moltisanti, Jonathan Munro, Toby Perrett, Will Price, and Michael Wray. Rescaling egocentric vision: Collection, pipeline and challenges for epic-kitchens-100. , 130:33–55, 2022.
+[22] Dima Damen, Hazel Doughty, Giovanni Maria Farinella, Sanja Fidler, Antonino Furnari, Evangelos Kazakos, Davide Moltisanti, Jonathan Munro, Toby Perrett, Will Price, and Michael Wray. Rescaling egocentric vision: Collection, pipeline and challenges for epic-kitchens-100. International Journal of Computer Vision, 130:33–55, 2022.
 
 [23] Thierry Deruyttere, Simon Vandenhende, Dusan Grujicic, Luc Van Gool, and Marie Francine Moens. Talk2car: Taking control of your self-driving car. In *Proceedings of the conference on empirical methods in natural language processing*, pages 2088–2098, 2019.
 
-[24] Alexander Khazatsky, Karl Pertsch, Suraj Nair, Ashwin Balakrishna, Sudeep Dasari, Siddharth Karamcheti, Soroush Nasiriany, Mohan Kumar Srirama, Lawrence Yunliang Chen, Kirsty Ellis, et al. : A large-scale in-the-wild robot manipulation dataset, 2024.
+[24] Alexander Khazatsky, Karl Pertsch, Suraj Nair, Ashwin Balakrishna, Sudeep Dasari, Siddharth Karamcheti, Soroush Nasiriany, Mohan Kumar Srirama, Lawrence Yunliang Chen, Kirsty Ellis, et al. DROID: A large-scale in-the-wild robot manipulation dataset, 2024.
 
-[25] Karim Elmaaroufi, Liheng Lai, Justin Svegliato, Yutong Bai, Sanjit A Seshia, and Matei Zaharia. Graid: Enhancing spatial reasoning of vlms through high-fidelity data generation. , 2025.
+[25] Karim Elmaaroufi, Liheng Lai, Justin Svegliato, Yutong Bai, Sanjit A Seshia, and Matei Zaharia. Graid: Enhancing spatial reasoning of vlms through high-fidelity data generation. arXiv preprint arXiv:2510.22118, 2025.
 
 [26] Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim Entezari, Jonas Müller, Harry Saini, Yam Levi, Dominik Lorenz, Axel Sauer, Frederic Boesel, Dustin Podell, Tim Dockhorn, Zion English, Kyle Lacey, Alex Goodwin, Yannik Marek, and Robin Rombach. Scaling rectified flow transformers for high-resolution image synthesis. In *Proceedings of the 41st International Conference on Machine Learning (ICML)*, pages 12606–12633, 2024.
 
 [27] Jianwu Fang, Lei-lei Li, Junfei Zhou, Junbin Xiao, Hongkai Yu, Chen Lv, Jianru Xue, and Tat-Seng Chua. Abductive ego-view accident video understanding for safe driving perception. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 22030–22040, 2024.
 
-[28] Heng Fang, Shangru Li, Shuhan Wang, Xuanyang Xi, Dingkang Liang, and Xiang Bai. Towards generalizable robotic manipulation in dynamic environments. , 2026.
+[28] Heng Fang, Shangru Li, Shuhan Wang, Xuanyang Xi, Dingkang Liang, and Xiang Bai. Towards generalizable robotic manipulation in dynamic environments. arXiv preprint arXiv:2603.15620, 2026.
 
-[29] Zipeng Fu, Tony Z Zhao, and Chelsea Finn. Mobile aloha: Learning bimanual mobile manipulation with low-cost whole-body teleoperation. , 2024.
+[29] Zipeng Fu, Tony Z Zhao, and Chelsea Finn. Mobile aloha: Learning bimanual mobile manipulation with low-cost whole-body teleoperation. arXiv preprint arXiv:2401.02117, 2024.
 
 [30] Tao Jiang, Tianyuan Yuan, Yicheng Liu, Chenhao Lu, et al. Galaxea open-world dataset and G0 dual-system VLA model, 2025.
 
 [31] Kristen Grauman, Andrew Westbury, Eugene Byrne, Zachary Chavis, Antonino Furnari, Rohit Girdhar, Jackson Hamburger, Hao Jiang, Miao Liu, Xingyu Liu, et al. Ego4d: Around the world in 3,000 hours of egocentric video. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 18995–19012, 2022.
 
-[32] Yuhan Hao, Zhengning Li, Lei Sun, Weilong Wang, Naixin Yi, Sheng Song, Caihong Qin, Mofan Zhou, Yifei Zhan, and Xianpeng Lang. Driveaction: A benchmark for exploring human-like driving decisions in vla models. , 2025.
+[32] Yuhan Hao, Zhengning Li, Lei Sun, Weilong Wang, Naixin Yi, Sheng Song, Caihong Qin, Mofan Zhou, Yifei Zhan, and Xianpeng Lang. Driveaction: A benchmark for exploring human-like driving decisions in vla models. arXiv preprint arXiv:2506.05667, 2025.
 
 [33] Ryan Hoque, Peide Huang, David J. Yoon, Mouli Sivapurapu, and Jian Zhang. Egodex: Learning dexterous manipulation from large-scale egocentric video. In *International Conference on Learning Representations (ICLR)*, 2026.
 
@@ -812,53 +842,53 @@ $^{*}$Equal contribution. $^{\dagger}$Corresponding author.
 
 [35] Yuichi Inoue, Yuki Yada, Kotaro Tanahashi, and Yu Yamaguchi. Nuscenes-mqa: Integrated evaluation of captions and qa for autonomous driving datasets using markup annotations. In *Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision*, pages 930–938, 2024.
 
-[36] Physical Intelligence, Bo Ai, Ali Amin, Raichelle Aniceto, Ashwin Balakrishna, Greg Balke, Kevin Black, George Bokinsky, Shihao Cao, Thomas Charbonnier, et al. $\pi_{0.7}$: a steerable generalist robotic foundation model with emergent capabilities. , 2026.
+[36] Physical Intelligence, Bo Ai, Ali Amin, Raichelle Aniceto, Ashwin Balakrishna, Greg Balke, Kevin Black, George Bokinsky, Shihao Cao, Thomas Charbonnier, et al. $\pi_{0.7}$: a steerable generalist robotic foundation model with emergent capabilities. arXiv preprint arXiv:2604.15483, 2026.
 
 [37] Yang Tian, Yuyin Yang, Yiman Xie, Zetao Cai, Xu Shi, Ning Gao, Hangxu Liu, Xuekun Jiang, Zherui Qiu, Feng Yuan, Yaping Li, Ping Wang, Junhao Cai, Jia Zeng, Hao Dong, and Jiangmiao Pang. Interndata-a1: Pioneering high-fidelity synthetic data for pre-training generalist policy, 2025.
 
 [38] Michael Janner, Yilun Du, Joshua Tenenbaum, and Sergey Levine. Planning with diffusion for flexible behavior synthesis. In *International Conference on Machine Learning*, pages 9902–9915. PMLR, 2022.
 
-[39] Xiaosong Jia, Yuqian Shao, Zhenjie Yang, Qifeng Li, Zhiyuan Zhang, and Junchi Yan. Bench2drive-vl: Benchmarks for closed-loop autonomous driving with vision-language models. , 2026.
+[39] Xiaosong Jia, Yuqian Shao, Zhenjie Yang, Qifeng Li, Zhiyuan Zhang, and Junchi Yan. Bench2drive-vl: Benchmarks for closed-loop autonomous driving with vision-language models. arXiv preprint arXiv:2604.01259, 2026.
 
-[40] Bo Jiang, Shaoyu Chen, Bencheng Liao, Xingyu Zhang, Wei Yin, Qian Zhang, Chang Huang, Wenyu Liu, and Xinggang Wang. Senna: Bridging large vision-language models and end-to-end autonomous driving. , 2024.
+[40] Bo Jiang, Shaoyu Chen, Bencheng Liao, Xingyu Zhang, Wei Yin, Qian Zhang, Chang Huang, Wenyu Liu, and Xinggang Wang. Senna: Bridging large vision-language models and end-to-end autonomous driving. arXiv preprint arXiv:2410.22313, 2024.
 
 [41] Simar Kareer, Dhruv Patel, Ryan Punamiya, Pranay Mathur, Shuo Cheng, Chen Wang, Judy Hoffman, and Danfei Xu. Egomimic: Scaling imitation learning via egocentric video. In *2025 IEEE International Conference on Robotics and Automation (ICRA)*, pages 13226–13233. IEEE, 2025.
 
 [42] Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna, Suraj Nair, Rafael Rafailov, Ethan P Foster, Pannag R Sanketi, Quan Vuong, et al. Openvla: An open-source vision-language-action model. In *8th Annual Conference on Robot Learning*, 2024.
 
-[43] Moo Jin Kim, Chelsea Finn, and Percy Liang. Fine-tuning vision-language-action models: Optimizing speed and success. , 2025.
+[43] Moo Jin Kim, Chelsea Finn, and Percy Liang. Fine-tuning vision-language-action models: Optimizing speed and success. arXiv preprint arXiv:2502.19645, 2025.
 
 [44] Jacob Krantz, Erik Wijmans, Arjun Majundar, Dhruv Batra, and Stefan Lee. Beyond the nav-graph: Vision and language navigation in continuous environments. In *European Conference on Computer Vision (ECCV)*, 2020.
 
 [45] Alexander Ku, Peter Anderson, Roma Patel, Eugene Ie, and Jason Baldridge. Room-across-room: Multilingual vision-and-language navigation with dense spatiotemporal grounding. In *Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)*, pages 4392–4412, 2020.
 
-[46] Xuanlin Li, Kyle Hsu, Jiayuan Gu, Karl Pertsch, Oier Mees, Homer Rich Walke, Chuyuan Fu, Ishikaa Lunawat, Isabel Sieh, Sean Kirmani, Sergey Levine, Jiajun Wu, Chelsea Finn, Hao Su, Quan Vuong, and Ted Xiao. Evaluating real-world robot manipulation policies in simulation. , 2024.
+[46] Xuanlin Li, Kyle Hsu, Jiayuan Gu, Karl Pertsch, Oier Mees, Homer Rich Walke, Chuyuan Fu, Ishikaa Lunawat, Isabel Sieh, Sean Kirmani, Sergey Levine, Jiajun Wu, Chelsea Finn, Hao Su, Quan Vuong, and Ted Xiao. Evaluating real-world robot manipulation policies in simulation. arXiv preprint arXiv:2405.05941, 2024.
 
 [47] Yongkang Li, Kaixin Xiong, Xiangyu Guo, Fang Li, Sixu Yan, Gangwei Xu, Lijun Zhou, Long Chen, Haiyang Sun, Bing Wang, et al. Recogdrive: A reinforced cognitive framework for end-to-end autonomous driving. In *International Conference on Learning Representations*, 2026.
 
 [48] Qixiu Li, Yu Deng, Yaobo Liang, Lin Luo, Lei Zhou, Chengtang Yao, Lingqi Zeng, Zhiyuan Feng, Huizhi Liang, Sicheng Xu, Yizhong Zhang, Xi Chen, Hao Chen, Lily Sun, Dong Chen, Jiaolong Yang, and Baining Guo. Scalable vision-language-action model pretraining for robotic manipulation with real-life human activity videos. In *IEEE International Conference on Robotics and Automation (ICRA)*, 2026.
 
-[49] Lin Li, Qihang Zhang, Yiming Luo, Shuai Yang, Ruilin Wang, Fei Han, Mingrui Yu, Zelin Gao, Nan Xue, Xing Zhu, et al. Causal world modeling for robot control. , 2026.
+[49] Lin Li, Qihang Zhang, Yiming Luo, Shuai Yang, Ruilin Wang, Fei Han, Mingrui Yu, Zelin Gao, Nan Xue, Xing Zhu, et al. Causal world modeling for robot control. arXiv preprint arXiv:2601.21998, 2026.
 
 [50] Dingkang Liang, Cheng Zhang, Xiaopeng Xu, Jianzhong Ju, Zhenbo Luo, and Xiang Bai. Cook and clean together: Teaching embodied agents for parallel task execution. In *Proceedings of the AAAI Conference on Artificial Intelligence*, volume 40, pages 18415–18424, 2026.
 
 [51] Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le. Flow matching for generative modeling. In *The Eleventh International Conference on Learning Representations (ICLR)*, 2023.
 
-[52] Bo Liu, Yifeng Zhu, Chongkai Gao, Yifeng Feng, Qiang Liu, Yuke Zhu, and Peter Stone. : Benchmarking knowledge transfer for lifelong robot learning. , 2023.
+[52] Bo Liu, Yifeng Zhu, Chongkai Gao, Yifeng Feng, Qiang Liu, Yuke Zhu, and Peter Stone. LIBERO: Benchmarking knowledge transfer for lifelong robot learning. Advances in Neural Information Processing Systems (NeurIPS), 2023.
 
 [53] Songming Liu, Lingxuan Wu, Bangguo Li, Hengkai Tan, Huayu Chen, Zhengyi Wang, Ke Xu, Hang Su, and Jun Zhu. Rdt-1b: a diffusion foundation model for bimanual manipulation. In *International Conference on Learning Representations*, 2025.
 
-[54] Hao Luo, Yicheng Feng, Wanpeng Zhang, Sipeng Zheng, Ye Wang, Haoqi Yuan, Jiazheng Liu, Chaoyi Xu, Qin Jin, and Zongqing Lu. Being-h0: Vision-language-action pretraining from large-scale human videos. , 2025.
+[54] Hao Luo, Yicheng Feng, Wanpeng Zhang, Sipeng Zheng, Ye Wang, Haoqi Yuan, Jiazheng Liu, Chaoyi Xu, Qin Jin, and Zongqing Lu. Being-h0: Vision-language-action pretraining from large-scale human videos. arXiv preprint arXiv:2507.15597, 2025.
 
-[55] Hao Luo, Ye Wang, Wanpeng Zhang, Sipeng Zheng, Ziheng Xi, Chaoyi Xu, Haiweng Xu, Haoqi Yuan, Chi Zhang, Yiqing Wang, Yicheng Feng, and Zongqing Lu. Being-h0.5: Scaling human-centric robot learning for cross-embodiment generalization. , 2026.
+[55] Hao Luo, Ye Wang, Wanpeng Zhang, Sipeng Zheng, Ziheng Xi, Chaoyi Xu, Haiweng Xu, Haoqi Yuan, Chi Zhang, Yiqing Wang, Yicheng Feng, and Zongqing Lu. Being-h0.5: Scaling human-centric robot learning for cross-embodiment generalization. arXiv preprint arXiv:2601.12993, 2026.
 
 [56] Ana-Maria Marcu, Long Chen, Jan Hünermann, Alice Karnsund, Benoit Hanotte, Prajwal Chidananda, Saurabh Nair, Vijay Badrinarayanan, Alex Kendall, Jamie Shotton, et al. Lingoqa: Visual question answering for autonomous driving. In *European Conference on Computer Vision*, pages 252–269, 2024.
 
-[57] Mayank Mittal, Pascal Roth, James Tigue, Antoine Richard, Octi Zhang, Peter Du, Antonio Serrano-Muñoz, Xinjie Yao, René Zurbrügg, Nikita Rudin, Lukasz Wawrzyniak, Milad Rakhsha, Alain Denzler, Eric Heiden, Ales Borovicka, Ossama Ahmed, Iretiayo Akinola, Abrar Anwar, Mark T. Carlson, Ji Yuan Feng, Animesh Garg, Renato Gasoto, Lionel Gulich, Yijie Guo, M. Gussert, Alex Hansen, Mihir Kulkarni, Chenran Li, Wei Liu, Viktor Makoviychuk, Grzegorz Malczyk, Hammad Mazhar, Masoud Moghani, Adithyavairavan Murali, Michael Noseworthy, Alexander Poddubny, Nathan Ratliff, Welf Rehberg, Clemens Schwarke, Ritvik Singh, James Latham Smith, Bingjie Tang, Ruchik Thaker, Matthew Trepte, Karl Van Wyk, Fangzhou Yu, Alex Millane, Vikram Ramasamy, Remo Steiner, Sangeeta Subramanian, Clemens Volk, CY Chen, Neel Jawale, Ashwin Varghese Kuruttukulam, Michael A. Lin, Ajay Mandlekar, Karsten Patzwaldt, John Welsh, Huihua Zhao, Fatima Anes, Jean-Francois Lafleche, Nicolas Moënne-Loccoz, Soowan Park, Rob Stepinski, Dirk Van Gelder, Chris Amevor, Jan Carius, Jumyung Chang, Anka He Chen, Pablo de Heras Ciechomski, Gilles Daviet, Mohammad Mohajerani, Julia von Muralt, Viktor Reutskyy, Michael Sauter, Simon Schirm, Eric L. Shi, Pierre Terdiman, Kenny Vilella, Tobias Widmer, Gordon Yeoman, Tiffany Chen, Sergey Grizan, Cathy Li, Lotus Li, Connor Smith, Rafael Wiltz, Kostas Alexis, Yan Chang, David Chu, Linxi "Jim" Fan, Farbod Farshidian, Ankur Handa, Spencer Huang, Marco Hutter, Yashraj Narang, Soha Pouya, Shiwei Sheng, Yuke Zhu, Miles Macklin, Adam Moravanszky, Philipp Reist, Yunrong Guo, David Hoeller, and Gavriel State. Isaac lab: A gpu-accelerated simulation framework for multi-modal robot learning. , 2025.
+[57] Mayank Mittal, Pascal Roth, James Tigue, Antoine Richard, Octi Zhang, Peter Du, Antonio Serrano-Muñoz, Xinjie Yao, René Zurbrügg, Nikita Rudin, Lukasz Wawrzyniak, Milad Rakhsha, Alain Denzler, Eric Heiden, Ales Borovicka, Ossama Ahmed, Iretiayo Akinola, Abrar Anwar, Mark T. Carlson, Ji Yuan Feng, Animesh Garg, Renato Gasoto, Lionel Gulich, Yijie Guo, M. Gussert, Alex Hansen, Mihir Kulkarni, Chenran Li, Wei Liu, Viktor Makoviychuk, Grzegorz Malczyk, Hammad Mazhar, Masoud Moghani, Adithyavairavan Murali, Michael Noseworthy, Alexander Poddubny, Nathan Ratliff, Welf Rehberg, Clemens Schwarke, Ritvik Singh, James Latham Smith, Bingjie Tang, Ruchik Thaker, Matthew Trepte, Karl Van Wyk, Fangzhou Yu, Alex Millane, Vikram Ramasamy, Remo Steiner, Sangeeta Subramanian, Clemens Volk, CY Chen, Neel Jawale, Ashwin Varghese Kuruttukulam, Michael A. Lin, Ajay Mandlekar, Karsten Patzwaldt, John Welsh, Huihua Zhao, Fatima Anes, Jean-Francois Lafleche, Nicolas Moënne-Loccoz, Soowan Park, Rob Stepinski, Dirk Van Gelder, Chris Amevor, Jan Carius, Jumyung Chang, Anka He Chen, Pablo de Heras Ciechomski, Gilles Daviet, Mohammad Mohajerani, Julia von Muralt, Viktor Reutskyy, Michael Sauter, Simon Schirm, Eric L. Shi, Pierre Terdiman, Kenny Vilella, Tobias Widmer, Gordon Yeoman, Tiffany Chen, Sergey Grizan, Cathy Li, Lotus Li, Connor Smith, Rafael Wiltz, Kostas Alexis, Yan Chang, David Chu, Linxi "Jim" Fan, Farbod Farshidian, Ankur Handa, Spencer Huang, Marco Hutter, Yashraj Narang, Soha Pouya, Shiwei Sheng, Yuke Zhu, Miles Macklin, Adam Moravanszky, Philipp Reist, Yunrong Guo, David Hoeller, and Gavriel State. Isaac lab: A gpu-accelerated simulation framework for multi-modal robot learning. arXiv preprint arXiv:2511.04831, 2025.
 
 [58] Yao Mu, Tianxing Chen, Shijia Peng, Zanxin Chen, Zeyu Gao, Yude Zou, Lunkai Lin, Zhiqiang Xie, and Ping Luo. Robotwin: Dual-arm robot benchmark with generative digital twins (early version). In *European Conference on Computer Vision*, pages 264–273. Springer, 2024.
 
-[59] Soroush Nasiriany, Abhiram Maddukuri, Lance Zhang, Adeet Parikh, Aaron Lo, Abhishek Joshi, Ajay Mandlekar, and Yuke Zhu. : Large-scale simulation of everyday tasks for generalist robots. In *Robotics: Science and Systems (RSS)*, 2024.
+[59] Soroush Nasiriany, Abhiram Maddukuri, Lance Zhang, Adeet Parikh, Aaron Lo, Abhishek Joshi, Ajay Mandlekar, and Yuke Zhu. RoboCasa: Large-scale simulation of everyday tasks for generalist robots. In *Robotics: Science and Systems (RSS)*, 2024.
 
 [60] Jiazhao Zhang, Anqi Li, Yunpeng Qi, Minghan Li, Jiahang Liu, Shaoan Wang, Haoran Liu, Gengze Zhou, Yuze Wu, Xingxing Li, Yuxin Fan, Wenjun Li, Zhibo Chen, Fei Gao, Qi Wu, Zhizheng Zhang, and He Wang. Embodied navigation foundation model, 2025.
 
@@ -868,11 +898,11 @@ $^{*}$Equal contribution. $^{\dagger}$Corresponding author.
 
 [63] William Peebles and Saining Xie. Scalable diffusion models with transformers. In *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)*, pages 4195–4205, 2023.
 
-[64] Karl Pertsch, Kyle Stachowicz, Brian Ichter, Danny Driess, Suraj Nair, Quan Vuong, Oier Mees, Chelsea Finn, and Sergey Levine. Fast: Efficient action tokenization for vision-language-action models. , 2025.
+[64] Karl Pertsch, Kyle Stachowicz, Brian Ichter, Danny Driess, Suraj Nair, Quan Vuong, Oier Mees, Chelsea Finn, and Sergey Levine. Fast: Efficient action tokenization for vision-language-action models. arXiv preprint arXiv:2501.09747, 2025.
 
-[65] John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. Proximal policy optimization algorithms. , abs/1707.06347, 2017.
+[65] John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. Proximal policy optimization algorithms. CoRR, abs/1707.06347, 2017.
 
-[66] Ryan Punamiya, Simar Kareer, Zeyi Liu, Josh Citron, Ri-Zhao Qiu, Xiongyi Cai, Alexey Gavryushin, Jiaqi Chen, Davide Liconti, Lawrence Y. Zhu, et al. Egoverse: An egocentric human dataset for robot learning from around the world. , 2026.
+[66] Ryan Punamiya, Simar Kareer, Zeyi Liu, Josh Citron, Ri-Zhao Qiu, Xiongyi Cai, Alexey Gavryushin, Jiaqi Chen, Davide Liconti, Lawrence Y. Zhu, et al. Egoverse: An egocentric human dataset for robot learning from around the world. arXiv preprint arXiv:2604.07607, 2026.
 
 [67] Tianwen Qian, Jingjing Chen, Linhai Zhuo, Yang Jiao, and Yu-Gang Jiang. Nuscenes-qa: A multi-modal visual question answering benchmark for autonomous driving scenario. In *Proceedings of the AAAI Conference on Artificial Intelligence*, volume 38, pages 4542–4550, 2024.
 
@@ -880,19 +910,19 @@ $^{*}$Equal contribution. $^{\dagger}$Corresponding author.
 
 [69] Qwen Team. Qwen3.5: Accelerating productivity with native multimodal agents, February 2026.
 
-[70] Shihan Wu, Xuecheng Liu, Shaoxuan Xie, Pengwei Wang, et al. : An open-sourced bimanual robotic data collection for integrated manipulation, 2025.
+[70] Shihan Wu, Xuecheng Liu, Shaoxuan Xie, Pengwei Wang, et al. RoboCOIN: An open-sourced bimanual robotic data collection for integrated manipulation, 2025.
 
 [71] XLANG Lab. Introducing roboinf: A scalable data engine for generalist robot manipulation. <https://xlang.ai/blog/roboinf>, May 2026. Blog post.
 
-[72] Kun Wu, Chengkai Hou, Jiaming Liu, Zhengping Che, Xiaozhu Ju, Zhuqin Yang, Meng Li, Yinuo Zhao, Zhiyuan Xu, Guang Yang, Shichao Fan, Xinhua Wang, Fei Liao, Zhen Zhao, Guangyu Li, Zhao Jin, Lecheng Wang, Jilei Mao, Ning Liu, Pei Ren, Qiang Zhang, Yaoxu Lyu, Mengzhen Liu, He Jingyang, Yulin Luo, Zeyu Gao, Chenxuan Li, Chenyang Gu, Yankai Fu, Di Wu, Xingyu Wang, Sixiang Chen, Zhenyu Wang, Pengju An, Siyuan Qian, Shanghang Zhang, and Jian Tang. : Benchmark on multi-embodiment intelligence normative data for robot manipulation. In *Robotics: Science and Systems XXI*, RSS2025. Robotics: Science and Systems Foundation, June 2025.
+[72] Kun Wu, Chengkai Hou, Jiaming Liu, Zhengping Che, Xiaozhu Ju, Zhuqin Yang, Meng Li, Yinuo Zhao, Zhiyuan Xu, Guang Yang, Shichao Fan, Xinhua Wang, Fei Liao, Zhen Zhao, Guangyu Li, Zhao Jin, Lecheng Wang, Jilei Mao, Ning Liu, Pei Ren, Qiang Zhang, Yaoxu Lyu, Mengzhen Liu, He Jingyang, Yulin Luo, Zeyu Gao, Chenxuan Li, Chenyang Gu, Yankai Fu, Di Wu, Xingyu Wang, Sixiang Chen, Zhenyu Wang, Pengju An, Siyuan Qian, Shanghang Zhang, and Jian Tang. RoboMIND: Benchmark on multi-embodiment intelligence normative data for robot manipulation. In *Robotics: Science and Systems XXI*, RSS2025. Robotics: Science and Systems Foundation, June 2025.
 
-[73] Chengkai Hou, Kun Wu, Jiaming Liu, Zhengping Che, et al. 2.0: A multimodal, bimanual mobile manipulation dataset for generalizable embodied intelligence, 2025.
+[73] Chengkai Hou, Kun Wu, Jiaming Liu, Zhengping Che, et al. RoboMIND 2.0: A multimodal, bimanual mobile manipulation dataset for generalizable embodied intelligence, 2025.
 
 [74] Ropedia. Xperience-10m: A large-scale egocentric multimodal dataset of human experience. <https://huggingface.co/datasets/ropedia-ai/xperience-10m>, 2026.
 
-[75] Anthony Brohan, Yevgen Chebotar, Chelsea Finn, Karol Hausman, Alexander Herzog, Daniel Ho, Julian Ibarz, Alex Irpan, Eric Jang, Ryan Julian, et al. : Robotics transformer for real-world control at scale, 2022.
+[75] Anthony Brohan, Yevgen Chebotar, Chelsea Finn, Karol Hausman, Alexander Herzog, Daniel Ho, Julian Ibarz, Alex Irpan, Eric Jang, Ryan Julian, et al. RT-1: Robotics transformer for real-world control at scale, 2022.
 
-[76] John Schulman, Philipp Moritz, Sergey Levine, Michael Jordan, and Pieter Abbeel. High-dimensional continuous control using generalized advantage estimation. , 2015.
+[76] John Schulman, Philipp Moritz, Sergey Levine, Michael Jordan, and Pieter Abbeel. High-dimensional continuous control using generalized advantage estimation. arXiv preprint arXiv:1506.02438, 2015.
 
 [77] Chonghao Sima, Katrin Renz, Kashyap Chitta, Li Chen, Hanxue Zhang, Chengen Xie, Jens Beißwenger, Ping Luo, Andreas Geiger, and Hongyang Li. Drivelm: Driving with graph visual question answering. In *European conference on computer vision*, pages 256–274, 2024.
 
@@ -900,39 +930,39 @@ $^{*}$Equal contribution. $^{\dagger}$Corresponding author.
 
 [79] Balakumar Sundaralingam, Siva Kumar Sastry Hari, Adam Fishman, Caelan Garrett, Karl Van Wyk, Valts Blukis, Alexander Millane, Helen Oleynikova, Ankur Handa, Fabio Ramos, Nathan Ratliff, and Dieter Fox. curobo: Parallelized collision-free minimum-jerk robot motion generation, 2023.
 
-[80] Gemini Robotics Team, Saminda Abeyruwan, Joshua Ainslie, Jean-Baptiste Alayrac, Montserrat Gonzalez Arenas, Travis Armstrong, Ashwin Balakrishna, Robert Baruch, Maria Bauza, Michiel Blokzijl, et al. Gemini robotics: Bringing ai into the physical world. , 2025.
+[80] Gemini Robotics Team, Saminda Abeyruwan, Joshua Ainslie, Jean-Baptiste Alayrac, Montserrat Gonzalez Arenas, Travis Armstrong, Ashwin Balakrishna, Robert Baruch, Maria Bauza, Michiel Blokzijl, et al. Gemini robotics: Bringing ai into the physical world. arXiv preprint arXiv:2503.20020, 2025.
 
 [81] Shihao Wang, Zhiding Yu, Xiaohui Jiang, Shiyi Lan, Min Shi, Nadine Chang, Jan Kautz, Ying Li, and Jose M Alvarez. Omnidrive: A holistic vision-language dataset for autonomous driving with counterfactual reasoning. In *Proceedings of the computer vision and pattern recognition conference*, pages 22442–22452, 2025.
 
-[82] Shaoan Wang, Jiazhao Zhang, Minghan Li, Jiahang Liu, Anqi Li, Kui Wu, Fangwei Zhong, Junzhi Yu, Zhizheng Zhang, and He Wang. : Embodied visual tracking in the wild. , 2025.
+[82] Shaoan Wang, Jiazhao Zhang, Minghan Li, Jiahang Liu, Anqi Li, Kui Wu, Fangwei Zhong, Junzhi Yu, Zhizheng Zhang, and He Wang. TrackVLA: Embodied visual tracking in the wild. arXiv preprint arXiv:2505.23189, 2025.
 
 [83] Yihao Wang, Pengxiang Ding, Lingxiao Li, Can Cui, Zirui Ge, Xinyang Tong, Wenxuan Song, Han Zhao, Wei Zhao, Pengxu Hou, et al. Vla-adapter: An effective paradigm for tiny-scale vision-language-action model. In *Proceedings of the AAAI conference on artificial intelligence*, volume 40, pages 18638–18646, 2026.
 
-[84] Meng Wei, Chenyang Wan, Xiqian Yu, Tai Wang, Yuqiang Yang, Xiaohan Mao, Chenming Zhu, Wenzhe Cai, Hanqing Wang, Yilun Chen, et al. Streamvln: Streaming vision-and-language navigation via slowfast context modeling. , 2025.
+[84] Meng Wei, Chenyang Wan, Xiqian Yu, Tai Wang, Yuqiang Yang, Xiaohan Mao, Chenming Zhu, Wenzhe Cai, Hanqing Wang, Yilun Chen, et al. Streamvln: Streaming vision-and-language navigation via slowfast context modeling. arXiv preprint arXiv:2507.05240, 2025.
 
-[85] Wei Wu, Fan Lu, Yunnan Wang, Shuai Yang, Shi Liu, Fangjing Wang, Shuailei Ma, He Sun, Yong Wang, Zhenqi Qiu, Houlong Xiong, Ziyu Wang, Shuai Zhou, Yiyu Ren, Kejia Zhang, Hui Yu, Jingmei Zhao, Qian Zhu, Ran Cheng, Yong-Lu Li, Yongtao Huang, Xing Zhu, Yujun Shen, and Kecheng Zheng. A pragmatic vla foundation model. , 2026.
+[85] Wei Wu, Fan Lu, Yunnan Wang, Shuai Yang, Shi Liu, Fangjing Wang, Shuailei Ma, He Sun, Yong Wang, Zhenqi Qiu, Houlong Xiong, Ziyu Wang, Shuai Zhou, Yiyu Ren, Kejia Zhang, Hui Yu, Jingmei Zhao, Qian Zhu, Ran Cheng, Yong-Lu Li, Yongtao Huang, Xing Zhu, Yujun Shen, and Kecheng Zheng. A pragmatic vla foundation model. arXiv preprint arXiv:2601.18692v1, 2026.
 
 [86] Sicheng Xie, Lingchen Meng, Zijie Diao, Haidong Cao, Zhiying Du, Shuyuan Tu, Jiaqi Leng, Qiuyue Wang, Mingsheng Li, Shuai Bai, Zuxuan Wu, and Yu-Gang Jiang. Unify robot actions in camera frame, 2026.
 
-[87] Zhenhua Xu, Yujia Zhang, Enze Xie, Zhen Zhao, Yong Guo, Kwan-Yee K Wong, Zhenguo Li, and Hengshuang Zhao. Drivegpt4: Interpretable end-to-end autonomous driving via large language model. , 9(10):8186–8193, 2024.
+[87] Zhenhua Xu, Yujia Zhang, Enze Xie, Zhen Zhao, Yong Guo, Kwan-Yee K Wong, Zhenguo Li, and Hengshuang Zhao. Drivegpt4: Interpretable end-to-end autonomous driving via large language model. IEEE Robotics and Automation Letters, 9(10):8186–8193, 2024.
 
-[88] Yandan Yang, Shuang Zeng, Tong Lin, Xinyuan Chang, Dekang Qi, Junjin Xiao, Haoyun Liu, Ronghan Chen, Yuzhi Chen, Dongjie Huo, Feng Xiong, Xing Wei, Zhiheng Ma, and Mu Xu. : Vla foundation model for robotic manipulation with action manifold learning. , 2026.
+[88] Yandan Yang, Shuang Zeng, Tong Lin, Xinyuan Chang, Dekang Qi, Junjin Xiao, Haoyun Liu, Ronghan Chen, Yuzhi Chen, Dongjie Huo, Feng Xiong, Xing Wei, Zhiheng Ma, and Mu Xu. ABot-M0: Vla foundation model for robotic manipulation with action manifold learning. arXiv preprint arXiv:2602.11236, 2026.
 
-[89] Chao Yu, Yuanqing Wang, Zhen Guo, Hao Lin, Si Xu, Hongzhi Zang, Quanlu Zhang, Yongji Wu, Chunyang Zhu, Junhao Hu, et al. Rlinf: Flexible and efficient large-scale reinforcement learning via macro-to-micro flow transformation. , 2025.
+[89] Chao Yu, Yuanqing Wang, Zhen Guo, Hao Lin, Si Xu, Hongzhi Zang, Quanlu Zhang, Yongji Wu, Chunyang Zhu, Junhao Hu, et al. Rlinf: Flexible and efficient large-scale reinforcement learning via macro-to-micro flow transformation. arXiv preprint arXiv:2509.15965, 2025.
 
-[90] Seungjun Yu, Seonho Lee, Namho Kim, Jaeyo Shin, Junsung Park, Wonjeong Ryu, Raehyuk Jung, and Hyunjung Shim. Waymoqa: A multi-view visual question answering dataset for safety-critical reasoning in autonomous driving. , 2025.
+[90] Seungjun Yu, Seonho Lee, Namho Kim, Jaeyo Shin, Junsung Park, Wonjeong Ryu, Raehyuk Jung, and Hyunjung Shim. Waymoqa: A multi-view visual question answering dataset for safety-critical reasoning in autonomous driving. arXiv preprint arXiv:2511.20022, 2025.
 
 [91] Haoqi Yuan, Bohan Zhou, Yuhui Fu, and Zongqing Lu. Cross-embodiment dexterous grasping with reinforcement learning. In *International Conference on Learning Representations (ICLR)*, 2025.
 
-[92] Jiazhao Zhang, Kunyu Wang, Rongtao Xu, Gengze Zhou, Yicong Hong, Xiaomeng Fang, Qi Wu, Zhizheng Zhang, and He Wang. Navid: Video-based vlm plans the next step for vision-and-language navigation. , 2024.
+[92] Jiazhao Zhang, Kunyu Wang, Rongtao Xu, Gengze Zhou, Yicong Hong, Xiaomeng Fang, Qi Wu, Zhizheng Zhang, and He Wang. Navid: Video-based vlm plans the next step for vision-and-language navigation. arXiv preprint arXiv:2402.15852, 2024.
 
-[93] Jiazhao Zhang, Kunyu Wang, Shaoan Wang, Minghan Li, Haoran Liu, Songlin Wei, Zhongyuan Wang, Zhizheng Zhang, and He Wang. : A video-based vision-language-action model for unifying embodied navigation tasks. , 2025.
+[93] Jiazhao Zhang, Kunyu Wang, Shaoan Wang, Minghan Li, Haoran Liu, Songlin Wei, Zhongyuan Wang, Zhizheng Zhang, and He Wang. Uni-NaVid: A video-based vision-language-action model for unifying embodied navigation tasks. Robotics: Science and Systems, 2025.
 
-[94] Jianke Zhang, Xiaoyu Chen, Qiuyue Wang, Mingsheng Li, Yanjiang Guo, Yucheng Hu, Jiajun Zhang, Shuai Bai, Junyang Lin, and Jianyu Chen. Vlm4vla: Revisiting vision-language-models in vision-language-action models. , 2026.
+[94] Jianke Zhang, Xiaoyu Chen, Qiuyue Wang, Mingsheng Li, Yanjiang Guo, Yucheng Hu, Jiajun Zhang, Shuai Bai, Junyang Lin, and Jianyu Chen. Vlm4vla: Revisiting vision-language-models in vision-language-action models. arXiv preprint arXiv:2601.03309, 2026.
 
-[95] Jinliang Zheng, Jianxiong Li, Zhihao Wang, Dongxiu Liu, Xirui Kang, Yuchun Feng, Yinan Zheng, Jiayin Zou, Yilun Chen, Jia Zeng, et al. X-vla: Soft-prompted transformer as scalable cross-embodiment vision-language-action model. , 2025.
+[95] Jinliang Zheng, Jianxiong Li, Zhihao Wang, Dongxiu Liu, Xirui Kang, Yuchun Feng, Yinan Zheng, Jiayin Zou, Yilun Chen, Jia Zeng, et al. X-vla: Soft-prompted transformer as scalable cross-embodiment vision-language-action model. arXiv preprint arXiv:2510.10274, 2025.
 
-[96] Ruijie Zheng, Dantong Niu, Yuqi Xie, Jing Wang, Mengda Xu, Yunfan Jiang, Fernando Castañeda, Fengyuan Hu, You Liang Tan, Letian Fu, Trevor Darrell, Furong Huang, Yuke Zhu, Danfei Xu, and Linxi Fan. Egoscale: Scaling dexterous manipulation with diverse egocentric human data. , 2026.
+[96] Ruijie Zheng, Dantong Niu, Yuqi Xie, Jing Wang, Mengda Xu, Yunfan Jiang, Fernando Castañeda, Fengyuan Hu, You Liang Tan, Letian Fu, Trevor Darrell, Furong Huang, Yuke Zhu, Danfei Xu, and Linxi Fan. Egoscale: Scaling dexterous manipulation with diverse egocentric human data. arXiv preprint arXiv:2602.16710, 2026.
 
 [97] Yuchen Zhou, Jiayu Tang, Xiaoyan Xiao, Yueyao Lin, Linkai Liu, Zipeng Guo, Hao Fei, Xiaobo Xia, and Chao Gou. Where, what, why: Towards explainable driver attention prediction. In *Proceedings of the IEEE/CVF International Conference on Computer Vision*, pages 2675–2685, 2025.
 

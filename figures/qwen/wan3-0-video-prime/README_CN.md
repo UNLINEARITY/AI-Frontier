@@ -1,3 +1,3 @@
-# 万相3.0 视频生成 API 参考
+# Wan3.0 Video Generation API Reference
 
 [阅读报告](../../../abstracts/qwen/wan3-0-video-prime.md)

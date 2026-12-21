@@ -27,7 +27,7 @@ We present Voxtral Mini and Voxtral Small, two multimodal audio chat models. Vox
 
 This paper describes Voxtral Mini and Voxtral Small, a pair of multimodal language models trained to understand both speech and text, released with open-weights under an Apache 2.0 license. Voxtral is pretrained on a large-scale corpus of audio and text documents, and subsequently instruction tuned on real and synthetic data. It is capable of responding directly to audio (or text) and answering questions about audio files. With a 32K token context window, Voxtral is capable of processing audio files up to 40 minutes long.
 
-Compared with similarly sized models in the same evaluation setting, we find that Voxtral delivers strong audio reasoning capabilities without sacrificing text-only performance. Its performance is state-of-the-art for speech transcription and translation, outperforming other open-weights and closed models. In speech question-answering (QA) and summarization, it performs comparably with closed models of a similar price class, such as GPT-4o mini \[14\] and Gemini 2.5 Flash \[5\].
+Compared with similarly sized models in the same evaluation setting, we find that Voxtral delivers strong audio reasoning capabilities without sacrificing text-only performance. Its performance is state-of-the-art for speech transcription and translation, outperforming other open-weights and closed models. In speech question-answering (QA) and summarization, it performs comparably with closed models of a similar price class, such as GPT-4o mini [14] and Gemini 2.5 Flash [5].
 
 During evaluation of Voxtral and other models, we found that the existing ecosystem of speech evaluations lacked breadth and standardization; the majority of previous work focused on evaluation of transcription and translation quality, and less on other understanding tasks. In Section 3.4, we present evaluations that measure a wider range of speech comprehension and reasoning tasks.
 
@@ -43,7 +43,7 @@ The report is structured as follows: First, we outline our modeling choices. Nex
 
 # 2 Modeling
 
-Voxtral is based on the Transformer architecture \[26\], consisting of three components: an audio encoder to process speech inputs, an adapter layer to downsample audio embeddings, and a language decoder to reason and generate text outputs. The overall architecture is depicted in Figure 1.
+Voxtral is based on the Transformer architecture [26], consisting of three components: an audio encoder to process speech inputs, an adapter layer to downsample audio embeddings, and a language decoder to reason and generate text outputs. The overall architecture is depicted in Figure 1.
 
 ![](images/d13ca036326ad65f904b44387d54143c1145dc581da3371e11ac76d65b10a0e9.webp)
 
@@ -51,9 +51,9 @@ Figure 1: **Voxtral Architecture.** The audio encoder processes the speech input
 
 ## 2.1 Audio Encoder
 
-The audio encoder is based on Whisper large-v3 \[24\]. A raw audio waveform is first mapped to a log-Mel spectrogram \[7\] with 128 Mel-bins and 160 hop-length. Within the Whisper encoder, the spectrogram passes through a convolutional stem that downsamples its temporal resolution by a factor of two, after which it is fed into a stack of bidirectional self-attention layers. The resulting audio embeddings have a frame rate of 50 Hz.
+The audio encoder is based on Whisper large-v3 [24]. A raw audio waveform is first mapped to a log-Mel spectrogram [7] with 128 Mel-bins and 160 hop-length. Within the Whisper encoder, the spectrogram passes through a convolutional stem that downsamples its temporal resolution by a factor of two, after which it is fed into a stack of bidirectional self-attention layers. The resulting audio embeddings have a frame rate of 50 Hz.
 
-Whisper has a fixed receptive field of 30 seconds. To accommodate audio sequences exceeding this duration, we compute the log-Mel spectrogram for the entire audio, but restrict the encoder to independently process each 30 second chunk. The absolute positional encodings are reset for each chunk, and chunks from the same audio are partitioned into a batch axis. Within the encoder’s attention layers, this approach is functionally equivalent to chunk-wise attention \[30\], which mitigates the computational overhead for longer audio inputs and enhances length generalization. The embeddings computed from each chunk are concatenated at the output stage, forming a unified representation of the complete audio sequence.
+Whisper has a fixed receptive field of 30 seconds. To accommodate audio sequences exceeding this duration, we compute the log-Mel spectrogram for the entire audio, but restrict the encoder to independently process each 30 second chunk. The absolute positional encodings are reset for each chunk, and chunks from the same audio are partitioned into a batch axis. Within the encoder’s attention layers, this approach is functionally equivalent to chunk-wise attention [30], which mitigates the computational overhead for longer audio inputs and enhances length generalization. The embeddings computed from each chunk are concatenated at the output stage, forming a unified representation of the complete audio sequence.
 
 Due to its fixed receptive field, Whisper also pads short audios to 30 seconds. In Section 5.1, we investigate removing this padding requirement to allow continuous audio lengths. However, empirical results demonstrated a decline in performance, even when tuning the encoder to adapt. Consequently, we maintain the practice of padding all audio inputs to the next multiple of 30 seconds.
 
@@ -63,7 +63,7 @@ The high frame-rate of the audio encoder would result in long sequence-lengths t
 
 ## 2.3 Language Decoder
 
-We release two variants of Voxtral: Mini and Small. Voxtral Mini is built on top of Ministral 3B \[17\], an edge-focused model that delivers competitive performance with a small memory footprint. Voxtral Small leverages the Mistral Small 3.1 24B backbone \[18\], giving strong performance across a range of knowledge and reasoning tasks. Table 1 decomposes the number of parameters in each checkpoint based on the sub-components.
+We release two variants of Voxtral: Mini and Small. Voxtral Mini is built on top of Ministral 3B [17], an edge-focused model that delivers competitive performance with a small memory footprint. Voxtral Small leverages the Mistral Small 3.1 24B backbone [18], giving strong performance across a range of knowledge and reasoning tasks. Table 1 decomposes the number of parameters in each checkpoint based on the sub-components.
 
 |       | Audio Encoder | Audio Adapter | Text Embeddings | Language Decoder | Total |
 |:------|--------------:|--------------:|----------------:|-----------------:|------:|
@@ -80,7 +80,7 @@ We train the model in three phases: pretraining, supervised finetuning, and pref
 
 The pretraining stage of Voxtral is designed to introduce speech to the language decoder, complementary to the existing modality of text. Given an audio dataset with text transcriptions, we first chunk the audio into short segments together with their corresponding transcription, forming parallel audio-text pairs: $(A_1,T_1), (A_2,T_2), \dots, (A_N,T_N)$. The segmentation boundaries are defined by upstream voice activity detection and diarization models. If transcripts are unavailable, we pseudo-label the audio with an ASR model.
 
-Similar to prior works \[20, 29\], we define two patterns that combine audio and text into training samples for the model: *audio-to-text repetition* and *cross-modal continuation*.
+Similar to prior works [20, 29], we define two patterns that combine audio and text into training samples for the model: *audio-to-text repetition* and *cross-modal continuation*.
 
 The audio-to-text repetition pattern is defined as an audio segment $A_n$ followed by the corresponding transcription $T_n$. A training sample consists of a single audio-text pair $(A_n, T_n)$. This formulation mimics speech recognition and is used to explicitly teach the model speech-to-text alignment.
 
@@ -118,7 +118,7 @@ Speech recognition is a distinctive use case characterized by an unambiguous tas
 
 ## 3.3 Preference Alignment
 
-Direct Preference Optimization (DPO) \[25\] offers a lightweight alternative to full RLHF by learning directly from pairwise preferences. We also adopt its *online* variant \[12\], where for each example, we sample two candidate responses from the current policy with temperature $T{=}0.5$. To rank responses, we take the entire conversation, replace the audio with its transcription, and leverage a text-based reward model. Although the reward model only has access to the audio transcription - rather than the raw audio itself - it is able to capture semantics, style, and factual coherence from this information, attributes that transfer to the generated text response. Our Online DPO implementation utilizes the sampling and reward infrastructure that powered the Magistral \[16\] series.
+Direct Preference Optimization (DPO) [25] offers a lightweight alternative to full RLHF by learning directly from pairwise preferences. We also adopt its *online* variant [12], where for each example, we sample two candidate responses from the current policy with temperature $T{=}0.5$. To rank responses, we take the entire conversation, replace the audio with its transcription, and leverage a text-based reward model. Although the reward model only has access to the audio transcription - rather than the raw audio itself - it is able to capture semantics, style, and factual coherence from this information, attributes that transfer to the generated text response. Our Online DPO implementation utilizes the sampling and reward infrastructure that powered the Magistral [16] series.
 
 We apply DPO and Online DPO to both Voxtral Mini and Small, for which we present results in Section 5.4. While both DPO and Online DPO helped improve the response quality, the online variant was more effective.
 
@@ -128,9 +128,9 @@ In addition to standard benchmarks for speech transcription, translation, and un
 
 #### Speech-Synthesized Benchmarks
 
-To evaluate spoken-language understanding, prior works take existing text benchmarks and synthesize the text prompt into speech \[19, 3\]. We extend these test suites by creating speech-synthesized versions of three established text benchmarks: GSM8K \[4\], TriviaQA \[15\], and MMLU \[13\].
+To evaluate spoken-language understanding, prior works take existing text benchmarks and synthesize the text prompt into speech [19, 3]. We extend these test suites by creating speech-synthesized versions of three established text benchmarks: GSM8K [4], TriviaQA [15], and MMLU [13].
 
-The first step in creating these benchmarks involves filtering to only include prompts that are viable as speech-synthesized inputs, similar to \[10\]. For every example, we classify it into one of three categories with Mistral Large:
+The first step in creating these benchmarks involves filtering to only include prompts that are viable as speech-synthesized inputs, similar to [10]. For every example, we classify it into one of three categories with Mistral Large:
 
 - **Verbalizable**: plain wording or simple numerals. No re-write necessary.
 
@@ -158,7 +158,7 @@ We evaluate Voxtral on a range of speech recognition, translation, speech unders
 
 ## 4.1 Speech Recognition
 
-Figure 3 plots the macro‑averaged word error rates (WER) on four benchmarks: English Short‑Form, English Long‑Form, Mozilla Common Voice 15.1 (MCV) \[1\] and FLEURS \[6\]. We compute the macro‑average across tasks for English Short and Long-Form, and languages for MCV and FLEURS.
+Figure 3 plots the macro‑averaged word error rates (WER) on four benchmarks: English Short‑Form, English Long‑Form, Mozilla Common Voice 15.1 (MCV) [1] and FLEURS [6]. We compute the macro‑average across tasks for English Short and Long-Form, and languages for MCV and FLEURS.
 
 Voxtral Small achieves state-of-the-art transcription results on English Short-Form and MCV, beating all open and closed-source models. Voxtral Mini Transcribe performs competitively with much larger closed-source models, surpassing GPT-4o mini Transcribe and Gemini 2.5 Flash across all tasks. A full breakdown of English and multilingual word error rates are provided in A.1.
 
@@ -176,7 +176,7 @@ Figure 4: **FLEURS Translation.** BLEU scores for source/target language pairs o
 
 ## 4.3 Speech Understanding
 
-We evaluate Voxtral on a range of public Speech QA benchmarks, such as Llama QA \[19\] and Openbook QA \[3\], as well as the speech-synthesized subsets of standard Text Understanding benchmarks. We also evaluate on our in-house speech understanding (SU) benchmark, consisting of in-the-wild audio examples with challenging QA-style prompts. Figure 5 highlights that Voxtral Small performs competitively with closed-source models, beating GPT-4o mini Audio on three of the seven tasks.
+We evaluate Voxtral on a range of public Speech QA benchmarks, such as Llama QA [19] and Openbook QA [3], as well as the speech-synthesized subsets of standard Text Understanding benchmarks. We also evaluate on our in-house speech understanding (SU) benchmark, consisting of in-the-wild audio examples with challenging QA-style prompts. Figure 5 highlights that Voxtral Small performs competitively with closed-source models, beating GPT-4o mini Audio on three of the seven tasks.
 
 ![](images/0f62ba080368908bc7bb91aac8d88066cf3d0268b35d648efded14ae17917ee5.webp)
 
@@ -323,7 +323,7 @@ Abhinav Rastogi, Adam Yang, Albert Q. Jiang, Alexandre Sablayrolles, Amélie Hé
 
 ## A.1 Speech Recognition - Full Results
 
-Table 3 shows a task-breakdown of short-form English speech recognition results for LibriSpeech Test Clean \[22\], LibriSpeech Test Other, GigaSpeech \[2\], VoxPopuli \[28\], SwitchBoard \[11\], CHiME-4 \[27\] and SPGISpeech \[21\]. For English long-form, we take the one-hour long earnings calls from Earnings-21 \[8\] and Earnings-22 \[9\], and segment them into shorter, 10 minute variants. This is required to ensure that the full audio fits in a transcription request payload to closed-source providers.
+Table 3 shows a task-breakdown of short-form English speech recognition results for LibriSpeech Test Clean [22], LibriSpeech Test Other, GigaSpeech [2], VoxPopuli [28], SwitchBoard [11], CHiME-4 [27] and SPGISpeech [21]. For English long-form, we take the one-hour long earnings calls from Earnings-21 [8] and Earnings-22 [9], and segment them into shorter, 10 minute variants. This is required to ensure that the full audio fits in a transcription request payload to closed-source providers.
 
 |  |  |  |  |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -339,7 +339,7 @@ Table 3 shows a task-breakdown of short-form English speech recognition results 
 
 Table 3: English speech recognition results by task. We report short-form scores for LibriSpeech Test Clean (LS-C), LibriSpeech Test Other (LS-O), GigaSpeech (GS), VoxPopuli (VP), SwitchBoard (SB), CHiME-4 (C-4) and SPGISPeech (SPGI). We report long-form scores for Earnings-21 10m (E21 10m) and Earnings-22 10m (E22 10m).
 
-Tables 4, 5 and 6 show the per-language breakdown of WER scores for the FLEURS, Mozilla Common Voice and Multilingual LibriSpeech \[23\] benchmarks, respectively.
+Tables 4, 5 and 6 show the per-language breakdown of WER scores for the FLEURS, Mozilla Common Voice and Multilingual LibriSpeech [23] benchmarks, respectively.
 
 | **Model** | **ar** | **nl** | **en** | **fr** | **de** | **hi** | it | **pt** | **es** |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|

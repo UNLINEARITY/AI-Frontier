@@ -8,7 +8,7 @@
 
 | 类型 | 已收录报告 |
 | --- | ---: |
-| [技术报告](technical-reports/README_CN.md) | 3 |
+| [技术报告](technical-reports/README_CN.md) | 4 |
 | [模型卡](model-cards/README_CN.md) | 0 |
 | [系统卡](system-cards/README_CN.md) | 0 |
 
@@ -16,6 +16,7 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-11 | [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2612.18668) |
 | 2026-10-13 | [Thinker-WM: A Unified World Model with Shared Multimodal Backbone for Embodied Intelligence](https://arxiv.org/abs/2610.18447) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.18447) |
 | 2026-10-13 | [Thinker-WM: A Unified World Model with Shared Multimodal Backbone for Embodied Intelligence](https://arxiv.org/abs/2610.18447) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.18447) |
 | 2026-09-30 | Thinker-WM model card (Hugging Face, official UBTECH-Robotics org)（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/UBTECH-Robotics/Thinker-WM) |

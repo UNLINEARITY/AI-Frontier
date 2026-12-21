@@ -26,7 +26,7 @@ Voice agents, interactive characters, and robotic interfaces need language model
 
 We introduce Nemotron 3.5 Bolt E4B 4GB, an open small language model designed for fast conversational agents with a target memory footprint of approximately 4 GB. Nemotron 3.5 Bolt E4B 4GB supports reasoning and non-reasoning modes. The model can also generate concise conversational responses by enabling *conversational_mode*.
 
-Nemotron 3.5 Bolt E4B 4GB is based on Gemma4-E4B-it \[8\] and further trained using RLVR and RLHF through <span class="smallcaps">NeMo-RL</span> \[18\] and <span class="smallcaps">NeMo-Gym</span> \[17\]. Training covers conversational tool use, tool-call schemas, instruction following, instruction hierarchy, and output formatting. We use every training sample in both reasoning and non-reasoning modes. This choice emphasizes accuracy without explicit reasoning while preserving reasoning capabilities for tasks that benefit from them.
+Nemotron 3.5 Bolt E4B 4GB is based on Gemma4-E4B-it [8] and further trained using RLVR and RLHF through <span class="smallcaps">NeMo-RL</span> [18] and <span class="smallcaps">NeMo-Gym</span> [17]. Training covers conversational tool use, tool-call schemas, instruction following, instruction hierarchy, and output formatting. We use every training sample in both reasoning and non-reasoning modes. This choice emphasizes accuracy without explicit reasoning while preserving reasoning capabilities for tasks that benefit from them.
 
 We evaluate Nemotron 3.5 Bolt E4B 4GB on 21 benchmarks spanning conversational proficiency, multi-turn tool calling, instruction following/control, context robustness, and state/action grounding. Across this diverse evaluation suite, Nemotron 3.5 Bolt E4B 4GB achieves the highest average benchmark score compared with Gemma4-E4B-it and Qwen3.5-4B in both reasoning and non-reasoning modes. It also generates fewer output tokens on average than either baseline in both reasoning and non-reasoning modes. These results demonstrate that Nemotron 3.5 Bolt E4B 4GB is a strong fit for fast conversational agents.
 
@@ -167,7 +167,7 @@ Table 3: Evaluation results for BF16 checkpoints. Evaluation metrics and reasoni
 
 #### Conversational Proficiency.
 
-We evaluate conversational proficiency using **EQ-Bench v3** \[22, 21\] for emotional understanding, empathy, and social reasoning, with an ensemble of Claude-Sonnet-5.5, Gemini-4-Argon, and GPT-6.1-Sol judges; **MultiChallenge** \[29\] for instruction retention, context tracking, and response consistency across multiple turns, judged by GPT-4o; **RoleBench** \[31\] for role-playing fidelity and character-consistent responses, judged by GPT-5.5; and **RoleMRC** \[14\] for role-conditioned reading comprehension and instruction following, judged by GPT-4.1. For RoleBench, we use a custom pairwise evaluation against a fixed Gemma4-E4B-it reference, with each response pair judged in both answer orders to reduce position bias. For RoleMRC, we report the average judge score excluding the multi-turn subset.
+We evaluate conversational proficiency using **EQ-Bench v3** [22, 21] for emotional understanding, empathy, and social reasoning, with an ensemble of Claude-Sonnet-5.5, Gemini-4-Argon, and GPT-6.1-Sol judges; **MultiChallenge** [29] for instruction retention, context tracking, and response consistency across multiple turns, judged by GPT-4o; **RoleBench** [31] for role-playing fidelity and character-consistent responses, judged by GPT-5.5; and **RoleMRC** [14] for role-conditioned reading comprehension and instruction following, judged by GPT-4.1. For RoleBench, we use a custom pairwise evaluation against a fixed Gemma4-E4B-it reference, with each response pair judged in both answer orders to reduce position bias. For RoleMRC, we report the average judge score excluding the multi-turn subset.
 
 #### Response Conciseness.
 
@@ -175,19 +175,19 @@ As part of conversational proficiency, we also evaluate response conciseness usi
 
 #### Multi-Turn Tool Use.
 
-We evaluate multi-turn tool use using **BFCL-v3** \[23, 15\] for fundamental tool calling; **$\tau^2$-Bench** \[3\] for task completion through tool use and dialogue, with GPT-5.2 as the user model; and **ToolSandbox** \[13\] for stateful tool use in conversational settings, with GPT-4o as the user model. We also evaluate **When2Call-MT**, our multi-turn extension of When2Call \[27\], which tests whether an assistant selects the correct response policy as a conversation develops, including when to call a tool, ask for clarification, refuse due to lack of tools, or respond directly. When2Call-MT uses GPT-5.2 as the judge and will be publicly released in the future.
+We evaluate multi-turn tool use using **BFCL-v3** [23, 15] for fundamental tool calling; **$\tau^2$-Bench** [3] for task completion through tool use and dialogue, with GPT-5.2 as the user model; and **ToolSandbox** [13] for stateful tool use in conversational settings, with GPT-4o as the user model. We also evaluate **When2Call-MT**, our multi-turn extension of When2Call [27], which tests whether an assistant selects the correct response policy as a conversation develops, including when to call a tool, ask for clarification, refuse due to lack of tools, or respond directly. When2Call-MT uses GPT-5.2 as the judge and will be publicly released in the future.
 
 #### Instruction Following & Control.
 
-We evaluate instruction following and control using **AgentIF** \[25\] for following complex instructions in agentic settings, judged by GPT-5.1; **IFBench** \[24\] for generalization to verifiable instruction-following constraints; **IHEval** \[36\] for resolving conflicting instructions according to the instruction hierarchy; InverseIFEval \[35\] for following counter-intuitive instructions, judged by GPT-5.1; and StructEval-T \[34\] for generating outputs that satisfy specified structural and formatting requirements. For **InverseIFEval**, we evaluate using the methodology as originally described, but use only English data (506 of 1012 total samples) and translate the judge prompt to English.
+We evaluate instruction following and control using **AgentIF** [25] for following complex instructions in agentic settings, judged by GPT-5.1; **IFBench** [24] for generalization to verifiable instruction-following constraints; **IHEval** [36] for resolving conflicting instructions according to the instruction hierarchy; InverseIFEval [35] for following counter-intuitive instructions, judged by GPT-5.1; and StructEval-T [34] for generating outputs that satisfy specified structural and formatting requirements. For **InverseIFEval**, we evaluate using the methodology as originally described, but use only English data (506 of 1012 total samples) and translate the judge prompt to English.
 
 #### Context Robustness.
 
-We evaluate context robustness using **LongBench v2** \[2\] for understanding and reasoning over long contexts, restricted to the subset with fewer than 48K tokens due to the model’s context limit; **LongMemEval** \[32\] for retaining and retrieving information across conversation histories, judged by GPT-4o; **RULER** \[10\] for retrieval and reasoning at a 64K-token context length; and **SysBench** \[26\] for following system instructions across varied user inputs, judged by GPT-5.1. For SysBench, we translate the benchmark data into English and use an adapted English judge prompt.
+We evaluate context robustness using **LongBench v2** [2] for understanding and reasoning over long contexts, restricted to the subset with fewer than 48K tokens due to the model’s context limit; **LongMemEval** [32] for retaining and retrieving information across conversation histories, judged by GPT-4o; **RULER** [10] for retrieval and reasoning at a 64K-token context length; and **SysBench** [26] for following system instructions across varied user inputs, judged by GPT-5.1. For SysBench, we translate the benchmark data into English and use an adapted English judge prompt.
 
 #### State & Action Grounding.
 
-We evaluate state and action grounding using **GaRAGe** \[30\] for retrieved evidence-grounded answers, judged by GPT-5.1; **RAGTruth** \[16\] for detecting unsupported claims in retrieval-augmented responses, measured by span-level F1; and **RelyToolBench** \[33\] for reliable tool use under tool failures and misleading tool responses. We evaluate RelyToolBench with native function calling instead of the ReAct format and use GPT-5.1 as the judge. For GaRAGe, we follow the evaluation methodology as originally described and use our own implementation due to a lack of publicly available code.
+We evaluate state and action grounding using **GaRAGe** [30] for retrieved evidence-grounded answers, judged by GPT-5.1; **RAGTruth** [16] for detecting unsupported claims in retrieval-augmented responses, measured by span-level F1; and **RelyToolBench** [33] for reliable tool use under tool failures and misleading tool responses. We evaluate RelyToolBench with native function calling instead of the ReAct format and use GPT-5.1 as the judge. For GaRAGe, we follow the evaluation methodology as originally described and use our own implementation due to a lack of publicly available code.
 
 ## 4.2 Results
 
@@ -354,7 +354,7 @@ Although the model was trained text-only, we found that the model retains the or
 
 #### Audio understanding and spoken interaction.
 
-We evaluate Nemotron 3.5 Bolt E4B 4GB and Gemma4-E4B-it on two popular speech benchmarks: VoiceBench \[6\] and AudioMC \[9\]. VoiceBench is a single-turn speech benchmark comprising subsets of benchmarks covering multiple-choice question answering (OpenBookQA, MMSU), open-ended question answering (CommonEval, SD-QA, AlpacaEval, WildVoice), reasoning (BBH), instruction following (IFEval), and safety (AdvBench). AudioMC is a multi-turn speech benchmark built on the text benchmark MultiChallenge, with an additional evaluation of voice editing that assesses a model’s ability to track information as users provide updates during a conversation.
+We evaluate Nemotron 3.5 Bolt E4B 4GB and Gemma4-E4B-it on two popular speech benchmarks: VoiceBench [6] and AudioMC [9]. VoiceBench is a single-turn speech benchmark comprising subsets of benchmarks covering multiple-choice question answering (OpenBookQA, MMSU), open-ended question answering (CommonEval, SD-QA, AlpacaEval, WildVoice), reasoning (BBH), instruction following (IFEval), and safety (AdvBench). AudioMC is a multi-turn speech benchmark built on the text benchmark MultiChallenge, with an additional evaluation of voice editing that assesses a model’s ability to track information as users provide updates during a conversation.
 
 #### Vision capabilities.
 
@@ -387,19 +387,19 @@ The results in Table 7 show that Nemotron 3.5 Bolt E4B 4GB improves upon Gemma4
 
 # 8 Speculative Decoding
 
-Nemotron 3.5 Bolt E4B 4GB is released with a DFlash \[5\] parallel drafter. The drafter proposes all draft tokens in one forward pass, which the target verifies in parallel; verification preserves the output distribution of the target \[12, 4\]. We measure drafting quality by the acceptance length (AL), the number of tokens generated per verification step, including the one contributed by the target (at most 8 for a draft length of 7).
+Nemotron 3.5 Bolt E4B 4GB is released with a DFlash [5] parallel drafter. The drafter proposes all draft tokens in one forward pass, which the target verifies in parallel; verification preserves the output distribution of the target [12, 4]. We measure drafting quality by the acceptance length (AL), the number of tokens generated per verification step, including the one contributed by the target (at most 8 for a draft length of 7).
 
 #### Algorithm selection.
 
-Recent extensions of DFlash add a lightweight correction head that improves the mutual consistency of the drafted tokens. We compare DFlash with LiLiCorr \[28\], a state-of-the-art extension that jointly scores candidate tokens across all drafted positions. For Nemotron 3.5 Bolt E4B 4GB, LiLiCorr increases AL by about 5%. However, because each decoding step of such a small model is short, even a lightweight head adds non-negligible overhead, and the two drafters achieve comparable per-user decode speed at concurrency 1. We therefore adopt DFlash, which minimizes the drafting overhead.
+Recent extensions of DFlash add a lightweight correction head that improves the mutual consistency of the drafted tokens. We compare DFlash with LiLiCorr [28], a state-of-the-art extension that jointly scores candidate tokens across all drafted positions. For Nemotron 3.5 Bolt E4B 4GB, LiLiCorr increases AL by about 5%. However, because each decoding step of such a small model is short, even a lightweight head adds non-negligible overhead, and the two drafters achieve comparable per-user decode speed at concurrency 1. We therefore adopt DFlash, which minimizes the drafting overhead.
 
 #### Drafter and training.
 
-Our DFlash drafter is a five-layer Transformer with 360M parameters (excluding the token embeddings and LM head, which are reused from the target) and drafts seven tokens per step. Attention is bidirectional among the drafted positions and restricted to a sliding window of the most recent 1,024 positions. The drafter is conditioned on hidden states from five intermediate layers of the target. We train it in NVIDIA Model Optimizer (ModelOpt; \[20\]) by distilling the next-token distribution of the target at every drafted position. The training data comprise 3.79M conversations whose prompts are drawn from [Nemotron-Post-Training-Dataset-v2](https://huggingface.co/datasets/nvidia/Nemotron-Post-Training-Dataset-v2) and whose responses are regenerated by the target at temperature 1.0, in both reasoning-enabled and reasoning-disabled modes.
+Our DFlash drafter is a five-layer Transformer with 360M parameters (excluding the token embeddings and LM head, which are reused from the target) and drafts seven tokens per step. Attention is bidirectional among the drafted positions and restricted to a sliding window of the most recent 1,024 positions. The drafter is conditioned on hidden states from five intermediate layers of the target. We train it in NVIDIA Model Optimizer (ModelOpt; [20]) by distilling the next-token distribution of the target at every drafted position. The training data comprise 3.79M conversations whose prompts are drawn from [Nemotron-Post-Training-Dataset-v2](https://huggingface.co/datasets/nvidia/Nemotron-Post-Training-Dataset-v2) and whose responses are regenerated by the target at temperature 1.0, in both reasoning-enabled and reasoning-disabled modes.
 
 #### Quantization.
 
-To speed up drafting on GPUs with lower memory bandwidth, typical of local deployments, we apply post-training NVFP4 quantization to the drafter using GPTQ \[7\] in ModelOpt. This reduces the weights read per drafting step, including the LM head, by about 3.6$\times$, with at most a 2% reduction in AL. By default, activations remain in BF16 (W4A16); an alternative variant of the checkpoint also quantizes them to NVFP4 (W4A4), which yields additional speedup at higher concurrency on GPUs with native NVFP4 support. Table 8 reports the speedups of both variants on DGX Spark.
+To speed up drafting on GPUs with lower memory bandwidth, typical of local deployments, we apply post-training NVFP4 quantization to the drafter using GPTQ [7] in ModelOpt. This reduces the weights read per drafting step, including the LM head, by about 3.6$\times$, with at most a 2% reduction in AL. By default, activations remain in BF16 (W4A16); an alternative variant of the checkpoint also quantizes them to NVFP4 (W4A4), which yields additional speedup at higher concurrency on GPUs with native NVFP4 support. Table 8 reports the speedups of both variants on DGX Spark.
 
 |  | Weights |  | Speedup at concurrency |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -412,7 +412,7 @@ Table 8: Weights read per drafting step (including the LM head), AL, and per-use
 
 #### Evaluation.
 
-Table 9 reports AL of the released drafter on MT-Bench \[37\], the qualitative split of SPEED-Bench \[1\], and SPEED-Bench prompts with 32K-token inputs.
+Table 9 reports AL of the released drafter on MT-Bench [37], the qualitative split of SPEED-Bench [1], and SPEED-Bench prompts with 32K-token inputs.
 
 | Benchmark                      | *temp* = 0 | *temp* = 1 |
 |:-------------------------------|-----------:|-----------:|
@@ -426,9 +426,9 @@ Table 9: AL of the released drafter (NVFP4, W4A16) with reasoning enabled, on on
 
 ## 9.1 NVIDIA NIM
 
-We package the BF16 checkpoint of Nemotron 3.5 Bolt E4B 4GB as a downloadable NVIDIA NIM microservice built on vLLM 0.30.0 \[11\]. The container image is published for `amd64` and `arm64` and ships a single BF16 profile on one GPU with the following defaults:
+We package the BF16 checkpoint of Nemotron 3.5 Bolt E4B 4GB as a downloadable NVIDIA NIM microservice built on vLLM 0.30.0 [11]. The container image is published for `amd64` and `arm64` and ships a single BF16 profile on one GPU with the following defaults:
 
-- **Speculative decoding.** The DFlash \[5\] drafter (Section 8) is packaged next to the main weights and enabled by default with a draft length of 7, so no extra download or configuration is needed.
+- **Speculative decoding.** The DFlash [5] drafter (Section 8) is packaged next to the main weights and enabled by default with a draft length of 7, so no extra download or configuration is needed.
 
 - **Reasoning and tool calling.** Reasoning is on by default. The `gemma4` reasoning parser returns the reasoning separately from the answer, and the `gemma4` tool-call parser enables tool calling.
 
@@ -440,7 +440,7 @@ Three request-level controls are exposed through the chat template and the servi
 
 #### Speculative decoding speedup.
 
-We measure the effect of the packaged DFlash drafter by comparing two NIM builds that differ only in whether the model profile includes the drafter; all other serving settings are equal. We use SPEED-Bench \[1\] prompts from 11 categories (16 prompts per category on RTX PRO 6000 and 8 on DGX Spark), streaming Chat Completions requests with greedy decoding and `max_tokens` of 1,024, at concurrency 1 and 8. Per-user decode speed is $1000/\text{ITL}$, where ITL is the mean inter-token latency in milliseconds. Acceptance length (AL) is reported by vLLM’s speculative decoding metrics and includes the token produced by the target model. Table 10 reports means over the 11 categories from a single run per configuration.
+We measure the effect of the packaged DFlash drafter by comparing two NIM builds that differ only in whether the model profile includes the drafter; all other serving settings are equal. We use SPEED-Bench [1] prompts from 11 categories (16 prompts per category on RTX PRO 6000 and 8 on DGX Spark), streaming Chat Completions requests with greedy decoding and `max_tokens` of 1,024, at concurrency 1 and 8. Per-user decode speed is $1000/\text{ITL}$, where ITL is the mean inter-token latency in milliseconds. Acceptance length (AL) is reported by vLLM’s speculative decoding metrics and includes the token produced by the target model. Table 10 reports means over the 11 categories from a single run per configuration.
 
 |  |  |  | Per-user decode speed (tok/s) | Request latency (s) |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|

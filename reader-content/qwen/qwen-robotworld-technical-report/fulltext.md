@@ -14,7 +14,7 @@ arxiv_main_tex: colm2024_conference.tex
 
 **Abstract**
 
-We introduce **<span class="smallcaps">Qwen-RobotWorld</span>**, a language-conditioned video world model for embodied intelligence. With natural language as a unified action interface, it predicts physically grounded future visual trajectories from current observations across robotic manipulation, autonomous driving, indoor navigation, and human-to-robot transfer. This unified formulation provides three promising application directions: synthetic data generation for policy training augmentation, scalable virtual environments for policy evaluation, and language-guided planning signals for downstream robot control. This is achieved through a three-part design: a) **Double-Stream MMDiT with MLLM Action Encoding**, where a 60-layer double-stream diffusion transformer couples frozen Qwen2.5-VL semantics with video-VAE latents through layer-wise joint attention; b) **Embodied World Knowledge (EWK)**, an 8.6M video-text corpus (200M+ frames) with action-language mapping over 20+ embodiments and 500+ action categories; and c) **General+Expert Progressive Curriculum**, a two-stage training strategy that first learns general visual priors and then injects embodied specialization under a shared language interface. Extensive results show strong competitiveness: ranks 1st overall on EWMBench and DreamGen Bench, outperforms all open-source models on WorldModelBench and PBench. Additional zero-shot analyses on RoboTwin-IF benchmark further support robust generalization and multi-view consistency.
+We introduce **Qwen-RobotWorld**, a language-conditioned video world model for embodied intelligence. With natural language as a unified action interface, it predicts physically grounded future visual trajectories from current observations across robotic manipulation, autonomous driving, indoor navigation, and human-to-robot transfer. This unified formulation provides three promising application directions: synthetic data generation for policy training augmentation, scalable virtual environments for policy evaluation, and language-guided planning signals for downstream robot control. This is achieved through a three-part design: a) **Double-Stream MMDiT with MLLM Action Encoding**, where a 60-layer double-stream diffusion transformer couples frozen Qwen2.5-VL semantics with video-VAE latents through layer-wise joint attention; b) **Embodied World Knowledge (EWK)**, an 8.6M video-text corpus (200M+ frames) with action-language mapping over 20+ embodiments and 500+ action categories; and c) **General+Expert Progressive Curriculum**, a two-stage training strategy that first learns general visual priors and then injects embodied specialization under a shared language interface. Extensive results show strong competitiveness: ranks 1st overall on EWMBench and DreamGen Bench, outperforms all open-source models on WorldModelBench and PBench. Additional zero-shot analyses on RoboTwin-IF benchmark further support robust generalization and multi-view consistency.
 
 ![](images/9b61fd81b8336432a525950cdfefdc9741038d5e052e567bf91d1b08ba248750.webp)
 
@@ -22,31 +22,31 @@ We introduce **<span class="smallcaps">Qwen-RobotWorld</span>**, a language-cond
 
 Embodied intelligence requires agents to perceive, reason, and act within physical environments—spanning robotic manipulation at tabletop scale, autonomous navigation through urban traffic, and wayfinding across indoor spaces. Training such systems directly in the real world is costly, inefficient, and fraught with safety risks. World models offer a scalable alternative: by learning environment dynamics from observational data, they serve as interactive training platforms that allow embodied agents to acquire and refine behaviors without physical deployment.
 
-A world model can be formalized as a *state transition function*: given a current state $s_t$ and an action $a_t$, it predicts the resulting state $s_{t+1} = f(s_t, a_t)$ \[58\]. In video-based world models, states are visual observations (video frames or their latent representations), and the model generates future visual trajectories conditioned on the current observation and an action signal. The action $a_t$ can take various forms—low-level motor commands, high-level waypoint trajectories, or natural language instructions. Among these, **natural language is the most general and accessible action representation** \[58\]: a single instruction such as “pick up the red cup and place it on the shelf” implicitly encodes the complete action sequence, goal state, and physical constraints, without requiring robot-specific control interfaces. Language actions can furthermore be utilized in two complementary directions: as an explicit *input* fused into the model’s condition signal to govern state transitions, or as an *output* inferred post-hoc from generated video to serve as an action label. This flexibility positions language-conditioned world models as universal simulation backbones that generalize across embodied platforms without interface redesign.
+A world model can be formalized as a *state transition function*: given a current state $s_t$ and an action $a_t$, it predicts the resulting state $s_{t+1} = f(s_t, a_t)$ [58]. In video-based world models, states are visual observations (video frames or their latent representations), and the model generates future visual trajectories conditioned on the current observation and an action signal. The action $a_t$ can take various forms—low-level motor commands, high-level waypoint trajectories, or natural language instructions. Among these, **natural language is the most general and accessible action representation** [58]: a single instruction such as “pick up the red cup and place it on the shelf” implicitly encodes the complete action sequence, goal state, and physical constraints, without requiring robot-specific control interfaces. Language actions can furthermore be utilized in two complementary directions: as an explicit *input* fused into the model’s condition signal to govern state transitions, or as an *output* inferred post-hoc from generated video to serve as an action label. This flexibility positions language-conditioned world models as universal simulation backbones that generalize across embodied platforms without interface redesign.
 
-However, a fundamental tension currently limits world model effectiveness. *General video generation models* \[44, 48\] learn rich visual priors from internet-scale data but fail to accurately model embodied physics—contact dynamics, rigid-body structural constraints, and action-consequence relationships that are critical for physically plausible state transitions. *Domain-specific embodied models* \[10, 33, 18\], conversely, are tailored to individual scenarios (e.g., tabletop manipulation or driving); they rely on structured, robot-specific action representations such as joint angles or waypoints, which cannot generalize across embodiment types or task categories, fundamentally limiting their utility as cross-platform simulation environments.
+However, a fundamental tension currently limits world model effectiveness. *General video generation models* [44, 48] learn rich visual priors from internet-scale data but fail to accurately model embodied physics—contact dynamics, rigid-body structural constraints, and action-consequence relationships that are critical for physically plausible state transitions. *Domain-specific embodied models* [10, 33, 18], conversely, are tailored to individual scenarios (e.g., tabletop manipulation or driving); they rely on structured, robot-specific action representations such as joint angles or waypoints, which cannot generalize across embodiment types or task categories, fundamentally limiting their utility as cross-platform simulation environments.
 
 Bridging this gap requires grounding diverse embodied experiences in general visual priors, with natural language as the unified action interface that enables cross-scenario and cross-task integration. Different embodied domains provide complementary physical knowledge that collectively enriches the world model’s state transition function: *manipulation* teaches fine-grained contact physics and object-state transformations within confined workspaces; *autonomous driving* teaches large-scale multi-agent dynamics and 3D scene geometry through ego-motion parallax and scene-scale transitions; *indoor navigation* teaches room-scale spatial reasoning, where language instructions must be grounded into spatially coherent visual trajectories over extended horizons. Because these domains share a common language interface, they can be trained jointly—with each domain’s physical knowledge reinforcing the others rather than conflicting. Furthermore, translating human demonstrations into robot executions through video editing opens a practical pathway to scale embodied training data beyond the limits of physical robot collection.
 
-We present **<span class="smallcaps">Qwen-RobotWorld</span>**, a language-conditioned video world model in the Qwen series that realizes this vision through tightly coupled innovations in architecture, data, and training. Beyond high-fidelity action-conditioned prediction, the model serves as a unified backbone that, with task-specific adaptation, can support three representative embodied world model applications: a *synthetic data engine*, a *policy evaluation environment*, and an *action planner*.
+We present **Qwen-RobotWorld**, a language-conditioned video world model in the Qwen series that realizes this vision through tightly coupled innovations in architecture, data, and training. Beyond high-fidelity action-conditioned prediction, the model serves as a unified backbone that, with task-specific adaptation, can support three representative embodied world model applications: a *synthetic data engine*, a *policy evaluation environment*, and an *action planner*.
 
-**Architecture: Double-Stream MMDiT with MLLM Action Encoding (§3).** To implement language-conditioned state transitions, we adopt a double-stream Multimodal Diffusion Transformer (MMDiT) backbone. An *understanding stream* processes rich semantic features extracted by a frozen Qwen2.5-VL encoder, representing the action $a_t$; a *generation stream* processes visual latents from a video-compatible VAE, representing the visual state $s_t$. The two streams interact via joint attention at every layer, enabling bidirectional cross-modal fusion throughout the denoising process. Using an MLLM as the action encoder—rather than lightweight encoders such as T5 \[39\] or CLIP \[9\]—yields two key advantages: (1) its deep language understanding accurately parses complex, compositional instructions into precise condition signals that govern fine-grained state transitions; (2) its internalized world knowledge (e.g., that robot arms are rigid bodies with fixed link lengths and joint constraints) implicitly constrains the space of physically plausible transitions, and—combined with T2I co-training—prevents object deformation across video frames without requiring explicit geometric prompts, a common failure mode in models lacking such semantic grounding.
+**Architecture: Double-Stream MMDiT with MLLM Action Encoding (§3).** To implement language-conditioned state transitions, we adopt a double-stream Multimodal Diffusion Transformer (MMDiT) backbone. An *understanding stream* processes rich semantic features extracted by a frozen Qwen2.5-VL encoder, representing the action $a_t$; a *generation stream* processes visual latents from a video-compatible VAE, representing the visual state $s_t$. The two streams interact via joint attention at every layer, enabling bidirectional cross-modal fusion throughout the denoising process. Using an MLLM as the action encoder—rather than lightweight encoders such as T5 [39] or CLIP [9]—yields two key advantages: (1) its deep language understanding accurately parses complex, compositional instructions into precise condition signals that govern fine-grained state transitions; (2) its internalized world knowledge (e.g., that robot arms are rigid bodies with fixed link lengths and joint constraints) implicitly constrains the space of physically plausible transitions, and—combined with T2I co-training—prevents object deformation across video frames without requiring explicit geometric prompts, a common failure mode in models lacking such semantic grounding.
 
-**Data: Embodied World Knowledge Dataset (§2).** To train a state transition function that generalizes across embodied domains, we construct the Embodied World Knowledge (EWK) dataset—approximately 8.6M video-text pairs comprising over 200M observation frames. The corpus spans four embodied domains alongside general video data (30% of the total): **manipulation** ($\sim$5.9M samples, 20+ robot morphologies, 1300+ skills) provides the core embodied foundation; **autonomous driving** ($\sim$200K samples from Waymo, NVIDIA PhysicalAI-AD, Bench2Drive, and Sekai) contributes large-scale ego-motion and multi-agent dynamics; **indoor navigation** (6K+ language-guided episodes from VLNVerse) provides room-scale spatial reasoning grounded in continuous trajectories; and **human-to-robot transfer** data—generated via an automated MANO \[40\]-to-robot pipeline across 14 robot morphologies—enables cross-embodiment video editing. A central methodological contribution is our *action-language mapping framework*, which standardizes actions across 20+ robot embodiment types and 500+ action categories into a unified natural language interface, yielding approximately 8.6M high-quality cross-scenario, cross-task embodied video-text pairs. This is complemented by task-aware temporal segmentation (ensuring each sample captures a complete, well-defined state transition) and a hierarchical five-layer viewpoint-aware annotation pipeline that substantially improves caption specificity and downstream instruction-following.
+**Data: Embodied World Knowledge Dataset (§2).** To train a state transition function that generalizes across embodied domains, we construct the Embodied World Knowledge (EWK) dataset—approximately 8.6M video-text pairs comprising over 200M observation frames. The corpus spans four embodied domains alongside general video data (30% of the total): **manipulation** ($\sim$5.9M samples, 20+ robot morphologies, 1300+ skills) provides the core embodied foundation; **autonomous driving** ($\sim$200K samples from Waymo, NVIDIA PhysicalAI-AD, Bench2Drive, and Sekai) contributes large-scale ego-motion and multi-agent dynamics; **indoor navigation** (6K+ language-guided episodes from VLNVerse) provides room-scale spatial reasoning grounded in continuous trajectories; and **human-to-robot transfer** data—generated via an automated MANO [40]-to-robot pipeline across 14 robot morphologies—enables cross-embodiment video editing. A central methodological contribution is our *action-language mapping framework*, which standardizes actions across 20+ robot embodiment types and 500+ action categories into a unified natural language interface, yielding approximately 8.6M high-quality cross-scenario, cross-task embodied video-text pairs. This is complemented by task-aware temporal segmentation (ensuring each sample captures a complete, well-defined state transition) and a hierarchical five-layer viewpoint-aware annotation pipeline that substantially improves caption specificity and downstream instruction-following.
 
 **Training: From General Priors to Embodied Specialization (§4).** We adopt a two-stage progressive training curriculum. In pretraining, joint training across T2I, T2V, and TI2V tasks over general-domain data builds foundational visual priors, with T2I specifically anchoring geometrically correct object morphology that transfers to video generation. In the SFT stage, embodied data is introduced progressively (70% embodied, 30% general) through a four-phase mixing schedule: single-view manipulation $\rightarrow$ multi-view expansion $\rightarrow$ multi-view concatenated generation $\rightarrow$ complex tasks and cross-domain data. Within the embodied portion, manipulation dominates at $\sim$90% sampling weight to ensure depth of physical grounding, while multi-view concatenation and navigation/driving data each receive $\sim$5% to provide breadth. This *general + expert* joint training paradigm—unified under the natural language action interface—enables stable co-training across diverse scenarios and tasks, with each domain’s physical knowledge mutually reinforcing the others. Asymmetric 3D RoPE positional encoding and multi-view concatenation training enable geometrically consistent synthesis across synchronized camera views without architectural modification.
 
-Evaluated on four established benchmarks, <span class="smallcaps">Qwen-RobotWorld</span> achieves competitive performance across cross-scenario and cross-task settings. It outperforms all open-source models on WorldModelBench (8.99, 3rd overall), attaining perfect physics adherence scores across Newton’s laws, mass conservation, fluid dynamics, and gravity—on par with leading closed-source models—while achieving strong instruction following (2.33/3.0). It ranks **1st overall** on EWMBench (4.60), with substantially leading motion fidelity in HSD (**0.566**, +33% over the runner-up) and top scene consistency (0.914). On DreamGen Bench, the model ranks **1st overall** (4.952) across three robotic embodiment subsets, excelling in object-level compositional generalization. On PBench, it outperforms all open-source models (0.804), with domain understanding placing 3rd overall (0.857) and motion smoothness ranking 2nd among open-source models (0.990). Qualitative results further showcase generalization across cross-task video editing—including human-to-robot transfer, where the model synthesizes realistic robot execution from a human demonstration video without robot-specific prompting—as well as autonomous driving scene synthesis and room-scale indoor navigation generation; additional zero-shot performance on RoboTwin-IF benchmark further support robust transfer under complex instructions.
+Evaluated on four established benchmarks, **Qwen-RobotWorld** achieves competitive performance across cross-scenario and cross-task settings. It outperforms all open-source models on WorldModelBench (8.99, 3rd overall), attaining perfect physics adherence scores across Newton’s laws, mass conservation, fluid dynamics, and gravity—on par with leading closed-source models—while achieving strong instruction following (2.33/3.0). It ranks **1st overall** on EWMBench (4.60), with substantially leading motion fidelity in HSD (**0.566**, +33% over the runner-up) and top scene consistency (0.914). On DreamGen Bench, the model ranks **1st overall** (4.952) across three robotic embodiment subsets, excelling in object-level compositional generalization. On PBench, it outperforms all open-source models (0.804), with domain understanding placing 3rd overall (0.857) and motion smoothness ranking 2nd among open-source models (0.990). Qualitative results further showcase generalization across cross-task video editing—including human-to-robot transfer, where the model synthesizes realistic robot execution from a human demonstration video without robot-specific prompting—as well as autonomous driving scene synthesis and room-scale indoor navigation generation; additional zero-shot performance on RoboTwin-IF benchmark further support robust transfer under complex instructions.
 
 Our contributions are summarized as follows:
 
-- **Framework.** We propose <span class="smallcaps">Qwen-RobotWorld</span>, a language-conditioned video world model that treats natural language as a universal action interface to unify cross-scenario and cross-task embodied capabilities. By jointly training manipulation, driving, navigation, and human-to-robot transfer under a shared language interface, the model achieves complementary physical generalization that no single-domain model can match.
+- **Framework.** We propose **Qwen-RobotWorld**, a language-conditioned video world model that treats natural language as a universal action interface to unify cross-scenario and cross-task embodied capabilities. By jointly training manipulation, driving, navigation, and human-to-robot transfer under a shared language interface, the model achieves complementary physical generalization that no single-domain model can match.
 
 - **Data.** We propose an action-language mapping framework that standardizes 20+ robot embodiment types and 500+ action categories into a unified natural language interface, and construct approximately 8.6M high-quality, cross-scenario, cross-task embodied video-text pairs constituting the EWK dataset.
 
 - **Training.** We propose a general + expert joint training paradigm that, under the unified natural language interface, equips the model with both broad world modeling capability and deep embodied domain expertise, enabling stable and scalable co-training across diverse scenarios and tasks.
 
-- **Performance.** <span class="smallcaps">Qwen-RobotWorld</span> achieves comprehensive improvements on cross-scenario and cross-task embodied evaluation metrics, ranking 1st overall on EWMBench and DreamGen Bench and outperforming all open-source models on WorldModelBench and PBench.
+- **Performance.** **Qwen-RobotWorld** achieves comprehensive improvements on cross-scenario and cross-task embodied evaluation metrics, ranking 1st overall on EWMBench and DreamGen Bench and outperforming all open-source models on WorldModelBench and PBench.
 
 ![](images/33a4a26760ecd52bc1b93c591887189cb56691322214a50e0376b05d4fa3ea7f.webp)
 
@@ -88,79 +88,59 @@ The framework is applied across all data domains. On the embodiment axis, it cov
 
 ## 2.2 Data Collection
 
-@ L3.0cm L2.4cm L2.4cm L2.8cm L3.2cm @ **Dataset** & **Embodiment** & **Views** & **Tasks** & **Contribution**\
-
-***A. Manipulation***\
-EgoHOD \[38\], EPIC-Kitchens \[11\], Egocentric-10k \[7\] & Human hands & Egocentric & Daily grasping & kitchen & Dexterity & coordination prior\
-Bridge V2 \[50\], RH20T \[14\], Droid \[24\] & Single-arm grippers & external + wrist & Tabletop pick-and-place & Interaction primitives\
-Robomind \[56\], RoboCoin \[57\] & Single/dual-arm, humanoids & Ego + external & Rigid & deformable objects & Cross-embodiment generalization\
-Agibot-World \[6\], Galaxea \[16\] & Single-arm (gripper + dexterous hand) & Synced ego + wrist + external & Long-horizon sequential & Temporal & multi-view consistency\
-Qwen-Aloha (internal) & Dual-arm grippers & Head + dual wrist & Diverse grasping & Multi-view grasping prior\
-ActionNet \[15\], OpenLoong \[37\] & Dexterous hands & Wrist + external & Tool use & in-hand & Fine-grained dexterity\
-InternData-A1 \[46\], Robotwin \[8\], Groot-XE \[4\], RT1 \[5\] & Mixed arms (simulated) & Variable & Fluids & deformables & Sim-to-real alignment\
-
-***B. Autonomous Driving***\
-Waymo E2E \[53\], NVIDIA PhysicalAI-AD \[36\] & Ego vehicle & 5–8 surround-view & Urban driving & traffic & Large-scale motion & 3D geometry\
-Bench2Drive \[3\] & Ego vehicle (sim) & 6 surround-view & 9.8K traffic scenarios & Sim diversity & GT annotations\
-Sekai \[41\] & Pedestrian / drone & Egocentric & Urban walking & Pedestrian-scale locomotion\
-
-***C. Indoor Navigation***\
-VLNVerse \[28\] & Mobile agent & Egocentric & 134 indoor scenes, lang-guided & 3D reasoning & lang-trajectory align\
-
-***D. Human-to-Robot Transfer***\
-Paired H2R dataset & Human $\rightarrow$ 14 robot arms & Egocentric bimanual & Cross-embodiment manipulation & Video editing supervision\
+Table 1: Detailed inventory of the Embodied World Knowledge (EWK) training data mixture, organized by domain.
 
 ### 2.2.1 General Data
 
-General world data lays the foundation for the model to grasp basic physical laws and form accurate visual representations. This category encompasses diverse videos and still images from the internet. Video data are standardized to 24 FPS and support multiple resolutions and aspect ratios (1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, etc.). Image data integrates high-quality static photographs, serving as visual quality anchors that establish precise representations of object appearance, material texture, and spatial composition. All general data is annotated with natural language descriptions generated by Qwen2.5-VL \[1\]; annotations omit viewpoint-specific information to maintain flexibility and generality. Notably, we adopt a conservative stance on AI-generated content (AIGC): general data excludes AI-produced images and videos, as these often introduce visual artifacts, physical inconsistencies, and implicit biases that could undermine the model’s generalization capabilities.
+General world data lays the foundation for the model to grasp basic physical laws and form accurate visual representations. This category encompasses diverse videos and still images from the internet. Video data are standardized to 24 FPS and support multiple resolutions and aspect ratios (1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, etc.). Image data integrates high-quality static photographs, serving as visual quality anchors that establish precise representations of object appearance, material texture, and spatial composition. All general data is annotated with natural language descriptions generated by Qwen2.5-VL [1]; annotations omit viewpoint-specific information to maintain flexibility and generality. Notably, we adopt a conservative stance on AI-generated content (AIGC): general data excludes AI-produced images and videos, as these often introduce visual artifacts, physical inconsistencies, and implicit biases that could undermine the model’s generalization capabilities.
 
 ### 2.2.2 Embodied Manipulation Data
 
-To enable the world model to acquire grounded physical understanding across scenarios and tasks, we build a structured data mixture spanning manipulation, driving, navigation, and cross-embodiment transfer domains, as summarized in Table 1. For the core manipulation domain, we organize the data around four dimensions: Multi-Embodiment, Multi-Task, Multi-Scenario, and Multi-View.
+To enable the world model to acquire grounded physical understanding across scenarios and tasks, we build a structured data mixture spanning manipulation, driving, navigation, and cross-embodiment transfer domains, as summarized in Table 1. For the core manipulation domain, we organize the data around four dimensions: Multi-Embodiment, Multi-Task, Multi-Scenario, and Multi-View.
 
 #### Multi-Embodiment.
 
-Manipulation data spans a spectrum of embodiments—human hands, single-arm grippers, dual-arm dexterous systems, mobile manipulators, and full-body humanoids—so the model learns to separate task-level intent from embodiment-specific kinematics. Human manipulation data (EgoHOD \[38\], EPIC-Kitchens \[11\]) provides a dexterity ceiling: the model observes what physically capable interaction looks like, acquiring priors for fluid hand–eye coordination and tool use. Robot data then teaches the model how those same intents map onto diverse mechanical morphologies. By exposing the model to both human demonstrations and robot executions of overlapping tasks (e.g., Robomind \[56\], RoboCoin \[57\]), it learns embodiment-invariant action semantics—the ability to predict “what should happen next” regardless of whether the actor is a two-finger gripper or a seven-finger dexterous hand.
+Manipulation data spans a spectrum of embodiments—human hands, single-arm grippers, dual-arm dexterous systems, mobile manipulators, and full-body humanoids—so the model learns to separate task-level intent from embodiment-specific kinematics. Human manipulation data (EgoHOD [38], EPIC-Kitchens [11]) provides a dexterity ceiling: the model observes what physically capable interaction looks like, acquiring priors for fluid hand–eye coordination and tool use. Robot data then teaches the model how those same intents map onto diverse mechanical morphologies. By exposing the model to both human demonstrations and robot executions of overlapping tasks (e.g., Robomind [56], RoboCoin [57]), it learns embodiment-invariant action semantics—the ability to predict “what should happen next” regardless of whether the actor is a two-finger gripper or a seven-finger dexterous hand.
 
 #### Multi-Task.
 
-The manipulation corpus covers a skill hierarchy from atomic contact-level actions to extended multi-step procedures, teaching the model to operate at multiple temporal granularities. Short-horizon datasets (Bridge V2 \[50\], RH20T \[14\]) provide dense coverage of fundamental interaction primitives—grasping, pushing, inserting—that ground the model’s understanding of contact physics and object affordances. Long-horizon datasets (Agibot-World \[6\], Galaxea \[16\]) chain these primitives into coherent sequences, forcing the model to maintain state tracking and causal reasoning across dozens of steps. Additionally, dynamic-interaction datasets (Humanoid Everyday \[60\]) introduce high-velocity, whole-body motions that test the model’s ability to predict outcomes under significant momentum and balance constraints. Together, this range ensures the model can reason about both “what happens when you press here” and “what happens after ten sequential decisions.”
+The manipulation corpus covers a skill hierarchy from atomic contact-level actions to extended multi-step procedures, teaching the model to operate at multiple temporal granularities. Short-horizon datasets (Bridge V2 [50], RH20T [14]) provide dense coverage of fundamental interaction primitives—grasping, pushing, inserting—that ground the model’s understanding of contact physics and object affordances. Long-horizon datasets (Agibot-World [6], Galaxea [16]) chain these primitives into coherent sequences, forcing the model to maintain state tracking and causal reasoning across dozens of steps. Additionally, dynamic-interaction datasets (Humanoid Everyday [60]) introduce high-velocity, whole-body motions that test the model’s ability to predict outcomes under significant momentum and balance constraints. Together, this range ensures the model can reason about both “what happens when you press here” and “what happens after ten sequential decisions.”
 
 #### Multi-Scenario.
 
-Multi-scenario coverage advances along two complementary axes: *breadth across real environments*, and *extension to simulator-rendered scenarios*. Along the first axis, physical interaction manifests differently depending on context—a kitchen counter presents different lighting, clutter density, and surface properties than a factory floor or an outdoor worksite. Our manipulation data is therefore predominantly real-world, spanning domestic kitchens, workshops, laboratories, and unstructured outdoor settings, exposing the model to genuine variation in illumination, occlusion, material appearance, and background complexity—so it does not brittly overfit to any single environment. Along the second axis, we incorporate photorealistic simulation data (InternData-A1 \[46\]) as a first-class complement. This is motivated by the VLA landscape: a substantial portion of policy models are trained in simulators, and virtually all are evaluated there using standardized benchmarks such as LIBERO \[31\], SimplerEnv \[27\], and RLBench \[23\]. A world model intended as a general simulation backbone must therefore generate faithfully under simulator-style appearances and physics, bridging the visual domain gap between real and synthetic observations so it can serve both sim-to-real transfer and closed-loop evaluation pipelines. The simulation portion additionally supplies precisely controlled variations in lighting, object pose, and camera placement that further strengthen visual robustness.
+Multi-scenario coverage advances along two complementary axes: *breadth across real environments*, and *extension to simulator-rendered scenarios*. Along the first axis, physical interaction manifests differently depending on context—a kitchen counter presents different lighting, clutter density, and surface properties than a factory floor or an outdoor worksite. Our manipulation data is therefore predominantly real-world, spanning domestic kitchens, workshops, laboratories, and unstructured outdoor settings, exposing the model to genuine variation in illumination, occlusion, material appearance, and background complexity—so it does not brittly overfit to any single environment. Along the second axis, we incorporate photorealistic simulation data (InternData-A1 [46]) as a first-class complement. This is motivated by the VLA landscape: a substantial portion of policy models are trained in simulators, and virtually all are evaluated there using standardized benchmarks such as LIBERO [31], SimplerEnv [27], and RLBench [23]. A world model intended as a general simulation backbone must therefore generate faithfully under simulator-style appearances and physics, bridging the visual domain gap between real and synthetic observations so it can serve both sim-to-real transfer and closed-loop evaluation pipelines. The simulation portion additionally supplies precisely controlled variations in lighting, object pose, and camera placement that further strengthen visual robustness.
 
 #### Multi-View.
 
-Single-view data teaches the model to predict plausible futures from a fixed perspective, but many physically critical events are partially or fully occluded from any single camera. Synchronized multi-view recordings (Agibot-World \[6\], Robomind \[56\]) expose the model to the same event from head-mounted, wrist-mounted, and external viewpoints simultaneously. This serves two purposes: during training, cross-view correspondence acts as a geometric regularizer, implicitly teaching the model about object shape, depth, and spatial relationships; at inference, the model can generate from any individual viewpoint or compose multi-view outputs that remain mutually consistent. Approximately 1.6M of our 6M embodied samples include synchronized 2–4 view concatenations, providing substantial multi-view supervision without dominating the corpus.
+Single-view data teaches the model to predict plausible futures from a fixed perspective, but many physically critical events are partially or fully occluded from any single camera. Synchronized multi-view recordings (Agibot-World [6], Robomind [56]) expose the model to the same event from head-mounted, wrist-mounted, and external viewpoints simultaneously. This serves two purposes: during training, cross-view correspondence acts as a geometric regularizer, implicitly teaching the model about object shape, depth, and spatial relationships; at inference, the model can generate from any individual viewpoint or compose multi-view outputs that remain mutually consistent. Approximately 1.6M of our 6M embodied samples include synchronized 2–4 view concatenations, providing substantial multi-view supervision without dominating the corpus.
 
 ### 2.2.3 Autonomous Driving Data
 
 While manipulation data captures fine-grained object interactions within a confined workspace, autonomous driving data exposes the model to a substantially larger motion space with diverse maneuvers (turning, lane changing, acceleration) spanning a much wider range of velocities and trajectories. Driving scenes also contain rich multi-agent dynamics—surrounding vehicles, pedestrians, and cyclists interacting under traffic rules—requiring the world model to learn how multiple objects move, occlude, and influence each other over time. Furthermore, the large camera displacement provides dense supervisory signal for 3D scene geometry through parallax and perspective changes, strengthening the model’s capacity for view synthesis and spatial reasoning.
 
-We curate multi-view driving videos from four large-scale datasets: **Waymo E2E** \[53\] (real-world driving, 8 surround-view cameras, 7,044 clips / 11.3h), **NVIDIA PhysicalAI-AD** \[36\] (real-world driving, 5 cameras with 30$^\circ$–120$^\circ$ FoV, 1,342,418 clips / 1,715.9h), **Bench2Drive** \[3\] (CARLA-simulated driving under 9,881 diverse traffic scenarios, 6 cameras, 384,948 clips / 511.2h), and **Sekai** \[41\] (egocentric pedestrian walking and drone videos, 9,995 clips / 166.6h with scene and weather annotations). In total, the driving data comprises 1,744,405 clips spanning 2,405 hours. We apply a unified three-stage processing pipeline: (1) frame extraction with trajectory unification into a common waypoint format, (2) action-based clip segmentation (2–8 s) according to ego maneuver transitions, and (3) caption generation combining structured trajectory descriptions with optional VLM augmentation.
+We curate multi-view driving videos from four large-scale datasets: **Waymo E2E** [53] (real-world driving, 8 surround-view cameras, 7,044 clips / 11.3h), **NVIDIA PhysicalAI-AD** [36] (real-world driving, 5 cameras with $30^\circ$–$120^\circ$ FoV, 1,342,418 clips / 1,715.9h), **Bench2Drive** [3] (CARLA-simulated driving under 9,881 diverse traffic scenarios, 6 cameras, 384,948 clips / 511.2h), and **Sekai** [41] (egocentric pedestrian walking and drone videos, 9,995 clips / 166.6h with scene and weather annotations). In total, the driving data comprises 1,744,405 clips spanning 2,405 hours. We apply a unified three-stage processing pipeline: (1) frame extraction with trajectory unification into a common waypoint format, (2) action-based clip segmentation (2–8 s) according to ego maneuver transitions, and (3) caption generation combining structured trajectory descriptions with optional VLM augmentation.
 
 ### 2.2.4 Egocentric Indoor Navigation Data
 
 Egocentric indoor navigation data provides a complementary perspective to both manipulation and driving data. Unlike manipulation which focuses on fine-grained object interactions within a confined workspace, and driving which operates in large-scale outdoor environments, indoor navigation requires the model to understand room-scale spatial layouts, obstacle-aware path planning, and the mapping from textual navigation commands to spatially coherent visual trajectories.
 
-Following VLNVerse \[28\], we collect physically grounded egocentric navigation data using NVIDIA Isaac Sim \[34\] with photorealistic rendering and continuous control. We gather 6,064 successful navigation episodes across 134 indoor scenes, each consisting of an egocentric RGB video ($256 \times 256$ resolution at 10 FPS) paired with natural language navigation instructions. The trajectories average approximately 8.2 m in length (ranging from 4 to 17.5 m), accumulating a total traversal distance of roughly 49.8 km and approximately 5.8 hours of continuous first-person navigation video. The instructions are provided in two formats: single-string step-by-step directives (3,031 episodes, averaging 67.2 words) and multi-granularity descriptions at formal, natural, and casual registers (3,033 episodes).
+Following VLNVerse [28], we collect physically grounded egocentric navigation data using NVIDIA Isaac Sim [34] with photorealistic rendering and continuous control. We gather 6,064 successful navigation episodes across 134 indoor scenes, each consisting of an egocentric RGB video ($256 \times 256$ resolution at 10 FPS) paired with natural language navigation instructions. The trajectories average approximately 8.2 m in length (ranging from 4 to 17.5 m), accumulating a total traversal distance of roughly 49.8 km and approximately 5.8 hours of continuous first-person navigation video. The instructions are provided in two formats: single-string step-by-step directives (3,031 episodes, averaging 67.2 words) and multi-granularity descriptions at formal, natural, and casual registers (3,033 episodes).
 
-Video generation models trained on such traversal data can acquire emergent 3D consistency and spatial coherence across frames \[17, 2\], while the physically grounded, action-conditioned nature of each sequence encourages the model to internalize depth reasoning, geometric consistency, and obstacle-aware planning \[42, 20, 61\]. By grounding language instructions in continuous egocentric traversals, this data enables the world model to jointly learn language understanding, 3D spatial reasoning, and embodied action prediction within indoor environments.
+Video generation models trained on such traversal data can acquire emergent 3D consistency and spatial coherence across frames [17, 2], while the physically grounded, action-conditioned nature of each sequence encourages the model to internalize depth reasoning, geometric consistency, and obstacle-aware planning [42, 20, 61]. By grounding language instructions in continuous egocentric traversals, this data enables the world model to jointly learn language understanding, 3D spatial reasoning, and embodied action prediction within indoor environments.
 
 ### 2.2.5 Human-to-Robot Transfer Data
 
-To train the model on cross-embodiment visual correspondence without physical robot collection, we curate two complementary sources of human-to-robot transfer data. The first is a large-scale human-robot paired dataset constructed from egocentric bimanual manipulation recordings via an automated pipeline: 3D hand keypoints are extracted through MANO \[40\] reconstruction and retargeted to robot end-effector trajectories, human hands are removed via video inpainting, and 14 robot arm models are rendered into the inpainted scene using MuJoCo \[47\] inverse kinematics, yielding four aligned video streams per episode (original human video, hand-removed scene, pure simulation, and robot-overlaid scene). The diversity of 14 embodiments within shared scenes ensures the editing capability generalizes across robot morphologies.
+To train the model on cross-embodiment visual correspondence without physical robot collection, we curate two complementary sources of human-to-robot transfer data. The first is a large-scale human-robot paired dataset constructed from egocentric bimanual manipulation recordings via an automated pipeline: 3D hand keypoints are extracted through MANO [40] reconstruction and retargeted to robot end-effector trajectories, human hands are removed via video inpainting, and 14 robot arm models are rendered into the inpainted scene using MuJoCo [47] inverse kinematics, yielding four aligned video streams per episode (original human video, hand-removed scene, pure simulation, and robot-overlaid scene). The diversity of 14 embodiments within shared scenes ensures the editing capability generalizes across robot morphologies.
 
-The second source addresses a fundamental limitation of direct rendering: simplified renderers ignore scene illumination, cast shadows, and material-dependent specular reflections, creating a photometric gap between rendered and real observations. To bridge this, we build upon the open-sourced InternA1 dataset \[46\], which uses NVIDIA Isaac Sim \[34\] to provide photorealistic RGB observations with environment lighting and accurate shadows. Using the same dynamics parameters and robot URDFs, we render matched egocentric views in MuJoCo \[47\]—without lighting or shadow effects—producing paired samples that share identical geometry and viewpoint while differing in photometric realism. This paired data enables the model to learn the visual mapping between simplified rendering and photorealistic observations, covering Franka Emika Panda, AgileX Split Aloha, ARX Lift2, and AgiBot Genie1 across single-arm, dual-arm, mobile dual-arm, and humanoid configurations, with approximately 80K episodes spanning pick-and-place, articulated object manipulation, and multi-object rearrangement tasks.
+The second source addresses a fundamental limitation of direct rendering: simplified renderers ignore scene illumination, cast shadows, and material-dependent specular reflections, creating a photometric gap between rendered and real observations. To bridge this, we build upon the open-sourced InternA1 dataset [46], which uses NVIDIA Isaac Sim [34] to provide photorealistic RGB observations with environment lighting and accurate shadows. Using the same dynamics parameters and robot URDFs, we render matched egocentric views in MuJoCo [47]—without lighting or shadow effects—producing paired samples that share identical geometry and viewpoint while differing in photometric realism. This paired data enables the model to learn the visual mapping between simplified rendering and photorealistic observations, covering Franka Emika Panda, AgileX Split Aloha, ARX Lift2, and AgiBot Genie1 across single-arm, dual-arm, mobile dual-arm, and humanoid configurations, with approximately 80K episodes spanning pick-and-place, articulated object manipulation, and multi-object rearrangement tasks.
 
 ## 2.3 Data Processing
 
-We design a unified data processing pipeline that transforms heterogeneous raw data from diverse embodied and general video sources into high-quality, consistently formatted training samples. As illustrated in Figure 2, the pipeline consists of four stages: **(1)** Raw Data Collection, **(2)** Video Preprocessing, **(3)** Hierarchical Annotation, and **(4)** Caption Quality Filtering with Iterative Prompt Refinement. Stages 2 and 3 apply domain-adaptive operations depending on source data characteristics, while Stage 4 forms a closed feedback loop that routes underperforming captions back for targeted re-annotation.
+We design a unified data processing pipeline that transforms heterogeneous raw data from diverse embodied and general video sources into high-quality, consistently formatted training samples. As illustrated in Figure 2, the pipeline consists of four stages: **(1)** Raw Data Collection, **(2)** Video Preprocessing, **(3)** Hierarchical Annotation, and **(4)** Caption Quality Filtering with Iterative Prompt Refinement. Stages 2 and 3 apply domain-adaptive operations depending on source data characteristics, while Stage 4 forms a closed feedback loop that routes underperforming captions back for targeted re-annotation.
 
 ![](images/fdebeac1f051e6700b805aaa7f155745c82d672fd5a9033758fccb23477971d1.webp)
 
-Figure 2: Overview of the unified data processing pipeline. Stage 1 (Raw Data Collection) collects heterogeneous data from five source categories spanning general and embodied domains. Stage 2 (Video Preprocessing) applies domain-adaptive operations—frame extraction, frame interpolation, sub-task splitting, main-view selection, and multi-view concatenation—to produce uniformly structured clips. Stage 3 (Hierarchical Annotation) generates viewpoint-aware captions through a five-layer framework: task goal, action detail, physical feedback, comprehensive caption, and concise caption. Stage 4 (Caption Quality Filtering) combines an automated LLM-based judge with human evaluation; underperforming captions are routed back for scenario-, task-, or embodiment-specific iterative prompt refinement.
+Figure 2: Overview of the unified data processing pipeline. Stage 1 (Raw Data Collection) collects heterogeneous data from five source categories spanning general and embodied domains. Stage 2 (Video Preprocessing) applies domain-adaptive operations—frame extraction, frame interpolation, sub-task splitting, main-view selection, and multi-view concatenation—to produce uniformly structured clips. Stage 3 (Hierarchical Annotation) generates viewpoint-aware captions through a five-layer framework: task goal, action detail, physical feedback, comprehensive caption, and concise caption. Stage 4 (Caption Quality Filtering) combines an automated LLM-based judge with human evaluation; underperforming captions are routed back for scenario-, task-, or embodiment-specific iterative prompt refinement.
 
 ### 2.3.1 Stage 1: Raw Data Collection
 
@@ -170,7 +150,7 @@ The pipeline begins by ingesting raw video data from five source categories span
 
 Raw videos undergo domain-adaptive preprocessing to produce uniformly structured clips suitable for training. We apply five complementary operations depending on the source data characteristics:
 
-**Frame Extraction.** For short-horizon task videos (typically single-step manipulations lasting 2–8 s), we extract frames at a target rate that captures the essential phases of the interaction—approach, contact, manipulation, and result—ensuring each sample contains the complete causal chain of the atomic action.
+**Frame Extraction.** For short-horizon task videos (typically single-step manipulations lasting 2–8 s), we extract frames at a target rate that captures the essential phases of the interaction—approach, contact, manipulation, and result—ensuring each sample contains the complete causal chain of the atomic action.
 
 **Frame Interpolation.** When source videos have insufficient frame rates for smooth motion learning, we apply temporal interpolation to increase frame density, preserving continuous motion trajectories critical for modeling fine-grained contact dynamics and object-state transitions.
 
@@ -190,17 +170,18 @@ You are an expert embodied-AI annotator. Given a video clip of a `{{embodiment_t
 **— Generation Phase —**\
 **Layer 4 – Comprehensive Caption (50–100 words):** Synthesize Layers 1–3 into a cohesive paragraph that fully specifies the *viewpoint–agent–action–feedback* quadruple. Include the camera perspective, embodiment identity, complete action sequence, and physical outcomes.\
 **Layer 5 – Concise Caption (15–30 words):** Condense to an instruction-style summary retaining only the essential *viewpoint–agent–key action* elements, suitable as a direct language command for the world model.\
-**Quality Constraints:**\
-• *Operation focus*: describe only agent actions and object interactions; omit background narration.\
-• *Viewpoint definition*: explicitly name the viewpoint type and its semantic role.\
-• *Objectivity*: report only visible dynamics; do not infer hidden states.\
-• *Physical verifiability*: every claimed outcome must be visually confirmable from the video.
+**Quality Constraints:**
 
-Preprocessed videos pass through our five-layer hierarchical annotation framework (Section 2.1), which generates viewpoint-aware captions at two granularities—comprehensive (50–100 words) and concise (15–30 words)—sampled with equal probability during training. The prompt template used by the annotation model is shown above.
+- *Operation focus*: describe only agent actions and object interactions; omit background narration.
+- *Viewpoint definition*: explicitly name the viewpoint type and its semantic role.
+- *Objectivity*: report only visible dynamics; do not infer hidden states.
+- *Physical verifiability*: every claimed outcome must be visually confirmable from the video.
+
+Preprocessed videos pass through our five-layer hierarchical annotation framework (Section 2.1), which generates viewpoint-aware captions at two granularities—comprehensive (50–100 words) and concise (15–30 words)—sampled with equal probability during training. The prompt template used by the annotation model is shown above.
 
 ### 2.3.4 Stage 4: Caption Quality Filtering
 
-To ensure annotation quality across the diverse range of scenarios, tasks, and embodiments in our corpus, we implement a closed-loop quality filtering system combining automated assessment with human oversight. Captions that fail quality checks are routed back to Stage 3 for targeted re-annotation, forming an iterative refinement loop.
+To ensure annotation quality across the diverse range of scenarios, tasks, and embodiments in our corpus, we implement a closed-loop quality filtering system combining automated assessment with human oversight. Captions that fail quality checks are routed back to Stage 3 for targeted re-annotation, forming an iterative refinement loop.
 
 **Judge Pipeline.** An automated LLM-based judge assesses each caption along several dimensions, including factual accuracy, specificity, instruction clarity, and viewpoint consistency. Specifically, it evaluates whether the caption correctly describes the video content, provides sufficient detail beyond generic descriptions, can function as an actionable command, and maintains spatial references consistent with the camera perspective. Captions that do not satisfy any of these criteria are flagged for further review.
 
@@ -218,25 +199,25 @@ To ensure annotation quality across the diverse range of scenarios, tasks, and e
 
 Figure 3: Overview of our video generation architecture with 60-layer double-stream MMDiT backbone.
 
-As shown in Figure 3, the model consists of three components: an MLLM as the action encoder, a VAE as the state encoder/decoder, and an MMDiT \[13\] as the transition function, organized in a double-stream design.
+As shown in Figure 3, the model consists of three components: an MLLM as the action encoder, a VAE as the state encoder/decoder, and an MMDiT [13] as the transition function, organized in a double-stream design.
 
-**MLLM — Action Encoder.** We employ a frozen Qwen2.5-VL \[1\] to encode user inputs into condition signals. For a given input text $S$, it extracts last-layer hidden states $\mathbf{h} = \phi(S)$, serving as the action condition.
+**MLLM — Action Encoder.** We employ a frozen Qwen2.5-VL [1] to encode user inputs into condition signals. For a given input text $S$, it extracts last-layer hidden states $\mathbf{h} = \phi(S)$, serving as the action condition.
 
-**VAE — State Encoder/Decoder.** The VAE encodes video frames into latent representations $\mathbf{z} = \mathcal{E}(\mathbf{x})$ and decodes predicted latents back into visual observations. We adopt the Wan-VAE \[51\] architecture, which handles both image and video modalities.
+**VAE — State Encoder/Decoder.** The VAE encodes video frames into latent representations $\mathbf{z} = \mathcal{E}(\mathbf{x})$ and decodes predicted latents back into visual observations. We adopt the Wan-VAE [51] architecture, which handles both image and video modalities.
 
 **MMDiT — Transition Function.** The MMDiT adopts a double-stream architecture: the understanding stream receives the MLLM encoding $\mathbf{h}$ (projected via a trainable connector), and the generation stream receives noisy state latents from the VAE. At each block, the two streams interact via joint attention. The backbone comprises 60 double-stream blocks with 24 attention heads (head dimension 128), hidden size 3,072, and patch size 2×2. Total parameters: MLLM 7B, VAE 127M (encoder 54M + decoder 73M), MMDiT 20B. The context length supports up to 48,360 video tokens.
 
 ## 3.2 3D Rotary Position Encoding
 
-We employ 3D RoPE \[45, 21\] to independently encode the temporal, spatial height, and spatial width dimensions. Rather than allocating dimensions uniformly, we use an asymmetric split: 16 dimensions for the temporal axis and 56 dimensions each for height and width, totaling 128 dimensions (`pe_axes_dim` = \[16, 56, 56\]). The temporal axis receives fewer dimensions as adjacent frames are strongly correlated; the spatial axes receive more to capture the greater diversity of object positions and scene layouts. We also apply Scalable RoPE \[51\] to support generalization to varying resolutions and durations at inference.
+We employ 3D RoPE [45, 21] to independently encode the temporal, spatial height, and spatial width dimensions. Rather than allocating dimensions uniformly, we use an asymmetric split: 16 dimensions for the temporal axis and 56 dimensions each for height and width, totaling 128 dimensions (`pe_axes_dim` = [16, 56, 56]). The temporal axis receives fewer dimensions as adjacent frames are strongly correlated; the spatial axes receive more to capture the greater diversity of object positions and scene layouts. We also apply Scalable RoPE [51] to support generalization to varying resolutions and durations at inference.
 
 ## 3.3 Scene2Robot
 
 ![](images/1fa92270d9ee8d9a0aebfe3eb16352c352a56496a3f8067607332e95f8f05867.webp)
 
-Figure 4: **Scene2Robot: multi-segment conditioning for cross-embodiment video synthesis.** The input sequence is organized as three contiguous segments — scene condition (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> frames), robot reference (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> frames), and generation (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> frames). An index-based mechanism assigns condition tokens to timestep <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math> and excludes them from loss computation, so only the generation segment is trainable. Joint attention at every MMDiT block enables the generation segment to simultaneously attend to scene appearance and robot motion trajectory, producing semantically coherent cross-embodiment synthesis.
+Figure 4: **Scene2Robot: multi-segment conditioning for cross-embodiment video synthesis.** The input sequence is organized as three contiguous segments - scene condition ($F$ frames), robot reference ($F$ frames), and generation ($F$ frames). An index-based mechanism assigns condition tokens to timestep $t=0$ and excludes them from loss computation, so only the generation segment is trainable. Joint attention at every MMDiT block enables the generation segment to simultaneously attend to scene appearance and robot motion trajectory, producing semantically coherent cross-embodiment synthesis.
 
-Building upon the double-stream MMDiT architecture (§3.1) and the asymmetric 3D RoPE encoding (§3.2), we design <span class="smallcaps">Scene2Robot</span>, a multi-segment conditioning mechanism that repurposes the same backbone for cross-embodiment video synthesis, as illustrated in Figure 4.
+Building upon the double-stream MMDiT architecture (§3.1) and the asymmetric 3D RoPE encoding (§3.2), we design Scene2Robot, a multi-segment conditioning mechanism that repurposes the same backbone for cross-embodiment video synthesis, as illustrated in Figure 4.
 
 **First-Frame Conditioning (TI2V Baseline).** For standard text-image-to-video tasks, the first frame serves as a fixed visual condition: its VAE latents are assigned timestep $t{=}0$ in the generation stream and excluded from the denoising loss, while the frozen Qwen2.5-VL encodes the text instruction into the understanding stream. Because the double-stream joint attention (§3.1) fuses both signals at every layer, the generation tokens can simultaneously attend to the visual anchor and the semantic action specification, producing temporally coherent continuations grounded in the language command.
 
@@ -260,7 +241,7 @@ We propose a joint training paradigm in which general scene generation and robot
 
 **General World Priors.** We curate over 200M real-world observation samples from 14 high-quality video platforms, covering natural scenes, daily life, and sports. This breadth allows the model to internalize domain-agnostic world priors—object motion, lighting variation, collision dynamics—that form the general backbone for later embodied generalization. We further incorporate multi-camera synchronized observations with 3D RoPE spatial encoding, establishing preliminary cross-view geometric consistency as a spatial foundation for multi-view embodied generation.
 
-**Human Interaction Priors.** We introduce large-scale first-person hand manipulation data (Ego4D \[19\], EPIC-Kitchen \[11\], etc.). Human demonstration serves as a natural bridge between general and embodied: by learning grasping, tool use, and object manipulation from everyday human behavior, the model builds action priors and affordance understanding that transfer directly to robot operation in later stages.
+**Human Interaction Priors.** We introduce large-scale first-person hand manipulation data (Ego4D [19], EPIC-Kitchen [11], etc.). Human demonstration serves as a natural bridge between general and embodied: by learning grasping, tool use, and object manipulation from everyday human behavior, the model builds action priors and affordance understanding that transfer directly to robot operation in later stages.
 
 **Multi-Task Joint Training.** T2I, T2V, and TI2V tasks are trained jointly on a shared backbone, serving as the core mechanism through which general and embodied capabilities coexist in one model. The T2I task learns sharp visual representations from general image data, acting as a visual quality anchor whose object morphology knowledge automatically transfers to video generation tasks through the shared backbone, preventing deformation and identity inconsistency. Task ratios gradually shift from pure T2I toward full three-task joint training, so the model operates stably across multiple generation modes by the end of pretraining.
 
@@ -272,13 +253,13 @@ The SFT stage progressively deepens embodied expertise while keeping general wor
 
 ## 4.2 Training Objective and Infrastructure
 
-We adopt the flow matching objective \[29, 30\], where input videos are encoded into latent space via the VAE encoder and noise is sampled from a standard normal distribution. Qwen2.5-VL encodes text inputs as guidance signal. Timesteps are sampled from a log-normal distribution with adaptive shifting based on video sequence length \[13\]. For TI2V tasks, the first-frame timestep is fixed at 0 to ensure that the generation process is conditioned on the given observation frame. Training is conducted with Megatron-LM \[43\] using a hybrid parallelism strategy, with selective activation recomputation \[26\] applied to a subset of dual-stream blocks to balance memory usage and training throughput.
+We adopt the flow matching objective [29, 30], where input videos are encoded into latent space via the VAE encoder and noise is sampled from a standard normal distribution. Qwen2.5-VL encodes text inputs as guidance signal. Timesteps are sampled from a log-normal distribution with adaptive shifting based on video sequence length [13]. For TI2V tasks, the first-frame timestep is fixed at 0 to ensure that the generation process is conditioned on the given observation frame. Training is conducted with Megatron-LM [43] using a hybrid parallelism strategy, with selective activation recomputation [26] applied to a subset of dual-stream blocks to balance memory usage and training throughput.
 
 # 5 Experiments
 
 We conduct comprehensive evaluations on four benchmarks spanning embodied manipulation, physical reasoning, and general video quality. Across these benchmarks, our model delivers consistently strong results, achieving state-of-the-art performance on EWMBench for embodied world modeling (Overall **4.60**, +0.55 over LVP), ranking **1st overall** on DreamGen Bench (Total **4.952**), and **1st among open-source models** on WorldModelBench (Total **8.99**).
 
-**Quantitative Evaluation** (§5.1). We evaluate against two categories of baselines: (1) *general video generation models*—Sora2 \[44\], Veo3 \[48\], Wan2.6 \[52\], Kling \[25\], and LTX-2 \[32\]; and (2) *embodied world models*—Cosmos \[10\], WoW \[55\], LVP \[33\], Vidar \[49\], and GigaWorld \[18\].
+**Quantitative Evaluation** (§5.1). We evaluate against two categories of baselines: (1) *general video generation models*—Sora2 [44], Veo3 [48], Wan2.6 [52], Kling [25], and LTX-2 [32]; and (2) *embodied world models*—Cosmos [10], WoW [55], LVP [33], Vidar [49], and GigaWorld [18].
 
 **Qualitative Analysis** (§5.2). We evaluate manipulation capabilities along three progressive dimensions: fine-grained language grounding, generalization across embodiments, tasks, and viewpoints, and zero-shot robustness against strong baselines.
 
@@ -290,9 +271,28 @@ Unless noted otherwise, quantitative tables use **boldface** for the best value 
 
 ### 5.1.1 EWMBench: Embodied Motion Fidelity
 
-**Benchmark.** EWMBench \[59\] evaluates embodied world models on three dimensions: *scene consistency* (SceneC), *motion correctness* (HSD, Dyn, nDTW), and *semantic alignment* (Diversity, BLEU, CLIP, Logics). The benchmark contains 21 samples across 7 tasks with clear action-ordering constraints.
+**Benchmark.** EWMBench [59] evaluates embodied world models on three dimensions: *scene consistency* (SceneC), *motion correctness* (HSD, Dyn, nDTW), and *semantic alignment* (Diversity, BLEU, CLIP, Logics). The benchmark contains 21 samples across 7 tasks with clear action-ordering constraints.
 
-| **Type** | **Model** | **Scene** | **Motion** | **Semantics** | **Overall** |  |  |  |  |  |
+| Dataset | Embodiment | Views | Tasks | Contribution |
+|---|---|---|---|---|
+| **A. Manipulation** |  |  |  |  |
+| EgoHOD [38], EPIC-Kitchens [11], Egocentric-10k [7] | Human hands | Egocentric | Daily grasping & kitchen | Dexterity & coordination prior |
+| Bridge V2 [50], RH20T [14], Droid [24] | Single-arm grippers | external + wrist | Tabletop pick-and-place | Interaction primitives |
+| Robomind [56], RoboCoin [57] | Single/dual-arm, humanoids | Ego + external | Rigid & deformable objects | Cross-embodiment generalization |
+| Agibot-World [6], Galaxea [16] | Single-arm (gripper + dexterous hand) | Synced ego + wrist + external | Long-horizon sequential | Temporal & multi-view consistency |
+| Qwen-Aloha (internal) | Dual-arm grippers | Head + dual wrist | Diverse grasping | Multi-view grasping prior |
+| ActionNet [15], OpenLoong [37] | Dexterous hands | Wrist + external | Tool use & in-hand | Fine-grained dexterity |
+| InternData-A1 [46], Robotwin [8], Groot-XE [4], RT1 [5] | Mixed arms (simulated) | Variable | Fluids & deformables | Sim-to-real alignment |
+| **B. Autonomous Driving** |  |  |  |  |
+| Waymo E2E [53], NVIDIA PhysicalAI-AD [36] | Ego vehicle | 5–8 surround-view | Urban driving & traffic | Large-scale motion & 3D geometry |
+| Bench2Drive [3] | Ego vehicle (sim) | 6 surround-view | 9.8K traffic scenarios | Sim diversity & GT annotations |
+| Sekai [41] | Pedestrian / drone | Egocentric | Urban walking | Pedestrian-scale locomotion |
+| **C. Indoor Navigation** |  |  |  |  |
+| VLNVerse [28] | Mobile agent | Egocentric | 134 indoor scenes, lang-guided | 3D reasoning & lang-trajectory align |
+| **D. Human-to-Robot Transfer** |  |  |  |  |
+| Paired H2R dataset | Human $\rightarrow$ 14 robot arms | Egocentric bimanual | Cross-embodiment manipulation | Video editing supervision |
+
+| **Type** | **Model** | **Scene** | **Motion** |  |  | **Semantics** |  |  |  | **Overall** |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | SceneC | HSD | Dyn | nDTW | Diversity | BLEU | CLIP | Logics |  |
 | General | Veo3 | 0.8415 | 0.2130 | 0.1932 | 0.1613 | 0.0221 | 0.2139 | 0.8965 | 0.9474 | 3.49 |
@@ -313,9 +313,9 @@ Table 2: Performance comparison on EWMBench.
 
 ### 5.1.2 DreamGen Bench
 
-**Benchmark.** DreamGen Bench \[12\] evaluates the quality of robot videos generated by video world models, measuring instruction following (IF) and physics alignment (PA) across three subsets of the GR1 robot embodiment: environment generalization (GR1-Env), object generalization (GR1-Object), and behavior generalization (GR1-Behavior). IF is assessed using Qwen2.5-VL \[1\] as the evaluator.
+**Benchmark.** DreamGen Bench [12] evaluates the quality of robot videos generated by video world models, measuring instruction following (IF) and physics alignment (PA) across three subsets of the GR1 robot embodiment: environment generalization (GR1-Env), object generalization (GR1-Object), and behavior generalization (GR1-Behavior). IF is assessed using Qwen2.5-VL [1] as the evaluator.
 
-| **Model** | **GR1-Env** | **GR1-Object** | **GR1-Behavior** | **Total** |  |  |  |
+| **Model** | **GR1-Env** |  | **GR1-Object** |  | **GR1-Behavior** |  | **Total** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | PA | IF | PA | IF | PA | IF |  |
 | Cosmos-sft | 0.709 | 0.655 | <u>0.775</u> | 0.720 | 0.649 | 0.621 | 4.129 |
@@ -331,9 +331,9 @@ Table 3: Performance comparison on DreamGen Bench.
 
 ### 5.1.3 PBench: Physical Behavior Evaluation
 
-**Benchmark.** PBench \[35\] evaluates models on two complementary aspects: (1) *Domain Score*, which measures physical behavior understanding via QA pairs assessed by Qwen2.5-VL across six domains (AV, Robot, Industry, Physics, Human, Common Sense); and (2) *Quality Score*, which measures visual quality via eight VBench \[22\] metrics including image-to-video consistency, aesthetic quality, motion smoothness, and subject consistency. The *Overall Score* is the average of the two.
+**Benchmark.** PBench [35] evaluates models on two complementary aspects: (1) *Domain Score*, which measures physical behavior understanding via QA pairs assessed by Qwen2.5-VL across six domains (AV, Robot, Industry, Physics, Human, Common Sense); and (2) *Quality Score*, which measures visual quality via eight VBench [22] metrics including image-to-video consistency, aesthetic quality, motion smoothness, and subject consistency. The *Overall Score* is the average of the two.
 
-| **Type** | **Model** | **Quality Metrics (VBench)** | **Qual.** | **Domain** | **Overall** |  |  |  |  |  |  |  |
+| **Type** | **Model** | **Quality Metrics (VBench)** |  |  |  |  |  |  |  | **Qual.** | **Domain** | **Overall** |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | I2V-Bg | I2V-S | Aes | Img | Bg-Con | Mot | Sub-Con | O-Con |  |  |  |
 | General | Veo3 | 0.975 | <u>0.980</u> | **0.526** | 0.698 | <u>0.938</u> | **0.994** | 0.927 | 0.128 | <u>0.771</u> | **0.882** | **0.827** |
@@ -354,9 +354,9 @@ Table 4: Performance comparison on PBench.
 
 ### 5.1.4 WorldModelBench: Physical Reasoning and Instruction Following
 
-**Benchmark.** WorldModelBench \[54\] evaluates models on three dimensions: *instruction following* (0–3 scale), *common sense* (frame and temporal quality), and *physics adherence* (5 violation types: Newton’s laws, mass conservation, fluid dynamics, penetration, gravity). The benchmark contains 350 instances across 7 domains with 56 subdomains.
+**Benchmark.** WorldModelBench [54] evaluates models on three dimensions: *instruction following* (0–3 scale), *common sense* (frame and temporal quality), and *physics adherence* (5 violation types: Newton’s laws, mass conservation, fluid dynamics, penetration, gravity). The benchmark contains 350 instances across 7 domains with 56 subdomains.
 
-| **Type** | **Model** | **Instr.** | **Common Sense** | **Physics Adherence** | **Phys.** | **Total** |  |  |  |  |  |  |
+| **Type** | **Model** | **Instr.** | **Common Sense** |  |  | **Physics Adherence** |  |  |  |  | **Phys.** | **Total** |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | (0-3) | Frame | Temp | Overall | Newton | Mass | Fluid | Penetr. | Grav. | Overall |  |
 | General | Veo3 | **2.52** | <u>0.98</u> | <u>0.95</u> | 1.93 | **1.00** | 0.89 | 0.99 | 0.91 | **1.00** | 4.80 | <u>9.25</u> |
@@ -383,15 +383,15 @@ Figure 5: **Fine-grained language grounding.** **(a) Contrastive:** each pair o
 
 ### 5.2.1 Fine-Grained Language Grounding
 
-Precise grounding of language in visual actions is foundational to <span class="smallcaps">Qwen-RobotWorld</span>’s design as a language-conditioned world model. Figure 5 evaluates this capability at two levels. *(a) Contrastive pairs:* given identical initial frames, the model produces qualitatively distinct videos when a single keyword differs—target object identity, action type, or spatial placement—demonstrating fine-grained semantic discrimination beyond generic manipulation priors. *(b) Complex instructions:* the model handles long-horizon sequential tasks with multi-step dependencies and abstract goal instructions that require inferring the manipulation sequence from context, decomposing each into a temporally coherent execution without explicit sub-task prompts.
+Precise grounding of language in visual actions is foundational to Qwen-RobotWorld’s design as a language-conditioned world model. Figure 5 evaluates this capability at two levels. *(a) Contrastive pairs:* given identical initial frames, the model produces qualitatively distinct videos when a single keyword differs-target object identity, action type, or spatial placement-demonstrating fine-grained semantic discrimination beyond generic manipulation priors. *(b) Complex instructions:* the model handles long-horizon sequential tasks with multi-step dependencies and abstract goal instructions that require inferring the manipulation sequence from context, decomposing each into a temporally coherent execution without explicit sub-task prompts.
 
 ### 5.2.2 Generalization across Embodiments, Tasks, and Viewpoints
 
-Figure 6 demonstrates three complementary dimensions of <span class="smallcaps">Qwen-RobotWorld</span>’s manipulation capability. **(A) Cross-embodiment:** a single instruction drives four distinct robot morphologies—single-arm gripper, dual-arm system, humanoid, and dexterous hand—without embodiment-specific adaptation, validating natural language as a universal action interface; each cell shows three key frames (initial, mid, final). **(B) Cross-task $\times$ cross-environment:** generations across fruit pick-and-place, bowl retrieval, cloth folding, and human–robot handover each exhibit task-appropriate contact dynamics, reflecting grounded physical knowledge across diverse real-world environments; each row shows an initial frame followed by four evenly-spaced generated frames. **(C) Multi-view consistency:** three synchronized camera streams (main, wrist-left, wrist-right) are jointly generated from the same supermarket pick-and-place episode as (B, row 1), with object identity and motion trajectory remaining geometrically consistent across all viewpoints.
+Figure 6 demonstrates three complementary dimensions of Qwen-RobotWorld’s manipulation capability. **(A) Cross-embodiment:** a single instruction drives four distinct robot morphologies-single-arm gripper, dual-arm system, humanoid, and dexterous hand-without embodiment-specific adaptation, validating natural language as a universal action interface; each cell shows three key frames (initial, mid, final). **(B) Cross-task $\times$ cross-environment:** generations across fruit pick-and-place, bowl retrieval, cloth folding, and human-robot handover each exhibit task-appropriate contact dynamics, reflecting grounded physical knowledge across diverse real-world environments; each row shows an initial frame followed by four evenly-spaced generated frames. **(C) Multi-view consistency:** three synchronized camera streams (main, wrist-left, wrist-right) are jointly generated from the same supermarket pick-and-place episode as (B, row 1), with object identity and motion trajectory remaining geometrically consistent across all viewpoints.
 
 ![](images/65a5259e45f7eb032f07656ca272b52e5cfc782b3dd622e700d6b199328c059d.webp)
 
-Figure 6: **Generalization across embodiments, tasks, and viewpoints.** **(A) Cross-embodiment:** one instruction drives four morphologies (single-arm, dual-arm, humanoid, dexterous hand); three key frames per cell. **(B) Cross-task <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math> cross-environment:** initial frame (orange border) followed by four generated frames across four tasks. **(C) Multi-view:** main and wrist cameras jointly generated from the same episode as (B, row 1).
+Figure 6: **Generalization across embodiments, tasks, and viewpoints.** **(A) Cross-embodiment:** one instruction drives four morphologies (single-arm, dual-arm, humanoid, dexterous hand); three key frames per cell. **(B) Cross-task $\times$ cross-environment:** initial frame (orange border) followed by four generated frames across four tasks. **(C) Multi-view:** main and wrist cameras jointly generated from the same episode as (B, row 1).
 
 ### 5.2.3 Zero-Shot Robustness on RoboTwin-IF
 
@@ -431,127 +431,127 @@ Jie Zhang[^1], Xiaoyue Chen, Anzhe Chen, Dayiheng Liu, Deqing Li, Gengze Zhou, H
 
 ## References
 
-[1] Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, Humen Zhong, Yuanzhi Zhu, Mingkun Yang, Zhaohai Li, Jianqiang Wan, Pengfei Wang, Wei Ding, Zheren Fu, Yiheng Xu, Jiabo Ye, Xi Zhang, Tianbao Xie, Zesen Cheng, Hang Zhang, Zhibo Yang, Haiyang Xu, and Junyang Lin. Qwen2.5-vl technical report. , 2025.
+[1] Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, Humen Zhong, Yuanzhi Zhu, Mingkun Yang, Zhaohai Li, Jianqiang Wan, Pengfei Wang, Wei Ding, Zheren Fu, Yiheng Xu, Jiabo Ye, Xi Zhang, Tianbao Xie, Zesen Cheng, Hang Zhang, Zhibo Yang, Haiyang Xu, and Junyang Lin. Qwen2.5-vl technical report. *arXiv preprint arXiv:2502.13923*, 2025.
 
 [2] Amir Bar, Gaoyue Zhou, Danny Tran, Trevor Darrell, and Yann LeCun. Navigation world models. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 15791–15801, 2025.
 
 [3] Xiaosong Jia, Zhenjie Yang, Qifeng Li, Zhiyuan Zhang, and Junchi Li. Bench2drive: Towards multi-ability benchmarking of closed-loop end-to-end autonomous driving. In *NeurIPS Datasets and Benchmarks Track*, 2024.
 
-[4] Johan Bjorck, Fernando Castaneda, Linxi Fan, Dieter Fox, et al. : An open foundation model for generalist humanoid robots. , 2025.
+[4] Johan Bjorck, Fernando Castaneda, Linxi Fan, Dieter Fox, et al. GR00T N1: An open foundation model for generalist humanoid robots. *arXiv preprint arXiv:2503.14734*, 2025.
 
-[5] Anthony Brohan, Noah Brown, Justice Carbajal, Yevgen Chebotar, et al. : Robotics transformer for real-world control at scale. In *Robotics: Science and Systems (RSS)*, 2023.
+[5] Anthony Brohan, Noah Brown, Justice Carbajal, Yevgen Chebotar, et al. RT-1: Robotics transformer for real-world control at scale. In *Robotics: Science and Systems (RSS)*, 2023.
 
-[6] AgiBot-World-Contributors. : A large-scale manipulation platform for scalable and intelligent embodied systems. , 2025.
+[6] AgiBot-World-Contributors. AgiBot World Colosseo: A large-scale manipulation platform for scalable and intelligent embodied systems. *arXiv preprint arXiv:2503.06669*, 2025.
 
 [7] Build AI. Egocentric-10k. Hugging Face Datasets, 2025.
 
-[8] Tianxing Chen, Zanxin Chen, Baijun Chen, Zijian Cai, Yibin Liu, Zixuan Li, Qiwei Liang, Xianliang Lin, Yiheng Ge, Zhenyu Gu, et al. Robotwin 2.0: A scalable data generator and benchmark with strong domain randomization for robust bimanual robotic manipulation. , 2025.
+[8] Tianxing Chen, Zanxin Chen, Baijun Chen, Zijian Cai, Yibin Liu, Zixuan Li, Qiwei Liang, Xianliang Lin, Yiheng Ge, Zhenyu Gu, et al. Robotwin 2.0: A scalable data generator and benchmark with strong domain randomization for robust bimanual robotic manipulation. *arXiv preprint arXiv:2506.18088*, 2025.
 
 [9] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learning transferable visual models from natural language supervision. In *ICML*, 2021.
 
-[10] Niket Agarwal, Arslan Ali, Maciej Bala, Yogesh Balaji, Erik Barker, Tiffany Cai, Prithvijit Chattopadhyay, Yongxin Chen, Yin Cui, Yifan Ding, et al. Cosmos world foundation model platform for physical AI. , 2025.
+[10] Niket Agarwal, Arslan Ali, Maciej Bala, Yogesh Balaji, Erik Barker, Tiffany Cai, Prithvijit Chattopadhyay, Yongxin Chen, Yin Cui, Yifan Ding, et al. Cosmos world foundation model platform for physical AI. *arXiv preprint arXiv:2501.03575*, 2025.
 
 [11] Dima Damen, Hazel Doughty, Giovanni Maria Farinella, Sanja Fidler, Antonino Furnari, Evangelos Kazakos, Davide Moltisanti, Jonathan Munro, Toby Perrett, Will Price, and Michael Wray. Scaling egocentric vision: The EPIC-KITCHENS dataset. In *European Conference on Computer Vision (ECCV)*, 2018.
 
-[12] Joel Zhou, Jordan Juravsky, Sanja Fidler, Umar Bhatt, and Nima Fazeli. : Unlocking generalization in robot learning through neural trajectories. , 2025.
+[12] Joel Zhou, Jordan Juravsky, Sanja Fidler, Umar Bhatt, and Nima Fazeli. DreamGen: Unlocking generalization in robot learning through neural trajectories. *arXiv preprint arXiv:2505.12705*, 2025.
 
 [13] Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim Entezari, Jonas Müller, Harry Saini, Yam Levi, Dominik Lorenz, Axel Sauer, Frederic Boesel, et al. Scaling rectified flow transformers for high-resolution image synthesis. In *ICML*, 2024.
 
-[14] Hao-Shu Fang, Hongjie Fang, Zhenyu Tang, Jirong Liu, Chenxi Wang, Junbo Wang, Haoyi Zhu, and Cewu Lu. : A comprehensive robotic dataset for learning diverse skills in one-shot. In *IEEE International Conference on Robotics and Automation (ICRA)*, 2024.
+[14] Hao-Shu Fang, Hongjie Fang, Zhenyu Tang, Jirong Liu, Chenxi Wang, Junbo Wang, Haoyi Zhu, and Cewu Lu. RH20T: A comprehensive robotic dataset for learning diverse skills in one-shot. In *IEEE International Conference on Robotics and Automation (ICRA)*, 2024.
 
-[15] Fourier ActionNet Team and Yao Mu. Actionnet: A dataset for dexterous bimanual manipulation. .
+[15] Fourier ActionNet Team and Yao Mu. Actionnet: A dataset for dexterous bimanual manipulation. 2025.
 
-[16] Galaxea AI. Galaxea open-world dataset and G0 dual-system VLA model. , 2025.
+[16] Galaxea AI. Galaxea open-world dataset and G0 dual-system VLA model. *arXiv preprint arXiv:2509.00576*, 2025.
 
-[17] Zelin Gao, Qiuyu Wang, Yanhong Zeng, et al. Advancing open-source world models. , 2026.
+[17] Zelin Gao, Qiuyu Wang, Yanhong Zeng, et al. Advancing open-source world models. *arXiv preprint arXiv:2601.20540*, 2026.
 
 [18] GigaWorld Team, Angen Ye, Boyuan Wang, Chaojun Ni, Guan Huang, Guosheng Zhao, Haoyun Li, Jiagang Zhu, Kerui Li, Mengyuan Xu, Qiuping Deng, Siting Wang, Wenkang Qin, Xinze Chen, Xiaofeng Wang, Yankai Wang, Yu Cao, Yifan Chang, Yuan Xu, Yun Ye, Yang Wang, Yukun Zhou, Zhengyuan Zhang, Zhehao Dong, and Zheng Zhu. Gigaworld-0: World models as data engine to empower embodied ai, 2025.
 
 [19] Kristen Grauman, Andrew Westbury, Eugene Byrne, et al. Ego4D: Around the world in 3,000 hours of egocentric video. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 2022.
 
-[20] Mingfei Han, Liang Ma, Kamila Zhumakhanova, Ekaterina Radionova, Jingyi Zhang, Xiaojun Chang, Xiaodan Liang, and Ivan Laptev. : Geometry-aware video-instruction tuning for embodied navigation. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 2025.
+[20] Mingfei Han, Liang Ma, Kamila Zhumakhanova, Ekaterina Radionova, Jingyi Zhang, Xiaojun Chang, Xiaodan Liang, and Ivan Laptev. RoomTour3D: Geometry-aware video-instruction tuning for embodied navigation. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 2025.
 
 [21] Byeongho Heo, Song Park, Dongyoon Han, and Sangdoo Yun. Rotary position embedding for vision transformer. In *European Conference on Computer Vision*, pages 289–305. Springer, 2024.
 
-[22] Ziqi Huang, Yinan He, Jiashuo Yu, Fan Zhang, Chenyang Si, Yuming Jiang, Yuanhan Zhang, Tianxing Wu, Qingyang Jin, Nattapol Chanpaisit, Yaohui Wang, Xinyuan Chen, Limin Wang, Dahua Lin, Yu Qiao, and Ziwei Liu. : Comprehensive benchmark suite for video generative models. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 2024.
+[22] Ziqi Huang, Yinan He, Jiashuo Yu, Fan Zhang, Chenyang Si, Yuming Jiang, Yuanhan Zhang, Tianxing Wu, Qingyang Jin, Nattapol Chanpaisit, Yaohui Wang, Xinyuan Chen, Limin Wang, Dahua Lin, Yu Qiao, and Ziwei Liu. VBench: Comprehensive benchmark suite for video generative models. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 2024.
 
-[23] Stephen James, Zicong Ma, David Rovick Arrojo, and Andrew J. Davison. : The robot learning benchmark. , 5(2):3019–3026, 2020.
+[23] Stephen James, Zicong Ma, David Rovick Arrojo, and Andrew J. Davison. RLBench: The robot learning benchmark. *IEEE Robotics and Automation Letters*, 5(2):3019–3026, 2020.
 
-[24] Alexander Khazatsky, Karl Pertsch, Suraj Nair, et al. : A large-scale in-the-wild robot manipulation dataset. In *Robotics: Science and Systems (RSS)*, 2024.
+[24] Alexander Khazatsky, Karl Pertsch, Suraj Nair, et al. DROID: A large-scale in-the-wild robot manipulation dataset. In *Robotics: Science and Systems (RSS)*, 2024.
 
 [25] Kuaishou Technology. Kling: A progressive framework for video generation. <https://klingai.com>, 2024.
 
-[26] Vijay Anand Korthikanti, Jared Casper, Sangkug Lym, Lawrence McAfee, Michael Andersch, Mohammad Shoeybi, and Bryan Catanzaro. Reducing activation recomputation in large transformer models. , 5:341–353, 2023.
+[26] Vijay Anand Korthikanti, Jared Casper, Sangkug Lym, Lawrence McAfee, Michael Andersch, Mohammad Shoeybi, and Bryan Catanzaro. Reducing activation recomputation in large transformer models. *Proceedings of Machine Learning and Systems*, 5:341–353, 2023.
 
 [27] Xuanlin Li, Kyle Hsu, Jiayuan Liu, Ken Goldberg, and Sergey Levine. Evaluating real-world robot manipulation policies in simulation. In *Conference on Robot Learning (CoRL)*, 2024.
 
-[28] Sihao Lin, Zerui Li, Xunyi Zhao, Gengze Zhou, Liuyi Wang, Rong Wei, Rui Tang, Juncheng Li, Hanqing Wang, Jiangmiao Pang, Anton van den Hengel, Jiajun Liu, and Qi Wu. : A benchmark for vision-language navigation with versatile, embodied, realistic simulation and evaluation. , 2025.
+[28] Sihao Lin, Zerui Li, Xunyi Zhao, Gengze Zhou, Liuyi Wang, Rong Wei, Rui Tang, Juncheng Li, Hanqing Wang, Jiangmiao Pang, Anton van den Hengel, Jiajun Liu, and Qi Wu. VLNVerse: A benchmark for vision-language navigation with versatile, embodied, realistic simulation and evaluation. *arXiv preprint arXiv:2512.19021*, 2025.
 
 [29] Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le. Flow matching for generative modeling. In *International Conference on Learning Representations (ICLR)*, 2023.
 
-[30] Xingchao Liu, Chengyue Gong, and Qiang Liu. Flow straight and fast: Learning to generate and transfer data with rectified flow. , 2022.
+[30] Xingchao Liu, Chengyue Gong, and Qiang Liu. Flow straight and fast: Learning to generate and transfer data with rectified flow. *arXiv preprint arXiv:2209.03003*, 2022.
 
-[31] Bo Liu, Yifeng Zhu, Chongkai Gao, Yihao Feng, Qiang Liu, Yuke Zhu, and Peter Stone. : Benchmarking knowledge transfer for lifelong robot learning. In *Advances in Neural Information Processing Systems (NeurIPS)*, 2023.
+[31] Bo Liu, Yifeng Zhu, Chongkai Gao, Yihao Feng, Qiang Liu, Yuke Zhu, and Peter Stone. LIBERO: Benchmarking knowledge transfer for lifelong robot learning. In *Advances in Neural Information Processing Systems (NeurIPS)*, 2023.
 
-[32] Lightricks. : Realtime video latent diffusion. <https://github.com/Lightricks/LTX-Video>, 2025.
+[32] Lightricks. LTX-Video: Realtime video latent diffusion. <https://github.com/Lightricks/LTX-Video>, 2025.
 
 [33] Boyuan Chen, Tianyuan Zhang, Haoran Geng, Kiwhan Song, Caiyi Zhang, Peihao Li, William T. Freeman, Jitendra Malik, Pieter Abbeel, Russ Tedrake, Vincent Sitzmann, and Yilun Du. Large video planner enables generalizable robot control, 2025.
 
-[34] NVIDIA. . <https://developer.nvidia.com/isaac-sim>, 2022.
+[34] NVIDIA. NVIDIA Isaac Sim. <https://developer.nvidia.com/isaac-sim>, 2022.
 
-[35] NVIDIA. : A physical ai benchmark for world models, 2025.
+[35] NVIDIA. PBench: A physical ai benchmark for world models, 2025.
 
-[36] NVIDIA. Nvidia physicalai autonomous driving dataset. . <https://developer.nvidia.com/physicalai>.
+[36] NVIDIA. Nvidia physicalai autonomous driving dataset. 2025. <https://developer.nvidia.com/physicalai>.
 
-[37] OpenLoong Baihu Team. . <https://www.openloong.org.cn/en/datasets/baihu>, 2025.
+[37] OpenLoong Baihu Team. OpenLoongData-v1.0. <https://www.openloong.org.cn/en/datasets/baihu>, 2025.
 
 [38] Baoqi Pei, Yifei Huang, Jilan Xu, Guo Chen, Yuping He, Lijin Yang, Yali Wang, Weidi Xie, Yu Qiao, Fei Wu, and Limin Wang. Modeling fine-grained hand-object dynamics for egocentric video representation learning. In *International Conference on Learning Representations (ICLR)*, 2025.
 
-[39] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J Liu. Exploring the limits of transfer learning with a unified text-to-text transformer. , 2020.
+[39] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J Liu. Exploring the limits of transfer learning with a unified text-to-text transformer. *JMLR*, 2020.
 
-[40] Javier Romero, Dimitrios Tzionas, and Michael J. Black. Embodied hands: Modeling and capturing hands and bodies together. , 36(6), 2017.
+[40] Javier Romero, Dimitrios Tzionas, and Michael J. Black. Embodied hands: Modeling and capturing hands and bodies together. *ACM Transactions on Graphics (Proc. SIGGRAPH Asia)*, 36(6), 2017.
 
-[41] Sekai Team. Sekai: Real-world egocentric walking videos for world model training. . <https://huggingface.co/datasets/sekai>.
+[41] Sekai Team. Sekai: Real-world egocentric walking videos for world model training. 2025. <https://huggingface.co/datasets/sekai>.
 
-[42] Yu Shang, Xin Zhang, Yinzhou Tang, Lei Jin, Chen Gao, Wei Wu, and Yong Li. : Physics-informed embodied world model. , 2025.
+[42] Yu Shang, Xin Zhang, Yinzhou Tang, Lei Jin, Chen Gao, Wei Wu, and Yong Li. RoboScape: Physics-informed embodied world model. *arXiv preprint arXiv:2506.23135*, 2025.
 
-[43] Mohammad Shoeybi, Mostofa Patwary, Raul Puri, Patrick LeGresley, Jared Casper, and Bryan Catanzaro. Megatron-lm: Training multi-billion parameter language models using model parallelism. , 2019.
+[43] Mohammad Shoeybi, Mostofa Patwary, Raul Puri, Patrick LeGresley, Jared Casper, and Bryan Catanzaro. Megatron-lm: Training multi-billion parameter language models using model parallelism. *arXiv preprint arXiv:1909.08053*, 2019.
 
 [44] OpenAI. Sora: Creating video from text. <https://openai.com/sora>, 2024.
 
-[45] Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. : Enhanced transformer with rotary position embedding. , 568:127063, 2024.
+[45] Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. RoFormer: Enhanced transformer with rotary position embedding. *Neurocomputing*, 568:127063, 2024.
 
-[46] Yang Tian, Yuyin Yang, Yiman Xie, Zetao Cai, Xu Shi, Ning Gao, Hangxu Liu, Xuekun Jiang, Zherui Qiu, Feng Yuan, Yaping Li, Ping Wang, Junhao Cai, Jia Zeng, Hao Dong, and Jiangmiao Pang. : Pioneering high-fidelity synthetic data for pre-training generalist policy. , 2025.
+[46] Yang Tian, Yuyin Yang, Yiman Xie, Zetao Cai, Xu Shi, Ning Gao, Hangxu Liu, Xuekun Jiang, Zherui Qiu, Feng Yuan, Yaping Li, Ping Wang, Junhao Cai, Jia Zeng, Hao Dong, and Jiangmiao Pang. InternData-A1: Pioneering high-fidelity synthetic data for pre-training generalist policy. *arXiv preprint arXiv:2511.16651*, 2025.
 
-[47] Emanuel Todorov, Tom Erez, and Yuval Tassa. : A physics engine for model-based control. In *IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, pages 5026–5033, 2012.
+[47] Emanuel Todorov, Tom Erez, and Yuval Tassa. MuJoCo: A physics engine for model-based control. In *IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, pages 5026-5033, 2012.
 
 [48] Google DeepMind. Veo 3. <https://deepmind.google/technologies/veo/veo-3/>, 2025.
 
 [49] Yao Feng, Hengkai Tan, Xinyi Mao, Chendong Xiang, Guodong Liu, Shuhe Huang, Hang Su, and Jun Zhu. Vidar: Embodied video diffusion model for generalist manipulation, 2025.
 
-[50] Homer Walke, Kevin Black, Abraham Lee, Moo Jin Kim, Max Du, Chongyi Zheng, Tony Zhao, Philippe Hansen-Estruch, Quan Vuong, Andre He, Vivek Myers, Kuan Fang, Chelsea Finn, and Sergey Levine. : A dataset for robot learning at scale. In *Conference on Robot Learning (CoRL)*, 2023.
+[50] Homer Walke, Kevin Black, Abraham Lee, Moo Jin Kim, Max Du, Chongyi Zheng, Tony Zhao, Philippe Hansen-Estruch, Quan Vuong, Andre He, Vivek Myers, Kuan Fang, Chelsea Finn, and Sergey Levine. BridgeData V2: A dataset for robot learning at scale. In *Conference on Robot Learning (CoRL)*, 2023.
 
-[51] Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al. Wan: Open and advanced large-scale video generative models. , 2025.
+[51] Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al. Wan: Open and advanced large-scale video generative models. *arXiv preprint arXiv:2503.20314*, 2025.
 
-[52] Wan Team. : Open and advanced large-scale video generative models. <https://wanxai.com>, 2025.
+[52] Wan Team. Wan: Open and advanced large-scale video generative models. <https://wanxai.com>, 2025.
 
-[53] Waymo Team. Waymo open dataset: End-to-end driving. . <https://waymo.com/open/>.
+[53] Waymo Team. Waymo open dataset: End-to-end driving. 2024. <https://waymo.com/open/>.
 
 [54] Dacheng Li, Yunhao Fang, Yukang Chen, Shuo Yang, Shiyi Cao, Justin Wong, Michael Luo, Xiaolong Wang, Hongxu Yin, Joseph E. Gonzalez, Ion Stoica, Song Han, and Yao Lu. Worldmodelbench: Judging video generation models as world models, 2025.
 
 [55] Xiaowei Chi, Peidong Jia, Chun-Kai Fan, Xiaozhu Ju, Weishi Mi, Kevin Zhang, Zhiyuan Qin, Wanxin Tian, Kuangzhi Ge, Hao Li, Zezhong Qian, Anthony Chen, Qiang Zhou, Yueru Jia, Jiaming Liu, Yong Dai, Qingpo Wuwu, Chengyu Bai, Yu-Kai Wang, Ying Li, Lizhang Chen, Yong Bao, Zhiyuan Jiang, Jiacheng Zhu, Kai Tang, Ruichuan An, Yulin Luo, Qiuxuan Feng, Siyuan Zhou, Chi min Chan, Chengkai Hou, Wei Xue, Sirui Han, Yike Guo, Shanghang Zhang, and Jian Tang. Wow: Towards a world omniscient world model through embodied interaction, 2025.
 
-[56] Kun Wu, Chengkai Hou, Jiaming Liu, Zhengping Che, et al. : Benchmark on multi-embodiment intelligence normative data for robot manipulation. In *Robotics: Science and Systems (RSS)*, 2025.
+[56] Kun Wu, Chengkai Hou, Jiaming Liu, Zhengping Che, et al. RoboMIND: Benchmark on multi-embodiment intelligence normative data for robot manipulation. In *Robotics: Science and Systems (RSS)*, 2025.
 
-[57] Shihan Wu et al. : An open-sourced bimanual robotic data collection for integrated manipulation. , 2025.
+[57] Shihan Wu et al. RoboCOIN: An open-sourced bimanual robotic data collection for integrated manipulation. *arXiv preprint arXiv:2511.17441*, 2025.
 
 [58] Seonghyeon Ye, Yunhao Ge, Kaiyuan Zheng, Shenyuan Gao, Sihyun Yu, George Kurian, Suneel Indupuru, You Liang Tan, Chuning Zhu, Jiannan Xiang, Ayaan Malik, Kyungmin Lee, William Liang, Nadun Ranawaka, Jiasheng Gu, Yinzhen Xu, Guanzhi Wang, Fengyuan Hu, Avnish Narayan, Johan Bjorck, Jing Wang, Gwanghyun Kim, Dantong Niu, Ruijie Zheng, Yuqi Xie, Jimmy Wu, Qi Wang, Ryan Julian, Danfei Xu, Yilun Du, Yevgen Chebotar, Scott Reed, Jan Kautz, Yuke Zhu, Linxi "Jim" Fan, and Joel Jang. World action models are zero-shot policies, 2026.
 
-[59] Hu Yue, Siyuan Huang, Yue Liao, Shengcong Chen, Pengfei Zhou, Liliang Chen, Maoqing Yao, and Guanghui Ren. : Evaluating scene, motion, and semantic quality in embodied world models, 2025.
+[59] Hu Yue, Siyuan Huang, Yue Liao, Shengcong Chen, Pengfei Zhou, Liliang Chen, Maoqing Yao, and Guanghui Ren. EWMBench: Evaluating scene, motion, and semantic quality in embodied world models, 2025.
 
-[60] Zhenyu Zhao, Hongyi Jing, Xiawei Liu, Jiageng Mao, Abha Jha, Hanwen Yang, Rong Xue, Sergey Zakharov, Vitor Guizilini, and Yue Wang. Humanoid everyday: A comprehensive robotic dataset for open-world humanoid manipulation. , 2025.
+[60] Zhenyu Zhao, Hongyi Jing, Xiawei Liu, Jiageng Mao, Abha Jha, Hanwen Yang, Rong Xue, Sergey Zakharov, Vitor Guizilini, and Yue Wang. Humanoid everyday: A comprehensive robotic dataset for open-world humanoid manipulation. *arXiv preprint arXiv:2510.08807*, 2025.
 
-[61] Haoyu Zhen, Qiao Sun, Hongxin Zhang, Junyan Li, Siyuan Zhou, Yilun Du, and Chuang Gan. : Learning 4D embodied world models. In *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)*, 2025.
+[61] Haoyu Zhen, Qiao Sun, Hongxin Zhang, Junyan Li, Siyuan Zhou, Yilun Du, and Chuang Gan. TesserAct: Learning 4D embodied world models. In *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)*, 2025.
 
 [^1]: Equal contribution.
 

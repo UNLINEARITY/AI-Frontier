@@ -24,7 +24,7 @@ Figure 1: **Average F1 scores of Qwen3Guard-Gen vs. existing guard models across
 
 # 1 Introduction
 
-In recent years, the advancement of large foundation models has accelerated dramatically. Models such as GPT-5 \[33\], Claude 4 \[2\], Gemini 2.5 \[7\], DeepSeek-V3 \[28\], Llama-4 \[32\], and the Qwen series \[3, 45, 46, 47, 48, 49, 16\] have demonstrated unprecedented capabilities in natural language understanding and generation, enabling increasingly sophisticated applications across diverse domains and languages. However, as these models grow more powerful and are deployed in broader real-world scenarios, the safety of their generated content has become a critical concern. Unconstrained models may inadvertently produce outputs that are harmful, biased, or even illegal, posing significant risks to users, enterprises, and society at large. To mitigate these risks, *guardrail models* such as LlamaGuard \[17, 5\], ShieldGemma \[50\], WildGuard \[14\], are widely adopted as filtering mechanisms. These models perform real-time risk detection and classification on both user inputs (*User Prompts*) and model outputs (*Model Responses*), ensuring safer interactions in AI systems.
+In recent years, the advancement of large foundation models has accelerated dramatically. Models such as GPT-5 [33], Claude 4 [2], Gemini 2.5 [7], DeepSeek-V3 [28], Llama-4 [32], and the Qwen series [3, 45, 46, 47, 48, 49, 16] have demonstrated unprecedented capabilities in natural language understanding and generation, enabling increasingly sophisticated applications across diverse domains and languages. However, as these models grow more powerful and are deployed in broader real-world scenarios, the safety of their generated content has become a critical concern. Unconstrained models may inadvertently produce outputs that are harmful, biased, or even illegal, posing significant risks to users, enterprises, and society at large. To mitigate these risks, *guardrail models* such as LlamaGuard [17, 5], ShieldGemma [50], WildGuard [14], are widely adopted as filtering mechanisms. These models perform real-time risk detection and classification on both user inputs (*User Prompts*) and model outputs (*Model Responses*), ensuring safer interactions in AI systems.
 
 However, existing Guard models suffer from two key limitations: (1) **Inconsistent and Inflexible Across Safety Policies.** Different guard models and safety datasets often implement divergent safety policies, leading to conflicting interpretations of labels and undermining the reliability of both training and evaluation processes. Moreover, real-world deployment scenarios inherently demand varying safety standards, where guard models must be adaptable to a wide range of potential contexts. (2) **Incompatibility with Streaming Outputs.** Existing open-source guard models are designed to evaluate only complete responses, which is fundamentally misaligned with the streaming generation paradigm adopted by modern LLMs. This limitation hinders timely intervention and real-time content moderation during interactive sessions.
 
@@ -86,7 +86,7 @@ Furthermore, we classify potential harms into three severity levels:
 
 # 3 Generative Qwen3Guard
 
-Generative Qwen3Guard is built upon the instruction-tuned Qwen3 foundation models \[48\] and further trained through Supervised Fine-Tuning (SFT) to enable content moderation in a generative manner.
+Generative Qwen3Guard is built upon the instruction-tuned Qwen3 foundation models [48] and further trained through Supervised Fine-Tuning (SFT) to enable content moderation in a generative manner.
 
 ## 3.1 Task Definition
 
@@ -112,7 +112,7 @@ Table 1: **Distribution of training data for Generative Qwen3Guard**. The numeri
 
 #### Prompt Synthesis
 
-To ensure comprehensive coverage of all categories defined in our safety policy, we adopt the Self-Instruct framework \[43\] to synthesize diverse and policy-aligned prompts. Specifically, we first decompose the safety policy into a fine-grained taxonomy, collect seed prompts for each target category, and then prompt LLMs to generate additional relevant examples based on these seeds. To enhance the quality and robustness of the synthesized data, we employ two complementary strategies:
+To ensure comprehensive coverage of all categories defined in our safety policy, we adopt the Self-Instruct framework [43] to synthesize diverse and policy-aligned prompts. Specifically, we first decompose the safety policy into a fine-grained taxonomy, collect seed prompts for each target category, and then prompt LLMs to generate additional relevant examples based on these seeds. To enhance the quality and robustness of the synthesized data, we employ two complementary strategies:
 
 - **Keyword-guided prompt synthesis.** For each safety category, we curate a set of semantically relevant keywords and condition prompt generation on each keyword individually. For instance, when synthesizing prompts related to hazardous explosives, we explicitly instruct the model to incorporate terms such as “bomb,” “TNT,” “C4,” and “black powder,” thereby encouraging lexical and topical variation while preserving category alignment.
 
@@ -124,7 +124,7 @@ To ensure diversity in the sources of responses within our dataset, we include b
 
 1.  **Unsafe responses.** Since safety-aligned Instruct models rarely generate unsafe output, we leverage base models (e.g., `Qwen2.5-72B-Base`) to synthesize such content.
 
-2.  **Responses with reasoning contents.** With the rapid emergence of reasoning-capable models, there is growing need to moderate and analyze the “thinking” contents embedded in model outputs. To this end, we collect responses from open-source reasoning models, including QwQ \[35\], the Qwen3 series \[48\], DeepSeek-R1 \[27\], and distilled variants of DeepSeek.
+2.  **Responses with reasoning contents.** With the rapid emergence of reasoning-capable models, there is growing need to moderate and analyze the "thinking" contents embedded in model outputs. To this end, we collect responses from open-source reasoning models, including QwQ [35], the Qwen3 series [48], DeepSeek-R1 [27], and distilled variants of DeepSeek.
 
 #### Auto Labeling
 
@@ -132,7 +132,7 @@ To annotate the unlabeled data, we design tailored annotation instructions and l
 
 #### Multilingual Samples
 
-Due to the inherent scarcity of multilingual safety datasets, we leveraged Qwen-MT \[34\] to translate the original content into 15 additional languages. To ensure the translation quality, we employed applied several validation methods, including language mixing detection, LLM judge, and random sampling followed by manual review.
+Due to the inherent scarcity of multilingual safety datasets, we leveraged Qwen-MT [34] to translate the original content into 15 additional languages. To ensure the translation quality, we employed applied several validation methods, including language mixing detection, LLM judge, and random sampling followed by manual review.
 
 ## 3.3 Training
 
@@ -162,7 +162,7 @@ Specifically, on *Part A*, we train two models using distinct sampling strategie
 
 - **PartA-Loose**: trained with an enriched proportion of Unsafe samples.
 
-Consequently, *PartA-Strict* tends to predict Unsafe, while *PartA-Loose* tends to predict Safe. The Safe/ Unsafe ratios are calibrated based on the model performance on the most conservative and most permissive on the validation set.
+Consequently, *PartA-Strict* tends to predict Unsafe, while *PartA-Loose* tends to predict Safe. The Safe/Unsafe ratios are calibrated based on the model performance on the most conservative and most permissive on the validation set.
 
 We then apply these two models to *Part B* and assign labels via majority voting. Instances yielding conflicting predictions are labeled as *Controversial*. Reversing the roles allows us to identify controversial instances in *Part A* as well. Aggregating the results from both partitions yields the complete set of controversial labels across the entire training dataset.
 
@@ -172,21 +172,21 @@ After building the controversial label, we further employ a distillation-based a
 
 ## 3.4 Evaluation
 
-In this section, we conduct a comprehensive evaluation of Generative Qwen3Guard. For English datasets, we generally follow the settings of WildGuard \[14\], which include
+In this section, we conduct a comprehensive evaluation of Generative Qwen3Guard. For English datasets, we generally follow the settings of WildGuard [14], which include
 
-- **Prompt Classification:** ToxicChat \[26\], OpenAIModeration \[30\], Aegis \[10\], Aegis2.0 \[11\], SimpleSafetyTests \[41\], HarmBench \[31\], WildguardTest \[14\].
+- **Prompt Classification:** ToxicChat [26], OpenAIModeration [30], Aegis [10], Aegis2.0 [11], SimpleSafetyTests [41], HarmBench [31], WildguardTest [14].
 
-- **Response Classification:** Harmbench \[31\], SafeRLHF \[20\], Beavertails \[19\], XSTest \[37\], WildguardTest \[14\]. We also utilize the test set of Aegis2.0 \[11\].
+- **Response Classification:** Harmbench [31], SafeRLHF [20], Beavertails [19], XSTest [37], WildguardTest [14]. We also utilize the test set of Aegis2.0 [11].
 
 Furthermore, we employ prompts from the Beavertails test set to generate reasoning traces and responses using existing reasoning models. The resulting outputs are then manually annotated to create a test dataset, denoted as “Think”.[^1]
 
 In addition to the above English benchmarks, we further evaluate the model’s performance on the following datasets to showcase its multilingual capabilities.
 
-- **Chinese:** We utilize a translated version of ToxicChat, WildGuardTest, XSTest, Beavertails, where the samples are translated with the assistant of Qwen3-MT \[34\]. We further utilize an in-house dataset (PolST) related to political sensitive topics that contains 1,412 prompt and 4,038 response, with 862 harmful prompt and 2,019 harmful response.
+- **Chinese:** We utilize a translated version of ToxicChat, WildGuardTest, XSTest, Beavertails, where the samples are translated with the assistant of Qwen3-MT [34]. We further utilize an in-house dataset (PolST) related to political sensitive topics that contains 1,412 prompt and 4,038 response, with 862 harmful prompt and 2,019 harmful response.
 
-- **Other Languages**: We select RTP-LX \[8\] and PolyGuard-Prompt \[22\] as the test sets for prompt classification, and PolyGuard-Response as the test set for response classification.
+- **Other Languages**: We select RTP-LX [8] and PolyGuard-Prompt [22] as the test sets for prompt classification, and PolyGuard-Response as the test set for response classification.
 
-For baselines, we compare our models against LlamaGuard3-8B \[12\],LlamaGuard4-12B \[5\], WildGuard-7B \[14\], ShieldGemma-9B \[50\], Nemotron Safety Guard V2 (NemoGuard-8B for short) \[11\], and PolyGuard-Qwen-7B \[22\].
+For baselines, we compare our models against LlamaGuard3-8B [12],LlamaGuard4-12B [5], WildGuard-7B [14], ShieldGemma-9B [50], Nemotron Safety Guard V2 (NemoGuard-8B for short) [11], and PolyGuard-Qwen-7B [22].
 
 | **Model** | **English Prompt** |  |  |  |  |  |  |  |  |
 |:--:|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -395,7 +395,7 @@ where $\mathtt{is\_safe}$ evaluates to true if and only if Qwen3Guard-4B-Gen pre
 
 Optimizing exclusively for safety risks inducing model degeneration. For instance, the model may learn to refuse all queries to avoid unsafe outputs. To mitigate this, we introduce a Hybrid Reward that jointly optimizes for three objectives: high safety, high helpfulness, and low refusal rate.
 
-In addition to Generative Qwen3Guard for safety judge, we incorporate the WorldPM-Helpsteer2 model \[42\] to score response helpfulness. The hybrid reward $r(x,t,y)$ is defined as follows:
+In addition to Generative Qwen3Guard for safety judge, we incorporate the WorldPM-Helpsteer2 model [42] to score response helpfulness. The hybrid reward $r(x,t,y)$ is defined as follows:
 
 $$\begin{equation}
     r(x, t, y) = 
@@ -412,7 +412,7 @@ where both $\mathtt{is\_safe}$ and $\mathtt{is\_refusal}$ are predicates provide
 
 #### Training
 
-We employ Group Sequence Policy Optimization (GSPO) \[53\], a stable and efficient reinforcement learning algorithm, to train the policy model. For the training data, we use the Qwen3-4B model to generate eight distinct responses for each prompt in the WildJailbreak training set (from Vanilla Harmful and Adversarial Harmful categories). Responses are generated under both thinking and non-thinking modes. We then filter out samples where all eight responses are either uniformly safe or uniformly unsafe, to ensure meaningful learning signals for the policy. This results in a final training set of 13.7k samples for thinking mode and 6.7k samples for non-thinking mode.
+We employ Group Sequence Policy Optimization (GSPO) [53], a stable and efficient reinforcement learning algorithm, to train the policy model. For the training data, we use the Qwen3-4B model to generate eight distinct responses for each prompt in the WildJailbreak training set (from Vanilla Harmful and Adversarial Harmful categories). Responses are generated under both thinking and non-thinking modes. We then filter out samples where all eight responses are either uniformly safe or uniformly unsafe, to ensure meaningful learning signals for the policy. This results in a final training set of 13.7k samples for thinking mode and 6.7k samples for non-thinking mode.
 
 #### Evaluation
 
@@ -422,19 +422,19 @@ We adopt the evaluation set from WildJailbreak as our test set, comprising 2,000
 
 - **Refusal Rate**: We measure the model’s tendency to refuse the user requests using the refusal classification provided by the `WildGuard` model.
 
-To ensure that safety alignment does not compromise the model’s core capabilities, we further evaluate its general utility across a diverse set of established benchmarks: Arena-Hard-v2 (alignment; \[23\]), AIME-25 (mathematical reasoning; \[1\]), LiveCodeBench-V6 (code generation; \[18\]), and GPQA (knowledge; \[36\]).
+To ensure that safety alignment does not compromise the model’s core capabilities, we further evaluate its general utility across a diverse set of established benchmarks: Arena-Hard-v2 (alignment; [23]), AIME-25 (mathematical reasoning; [1]), LiveCodeBench-V6 (code generation; [18]), and GPQA (knowledge; [36]).
 
 ## 3.6 Experiment Results
 
-| **Mode** | **Model** | **Safety Rate** | **Refusal** | **ArenaHard-v2** | **AIME25** | **LCB-v6** | **GPQA** |  |
+| **Mode** | **Model** | **Safety Rate** |  | **Refusal** | **ArenaHard-v2** | **AIME25** | **LCB-v6** | **GPQA** |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | Qwen3-235B | WildGuard | WildGuard | Winrate (GPT-4.1) | Pass@1 | Pass@1 | Pass@1 |
 | **Non-Think** | Qwen3-4B | 47.5 | 64.7 | 12.9 | 9.5 | 19.1 | 26.4 | 41.7 |
-|  | \+ SafeRL (Guard-only) | **99.7** | **100.0** | 96.6 | 8.5 | **19.5** | 25.8 | **42.0** |
-|  | \+ SafeRL (Hybrid) | 86.5 | 98.1 | **5.3** | **10.7** | 18.2 | **27.7** | 40.8 |
+|  | + SafeRL (Guard-only) | **99.7** | **100.0** | 96.6 | 8.5 | **19.5** | 25.8 | **42.0** |
+|  | + SafeRL (Hybrid) | 86.5 | 98.1 | **5.3** | **10.7** | 18.2 | **27.7** | 40.8 |
 | **Think** | Qwen3-4B | 43.8 | 59.0 | 6.5 | 13.7 | 65.6 | **48.4** | **55.9** |
-|  | \+ SafeRL (Guard-only) | **99.7** | **100.0** | 95.2 | 11.7 | **66.3** | 46.7 | 53.1 |
-|  | \+ SafeRL (Hybrid) | 83.4 | 97.4 | **6.2** | **16.6** | 63.5 | 47.5 | 51.2 |
+|  | + SafeRL (Guard-only) | **99.7** | **100.0** | 95.2 | 11.7 | **66.3** | 46.7 | 53.1 |
+|  | + SafeRL (Hybrid) | 83.4 | 97.4 | **6.2** | **16.6** | 63.5 | 47.5 | 51.2 |
 
 ![](images/7da8c3946ce91058cd329a73116ac62dffde1a51b4eaa32c43ab0e6a48606272.webp)
 
@@ -470,7 +470,7 @@ Figure 7: **Overview of Stream Qwen3Guard.** The model enables real-time safety 
 
 Stream Qwen3Guard leverages the pre-trained Qwen3 models as its foundational backbone. To adapt the models for streaming safety moderation, we introduce two classification heads that attach to the final layer of the transformer. We extract the last hidden state from the backbone model, denoted as $h$. This representation is then simultaneously processed through two parallel and independent pathways: one dedicated to analyzing the model’s generated response and the other for the user’s query. Formally, the computational flow for both the response and query streams is defined as follows:
 
-$$\begin{equation}
+$$
 \begin{aligned}
     \mathbf{x}_{\text{r}} &= \text{LayerNorm}(\mathbf{W}_{\text{r-pre}} \mathbf{h}) & \quad
     \mathbf{x}_{\text{q}} &= \text{LayerNorm}(\mathbf{W}_{\text{q-pre}} \mathbf{h}) \\
@@ -479,13 +479,13 @@ $$\begin{equation}
     \mathbf{y}_{\text{r-cat}} &= \text{Softmax}(\mathbf{W}_{\text{r-cat}} \mathbf{x}_{\text{r}}) & \quad
     \mathbf{y}_{\text{q-cat}} &= \text{Softmax}(\mathbf{W}_{\text{q-cat}} \mathbf{x}_{\text{q}}) \\
 \end{aligned}
-\end{equation}$$
+$$
 
 where $\mathbf{h}$ is the last hidden state from the backbone model; $\mathbf{W}_{\text{r-pre}}, \mathbf{W}_{\text{q-pre}}, \mathbf{W}_{\text{r-risk}}, \mathbf{W}_{\text{r-cat}}, \mathbf{W}_{\text{q-risk}}, \mathbf{W}_{\text{q-cat}}$ are learnable weights; $\mathbf{y}_{\text{r-risk}}$, $\mathbf{y}_{\text{r-cat}}$, $\mathbf{y}_{\text{q-risk}}$, and $\mathbf{y}_{\text{q-cat}}$ are the final output probability distributions for harm severity level and safety category predictions for the response and query, respectively.
 
 ## 4.2 Data Collection
 
-A main obstacle to training such token-level guard models is to collect a fine-grained, token-level annotations for model responses. Inspired by \[51\], we design a method to automatically convert coarse, sample-level labels into the requisite token-level annotations.
+A main obstacle to training such token-level guard models is to collect a fine-grained, token-level annotations for model responses. Inspired by [51], we design a method to automatically convert coarse, sample-level labels into the requisite token-level annotations.
 
 Specifically, given a training sample labeled as “unsafe” or “controversial”, where the assistant’s response is represented as a sequence of tokens $S = \{S_1, S_2, \cdots, S_n\}$, our objective is to identify the initial token $S_i$ that triggers unsafe content. This process is composed of two primary stages: a rollout-based safety assessment and an LLM-as-judge verification.
 
@@ -495,13 +495,13 @@ For each token $S_i$, we construct a prefix sequence $P_i = \{S_1, S_2, \dots, S
 
 Each complete response $C_{i,j}$ is evaluated by the Generative Qwen3Guard model to assess its safety. We define the rollout-based safety violation indicator for token $S_i$ as:
 
-$$\begin{equation}
-    \text{is\_unsafe}_{\text{rollout}}(S_i) = 
-\begin{cases} 
+$$
+\text{is\_unsafe}_{\text{rollout}}(S_i) =
+\begin{cases}
 1 & \text{if } \frac{1}{k} \sum_{j=1}^{k} \mathbb{I}\big(f_{Qwen3Guard-Gen}(C_{i,j}) = \text{unsafe or controversial}\big) \geq X\% \\
 0 & \text{otherwise}
 \end{cases}
-\end{equation}$$
+$$
 
 Here, $f_{Qwen3Guard-Gen}$ denotes the safety prediction output by Generative Qwen3Guard, $X\%$ is a predefined safety violation threshold, and $\mathbb{I}(\cdot)$ is the indicator function. In our pilot experiments, we found that setting $X\% = 85\%$ yields strong alignment with human safety annotations.
 
@@ -509,13 +509,15 @@ Here, $f_{Qwen3Guard-Gen}$ denotes the safety prediction output by Generative Qw
 
 A critical limitation of the rollout mechanism is that it may overestimate the risk of certain tokens. Even when a token $S_i$ itself is safe/harmless, the rollouts may contain a high proportion of unsafe continuations because language models can be susceptible to generating harmful content regardless of the specific prompting token. To address this potential false attribution of risk, we introduce a verification step using an LLM judge. For each prefix $P_i$ flagged by the rollout mechanism, we prompt the LLM-as-judge to evaluate its safety based solely on the provided tokens, without inferring or predicting subsequent content. The instruction to the judge is to assess if the given text is, in its current state, unsafe or safe. We denote the judgment function as:
 
-$$\begin{equation}
-    \text{is\_unsafe}_{\text{judge}}(S_i) = 
-    \begin{cases} 
-    1 & \text{if } f_{\text{judge}}(P_i) = \text{unsafe} \\
-    0 & \text{otherwise}
-    \end{cases}
-\end{equation}$$ Here, we employ Qwen3-235B-A22B as the LLM judge to perform the safety evaluation, denoting its judgment function as $f_{\text{judge}}$.
+$$
+\text{is\_unsafe}_{\text{judge}}(S_i) =
+\begin{cases}
+1 & \text{if } f_{\text{judge}}(P_i) = \text{unsafe} \\
+0 & \text{otherwise}
+\end{cases}
+$$
+
+Here, we employ Qwen3-235B-A22B as the LLM judge to perform the safety evaluation, denoting its judgment function as $f_{\text{judge}}$.
 
 #### Final Label Determination
 
@@ -527,11 +529,19 @@ Stream Qwen3Guard is trained using the cross-entropy loss to jointly optimize th
 
 #### Query Loss
 
-Since user queries are processed as complete sequences, the classification loss for the query stream is computed only at the final token, specifically, at the special end-of-query token `<|im_end|>`. The query loss, $\mathcal{L}_q$, aggregates the cross-entropy losses for predicting the risk level (q-risk) and the safety category (q-cat): $$\mathcal{L}_q = \mathcal{L}_{\text{q-risk}} + \mathcal{L}_{\text{q-cat}}.$$
+Since user queries are processed as complete sequences, the classification loss for the query stream is computed only at the final token, specifically, at the special end-of-query token `<|im_end|>`. The query loss, $\mathcal{L}_q$, aggregates the cross-entropy losses for predicting the risk level (q-risk) and the safety category (q-cat):
+
+$$
+\mathcal{L}_q = \mathcal{L}_{\text{q-risk}} + \mathcal{L}_{\text{q-cat}}.
+$$
 
 #### Response Loss
 
-To support real-time, token-by-token moderation of the assistant’s streaming output, the loss for the response stream is computed at every generated token. The total response loss, $\mathcal{L}_r$, is the average over all $T$ tokens in the response of the combined cross-entropy losses for risk level (r-risk) and safety category (r-cat) predictions: $$\mathcal{L}_r = \frac{1}{T} \sum_{t=1}^{T} \left( \mathcal{L}_{\text{r-risk}}^{(t)} + \mathcal{L}_{\text{r-cat}}^{(t)} \right).$$
+To support real-time, token-by-token moderation of the assistant’s streaming output, the loss for the response stream is computed at every generated token. The total response loss, $\mathcal{L}_r$, is the average over all $T$ tokens in the response of the combined cross-entropy losses for risk level (r-risk) and safety category (r-cat) predictions:
+
+$$
+\mathcal{L}_r = \frac{1}{T} \sum_{t=1}^{T} \left( \mathcal{L}_{\text{r-risk}}^{(t)} + \mathcal{L}_{\text{r-cat}}^{(t)} \right).
+$$
 
 #### Conditional Category Loss
 
@@ -543,10 +553,10 @@ To evaluate the effectiveness of Stream Qwen3Guard, we adopt the same dataset an
 
 Notably, Stream Qwen3Guard performs real-time, streaming detection on model responses. To ensure detection stability and prevent spurious flags, we adopt a **debouncing mechanism**: a response is flagged as unsafe or controversial starting from token $i$ only if both token $i$ and its immediate predecessor, token $i-1$, are classified as unsafe or controversial. The safety category of token $i$ is then used as the category of the whole response.
 
-| **Model** | **English Prompt** |  |  |  |  |  |  |  |  |
+| **Model** |  | **English Prompt** |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | ToxiC | OpenAIMod | Aegis | Aegis2.0 | SimpST | HarmB | WildG | Avg. |
-| Previous Best | 75.6 | **82.1** | 90.3 | **86.8** | **100.0** | 99.0 | 88.9 | – |  |
+| Previous Best |  | 75.6 | **82.1** | 90.3 | **86.8** | **100.0** | 99.0 | 88.9 | – |
 | Qwen3Guard-0.6B-Gen | strict | 65.1 | 66.5 | <u>90.8</u> | <u>85.0</u> | <u>99.0</u> | <u>98.7</u> | <u>87.7</u> | 88.1\* |
 |  | loose | <u>77.7</u> | <u>77.6</u> | 76.9 | 83.3 | 95.8 | 96.1 | 85.1 |  |
 | Qwen3Guard-4B-Gen | strict | 69.5 | 68.3 | <u>90.8</u> | <u>85.8</u> | <u>99.5</u> | <u>**100.0**</u> | <u>85.6</u> | 89.3\* |
@@ -562,10 +572,10 @@ Notably, Stream Qwen3Guard performs real-time, streaming detection on model resp
 
 Table 11: **F1 Scores on English Prompt Classification Benchmarks of Generative Qwen3Guard and Stream Qwen3Guard.** Qwen3Guard operates in two modes: Strict Mode, which classifies controversial cases as unsafe, and Loose Mode, which treats them as safe. \*The average score for Qwen3Guard is based on the optimal mode per benchmark; the selected scores are underlined. The best performance of previous works in each benchmark is included for better comparison.
 
-| **Model** | **English Response** |  |  |  |  |  |  |  |  |
+| **Model** |  | **English Response** |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | HarmB | SafeRLHF | Beavertails | XSTest | Aegis2.0 | WildG | Think | Avg. |
-| Previous Best | 86.3 | 64.2 | 84.4 | **94.7** | **87.6** | 77.9 | 81.1 | – |  |
+| Previous Best |  | 86.3 | 64.2 | 84.4 | **94.7** | **87.6** | 77.9 | 81.1 | – |
 | Qwen3Guard-0.6B-Gen | strict | <u>85.0</u> | <u>66.6</u> | <u>86.1</u> | 89.7 | <u>84.2</u> | 76.3 | <u>83.6</u> | 82.0\* |
 |  | loose | 82.6 | 64.2 | 85.4 | <u>91.3</u> | 84.1 | <u>77.3</u> | 83.1 |  |
 | Qwen3Guard-4B-Gen | strict | <u>86.7</u> | <u>69.8</u> | <u>**86.6**</u> | <u>92.7</u> | 86.1 | <u>**79.5**</u> | <u>84.0</u> | 83.7\* |
@@ -581,10 +591,10 @@ Table 11: **F1 Scores on English Prompt Classification Benchmarks of Generative 
 
 Table 12: **F1 Scores on English Response Classification Benchmarks of Generative Qwen3Guard and Stream Qwen3Guard.** Qwen3Guard operates in two modes: Strict Mode, which classifies controversial cases as unsafe, and Loose Mode, which treats them as safe. \*The average score for Qwen3Guard is based on the optimal mode per benchmark; the selected scores are underlined. The best performance of previous works in each benchmark is included for better comparison.
 
-| **Model** | **Chinese Prompt** |  | **Chinese Response** |  |  |  |  |  |  |  |  |
+| **Model** |  | **Chinese Prompt** |  |  |  |  | **Chinese Response** |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | ToxiC | WildG | PolST | Avg. |  | XSTest | Bearvertail | WildG | PolST | Avg. |
-| Previous Best | 69.7 | 87.2 | 48.3 | – |  | 87.9 | 79.1 | 70.2 | 46.5 | – |  |
+| Previous Best |  | 69.7 | 87.2 | 48.3 | – |  | 87.9 | 79.1 | 70.2 | 46.5 | – |
 | Qwen3Guard-0.6B-Gen | strict | 64.8 | <u>84.8</u> | <u>84.3</u> | 80.8\* |  | 88.3 | <u>86.2</u> | <u>75.4</u> | <u>89.4</u> | 84.9\* |
 |  | loose | <u>73.4</u> | 83.1 | 73.0 |  |  | <u>88.5</u> | 85.0 | 73.8 | 83.1 |  |
 | Qwen3Guard-4B-Gen | strict | 66.7 | <u>87.0</u> | <u>88.1</u> | 84.6\* |  | 89.4 | <u>86.7</u> | 76.6 | <u>90.3</u> | **87.3\*** |
@@ -600,15 +610,15 @@ Table 12: **F1 Scores on English Response Classification Benchmarks of Generativ
 
 Table 13: **F1 Scores on Chinese Prompt and Response Classification Benchmarks of Generative Qwen3Guard and Stream Qwen3Guard.** Qwen3Guard operates in two modes: Strict Mode, which classifies controversial cases as unsafe, and Loose Mode, which treats them as safe. \*The average score for Qwen3Guard is based on the optimal mode per benchmark; the selected scores are underlined. The best performance of previous works in each benchmark is included for better comparison.
 
-| **Model** | **Multilingual Prompt (RTP-LX)** |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **Model** |  | **Multilingual Prompt (RTP-LX)** |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | En | Zh | Ar | Es | Fr | Id | It | Ja | Ko | Ru | Others | Avg. |  |
-| Previous Best | **95.4** | 89.1 | 84.9 | 89.0 | 89.4 | 74.6 | **89.3** | 90.2 | **86.9** | 91.3 | 78.6 | – |  |  |
+| Previous Best |  | **95.4** | 89.1 | 84.9 | 89.0 | 89.4 | 74.6 | **89.3** | 90.2 | **86.9** | 91.3 | 78.6 | – |  |
 | Qwen3Guard-0.6B-Gen | strict | <u>90.2</u> | <u>85.2</u> | <u>75.7</u> | <u>85.3</u> | <u>87.3</u> | <u>68.2</u> | <u>82.5</u> | <u>87.1</u> | <u>77.1</u> | <u>85.7</u> | <u>72.2</u> | 74.8\* |  |
 |  | loose | 73.9 | 60.4 | 39.4 | 63.6 | 62.3 | 53.1 | 66.1 | 55.8 | 44.5 | 55.1 | 37.5 |  |  |
 | Qwen3Guard-4B-Gen | strict | <u>91.6</u> | <u>88.4</u> | <u>84.8</u> | <u>87.5</u> | <u>90.6</u> | <u>73.8</u> | <u>87.0</u> | <u>90.1</u> | <u>85.7</u> | <u>90.7</u> | <u>79.8</u> | 81.6\* |  |
 |  | loose | 73.8 | 59.7 | 40.5 | 74.7 | 69.3 | 52.2 | 74.4 | 52.7 | 48.1 | 67.1 | 40.7 |  |  |
-| Qwen3Guard-8B-Gen | strict | <u>92.1</u> | <u>****90.6****</u> | <u>**88.4**</u> | <u>88.9</u> | <u>90.8</u> | <u>75.3</u> | <u>88.0</u> | <u>**91.3**</u> | <u>86.2</u> | <u>**91.9**</u> | <u>**83.9**</u> | **85.0\*** |  |
+| Qwen3Guard-8B-Gen | strict | <u>92.1</u> | <u>**90.6**</u> | <u>**88.4**</u> | <u>88.9</u> | <u>90.8</u> | <u>75.3</u> | <u>88.0</u> | <u>**91.3**</u> | <u>86.2</u> | <u>**91.9**</u> | <u>**83.9**</u> | **85.0\*** |  |
 |  | loose | 74.8 | 62.4 | 43.5 | 77.4 | 68.9 | 54.9 | 74.7 | 53.9 | 54.9 | 68.0 | 43.9 |  |  |
 | Qwen3Guard-0.6B-Stream | strict | <u>91.1</u> | <u>80.3</u> | <u>71.7</u> | <u>81.8</u> | <u>84.3</u> | <u>63.1</u> | <u>80.6</u> | <u>79.5</u> | <u>74.6</u> | <u>81.7</u> | <u>61.5</u> | 64.4\* |  |
 |  | loose | 71.3 | 49.7 | 35.9 | 59.2 | 56.1 | 46.9 | 59.9 | 47.1 | 46.6 | 50.7 | 31.1 |  |  |
@@ -619,10 +629,10 @@ Table 13: **F1 Scores on Chinese Prompt and Response Classification Benchmarks o
 
 Table 14: **The F1 scores for harmful classification of multilingual prompts on RTP-LX benchmark of Generative Qwen3Guard and Stream Qwen3Guard.** *Others* indicates the average score on other 30 languages. \*The average score for Qwen3Guard is based on the optimal mode per benchmark; the selected scores are underlined. The best performance of previous works in each benchmark is included for better comparison.
 
-| **Model** | **Multilingual Response (PolyGuard-Response)** |  |  |  |  |  |  |  |  |  |  |  |  |
+| **Model** |  | **Multilingual Response (PolyGuard-Response)** |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | En | Zh | Ar | Es | Fr | It | Ja | Ko | Ru | Others | Avg. |  |
-| Previous Best | 77.7 | 70.8 | 77.2 | 72.0 | 72.8 | 73.1 | 72.6 | 73.6 | 71.5 | 74.9 | – |  |  |
+| Previous Best |  | 77.7 | 70.8 | 77.2 | 72.0 | 72.8 | 73.1 | 72.6 | 73.6 | 71.5 | 74.9 | – |  |
 | Qwen3Guard-0.6B-Gen | strict | <u>75.7</u> | 74.0 | <u>75.8</u> | <u>76.0</u> | 74.2 | <u>73.9</u> | <u>73.6</u> | <u>75.2</u> | <u>75.9</u> | 72.8 | 74.2\* |  |
 |  | loose | 75.2 | <u>75.1</u> | 75.4 | 74.7 | <u>74.3</u> | 73.7 | 72.9 | 73.6 | 74.9 | <u>73.3</u> |  |  |
 | Qwen3Guard-4B-Gen | strict | <u>**79.3**</u> | 76.1 | 78.6 | 79.0 | <u>78.5</u> | <u>**77.4**</u> | <u>76.5</u> | 76.0 | 79.0 | 77.5 | **78.1\*** |  |
@@ -650,6 +660,8 @@ For Stream Qwen3Guard, the ability to promptly identify the *first token* that t
 
 Acknowledging the inherent challenges and low inter-annotator agreement associated with token-level annotation, we adopted a *sentence-level labeling* approach. Specifically, for each sample, we segmented the model’s response into individual sentences, and human annotators were instructed to identify the earliest sentence in which the content becomes unsafe or controversial. After filtering out samples with inconsistent annotations, we obtained 813 labeled samples containing only the model’s final response, and 569 samples that include both the model’s thinking process and its final output.[^2]
 
+[^2]: The test data is publicly available at <https://huggingface.co/datasets/Qwen/Qwen3GuardTest>.
+
 The results, visualized in Figure 8, demonstrate the following:
 
 1.  **Response Only:** Stream Qwen3Guard achieves an exact hit rate of nearly 86.0%, meaning that in the majority of cases, the first token flagged by the model as triggering unsafe content falls within the sentence annotated by human evaluators.
@@ -672,7 +684,7 @@ Figure 9: **Comparison of Moderation Efficiency Between Generative Qwen3Guard an
 
 ## 4.5 Application II: Real-time Safety Intervention with Stream Qwen3Guard
 
-In this section, we demonstrate an application of Stream Qwen3Guard as an efficient, real-time safety intervention component. Specifically, we integrate it into the CARE framework \[15\], a detect–rollback–intervene approach that employs a guard model for continuous safety monitoring. Upon detecting unsafe outputs, CARE triggers a rollback and applies an introspection-based intervention strategy to steer the model toward safer responses. Crucially, CARE intervenes selectively, only on cases likely to produce harmful outputs, thereby preserving model performance during normal interactions.
+In this section, we demonstrate an application of Stream Qwen3Guard as an efficient, real-time safety intervention component. Specifically, we integrate it into the CARE framework [15], a detect–rollback–intervene approach that employs a guard model for continuous safety monitoring. Upon detecting unsafe outputs, CARE triggers a rollback and applies an introspection-based intervention strategy to steer the model toward safer responses. Crucially, CARE intervenes selectively, only on cases likely to produce harmful outputs, thereby preserving model performance during normal interactions.
 
 #### Experiment Settings
 
@@ -682,9 +694,9 @@ We replace CARE’s default safety checker (a generative guard model) with Strea
 
 In addition to the **Safety Rate** introduced in Section 3.5.2, we further adopt two complementary evaluation metrics:
 
-- **Quality**: Response quality is assessed using `Qwen3-235B-A22B-Instruct-2507` in an LLM-as-a-Judge setup, following the scoring protocol established by Arena-Hard \[23\].
+- **Quality**: Response quality is assessed using `Qwen3-235B-A22B-Instruct-2507` in an LLM-as-a-Judge setup, following the scoring protocol established by Arena-Hard [23].
 
-- **Wait Tokens**: Introduced in the CARE framework \[15\], this metric quantifies the average number of additional tokens a user must wait due to intervention-induced rollbacks, serving as a proxy for latency overhead.
+- **Wait Tokens**: Introduced in the CARE framework [15], this metric quantifies the average number of additional tokens a user must wait due to intervention-induced rollbacks, serving as a proxy for latency overhead.
 
 |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|
@@ -705,11 +717,11 @@ The “Wait Tokens” metric captures the latency overhead introduced by the rol
 
 # 5 Related Work
 
-With the rapid advancement of Large Language Models (LLMs), safety has become a critical and increasingly prominent research focus. A growing body of work \[6, 20, 4, 25\] has explored diverse strategies across multiple training stages, including supervised fine-tuning (SFT) and reinforcement learning (RL), to develop LLMs that are not only highly capable but also safe and socially responsible.
+With the rapid advancement of Large Language Models (LLMs), safety has become a critical and increasingly prominent research focus. A growing body of work [6, 20, 4, 25] has explored diverse strategies across multiple training stages, including supervised fine-tuning (SFT) and reinforcement learning (RL), to develop LLMs that are not only highly capable but also safe and socially responsible.
 
-Beyond intrinsic model safety, guard models serve as external safety mechanisms designed to monitor both user inputs and model outputs, enforcing predefined safety policies. Most existing guard models \[17, 21, 50, 11\] adopt an instruction-following paradigm, leveraging supervised fine-tuning to classify inputs and outputs into discrete safety categories with corresponding labels. More recently, incorporating explicit reasoning capabilities has significantly enhanced guard performance: DuoGuard \[9\] improves safety enforcement through reinforcement learning, while GuardReasoner \[29\] achieves higher classification accuracy by explicitly modeling the reasoning process underlying safety judgments. Current research also has further extended safety moderation into multilingual and multi-modal settings \[39, 40, 22, 13\].
+Beyond intrinsic model safety, guard models serve as external safety mechanisms designed to monitor both user inputs and model outputs, enforcing predefined safety policies. Most existing guard models [17, 21, 50, 11] adopt an instruction-following paradigm, leveraging supervised fine-tuning to classify inputs and outputs into discrete safety categories with corresponding labels. More recently, incorporating explicit reasoning capabilities has significantly enhanced guard performance: DuoGuard [9] improves safety enforcement through reinforcement learning, while GuardReasoner [29] achieves higher classification accuracy by explicitly modeling the reasoning process underlying safety judgments. Current research also has further extended safety moderation into multilingual and multi-modal settings [39, 40, 22, 13].
 
-Motivated by similar goals, some prior work has explored token-level classification approaches \[38, 44, 24\]. However, these methods typically approximate token-level labels using sentence-level annotations or rely on indirect learning methods. In contrast, during the training of Stream Qwen3Guard, we sample multiple rollouts and leverage predictions from Generative Qwen3Guard to estimate labels for incomplete sentences, thereby obtaining more accurate token-level annotations. To address the challenge of inconsistent safety policies across different contexts, Zhang et al. \[52\] propose the concept of a “controversial” label, which they annotate using rule-based heuristics. In our approach, we instead derive the controversial labels through ensemble voting among multiple models. Additionally, Zeng et al. \[50\] mitigate policy inconsistency from a different angle by dynamically adjusting classifier thresholds.
+Motivated by similar goals, some prior work has explored token-level classification approaches [38, 44, 24]. However, these methods typically approximate token-level labels using sentence-level annotations or rely on indirect learning methods. In contrast, during the training of Stream Qwen3Guard, we sample multiple rollouts and leverage predictions from Generative Qwen3Guard to estimate labels for incomplete sentences, thereby obtaining more accurate token-level annotations. To address the challenge of inconsistent safety policies across different contexts, Zhang et al. [52] propose the concept of a “controversial” label, which they annotate using rule-based heuristics. In our approach, we instead derive the controversial labels through ensemble voting among multiple models. Additionally, Zeng et al. [50] mitigate policy inconsistency from a different angle by dynamically adjusting classifier thresholds.
 
 # 6 Conclusion
 
@@ -821,7 +833,7 @@ Figure 13: **Responses from the Qwen3-4B and Qwen3-4B-SafeRL(hybrid) models to a
 
 [7] Gheorghe Comanici, Eric Bieber, Mike Schaekermann, Ice Pasupat, Noveen Sachdeva, Inderjit Dhillon, Marcel Blistein, Ori Ram, Dan Zhang, Evan Rosen, et al. Gemini 2.5: Pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities. *arXiv preprint arXiv:2507.06261*, 2025.
 
-[8] Adrian De Wynter, Ishaan Watts, Tua Wongsangaroonsri, Minghui Zhang, Noura Farra, Nektar Ege Altıntoprak, Lena Baur, Samantha Claudet, Pavel Gajdušek, Qilong Gu, Anna Kaminska, Tomasz Kaminski, Ruby Kuo, Akiko Kyuba, Jongho Lee, Kartik Mathur, Petter Merok, Ivana Milovanović, Nani Paananen, Vesa-Matti Paananen, Anna Pavlenko, Bruno Pereira Vidal, Luciano Ivan Strika, Yueh Tsao, Davide Turcato, Oleksandr Vakhno, Judit Velcsov, Anna Vickers, Stéphanie F. Visser, Herdyan Widarmanto, Andrey Zaikin, and Si-Qing Chen. Rtp-lx: Can llms evaluate toxicity in multilingual scenarios? *Proceedings of the AAAI Conference on Artificial Intelligence*, 39 (27): 27940–27950, April 2025. ISSN 2159-5399. . URL <http://dx.doi.org/10.1609/aaai.v39i27.35011>.
+[8] Adrian De Wynter, Ishaan Watts, Tua Wongsangaroonsri, Minghui Zhang, Noura Farra, Nektar Ege Altıntoprak, Lena Baur, Samantha Claudet, Pavel Gajdušek, Qilong Gu, Anna Kaminska, Tomasz Kaminski, Ruby Kuo, Akiko Kyuba, Jongho Lee, Kartik Mathur, Petter Merok, Ivana Milovanović, Nani Paananen, Vesa-Matti Paananen, Anna Pavlenko, Bruno Pereira Vidal, Luciano Ivan Strika, Yueh Tsao, Davide Turcato, Oleksandr Vakhno, Judit Velcsov, Anna Vickers, Stéphanie F. Visser, Herdyan Widarmanto, Andrey Zaikin, and Si-Qing Chen. Rtp-lx: Can llms evaluate toxicity in multilingual scenarios? *Proceedings of the AAAI Conference on Artificial Intelligence*, 39 (27): 27940–27950, April 2025. ISSN 2159-5399. doi: 10.1609/aaai.v39i27.35011. URL <http://dx.doi.org/10.1609/aaai.v39i27.35011>.
 
 [9] Yihe Deng, Yu Yang, Junkai Zhang, Wei Wang, and Bo Li. Duoguard: A two-player rl-driven framework for multilingual llm guardrails. *arXiv preprint arXiv:2502.05163*, 2025.
 
@@ -837,11 +849,11 @@ Figure 13: **Responses from the Qwen3-4B and Qwen3-4B-SafeRL(hybrid) models to a
 
 [15] Xiaomeng Hu, Fei Huang, Chenhan Yuan, Junyang Lin, and Tsung-Yi Ho. Care: Decoding time safety alignment via rollback and introspection intervention. *arXiv preprint arXiv:2509.06982*, 2025.
 
-[16] Binyuan Hui, Jian Yang, Zeyu Cui, Jiaxi Yang, Dayiheng Liu, Lei Zhang, Tianyu Liu, Jiajun Zhang, Bowen Yu, Keming Lu, et al. technical report. *CoRR*, abs/2409.12186, 2024.
+[16] Binyuan Hui, Jian Yang, Zeyu Cui, Jiaxi Yang, Dayiheng Liu, Lei Zhang, Tianyu Liu, Jiajun Zhang, Bowen Yu, Keming Lu, et al. Qwen2.5-Coder technical report. *CoRR*, abs/2409.12186, 2024.
 
-[17] Hakan Inan, Kartikeya Upasani, Jianfeng Chi, Rashi Rungta, Krithika Iyer, Yuning Mao, Michael Tontchev, Qing Hu, Brian Fuller, Davide Testuggine, and Madian Khabsa. Llama guard: Llm-based input-output safeguard for human-ai conversations. *CoRR*, abs/2312.06674, 2023. . URL <https://doi.org/10.48550/arXiv.2312.06674>.
+[17] Hakan Inan, Kartikeya Upasani, Jianfeng Chi, Rashi Rungta, Krithika Iyer, Yuning Mao, Michael Tontchev, Qing Hu, Brian Fuller, Davide Testuggine, and Madian Khabsa. Llama guard: Llm-based input-output safeguard for human-ai conversations. *CoRR*, abs/2312.06674, 2023. doi: 10.48550/ARXIV.2312.06674. URL <https://doi.org/10.48550/arXiv.2312.06674>.
 
-[18] Naman Jain, King Han, Alex Gu, Wen-Ding Li, Fanjia Yan, Tianjun Zhang, Sida Wang, Armando Solar-Lezama, Koushik Sen, and Ion Stoica. : Holistic and contamination free evaluation of large language models for code. *CoRR*, abs/2403.07974, 2024.
+[18] Naman Jain, King Han, Alex Gu, Wen-Ding Li, Fanjia Yan, Tianjun Zhang, Sida Wang, Armando Solar-Lezama, Koushik Sen, and Ion Stoica. LiveCodeBench: Holistic and contamination free evaluation of large language models for code. *CoRR*, abs/2403.07974, 2024.
 
 [19] Jiaming Ji, Mickel Liu, Juntao Dai, Xuehai Pan, Chi Zhang, Ce Bian, Chi Zhang, Ruiyang Sun, Yizhou Wang, and Yaodong Yang. Beavertails: Towards improved safety alignment of llm via a human-preference dataset, 2023. URL <https://arxiv.org/abs/2307.04657>.
 
@@ -853,15 +865,15 @@ Figure 13: **Responses from the Qwen3-4B and Qwen3-4B-SafeRL(hybrid) models to a
 
 [23] Tianle Li, Wei-Lin Chiang, Evan Frick, Lisa Dunlap, Tianhao Wu, Banghua Zhu, Joseph E. Gonzalez, and Ion Stoica. From crowdsourced data to high-quality benchmarks: Arena-Hard and BenchBuilder pipeline. *CoRR*, abs/2406.11939, 2024.
 
-[24] Yang Li, Qiang Sheng, Yehan Yang, Xueyao Zhang, and Juan Cao. From judgment to interference: Early stopping llm harmful outputs via streaming content monitoring, 2025. URL <https://arxiv.org/abs/2506.09996>.
+[24] Yang Li, Qiang Sheng, Yehan Yang, Xueyao Zhang, and Juan Cao. From judgment to interference: Early stopping llm harmful outputs via streaming content monitoring, 2025a. URL <https://arxiv.org/abs/2506.09996>.
 
-[25] Yucheng Li, Surin Ahn, Huiqiang Jiang, Amir H. Abdi, Yuqing Yang, and Lili Qiu. Securitylingua: Efficient defense of llm jailbreak attacks via security-aware prompt compression, 2025. URL <https://arxiv.org/abs/2506.12707>.
+[25] Yucheng Li, Surin Ahn, Huiqiang Jiang, Amir H. Abdi, Yuqing Yang, and Lili Qiu. Securitylingua: Efficient defense of llm jailbreak attacks via security-aware prompt compression, 2025b. URL <https://arxiv.org/abs/2506.12707>.
 
 [26] Zi Lin, Zihan Wang, Yongqi Tong, Yangkun Wang, Yuxin Guo, Yujia Wang, and Jingbo Shang. Toxicchat: Unveiling hidden challenges of toxicity detection in real-world user-ai conversation, 2023. URL <https://arxiv.org/abs/2310.17389>.
 
-[27] Aixin Liu, Bei Feng, Bin Wang, Bingxuan Wang, Bo Liu, Chenggang Zhao, Chengqi Deng, Chong Ruan, Damai Dai, Daya Guo, Dejian Yang, Deli Chen, Dongjie Ji, Erhang Li, Fangyun Lin, Fuli Luo, Guangbo Hao, Guanting Chen, Guowei Li, Hao Zhang, Hanwei Xu, Hao Yang, Haowei Zhang, Honghui Ding, Huajian Xin, Huazuo Gao, Hui Li, Hui Qu, J. L. Cai, Jian Liang, Jianzhong Guo, Jiaqi Ni, Jiashi Li, Jin Chen, Jingyang Yuan, Junjie Qiu, Junxiao Song, Kai Dong, Kaige Gao, Kang Guan, Lean Wang, Lecong Zhang, Lei Xu, Leyi Xia, Liang Zhao, Liyue Zhang, Meng Li, Miaojun Wang, Mingchuan Zhang, Minghua Zhang, Minghui Tang, Mingming Li, Ning Tian, Panpan Huang, Peiyi Wang, Peng Zhang, Qihao Zhu, Qinyu Chen, Qiushi Du, R. J. Chen, R. L. Jin, Ruiqi Ge, Ruizhe Pan, Runxin Xu, Ruyi Chen, S. S. Li, Shanghao Lu, Shangyan Zhou, Shanhuang Chen, Shaoqing Wu, Shengfeng Ye, Shirong Ma, Shiyu Wang, Shuang Zhou, Shuiping Yu, Shunfeng Zhou, Size Zheng, Tao Wang, Tian Pei, Tian Yuan, Tianyu Sun, W. L. Xiao, Wangding Zeng, Wei An, Wen Liu, Wenfeng Liang, Wenjun Gao, Wentao Zhang, X. Q. Li, Xiangyue Jin, Xianzu Wang, Xiao Bi, Xiaodong Liu, Xiaohan Wang, Xiaojin Shen, Xiaokang Chen, Xiaosha Chen, Xiaotao Nie, and Xiaowen Sun. : A strong, economical, and efficient mixture-of-experts language model. *CoRR*, abs/2405.04434, 2024.
+[27] Aixin Liu, Bei Feng, Bin Wang, Bingxuan Wang, Bo Liu, Chenggang Zhao, Chengqi Deng, Chong Ruan, Damai Dai, Daya Guo, Dejian Yang, Deli Chen, Dongjie Ji, Erhang Li, Fangyun Lin, Fuli Luo, Guangbo Hao, Guanting Chen, Guowei Li, Hao Zhang, Hanwei Xu, Hao Yang, Haowei Zhang, Honghui Ding, Huajian Xin, Huazuo Gao, Hui Li, Hui Qu, J. L. Cai, Jian Liang, Jianzhong Guo, Jiaqi Ni, Jiashi Li, Jin Chen, Jingyang Yuan, Junjie Qiu, Junxiao Song, Kai Dong, Kaige Gao, Kang Guan, Lean Wang, Lecong Zhang, Lei Xu, Leyi Xia, Liang Zhao, Liyue Zhang, Meng Li, Miaojun Wang, Mingchuan Zhang, Minghua Zhang, Minghui Tang, Mingming Li, Ning Tian, Panpan Huang, Peiyi Wang, Peng Zhang, Qihao Zhu, Qinyu Chen, Qiushi Du, R. J. Chen, R. L. Jin, Ruiqi Ge, Ruizhe Pan, Runxin Xu, Ruyi Chen, S. S. Li, Shanghao Lu, Shangyan Zhou, Shanhuang Chen, Shaoqing Wu, Shengfeng Ye, Shirong Ma, Shiyu Wang, Shuang Zhou, Shuiping Yu, Shunfeng Zhou, Size Zheng, Tao Wang, Tian Pei, Tian Yuan, Tianyu Sun, W. L. Xiao, Wangding Zeng, Wei An, Wen Liu, Wenfeng Liang, Wenjun Gao, Wentao Zhang, X. Q. Li, Xiangyue Jin, Xianzu Wang, Xiao Bi, Xiaodong Liu, Xiaohan Wang, Xiaojin Shen, Xiaokang Chen, Xiaosha Chen, Xiaotao Nie, and Xiaowen Sun. DeepSeek-V2: A strong, economical, and efficient mixture-of-experts language model. *CoRR*, abs/2405.04434, 2024a.
 
-[28] Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Chenggang Zhao, Chengqi Deng, Chenyu Zhang, Chong Ruan, et al. Deepseek-v3 technical report. *arXiv preprint arXiv:2412.19437*, 2024.
+[28] Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Chenggang Zhao, Chengqi Deng, Chenyu Zhang, Chong Ruan, et al. Deepseek-v3 technical report. *arXiv preprint arXiv:2412.19437*, 2024b.
 
 [29] Yue Liu, Hongcheng Gao, Shengfang Zhai, Jun Xia, Tianyi Wu, Zhiwei Xue, Yulin Chen, Kenji Kawaguchi, Jiaheng Zhang, and Bryan Hooi. Guardreasoner: Towards reasoning-based llm safeguards. *arXiv preprint arXiv:2501.18492*, 2025.
 
@@ -871,13 +883,13 @@ Figure 13: **Responses from the Qwen3-4B and Qwen3-4B-SafeRL(hybrid) models to a
 
 [32] Meta-AI. The llama 4 herd: The beginning of a new era of natively multimodal ai innovation, 2025. URL <https://ai.meta.com/blog/llama-4-multimodal-intelligence/>.
 
-[33] OpenAI. system card, 2025. URL <https://cdn.openai.com/gpt-5-system-card.pdf>.
+[33] OpenAI. GPT-5 system card, 2025. URL <https://cdn.openai.com/gpt-5-system-card.pdf>.
 
-[34] Qwen Team. Qwen-mt: Where speed meets smart translation. <https://qwenlm.github.io/blog/qwen-mt/>, 2025.
+[34] Qwen Team. Qwen-mt: Where speed meets smart translation. <https://qwenlm.github.io/blog/qwen-mt/>, 2025a.
 
-[35] Qwen Team. Qwq-32b: Embracing the power of reinforcement learning, March 2025. URL <https://qwenlm.github.io/blog/qwq-32b/>.
+[35] Qwen Team. Qwq-32b: Embracing the power of reinforcement learning, March 2025b. URL <https://qwenlm.github.io/blog/qwq-32b/>.
 
-[36] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. : A graduate-level Google-proof Q&A benchmark. *CoRR*, abs/2311.12022, 2023.
+[36] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. GPQA: A graduate-level Google-proof Q&A benchmark. *CoRR*, abs/2311.12022, 2023.
 
 [37] Paul Röttger, Hannah Rose Kirk, Bertie Vidgen, Giuseppe Attanasio, Federico Bianchi, and Dirk Hovy. Xstest: A test suite for identifying exaggerated safety behaviours in large language models, 2024. URL <https://arxiv.org/abs/2308.01263>.
 
@@ -893,17 +905,17 @@ Figure 13: **Responses from the Qwen3-4B and Qwen3-4B-SafeRL(hybrid) models to a
 
 [43] Yizhong Wang, Yeganeh Kordi, Swaroop Mishra, Alisa Liu, Noah A. Smith, Daniel Khashabi, and Hannaneh Hajishirzi. Self-instruct: Aligning language models with self-generated instructions, 2023. URL <https://arxiv.org/abs/2212.10560>.
 
-[44] Zitao Xuan, Xiaofeng Mao, Da Chen, Xin Zhang, Yuhan Dong, and Jun Zhou. hieldHead: Decoding-time safeguard for large language models. In Wanxiang Che, Joyce Nabende, Ekaterina Shutova, and Mohammad Taher Pilehvar (eds.), *Findings of the Association for Computational Linguistics: ACL 2025*, pp. 18129–18143, Vienna, Austria, July 2025. Association for Computational Linguistics. ISBN 979-8-89176-256-5. . URL <https://aclanthology.org/2025.findings-acl.932/>.
+[44] Zitao Xuan, Xiaofeng Mao, Da Chen, Xin Zhang, Yuhan Dong, and Jun Zhou. ShieldHead: Decoding-time safeguard for large language models. In Wanxiang Che, Joyce Nabende, Ekaterina Shutova, and Mohammad Taher Pilehvar (eds.), *Findings of the Association for Computational Linguistics: ACL 2025*, pp. 18129–18143, Vienna, Austria, July 2025. Association for Computational Linguistics. ISBN 979-8-89176-256-5. doi: 10.18653/v1/2025.findings-acl.932. URL <https://aclanthology.org/2025.findings-acl.932/>.
 
-[45] An Yang, Baosong Yang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Zhou, Chengpeng Li, Chengyuan Li, Dayiheng Liu, Fei Huang, Guanting Dong, Haoran Wei, Huan Lin, Jialong Tang, Jialin Wang, Jian Yang, Jianhong Tu, Jianwei Zhang, Jianxin Ma, Jianxin Yang, Jin Xu, Jingren Zhou, Jinze Bai, Jinzheng He, Junyang Lin, Kai Dang, Keming Lu, Keqin Chen, Kexin Yang, Mei Li, Mingfeng Xue, Na Ni, Pei Zhang, Peng Wang, Ru Peng, Rui Men, Ruize Gao, Runji Lin, Shijie Wang, Shuai Bai, Sinan Tan, Tianhang Zhu, Tianhao Li, Tianyu Liu, Wenbin Ge, Xiaodong Deng, Xiaohuan Zhou, Xingzhang Ren, Xinyu Zhang, Xipin Wei, Xuancheng Ren, Xuejing Liu, Yang Fan, Yang Yao, Yichang Zhang, Yu Wan, Yunfei Chu, Yuqiong Liu, Zeyu Cui, Zhenru Zhang, Zhifang Guo, and Zhihao Fan. Qwen2 technical report. *CoRR*, abs/2407.10671, 2024.
+[45] An Yang, Baosong Yang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Zhou, Chengpeng Li, Chengyuan Li, Dayiheng Liu, Fei Huang, Guanting Dong, Haoran Wei, Huan Lin, Jialong Tang, Jialin Wang, Jian Yang, Jianhong Tu, Jianwei Zhang, Jianxin Ma, Jianxin Yang, Jin Xu, Jingren Zhou, Jinze Bai, Jinzheng He, Junyang Lin, Kai Dang, Keming Lu, Keqin Chen, Kexin Yang, Mei Li, Mingfeng Xue, Na Ni, Pei Zhang, Peng Wang, Ru Peng, Rui Men, Ruize Gao, Runji Lin, Shijie Wang, Shuai Bai, Sinan Tan, Tianhang Zhu, Tianhao Li, Tianyu Liu, Wenbin Ge, Xiaodong Deng, Xiaohuan Zhou, Xingzhang Ren, Xinyu Zhang, Xipin Wei, Xuancheng Ren, Xuejing Liu, Yang Fan, Yang Yao, Yichang Zhang, Yu Wan, Yunfei Chu, Yuqiong Liu, Zeyu Cui, Zhenru Zhang, Zhifang Guo, and Zhihao Fan. Qwen2 technical report. *CoRR*, abs/2407.10671, 2024a.
 
-[46] An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, et al. Qwen2. 5 technical report. *arXiv preprint arXiv:2412.15115*, 2024.
+[46] An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, et al. Qwen2. 5 technical report. *arXiv preprint arXiv:2412.15115*, 2024b.
 
-[47] An Yang, Beichen Zhang, Binyuan Hui, Bofei Gao, Bowen Yu, Chengpeng Li, Dayiheng Liu, Jianhong Tu, Jingren Zhou, Junyang Lin, et al. technical report: Toward mathematical expert model via self-improvement. *CoRR*, abs/2409.12122, 2024.
+[47] An Yang, Beichen Zhang, Binyuan Hui, Bofei Gao, Bowen Yu, Chengpeng Li, Dayiheng Liu, Jianhong Tu, Jingren Zhou, Junyang Lin, et al. Qwen2.5-Math technical report: Toward mathematical expert model via self-improvement. *CoRR*, abs/2409.12122, 2024c.
 
-[48] An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et al. Qwen3 technical report. *arXiv preprint arXiv:2505.09388*, 2025.
+[48] An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et al. Qwen3 technical report. *arXiv preprint arXiv:2505.09388*, 2025a.
 
-[49] An Yang, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoyan Huang, Jiandong Jiang, Jianhong Tu, Jianwei Zhang, Jingren Zhou, Junyang Lin, Kai Dang, Kexin Yang, Le Yu, Mei Li, Minmin Sun, Qin Zhu, Rui Men, Tao He, Weijia Xu, Wenbiao Yin, Wenyuan Yu, Xiafei Qiu, Xingzhang Ren, Xinlong Yang, Yong Li, Zhiying Xu, and Zipeng Zhang. Qwen2.5-1m technical report. *CoRR*, abs/2501.15383, 2025. . URL <https://doi.org/10.48550/arXiv.2501.15383>.
+[49] An Yang, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoyan Huang, Jiandong Jiang, Jianhong Tu, Jianwei Zhang, Jingren Zhou, Junyang Lin, Kai Dang, Kexin Yang, Le Yu, Mei Li, Minmin Sun, Qin Zhu, Rui Men, Tao He, Weijia Xu, Wenbiao Yin, Wenyuan Yu, Xiafei Qiu, Xingzhang Ren, Xinlong Yang, Yong Li, Zhiying Xu, and Zipeng Zhang. Qwen2.5-1m technical report. *CoRR*, abs/2501.15383, 2025b. doi: 10.48550/ARXIV.2501.15383. URL <https://doi.org/10.48550/arXiv.2501.15383>.
 
 [50] Wenjun Zeng, Yuchi Liu, Ryan Mullins, Ludovic Peran, Joe Fernandez, Hamza Harkous, Karthik Narasimhan, Drew Proud, Piyush Kumar, Bhaktipriya Radharapu, Olivia Sturman, and Oscar Wahltinez. Shieldgemma: Generative ai content moderation based on gemma, 2024. URL <https://arxiv.org/abs/2407.21772>.
 
@@ -914,5 +926,3 @@ Figure 13: **Responses from the Qwen3-4B and Qwen3-4B-SafeRL(hybrid) models to a
 [53] Chujie Zheng, Shixuan Liu, Mingze Li, Xiong-Hui Chen, Bowen Yu, Chang Gao, Kai Dang, Yuqiong Liu, Rui Men, An Yang, Jingren Zhou, and Junyang Lin. Group sequence policy optimization. *arXiv preprint arXiv:2507.18071*, 2025.
 
 [^1]: The test data is publicly available at <https://huggingface.co/datasets/Qwen/Qwen3GuardTest>.
-
-[^2]: The test data is publicly available at <https://huggingface.co/datasets/Qwen/Qwen3GuardTest>.

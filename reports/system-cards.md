@@ -2,10 +2,12 @@
 
 [All reports](../README.md) · [Document types](../README.md#choose-the-right-document) · [Chinese](system-cards_CN.md)
 
-**81 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
+**83 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Publisher | Report | Status | Official source |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | [Google / DeepMind](../pdfs/google/README.md) | [Gemini Helium Safety & Security Report](https://deepmind.google/models/model-cards/gemini-helium/) | archived | [Source](https://deepmind.google/models/model-cards/gemini-helium/) |
+| 2026-12-18 | [OpenAI](../pdfs/openai/README.md) | [GPT-Live-1.2 System Card](https://deploymentsafety.openai.com/gpt-live-1-2) | archived | [Source](https://deploymentsafety.openai.com/gpt-live-1-2) |
 | 2026-12-11 | [OpenAI](../pdfs/openai/README.md) | [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) | archived | [Source](https://deploymentsafety.openai.com/gpt-6-3-astra) |
 | 2026-12-09 | [Meta](../pdfs/meta/README.md) | [Muse Spark Open Evaluation Report](https://research.meta.ai/static/muse-spark-open-evaluation-report) | archived | [Source](https://research.meta.ai/static/muse-spark-open-evaluation-report) |
 | 2026-12-08 | [Meta](../pdfs/meta/README.md) | [Muse Ember 1.1 — Evaluation Methodology](https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology) | archived | [Source](https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology) |

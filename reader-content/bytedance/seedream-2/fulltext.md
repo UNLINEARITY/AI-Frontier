@@ -14,7 +14,7 @@ Seed Vision Team, ByteDance
 
 ![](images/23eacac3ee6cd18502fb55a0fa3d680c551d0fa837c92d1ac8851951900a52ee.webp)
 
-Figure 1: Seedream2.0 demonstrates outstanding performance across all evaluation aspects in both <span style="color: english_blue">English</span> and <span style="color: chinese_red">Chinese</span>.
+Figure 1: Seedream2.0 demonstrates outstanding performance across all evaluation aspects in both English and Chinese.
 
 ![](images/8df5173e1684b80bdd8b3aceb7e794c5b1e666fe8c776c654bf6494e3fd43117.webp)
 
@@ -22,7 +22,7 @@ Figure 2: Seedream 2.0 Visualization.
 
 # 1 Introduction
 
-With the significant advancement of diffusion models, the field of image generation has experienced rapid expansion. Recent powerful models such as Flux \[13\], SD3.5 \[7\], Ideogram 2.0, and Midjourney 6.1 have initiated a wave of widespread commercial applications. However, despite the remarkable progress made by the existing foundational models, they still encounter several challenges.
+With the significant advancement of diffusion models, the field of image generation has experienced rapid expansion. Recent powerful models such as Flux [13], SD3.5 [7], Ideogram 2.0, and Midjourney 6.1 have initiated a wave of widespread commercial applications. However, despite the remarkable progress made by the existing foundational models, they still encounter several challenges.
 
 - ***Model Bias***: Present models exhibit a propensity towards a specific aspect, such as aesthetics by Midjourney, while sacrificing the performance in other aspects, such as prompt-following or structural correctness.
 
@@ -162,13 +162,13 @@ Figure 10: Overview of Model Architecture.
 
 For an input image ***I***, a self-developed Variational Auto-Encoder (VAE) is used to encode the input image, resulting in a latent space representation $\mathbf{x} \in \mathbb{R}^{C\times H \times W}$. The latent vector $\mathbf{x}$ is then patchified to a number of patches being $\frac{H}{p} \times \frac{W}{p}$. This process ultimately transforms the input image into $\frac{H \times W}{4}$ image tokens, which are concatenated with text tokens encoded by a text encoder and then fed into transformer blocks.
 
-The design of DiT blocks mainly adheres to the design principles of MMDiT in Stable Diffusion 3 (SD3) \[7\]. Each transformer block incorporates only a single self-attention layer, which concurrently processes both image and text tokens. Considering the disparities between the image and text modalities, distinct MLPs are employed to handle them separately. The adaptive layer norm is utilized to modulate each attention and MLP layer. We resort to QK-Norm to improve training stability and Fully Sharded Data Parallel (FSDP) \[44\] to conduct distributed model training.
+The design of DiT blocks mainly adheres to the design principles of MMDiT in Stable Diffusion 3 (SD3) [7]. Each transformer block incorporates only a single self-attention layer, which concurrently processes both image and text tokens. Considering the disparities between the image and text modalities, distinct MLPs are employed to handle them separately. The adaptive layer norm is utilized to modulate each attention and MLP layer. We resort to QK-Norm to improve training stability and Fully Sharded Data Parallel (FSDP) [44] to conduct distributed model training.
 
-In this paper, we add the learned positional embedding on text tokens, and apply a 2D Rotary Positional Embedding (RoPE) \[29\] on image tokens. Unlike previous works, we develop a variant of 2D RoPE, namely Scaling RoPE. As shown in Fig. 10, by configuring various scale factors based on image resolution, the patches located at the center of the image can share similar position IDs across different resolutions. This enables our model to be generalized to untrained aspect ratios and resolutions to a certain extent during inference.
+In this paper, we add the learned positional embedding on text tokens, and apply a 2D Rotary Positional Embedding (RoPE) [29] on image tokens. Unlike previous works, we develop a variant of 2D RoPE, namely Scaling RoPE. As shown in Fig. 10, by configuring various scale factors based on image resolution, the patches located at the center of the image can share similar position IDs across different resolutions. This enables our model to be generalized to untrained aspect ratios and resolutions to a certain extent during inference.
 
 ## 3.2 Text Encoder
 
-To perform effective prompt encoding for text-to-image generation models, existing methodologies (\[13, 15, 7\]) typically resort to employing CLIP or T5 as a text encoder for diffusion models. CLIP text encoder (\[24\]) is capable of capturing discriminative information that is well aligned with visual representation or embeddings, while the T5 encoder (\[25\]) has a strong ability to understand complicated and fine-grained text information. However, neither CLIP or T5 encoder has strong ability to understand text in Chinese, while decoder-only LLMs often have excellent multi-language capabilities.
+To perform effective prompt encoding for text-to-image generation models, existing methodologies ([13, 15, 7]) typically resort to employing CLIP or T5 as a text encoder for diffusion models. CLIP text encoder ([24]) is capable of capturing discriminative information that is well aligned with visual representation or embeddings, while the T5 encoder ([25]) has a strong ability to understand complicated and fine-grained text information. However, neither CLIP or T5 encoder has strong ability to understand text in Chinese, while decoder-only LLMs often have excellent multi-language capabilities.
 
 A text encoder plays a key role in diffusion models, particularly for the performance of text-alignment in image generation. Therefore, we aim to develop a strong text encoder by taking advantage of the power of LLMs that is stronger than that of CLIP or T5. However, text embeddings generated by the decoder-only LLMs have large differences in feature distribution compared to the text encoder of CLIP or T5, making it difficult to align well with image representations in diffusion models. This results in significant instability when training a diffusion model with such an LLM-based text encoder. We develop a new approach to fine-tune a decoder-only LLM by using text-image pair data. To further enhance the capabilities for generating images in certain challenging scenarios, such as those involving Chinese stylistic nuances and specialized professional vocabulary, we collect a large amount of such types of data included in our training set.
 
@@ -176,11 +176,11 @@ Using the strong capabilities of LLM, and implementing the meticulously crafted 
 
 ## 3.3 Character-level Text Encoder
 
-Considering the complexity of bilingual text glyphs (especially Chinese characters), we apply a ByT5 \[37, 19\] glyph-aligned model to encode the glyph content of rendered text. This model can provide accurate character-level features or embeddings and ensure the consistency of glyph features of rendered text with that of a text prompt, which are concatenated and then are input into a DIT block.
+Considering the complexity of bilingual text glyphs (especially Chinese characters), we apply a ByT5 [37, 19] glyph-aligned model to encode the glyph content of rendered text. This model can provide accurate character-level features or embeddings and ensure the consistency of glyph features of rendered text with that of a text prompt, which are concatenated and then are input into a DIT block.
 
 **Rendering Content.** Experimental results have demonstrated that when using a ByT5 model solely to encode the features of a rendered text, particularly in the case of long text, it can lead to repeated characters and disordered layout generation. This is due to the model’s insufficient understanding of holistic semantics. To address this issue, for the glyph features of rendered text, we encode them using both an LLM (text encoder) and a ByT5 model. Then we employ an MLP layer to project the ByT5 embeddings into a space that aligns with the features of the LLM text encoder. Then, after splicing the LLM and ByT5 features, we send the complete text features to the DiT blocks for training. In contrast to other approaches that typically use both LLM features and OCR-rendered image features as conditions, our approach uses only textual features as conditions. This allows our model to maintain the same training and reasoning process as the original text-to-image generation, significantly reducing the complexity of the training and reasoning pipeline.
 
-**Rendering Features.** The font, color, size, position and other characteristics of the rendered text are described using a re-caption model which is encoded through an LLM text encoder. Traditional text rendering approaches \[32, 18, 4\] typically rely on a layout of preset text boxes as a conditional input to a diffusion model. For example, TextDiffuser-2 \[4\] employs an additional LLM for layout planning and encoding. In contrast, our approach directly describes the rendering features of the text through the re-caption model, allowing for an end-to-end training. This enables our model to learn the rendering features of text effectively and directly from training data, which also makes it efficient to learn accurate glyph features of the rendered text based on the encoded rendering features. This approach allows for a more comprehensive and accurate understanding of the rendering text, enabling the creation of more sophisticated and high-quality text rendering outputs.
+**Rendering Features.** The font, color, size, position and other characteristics of the rendered text are described using a re-caption model which is encoded through an LLM text encoder. Traditional text rendering approaches [32, 18, 4] typically rely on a layout of preset text boxes as a conditional input to a diffusion model. For example, TextDiffuser-2 [4] employs an additional LLM for layout planning and encoding. In contrast, our approach directly describes the rendering features of the text through the re-caption model, allowing for an end-to-end training. This enables our model to learn the rendering features of text effectively and directly from training data, which also makes it efficient to learn accurate glyph features of the rendered text based on the encoded rendering features. This approach allows for a more comprehensive and accurate understanding of the rendering text, enabling the creation of more sophisticated and high-quality text rendering outputs.
 
 # 4 Model Post-Training
 
@@ -196,13 +196,13 @@ Pre-trained diffusion models often struggle to produce images that meet the desi
 
 ### 4.1.1 Data
 
--  <u>*High-quality Pre-training Data*</u>: We filter a large amount of high-quality images from our pre-training dataset, by developing a series of specialized Image Quality Assessment (IQA) models. The filtering process is automatic by using these models without any manual effort.
+- *High-quality Pre-training Data*: We filter a large amount of high-quality images from our pre-training dataset, by developing a series of specialized Image Quality Assessment (IQA) models. The filtering process is automatic by using these models without any manual effort.
 
--  <u>*Manually Curated Data*</u>: In addition to the collected high-quality data from pre-training datasets, we meticulously amass datasets with elevated aesthetic qualities from diverse specific domains such as art, photography, and design. The images within these datasets are required to possess a certain aesthetic charm and align with the anticipated image generation outcomes. Following multiple rounds of refinement, a refined dataset comprising millions of manually cherry-picked images was fabricated. To avoid overfitting such a small dataset, we continually train our model by jointly using it with the selected high-quality pre-trained data, with a reasonable sampling ratio.
+- *Manually Curated Data*: In addition to the collected high-quality data from pre-training datasets, we meticulously amass datasets with elevated aesthetic qualities from diverse specific domains such as art, photography, and design. The images within these datasets are required to possess a certain aesthetic charm and align with the anticipated image generation outcomes. Following multiple rounds of refinement, a refined dataset comprising millions of manually cherry-picked images was fabricated. To avoid overfitting such a small dataset, we continually train our model by jointly using it with the selected high-quality pre-trained data, with a reasonable sampling ratio.
 
 ### 4.1.2 Training Strategy
 
-Directly performing CT on the aforementioned datasets can considerably improve the performance in terms of aesthetics, but the generated images still exhibit a notable disparity from real images having appealing aesthetics. To further improve aesthetic performance, we introduce VMix (\[34\]) which enables our model to learn the *fine-grained aesthetic characteristics* directly during the denoising process. We tag each image according to various aesthetic dimensions, namely *color*, *lighting*, *texture*, and *composition*, and then these tags are used as supplementary conditions during our CT training process. Experimental results show that our method can further enhance the aesthetic appeal of the generated images.
+Directly performing CT on the aforementioned datasets can considerably improve the performance in terms of aesthetics, but the generated images still exhibit a notable disparity from real images having appealing aesthetics. To further improve aesthetic performance, we introduce VMix ([34]) which enables our model to learn the *fine-grained aesthetic characteristics* directly during the denoising process. We tag each image according to various aesthetic dimensions, namely *color*, *lighting*, *texture*, and *composition*, and then these tags are used as supplementary conditions during our CT training process. Experimental results show that our method can further enhance the aesthetic appeal of the generated images.
 
 ## 4.2 Supervised Fine-Tuning (SFT)
 
@@ -216,7 +216,7 @@ In addtion to the constructed SFT data, we also include a certain amount of mode
 
 ## 4.3 Human Feedback Alignment (RLHF)
 
-In our work, we introduce a pioneering RLHF optimization procedure tailored for diffusion models (\[42, 14, 41\]), incorporating preference data, reward models(RMs), and a feedback learning algorithm. As depicted in Figure 12, the RLHF phase plays a pivotal role in enhancing the overall performance of our diffusion models in various aspects, including image-text alignment, aesthetic, structure correctness, text rendering, etc.
+In our work, we introduce a pioneering RLHF optimization procedure tailored for diffusion models ([14, 41, 42]), incorporating preference data, reward models(RMs), and a feedback learning algorithm. As depicted in Figure 12, the RLHF phase plays a pivotal role in enhancing the overall performance of our diffusion models in various aspects, including image-text alignment, aesthetic, structure correctness, text rendering, etc.
 
 ### 4.3.1 Preference Data
 
@@ -224,23 +224,23 @@ In our work, we introduce a pioneering RLHF optimization procedure tailored for 
 
 Figure 12: The reward curves show that the values across diverse reward models all exhibit a stable and consistent upward trend throughout the alignment process. Some visualization examples reveal that the human feedback alignment stage is crucial.
 
--  <u>*Prompt System*</u>: We have developed a versatile Prompt System tailored for employment in both the RM Training and Feedback Learning phases. Our curated collection comprises of 1 million multi-dimensional prompts sourced from training captions and user input. Through rigorous curation processes that filter out ambiguous or vague expressions, we guarantee a prompt system that is not only comprehensive but also rich in diversity and depth of content.
+-  *Prompt System*: We have developed a versatile Prompt System tailored for employment in both the RM Training and Feedback Learning phases. Our curated collection comprises of 1 million multi-dimensional prompts sourced from training captions and user input. Through rigorous curation processes that filter out ambiguous or vague expressions, we guarantee a prompt system that is not only comprehensive but also rich in diversity and depth of content.
 
--  <u>*RM Data Collection*</u>: We collect high-quality data for preference annotation, comprising images crafted by various trained models and data sources. Through the construction of a cross-version and cross-model annotation pipeline, we enhance the domain adaptability of RMs, and extend its upper threshold of preferences.
+-  *RM Data Collection*: We collect high-quality data for preference annotation, comprising images crafted by various trained models and data sources. Through the construction of a cross-version and cross-model annotation pipeline, we enhance the domain adaptability of RMs, and extend its upper threshold of preferences.
 
--  <u>*Annotation Rules*</u>: In the annotation phase, we engage in multi-dimensional fusion annotation (such as image and text matching, text rendering, aesthetic, etc.). These integrated annotation procedures are designed to elevate the multi-dimensional capabilities of a single reward model, forestall deficiencies in the RLHF stage, and foster the achievement of Pareto optimality across all dimensions within RLHF.
+-  *Annotation Rules*: In the annotation phase, we engage in multi-dimensional fusion annotation (such as image and text matching, text rendering, aesthetic, etc.). These integrated annotation procedures are designed to elevate the multi-dimensional capabilities of a single reward model, forestall deficiencies in the RLHF stage, and foster the achievement of Pareto optimality across all dimensions within RLHF.
 
 ### 4.3.2 Reward Model
 
--  <u>*Model Architecture*</u>: We use a CLIP model that supports both Chinese and English as our RMs. By leveraging the strong alignment capabilities of the CLIP model, we forgo additional Head output reward methods like ImageReward, opting to utilize the output of CLIP model as the reward itself. A ranking loss is primarily applied as the training loss of our RMs.
+-  *Model Architecture*: We use a CLIP model that supports both Chinese and English as our RMs. By leveraging the strong alignment capabilities of the CLIP model, we forgo additional Head output reward methods like ImageReward, opting to utilize the output of CLIP model as the reward itself. A ranking loss is primarily applied as the training loss of our RMs.
 
--  <u>*Multi-aspects Reward Models*</u>: To enhance the overall performance of our models, we meticulously crafted and trained three distinct RMs: a image-text alignment RM, an aesthetic RM, and a text-rendering RM. In particular, the text-rendering RM is selectively engaged when a prompt tag relates to text rendering, significantly improving the precision of character-level text generation.
+-  *Multi-aspects Reward Models*: To enhance the overall performance of our models, we meticulously crafted and trained three distinct RMs: a image-text alignment RM, an aesthetic RM, and a text-rendering RM. In particular, the text-rendering RM is selectively engaged when a prompt tag relates to text rendering, significantly improving the precision of character-level text generation.
 
 ### 4.3.3 Feedback Learning
 
--  <u>*Learning Algorithm*</u>: We refine our diffusion model through a direct optimization of output scores computed from multiple RMs, akin to REFL (\[36\]) paradigm. Delving into various feedback learning algorithms such as DPO (\[33\]) and DDPO (\[1\]), our investigation revealed that our methods stand out as an efficient and effective approach toward multi-reward optimization. In particular, we achieve stable feedback learning training by carefully adjusting learning rates, choosing an appropriate denoising time step, and implementing weight exponential moving average. During the feedback learning phase, a pivotal strategy involves harmonized fine-tuning of the DIT and the integrated LLM text encoder. This joint training protocol significantly amplifies the model’s capacity in image-text alignment and aesthetic improvement.
+-  *Learning Algorithm*: We refine our diffusion model through a direct optimization of output scores computed from multiple RMs, akin to REFL ([36]) paradigm. Delving into various feedback learning algorithms such as DPO ([33]) and DDPO ([1]), our investigation revealed that our methods stand out as an efficient and effective approach toward multi-reward optimization. In particular, we achieve stable feedback learning training by carefully adjusting learning rates, choosing an appropriate denoising time step, and implementing weight exponential moving average. During the feedback learning phase, a pivotal strategy involves harmonized fine-tuning of the DIT and the integrated LLM text encoder. This joint training protocol significantly amplifies the model's capacity in image-text alignment and aesthetic improvement.
 
--  <u>*Iterative Refinement*</u>: Our experimentation involves a series of iterative optimizations performed between the diffusion model and the trained RMs. i) We begin by utilizing the existing reward model to optimize the diffusion model. ii) Next, we conduct preference annotation on the refined diffusion model and train a bad-case-aware reward model. iii) We then leverage this updated reward model to further optimize the diffusion model. The above process is iteratively repeatting to enhance performance. This iterative approach not only enhances the upper bound of performance within the RLHF process but also ensures a higher degree of stability and control compared to dynamically updating the RMs.
+-  *Iterative Refinement*: Our experimentation involves a series of iterative optimizations performed between the diffusion model and the trained RMs. i) We begin by utilizing the existing reward model to optimize the diffusion model. ii) Next, we conduct preference annotation on the refined diffusion model and train a bad-case-aware reward model. iii) We then leverage this updated reward model to further optimize the diffusion model. The above process is iteratively repeatting to enhance performance. This iterative approach not only enhances the upper bound of performance within the RLHF process but also ensures a higher degree of stability and control compared to dynamically updating the RMs.
 
 ## 4.4 Prompt Engineering (PE)
 
@@ -256,7 +256,7 @@ Our PE model is built on a well-developed LLM with strong ability in both Chines
 
 ### 4.4.2 PE RLHF
 
-We perform RLHF on our PE LLM via diffusion generation, which can further enhance the PE model that improves our image generation results with higher aesthetic quality and more accurate image-text alignment. Specifically, we collect a set of user prompts from our training data. Then we perform the current PE model on each user prompt to generate multiple rephrased prompts, which are then used to generate images using the trained diffusion model. We select a \<high-quality, low-quality\> image pair from the generated images, based on aesthetics and text-image alignment results. Finally, the corresponding prompt pairs are used to further train PE using a simple preference optimization (SimPO) method, which further aligns the PE performance to human preferences.
+We perform RLHF on our PE LLM via diffusion generation, which can further enhance the PE model that improves our image generation results with higher aesthetic quality and more accurate image-text alignment. Specifically, we collect a set of user prompts from our training data. Then we perform the current PE model on each user prompt to generate multiple rephrased prompts, which are then used to generate images using the trained diffusion model. We select a <high-quality, low-quality> image pair from the generated images, based on aesthetics and text-image alignment results. Finally, the corresponding prompt pairs are used to further train PE using a simple preference optimization (SimPO) method, which further aligns the PE performance to human preferences.
 
 ![](images/641662116cfa81dcba84e21299c7cbed035ab76ac33e1b17572fa9076217bed1.webp)
 
@@ -268,11 +268,11 @@ Our base model generates a 512-resolution image, which is required to further sc
 
 # 5 Align to Instruction-Based Image Editing
 
-Earlier research(\[3\]) has shown that a Text-to-Image model excels not only in generating images, but also in comprehending images due to its inherited text-conditioned capabilities. Consequently, we can adapt the diffusion model into an instruction-based image editing model, further revealing its potential to benefit users.
+Earlier research([3]) has shown that a Text-to-Image model excels not only in generating images, but also in comprehending images due to its inherited text-conditioned capabilities. Consequently, we can adapt the diffusion model into an instruction-based image editing model, further revealing its potential to benefit users.
 
 ## 5.1 Preliminaries
 
-As introduced in SeedEdit (\[28\]), we proposed a new data generation process, a novel causal diffusion framework, and a training strategy with iterative optimization. Specifically, for data generation, we propose a strategy similar to InstructPix2Pix (\[2\]) or Jedi(\[40\]), which helps ensure broader data variability including rigid and non-rigid modifications. In terms of architecture, we utilize the diffusion diffusion model as an image encoder, which is different from commonly used encoders such as CLIP (\[5\]) or DINO (\[23\]) as seen in methods such as IP-Adaptor (\[38\]). This is because we want generation features and image understanding features are aligned in the same latent domain.
+As introduced in SeedEdit ([28]), we proposed a new data generation process, a novel causal diffusion framework, and a training strategy with iterative optimization. Specifically, for data generation, we propose a strategy similar to InstructPix2Pix ([2]) or Jedi([40]), which helps ensure broader data variability including rigid and non-rigid modifications. In terms of architecture, we utilize the diffusion diffusion model as an image encoder, which is different from commonly used encoders such as CLIP ([5]) or DINO ([23]) as seen in methods such as IP-Adaptor ([38]). This is because we want generation features and image understanding features are aligned in the same latent domain.
 
 ![](images/8303383754ca9586b9d4c8d06154b227f819668dceea260277627b0dae515ab8.webp)
 
@@ -294,7 +294,7 @@ Given that generated data often includes unrealistic variations of the generated
 
 #### Face-Aware Loss.
 
-For image pairs that preserve human face IDs well, we further boost the model’s capability to maintain facial features by implementing an additional perception loss through a face similarity measurement model such as AdaFace(\[12\]). By combining diffusion loss with face loss, the updated SeedEdit model markedly improves facial similarity.
+For image pairs that preserve human face IDs well, we further boost the model's capability to maintain facial features by implementing an additional perception loss through a face similarity measurement model such as AdaFace([12]). By combining diffusion loss with face loss, the updated SeedEdit model markedly improves facial similarity.
 
 #### Data Optimization.
 
@@ -304,7 +304,7 @@ Lastly, we further refine the quality of the data employing more robust data fil
 
 ## 6.1 CFG and Step Distillation
 
-In the diffusion model inference stage, the Classifier-Free Guidance (CFG) strategy is commonly employed, necessitating two model inferences per timestep to generate an image. To address this inefficiency while maintaining guidance scale parameterization, we propose a novel guidance scale embedding strategy. Our step distillation framework builds upon Hyper-SD \[27\], which introduces a novel Trajectory Segmented Consistency Distillation (TSCD) methodology for efficient diffusion model compression. TSCD employs a hierarchical refinement strategy combining trajectory preservation and reformulation mechanisms through three sequential operational phases: First, Hyper-SD divides the full timestep range $[0, T]$ into $k$ segments (initially $k=16$) for localized consistency learning, ensuring that each segment maintains the original ODE trajectory characteristics through boundary-aware temporal sampling. Then, we gradually reduces the segment count ($k\rightarrow[8,4,2,1]$) across training stages, enabling a smooth transition from local to global consistency. This hierarchical refinement mitigates error accumulation, a common issue in single-stage consistency distillation methods. Furthermore, we adaptively balance MSE for proximal predictions and adversarial loss for divergent targets. Experiments confirm improved stability and efficiency. Integrating these phases, TSCD enhances diffusion model compression while preserving high-fidelity generation.
+In the diffusion model inference stage, the Classifier-Free Guidance (CFG) strategy is commonly employed, necessitating two model inferences per timestep to generate an image. To address this inefficiency while maintaining guidance scale parameterization, we propose a novel guidance scale embedding strategy. Our step distillation framework builds upon Hyper-SD [27], which introduces a novel Trajectory Segmented Consistency Distillation (TSCD) methodology for efficient diffusion model compression. TSCD employs a hierarchical refinement strategy combining trajectory preservation and reformulation mechanisms through three sequential operational phases: First, Hyper-SD divides the full timestep range $[0, T]$ into $k$ segments (initially $k=16$) for localized consistency learning, ensuring that each segment maintains the original ODE trajectory characteristics through boundary-aware temporal sampling. Then, we gradually reduces the segment count ($k\rightarrow[8,4,2,1]$) across training stages, enabling a smooth transition from local to global consistency. This hierarchical refinement mitigates error accumulation, a common issue in single-stage consistency distillation methods. Furthermore, we adaptively balance MSE for proximal predictions and adversarial loss for divergent targets. Experiments confirm improved stability and efficiency. Integrating these phases, TSCD enhances diffusion model compression while preserving high-fidelity generation.
 
 ## 6.2 Quantization
 
@@ -312,27 +312,27 @@ We have significantly improved computational density and reduced kernel memory a
 
 # 7 Model Performance
 
-We conducted a comparative analysis between our model and several SOTA text-to-image models. For the performance on English prompts, we compare our model with recent commercial models including GPT-4o (\[22\]), Midjourney v6.1 (\[21\]), FLUX1.1 Pro (\[13\]) and Ideogram 2.0 (\[10\]). For performance on Chinese prompts, models including GPT-4o (\[22\]), Kolors 1.5 (\[30\]), MiracleVision 5.0 (\[20\]) and Hunyuan (Dec. 2024 \[31\]) are compared. Both human and machine evaluation are used to provide more comprehensive studies. The results show that our model exhibits remarkable proficiency in both Chinese and English, attaining the highest score on the most perspectives, and emerging as the most widely preferred model. Further evaluations focusing on text rendering and Chinese characteristics demonstrate that our model exhibits superior performance in the generation of accurate Chinese cultural nuances and related content, surpassing current industry competitors. The overall results are presented in Figure 1.
+We conducted a comparative analysis between our model and several SOTA text-to-image models. For the performance on English prompts, we compare our model with recent commercial models including GPT-4o ([22]), Midjourney v6.1 ([21]), FLUX1.1 Pro ([13]) and Ideogram 2.0 ([10]). For performance on Chinese prompts, models including GPT-4o ([22]), Kolors 1.5 ([30]), MiracleVision 5.0 ([20]) and Hunyuan (Dec. 2024 [31]) are compared. Both human and machine evaluation are used to provide more comprehensive studies. The results show that our model exhibits remarkable proficiency in both Chinese and English, attaining the highest score on the most perspectives, and emerging as the most widely preferred model. Further evaluations focusing on text rendering and Chinese characteristics demonstrate that our model exhibits superior performance in the generation of accurate Chinese cultural nuances and related content, surpassing current industry competitors. The overall results are presented in Figure 1.
 
 ## 7.1 Human Evaluation
 
 ### 7.1.1 Benchmark
 
-For a comprehensive assessment of the performance of text-to-image models, a rigorous evaluation benchmark is established. This benchmark, named Bench-240, is made up of 240 prompts. These prompts are collected by combining representative prompts from publicly accessible benchmarks, such as \[39\], and manually curated prompts. Each prompt is provided in both Chinese and English. The design of this benchmark focuses on two considerations: image content such as subject and their relations or relevant actions, and image quality such as subject structure and aesthetic elements. The distribution of text prompts is meticulously calibrated in accordance with user preference surveys.
+For a comprehensive assessment of the performance of text-to-image models, a rigorous evaluation benchmark is established. This benchmark, named Bench-240, is made up of 240 prompts. These prompts are collected by combining representative prompts from publicly accessible benchmarks, such as [39], and manually curated prompts. Each prompt is provided in both Chinese and English. The design of this benchmark focuses on two considerations: image content such as subject and their relations or relevant actions, and image quality such as subject structure and aesthetic elements. The distribution of text prompts is meticulously calibrated in accordance with user preference surveys.
 
 ### 7.1.2 Human Evaluation Results
 
 Based on Bench-240, a comprehensive comparison of various models is performed by computing an overall ELO score with a professional evaluation on three key aspects: text-image alignment, structural correction, and aesthetic quality. We report the result in Figure 17.
 
--  ***Expert Evaluation on specific aspects***: Professional evaluation is conducted by expert reviewers, who are professionals equipped with specialized skills or extensive hands-on experience in their respective domains. For example, in terms of aesthetic quality, proficient aesthetic designers are required to assign an aesthetic score to each generated image. These reviewers use a Likert scale (\[16\]) that spans from 1 (denoting extreme dissatisfaction) to 5 (signifying utmost satisfaction) to quantitatively evaluate the generated images. The ultimate score for each model is computed as the arithmetic mean of the scores provided by multiple reviewers, across a series of images and corresponding prompts.
+-  ***Expert Evaluation on specific aspects***: Professional evaluation is conducted by expert reviewers, who are professionals equipped with specialized skills or extensive hands-on experience in their respective domains. For example, in terms of aesthetic quality, proficient aesthetic designers are required to assign an aesthetic score to each generated image. These reviewers use a Likert scale ([16]) that spans from 1 (denoting extreme dissatisfaction) to 5 (signifying utmost satisfaction) to quantitatively evaluate the generated images. The ultimate score for each model is computed as the arithmetic mean of the scores provided by multiple reviewers, across a series of images and corresponding prompts.
 
--  ***Elo-based total score***: The overall public preference is gauged through an Elo-based (\[6\]) ranking system, which is calculated from the voting results of the public reviewers. Volunteers are presented with pairwise comparisons of images produced by two different models and are asked to make their preferred selection. We have collected more than 500,000 pairwise comparisons, with each model participating in an average of more than 30,000 comparisons. It should be noted that some subversions or competing models are also involved. The extensive results provide a reliable reference to gauge public preference.
+-  ***Elo-based total score***: The overall public preference is gauged through an Elo-based ([6]) ranking system, which is calculated from the voting results of the public reviewers. Volunteers are presented with pairwise comparisons of images produced by two different models and are asked to make their preferred selection. We have collected more than 500,000 pairwise comparisons, with each model participating in an average of more than 30,000 comparisons. It should be noted that some subversions or competing models are also involved. The extensive results provide a reliable reference to gauge public preference.
 
 ![](images/253b3242be4b5a730720e331df6e7dec7df6279531dd256de490634dc23a16a6.webp)
 
 Figure 17: Human Evaluation Results.
 
-As illustrated in Figure 1, our Seedream achieves the preeminent total score among public reviewers for both Chinese and English evaluation, remaining in a considerable superiority over the remaining models. Furthermore, the Seedream model exhibits a more holistic performance across all evaluation rubrics. Taking the English evaluation as an example, we present more specific results in Figure  17. Our model ranks first in structural aspects and occupies the second position in both image-text alignment and aesthetic performance. It has no obvious shortcomings, which excells over Midjourney v6.1 in image-text alignment and Ideogram 2.0 in aesthetic appeal. While competing models possess fortes in particular dimensions, our model preponderates across the entire spectrum of criteria, thereby emerging as the most favored in public appraisals. Similar conclusion can be seen in the Chinese evaluation as well. Some comparison images are shown in Figure 23,24,25.
+As illustrated in Figure 1, our Seedream achieves the preeminent total score among public reviewers for both Chinese and English evaluation, remaining in a considerable superiority over the remaining models. Furthermore, the Seedream model exhibits a more holistic performance across all evaluation rubrics. Taking the English evaluation as an example, we present more specific results in Figure 17. Our model ranks first in structural aspects and occupies the second position in both image-text alignment and aesthetic performance. It has no obvious shortcomings, which excells over Midjourney v6.1 in image-text alignment and Ideogram 2.0 in aesthetic appeal. While competing models possess fortes in particular dimensions, our model preponderates across the entire spectrum of criteria, thereby emerging as the most favored in public appraisals. Similar conclusion can be seen in the Chinese evaluation as well. Some comparison images are shown in Figure 23,24,25.
 
 ## 7.2 Automatic Evaluation
 
@@ -344,11 +344,11 @@ Figure 18: EvalMuse Evaluation Results across fine-grained dimensions.
 
 ### 7.2.1 Text-Image Alignment
 
-Traditional metrics like FID (\[11\]) and CLIP-Score (\[9\]) prove inadequate in precisely measuring the image-text alignment capabilities of current text-to-image models. Consequently, automated evaluation methodologies harnessing Vision Language Models (VLMs) have attracted substantial interest. In the present study, we adopt two approaches: EvalMuse (\[8\]) and VQAScore (\[17\]).
+Traditional metrics like FID ([11]) and CLIP-Score ([9]) prove inadequate in precisely measuring the image-text alignment capabilities of current text-to-image models. Consequently, automated evaluation methodologies harnessing Vision Language Models (VLMs) have attracted substantial interest. In the present study, we adopt two approaches: EvalMuse ([8]) and VQAScore ([17]).
 
--  <u>*EvalMuse*</u>: EvalMuse collects and annotates an extensive dataset of image-text pairs, facilitating a detailed analysis of image-text alignment within generated images. By employing the FGA-BLIP2 model, which exhibits a remarkable degree of consistency with human evaluations across multiple benchmarks, we conduct a comparison of diverse models on the EvalMuse test dataset and present fine-grained results among skill dimensions.
+-  *EvalMuse*: EvalMuse collects and annotates an extensive dataset of image-text pairs, facilitating a detailed analysis of image-text alignment within generated images. By employing the FGA-BLIP2 model, which exhibits a remarkable degree of consistency with human evaluations across multiple benchmarks, we conduct a comparison of diverse models on the EvalMuse test dataset and present fine-grained results among skill dimensions.
 
--  <u>*VQAScore*</u>: VQAScore capitalizes on a visual-question-answering (VQA) model to derive alignment scores by computing the probability of whether the generated image corresponds to the prompt. Driven by state-of-the-art Vision-Language Models (VLMs), VQAScore attains an accuracy level comparable to that of human evaluations. In this study, we utilize the recommended Clip-Flant5-xxl model to automatically evaluate the image-text alignment capabilities on GEN-AI benchmark.
+-  *VQAScore*: VQAScore capitalizes on a visual-question-answering (VQA) model to derive alignment scores by computing the probability of whether the generated image corresponds to the prompt. Driven by state-of-the-art Vision-Language Models (VLMs), VQAScore attains an accuracy level comparable to that of human evaluations. In this study, we utilize the recommended Clip-Flant5-xxl model to automatically evaluate the image-text alignment capabilities on GEN-AI benchmark.
 
 |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -364,13 +364,13 @@ VQAScore gives similar results to those of human evaluations, that our Seedream 
 
 ### 7.2.2 Image Quality
 
-Image quality is highly subjective, thereby posing a significant challenge in formulating a universally applicable and accurate standard for evaluation. Conventionally, human preference metrics have been resorted to for assess the visual appeal of an image. In this study, we evaluate the performance of our model by the following models: HPSv2 (\[35\]) and MPS (\[43\]).
+Image quality is highly subjective, thereby posing a significant challenge in formulating a universally applicable and accurate standard for evaluation. Conventionally, human preference metrics have been resorted to for assess the visual appeal of an image. In this study, we evaluate the performance of our model by the following models: HPSv2 ([35]) and MPS ([43]).
 
--  <u>*HPSv2*</u>: derives from an expansive dataset of annotated generated image pairs, it proffers a steady and dependable measure of image quality.
+- *HPSv2*: derives from an expansive dataset of annotated generated image pairs, it proffers a steady and dependable measure of image quality.
 
--  <u>*MPS*</u>: Conversely, this metric evaluates image quality across multiple dimensions, and it has been demonstrated that it exhibits especially potent discriminatory capabilities in capturing aesthetic perception.
+- *MPS*: Conversely, this metric evaluates image quality across multiple dimensions, and it has been demonstrated that it exhibits especially potent discriminatory capabilities in capturing aesthetic perception.
 
--  <u>*Internal Evaluation Model*</u>: Additionally, we introduce two internally preferred evaluation models, namely Internal-Align and Internal-Aes, which are respectively utilized for the evaluation of text-image alignment and overall aesthetic aspects.
+- *Internal Evaluation Model*: Additionally, we introduce two internally preferred evaluation models, namely Internal-Align and Internal-Aes, which are respectively utilized for the evaluation of text-image alignment and overall aesthetic aspects.
 
 | Metirc |  GPT-4o | FLUX 1.1 | Ideogram 2.0 | MJ v6.1 | RecraftV3 | Seedream 2.0 |
 |:---|:---|:---|:---|:---|:---|:---|
@@ -393,13 +393,13 @@ One subjective metric, **availability rate**, and two objective metrics, text **
 
 - **Text hit rate** is defined as: $$R_h = \frac{N_c}{N} * 100\%$$ where $N_c$ represents the number of characters correctly rendered in the output.
 
-To deeply assess our model’s text rendering capabilities, we carefully compared it with outstanding text-to-image models having text rendering features. In English text rendering, the competitors included RecraftV3 (\[26\]), Ideogram 2.0, FLUX1.1 Pro, GPT-4o, and Midjourney v6.1. For Chinese aspects, the evaluation covered Kolors 1.5 (\[30\]) and MiracleVision 5.0 (\[20\]).
+To deeply assess our model’s text rendering capabilities, we carefully compared it with outstanding text-to-image models having text rendering features. In English text rendering, the competitors included RecraftV3 ([26]), Ideogram 2.0, FLUX1.1 Pro, GPT-4o, and Midjourney v6.1. For Chinese aspects, the evaluation covered Kolors 1.5 ([30]) and MiracleVision 5.0 ([20]).
 
 ![](images/d895a15d7005d473448b671e40f28fca49e400d0226420b5e29801f05cd0b4de.webp)
 
 Figure 19: Text Rendering Evaluation.
 
-The evaluation results, Figure 19，clearly show that our model achieves the best availability in both Chinese and English text rendering, with the highest or near-highest text accuracy and hit rates among the tested models. Especially in Chinese text rendering, our model gives a clear edge over all rivals. Compared to generating English characters, rendering Chinese characters is much more challenging due to their more complex structures and a much larger character set. Despite these difficulties, our model achieves an impressive 78% text accuracy rate and 82% hit rate in Chinese writing. Although MiracleVision 5.0 also achieves a 65% Chinese text accuracy rate, its text layout often keeps an obvious disconnect from the background of the image, seriously affecting availability. Moreover, our model stands out by being great at generating Chinese text with rich cultural meanings, like traditional couplets and ancient Chinese poetry, highlighting its ability to handle special and nuanced text forms. Examples can be found in Figure 26 and Figure 27.
+The evaluation results, Figure 19, clearly show that our model achieves the best availability in both Chinese and English text rendering, with the highest or near-highest text accuracy and hit rates among the tested models. Especially in Chinese text rendering, our model gives a clear edge over all rivals. Compared to generating English characters, rendering Chinese characters is much more challenging due to their more complex structures and a much larger character set. Despite these difficulties, our model achieves an impressive 78% text accuracy rate and 82% hit rate in Chinese writing. Although MiracleVision 5.0 also achieves a 65% Chinese text accuracy rate, its text layout often keeps an obvious disconnect from the background of the image, seriously affecting availability. Moreover, our model stands out by being great at generating Chinese text with rich cultural meanings, like traditional couplets and ancient Chinese poetry, highlighting its ability to handle special and nuanced text forms. Examples can be found in Figure 26 and Figure 27.
 
 ## 7.4 Chinese Characteristics
 
@@ -411,7 +411,7 @@ Figure 20: Chinese Characteristics Evaluation.
 
 Professional designers evaluate the generated images based on two criteria. A response rate indicates whether the target elements are correctly responsed to. A Chinese aesthetic score refers to whether the expression by the generated images satisfies the aesthetic tendencies in China. Both metrics are scored on a scale from 1 to 5, with 1 representing no response and 5 indicating a perfect meeting.
 
-Figure 20 shows that our model outperforms the others, particularly in response rate, with a clear advantage. We further analyze the proportion of correct responses (with a response score of 5) of each model in a fine-grained perspective of Chinese characteristics, and the results are shown as a normalized radar 21. Our model significantly outperforms competitors in all dimensions, especially in aspects such as food, festival, craftsmanship, and architecture. As shown in Figure 22, take Hot Dry noodles vs. Sliced noodles, and Mongolian vs. Tibetan robes. Other models struggle to show such differences. More high-aesthetic Chinese-style images generated by Seedream can be found in Figure 28.
+Figure 20 shows that our model outperforms the others, particularly in response rate, with a clear advantage. We further analyze the proportion of correct responses (with a response score of 5) of each model in a fine-grained perspective of Chinese characteristics, and the results are shown as a normalized radar 21. Our model significantly outperforms competitors in all dimensions, especially in aspects such as food, festival, craftsmanship, and architecture. As shown in Figure 22, take Hot Dry noodles vs. Sliced noodles, and Mongolian vs. Tibetan robes. Other models struggle to show such differences. More high-aesthetic Chinese-style images generated by Seedream can be found in Figure 28.
 
 ![](images/4635b1fe03dacc74f2915af25e3aa3ce101b2d2e2553550a1ec429cf02364c94.webp)
 
@@ -457,7 +457,7 @@ Figure 28: Chinese Characteristics by Seedream. Our model presents impressive re
 
 [1] Kevin Black, Michael Janner, Yilun Du, Ilya Kostrikov, and Sergey Levine. Training diffusion models with reinforcement learning. *arXiv preprint arXiv:2305.13301*, 2023.
 
-[2] Tim Brooks, Aleksander Holynski, and Alexei A Efros. Instructpix2pix: Learning to follow image editing instructions. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 18392–18402, 2023.
+[2] Tim Brooks, Aleksander Holynski, and Alexei A Efros. Instructpix2pix: Learning to follow image editing instructions. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 18392–18402, 2023.
 
 [3] Mingdeng Cao, Xintao Wang, Zhongang Qi, Ying Shan, Xiaohu Qie, and Yinqiang Zheng. Masactrl: Tuning-free mutual self-attention control for consistent image synthesis and editing. In *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)*, pages 22560–22570, October 2023.
 
@@ -465,45 +465,45 @@ Figure 28: Chinese Characteristics by Seedream. Our model presents impressive re
 
 [5] Zhongzhi Chen, Guang Liu, Bo-Wen Zhang, Fulong Ye, Qinghong Yang, and Ledell Wu. Altclip: Altering the language encoder in clip for extended language capabilities. *arXiv preprint arXiv:2211.06679*, 2022.
 
-[6] Arpad Emmerich Elo. The proposed uscf rating system, its development, theory, and applications. *Chess Life*, XXII (8): 242–247, 1967.
+[6] Arpad Emmerich Elo. The proposed uscf rating system, its development, theory, and applications. *Chess Life*, XXII (8): 242–247, 1967.
 
-[7] Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim Entezari, Jonas Müller, Harry Saini, Yam Levi, Dominik Lorenz, Axel Sauer, Frederic Boesel, et al. Scaling rectified flow transformers for high-resolution image synthesis. In *Forty-first International Conference on Machine Learning*, 2024.
+[7] Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim Entezari, Jonas Müller, Harry Saini, Yam Levi, Dominik Lorenz, Axel Sauer, Frederic Boesel, et al. Scaling rectified flow transformers for high-resolution image synthesis. In *Forty-first International Conference on Machine Learning*, 2024.
 
 [8] Shuhao Han, Haotian Fan, Jiachen Fu, Liang Li, Tao Li, Junhui Cui, Yunqiu Wang, Yang Tai, Jingwei Sun, Chunle Guo, and Chongyi Li. Evalmuse-40k: A reliable and fine-grained benchmark with comprehensive human annotations for text-to-image generation model evaluation, 2024. URL <https://arxiv.org/abs/2412.18150>.
 
-[9] Jack Hessel, Ari Holtzman, Maxwell Forbes, Ronan Le Bras, and Yejin Choi. Clipscore: A reference-free evaluation metric for image captioning, 2022. URL <https://arxiv.org/abs/2104.08718>.
+[9] Jack Hessel, Ari Holtzman, Maxwell Forbes, Ronan Le Bras, and Yejin Choi. Clipscore: A reference-free evaluation metric for image captioning, 2022. URL <https://arxiv.org/abs/2104.08718>.
 
 [10] Ideogram. Ideogram. <https://about.ideogram.ai/2.0>, 2024.
 
 [11] Sadeep Jayasumana, Srikumar Ramalingam, Andreas Veit, Daniel Glasner, Ayan Chakrabarti, and Sanjiv Kumar. Rethinking fid: Towards a better evaluation metric for image generation, 2024. URL <https://arxiv.org/abs/2401.09603>.
 
-[12] Minchul Kim, Anil K Jain, and Xiaoming Liu. Adaface: Quality adaptive margin for face recognition. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pages 18750–18759, 2022.
+[12] Minchul Kim, Anil K Jain, and Xiaoming Liu. Adaface: Quality adaptive margin for face recognition. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pages 18750–18759, 2022.
 
-[13] Black Forest Labs. Flux. <https://github.com/black-forest-labs/flux>, 2023.
+[13] Black Forest Labs. Flux. <https://github.com/black-forest-labs/flux>, 2023.
 
 [14] Ming Li, Taojiannan Yang, Huafeng Kuang, Jie Wu, Zhaoning Wang, Xuefeng Xiao, and Chen Chen. Controlnet++: Improving conditional controls with efficient consistency feedback. In *European Conference on Computer Vision*, pages 129–147. Springer, 2025.
 
-[15] Zhimin Li, Jianwei Zhang, Qin Lin, Jiangfeng Xiong, Yanxin Long, Xinchi Deng, Yingfang Zhang, Xingchao Liu, Minbin Huang, Zedong Xiao, et al. Hunyuan-dit: A powerful multi-resolution diffusion transformer with fine-grained chinese understanding. *arXiv preprint arXiv:2405.08748*, 2024.
+[15] Zhimin Li, Jianwei Zhang, Qin Lin, Jiangfeng Xiong, Yanxin Long, Xinchi Deng, Yingfang Zhang, Xingchao Liu, Minbin Huang, Zedong Xiao, et al. Hunyuan-dit: A powerful multi-resolution diffusion transformer with fine-grained chinese understanding. *arXiv preprint arXiv:2405.08748*, 2024.
 
 [16] Rensis Likert. A technique for the measurement of attitudes. *Archives of Psychology. 140: 1–55*, 1932.
 
 [17] Zhiqiu Lin, Deepak Pathak, Baiqi Li, Jiayao Li, Xide Xia, Graham Neubig, Pengchuan Zhang, and Deva Ramanan. Evaluating text-to-visual generation with image-to-text generation. *arXiv preprint arXiv:2404.01291*, 2024.
 
-[18] Zeyu Liu, Weicong Liang, Zhanhao Liang, Chong Luo, Ji Li, Gao Huang, and Yuhui Yuan. Glyph-byt5: A customized text encoder for accurate visual text rendering. In *European Conference on Computer Vision*, pages 361–377. Springer, 2024.
+[18] Zeyu Liu, Weicong Liang, Zhanhao Liang, Chong Luo, Ji Li, Gao Huang, and Yuhui Yuan. Glyph-byt5: A customized text encoder for accurate visual text rendering. In *European Conference on Computer Vision*, pages 361–377. Springer, 2024.
 
-[19] Zeyu Liu, Weicong Liang, Yiming Zhao, Bohan Chen, Lin Liang, Lijuan Wang, Ji Li, and Yuhui Yuan. Glyph-byt5-v2: A strong aesthetic baseline for accurate multilingual visual text rendering. *arXiv preprint arXiv:2406.10208*, 2024.
+[19] Zeyu Liu, Weicong Liang, Yiming Zhao, Bohan Chen, Lin Liang, Lijuan Wang, Ji Li, and Yuhui Yuan. Glyph-byt5-v2: A strong aesthetic baseline for accurate multilingual visual text rendering. *arXiv preprint arXiv:2406.10208*, 2024.
 
 [20] Meitu. Meitu. <https://www.whee.com/ai/text-to-image>, 2024.
 
 [21] Midjourney. Midjourney v6.1. <https://www.midjourney.com/>, 2024.
 
-[22] OpenAI, :, Aaron Hurst, and Adam Lerer et al. Gpt-4o system card, 2024. URL <https://arxiv.org/abs/2410.21276>.
+[22] OpenAI, :, Aaron Hurst, and Adam Lerer et al. Gpt-4o system card, 2024. URL <https://arxiv.org/abs/2410.21276>.
 
-[23] Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, et al. Dinov2: Learning robust visual features without supervision. *arXiv preprint arXiv:2304.07193*, 2023.
+[23] Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, et al. Dinov2: Learning robust visual features without supervision. *arXiv preprint arXiv:2304.07193*, 2023.
 
-[24] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learning transferable visual models from natural language supervision. In *International conference on machine learning*, pages 8748–8763. PMLR, 2021.
+[24] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learning transferable visual models from natural language supervision. In *International conference on machine learning*, pages 8748–8763. PMLR, 2021.
 
-[25] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J Liu. Exploring the limits of transfer learning with a unified text-to-text transformer. *Journal of machine learning research*, 21 (140): 1–67, 2020.
+[25] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J Liu. Exploring the limits of transfer learning with a unified text-to-text transformer. *Journal of machine learning research*, 21 (140): 1–67, 2020.
 
 [26] Recraft. Recraft v3. <https://www.recraft.ai/projects>, 2024.
 
@@ -511,7 +511,7 @@ Figure 28: Chinese Characteristics by Seedream. Our model presents impressive re
 
 [28] Yichun Shi, Peng Wang, and Weilin Huang. Seededit: Align image re-generation to image editing, 2024. URL <https://arxiv.org/abs/2411.06686>.
 
-[29] Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. Roformer: Enhanced transformer with rotary position embedding. *Neurocomputing*, 568: 127063, 2024.
+[29] Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. Roformer: Enhanced transformer with rotary position embedding. *Neurocomputing*, 568: 127063, 2024.
 
 [30] Kolors Team. Kolors: Effective training of diffusion model for photorealistic text-to-image synthesis. *arXiv preprint*, 2024.
 
@@ -529,92 +529,92 @@ Figure 28: Chinese Characteristics by Seedream. Our model presents impressive re
 
 [37] Linting Xue, Aditya Barua, Noah Constant, Rami Al-Rfou, Sharan Narang, Mihir Kale, Adam Roberts, and Colin Raffel. Byt5: Towards a token-free future with pre-trained byte-to-byte models. *Transactions of the Association for Computational Linguistics*, 10: 291–306, 2022.
 
-[38] Hu Ye, Jun Zhang, Sibo Liu, Xiao Han, and Wei Yang. Ip-adapter: Text compatible image prompt adapter for text-to-image diffusion models. *arXiv preprint arXiv:2308.06721*, 2023.
+[38] Hu Ye, Jun Zhang, Sibo Liu, Xiao Han, and Wei Yang. Ip-adapter: Text compatible image prompt adapter for text-to-image diffusion models. *arXiv preprint arXiv:2308.06721*, 2023.
 
-[39] Jiahui Yu, Yuanzhong Xu, Jing Yu Koh, Thang Luong, Gunjan Baid, Zirui Wang, Vijay Vasudevan, Alexander Ku, Yinfei Yang, Burcu Karagol Ayan, Ben Hutchinson, Wei Han, Zarana Parekh, Xin Li, Han Zhang, Jason Baldridge, and Yonghui Wu. Scaling autoregressive models for content-rich text-to-image generation, 2022. URL <https://arxiv.org/abs/2206.10789>.
+[39] Jiahui Yu, Yuanzhong Xu, Jing Yu Koh, Thang Luong, Gunjan Baid, Zirui Wang, Vijay Vasudevan, Alexander Ku, Yinfei Yang, Burcu Karagol Ayan, Ben Hutchinson, Wei Han, Zarana Parekh, Xin Li, Han Zhang, Jason Baldridge, and Yonghui Wu. Scaling autoregressive models for content-rich text-to-image generation, 2022. URL <https://arxiv.org/abs/2206.10789>.
 
-[40] Yu Zeng, Vishal M Patel, Haochen Wang, Xun Huang, Ting-Chun Wang, Ming-Yu Liu, and Yogesh Balaji. Jedi: Joint-image diffusion models for finetuning-free personalized text-to-image generation. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 6786–6795, 2024.
+[40] Yu Zeng, Vishal M Patel, Haochen Wang, Xun Huang, Ting-Chun Wang, Ming-Yu Liu, and Yogesh Balaji. Jedi: Joint-image diffusion models for finetuning-free personalized text-to-image generation. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 6786–6795, 2024.
 
 [41] Jiacheng Zhang, Jie Wu, Weifeng Chen, Yatai Ji, Xuefeng Xiao, Weilin Huang, and Kai Han. Onlinevpo: Align video diffusion model with online video-centric preference optimization. *arXiv preprint arXiv:2412.15159*, 2024.
 
-[42] Jiacheng Zhang, Jie Wu, Yuxi Ren, Xin Xia, Huafeng Kuang, Pan Xie, Jiashi Li, Xuefeng Xiao, Min Zheng, Lean Fu, et al. Unifl: Improve stable diffusion via unified feedback learning. *arXiv preprint arXiv:2404.05595*, 2024.
+[42] Jiacheng Zhang, Jie Wu, Yuxi Ren, Xin Xia, Huafeng Kuang, Pan Xie, Jiashi Li, Xuefeng Xiao, Min Zheng, Lean Fu, et al. Unifl: Improve stable diffusion via unified feedback learning. *arXiv preprint arXiv:2404.05595*, 2024.
 
-[43] Sixian Zhang, Bohan Wang, Junqiang Wu, Yan Li, Tingting Gao, Di Zhang, and Zhongyuan Wang. Learning multi-dimensional human preference for text-to-image generation. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 8018–8027, 2024.
+[43] Sixian Zhang, Bohan Wang, Junqiang Wu, Yan Li, Tingting Gao, Di Zhang, and Zhongyuan Wang. Learning multi-dimensional human preference for text-to-image generation. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 8018–8027, 2024.
 
-[44] Yanli Zhao, Andrew Gu, Rohan Varma, Liang Luo, Chien-Chin Huang, Min Xu, Less Wright, Hamid Shojanazeri, Myle Ott, Sam Shleifer, et al. Pytorch fsdp: experiences on scaling fully sharded data parallel. *arXiv preprint arXiv:2304.11277*, 2023.
+[44] Yanli Zhao, Andrew Gu, Rohan Varma, Liang Luo, Chien-Chin Huang, Min Xu, Less Wright, Hamid Shojanazeri, Myle Ott, Sam Shleifer, et al. Pytorch fsdp: experiences on scaling fully sharded data parallel. *arXiv preprint arXiv:2304.11277*, 2023.
 
 # 9 Contributions and Acknowledgments
 
 **All contributors of Seedream are listed in alphabetical order by their last names.**
 
-2 \
-\
-Gong, Lixue\
-Hou, Xiaoxia\
-Li, Fanshi\
-Li, Liang\
-Lian, Xiaochen\
-Liu, Fei\
-Liu, Liyang\
-Liu, Wei\
-Lu, Wei\
-Shi, Yichun\
-Sun, Shiqi\
-Tian, Yu\
-Tian, Zhi\
-Wang, Peng\
-Wang, Xun\
-Wang, Ye\
-Wu, Guofeng\
-Wu, Jie\
-Xia, Xin\
-Xiao, Xuefeng\
-Yang, Linjie\
-Zhai, Zhonghua\
-Zhang, Xinyu\
-Zhang, Qi\
-Zhang, Yuwei\
-Zhao, Shijia\
-\
-\
-\
-Huang, Weilin\
-Yang, Jianchao\
-\
-\
-\
-Chen, Haoshen\
-Chen, Kaixi\
-Dong, Xiaojing\
-Fang, Jing\
-Gao, Yu\
-Ge, Yongde\
-Guo, Chaoran\
-Guo, Meng\
-Guo, Qiushan\
-Guo, Shucheng\
-Jin, Lurui\
-Kuang, Huafeng\
-Li, Bo\
-Li, Huixia\
-Li, Jiashi\
-Li, Kejie\
-Li, Ying\
-Li, Yiying\
-Li, Yameng\
-Lin, Heng\
-Ling, Feng\
-Liu, Shu\
-Liu, ZuXi\
-Lu, Hanlin\
-Ou, Tongtong\
-Qin, Ke’er\
-Ren, Yuxi\
-Wang, Rui\
-Wang, Xuanda\
-Wang, Yinuo\
-Yao, Yao\
-Zhao, Fengxuan\
+**Core Contributors**
+
+- Gong, Lixue
+- Hou, Xiaoxia
+- Li, Fanshi
+- Li, Liang
+- Lian, Xiaochen
+- Liu, Fei
+- Liu, Liyang
+- Liu, Wei
+- Lu, Wei
+- Shi, Yichun
+- Sun, Shiqi
+- Tian, Yu
+- Tian, Zhi
+- Wang, Peng
+- Wang, Xun
+- Wang, Ye
+- Wu, Guofeng
+- Wu, Jie
+- Xia, Xin
+- Xiao, Xuefeng
+- Yang, Linjie
+- Zhai, Zhonghua
+- Zhang, Xinyu
+- Zhang, Qi
+- Zhang, Yuwei
+- Zhao, Shijia
+
+**Project Leader**
+
+- Huang, Weilin
+- Yang, Jianchao
+
+**Contributors**
+
+- Chen, Haoshen
+- Chen, Kaixi
+- Dong, Xiaojing
+- Fang, Jing
+- Gao, Yu
+- Ge, Yongde
+- Guo, Chaoran
+- Guo, Meng
+- Guo, Qiushan
+- Guo, Shucheng
+- Jin, Lurui
+- Kuang, Huafeng
+- Li, Bo
+- Li, Huixia
+- Li, Jiashi
+- Li, Kejie
+- Li, Ying
+- Li, Yiying
+- Li, Yameng
+- Lin, Heng
+- Ling, Feng
+- Liu, Shu
+- Liu, ZuXi
+- Lu, Hanlin
+- Ou, Tongtong
+- Qin, Ke’er
+- Ren, Yuxi
+- Wang, Rui
+- Wang, Xuanda
+- Wang, Yinuo
+- Yao, Yao
+- Zhao, Fengxuan
 
 [^1]: https://www.doubao.com/chat/create-image
 

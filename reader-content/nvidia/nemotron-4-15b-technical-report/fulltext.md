@@ -19,11 +19,11 @@ We introduce Nemotron-4 15B, a 15-billion-parameter large multilingual language 
 
 # 1 Introduction
 
-Recently published efforts \[21, 45, 46, 49, 23\] in language model pre-training have been inspired by Chinchilla scaling laws \[21\], which argue for scaling data along with model size given a fixed compute budget, compared to past work that only scaled the size of the model \[24, 7, 42, 33, 37\]. For example, \[21\] shows that given two roughly IsoFLOP GPT models with a similar data distribution, a 65-billion-parameter model on 1.4 trillion tokens and a 280-billion-parameter model on 300 billion tokens, the 65B model has better accuracy on downstream tasks.
+Recently published efforts [21, 45, 46, 49, 23] in language model pre-training have been inspired by Chinchilla scaling laws [21], which argue for scaling data along with model size given a fixed compute budget, compared to past work that only scaled the size of the model [24, 7, 42, 33, 37]. For example, [21] shows that given two roughly IsoFLOP GPT models with a similar data distribution, a 65-billion-parameter model on 1.4 trillion tokens and a 280-billion-parameter model on 300 billion tokens, the 65B model has better accuracy on downstream tasks.
 
 This trade-off of allocating compute towards training on more data as opposed to increasing model size is particularly appealing from an inference perspective, reducing latency and the amount of compute needed to serve models. As a consequence, a major focus of language modeling training efforts has shifted to collecting high-quality multi-trillion token datasets from public sources such as Common Crawl. We continue this trend by introducing Nemotron-4 15B which was trained on 8 trillion tokens of English, multilingual, and coding text and was developed to be the best general-purpose large language model (LLM) that can fit on a single NVIDIA A100 or H100 GPU.
 
-As demonstrated in Figure 1, Nemotron-4 15B exhibits high downstream accuracies across a wide range of English, code, and multilingual evaluation areas. In comparison to leading similarly-sized, open models we show that Nemotron-4 15B is significantly better than LLaMA-2 34B \[46\], which has over twice the number of parameters, and is better than Mistral 7B \[23\] on all English evaluation areas. Additionally, Nemotron-4 15B achieves competitive accuracies to QWEN 14B \[5\] and Gemma 7B \[17\]. In a comparison across a wide range of programming languages, we find that Nemotron-4 15B achieves better average accuracy, and in particular on low-resource programming languages, than Starcoder \[27\], a code-specific model, and Mistral 7B. As Nemotron-4 15B was trained on significant amount of multilingual data, it is currently the state-of-the-art general purpose model in its size class on all multilingual benchmarks. We find that Nemotron-4 is better than PALM 62B-Cont \[41\], and also outperforms multilingual-specific models such as XGLM \[28\] and mGPT \[39\].
+As demonstrated in Figure 1, Nemotron-4 15B exhibits high downstream accuracies across a wide range of English, code, and multilingual evaluation areas. In comparison to leading similarly-sized, open models we show that Nemotron-4 15B is significantly better than LLaMA-2 34B [46], which has over twice the number of parameters, and is better than Mistral 7B [23] on all English evaluation areas. Additionally, Nemotron-4 15B achieves competitive accuracies to QWEN 14B [5] and Gemma 7B [17]. In a comparison across a wide range of programming languages, we find that Nemotron-4 15B achieves better average accuracy, and in particular on low-resource programming languages, than Starcoder [27], a code-specific model, and Mistral 7B. As Nemotron-4 15B was trained on significant amount of multilingual data, it is currently the state-of-the-art general purpose model in its size class on all multilingual benchmarks. We find that Nemotron-4 is better than PALM 62B-Cont [41], and also outperforms multilingual-specific models such as XGLM [28] and mGPT [39].
 
 ![](images/11ec67df27a5b9748e1e5869cfcee02daf50a2bc91395c7107b80453f7bcda97.webp)
 
@@ -41,7 +41,7 @@ Table 1: Key hyper-parameters affecting size of Nemotron-4 15B.
 
 # 2 Architecture Details
 
-Nemotron-4 uses a standard decoder-only Transformer architecture \[47\], with causal attention masks. Exact hyper-parameters affecting size are shown in Table 1. Nemotron-4 has 3.2 billion embedding parameters and 12.5 billion non-embedding parameters. We use Rotary Position Embeddings (RoPE) \[43\], SentencePiece tokenizer \[26\], squared ReLU activations in the MLP layers, no bias terms, dropout rate of zero, and untied input-output embeddings. We use grouped query attention (GQA) \[2\] for faster inference and lower memory footprint.
+Nemotron-4 uses a standard decoder-only Transformer architecture [47], with causal attention masks. Exact hyper-parameters affecting size are shown in Table 1. Nemotron-4 has 3.2 billion embedding parameters and 12.5 billion non-embedding parameters. We use Rotary Position Embeddings (RoPE) [43], SentencePiece tokenizer [26], squared ReLU activations in the MLP layers, no bias terms, dropout rate of zero, and untied input-output embeddings. We use grouped query attention (GQA) [2] for faster inference and lower memory footprint.
 
 #### Data.
 
@@ -57,9 +57,9 @@ The English corpus consists of curated documents from a variety of sources and d
 
 Figure 3: Data distribution of the 43 programming languages used for pre-training. The number within each bar indicates the percent of the overall code distribution that an individual language comprises.
 
-In constructing the pre-training corpus, we remove any possible duplicates via document-level exact and near-deduplication \[22\]. We additionally applied document-level quality filtering across our corpus using a language-model based filtering approach similar to \[48\] in addition to a series of heuristic filters as described in \[33\] and \[34\].
+In constructing the pre-training corpus, we remove any possible duplicates via document-level exact and near-deduplication [22]. We additionally applied document-level quality filtering across our corpus using a language-model based filtering approach similar to [48] in addition to a series of heuristic filters as described in [33] and [34].
 
-We train a BPE tokenizer in SentencePiece \[26\] on data that is randomly sampled from the final 8T token dataset. To have better coverage of low-resource languages in the tokenizer, we upsample non-English data relative to the final training dataset distribution. Our tokenizer preserves whitespaces (including leading and trailing ones), splits numbers into their individual digits \[12\], and relies on byte-level backoff to handle unknown character sequences. The final vocabulary size is 256,000 tokens.
+We train a BPE tokenizer in SentencePiece [26] on data that is randomly sampled from the final 8T token dataset. To have better coverage of low-resource languages in the tokenizer, we upsample non-English data relative to the final training dataset distribution. Our tokenizer preserves whitespaces (including leading and trailing ones), splits numbers into their individual digits [12], and relies on byte-level backoff to handle unknown character sequences. The final vocabulary size is 256,000 tokens.
 
 ![](images/e8026093a6b93532b2d09d0fc4e47bc6d8b04f8e1b2386348250580b07a10fc6.webp)
 
@@ -67,9 +67,9 @@ Figure 4: Data distribution of the 53 natural languages, aside from English,we u
 
 #### Pre-training.
 
-Nemotron-4 was trained using 384 DGX H100 nodes; each node contains 8 H100 80GB SXM5 GPUs based on the NVIDIA Hopper architecture \[29\]. Each H100 GPU has a peak throughput of 989 teraFLOP/s when doing 16-bit floating point (`bfloat16`) arithmetic without sparsity. Within each node, GPUs are connected by NVLink and NVSwitch \[1\]; the GPU-to-GPU bandwidth is 900 GB/s (450 GB/s in each direction). Each node has 8 NVIDIA Mellanox 400 Gbps HDR InfiniBand Host Channel Adapters (HCAs) for inter-node communication.
+Nemotron-4 was trained using 384 DGX H100 nodes; each node contains 8 H100 80GB SXM5 GPUs based on the NVIDIA Hopper architecture [29]. Each H100 GPU has a peak throughput of 989 teraFLOP/s when doing 16-bit floating point (`bfloat16`) arithmetic without sparsity. Within each node, GPUs are connected by NVLink and NVSwitch [1]; the GPU-to-GPU bandwidth is 900 GB/s (450 GB/s in each direction). Each node has 8 NVIDIA Mellanox 400 Gbps HDR InfiniBand Host Channel Adapters (HCAs) for inter-node communication.
 
-We used a combination of 8-way tensor parallelism \[40\] and data parallelism to train the model; we also use a distributed optimizer to shard the optimizer state over the data-parallel replicas. The degree of data parallelism was varied from 96 to 384 as the batch size was ramped up. Table 2 summarizes the 3 stages of batch size ramp, and includes the per-iteration time and model FLOP/s utilization (MFU) \[12, 25\]. MFU quantifies how efficiently the GPUs are utilized in model training. Training was completed in approximately 13 calendar days.
+We used a combination of 8-way tensor parallelism [40] and data parallelism to train the model; we also use a distributed optimizer to shard the optimizer state over the data-parallel replicas. The degree of data parallelism was varied from 96 to 384 as the batch size was ramped up. Table 2 summarizes the 3 stages of batch size ramp, and includes the per-iteration time and model FLOP/s utilization (MFU) [12, 25]. MFU quantifies how efficiently the GPUs are utilized in model training. Training was completed in approximately 13 calendar days.
 
 | Data-parallel size | GPUs | Iteration time (secs) | MFU (%) | Batch size | Tokens (B) | Time (days) |
 |:--:|---:|:--:|:--:|:--:|:--:|:--:|
@@ -81,7 +81,7 @@ Table 2: Batch size rampup schedule, along with time and efficiency metrics for 
 
 #### Continued Training.
 
-Similar to recent work \[18\], we find that switching the data distribution and learning rate decay schedule at the end of model training greatly improves model quality. Concretely, after having trained over the entirety of our 8T pre-training dataset, we use the same loss objective and perform continued training on small number of tokens in comparison to the pre-training tokens.
+Similar to recent work [18], we find that switching the data distribution and learning rate decay schedule at the end of model training greatly improves model quality. Concretely, after having trained over the entirety of our 8T pre-training dataset, we use the same loss objective and perform continued training on small number of tokens in comparison to the pre-training tokens.
 
 In this additional phase of continued training, we utilize two distinct data distributions. The first distribution is where the majority of tokens during continued training are sampled from. It utilizes tokens that have already been introduced during pre-training but with a distribution that places larger sampling weight on higher quality sources. The second distribution introduces a small number of benchmark-style alignment examples to better allow the model to respond to such questions in downstream evaluations while also up-weighting data sources that come from areas of low model performance. In accompaniment with a learning rate schedule that prioritizes a steeper slope of decay than magnitude of learning rate, we find that such an ordering and style of data distributions allows for the model to gently transition from the pre-training dataset and better learn newly emphasized data areas.
 
@@ -89,21 +89,21 @@ In this additional phase of continued training, we utilize two distinct data dis
 
 We evaluate Nemotron-4 15B on a variety of downstream evaluation areas covering a diverse range of tasks and domains. In all evaluations, we adhere to the standardized task setup and share the exact settings used. The covered evaluation categories include:
 
-- **Commonsense Reasoning (0-shot):** SIQA \[36\], ARC easy and challenge \[14\], PIQA \[6\], Winogrande \[35\], and Hellaswag \[50\]
+- **Commonsense Reasoning (0-shot):** SIQA [36], ARC easy and challenge [14], PIQA [6], Winogrande [35], and Hellaswag [50]
 
-- **Popular Aggregated Benchmarks:** MMLU (5-shot) \[20\] and BBH (3-shot) \[44\]
+- **Popular Aggregated Benchmarks:** MMLU (5-shot) [20] and BBH (3-shot) [44]
 
-- **Math:** GSM8K (8-shot with maj@1) \[15\]
+- **Math:** GSM8K (8-shot with maj@1) [15]
 
-- **Code:** Pass@1 scores on HumanEval (0-shot) \[11\], MBPP (3-shot) \[4\], and MultiPL-E (0-shot) \[8\]
+- **Code:** Pass@1 scores on HumanEval (0-shot) [11], MBPP (3-shot) [4], and MultiPL-E (0-shot) [8]
 
-- **Multilingual:** classification via XCOPA (0 and 4-shot) \[31\], machine translation with FLORES-101 (8-shot) \[19\], and generation tasks such as MGSM (8-shot) \[38\] and TyDiQA (1-shot) \[13\]
+- **Multilingual:** classification via XCOPA (0 and 4-shot) [31], machine translation with FLORES-101 (8-shot) [19], and generation tasks such as MGSM (8-shot) [38] and TyDiQA (1-shot) [13]
 
-In our evaluations, we compare against a number of external decoder-only transformer language models and unless otherwise stated we use the numbers published in the reports of the corresponding models. For English and code tasks, we share detailed results for Nemotron-4 15B, LlaMA-2 13B and 34B \[46\], Mistral 7B \[23\], Baichuan-2 13B \[49\], QWEN 14B \[5\], and Gemma 7B \[17\]. For multilingual benchmarks, we report results against PaLM 62B and 62B-cont \[12\] as well as models specially trained for multilingual capabilities such as mGPT 13B \[39\] and XGLM 7.5B \[28\].
+In our evaluations, we compare against a number of external decoder-only transformer language models and unless otherwise stated we use the numbers published in the reports of the corresponding models. For English and code tasks, we share detailed results for Nemotron-4 15B, LlaMA-2 13B and 34B [46], Mistral 7B [23], Baichuan-2 13B [49], QWEN 14B [5], and Gemma 7B [17]. For multilingual benchmarks, we report results against PaLM 62B and 62B-cont [12] as well as models specially trained for multilingual capabilities such as mGPT 13B [39] and XGLM 7.5B [28].
 
 ## 3.1 Commonsense Reasoning
 
-We use the LM-Evaluation Harness \[16\] to evaluate Nemotron-4 15B across all aforementioned tasks. Table 3 showcases that Nemotron-4 15B achieves the strongest average performance on this diverse set of tasks.
+We use the LM-Evaluation Harness [16] to evaluate Nemotron-4 15B across all aforementioned tasks. Table 3 showcases that Nemotron-4 15B achieves the strongest average performance on this diverse set of tasks.
 
 |            | Size |     SIQA     | ARC-c | ARC-e | PIQA | Winogrande | Hellaswag |   AVG    |
 |:-----------|-----:|:------------:|:-----:|:-----:|:----:|:----------:|:---------:|:--------:|
@@ -115,11 +115,11 @@ We use the LM-Evaluation Harness \[16\] to evaluate Nemotron-4 15B across all a
 | Gemma      |   7B |     51.8     | 53.2  | 81.5  | 81.2 |    72.3    |   81.2    |   70.2   |
 | Nemotron-4 |  15B |     60.9     | 55.5  | 80.9  | 82.4 |    78.0    |   82.4    | **73.4** |
 
-Table 3: Results on standard reasoning benchmarks in the zero-shot setting. We report the average across all tasks where possible for a fair comparison. The values marked with $*$ are read from  Gemma Team \[17\]
+Table 3: Results on standard reasoning benchmarks in the zero-shot setting. We report the average across all tasks where possible for a fair comparison. The values marked with $*$ are read from  Gemma Team [17]
 
 ## 3.2 Popular Aggregated Benchmarks
 
-The MMLU \[20\] and Big Bench Hard (BBH) \[44\] benchmarks have been developed as a challenging assessment of language models’ capabilities on a wide range of tasks and domains. As seen from Table 5, Nemotron-4 15B achieves the best score on BBH across existing models at its scale by nearly 7%. Additionally, Nemotron-4 is significantly better than LLaMA-2 70B model on BBH benchmark where LLaMA-2 70B attains a score of 51.2 and Nemotron-4 is 58.7. Nemotron-4 15B additionally attains a highly competitive MMLU score and its per-category performance on MMLU can be found in Table 13.
+The MMLU [20] and Big Bench Hard (BBH) [44] benchmarks have been developed as a challenging assessment of language models’ capabilities on a wide range of tasks and domains. As seen from Table 5, Nemotron-4 15B achieves the best score on BBH across existing models at its scale by nearly 7%. Additionally, Nemotron-4 is significantly better than LLaMA-2 70B model on BBH benchmark where LLaMA-2 70B attains a score of 51.2 and Nemotron-4 is 58.7. Nemotron-4 15B additionally attains a highly competitive MMLU score and its per-category performance on MMLU can be found in Table 13.
 
 |            | Size |   BBH    |   MMLU   |
 |:-----------|-----:|:--------:|:--------:|
@@ -131,11 +131,11 @@ The MMLU \[20\] and Big Bench Hard (BBH) \[44\] benchmarks have been developed
 | Gemma      |   7B |   55.1   |   64.3   |
 | Nemotron-4 |  15B | **58.7** |   64.2   |
 
-Table 5: Nemotron-4 15B attains highly competitive performance on popular aggregate benchmarks. The BBH result for Mistral is read from the figure in \[23\].
+Table 5: Nemotron-4 15B attains highly competitive performance on popular aggregate benchmarks. The BBH result for Mistral is read from the figure in [23].
 
 ## 3.3 Math and Code
 
-Recently, large language models have been shown to be effective at both mathematical reasoning and a variety of coding tasks \[3, 12, 45\]. Table 7 highlights the performance of Nemotron-4 15B on such tasks. Specifically, on mathematical reasoning we find that Nemotron-4 15B achieves strong performance as it attains a similar score to Gemma 7B, but lags behind models such as Baichuan-2 and QWEN. On code tasks, we see that Nemotron-4 performs on par with QWEN 14B while remaining slightly behind Gemma 7B. Across both types of tasks, Nemotron-4 15B is able to outperform Mistral 7B and LlaMA-2 13B/34B.
+Recently, large language models have been shown to be effective at both mathematical reasoning and a variety of coding tasks [3, 12, 45]. Table 7 highlights the performance of Nemotron-4 15B on such tasks. Specifically, on mathematical reasoning we find that Nemotron-4 15B achieves strong performance as it attains a similar score to Gemma 7B, but lags behind models such as Baichuan-2 and QWEN. On code tasks, we see that Nemotron-4 performs on par with QWEN 14B while remaining slightly behind Gemma 7B. Across both types of tasks, Nemotron-4 15B is able to outperform Mistral 7B and LlaMA-2 13B/34B.
 
 |            | Size |   GSM8K    | HumanEval |     MBPP     |
 |:-----------|-----:|:----------:|:---------:|:------------:|
@@ -147,9 +147,9 @@ Recently, large language models have been shown to be effective at both mathemat
 | Gemma      |   7B |    46.4    | **32.3**  |   **44.4**   |
 | Nemotron-4 |  15B |    46.0    |   31.6    |     40.6     |
 
-Table 7: Comparative results on math and code benchmarks. As Mistral 7B reports MBPP performance on a different eval split and uses a different evaluation setting for GSM8K , we use the corresponding numbers reported in \[17\]
+Table 7: Comparative results on math and code benchmarks. As Mistral 7B reports MBPP performance on a different eval split and uses a different evaluation setting for GSM8K , we use the corresponding numbers reported in [17]
 
-Nearly all similarly-sized open models determine their code abilities solely based on performance on Python related tasks – disregarding an evaluation of their capabilities on other programming languages. In Table 8, we demonstrate results of Nemotron-4 15B on the Multiple-E \[9\] benchmark across 11 diverse programming languages and compare it against Mistral 7B and Starcoder \[27\], a 15B parameter model that has been specially trained for code. We find that Nemotron-4 15B attains strong coding performance across a wide assortment of programming languages and outperforms both Starcoder and Mistral 7B on average. We especially highlight the superior performance of Nemotron-4 15B on low-resource programming languages such as Scala, Julia, and R.
+Nearly all similarly-sized open models determine their code abilities solely based on performance on Python related tasks – disregarding an evaluation of their capabilities on other programming languages. In Table 8, we demonstrate results of Nemotron-4 15B on the Multiple-E [9] benchmark across 11 diverse programming languages and compare it against Mistral 7B and Starcoder [27], a 15B parameter model that has been specially trained for code. We find that Nemotron-4 15B attains strong coding performance across a wide assortment of programming languages and outperforms both Starcoder and Mistral 7B on average. We especially highlight the superior performance of Nemotron-4 15B on low-resource programming languages such as Scala, Julia, and R.
 
 |  | Size | JavaScript | Julia | Java | Lua | C++ | C-Sharp | PHP | Shell | TypeScript | R | Scala | AVG |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -161,11 +161,11 @@ Table 8: Nemotron-4 15B attains high competency in coding performance across a b
 
 ## 3.4 Multilingual
 
-We demonstrate the outstanding multilingual ability of Nemotron-4 15B using four widely-studied benchmarks in previous works that cover a diverse range of high to low resource natural languages. For classification we use accuracy as the metric; for generative tasks, we use exact match; and for machine translation, we evaluate using the `sacreBLEU` \[32\] implementation of `BLEU` \[30\], using `spm-flores-101` tokenization to obtain spBLEU scores.
+We demonstrate the outstanding multilingual ability of Nemotron-4 15B using four widely-studied benchmarks in previous works that cover a diverse range of high to low resource natural languages. For classification we use accuracy as the metric; for generative tasks, we use exact match; and for machine translation, we evaluate using the `sacreBLEU` [32] implementation of `BLEU` [30], using `spm-flores-101` tokenization to obtain spBLEU scores.
 
-**1. Classification:** Cross-lingual Choice of Plausible Alternatives (XCOPA) \[31\] tests causal commonsense reasoning in 11 languages
+**1. Classification:** Cross-lingual Choice of Plausible Alternatives (XCOPA) [31] tests causal commonsense reasoning in 11 languages
 
-We compare Nemotron-4 15B to existing multilingual language models: XGLM \[28\] , mGPT \[39\], and BLOOM \[37\]. XGLM and mGPT are models specially trained to have improved multilingual ability by up-sampling the presence of non-English languages in the training data. In contrast, BLOOM, like Nemotron-4, is a general purpose language model that was trained on a combination of English, multilingual, and code data. In Table 9, we clearly see that Nemotron-4 achieves the best performance amongst all models – realizing almost a 12% improvement in the four-shot setting.
+We compare Nemotron-4 15B to existing multilingual language models: XGLM [28] , mGPT [39], and BLOOM [37]. XGLM and mGPT are models specially trained to have improved multilingual ability by up-sampling the presence of non-English languages in the training data. In contrast, BLOOM, like Nemotron-4, is a general purpose language model that was trained on a combination of English, multilingual, and code data. In Table 9, we clearly see that Nemotron-4 achieves the best performance amongst all models – realizing almost a 12% improvement in the four-shot setting.
 
 | Mode | Model | Size | ET | HT | ID | IT | QU | SW | TA | TH | TR | VI | ZH | AVG |  |  |
 |:---|:--:|---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -177,9 +177,9 @@ We compare Nemotron-4 15B to existing multilingual language models: XGLM \[28\] 
 |  | mGPT | 13B | 48.6 | 48.6 | 62.6 | 60.8 | 50.6 | 56.6 | 55.4 | 54.8 | 57.4 | 61.8 | 58.4 | 56.0 |  |  |
 |  | Nemotron-4 | 15B | 72.9 | 52.8 | 79.6 | 79.2 | 50.2 | 52.2 | 72.8 | 66.6 | 77.2 | 78.6 | 76.0 | **68.9** |  |  |
 
-Table 9: Comparison of Nemotron-4 15B against existing large language models on XCOPA under the zero- and four-shot setting. Our reported results for XGLM are from the runs of the model in \[39\] given that we use the same prompt template used by mGPT. The values marked with $*$ are read from figures in \[37\].
+Table 9: Comparison of Nemotron-4 15B against existing large language models on XCOPA under the zero- and four-shot setting. Our reported results for XGLM are from the runs of the model in [39] given that we use the same prompt template used by mGPT. The values marked with $*$ are read from figures in [37].
 
-**2. Generation:** We consider two generative tasks: TyDiQA-GoldP \[13\] and Multilingual Grade School Math (MGSM) \[38\]. TyDiQA-GoldP is a question answering task while MGSM evaluates the arithmetic reasoning ability of language models in 10 languages.
+**2. Generation:** We consider two generative tasks: TyDiQA-GoldP [13] and Multilingual Grade School Math (MGSM) [38]. TyDiQA-GoldP is a question answering task while MGSM evaluates the arithmetic reasoning ability of language models in 10 languages.
 
 In comparing the performance of Nemotron-4 15B on TyDiQA-GoldP to a range of models, Table 10 shows that Nemotron-4 15B achieves the best performance. Impressively, Nemotron-4 15B is able to significantly improve upon the next best model, PaLM 62B-cont.
 
@@ -192,9 +192,9 @@ In comparing the performance of Nemotron-4 15B on TyDiQA-GoldP to a range of mod
 |    QWEN    |      14B |   \- |   \- |   \- |   \- |   \- |   \- |   \- |   \- |     39.8 |     |     |
 | Nemotron-4 |      15B | 39.1 | 55.8 | 52.2 | 54.5 | 55.1 | 37.8 | 54.5 | 55.0 | **50.5** |     |     |
 
-Table 10: Comparative results in the one-shot setting on TyDiQA-GoldP. Results for LLaMA-2 13B, Baichuan-2 13B and QWEN 14B are taken from \[10\].
+Table 10: Comparative results in the one-shot setting on TyDiQA-GoldP. Results for LLaMA-2 13B, Baichuan-2 13B and QWEN 14B are taken from [10].
 
-Further demonstrating the impressive multilingual ability of Nemotron-4 15B, Table 11 shows the performance on MGSM. We report using the English chain-of-thought setting introduced in \[38\] where all chain of thought explanations are presented to the model in English rather than in the language of the task. On this challenging task which assesses the intersection of mathematical and multilingual ability, Nemotron-4 15B achieves the best performance amongst compared models and improves upon the closest score by nearly 30%.
+Further demonstrating the impressive multilingual ability of Nemotron-4 15B, Table 11 shows the performance on MGSM. We report using the English chain-of-thought setting introduced in [38] where all chain of thought explanations are presented to the model in English rather than in the language of the task. On this challenging task which assesses the intersection of mathematical and multilingual ability, Nemotron-4 15B achieves the best performance amongst compared models and improves upon the closest score by nearly 30%.
 
 | Mode | Model | Size | DE | FR | ES | RU | ZH | JA | TH | TE | BN | SW | AVG |  |  |  |
 |:---|:--:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -205,7 +205,7 @@ Further demonstrating the impressive multilingual ability of Nemotron-4 15B, Tab
 
 Table 11: Eight-shot accuracy results on MGSM. Results for Mistral are from our runs of Mistral in the same setting as Nemotron-4.
 
-**3. Machine Translation:** We additionally evaluate the translation ability of our models through the FLORES-101 \[19\] benchmark. The ability to translate between languages is a good test of the model’s ability to relate and understand semantic relationships between languages.
+**3. Machine Translation:** We additionally evaluate the translation ability of our models through the FLORES-101 [19] benchmark. The ability to translate between languages is a good test of the model’s ability to relate and understand semantic relationships between languages.
 
 As seen in Table 12, Nemotron-4 15B heftily outperforms both LLaMA-2 13B and Baichuan-2 13B – improving upon their performance by 90.2% and 44.1% respectively. Nemotron-4 15B does not solely perform well on translating from Chinese into English but is able to attain impressive results on the direct translation of Chinese into other languages. This ability highlights the strong understanding that Nemotron-4 15B has across a broad spectrum of natural languages.
 
@@ -215,7 +215,7 @@ As seen in Table 12, Nemotron-4 15B heftily outperforms both LLaMA-2 13B and Ba
 | Baichuan-2 | 13B  |  30.6 |  22.1 |  17.3 |   2.4 |  14.2 |  11.6 |  14.5 |     16.1 |
 | Nemotron-4 | 15B  |  34.0 |  28.1 |  21.3 |  16.8 |  21.2 |  23.1 |  18.1 | **23.2** |
 
-Table 12: Eight-shot results on Flores sub-tasks translating out of Chinese. All results for external models were obtained from \[49\]
+Table 12: Eight-shot results on Flores sub-tasks translating out of Chinese. All results for external models were obtained from [49]
 
 # 4 Conclusion
 

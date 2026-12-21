@@ -10,32 +10,32 @@ arxiv_main_tex: main.tex
 ---
 # Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models
 
-Xin Cheng$^{1,2*}$, Rui Tian$^{2*}$, Wangding Zeng$^{2}$, Damai Dai$^{2}$, Qinyu Chen$^{2}$,\
-Bingxuan Wang$^{2}$, Zhenda Xie$^{2}$, Kezhao Huang$^{2}$, Xingkai Yu$^{2}$\
-Chengqi Deng$^{2}$, Shangyan Zhou$^{2}$, Chenggang Zhao$^{2}$, Zhewen Hao$^{2}$\
-Yukun Li$^{2}$, Han Zhang$^{2}$, Zhengyan Zhang$^{2}$, Yixuan Wei$^{2}$, M.Y Xu$^{2}$\
-Huishuai Zhang$^{1}$, Dongyan Zhao$^{1}$, Wenfeng Liang$^{2}$\
-$^1$Peking University $^2$DeepSeek-AI\
+Xin Cheng<sup>1,2*</sup>, Rui Tian<sup>2*</sup>, Wangding Zeng<sup>2</sup>, Damai Dai<sup>2</sup>, Qinyu Chen<sup>2</sup>,\
+Bingxuan Wang<sup>2</sup>, Zhenda Xie<sup>2</sup>, Kezhao Huang<sup>2</sup>, Xingkai Yu<sup>2</sup>\
+Chengqi Deng<sup>2</sup>, Shangyan Zhou<sup>2</sup>, Chenggang Zhao<sup>2</sup>, Zhewen Hao<sup>2</sup>\
+Yukun Li<sup>2</sup>, Han Zhang<sup>2</sup>, Zhengyan Zhang<sup>2</sup>, Yixuan Wei<sup>2</sup>, M.Y Xu<sup>2</sup>\
+Huishuai Zhang<sup>1</sup>, Dongyan Zhao<sup>1</sup>, Wenfeng Liang<sup>2</sup>\
+<sup>1</sup>Peking University <sup>2</sup>DeepSeek-AI\
 {zhanghuishuai, zhaody}@pku.edu.cn\
 {chengxin, tianr22, zengwangding, damai.dai}@deepseek.com
 
 # 1 Introduction
 
-Sparsity is a recurring design principle for intelligent systems, spanning from biological neural circuits \[95, 78\] to modern Large Language Models (LLMs). Currently, this principle is primarily realized through Mixture-of-Experts (MoE) \[109, 27\], which scales capacity via conditional computation. Owing to its ability to drastically increase model size without proportional increases in compute, MoE has become the de facto standard for frontier models \[49, 23, 66\].
+Sparsity is a recurring design principle for intelligent systems, spanning from biological neural circuits [95, 78] to modern Large Language Models (LLMs). Currently, this principle is primarily realized through Mixture-of-Experts (MoE) [109, 27], which scales capacity via conditional computation. Owing to its ability to drastically increase model size without proportional increases in compute, MoE has become the de facto standard for frontier models [49, 23, 66].
 
-Despite the success of this conditional computation paradigm, the intrinsic heterogeneity of linguistic signals suggests significant room for *structural optimization*. Specifically, language modeling entails two qualitatively different sub-tasks: compositional reasoning and knowledge retrieval. While the former demands deep, dynamic computation, a substantial portion of text—such as named entities and formulaic patterns—is local, static, and highly stereotyped \[35, 24\]. The effectiveness of classical $N$-gram models \[87, 93, 15\] in capturing such local dependencies implies that these regularities are naturally represented as computationally inexpensive lookups. Since standard Transformers \[121\] lack a native knowledge lookup primitive, current LLMs are forced to **simulate retrieval through computation**. For instance, resolving a common multi-token entity requires consuming multiple early layers of attention and feed-forward networks \[44, 2\] (see Table 3). This process essentially amounts to an expensive runtime reconstruction of a static lookup table, wasting valuable sequential depth on trivial operations that could otherwise be allocated to higher-level reasoning.
+Despite the success of this conditional computation paradigm, the intrinsic heterogeneity of linguistic signals suggests significant room for *structural optimization*. Specifically, language modeling entails two qualitatively different sub-tasks: compositional reasoning and knowledge retrieval. While the former demands deep, dynamic computation, a substantial portion of text—such as named entities and formulaic patterns—is local, static, and highly stereotyped [35, 24]. The effectiveness of classical $N$-gram models [87, 93, 15] in capturing such local dependencies implies that these regularities are naturally represented as computationally inexpensive lookups. Since standard Transformers [121] lack a native knowledge lookup primitive, current LLMs are forced to **simulate retrieval through computation**. For instance, resolving a common multi-token entity requires consuming multiple early layers of attention and feed-forward networks [44, 2] (see Table 3). This process essentially amounts to an expensive runtime reconstruction of a static lookup table, wasting valuable sequential depth on trivial operations that could otherwise be allocated to higher-level reasoning.
 
-To align model architecture with this linguistic duality, we advocate for a complementary axis of sparsity: conditional memory. Whereas conditional computation sparsely activates parameters to process dynamic logic \[109, 9\], conditional memory relies on sparse lookup operations to retrieve static embeddings for fixed knowledge. As a preliminary exploration of this paradigm, we revisit $N$-gram embeddings \[13\] as a canonical instantiation: local context serves as a key to index a massive embedding table via constant-time $\mathcal{O}(1)$ lookups \[118, 59, 96, 129\]. Our investigation reveals that, perhaps surprisingly, this static retrieval mechanism can serve as an ideal complement to modern MoE architecture—but only if it is properly designed. In this paper, we propose **Engram**, a conditional memory module grounded in the classic $N$-gram structure but equipped with modern adaptations such as tokenizer compression, multi-head hashing, contextualized gating, and multi-branch integration (detailed in Section 2).
+To align model architecture with this linguistic duality, we advocate for a complementary axis of sparsity: conditional memory. Whereas conditional computation sparsely activates parameters to process dynamic logic [109, 9], conditional memory relies on sparse lookup operations to retrieve static embeddings for fixed knowledge. As a preliminary exploration of this paradigm, we revisit $N$-gram embeddings [13] as a canonical instantiation: local context serves as a key to index a massive embedding table via constant-time $\mathcal{O}(1)$ lookups [118, 59, 96, 129]. Our investigation reveals that, perhaps surprisingly, this static retrieval mechanism can serve as an ideal complement to modern MoE architecture—but only if it is properly designed. In this paper, we propose **Engram**, a conditional memory module grounded in the classic $N$-gram structure but equipped with modern adaptations such as tokenizer compression, multi-head hashing, contextualized gating, and multi-branch integration (detailed in Section 2).
 
 To quantify the synergy between these two primitives, we formulate the *Sparsity Allocation* problem: given a fixed total parameter budget, how should capacity be distributed between MoE experts and Engram memory? Our experiments uncover a distinct U-shaped scaling law, revealing that even simple lookup mechanisms, when treated as a first-class modeling primitive, act as essential complements to neural computation. Guided by this allocation law, we scale Engram to a 27B-parameter model. Compared to a strictly iso-parameter and iso-FLOPs MoE-27B baseline, Engram-27B achieves superior efficiency across diverse domains. Crucially, the gains are not limited to knowledge-intensive tasks (e.g., MMLU: $+3.4$; CMMLU: $+4.0$; MMLU-Pro: $+1.8$), where memory capacity is intuitively beneficial; we observe even more significant improvements in general reasoning (e.g., BBH: $+5.0$; ARC-Challenge: $+3.7$; DROP: $+3.3$) and code/math domains (e.g., HumanEval: $+3.0$; MATH: $+2.4$; GSM8K: $+2.2$).
 
-Mechanistic analysis via LogitLens \[94\] and CKA \[54\] reveals the source of these gains: Engram relieves the backbone from reconstructing static knowledge in early layers, thereby increasing effective depth available for complex reasoning. Furthermore, by delegating local dependencies to lookups, Engram frees up attention capacity to focus on global context, enabling exceptional performance in long-context scenarios—substantially outperforming baselines on LongPPL \[36\] and RULER \[56\] (e.g., Multi-Query NIAH: $97.0$ vs. $84.2$; Variable Tracking: $89.0$ vs. $77.0$).
+Mechanistic analysis via LogitLens [94] and CKA [54] reveals the source of these gains: Engram relieves the backbone from reconstructing static knowledge in early layers, thereby increasing effective depth available for complex reasoning. Furthermore, by delegating local dependencies to lookups, Engram frees up attention capacity to focus on global context, enabling exceptional performance in long-context scenarios—substantially outperforming baselines on LongPPL [36] and RULER [56] (e.g., Multi-Query NIAH: $97.0$ vs. $84.2$; Variable Tracking: $89.0$ vs. $77.0$).
 
 Finally, we establish infrastructure-aware efficiency as a first-class principle. Unlike MoE’s dynamic routing, Engram employs deterministic IDs to enable runtime prefetching, overlapping communication with computation. Empirical results show that offloading a 100B-parameter table to host memory incurs negligible overhead ($<3\%$). This demonstrates that Engram effectively bypasses GPU memory constraints, facilitating aggressive parameter expansion.
 
 ![](images/c3670417e213e0c29bfd10f14473cb44ca192640a183e046663245c1a5c7b9eb.webp)
 
-Figure 1: **The Engram Architecture.** The module augments the backbone by retrieving static <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>-gram memory and fusing it with dynamic hidden states via context-aware gating. This module is applied only to specific layers to decouple memory from compute, leaving the standard input embedding and un-embedding module intact.
+Figure 1: **The Engram Architecture.** The module augments the backbone by retrieving static $N$-gram memory and fusing it with dynamic hidden states via context-aware gating. This module is applied only to specific layers to decouple memory from compute, leaving the standard input embedding and un-embedding module intact.
 
 # 2 Architecture
 
@@ -49,28 +49,45 @@ The first phase maps local contexts to static memory entries, involving tokenize
 
 #### Tokenizer Compression
 
-While $N$-gram models typically operate directly on tokenizer outputs, standard subword tokenizers prioritize *lossless reconstruction*, often assigning disjoint IDs to semantically equivalent terms (e.g., `Apple` vs. `apple`) \[71, 81\]. To maximize semantic density, we implement a vocabulary projection layer. Specifically, we pre-compute a surjective function $\mathcal{P}: V \to V'$ that collapses raw token IDs into canonical identifiers based on normalized textual equivalence (using NFKC \[4\], lowercasing, etc.). In practice, this process achieves a 23% reduction in the effective vocabulary size for a 128k tokenizer (see  Section C). Formally, for a token at position $t$, we map its raw ID $x_t$ to a canonical ID $x'_t = \mathcal{P}(x_t)$ to form the suffix $N$-gram $g_{t,n} = (x'_{t-n+1}, \dots, x'_t)$.
+While $N$-gram models typically operate directly on tokenizer outputs, standard subword tokenizers prioritize *lossless reconstruction*, often assigning disjoint IDs to semantically equivalent terms (e.g., `Apple` vs. `apple`) [71, 81]. To maximize semantic density, we implement a vocabulary projection layer. Specifically, we pre-compute a surjective function $\mathcal{P}: V \to V'$ that collapses raw token IDs into canonical identifiers based on normalized textual equivalence (using NFKC [4], lowercasing, etc.). In practice, this process achieves a 23% reduction in the effective vocabulary size for a 128k tokenizer (see Section C). Formally, for a token at position $t$, we map its raw ID $x_t$ to a canonical ID $x'_t = \mathcal{P}(x_t)$ to form the suffix $N$-gram $g_{t,n} = (x'_{t-n+1}, \dots, x'_t)$.
 
 #### Multi-Head Hashing.
 
-Directly parameterizing the combinatorial space of all possible $N$-grams is intractable. Following \[118\], we adopt a hashing-based approach. To mitigate collisions, we employ $K$ distinct hash heads for each $N$-gram order $n$. Each head $k$ maps the compressed context to an index within an embedding table $\mathbf{E}_{n,k}$ (of prime size $M_{n,k}$) via a deterministic function $\varphi_{n,k}$: $$\begin{equation}
-    z_{t,n,k} \triangleq \varphi_{n,k}(g_{t,n}), \quad
-    \mathbf{e}_{t,n,k} = \mathbf{E}_{n,k}[z_{t,n,k}].
-\end{equation}$$ In practice, $\varphi_{n,k}$ is implemented as a lightweight multiplicative-XOR hash. We construct the final memory vector $\mathbf{e}_t \in \mathbb{R}^{d_{\text{mem}}}$ by concatenating all retrieved embeddings: $$\begin{equation}
-    \mathbf{e}_t \triangleq \mathop{\Vert}_{n=2}^{N} \mathop{\Vert}_{k=1}^{K} \mathbf{e}_{t,n,k}.
-\end{equation}$$
+Directly parameterizing the combinatorial space of all possible $N$-grams is intractable. Following [118], we adopt a hashing-based approach. To mitigate collisions, we employ $K$ distinct hash heads for each $N$-gram order $n$. Each head $k$ maps the compressed context to an index within an embedding table $\mathbf{E}_{n,k}$ (of prime size $M_{n,k}$) via a deterministic function $\varphi_{n,k}$:
+
+$$
+z_{t,n,k} \triangleq \varphi_{n,k}(g_{t,n}), \quad \mathbf{e}_{t,n,k} = \mathbf{E}_{n,k}[z_{t,n,k}].
+$$
+
+In practice, $\varphi_{n,k}$ is implemented as a lightweight multiplicative-XOR hash. We construct the final memory vector $\mathbf{e}_t \in \mathbb{R}^{d_{\text{mem}}}$ by concatenating all retrieved embeddings:
+
+$$
+\mathbf{e}_t \triangleq \mathop{\Vert}_{n=2}^{N} \mathop{\Vert}_{k=1}^{K} \mathbf{e}_{t,n,k}.
+$$
 
 ## 2.3 Context-aware Gating
 
-The retrieved embeddings $\mathbf{e}_t$ serve as context-independent priors. Being static, however, they inherently lack contextual adaptability and may suffer from noise due to hash collisions or polysemy \[51\]. To enhance expressivity and resolve this ambiguity, we employ a context-aware gating mechanism inspired by Attention \[121, 6\]. Specifically, we utilize the current hidden state $\mathbf{h}_t$—which has aggregated global context via preceding attention layers—as a dynamic Query, while the retrieved memory $\mathbf{e}_t$ serves as the source for both Key and Value projections: $$\begin{equation}
-    \mathbf{k}_t = \mathbf{W}_K \mathbf{e}_t, \quad \mathbf{v}_t = \mathbf{W}_V \mathbf{e}_t
-\end{equation}$$ where $\mathbf{W}_K, \mathbf{W}_V$ are learnable projection matrices. To ensure gradient stability \[101\], we apply RMSNorm \[131\] to the Query and Key before computing the scalar gate $\alpha_t \in (0, 1)$: $$\begin{equation}
-    \alpha_t = \sigma\left( \frac{\text{RMSNorm}(\mathbf{h}_t)^\top  \text{RMSNorm}(\mathbf{k}_t)}{\sqrt{d}} \right).
-\end{equation}$$ The gated output is defined as $\tilde{\mathbf{v}}_t = \alpha_t \cdot \mathbf{v}_t$. This design enforces semantic alignment: if the retrieved memory $\mathbf{e}_t$ contradicts the current context $\mathbf{h}_t$, the gate $\alpha_t$ tends toward zero, effectively suppressing the noise.
+The retrieved embeddings $\mathbf{e}_t$ serve as context-independent priors. Being static, however, they inherently lack contextual adaptability and may suffer from noise due to hash collisions or polysemy [51]. To enhance expressivity and resolve this ambiguity, we employ a context-aware gating mechanism inspired by Attention [121, 6]. Specifically, we utilize the current hidden state $\mathbf{h}_t$-which has aggregated global context via preceding attention layers-as a dynamic Query, while the retrieved memory $\mathbf{e}_t$ serves as the source for both Key and Value projections:
 
-Finally, to expand the receptive field and enhance the model’s non-linearity, we introduce a short, depthwise causal convolution \[47, 97\]. Let $\tilde{\mathbf{V}} \in \mathbb{R}^{T \times d}$ denote the sequence of gated values. Using a kernel size $w$ (set to 4), dilation $\delta$ (set to the max $N$-gram order) and SiLU activation \[34\], the final output $\mathbf{Y}$ is computed as: $$\begin{equation}
-    \mathbf{Y} = \text{SiLU}\left( \text{Conv1D}( \text{RMSNorm}(\tilde{\mathbf{V}}) ) \right) + \tilde{\mathbf{V}},
-\end{equation}$$ The Engram module is integrated into the backbone via a residual connection: $\mathbf{H}^{(\ell)} \leftarrow \mathbf{H}^{(\ell)} + \mathbf{Y}$, followed by the standard Attention and MoE. Crucially, Engram is not applied to every layer; its specific placement is optimized to balance modeling effectiveness against the system-level latency constraints detailed in Section 2.5.
+$$
+\mathbf{k}_t = \mathbf{W}_K \mathbf{e}_t, \quad \mathbf{v}_t = \mathbf{W}_V \mathbf{e}_t
+$$
+
+where $\mathbf{W}_K, \mathbf{W}_V$ are learnable projection matrices. To ensure gradient stability [101], we apply RMSNorm [131] to the Query and Key before computing the scalar gate $\alpha_t \in (0, 1)$:
+
+$$
+\alpha_t = \sigma\left( \frac{\text{RMSNorm}(\mathbf{h}_t)^\top \text{RMSNorm}(\mathbf{k}_t)}{\sqrt{d}} \right).
+$$
+
+The gated output is defined as $\tilde{\mathbf{v}}_t = \alpha_t \cdot \mathbf{v}_t$. This design enforces semantic alignment: if the retrieved memory $\mathbf{e}_t$ contradicts the current context $\mathbf{h}_t$, the gate $\alpha_t$ tends toward zero, effectively suppressing the noise.
+
+Finally, to expand the receptive field and enhance the model's non-linearity, we introduce a short, depthwise causal convolution [47, 97]. Let $\tilde{\mathbf{V}} \in \mathbb{R}^{T \times d}$ denote the sequence of gated values. Using a kernel size $w$ (set to 4), dilation $\delta$ (set to the max $N$-gram order) and SiLU activation [34], the final output $\mathbf{Y}$ is computed as:
+
+$$
+\mathbf{Y} = \text{SiLU}\left( \text{Conv1D}( \text{RMSNorm}(\tilde{\mathbf{V}}) ) \right) + \tilde{\mathbf{V}},
+$$
+
+The Engram module is integrated into the backbone via a residual connection: $\mathbf{H}^{(\ell)} \leftarrow \mathbf{H}^{(\ell)} + \mathbf{Y}$, followed by the standard Attention and MoE. Crucially, Engram is not applied to every layer; its specific placement is optimized to balance modeling effectiveness against the system-level latency constraints detailed in Section 2.5.
 
 ![](images/84983d1c2e8bfdce8a512c303bfa7ad84064d4b5e91c1f7d0dfda6d7713869cc.webp)
 
@@ -78,11 +95,15 @@ Figure 2: **System implementation of Engram.** (a) Training Phase: The massive e
 
 ## 2.4 Integration with Multi-branch Architecture
 
-In this work, rather than standard single-stream connections \[52\], we adopt the advanced multi-branch architecture as our default backbone, chosen for its superior modeling capabilities \[77, 135, 126, 116\]. A defining characteristic of this architecture is the expansion of the residual stream into $M$ parallel branches, where information flow is modulated by learnable connection weights.
+In this work, rather than standard single-stream connections [52], we adopt the advanced multi-branch architecture as our default backbone, chosen for its superior modeling capabilities [77, 135, 126, 116]. A defining characteristic of this architecture is the expansion of the residual stream into $M$ parallel branches, where information flow is modulated by learnable connection weights.
 
-Although the Engram module is inherently topology-agnostic, adapting it to this multi-branch framework necessitates structural optimization to balance efficiency and expressivity. Specifically, we implement a parameter-sharing strategy: a single sparse embedding table and a Value projection matrix $\mathbf{W}_V$ are shared across all $M$ branches, whereas $M$ distinct Key projection matrices $\{\mathbf{W}_K^{(m)}\}_{m=1}^M$ are employed to enable branch-specific gating behaviors. For the $m$-th branch with hidden state $\mathbf{h}_t^{(m)}$, the branch-specific gating signal is computed as: $$\begin{equation}
-    \alpha_t^{(m)} = \sigma\left( \frac{\text{RMSNorm}(\mathbf{h}_t^{(m)})^\top \text{RMSNorm}(\mathbf{W}_K^{(m)} \mathbf{e}_t)}{\sqrt{d}} \right).
-\end{equation}$$ The retrieved memory is then modulated by these independent gates applied to the shared value vector: $\mathbf{u}_t^{(m)} = \alpha_t^{(m)} \cdot (\mathbf{W}_V \mathbf{e}_t)$. This design allows the linear projections (one $\mathbf{W}_V$ and $M$ distinct $\mathbf{W}_K^{(m)}$) to be fused into a single dense FP8 matrix multiplication, maximizing the compute utilization of modern GPUs. Unless otherwise stated, all experiments utilize this integration with Manifold-Constrained Hyper-Connections ($M=4$) \[126\].
+Although the Engram module is inherently topology-agnostic, adapting it to this multi-branch framework necessitates structural optimization to balance efficiency and expressivity. Specifically, we implement a parameter-sharing strategy: a single sparse embedding table and a Value projection matrix $\mathbf{W}_V$ are shared across all $M$ branches, whereas $M$ distinct Key projection matrices $\{\mathbf{W}_K^{(m)}\}_{m=1}^M$ are employed to enable branch-specific gating behaviors. For the $m$-th branch with hidden state $\mathbf{h}_t^{(m)}$, the branch-specific gating signal is computed as:
+
+$$
+\alpha_t^{(m)} = \sigma\left( \frac{\text{RMSNorm}(\mathbf{h}_t^{(m)})^\top \text{RMSNorm}(\mathbf{W}_K^{(m)} \mathbf{e}_t)}{\sqrt{d}} \right).
+$$
+
+The retrieved memory is then modulated by these independent gates applied to the shared value vector: $\mathbf{u}_t^{(m)} = \alpha_t^{(m)} \cdot (\mathbf{W}_V \mathbf{e}_t)$. This design allows the linear projections (one $\mathbf{W}_V$ and $M$ distinct $\mathbf{W}_K^{(m)}$) to be fused into a single dense FP8 matrix multiplication, maximizing the compute utilization of modern GPUs. Unless otherwise stated, all experiments utilize this integration with Manifold-Constrained Hyper-Connections ($M=4$) [126].
 
 ## 2.5 System Efficiency: Decoupling Compute and Memory
 
@@ -92,11 +113,11 @@ During training, to accommodate large-scale embedding tables, we employ standard
 
 During inference, this deterministic nature enables a prefetch-and-overlap strategy. Since memory indices are known prior to the forward pass, the system can asynchronously retrieve embeddings from abundant host memory via PCIe. To effectively mask communication latency, the Engram module is placed at specific layers within the backbone, leveraging the computation of preceding layers as a buffer to prevent GPU stalls. This necessitates a hardware-algorithm co-design strategy: while placing Engram deeper extends the compute window available for hiding latency, our ablation in Section 6.2 shows that modeling performance favors early intervention to offload local pattern reconstruction. Therefore, the optimal placement must simultaneously satisfy both modeling and system latency constraints.
 
-Furthermore, natural language $N$-grams inherently follow a Zipfian distribution \[99, 1\], where a small fraction of patterns accounts for the vast majority of memory accesses. This statistical property motivates a Multi-Level Cache Hierarchy: frequently accessed embeddings can be cached in faster storage tiers (e.g., GPU HBM or Host DRAM), while the long tail of rare patterns resides in slower, high-capacity media (e.g., NVMe SSD). This stratification allows Engram to scale to massive memory capacities with minimal impact on effective latency.
+Furthermore, natural language $N$-grams inherently follow a Zipfian distribution [99, 1], where a small fraction of patterns accounts for the vast majority of memory accesses. This statistical property motivates a Multi-Level Cache Hierarchy: frequently accessed embeddings can be cached in faster storage tiers (e.g., GPU HBM or Host DRAM), while the long tail of rare patterns resides in slower, high-capacity media (e.g., NVMe SSD). This stratification allows Engram to scale to massive memory capacities with minimal impact on effective latency.
 
 ![](images/56b62274513b51f98e7e4d80e11a5f4811479cee5e10f88120caa827019454ae.webp)
 
-Figure 3: **Sparsity allocation and Engram scaling.** Left: Validation loss across allocation ratios <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>. Two compute budgets are shown (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mtext mathvariant="normal">e</mtext><mn>20</mn></mrow><annotation encoding="application/x-tex">2\text{e}20</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mtext mathvariant="normal">e</mtext><mn>20</mn></mrow><annotation encoding="application/x-tex">6\text{e}20</annotation></semantics></math> FLOPs). Both regimes exhibit a U-shape, with hybrid allocation surpassing Pure MoE. Right: Scaling behavior in the infinite-memory regime. Validation loss exhibits a log-linear trend with respect to the number of embeddings.
+Figure 3: **Sparsity allocation and Engram scaling.** Left: Validation loss across allocation ratios $\rho$. Two compute budgets are shown ($2\text{e}20$ and $6\text{e}20$ FLOPs). Both regimes exhibit a U-shape, with hybrid allocation surpassing Pure MoE. Right: Scaling behavior in the infinite-memory regime. Validation loss exhibits a log-linear trend with respect to the number of embeddings.
 
 # 3 Scaling Laws and Sparsity Allocation
 
@@ -122,12 +143,13 @@ We keep $P_{\mathrm{tot}}$ and $P_{\mathrm{act}}$ fixed within each FLOPs budget
 
 #### Allocation ratio.
 
-We define the allocation ratio $\rho\in[0,1]$ as the fraction of the inactive-parameter budget assigned to MoE expert capacity: $$\begin{equation}
-P_{\mathrm{MoE}}^{(\mathrm{sparse
-})} = \rho\, P_{\mathrm{sparse}}, 
-\qquad
-P_{\mathrm{Engram}} = (1-\rho)\, P_{\mathrm{sparse}}.
-\end{equation}$$ Intuitively:
+We define the allocation ratio $\rho\in[0,1]$ as the fraction of the inactive-parameter budget assigned to MoE expert capacity:
+
+$$
+P_{\mathrm{MoE}}^{(\mathrm{sparse})} = \rho\, P_{\mathrm{sparse}}, \qquad P_{\mathrm{Engram}} = (1-\rho)\, P_{\mathrm{sparse}}.
+$$
+
+Intuitively:
 
 - $\rho=1$ corresponds to a pure MoE model (all inactive parameters are routed experts).
 
@@ -157,7 +179,7 @@ In Section 3.1, we optimized the allocation under a fixed parameter budget. We n
 
 #### Experimental protocol.
 
-We utilize a fixed MoE backbone with $P_{\mathrm{tot}}\approx 3$B and $P_{\mathrm{act}}=568$M, trained for 100B tokens to ensure convergence. On top of this backbone, we attach an Engram table and sweep the number of slots $M$ from $2.58\times 10^5$ to $1.0\times 10^7$ (adding up to $\approx 13$ billion parameters). For baselines, we compare against OverEncoding \[59\], which integrates $N$-gram embeddings via averaging with the vocabulary embedding. We note that while other work such as SCONE \[129\] also investigates large-scale embeddings, it is primarily inference-focused and includes extra module (*f-gram model*) and additional training FLOPs, rendering it incompatible with the strict iso-compute constraints of this study.
+We utilize a fixed MoE backbone with $P_{\mathrm{tot}}\approx 3$B and $P_{\mathrm{act}}=568$M, trained for 100B tokens to ensure convergence. On top of this backbone, we attach an Engram table and sweep the number of slots $M$ from $2.58\times 10^5$ to $1.0\times 10^7$ (adding up to $\approx 13$ billion parameters). For baselines, we compare against OverEncoding [59], which integrates $N$-gram embeddings via averaging with the vocabulary embedding. We note that while other work such as SCONE [129] also investigates large-scale embeddings, it is primarily inference-focused and includes extra module (*f-gram model*) and additional training FLOPs, rendering it incompatible with the strict iso-compute constraints of this study.
 
 #### Results.
 
@@ -165,55 +187,19 @@ Figure 3 (right) demonstrates that scaling the number of memory slots yields a c
 
 # 4 Large Scale Pre-training
 
-@c l c \| c \| c c ! \>c@ & **Benchmark (Metric)** & **\# Shots** & **Dense-4B** & **MoE-27B** & **Engram-27B** & **Engram-40B**\
-& \# Total Params & & 4.1B & 26.7B & 26.7B & 39.5B\
-& \# Activated (w/o token embed) & & 3.8B & 3.8B & 3.8B & 3.8B\
-& \# Trained Tokens & & 262B & 262B & 262B & 262B\
-& \# Experts (shared + routed, top-$k$) & & - & $2+72$ (top-6) & $2+55$ (top-6) & $2+55$ (top-6)\
-& \# Engram Params & & - & - & 5.7B & 18.5B\
-& Pile (loss) & - & 2.091 & 1.960 & **1.950** & 1.942\
-& Validation Set (loss) & - & 1.768 & 1.634 & **1.622** & 1.610\
-& MMLU (Acc.) & 5-shot & 48.6 & 57.4 & **60.4** & 60.6\
-& MMLU-Redux (Acc.) & 5-shot & 50.7 & 60.6 & **64.0** & 64.5\
-& MMLU-Pro (Acc.) & 5-shot & 21.1 & 28.3 & **30.1** & 31.3\
-& CMMLU (Acc.) & 5-shot & 47.9 & 57.9 & **61.9** & 63.4\
-& C-Eval (Acc.) & 5-shot & 46.9 & 58.0 & **62.7** & 63.3\
-& AGIEval (Acc.) & 0-shot & 29.1 & 38.6 & **41.8** & 45.9\
-& ARC-Easy (Acc.) & 25-shot & 76.8 & 86.5 & **89.0** & 90.1\
-& ARC-Challenge (Acc.) & 25-shot & 59.3 & 70.1 & **73.8** & 76.4\
-& TriviaQA (EM) & 5-shot & 33.0 & 48.8 & **50.7** & 51.8\
-& TriviaQA-ZH (EM) & 5-shot & 62.8 & 74.8 & **76.3** & 77.9\
-& PopQA (EM) & 15-shot & 15.1 & 19.2 & **19.4** & 21.2\
-& CCPM (Acc.) & 0-shot & 72.2 & 79.6 & **87.1** & 87.7\
-& BBH (EM) & 3-shot & 42.8 & 50.9 & **55.9** & 57.5\
-& HellaSwag (Acc.) & 0-shot & 64.3 & 71.8 & **72.7** & 73.1\
-& PIQA (Acc.) & 0-shot & 63.8 & 71.9 & **73.5** & 76.5\
-& WinoGrande (Acc.) & 5-shot & 64.0 & 67.6 & **67.8** & 68.1\
-& DROP (F1) & 1-shot & 41.6 & 55.7 & **59.0** & 60.7\
-& RACE-Middle (Acc.) & 5-shot & 72.4 & 80.9 & **82.8** & 83.3\
-& RACE-High (Acc.) & 5-shot & 66.0 & 75.4 & **78.2** & 79.2\
-& C3 (Acc.) & 0-shot & 57.7 & 60.1 & **63.6** & 61.8\
-& HumanEval (Pass@1) & 0-shot & 26.8 & 37.8 & **40.8** & 38.4\
-& MBPP (Pass@1) & 3-shot & 35.4 & 46.6 & **48.2** & 46.2\
-& CruxEval-i (EM) & 0-shot &27.6&30.7 & **32.2** & 36.2\
-& CruxEval-o (EM) & 0-shot &28.7&34.1 & **35.0** & 35.3\
-& GSM8K (EM) & 8-shot & 35.5 & 58.4 & **60.6** & 62.6\
-& MGSM (EM) & 8-shot & 27.0 & 46.8 & **49.4** & 52.4\
-& MATH (EM) & 4-shot & 15.2 & 28.3 & **30.7** & 30.6\
-
 With the proposed Engram architecture and the empirically derived allocation law, we scale Engram to the multi-billion parameter to validate its efficacy in real-world language model pre-training. Specifically, we train four models: (1) **Dense-4B** (4.1B total parameters), (2) **MoE-27B** (26.7B total parameters), (3) **Engram-27B** (26.7B total parameters), and (4) **Engram-40B** (39.5B total parameters). All models are trained using an identical data curriculum (same token budget and order) and are strictly matched in the number of activated parameters.
 
 ## 4.1 Experimental Setup
 
 #### Training Data and Model Configurations
 
-All models are pre-trained on a corpus of 262 billion tokens and we utilize the tokenizer from DeepSeek-v3 \[86\] with a vocabulary size of 128k. For modeling, to ensure a controlled comparison, we adhere to a consistent default setting across all models unless explicitly stated otherwise. We utilize a 30-block Transformer with a hidden size of 2560. Each block integrates a Multi-head Latent Attention (MLA) \[29\] with 32 heads, connected to FFNs via mHC \[126\] with an expansion rate of 4. All models are optimized using Muon \[62, 88\]; detailed hyperparameters are listed in the Section A. We instantiate four distinct models:
+All models are pre-trained on a corpus of 262 billion tokens and we utilize the tokenizer from DeepSeek-v3 [86] with a vocabulary size of 128k. For modeling, to ensure a controlled comparison, we adhere to a consistent default setting across all models unless explicitly stated otherwise. We utilize a 30-block Transformer with a hidden size of 2560. Each block integrates a Multi-head Latent Attention (MLA) [29] with 32 heads, connected to FFNs via mHC [126] with an expansion rate of 4. All models are optimized using Muon [62, 88]; detailed hyperparameters are listed in the Section A. We instantiate four distinct models:
 
 - **Dense-4B** serves as the baseline model. It utilizes the backbone architecture described above, incorporating a standard dense FFN into every block.
 
-- **MoE-27B** replaces the standard dense FFN with a DeepSeekMoE module \[27\]. Configured with 72 routed experts and 2 shared experts (activating the top-$k=6$ routed experts per token), this model scales to 26.7B total parameters while maintaining the same activated parameters as Dense-4B.
+- **MoE-27B** replaces the standard dense FFN with a DeepSeekMoE module [27]. Configured with 72 routed experts and 2 shared experts (activating the top-$k=6$ routed experts per token), this model scales to 26.7B total parameters while maintaining the same activated parameters as Dense-4B.
 
-- **Engram-27B** is strictly derived from the **MoE-27B** architecture to ensure fair comparison. We reduce the number of routed experts from 72 to 55 and reallocate the freed parameters to a 5.7B-parameter embedding module ($\rho=74.3\%$), keeping the total model size constant at 26.7B. Regarding the Engram configuration, we instantiate the module at layers 2 and 15 and set the maximum $N$-gram size to 3, the number of heads to 8, and the dimension to 1280. For optimization, the embedding parameters are updated using Adam \[67\] with a learning rate scaled by $5\times$ and no weight decay, while the convolution parameters are initialized to zero to strictly preserve the identity mapping at the start of training.
+- **Engram-27B** is strictly derived from the **MoE-27B** architecture to ensure fair comparison. We reduce the number of routed experts from 72 to 55 and reallocate the freed parameters to a 5.7B-parameter embedding module ($\rho=74.3\%$), keeping the total model size constant at 26.7B. Regarding the Engram configuration, we instantiate the module at layers 2 and 15 and set the maximum $N$-gram size to 3, the number of heads to 8, and the dimension to 1280. For optimization, the embedding parameters are updated using Adam [67] with a learning rate scaled by $5\times$ and no weight decay, while the convolution parameters are initialized to zero to strictly preserve the identity mapping at the start of training.
 
 - **Engram-40B** retains the same backbone and computation budget as Engram-27B but scales the sparse embedding module to 18.5B parameters (totaling 39.5B parameters). This model is designed to investigate the scaling properties of Engram.
 
@@ -221,21 +207,58 @@ All models are pre-trained on a corpus of 262 billion tokens and we utilize the 
 
 We evaluate models on a diverse suite of benchmarks spanning language modeling, knowledge, reasoning, reading comprehension, and code/math. For each benchmark, we follow standard prompting protocols and evaluation metrics.
 
-- **Language Modeling:** We report loss on the test set of The Pile \[39\] and an validation set drawn from the same distribution as the training data.
+- **Language Modeling:** We report loss on the test set of The Pile [39] and an validation set drawn from the same distribution as the training data.
 
-- **Knowledge & Reasoning:** MMLU \[54\], MMLU-Redux \[41\], MMLU-Pro \[124\], CMMLU \[82\], C-Eval \[57\], AGIEval \[134\], ARC-Easy/Challenge \[20\], TriviaQA \[63\], TriviaQA-ZH (internal), PopQA \[90\], CCPM \[80\], BBH \[115\], HellaSwag \[130\], PIQA \[12\], and WinoGrande \[107\].
+- **Knowledge & Reasoning:** MMLU [54], MMLU-Redux [41], MMLU-Pro [124], CMMLU [82], C-Eval [57], AGIEval [134], ARC-Easy/Challenge [20], TriviaQA [63], TriviaQA-ZH (internal), PopQA [90], CCPM [80], BBH [115], HellaSwag [130], PIQA [12], and WinoGrande [107].
 
-- **Reading Comprehension:** DROP \[33\], RACE (Middle/High) \[74\], and C3 \[114\].
+- **Reading Comprehension:** DROP [33], RACE (Middle/High) [74], and C3 [114].
 
-- **Code & Math:** HumanEval \[17\], MBPP \[5\], CruxEval \[48\], GSM8K \[21\], MGSM \[111\], and MATH \[55\].
+- **Code & Math:** HumanEval [17], MBPP [5], CruxEval [48], GSM8K [21], MGSM [111], and MATH [55].
 
 ## 4.2 Experimental Results
 
-Table 1 summarizes the main results. First, consistent with prior literature \[109, 53, 14\], sparse architectures demonstrate superior scaling laws compared to dense models. Under the same training compute budget, all three sparse variants (MoE-27B, Engram-27B/40B) significantly outperform the iso-FLOPs Dense-4B baseline across all benchmarks.
+Table 1 summarizes the main results. First, consistent with prior literature [109, 53, 14], sparse architectures demonstrate superior scaling laws compared to dense models. Under the same training compute budget, all three sparse variants (MoE-27B, Engram-27B/40B) significantly outperform the iso-FLOPs Dense-4B baseline across all benchmarks.
 
 More importantly, Engram-27B consistently improves over the iso-parameter and iso-FLOPs MoE-27B baseline. Interestingly, these gains are not limited to knowledge-intensive tasks (e.g., MMLU: +3.0, MMLU-Pro: +1.8, CMMLU: +4.0), where memory capacity is intuitively beneficial. We observe even more significant improvements in general-reasoning domains (e.g., BBH: +5.0, ARC-Challenge: +3.7, DROP: +3.3), as well as code and mathematical reasoning (e.g., HumanEval: +3.0, MBPP: +1.6, GSM8K: +2.2, MATH: +2.4). To reduce the impact of benchmark noise and to visualize training dynamics, we provide full benchmark trajectories during pre-training in Section B. These results support our hypothesis that introducing a dedicated knowledge lookup primitive improves representation efficiency beyond what can be achieved by allocating the entire sparse budget to conditional computation.
 
 Finally, scaling to Engram-40B further reduces pre-training loss and improves performance across most benchmarks. Although it does not yet strictly dominate Engram-27B on every task, this is likely an artifact of under-training. We observe that the training loss gap between Engram-40B and the baselines continues to widen towards the end of training, suggesting that the expanded memory capacity has not yet fully saturated within the current token budget.
+
+| **Benchmark (Metric)** | **# Shots** | **Dense-4B** | **MoE-27B** | **Engram-27B** | **Engram-40B** |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| # Total Params |  | 4.1B | 26.7B | 26.7B | 39.5B |
+| # Activated (w/o token embed) |  | 3.8B | 3.8B | 3.8B | 3.8B |
+| # Trained Tokens |  | 262B | 262B | 262B | 262B |
+| # Experts (shared + routed, top-$k$) |  | - | $2+72$ (top-6) | $2+55$ (top-6) | $2+55$ (top-6) |
+| # Engram Params |  | - | - | 5.7B | 18.5B |
+| Pile (loss) | - | 2.091 | 1.960 | **1.950** | 1.942 |
+| Validation Set (loss) | - | 1.768 | 1.634 | **1.622** | 1.610 |
+| MMLU (Acc.) | 5-shot | 48.6 | 57.4 | **60.4** | 60.6 |
+| MMLU-Redux (Acc.) | 5-shot | 50.7 | 60.6 | **64.0** | 64.5 |
+| MMLU-Pro (Acc.) | 5-shot | 21.1 | 28.3 | **30.1** | 31.3 |
+| CMMLU (Acc.) | 5-shot | 47.9 | 57.9 | **61.9** | 63.4 |
+| C-Eval (Acc.) | 5-shot | 46.9 | 58.0 | **62.7** | 63.3 |
+| AGIEval (Acc.) | 0-shot | 29.1 | 38.6 | **41.8** | 45.9 |
+| ARC-Easy (Acc.) | 25-shot | 76.8 | 86.5 | **89.0** | 90.1 |
+| ARC-Challenge (Acc.) | 25-shot | 59.3 | 70.1 | **73.8** | 76.4 |
+| TriviaQA (EM) | 5-shot | 33.0 | 48.8 | **50.7** | 51.8 |
+| TriviaQA-ZH (EM) | 5-shot | 62.8 | 74.8 | **76.3** | 77.9 |
+| PopQA (EM) | 15-shot | 15.1 | 19.2 | **19.4** | 21.2 |
+| CCPM (Acc.) | 0-shot | 72.2 | 79.6 | **87.1** | 87.7 |
+| BBH (EM) | 3-shot | 42.8 | 50.9 | **55.9** | 57.5 |
+| HellaSwag (Acc.) | 0-shot | 64.3 | 71.8 | **72.7** | 73.1 |
+| PIQA (Acc.) | 0-shot | 63.8 | 71.9 | **73.5** | 76.5 |
+| WinoGrande (Acc.) | 5-shot | 64.0 | 67.6 | **67.8** | 68.1 |
+| DROP (F1) | 1-shot | 41.6 | 55.7 | **59.0** | 60.7 |
+| RACE-Middle (Acc.) | 5-shot | 72.4 | 80.9 | **82.8** | 83.3 |
+| RACE-High (Acc.) | 5-shot | 66.0 | 75.4 | **78.2** | 79.2 |
+| C3 (Acc.) | 0-shot | 57.7 | 60.1 | **63.6** | 61.8 |
+| HumanEval (Pass@1) | 0-shot | 26.8 | 37.8 | **40.8** | 38.4 |
+| MBPP (Pass@1) | 3-shot | 35.4 | 46.6 | **48.2** | 46.2 |
+| CruxEval-i (EM) | 0-shot | 27.6 | 30.7 | **32.2** | 36.2 |
+| CruxEval-o (EM) | 0-shot | 28.7 | 34.1 | **35.0** | 35.3 |
+| GSM8K (EM) | 8-shot | 35.5 | 58.4 | **60.6** | 62.6 |
+| MGSM (EM) | 8-shot | 27.0 | 46.8 | **49.4** | 52.4 |
+| MATH (EM) | 4-shot | 15.2 | 28.3 | **30.7** | 30.6 |
 
 | **Model** | **LongPPL (32k)** | **RULER (32k)** |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -246,17 +269,17 @@ Finally, scaling to Engram-40B further reduces pre-training loss and improves pe
 | Engram-27B *(46k, 1.63)* | <u>4.19</u> | <u>2.84</u> | <u>2.45</u> | <u>13.59</u> | 97.6 | <u>89.0</u> | <u>95.5</u> | **97.0** | <u>87.2</u> | 4.3 | <u>98.6</u> | 37.5 |
 | Engram-27B *(50k, 1.62)* | **4.14** | **2.82** | **2.44** | **13.41** | 99.3 | **89.3** | **96.5** | **97.0** | **89.0** | **5.9** | **99.3** | <u>40.5</u> |
 
-Table 2: **Long-context performance comparison.** Parenthetical values (e.g. *(50k, 1.62)*) denote the pre-training steps and the corresponding loss prior to the long-context extension. Two key findings: (1) With only 82% of the pre-training FLOPs (41k vs. 50k), Engram-27B matches the baseline’s LongPPL \[36\] performance while achieving significantly higher accuracy on RULER \[56\]; (2) Under both iso-pretraining-loss (46k) and iso-pretraining-FLOPs (50k) settings, Engram-27B substantially outperforms the baseline across all metrics. **Bold** indicates the best and <u>underline</u> the second.
+Table 2: **Long-context performance comparison.** Parenthetical values (e.g. *(50k, 1.62)*) denote the pre-training steps and the corresponding loss prior to the long-context extension. Two key findings: (1) With only 82% of the pre-training FLOPs (41k vs. 50k), Engram-27B matches the baseline’s LongPPL [36] performance while achieving significantly higher accuracy on RULER [56]; (2) Under both iso-pretraining-loss (46k) and iso-pretraining-FLOPs (50k) settings, Engram-27B substantially outperforms the baseline across all metrics. **Bold** indicates the best and <u>underline</u> the second.
 
 # 5 Long Context Training
 
-By offloading local dependency modeling to static lookups, the Engram architecture preserves valuable attention capacity for managing global context. In this section, we empirically verify this structural advantage by conducting long-context extension training \[40, 98\]. Through a rigorous evaluation protocol that isolates architectural contributions from base model capabilities, we demonstrate that Engram yields significant gains in long-range retrieval and reasoning tasks.
+By offloading local dependency modeling to static lookups, the Engram architecture preserves valuable attention capacity for managing global context. In this section, we empirically verify this structural advantage by conducting long-context extension training [40, 98]. Through a rigorous evaluation protocol that isolates architectural contributions from base model capabilities, we demonstrate that Engram yields significant gains in long-range retrieval and reasoning tasks.
 
 ## 5.1 Experimental Setup
 
 #### Training Details.
 
-To enable long-context capabilities, we adopt the context expansion strategy introduced in DeepSeek-V3 \[86\]. Following the pre-training stage, we apply YaRN \[98\] for context window extension in a 32768-token context training stage for 5,000 steps (30B tokens of high-quality, long-context data). The hyper-parameters are scale $s=10, \alpha=1,\beta=32$ and the scaling factor $f=0.707$.
+To enable long-context capabilities, we adopt the context expansion strategy introduced in DeepSeek-V3 [86]. Following the pre-training stage, we apply YaRN [98] for context window extension in a 32768-token context training stage for 5,000 steps (30B tokens of high-quality, long-context data). The hyper-parameters are scale $s=10, \alpha=1,\beta=32$ and the scaling factor $f=0.707$.
 
 #### Model Configurations.
 
@@ -264,13 +287,13 @@ We compare context extensions across four distinct model configurations. We util
 
 #### Evaluation Benchmarks.
 
-We assess long-context performance using LongPPL \[36\] and RULER \[56\]. For LongPPL, we construct evaluation sets spanning four categories: long books, research papers, code repositories, and long chain-of-thought (CoT) trajectories. For RULER, we evaluate on 14 subsets aggregated into 8 categories: Single (S), Multi-keys (MK), Multi-values (MV) and Multi-queries (MQ) Needle-in-a-Haystack; Multi-hop Variable Tracking (VT), Common Words Extraction (CWE), Frequent Words Extraction (FWE), and Question Answering (QA).
+We assess long-context performance using LongPPL [36] and RULER [56]. For LongPPL, we construct evaluation sets spanning four categories: long books, research papers, code repositories, and long chain-of-thought (CoT) trajectories. For RULER, we evaluate on 14 subsets aggregated into 8 categories: Single (S), Multi-keys (MK), Multi-values (MV) and Multi-queries (MQ) Needle-in-a-Haystack; Multi-hop Variable Tracking (VT), Common Words Extraction (CWE), Frequent Words Extraction (FWE), and Question Answering (QA).
 
 ## 5.2 Experimental Results
 
 The evaluation results are summarized in Table 2. To accurately assess the contribution of the Engram architecture, our analysis proceeds in two steps: first, decoupling the impact of base model capability from architectural design, and second, conducting a controlled analysis.
 
-**1. Long-Context Capability Beyond Attention Mechanics.** While attention mechanisms and positional encoding provide the structural basis for context processing \[113, 102, 127, 125\], our results indicate that long-context performance is not solely determined by architectural priors. Observing the trajectory of Engram (41k $\rightarrow$ 50k), we find that long-context performance improves monotonically with pre-training progression, even when controlling for identical model architecture and a fixed computational budget during the context extension stage. This suggests that long-context performance is intrinsically coupled with the general modeling ability of the base model. Consequently, a rigorous architectural comparison must control for this confounding variable by aligning base model loss, rather than merely aligning training steps.
+**1. Long-Context Capability Beyond Attention Mechanics.** While attention mechanisms and positional encoding provide the structural basis for context processing [113, 102, 127, 125], our results indicate that long-context performance is not solely determined by architectural priors. Observing the trajectory of Engram (41k $\rightarrow$ 50k), we find that long-context performance improves monotonically with pre-training progression, even when controlling for identical model architecture and a fixed computational budget during the context extension stage. This suggests that long-context performance is intrinsically coupled with the general modeling ability of the base model. Consequently, a rigorous architectural comparison must control for this confounding variable by aligning base model loss, rather than merely aligning training steps.
 
 **2. Architectural Superiority under Controlled Settings.** Guided by the principle above, we benchmark Engram against the MoE baseline. When controlling for base capability, the efficiency gains of the Engram module become evident:
 
@@ -282,7 +305,7 @@ The evaluation results are summarized in Table 2. To accurately assess the cont
 
 ![](images/d8496c7bf8cdca0e96457d2efdb5ed11b9c28cbaf6c50283152efe02ec2e39fd.webp)
 
-Figure 4: **Analysis of representational alignment and convergence speed.** (a) Layer-wise KL Divergence via LogitLens [94]. The consistently lower divergence in early layers indicates that Engram accelerates prediction convergence. (b-c) Similarity heatmap computed by CKA [69]. The distinct upward shift of the high-similarity diagonal demonstrates that =Engram’s shallow layers are functionally equivalent to deeper layers of the MoE model, effectively increasing the model’s depth.
+Figure 4: **Analysis of representational alignment and convergence speed.** (a) Layer-wise KL Divergence via LogitLens [94]. The consistently lower divergence in early layers indicates that Engram accelerates prediction convergence. (b-c) Similarity heatmap computed by CKA [69]. The distinct upward shift of the high-similarity diagonal demonstrates that Engram’s shallow layers are functionally equivalent to deeper layers of the MoE model, effectively increasing the model’s depth.
 
 | **Layer** | **Latent State Translation** | **Explanation** |
 |:--:|:---|:---|
@@ -292,7 +315,7 @@ Figure 4: **Analysis of representational alignment and convergence speed.** (a) 
 | 5 | : Title given to the wife of the Prince of Wales (and later King) | **Princess of Wales** (unspecific) |
 | 6 | : Diana, Princess of Wales (1961-1997), the first wife of Prince Charles, Prince of Wales, who was famous for her beauty and humanitarian work | **Diana, Princess of Wales** |
 
-Table 3: **Entity resolution example reproduced from** \[44\]. This table illustrates how LLMs gradually integrate context tokens through layers of attention and FFNs to construct the internal representation of the entity: `‘‘Diana, Princess of Wales’’`. The “Latent State Translation” column displays the automatically generated text for the last token: `‘‘Wales’’` by PatchScope \[44\], while the “Explanation” column presents the manual interpretation provided by the original authors.
+Table 3: **Entity resolution example reproduced from** [44]. This table illustrates how LLMs gradually integrate context tokens through layers of attention and FFNs to construct the internal representation of the entity: `"Diana, Princess of Wales"`. The “Latent State Translation” column displays the automatically generated text for the last token: `"Wales"` by PatchScope [44], while the “Explanation” column presents the manual interpretation provided by the original authors.
 
 # 6 Analysis
 
@@ -300,25 +323,33 @@ In this section, we investigate the internal mechanisms of Engram, including its
 
 ## 6.1 Is Engram functionally equivalent to increasing the model’s depth?
 
-Current LLMs lack a dedicated knowledge lookup primitive and they rely on computation to simulate memory recall. As shown in Table 3, to recognize the entity $\texttt{"Diana,\,Princess\;of\;Wales"}$, an LLM must consume multiple layers of Attention and FFNs to progressively compose features \[84, 44, 2\], a process that could theoretically be identified via a knowledge lookup operation.
+Current LLMs lack a dedicated knowledge lookup primitive and they rely on computation to simulate memory recall. As shown in Table 3, to recognize the entity $\texttt{"Diana, Princess of Wales"}$, an LLM must consume multiple layers of Attention and FFNs to progressively compose features [84, 44, 2], a process that could theoretically be identified via a knowledge lookup operation.
 
-Given this, we posit that by equipping the model with an explicit knowledge lookup capability, Engram effectively mimics an increase in model depth by relieving the model of the early stages of feature composition. To validate this hypothesis, we employ two mechanistic interpretability tools: LogitLens \[94, 7\] and Centered Kernel Alignment analysis (CKA) \[69, 28\].
+Given this, we posit that by equipping the model with an explicit knowledge lookup capability, Engram effectively mimics an increase in model depth by relieving the model of the early stages of feature composition. To validate this hypothesis, we employ two mechanistic interpretability tools: LogitLens [94, 7] and Centered Kernel Alignment analysis (CKA) [69, 28].
 
 ### 6.1.1 Accelerated Prediction Convergence
 
-We first analyze the evolution of predictions across layers using LogitLens \[94\]. By projecting each intermediate layer’s hidden state with the final LM Head, we compute the Kullback–Leibler divergence \[72\] between the intermediate output distribution and the model’s final output distribution. This metric quantifies how close a latent representation is to being “prediction-ready” \[25, 7\].
+We first analyze the evolution of predictions across layers using LogitLens [94]. By projecting each intermediate layer’s hidden state with the final LM Head, we compute the Kullback–Leibler divergence [72] between the intermediate output distribution and the model’s final output distribution. This metric quantifies how close a latent representation is to being “prediction-ready” [25, 7].
 
 Figure 4 (a) reports the layer-wise KL divergence. Compared to the MoE baseline, both Engram variants exhibit systematically smaller KL divergence, with the most pronounced gap appearing in the early blocks. The steeper descent in the Engram curves indicates that the model finishes feature composition much faster. This observation aligns with our hypothesis: by accessing external knowledge explicitly, Engram reduces the computational steps required, thereby reaching high-confidence, valid predictions earlier in the network hierarchy.
 
 ### 6.1.2 Representational Alignment and Effective Depth
 
-To further investigate whether Engram layers semantically correspond to deeper layers of the baseline, we employ Centered Kernel Alignment (CKA), a widely established metric for comparing representational structures \[69, 70\]. Given two sets of representations $X$ and $Y$ (e.g., activations from different models or layers), CKA is defined as: $$\begin{equation}
-    \text{CKA}(K, L) = \frac{\text{HSIC}(K, L)}{\sqrt{\text{HSIC}(K, K)\text{HSIC}(L, L)}}
-\end{equation}$$ where $K = XX^\top$ and $L = YY^\top$ denote the Gram matrices (using a linear kernel) and HSIC is Hilbert-Schmidt Independence Criterion \[46\]. We employ a minibatch implementation with an unbiased estimator of HSIC \[28\] and evaluate on the Few-NERD dataset \[31\], extracting hidden states corresponding to the final token of named entities.
+To further investigate whether Engram layers semantically correspond to deeper layers of the baseline, we employ Centered Kernel Alignment (CKA), a widely established metric for comparing representational structures [69, 70]. Given two sets of representations $X$ and $Y$ (e.g., activations from different models or layers), CKA is defined as:
 
-To rigorously quantify the layer-wise correspondence, we first compute the pairwise CKA similarity matrix $S \in [0, 1]^{L \times L}$, where $L$ is the number of layers. We then introduce a soft alignment index $a_j$, defined as the weighted centroid of the top-$k$ most similar MoE layers for each Engram layer $j$: $$\begin{equation}
-    a_j = \frac{\sum_{i \in \mathcal{I}_j} S_{i,j} \cdot i}{\sum_{i \in \mathcal{I}_j} S_{i,j}}, \quad \text{where } \mathcal{I}_j = \mathop{\text{argtop}k}_{i} (S_{i,j}).
-\end{equation}$$ Here, $S_{i,j}$ denotes the similarity score between MoE layer $i$ and Engram layer $j$. The index $a_j$ serves as a robust proxy for the “effective MoE depth” corresponding to Engram layer $j$, utilizing top-$k$ filtering (with $k=5$) to mitigate low-similarity noise.
+$$
+\text{CKA}(K, L) = \frac{\text{HSIC}(K, L)}{\sqrt{\text{HSIC}(K, K)\text{HSIC}(L, L)}}
+$$
+
+where $K = XX^\top$ and $L = YY^\top$ denote the Gram matrices (using a linear kernel) and HSIC is Hilbert-Schmidt Independence Criterion [46]. We employ a minibatch implementation with an unbiased estimator of HSIC [28] and evaluate on the Few-NERD dataset [31], extracting hidden states corresponding to the final token of named entities.
+
+To rigorously quantify the layer-wise correspondence, we first compute the pairwise CKA similarity matrix $S \in [0, 1]^{L \times L}$, where $L$ is the number of layers. We then introduce a soft alignment index $a_j$, defined as the weighted centroid of the top-$k$ most similar MoE layers for each Engram layer $j$:
+
+$$
+a_j = \frac{\sum_{i \in \mathcal{I}_j} S_{i,j} \cdot i}{\sum_{i \in \mathcal{I}_j} S_{i,j}}, \quad \text{where } \mathcal{I}_j = \mathop{\text{argtop}_k}_{i} (S_{i,j}).
+$$
+
+Here, $S_{i,j}$ denotes the similarity score between MoE layer $i$ and Engram layer $j$. The index $a_j$ serves as a robust proxy for the “effective MoE depth” corresponding to Engram layer $j$, utilizing top-$k$ filtering (with $k=5$) to mitigate low-similarity noise.
 
 Figure 4 (b)–(c) visualize the similarity heatmaps overlayed with the soft alignment curve (dashed white line). We observe a distinct upward shift from the diagonal, meaning that $a_j > j$ for a wide range of layers. For instance, the representations formed at layer 5 of Engram-27B align most closely with those at approximately layer 12 of the MoE baseline.
 
@@ -340,7 +371,7 @@ We augment the backbone with a fixed 1.6B-parameter Engram memory. Our reference
 
 To study depth sensitivity, we keep the Engram budget fixed (1.6B) but consolidate it into a single Engram module, and sweep its insertion layer from 1 to 12 (dark blue “Layer Sweep” curve in Figure 5). This experiment exposes an inherent trade-off in Engram placement.
 
-**A placement trade-off.** Injecting Engram early allows it to offload local pattern reconstruction before the backbone expends computational depth, aligning with the backbone’s natural hierarchical processing \[117, 44, 84, 2\]. However, this incurs a cost in gating precision: early hidden states have not yet aggregated sufficient global context via attention, and the parallel branches lack the representational divergence required for fine-grained modulation \[126, 135\]. Consequently, optimal placement requires balancing (i) offloading static local patterns early and (ii) utilizing stronger contextual queries for gating later.
+**A placement trade-off.** Injecting Engram early allows it to offload local pattern reconstruction before the backbone expends computational depth, aligning with the backbone’s natural hierarchical processing [117, 44, 84, 2]. However, this incurs a cost in gating precision: early hidden states have not yet aggregated sufficient global context via attention, and the parallel branches lack the representational divergence required for fine-grained modulation [126, 135]. Consequently, optimal placement requires balancing (i) offloading static local patterns early and (ii) utilizing stronger contextual queries for gating later.
 
 The sweep shows that Layer 2 achieves the best single-layer performance (Val Loss $= 1.770$), outperforming Layer 1 and degrading as the insertion point moves deeper. This indicates that one round of attention is already sufficient to provide a meaningfully contextualized $\mathbf{h}_t$ for gating, while still being early enough to replace the backbone’s bottom-layer local aggregation.
 
@@ -348,7 +379,7 @@ While Layer 2 is optimal under a single injection constraint, we find that divid
 
 #### Which components matter?
 
-Starting from the reference configuration, we ablate individual design choices while keeping the Engram parameter budget fixed. Results are denoted by markers in Figure 5. We find that three components yield the most significant gains: (i) branch-specific fusion within the multi-branch backbone, (ii) context-aware gating, and (iii) tokenizer compression. Removing any of these causes the largest regressions in validation loss. Specifically, for the “w/o multi branch” ablation, we retain the mHC backbone structure but replace the branch-specific gating with a single Engram fusion applied to the hidden states after the pre-mapping $\mathcal{H}^{pre}$ \[126\].
+Starting from the reference configuration, we ablate individual design choices while keeping the Engram parameter budget fixed. Results are denoted by markers in Figure 5. We find that three components yield the most significant gains: (i) branch-specific fusion within the multi-branch backbone, (ii) context-aware gating, and (iii) tokenizer compression. Removing any of these causes the largest regressions in validation loss. Specifically, for the “w/o multi branch” ablation, we retain the mHC backbone structure but replace the branch-specific gating with a single Engram fusion applied to the hidden states after the pre-mapping $\mathcal{H}^{pre}$ [126].
 
 Other changes have smaller effects: removing the lightweight depthwise convolution only marginally degrades performance. Allocating capacity to 4-grams is slightly suboptimal under a fixed 1.6B budget—likely because it dilutes capacity from the more frequent 2/3-gram patterns—though we do not rule out that higher-order $N$-grams become beneficial at larger memory scales.
 
@@ -368,7 +399,7 @@ A pivotal system advantage of Engram over routing-based MoE is that its sparse a
 
 #### Experimental Setup.
 
-We implemented an inference harness based on nano-vLLM[^1]—a streamlined prototype of the industry-standard vLLM engine \[73\]. To obtain a clean latency baseline without the confounding communication patterns of Expert Parallel in MoE, we benchmark on two dense backbones (Dense-4B and Dense-8B). We insert a massive 100B-parameter Engram layer into the second Transformer block, with the entire embedding table resident in host DRAM. During inference, the system prefetches embeddings for the Engram layer asynchronously, overlapping the PCIe transfer with the computation of the first block.
+We implemented an inference harness based on nano-vLLM[^1]—a streamlined prototype of the industry-standard vLLM engine [73]. To obtain a clean latency baseline without the confounding communication patterns of Expert Parallel in MoE, we benchmark on two dense backbones (Dense-4B and Dense-8B). We insert a massive 100B-parameter Engram layer into the second Transformer block, with the entire embedding table resident in host DRAM. During inference, the system prefetches embeddings for the Engram layer asynchronously, overlapping the PCIe transfer with the computation of the first block.
 
 | **Experimental Setup** |                              |                        |
 |:-----------------------|:-----------------------------|:----------------------:|
@@ -398,35 +429,35 @@ The results demonstrate a distinct pattern of selectivity. The gating mechanism 
 
 ![](images/73a6d1b5fd035a0928605768886d228483d495cc4f00b79d0312bdd9b5dabcee.webp)
 
-Figure 7: **Visualization of the gating mechanism of Engram.** The heatmap intensity corresponds to the magnitude of the gating scalar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>t</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\alpha_t \in [0, 1]</annotation></semantics></math>, where darker red indicates stronger activation. Because Engram operates on suffix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>-grams (here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">N=3</annotation></semantics></math>), a high activation on a specific token <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>t</mi></msub><annotation encoding="application/x-tex">x_t</annotation></semantics></math> implies that the preceding tokens culminating in that token (e.g., the phrase ending at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>) are recognized as a static pattern effectively retrieved from memory.
+Figure 7: **Visualization of the gating mechanism of Engram.** The heatmap intensity corresponds to the magnitude of the gating scalar $\alpha_t \in [0, 1]$, where darker red indicates stronger activation. Because Engram operates on suffix $N$-grams (here $N=3$), a high activation on a specific token $x_t$ implies that the preceding tokens culminating in that token (e.g., the phrase ending at $t$) are recognized as a static pattern effectively retrieved from memory.
 
 # 7 Related Work
 
 #### $N$-gram Modeling and Embedding Scaling.
 
-Originating from Shannon’s framework \[108\], $N$-gram models rely on local history to predict tokens, traditionally employing smoothing techniques \[68, 3\] to mitigate data sparsity. Despite the paradigm shift toward neural architectures \[8\] for capturing long-range dependencies, the computational efficiency of $N$-gram lookups has been preserved in modern representation learning, as exemplified by seminal works like FastText \[13\].
+Originating from Shannon’s framework [108], $N$-gram models rely on local history to predict tokens, traditionally employing smoothing techniques [68, 3] to mitigate data sparsity. Despite the paradigm shift toward neural architectures [8] for capturing long-range dependencies, the computational efficiency of $N$-gram lookups has been preserved in modern representation learning, as exemplified by seminal works like FastText [13].
 
-Recently, this paradigm has resurged as *embedding scaling*. While architectures such as Per-Layer Embeddings \[42\], STEM \[106\], L3 \[120\] and DeepEmbed \[105\] expand capacity via massive tables, a distinct line of pioneering research—most relevant to our approach—integrates compositional $N$-gram structures directly into the representation space. N-Grammer \[104\] directly augments the transformer architecture with $N$-gram that are constructed from a discrete latent text representation, while \[38\] demonstrates the effectiveness of $N$-gram for speech recognition. SuperBPE \[89\] and SCONE \[129\] explicitly target high-frequency patterns: the former by merging multi-word expressions into “superword” tokens, and the latter via an auxiliary encoding model. In parallel, OverEncoding \[59\] and Byte Latent Transformer (BLT) \[96\] adopt hash $N$-gram embeddings to capture local dependencies at the token and byte levels, respectively. These studies collectively demonstrate the efficacy of scaling parameters through $N$-gram representations with minimal computational overhead. While these approaches offer significant gains in their respective settings, our work diverges fundamentally in two key dimensions.
+Recently, this paradigm has resurged as *embedding scaling*. While architectures such as Per-Layer Embeddings [42], STEM [106], L3 [120] and DeepEmbed [105] expand capacity via massive tables, a distinct line of pioneering research—most relevant to our approach—integrates compositional $N$-gram structures directly into the representation space. N-Grammer [104] directly augments the transformer architecture with $N$-gram that are constructed from a discrete latent text representation, while [38] demonstrates the effectiveness of $N$-gram for speech recognition. SuperBPE [89] and SCONE [129] explicitly target high-frequency patterns: the former by merging multi-word expressions into “superword” tokens, and the latter via an auxiliary encoding model. In parallel, OverEncoding [59] and Byte Latent Transformer (BLT) [96] adopt hash $N$-gram embeddings to capture local dependencies at the token and byte levels, respectively. These studies collectively demonstrate the efficacy of scaling parameters through $N$-gram representations with minimal computational overhead. While these approaches offer significant gains in their respective settings, our work diverges fundamentally in two key dimensions.
 
-- First, regarding modeling and evaluation protocols. Prior approaches often treat $N$-gram embeddings as external augmentations without validating their efficiency under strictly fair comparison protocols. For instance, SCONE \[129\] is inference-focused and relies on auxiliary modules that incur additional training FLOPs. Similarly, OverEncoding \[59\] fails to yield meaningful improvements on sparse MoE backbones even under a non-isoparametric setting. In contrast, we treat conditional memory as a first-class modeling primitive instantiated via the carefully designed Engram module. By rigorously evaluating this design within our *Sparsity Allocation* framework, we demonstrate its clear advantage over strictly iso-parameter and iso-FLOPs MoE baselines.
+- First, regarding modeling and evaluation protocols. Prior approaches often treat $N$-gram embeddings as external augmentations without validating their efficiency under strictly fair comparison protocols. For instance, SCONE [129] is inference-focused and relies on auxiliary modules that incur additional training FLOPs. Similarly, OverEncoding [59] fails to yield meaningful improvements on sparse MoE backbones even under a non-isoparametric setting. In contrast, we treat conditional memory as a first-class modeling primitive instantiated via the carefully designed Engram module. By rigorously evaluating this design within our *Sparsity Allocation* framework, we demonstrate its clear advantage over strictly iso-parameter and iso-FLOPs MoE baselines.
 
-- Second, from a system perspective, we advocate for algorithm-system co-design. Existing approaches place embeddings strictly at the input layer (Layer 0), which inherently serializes memory access and computation \[129, 59\]. Engram, conversely, strategically injects memory into deeper layers to enable communication-computation overlap. Furthermore, by exploiting the inherent Zipfian distribution of $N$-grams, we could maximize the utility of the hardware memory hierarchy. This holistic design allows Engram to scale to massive parameters with negligible inference overhead.
+- Second, from a system perspective, we advocate for algorithm-system co-design. Existing approaches place embeddings strictly at the input layer (Layer 0), which inherently serializes memory access and computation [129, 59]. Engram, conversely, strategically injects memory into deeper layers to enable communication-computation overlap. Furthermore, by exploiting the inherent Zipfian distribution of $N$-grams, we could maximize the utility of the hardware memory hierarchy. This holistic design allows Engram to scale to massive parameters with negligible inference overhead.
 
 #### High-Cardinality Categorical Embeddings.
 
-A closely related representation problem arises in large-scale recommender systems, where models learn embeddings for hundreds of categorical features whose vocabularies may contain millions to billions of IDs \[22\]. Prior work improves the parameter–accuracy and memory-access trade-offs through multi-hash and compositional representations \[118, 110\], frequency-aware hashing and collision management  \[132, 119, 133\], frequency- or importance-adaptive capacity allocation  \[45, 61, 85\], and structured compression based on quantization, tensor decomposition, or shared memory layouts  \[64, 128, 30\]. Other approaches share representations across multiple categorical fields  \[22\], generate embeddings without explicit tables  \[65\], or replace arbitrary item IDs with learned semantic identifiers  \[103, 112\]. Engram shares with this literature the challenge of representing an extremely large discrete key space under a highly skewed access distribution, but differs in constructing keys from ordered textual $N$-grams and injecting the retrieved representations into intermediate Transformer layers through context-aware gating.
+A closely related representation problem arises in large-scale recommender systems, where models learn embeddings for hundreds of categorical features whose vocabularies may contain millions to billions of IDs [22]. Prior work improves the parameter–accuracy and memory-access trade-offs through multi-hash and compositional representations [118, 110], frequency-aware hashing and collision management  [132, 119, 133], frequency- or importance-adaptive capacity allocation  [45, 61, 85], and structured compression based on quantization, tensor decomposition, or shared memory layouts  [64, 128, 30]. Other approaches share representations across multiple categorical fields  [22], generate embeddings without explicit tables  [65], or replace arbitrary item IDs with learned semantic identifiers  [103, 112]. Engram shares with this literature the challenge of representing an extremely large discrete key space under a highly skewed access distribution, but differs in constructing keys from ordered textual $N$-grams and injecting the retrieved representations into intermediate Transformer layers through context-aware gating.
 
 #### Mixture-of-Experts.
 
-MoE architectures decouple model capacity from computational cost by conditionally activating a sparse subset of experts per token, a paradigm introduced by \[109\]. Subsequent innovations such as GShard \[79\], BASE \[100\], Switch Transformer \[37\] and GLaM \[32\] enabled super-linear parameter scaling while maintaining constant inference costs. More recently, DeepSeek-MoE \[27\] demonstrated superior efficiency, significantly outperforming dense models with equivalent active parameters via fine-grained expert segmentation and shared expert isolation. Adopting this architecture, state-of-the-art models such as DeepSeek-V3 \[86\] and Kimi-k2 \[66\] have further pushed total parameters to hundreds of billions scale.
+MoE architectures decouple model capacity from computational cost by conditionally activating a sparse subset of experts per token, a paradigm introduced by [109]. Subsequent innovations such as GShard [79], BASE [100], Switch Transformer [37] and GLaM [32] enabled super-linear parameter scaling while maintaining constant inference costs. More recently, DeepSeek-MoE [27] demonstrated superior efficiency, significantly outperforming dense models with equivalent active parameters via fine-grained expert segmentation and shared expert isolation. Adopting this architecture, state-of-the-art models such as DeepSeek-V3 [86] and Kimi-k2 [66] have further pushed total parameters to hundreds of billions scale.
 
 #### Memory Network.
 
-Research on memory-augmented networks aims to expand model capacity without a proportional increase in computational cost, broadly categorized into parametric and non-parametric approaches. Parametric memory methods, such as PKM \[75\], PEER \[53\], Selfmem \[19\], Memory+ \[10\] and UltraMem \[58, 60\], integrate large-scale, sparse key-value stores directly into the model layers, thereby significantly increasing capacity with negligible impact on FLOPs. Conversely, non-parametric memory approaches like REALM \[50\], RETRO \[14, 122\], CoG \[76, 16\] and PlugLM \[18\] decouple knowledge storage from model processing, treating the external memory as an editable and scalable key-value store that allows the model to adapt to evolving information without expensive retraining.
+Research on memory-augmented networks aims to expand model capacity without a proportional increase in computational cost, broadly categorized into parametric and non-parametric approaches. Parametric memory methods, such as PKM [75], PEER [53], Selfmem [19], Memory+ [10] and UltraMem [58, 60], integrate large-scale, sparse key-value stores directly into the model layers, thereby significantly increasing capacity with negligible impact on FLOPs. Conversely, non-parametric memory approaches like REALM [50], RETRO [14, 122], CoG [76, 16] and PlugLM [18] decouple knowledge storage from model processing, treating the external memory as an editable and scalable key-value store that allows the model to adapt to evolving information without expensive retraining.
 
 #### Mechanisms of Knowledge Storage.
 
-Parallel to capacity scaling, substantial research has scrutinized the internal mechanisms governing how Transformers encode and retrieve factual knowledge. The Feed-Forward Networks (FFNs) are widely hypothesized to function as Key-Value memories \[43\]. Under this framework, the first layer acts as a pattern detector ("keys") while the second layer projects specific information into the residual stream ("values"). This modularity is evidenced by the identification of specific “knowledge neurons” responsible for storing distinct facts \[26\]. Further validation is provided by causal tracing methodologies, which map the information flow of factual recall to specific FFN layers \[91\]. These insights have enabled precise model editing algorithms such as ROME \[91\] and MEMIT \[92\], which allow for the direct update of factual associations without retraining. Moreover, investigations into internal representations, such as those in Othello-GPT \[83\], suggest that these storage mechanisms may facilitate the emergence of structured “world models” rather than mere statistical memorization.
+Parallel to capacity scaling, substantial research has scrutinized the internal mechanisms governing how Transformers encode and retrieve factual knowledge. The Feed-Forward Networks (FFNs) are widely hypothesized to function as Key-Value memories [43]. Under this framework, the first layer acts as a pattern detector ("keys") while the second layer projects specific information into the residual stream ("values"). This modularity is evidenced by the identification of specific “knowledge neurons” responsible for storing distinct facts [26]. Further validation is provided by causal tracing methodologies, which map the information flow of factual recall to specific FFN layers [91]. These insights have enabled precise model editing algorithms such as ROME [91] and MEMIT [92], which allow for the direct update of factual associations without retraining. Moreover, investigations into internal representations, such as those in Othello-GPT [83], suggest that these storage mechanisms may facilitate the emergence of structured “world models” rather than mere statistical memorization.
 
 # 8 Conclusion
 
@@ -444,7 +475,7 @@ Our mechanistic analysis reveals that Engram effectively “deepen” the networ
 
 [3] Slava M. Katz. Estimation of probabilities from sparse data for the language model component of a speech recognizer. , 35(3):400–401, 1987.
 
-[4] Ken Whistler. Unicode standard annex \#15: Unicode normalization forms. Unicode Standard Annex 15, The Unicode Consortium, July 2025. Version Unicode 17.0.0, Revision 57. Accessed 2026-01-04.
+[4] Ken Whistler. Unicode standard annex #15: Unicode normalization forms. Unicode Standard Annex 15, The Unicode Consortium, July 2025. Version Unicode 17.0.0, Revision 57. Accessed 2026-01-04.
 
 [5] Jacob Austin, Augustus Odena, Maxwell Nye, Maarten Bosma, Henryk Michalewski, David Dohan, Ellen Jiang, Carrie Cai, Michael Terry, Quoc Le, et al. Program synthesis with large language models. , 2021.
 
@@ -520,7 +551,7 @@ Our mechanistic analysis reveals that Engram effectively “deepen” the networ
 
 [41] Aryo Pradipta Gema, Joshua Ong Jun Leang, Giwon Hong, Alessio Devoto, Alberto Carlo Maria Mancino, Rohit Saxena, Xuanli He, Yu Zhao, Xiaotang Du, Mohammad Reza Ghasemi Madani, et al. Are we done with mmlu? In *Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)*, pages 5069–5096, 2025.
 
-[42] Gemma Team. Gemma 3n. .
+[42] Gemma Team. Gemma 3n.
 
 [43] Mor Geva, Roei Schuster, Jonathan Berant, and Omer Levy. Transformer feed-forward layers are key-value memories. In *Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing*, pages 5484–5495, 2021.
 
@@ -538,7 +569,7 @@ Our mechanistic analysis reveals that Engram effectively “deepen” the networ
 
 [50] Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat, and Mingwei Chang. Retrieval augmented language model pre-training. In *International conference on machine learning*, pages 3929–3938. PMLR, 2020.
 
-[51] Janosch Haber and Massimo Poesio. olysemy—Evidence from linguistics, behavioral science, and contextualized language models. , 50(1):351–417, March 2024.
+[51] Janosch Haber and Massimo Poesio. Polysemy—Evidence from linguistics, behavioral science, and contextualized language models. , 50(1):351–417, March 2024.
 
 [52] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image recognition. In *Proceedings of the IEEE conference on computer vision and pattern recognition*, pages 770–778, 2016.
 
@@ -676,7 +707,7 @@ Our mechanistic analysis reveals that Engram effectively “deepen” the networ
 
 [119] Henry Ling-Hei Tsang and Thomas Dybdahl Ahle. Clustering the sketch: A novel approach to embedding table compression. , 2022.
 
-[120] Albert Tseng and Christopher De Sa. L$^3$: Large lookup layers, 2026.
+[120] Albert Tseng and Christopher De Sa. L<sup>3</sup>: Large lookup layers, 2026.
 
 [121] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. , 30, 2017.
 
@@ -696,7 +727,7 @@ Our mechanistic analysis reveals that Engram effectively “deepen” the networ
 
 [129] Da Yu, Edith Cohen, Badih Ghazi, Yangsibo Huang, Pritish Kamath, Ravi Kumar, Daogao Liu, and Chiyuan Zhang. Scaling embedding layers in language models. , 2025.
 
-[130] Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. Hellaswag: Can a machine really finish your sentence? In Anna Korhonen, David R. Traum, and Lluı́s Màrquez, editors, *Proceedings of the 57th Conference of the Association for Computational Linguistics, ACL 2019, Florence, Italy, July 28- August 2, 2019, Volume 1: Long Papers*, pages 4791–4800. Association for Computational Linguistics, 2019.
+[130] Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. Hellaswag: Can a machine really finish your sentence? In Anna Korhonen, David R. Traum, and Lluís Màrquez, editors, *Proceedings of the 57th Conference of the Association for Computational Linguistics, ACL 2019, Florence, Italy, July 28- August 2, 2019, Volume 1: Long Papers*, pages 4791–4800. Association for Computational Linguistics, 2019.
 
 [131] Biao Zhang and Rico Sennrich. Root mean square layer normalization. , 32, 2019.
 
@@ -723,30 +754,30 @@ Our mechanistic analysis reveals that Engram effectively “deepen” the networ
 | Routed Experts | \- | 72 | 55 | 55 |
 | Active Experts | \- | 6 | 6 | 6 |
 | Shared Experts | \- | 2 | 2 | 2 |
-| Load Balancing Method | \- | Loss Free \[123\] |  |  |
-| Attention module | MLA \[29\] |  |  |  |
+| Load Balancing Method | \- | Loss Free [123] |  |  |
+| Attention module | MLA [29] |  |  |  |
 | RoPE $\theta$ | 10000 |  |  |  |
 | mHC Expansion Rate | 4 |  |  |  |
 | Sequence Length | 4096 |  |  |  |
 | Vocab Size | 129280 |  |  |  |
 | Batch Size | 1280 |  |  |  |
 | Training Steps | 50000 |  |  |  |
-| Backbone Optimizer | Muon \[62\] |  |  |  |
-| Embedding Optimizer | Adam \[67\] |  |  |  |
+| Backbone Optimizer | Muon [62] |  |  |  |
+| Embedding Optimizer | Adam [67] |  |  |  |
 | Base Learning Rate | 4e-4 |  |  |  |
-| Lr Scheduler | Step Decay \[11\] |  |  |  |
+| Lr Scheduler | Step Decay [11] |  |  |  |
 | Weight Decay | 0.1 |  |  |  |
 | Engram Dim $d_{\text{mem}}$ | \- | \- | 1280 | 1280 |
 | Engram Vocab Size | \- | \- | 2262400 | 7239680 |
 | Engram Num Head | \- | \- | 8 | 8 |
-| Engram Layer | \- | \- | \[2,15\] | \[2,15\] |
-| Engram $N$-gram | \- | \- | \[2,3\] | \[2,3\] |
+| Engram Layer | \- | \- | [2,15] | [2,15] |
+| Engram $N$-gram | \- | \- | [2,3] | [2,3] |
 | Engram combine mHC | \- | \- | True | True |
 | Engram tokenizer compression | \- | \- | True | True |
 | Engram Conv Zero Init | \- | \- | True | True |
 | Engram Lr Multipler | \- | \- | x5 | x5 |
 | Engram Weight Decay | \- | \- | 0.0 | 0.0 |
-| Engram Optimizer (Embed. only) | \- | \- | Adam \[67\] |  |
+| Engram Optimizer (Embed. only) | \- | \- | Adam [67] |  |
 
 Table 5: Detailed model architecture information and training hyper parameters.
 

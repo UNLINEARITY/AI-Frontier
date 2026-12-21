@@ -14,7 +14,7 @@ CodeGemma Team, Google LLC
 
 # 1 Introduction
 
-We present CodeGemma, a collection of open code models based on Google DeepMind’s Gemma models \[13\].
+We present CodeGemma, a collection of open code models based on Google DeepMind’s Gemma models [13].
 
 Continuing from Gemma pretrained models, CodeGemma models are further trained on more than 500 to 1000 billion tokens of primarily code, using the same architectures as the Gemma model family. As a result, CodeGemma models achieve state-of-the-art code performance in both completion and generation tasks, while maintaining strong understanding and reasoning skills at scale. We release a 7B code pretrained model and a 7B instruction-tuned code model. Further, we release a specialized 2B model, trained specifically for code infilling and open-ended generation. The lineage of these models is depicted in Figure 1.
 
@@ -32,7 +32,7 @@ All CodeGemma v1.0 models are further trained on 500 billion tokens of primarily
 
 ## 2.2 Preprocessing for Fill-in-the-Middle
 
-The pretrained CodeGemma models are trained using a method based on the fill-in-the-middle (FIM) task \[4\] with improvements that address the shortcomings cited in the original work as well as empirically-found systemic issues with existing FIM-trained models. The FIM rate is at 80% in most models, except the pretrained 2B v1.1 where it is at 90%. The relevant formatting control tokens are presented in Table 1. The models are trained to work with both PSM (Prefix-Suffix-Middle) and SPM (Suffix-Prefix-Middle) modes. Figure 2 shows a sample snippet formatted in PSM. We make detailed FIM usage instructions in the 6 section.
+The pretrained CodeGemma models are trained using a method based on the fill-in-the-middle (FIM) task [4] with improvements that address the shortcomings cited in the original work as well as empirically-found systemic issues with existing FIM-trained models. The FIM rate is at 80% in most models, except the pretrained 2B v1.1 where it is at 90%. The relevant formatting control tokens are presented in Table 1. The models are trained to work with both PSM (Prefix-Suffix-Middle) and SPM (Suffix-Prefix-Middle) modes. Figure 2 shows a sample snippet formatted in PSM. We make detailed FIM usage instructions in the 6 section.
 
 | **Context** | **Relevant Token** |
 |:------------|:------------------:|
@@ -64,13 +64,13 @@ The instruction-tuned 7B v1.1 model differs from its 1.0 cousin in the reinforce
 To enhance the mathematical reasoning capabilities of coding models, we employ supervised fine-tuning on a diverse set of mathematics datasets, including:
 
 MATH Dataset  
-A collection of 12,500 challenging mathematical problems from competitions, providing step-by-step solutions for training models in answer derivation and explanation generation \[16\].
+A collection of 12,500 challenging mathematical problems from competitions, providing step-by-step solutions for training models in answer derivation and explanation generation [16].
 
 GSM8k Dataset  
-A collection of 8,500 grade school math problems. This dataset tests the multi-step reasoning abilities of models, highlighting their limitations despite the simplicity of the problems \[9\].
+A collection of 8,500 grade school math problems. This dataset tests the multi-step reasoning abilities of models, highlighting their limitations despite the simplicity of the problems [9].
 
 MathQA Dataset  
-A large-scale dataset of math word problems \[1\] with annotations built on top of the AQuA dataset \[19\].
+A large-scale dataset of math word problems [1] with annotations built on top of the AQuA dataset [19].
 
 Synthetic Mathematical Data  
 A programmatically-generated dataset of algebraic problems used to improve ability to solve long algebra problems.
@@ -82,7 +82,7 @@ By leveraging these diverse datasets, we expose the model to a wide range of mat
 Effectively instruction-tuning large language models for code generation tasks requires a substantial amount of question-answer pairs. We leverage synthetic code instruction data generation to create datasets used in the supervised-finetuning (SFT) and reinforcement learning from human feedback (RLHF) phase. We apply the following steps:
 
 Example Generation  
-Following the approach outlined in the OSS-Instruct paper \[26\], we generate a set of self-contained question-answer pairs.
+Following the approach outlined in the OSS-Instruct paper [26], we generate a set of self-contained question-answer pairs.
 
 Post-Filtering  
 We filter question-answer pairs using an LLM tasked with evaluating the helpfulness and correctness of the generated question-answer pairs.
@@ -95,7 +95,7 @@ We evaluate CodeGemma for code completion and generation performance, as well as
 
 ### 4.1.1 HumanEval Infilling
 
-The CodeGemma models are trained for code completion purposes. We use the single-line and multi-line metrics in the HumanEval Infilling benchmarks introduced in \[12\] to evaluate. Performance against other FIM-aware code models is shown in Table 2.
+The CodeGemma models are trained for code completion purposes. We use the single-line and multi-line metrics in the HumanEval Infilling benchmarks introduced in [12] to evaluate. Performance against other FIM-aware code models is shown in Table 2.
 
 |  |  | Time (s) | Performance |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|
@@ -118,7 +118,7 @@ We observe that our 2B pretrained model is an excellent well-rounded model for c
 
 ### 4.1.2 Real-world Evaluation
 
-We validate our model’s infilling abilities by masking out random snippets in code with cross-file dependencies, generating samples from the model, and retesting the code files with the generated snippets to show that it performs as expected, a similar approach to \[20\] or \[11\]. Due to our inclusion of very recently committed open source code, we do not use the evaluations directly, but use an internal version with the same testing methodology.
+We validate our model’s infilling abilities by masking out random snippets in code with cross-file dependencies, generating samples from the model, and retesting the code files with the generated snippets to show that it performs as expected, a similar approach to [20] or [11]. Due to our inclusion of very recently committed open source code, we do not use the evaluations directly, but use an internal version with the same testing methodology.
 
 In addition to evaluating on offline evaluations, the model was tested within live coding environments to benchmark its performance against current Google completion models.
 
@@ -126,7 +126,7 @@ In addition to evaluating on offline evaluations, the model was tested within li
 
 ### 4.2.1 Python Coding
 
-The canonical benchmarks used in coding evaluation are HumanEval \[6\] and Mostly Basic Python Problems \[2\]. We present our results in Table 3.
+The canonical benchmarks used in coding evaluation are HumanEval [6] and Mostly Basic Python Problems [2]. We present our results in Table 3.
 
 | Benchmark   | HumanEval |   MBPP    |     |
 |:------------|:---------:|:---------:|:---:|
@@ -140,11 +140,11 @@ The canonical benchmarks used in coding evaluation are HumanEval \[6\] and Mostl
 
 Table 3: Python coding capability of CodeGemma on de-facto coding benchmarks.
 
-Compared to the base Gemma models \[13\], CodeGemma models perform significantly better on tasks from the coding domain.
+Compared to the base Gemma models [13], CodeGemma models perform significantly better on tasks from the coding domain.
 
 ### 4.2.2 Multi-lingual Benchmarks
 
-BabelCode \[22\] is used to measure the performance of CodeGemma on code generation across a variety of popular programming languages. Results are presented in Table 4.
+BabelCode [22] is used to measure the performance of CodeGemma on code generation across a variety of popular programming languages. Results are presented in Table 4.
 
 |           | Language   |    2B     |  2B 1.1   |  7B   |   7B-IT   | 7B-IT 1.1 |
 |:---------:|:-----------|:---------:|:---------:|:-----:|:---------:|:---------:|
@@ -167,9 +167,9 @@ BabelCode \[22\] is used to measure the performance of CodeGemma on code generat
 
 ## 4.3 Language Capability
 
-We evaluate performance on a variety of domains including question answering \[7, 5, 18, 8\], natural language \[28, 15, 24\] and mathematical reasoning \[10, 16\]. We present the results of our two 7B models next to the instruction-tuned Gemma 7B model in Figure 3.
+We evaluate performance on a variety of domains including question answering [7, 5, 18, 8], natural language [28, 15, 24] and mathematical reasoning [10, 16]. We present the results of our two 7B models next to the instruction-tuned Gemma 7B model in Figure 3.
 
-CodeGemma retains most of the same natural language capabilities seen in the base Gemma models. CodeGemma PT and IT both outperform Mistral 7B \[17\] by 7.2% and Llama-2 13B model \[25\] by 19.1% (numbers reported in \[13\]). Further, we compare scores for GSM8K and MATH in Table 5 from several code models in the 7B size class, and show that CodeGemma excels at mathematical reasoning compared to similarly sized models.
+CodeGemma retains most of the same natural language capabilities seen in the base Gemma models. CodeGemma PT and IT both outperform Mistral 7B [17] by 7.2% and Llama-2 13B model [25] by 19.1% (numbers reported in [13]). Further, we compare scores for GSM8K and MATH in Table 5 from several code models in the 7B size class, and show that CodeGemma excels at mathematical reasoning compared to similarly sized models.
 
 Figure 3: Language capability comparison of CodeGemma and the instruction-tuned version of Gemma. Both Gemma and CodeGemma are in the 7B size class.
 
@@ -182,7 +182,7 @@ Figure 3: Language capability comparison of CodeGemma and the instruction-tuned 
 | DeepSeek Coder   | 43.2% | 19.2% |     |
 | StarCoder2       | 40.4% |       |     |
 
-Table 5: Math reasoning capability of other code models in the same 7B size class. Results collected from \[23, 14, 21\].
+Table 5: Math reasoning capability of other code models in the same 7B size class. Results collected from [23, 14, 21].
 
 # 5 Practical Considerations
 
@@ -190,7 +190,7 @@ CodeGemma is tailored for practical use and deployment in latency-sensitive sett
 
 The 7B models, characterized by their strong performance, are general coding models that surpass the baseline Gemma models in terms of coding tasks while maintaining a high level of natural language comprehension. The larger memory requirement during inference renders these models particularly suitable for deployment in hosted environments and applications where model quality is of utmost importance.
 
-The Responsible Deployment section in \[13\] contains a thorough discussion about the limitations and benefits of using an open model.
+The Responsible Deployment section in [13] contains a thorough discussion about the limitations and benefits of using an open model.
 
 # 6 Inference Recommendations
 
@@ -202,7 +202,7 @@ The same formatting as Gemma, with `<start_of_turn>` and `<end_of_turn>` tokens,
 
 # 7 Conclusion
 
-We present a collection of open models specialized for coding applications, built on top of Gemma, an openly available family of language models \[13\]. These models push the state of the art in code completion and generation, while retaining natural language capabilities from the base models.
+We present a collection of open models specialized for coding applications, built on top of Gemma, an openly available family of language models [13]. These models push the state of the art in code completion and generation, while retaining natural language capabilities from the base models.
 
 The CodeGemma models presented in this report are highly capable language models designed for effective real-world deployment, optimized to be run in latency-constrained settings while delivering high-quality code completion on a variety of tasks and languages. We show that the lessons and technologies that built Gemini and Gemma are transferable to downstream applications, and we are excited to release these models to the broader community and to enable the applications which will be built on top of these models.
 

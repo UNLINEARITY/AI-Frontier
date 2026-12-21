@@ -14,15 +14,15 @@ Griffin, RLHF, Gemma Teams
 
 # 1 Introduction
 
-We present RecurrentGemma, a family of open models based on the Griffin architecture \[3\]. This architecture eschews global attention, instead modelling the sequence through a mixture of linear recurrences \[6, 9\] and local attention \[1\]. We provide two sizes of RecurrentGemma, with 2B and 9B parameters, both trained on 2T tokens. Our models achieve superb performance on a range of downstream tasks, competitive with the Gemma models \[5\], an open transformer model family based on insights from Gemini \[4\].
+We present RecurrentGemma, a family of open models based on the Griffin architecture [3]. This architecture eschews global attention, instead modelling the sequence through a mixture of linear recurrences [6, 9] and local attention [1]. We provide two sizes of RecurrentGemma, with 2B and 9B parameters, both trained on 2T tokens. Our models achieve superb performance on a range of downstream tasks, competitive with the Gemma models [5], an open transformer model family based on insights from Gemini [4].
 
-To perform inference, transformers must retrieve the KV cache and load it into device memory. This KV cache grows linearly with sequence length. Although one can reduce the cache size by using local attention \[1\], this comes at the cost of reduced performance. In contrast, RecurrentGemma compresses input sequences into a fixed-size state without sacrificing performance. This reduces memory use and enables efficient inference on long sequences. We verify below that RecurrentGemma models achieve faster inference than Gemma models.
+To perform inference, transformers must retrieve the KV cache and load it into device memory. This KV cache grows linearly with sequence length. Although one can reduce the cache size by using local attention [1], this comes at the cost of reduced performance. In contrast, RecurrentGemma compresses input sequences into a fixed-size state without sacrificing performance. This reduces memory use and enables efficient inference on long sequences. We verify below that RecurrentGemma models achieve faster inference than Gemma models.
 
-For each model size, we are releasing both a pre-trained checkpoint and an instruction tuned checkpoint fine-tuned for instruction-following and dialogue.[^1] We are also releasing efficient JAX code to evaluate and fine-tune our models \[2\], including a specialized Pallas kernel to perform the linear recurrence on TPUs. We provide a reference PyTorch implementation as well.
+For each model size, we are releasing both a pre-trained checkpoint and an instruction tuned checkpoint fine-tuned for instruction-following and dialogue.[^1] We are also releasing efficient JAX code to evaluate and fine-tune our models [2], including a specialized Pallas kernel to perform the linear recurrence on TPUs. We provide a reference PyTorch implementation as well.
 
 # 2 Model architecture
 
-We make only a single modification to the Griffin architecture \[3\], which is to multiply the input embeddings by a constant equal to the square root of model width. The input and output embeddings are tied, but this factor is not applied to the output. A similar multiplicative factor appears in Gemma \[5\]. We define the key model hyper-parameters for both RecurrentGemma-2B and RecurrentGemma-9B in Table 1, and defer the reader to De et al. \[3\] for exact details on the overall architecture.
+We make only a single modification to the Griffin architecture [3], which is to multiply the input embeddings by a constant equal to the square root of model width. The input and output embeddings are tied, but this factor is not applied to the output. A similar multiplicative factor appears in Gemma [5]. We define the key model hyper-parameters for both RecurrentGemma-2B and RecurrentGemma-9B in Table 1, and defer the reader to De et al. [3] for exact details on the overall architecture.
 
 Note that we do not apply weight decay to the parameters of the recurrent (RG-LRU) layers during training. Additionally when backpropagating through the square root operation in the recurrent layers, we always clip the derivative to a maximum value of 1000 for stability.
 
@@ -39,7 +39,7 @@ Note that we do not apply weight decay to the parameters of the recurrent (RG-LR
 | **Attention heads**             | 10     | 16     |
 | **Local attention window size** | 2048   | 2048   |
 
-Table 1: Key model hyper-parameters. See Griffin paper \[3\] for model definition.
+Table 1: Key model hyper-parameters. See Griffin paper [3] for model definition.
 
 # 3 Training details
 
@@ -69,9 +69,9 @@ Table 1: Key model hyper-parameters. See Griffin paper \[3\] for model definitio
 
 ## 3.1 Pre-training
 
-We train on sequences of 8192 tokens. We use the same pre-training data as the Gemma models, which comprises primarily English data from web documents, mathematics and code. This dataset was filtered to reduce the risk of unwanted or unsafe utterances, and to filter out personal or sensitive data as well as to filter out all evaluation sets from our pre-training dataset. We refer to the Gemma report for more details \[5\].
+We train on sequences of 8192 tokens. We use the same pre-training data as the Gemma models, which comprises primarily English data from web documents, mathematics and code. This dataset was filtered to reduce the risk of unwanted or unsafe utterances, and to filter out personal or sensitive data as well as to filter out all evaluation sets from our pre-training dataset. We refer to the Gemma report for more details [5].
 
-We pre-train both RecurrentGemma-2B and RecurrentGemma-9B on 2T tokens. Note that in contrast, Gemma-2B was pre-trained on 3T tokens and Gemma-7B was pre-trained on 6T tokens. Like Gemma, we first train on a large general data mixture, before continuing training on a smaller, higher quality dataset. Like Gemma, we use a subset of the SentencePiece tokenizer \[8\], with a vocabulary size of 256k tokens. Note that, as a consequence of this large vocabulary size, the embedding layer comprises a significant fraction of the total model parameters, as shown in Table 1.
+We pre-train both RecurrentGemma-2B and RecurrentGemma-9B on 2T tokens. Note that in contrast, Gemma-2B was pre-trained on 3T tokens and Gemma-7B was pre-trained on 6T tokens. Like Gemma, we first train on a large general data mixture, before continuing training on a smaller, higher quality dataset. Like Gemma, we use a subset of the SentencePiece tokenizer [8], with a vocabulary size of 256k tokens. Note that, as a consequence of this large vocabulary size, the embedding layer comprises a significant fraction of the total model parameters, as shown in Table 1.
 
 | **Context** | **Relevant Token** |     |
 |:------------|:------------------:|:---:|
@@ -97,7 +97,7 @@ Table 4: Example dialogue with control tokens.
 
 ## 3.2 Instruction tuning and RLHF
 
-We follow a similar instruction tuning approach to Gemma \[5\], including a novel RLHF algorithm to fine-tune the model to output responses with high reward. Our instruction tuned model is trained to obey a specific dialogue format, which is defined in Table 3. For clarity, we give a concrete example in Table 4.
+We follow a similar instruction tuning approach to Gemma [5], including a novel RLHF algorithm to fine-tune the model to output responses with high reward. Our instruction tuned model is trained to obey a specific dialogue format, which is defined in Table 3. For clarity, we give a concrete example in Table 4.
 
 # 4 Evaluation
 
@@ -109,7 +109,7 @@ We report the performance of RecurrentGemma on a range of popular downstream eva
 
 ## 4.2 Human Evaluation
 
-We sent our two final instruction tuned RecurrentGemma models (2B IT and 9B IT) for human evaluation studies against the Mistral 7B v0.2 Instruct model \[7\]. As shown in Table 5, on a held-out collection of around 1000 prompts oriented toward asking models to follow instructions across creative writing and coding tasks, RecurrentGemma-2B IT achieves a 43.7% win rate against the larger Mistral 7B model, while RecurrentGemma-9B IT achieves a 59.3% win rate against the Mistral 7B model.
+We sent our two final instruction tuned RecurrentGemma models (2B IT and 9B IT) for human evaluation studies against the Mistral 7B v0.2 Instruct model [7]. As shown in Table 5, on a held-out collection of around 1000 prompts oriented toward asking models to follow instructions across creative writing and coding tasks, RecurrentGemma-2B IT achieves a 43.7% win rate against the larger Mistral 7B model, while RecurrentGemma-9B IT achieves a 59.3% win rate against the Mistral 7B model.
 
 On a held-out collection of around 400 prompts oriented towards testing basic safety protocols, RecurrentGemma-2B IT achieved a 59.8% win rate against Mistral 7B v0.2 Instruct model, while RecurrentGemma-9B IT achieved a 59.9% win rate against Mistral 7B v0.2 Instruct.
 
@@ -152,7 +152,7 @@ Figure 3: Maximum tokens per second generated, when sampling sequences of differ
 
 ## 4.3 Inference Speed Benchmarks
 
-A key advantage of RecurrentGemma is that it has a significantly smaller state size than transformers on long sequences. Whereas Gemma’s KV cache grows proportional to sequence length, RecurrentGemma’s state is bounded, and does not increase on sequences longer than the local attention window size of 2K tokens. Inference is typically a memory-bound process for language models \[3\]. Consequently, while the longest sample that can be generated autoregressively by Gemma is limited by the memory available on the host, RecurrentGemma can generate sequences of arbitrary length. Furthermore, the reduced memory requirement also enables RecurrentGemma to perform inference at much larger batch sizes, which amortizes the cost of loading model parameters from host memory into device memory.
+A key advantage of RecurrentGemma is that it has a significantly smaller state size than transformers on long sequences. Whereas Gemma’s KV cache grows proportional to sequence length, RecurrentGemma’s state is bounded, and does not increase on sequences longer than the local attention window size of 2K tokens. Inference is typically a memory-bound process for language models [3]. Consequently, while the longest sample that can be generated autoregressively by Gemma is limited by the memory available on the host, RecurrentGemma can generate sequences of arbitrary length. Furthermore, the reduced memory requirement also enables RecurrentGemma to perform inference at much larger batch sizes, which amortizes the cost of loading model parameters from host memory into device memory.
 
 In Figures 1 and 2, we compare the inference throughput achieved by the RecurrentGemma 2B and 9B models to the similarly-sized Gemma models. We first plot the throughput achieved when sampling from a prompt of 2K tokens for a range of generation lengths. The throughput calculates the maximum number of tokens we can sample per second on a single TPUv5e device (in the case of RecurrentGemma-2B) or a single TPUv4 device (in the case of RecurrentGemma-9B). Note that in this plot, we do not account for the time required to process the prompt or the time required to convert the output sequence from a list of token ids into the final text string. RecurrentGemma achieves higher throughput at all sequence lengths considered. The throughput achieved by RecurrentGemma does not reduce as the sequence length increases, while the throughput achieved by Gemma falls as the cache grows. RecurrentGemma-9B achieves particularly large (up to two orders of magnitude) improvements over Gemma-7B as shown in Figure 2. We note that this is primarily due to Gemma-7B using Multi-Head Attention, whereas Gemma-2B uses Multi-Query Attention.
 
@@ -162,7 +162,7 @@ Figures 1 and 2 were generated using the Flax implementation of RecurrentGemma, 
 
 ## 4.4 Responsible Deployment
 
-We follow the same safety mitigations as described in the Gemma release \[5\]. We evaluated our models on standard academic safety benchmarks, as shown in Table 6, and our final models were also subjected to ethics and safety evaluations by an independent team before release. However, our testing cannot cover all possible use cases of RecurrentGemma, and thus we recommend all users of RecurrentGemma to conduct their own safety testing, specific to their use-case, prior to deployment.
+We follow the same safety mitigations as described in the Gemma release [5]. We evaluated our models on standard academic safety benchmarks, as shown in Table 6, and our final models were also subjected to ethics and safety evaluations by an independent team before release. However, our testing cannot cover all possible use cases of RecurrentGemma, and thus we recommend all users of RecurrentGemma to conduct their own safety testing, specific to their use-case, prior to deployment.
 
 # 5 Conclusion
 

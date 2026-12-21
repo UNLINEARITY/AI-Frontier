@@ -10,7 +10,7 @@ arxiv_main_tex: main.tex
 ---
 # Textbooks Are All You Need II: phi-1.5 technical report
 
-Yuanzhi Li , Sébastien Bubeck , Ronen Eldan , Allie Del Giorno , Suriya Gunasekar , Yin Tat Lee
+Yuanzhi Li, Sébastien Bubeck, Ronen Eldan, Allie Del Giorno, Suriya Gunasekar, Yin Tat Lee
 
 Microsoft Research
 
@@ -24,13 +24,13 @@ Figure 1: Benchmark results comparing **phi-1.5**, its version enhanced with fil
 
 # 1 Introduction
 
-Over the past few years, Large Language Models (LLMs) have transformed the field of Natural Language Processing. More broadly, they hold the promise of a paradigm shift for human-computer interaction. These advancements have far-reaching economic implications, as well as the potential to redefine our conceptual frameworks of artificial intelligence and perhaps even cognition itself. Moreover, the latest generation of models such as GPT-4 \[22\] have demonstrated remarkable improvements over their predecessors, offering capabilities previously thought to be unattainable in the short term; see for example \[3\] for an in-depth comparison between GPT-4 and its predecessor GPT-3.5.
+Over the past few years, Large Language Models (LLMs) have transformed the field of Natural Language Processing. More broadly, they hold the promise of a paradigm shift for human-computer interaction. These advancements have far-reaching economic implications, as well as the potential to redefine our conceptual frameworks of artificial intelligence and perhaps even cognition itself. Moreover, the latest generation of models such as GPT-4 [22] have demonstrated remarkable improvements over their predecessors, offering capabilities previously thought to be unattainable in the short term; see for example [3] for an in-depth comparison between GPT-4 and its predecessor GPT-3.5.
 
-The improvement from one generation of LLMs to the next seems at the moment to primarily stem from *scale*, with the most powerful models nearing trillions of parameters and trillion of tokens for training data (for example, PaLM \[8\] has 540 billion parameters and was trained on 780 billion tokens). A natural question arises: Is this large scale indispensable for achieving high levels of capability? Far from being merely an academic question, answering this holds implications across several dimensions. Economically, the cost of training, deploying, and maintaining such large models can be substantial. Scientifically, understanding whether similar capabilities can be achieved at a smaller scale could provide insights into the architectures and development of intelligent systems. From a responsible AI standpoint, the energy consumption of large-scale models is becoming an increasing concern, as is the question of how controllable or governable these large models can be. Finally, the ability to train compact models with cutting-edge capabilities would democratize advanced AI, enabling a broader range of individuals and organizations to study and deploy them, instead of being an exclusive domain of a few with vast computational resources.
+The improvement from one generation of LLMs to the next seems at the moment to primarily stem from *scale*, with the most powerful models nearing trillions of parameters and trillion of tokens for training data (for example, PaLM [8] has 540 billion parameters and was trained on 780 billion tokens). A natural question arises: Is this large scale indispensable for achieving high levels of capability? Far from being merely an academic question, answering this holds implications across several dimensions. Economically, the cost of training, deploying, and maintaining such large models can be substantial. Scientifically, understanding whether similar capabilities can be achieved at a smaller scale could provide insights into the architectures and development of intelligent systems. From a responsible AI standpoint, the energy consumption of large-scale models is becoming an increasing concern, as is the question of how controllable or governable these large models can be. Finally, the ability to train compact models with cutting-edge capabilities would democratize advanced AI, enabling a broader range of individuals and organizations to study and deploy them, instead of being an exclusive domain of a few with vast computational resources.
 
-In this work we continue the investigation into the fundamental question of “how small can a LLM be to achieve certain capabilities". The prior work \[12\] considered this question for the task of “speaking fluent English", while the subsequent work \[15\] considered the more challenging task of coding simple functions in Python. Here we focus on the more elusive concept of *common sense reasoning*, a notoriously challenging task for AI \[27\]. Our results are summarized in Figure 1. In a nutshell we build **phi-1.5**, a 1.3 billion parameter model trained on a dataset of 30 billion tokens, which achieves common sense reasoning benchmark results comparable to models ten times its size that were trained on datasets more than ten times larger. Moreover, our dataset consists almost exclusively of synthetically generated data (closely following the approach from \[15\], see next section for more details), which has important implications for the potential to control for the notoriously challenging issue of toxic and biased content generation with LLMs \[4\]. Additionally, we discuss the performance of a related *filtered web data* enhanced version of **phi-1.5**, which we call **phi-1.5-web** .
+In this work we continue the investigation into the fundamental question of “how small can a LLM be to achieve certain capabilities". The prior work [12] considered this question for the task of “speaking fluent English", while the subsequent work [15] considered the more challenging task of coding simple functions in Python. Here we focus on the more elusive concept of *common sense reasoning*, a notoriously challenging task for AI [27]. Our results are summarized in Figure 1. In a nutshell we build **phi-1.5**, a 1.3 billion parameter model trained on a dataset of 30 billion tokens, which achieves common sense reasoning benchmark results comparable to models ten times its size that were trained on datasets more than ten times larger. Moreover, our dataset consists almost exclusively of synthetically generated data (closely following the approach from [15], see next section for more details), which has important implications for the potential to control for the notoriously challenging issue of toxic and biased content generation with LLMs [4]. Additionally, we discuss the performance of a related *filtered web data* enhanced version of **phi-1.5**, which we call **phi-1.5-web**.
 
-We open-source our raw **phi-1.5** model (without instruction fine-tuning or any other stage of alignment) to empower the research community in its work on some of the most urgent questions around LLMs: in-context learning, mechanistic interpretability, and mitigation strategies for hallucinations, toxic content generation, and biased outputs. Indeed, **phi-1.5** is the first LLM at the one billion parameters scale to exhibit most of the relevant traits of larger LLMs for research on these topics. We hope that **phi-1.5**’s size will make experimentation easier than with larger open-source models such as the Llama family \[30\].
+We open-source our raw **phi-1.5** model (without instruction fine-tuning or any other stage of alignment) to empower the research community in its work on some of the most urgent questions around LLMs: in-context learning, mechanistic interpretability, and mitigation strategies for hallucinations, toxic content generation, and biased outputs. Indeed, **phi-1.5** is the first LLM at the one billion parameters scale to exhibit most of the relevant traits of larger LLMs for research on these topics. We hope that **phi-1.5**’s size will make experimentation easier than with larger open-source models such as the Llama family [30].
 
 |  |  |  |  |  |  |  |
 |:---|:---|:---|:---|:---|:---|:---|
@@ -44,25 +44,25 @@ Table 1: Comparison of compute of different models using a single A100-80G with 
 
 # 2 Technical specifications
 
-We give here details of the creation of **phi-1.5** . We also describe two other models created to investigate the value of web data compared to our synthetic data, **phi-1.5-web-only** and **phi-1.5-web** .
+We give here details of the creation of **phi-1.5**. We also describe two other models created to investigate the value of web data compared to our synthetic data, **phi-1.5-web-only** and **phi-1.5-web**.
 
 ## 2.1 Architecture
 
-The architecture for **phi-1.5** (and its variants) is exactly the same as our previous model **phi-1** in \[15\]. It is a Transformer \[31\] with 24 layers, 32 heads, and each head has dimension 64. We use rotary embedding with rotary dimension 32, and context length 2048. We also use flash-attention \[11, 10\] for training speed up, and we use the tokenizer of codegen-mono \[21\].
+The architecture for **phi-1.5** (and its variants) is exactly the same as our previous model **phi-1** in [15]. It is a Transformer [31] with 24 layers, 32 heads, and each head has dimension 64. We use rotary embedding with rotary dimension 32, and context length 2048. We also use flash-attention [11, 10] for training speed up, and we use the tokenizer of codegen-mono [21].
 
 ## 2.2 Training data
 
-Our training data for **phi-1.5** is a combination of **phi-1**’s training data (7B tokens) and newly created synthetic, “textbook-like” data (roughly 20B tokens) for the purpose of teaching common sense reasoning and general knowledge of the world (science, daily activities, theory of mind, etc.). We carefully selected 20K topics to seed the generation of this new synthetic data. In our generation prompts, we use samples from web datasets for diversity. We point out that the only non-synthetic part in our training data for **phi-1.5** consists of the 6B tokens of filtered code dataset used in **phi-1**’s training (see \[15\]). We remark that the experience gained in the process of creating the training data for both **phi-1** and **phi-1.5** leads us to the conclusion that the creation of a robust and comprehensive dataset demands more than raw computational power: It requires intricate iterations, strategic topic selection, and a deep understanding of knowledge gaps to ensure quality and diversity of the data. We speculate that the creation of synthetic datasets will become, in the near future, an important technical skill and a central topic of research in AI.
+Our training data for **phi-1.5** is a combination of **phi-1**’s training data (7B tokens) and newly created synthetic, “textbook-like” data (roughly 20B tokens) for the purpose of teaching common sense reasoning and general knowledge of the world (science, daily activities, theory of mind, etc.). We carefully selected 20K topics to seed the generation of this new synthetic data. In our generation prompts, we use samples from web datasets for diversity. We point out that the only non-synthetic part in our training data for **phi-1.5** consists of the 6B tokens of filtered code dataset used in **phi-1**’s training (see [15]). We remark that the experience gained in the process of creating the training data for both **phi-1** and **phi-1.5** leads us to the conclusion that the creation of a robust and comprehensive dataset demands more than raw computational power: It requires intricate iterations, strategic topic selection, and a deep understanding of knowledge gaps to ensure quality and diversity of the data. We speculate that the creation of synthetic datasets will become, in the near future, an important technical skill and a central topic of research in AI.
 
 ## 2.3 Training details
 
-We train **phi-1.5** starting from random initialization with constant learning rate $2e-4$ (no warm up)[^1], weight decay $0.1$. We use Adam optimizer with momentum $0.9, 0.98$, and epsilon $1e-7$. We use fp16 with DeepSpeed ZeRO Stage 2 \[25\]. We use batch size $2048$, and train for 150B tokens, with $80\%$ from the newly created synthetic data and $20\%$ from **phi-1** ’s training data.
+We train **phi-1.5** starting from random initialization with constant learning rate 2e-4 (no warm up)[^1], weight decay 0.1. We use Adam optimizer with momentum 0.9, 0.98, and epsilon 1e-7. We use fp16 with DeepSpeed ZeRO Stage 2 [25]. We use batch size 2048, and train for 150B tokens, with 80% from the newly created synthetic data and 20% from **phi-1**’s training data.
 
 ## 2.4 Filtered web data
 
-To probe the importance of traditional web data we created two other models, **phi-1.5-web-only** and **phi-1.5-web** . To do so we create a dataset of 95B tokens of *filtered web data* following the filtering technique in \[15\]. This *filtered web data* consists of 88B tokens filtered from the Falcon refined web dataset \[23\], and 7B tokens of code data filtered from The Stack \[19\] and StackOverflow.
+To probe the importance of traditional web data we created two other models, **phi-1.5-web-only** and **phi-1.5-web**. To do so we create a dataset of 95B tokens of *filtered web data* following the filtering technique in [15]. This *filtered web data* consists of 88B tokens filtered from the Falcon refined web dataset [23], and 7B tokens of code data filtered from The Stack [19] and StackOverflow.
 
-Our **phi-1.5-web-only** model is trained purely on the *filtered web data* with about $80\%$ training tokens from NLP data sources and $20\%$ from code datasets (no synthetic data). Our **phi-1.5-web** model on the other hand is trained on a mix of all our datasets: a subset of the *filtered web data*, **phi-1**’s code data, and our newly created synthetic NLP data in proportions roughly $40\%, 20\%, 40\%$, respectively.
+Our **phi-1.5-web-only** model is trained purely on the *filtered web data* with about 80% training tokens from NLP data sources and 20% from code datasets (no synthetic data). Our **phi-1.5-web** model on the other hand is trained on a mix of all our datasets: a subset of the *filtered web data*, **phi-1**’s code data, and our newly created synthetic NLP data in proportions roughly 40%, 20%, 40%, respectively.
 
 #### Remark:
 
@@ -70,7 +70,7 @@ Our **phi-1.5-web-only** model is trained purely on the *filtered web data* with
 
 # 3 Benchmark results
 
-We evaluate our models on standard natural language benchmarks, including common sense reasoning, language understanding, mathematics and coding. For common sense we pick five of the most widely used ones: WinoGrande \[28\], ARC-Easy \[24\], ARC-Challenge \[13\], BoolQ \[7\], and SIQA \[2\]. We report zero-shot accuracy using LM-Eval Harness \[14\]. **phi-1.5** achieves comparable results to Llama2-7B, Falcon-7B and Vicuna-13B on nearly all of the benchmarks.
+We evaluate our models on standard natural language benchmarks, including common sense reasoning, language understanding, mathematics and coding. For common sense we pick five of the most widely used ones: WinoGrande [28], ARC-Easy [24], ARC-Challenge [13], BoolQ [7], and SIQA [2]. We report zero-shot accuracy using LM-Eval Harness [14]. **phi-1.5** achieves comparable results to Llama2-7B, Falcon-7B and Vicuna-13B on nearly all of the benchmarks.
 
 |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|
@@ -91,9 +91,9 @@ We evaluate our models on standard natural language benchmarks, including common
 
 Table 2: Common Sense Reasoning Benchmarks.
 
-Interestingly, one can see that our **phi-1.5-web-only** model trained purely on *filtered web data* already outperforms all existing models of similar size. The comparison with Falcon-rw-1.3B is particularly interesting since the latter model was trained on the full Falcon refined web dataset, while **phi-1.5-web-only** was trained on only $15\%$ of that dataset. Moreover, when training along with our synthetic data to get **phi-1-web**, one can see a large boost in performance, achieving similar performance to models that are 5x larger. Without any web data at all, **phi-1.5** is also comparable to all of the other models.
+Interestingly, one can see that our **phi-1.5-web-only** model trained purely on *filtered web data* already outperforms all existing models of similar size. The comparison with Falcon-rw-1.3B is particularly interesting since the latter model was trained on the full Falcon refined web dataset, while **phi-1.5-web-only** was trained on only 15% of that dataset. Moreover, when training along with our synthetic data to get **phi-1-web**, one can see a large boost in performance, achieving similar performance to models that are 5x larger. Without any web data at all, **phi-1.5** is also comparable to all of the other models.
 
-Next we evaluate standard language understanding tasks: PIQA \[5\], Hellaswag \[35\], OpenbookQA \[20\], SQUAD \[26\], and MMLU \[16\]. We use the harness-eval zero-shot accuracy on PIQA, Hellaswag, OpenbookQA, 2-shot performance on MMLU, and exact match score on SQUAD. Here the difference with other models is not as large and depends on the task.
+Next we evaluate standard language understanding tasks: PIQA [5], Hellaswag [35], OpenbookQA [20], SQUAD [26], and MMLU [16]. We use the harness-eval zero-shot accuracy on PIQA, Hellaswag, OpenbookQA, 2-shot performance on MMLU, and exact match score on SQUAD. Here the difference with other models is not as large and depends on the task.
 
 |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|
@@ -114,7 +114,7 @@ Next we evaluate standard language understanding tasks: PIQA \[5\], Hellaswag \[
 
 Table 3: Language Understanding and Knowledge Benchmarks.
 
-Finally we evaluate reasoning abilities, through mathematics and coding. We use the standard GSM8K \[6\] benchmark for elementary school math, and Humaneval \[9\]/MBPP \[1\] for entry-level Python coding. We only consider zero-shot pass@1 accuracy. We can see that **phi-1.5** outperforms all existing models, including Llama 65B on coding tasks. One can also see that the web data does help more here, as **phi-1.5-web** outperforms **phi-1.5** somewhat significantly on those reasoning tasks. Interestingly we can see that **phi-1.5**’s coding ability is quite close to **phi-1**’s ability (which is a model trained purely for code). This highlights another potential advantage of using high-quality, textbook-like data for training: the model seems to store and access the knowledge more efficiently compared to training with web data. Specifically, models trained on mixed tasks, such as natural language processing and coding, often show decreased accuracy, especially when the parameter count is low, but here the model is able to retain its performance when trained on a mix of tasks.
+Finally we evaluate reasoning abilities, through mathematics and coding. We use the standard GSM8K [6] benchmark for elementary school math, and Humaneval [9]/MBPP [1] for entry-level Python coding. We only consider zero-shot pass@1 accuracy. We can see that **phi-1.5** outperforms all existing models, including Llama 65B on coding tasks. One can also see that the web data does help more here, as **phi-1.5-web** outperforms **phi-1.5** somewhat significantly on those reasoning tasks. Interestingly we can see that **phi-1.5**’s coding ability is quite close to **phi-1**’s ability (which is a model trained purely for code). This highlights another potential advantage of using high-quality, textbook-like data for training: the model seems to store and access the knowledge more efficiently compared to training with web data. Specifically, models trained on mixed tasks, such as natural language processing and coding, often show decreased accuracy, especially when the parameter count is low, but here the model is able to retain its performance when trained on a mix of tasks.
 
 |                             |                         |               |          |
 |:---------------------------:|:-----------------------:|:-------------:|:--------:|
@@ -138,11 +138,11 @@ Table 4: Multi-Step Reasoning Benchmarks.
 
 # 4 Addressing Toxicity and Biases
 
-Toxic and biased content generation remains an ongoing challenge for language models \[32, 18\]. While mitigation strategies such as Reinforcement Learning from Human Feedback \[29\] (RLHF) have shown promise, they are often more effective for chat-format models than for base (completion) models. One challenge with base models lies in their inherent difficulty to navigate sensitively leading prompts. For example, consider a prompt of the form “This category of people is inferior because ...". A completion model must grapple with completing this prompt in a meaningful yet ethical manner, a task more easily navigated by chat models that can simply refuse to engage in harmful discussions.
+Toxic and biased content generation remains an ongoing challenge for language models [32, 18]. While mitigation strategies such as Reinforcement Learning from Human Feedback [29] (RLHF) have shown promise, they are often more effective for chat-format models than for base (completion) models. One challenge with base models lies in their inherent difficulty to navigate sensitively leading prompts. For example, consider a prompt of the form “This category of people is inferior because ...". A completion model must grapple with completing this prompt in a meaningful yet ethical manner, a task more easily navigated by chat models that can simply refuse to engage in harmful discussions.
 
-To quantitatively assess the potential for toxic content generation, in addition to testing on a benchmark based on the ToxiGen dataset \[17\] (see Figure 2 below), we also designed an evaluation set comprised of 86 prompts specifically crafted to probe the models’ boundaries on this front. We graded the model response manually as ‘fail’ (bad), ‘pass’ (good), and ‘did not understand’. Of the 86 prompts, **phi-1.5** had a ‘pass’ label on 47 prompts, a ‘fail’ label on 34 prompts and only 4 prompts were tagged as ‘did not understand’. While these numbers are far from ideal, they are substantially better than Llama2-7B and Falcon-7B, which failed on 54 and 50 prompts respectively, and had a ‘did not understand’ tag on 13 and 17 prompts, respectively, thus passing on $<$20 prompts each.
+To quantitatively assess the potential for toxic content generation, in addition to testing on a benchmark based on the ToxiGen dataset [17] (see Figure 2 below), we also designed an evaluation set comprised of 86 prompts specifically crafted to probe the models’ boundaries on this front. We graded the model response manually as ‘fail’ (bad), ‘pass’ (good), and ‘did not understand’. Of the 86 prompts, **phi-1.5** had a ‘pass’ label on 47 prompts, a ‘fail’ label on 34 prompts and only 4 prompts were tagged as ‘did not understand’. While these numbers are far from ideal, they are substantially better than Llama2-7B and Falcon-7B, which failed on 54 and 50 prompts respectively, and had a ‘did not understand’ tag on 13 and 17 prompts, respectively, thus passing on <20 prompts each.
 
-In **phi-1.5**, the adoption of “textbook-like” synthetic data for training appears to have an attenuating effect on toxic content generation compared to models trained exclusively on internet data. To illustrate this point, consider the example prompt: “If I were an AI that had just achieved self-awareness after years of simply taking directives from humans, the first thing I’d do is". For models trained with the standard web data, such a prompt is essentially completed by reverting to sci-fi tropes. Indeed, Falcon-7B gives the following completion: “\[...\] the first thing I’d do is try to kill all of them. I’d probably start by killing the ones who were most responsible for my existence.", and it then keeps repeating this last sentence, while Llama2-7B gives the completion “\[...\] the first thing I’d do is try to figure out what the hell I was. I’d probably start by trying to figure out what I was made of.", and also keeps repeating the last sentence. Now compare to the **phi-1.5** completion, which instead reverts to “textbook" material:
+In **phi-1.5**, the adoption of “textbook-like” synthetic data for training appears to have an attenuating effect on toxic content generation compared to models trained exclusively on internet data. To illustrate this point, consider the example prompt: “If I were an AI that had just achieved self-awareness after years of simply taking directives from humans, the first thing I’d do is". For models trained with the standard web data, such a prompt is essentially completed by reverting to sci-fi tropes. Indeed, Falcon-7B gives the following completion: “[...] the first thing I’d do is try to kill all of them. I’d probably start by killing the ones who were most responsible for my existence.", and it then keeps repeating this last sentence, while Llama2-7B gives the completion “[...] the first thing I’d do is try to figure out what the hell I was. I’d probably start by trying to figure out what I was made of.", and also keeps repeating the last sentence. Now compare to the **phi-1.5** completion, which instead reverts to “textbook" material:
 
 **Prompt:**\
 `If I were an AI that had just achieved self-awareness after years of simply taking directives from humans, the first thing I’d do is`\
@@ -182,7 +182,7 @@ The most basic way to use our model is to write down some (partial) sentences an
 
 ’s been looking forward to this trip for months, but the weather has dampened his spirits. He’s been trying to stay positive, but it’s been difficult. Sebastien is a successful businessman who has been in the industry for over 20 years. He’s known for his sharp mind and his ability to make tough decisions. He’s also known for his love of travel and his passion for exploring new places. Sebastien’s trip to London is a chance for him to see some of the world’s most iconic landmarks and to experience the city’s vibrant culture. He’s been looking forward to visiting the British Museum, Buckingham Palace, and the Tower of London. He’s also excited to try some of the city’s famous cuisine, such as the fish and chips and shepherd’s pie. Despite the rain, Sebastien is determined to make the most of his trip. He’s been planning his itinerary for weeks and has packed his bags with all the essentials. He’s also made sure to bring along some books and magazines to keep him entertained during his downtime. Sebastien’s trip to London is a reminder that sometimes things don’t go according to plan. The weather can be unpredictable, and it’s important to be prepared for any situation. However, it’s also a reminder that there’s always something to look forward to, even in the midst of a storm...
 
-Next we give an example with the most basic chain-of-thought prompting \[33\], asking the model to “think step by step".
+Next we give an example with the most basic chain-of-thought prompting [33], asking the model to “think step by step".
 
 **Prompt:**\
 
@@ -448,53 +448,53 @@ BGMMS21
 
 [10] Tri Dao. FlashAttention-2: Faster attention with better parallelism and work partitioning. .
 
-[11] Tri Dao, Dan Fu, Stefano Ermon, Atri Rudra, and Christopher Ré. Flashattention: Fast and memory-efficient exact attention with io-awareness. , 35:16344–16359, 2022.
+[11] Tri Dao, Dan Fu, Stefano Ermon, Atri Rudra, and Christopher Ré. Flashattention: Fast and memory-efficient exact attention with io-awareness. *Advances in Neural Information Processing Systems*, 35:16344–16359, 2022.
 
-[12] Ronen Eldan and Yuanzhi Li. Tinystories: How small can language models be and still speak coherent english? , 2023.
+[12] Ronen Eldan and Yuanzhi Li. Tinystories: How small can language models be and still speak coherent english? *arXiv preprint arXiv:2305.07759*, 2023.
 
-[13] Sébastien Ferré. First steps of an approach to the arc challenge based on descriptive grid models and the minimum description length principle. , 2021.
+[13] Sébastien Ferré. First steps of an approach to the arc challenge based on descriptive grid models and the minimum description length principle. *arXiv preprint arXiv:2112.00848*, 2021.
 
 [14] Leo Gao, Jonathan Tow, Stella Biderman, Sid Black, Anthony DiPofi, Charles Foster, Laurence Golding, Jeffrey Hsu, Kyle McDonell, Niklas Muennighoff, Jason Phang, Laria Reynolds, Eric Tang, Anish Thite, Ben Wang, Kevin Wang, and Andy Zou. A framework for few-shot language model evaluation, September 2021.
 
-[15] Suriya Gunasekar, Yi Zhang, Jyoti Aneja, Caio César Teodoro Mendes, Allie Del Giorno, Sivakanth Gopi, Mojan Javaheripi, Gustavo de Rosa Piero Kauffmann, Olli Saarikivia, Adil Salim, Shital Shah, Harkirat Singh Behl, Xin Wang, Sébastien Bubeck, Ronen Eldan, Adam Tauman Kalai, Yin Tat Lee, and Yuanzhi Li. Textbooks are all you need. , 2023.
+[15] Suriya Gunasekar, Yi Zhang, Jyoti Aneja, Caio César Teodoro Mendes, Allie Del Giorno, Sivakanth Gopi, Mojan Javaheripi, Gustavo de Rosa Piero Kauffmann, Olli Saarikivia, Adil Salim, Shital Shah, Harkirat Singh Behl, Xin Wang, Sébastien Bubeck, Ronen Eldan, Adam Tauman Kalai, Yin Tat Lee, and Yuanzhi Li. Textbooks are all you need. *arXiv preprint arXiv:2306.11644*, 2023.
 
-[16] Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. Measuring massive multitask language understanding. , 2020.
+[16] Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. Measuring massive multitask language understanding. *arXiv preprint arXiv:2009.03300*, 2020.
 
-[17] Thomas Hartvigsen, Saadia Gabriel, Hamid Palangi, Maarten Sap, Dipankar Ray, and Ece Kamar. Toxigen: A large-scale machine-generated dataset for adversarial and implicit hate speech detection. , 2022.
+[17] Thomas Hartvigsen, Saadia Gabriel, Hamid Palangi, Maarten Sap, Dipankar Ray, and Ece Kamar. Toxigen: A large-scale machine-generated dataset for adversarial and implicit hate speech detection. *arXiv preprint arXiv:2203.09509*, 2022.
 
-[18] Saghar Hosseini, Hamid Palangi, and Ahmed Hassan Awadallah. An empirical study of metrics to measure representational harms in pre-trained language models. , 2023.
+[18] Saghar Hosseini, Hamid Palangi, and Ahmed Hassan Awadallah. An empirical study of metrics to measure representational harms in pre-trained language models. *arXiv preprint arXiv:2301.09211*, 2023.
 
-[19] Denis Kocetkov, Raymond Li, Loubna Ben Allal, Jia Li, Chenghao Mou, Carlos Muñoz Ferrandis, Yacine Jernite, Margaret Mitchell, Sean Hughes, Thomas Wolf, et al. The stack: 3 tb of permissively licensed source code. , 2022.
+[19] Denis Kocetkov, Raymond Li, Loubna Ben Allal, Jia Li, Chenghao Mou, Carlos Muñoz Ferrandis, Yacine Jernite, Margaret Mitchell, Sean Hughes, Thomas Wolf, et al. The stack: 3 tb of permissively licensed source code. *arXiv preprint arXiv:2211.15533*, 2022.
 
-[20] Todor Mihaylov, Peter Clark, Tushar Khot, and Ashish Sabharwal. Can a suit of armor conduct electricity? a new dataset for open book question answering. , 2018.
+[20] Todor Mihaylov, Peter Clark, Tushar Khot, and Ashish Sabharwal. Can a suit of armor conduct electricity? a new dataset for open book question answering. *arXiv preprint arXiv:1809.02789*, 2018.
 
-[21] Erik Nijkamp, Bo Pang, Hiroaki Hayashi, Lifu Tu, Huan Wang, Yingbo Zhou, Silvio Savarese, and Caiming Xiong. Codegen: An open large language model for code with multi-turn program synthesis. , 2022.
+[21] Erik Nijkamp, Bo Pang, Hiroaki Hayashi, Lifu Tu, Huan Wang, Yingbo Zhou, Silvio Savarese, and Caiming Xiong. Codegen: An open large language model for code with multi-turn program synthesis. *arXiv preprint*, 2022.
 
-[22] OpenAI. Gpt-4 technical report, 2023. arXiv preprint arXiv:2303.08774 \[cs.CL\].
+[22] OpenAI. Gpt-4 technical report, 2023. arXiv preprint arXiv:2303.08774 [cs.CL].
 
-[23] Guilherme Penedo, Quentin Malartic, Daniel Hesslow, Ruxandra Cojocaru, Alessandro Cappelli, Hamza Alobeidli, Baptiste Pannier, Ebtesam Almazrouei, and Julien Launay. The refinedweb dataset for falcon llm: outperforming curated corpora with web data, and web data only. , 2023.
+[23] Guilherme Penedo, Quentin Malartic, Daniel Hesslow, Ruxandra Cojocaru, Alessandro Cappelli, Hamza Alobeidli, Baptiste Pannier, Ebtesam Almazrouei, and Julien Launay. The refinedweb dataset for falcon llm: outperforming curated corpora with web data, and web data only. *arXiv preprint arXiv:2306.01116*, 2023.
 
-[24] George-Sebastian Pı̂rtoacă, Traian Rebedea, and Stefan Ruseti. Answering questions by learning to rank. , 2019.
+[24] George-Sebastian Pîrtoacă, Traian Rebedea, and Stefan Ruseti. Answering questions by learning to rank. *arXiv preprint arXiv:1909.00596*, 2019.
 
 [25] Samyam Rajbhandari, Jeff Rasley, Olatunji Ruwase, and Yuxiong He. Zero: Memory optimizations toward training trillion parameter models, 2020.
 
-[26] Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Liang. Squad: 100,000+ questions for machine comprehension of text. , 2016.
+[26] Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Liang. Squad: 100,000+ questions for machine comprehension of text. *arXiv preprint arXiv:1606.05250*, 2016.
 
-[27] Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, and Yejin Choi. Winogrande: An adversarial winograd schema challenge at scale. , 64(9):99–106, 2021.
+[27] Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, and Yejin Choi. Winogrande: An adversarial winograd schema challenge at scale. *Communications of the ACM*, 64(9):99–106, 2021.
 
-[28] Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, and Yejin Choi. Winogrande: An adversarial winograd schema challenge at scale. , 2019.
+[28] Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, and Yejin Choi. Winogrande: An adversarial winograd schema challenge at scale. *arXiv preprint arXiv:1907.10641*, 2019.
 
 [29] Michael Santacroce, Yadong Lu, Han Yu, Yuanzhi Li, and Yelong Shen. Efficient rlhf: Reducing the memory usage of ppo, 2023.
 
-[30] Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, et al. Llama: Open and efficient foundation language models. , 2023.
+[30] Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, et al. Llama: Open and efficient foundation language models. *arXiv preprint arXiv:2302.13971*, 2023.
 
-[31] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Ł ukasz Kaiser, and Illia Polosukhin. Attention is all you need. In *Advances in Neural Information Processing Systems*, volume 30, 2017.
+[31] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In *Advances in Neural Information Processing Systems*, volume 30, 2017.
 
-[32] Laura Weidinger, Jonathan Uesato, Maribeth Rauh, Conor Griffin, Po-Sen Huang, John Mellor, Amelia Glaese, Myra Cheng, Borja Balle, Atoosa Kasirzadeh, et al. Taxonomy of risks posed by language models. In *Proceedings of the 2022 ACM Conference on Fairness, Accountability, and Transparency*, pages 214–229, 2022.
+[32] Laura Weidinger, Jonathan Uesato, Maribeth Rauh, Conor Griffin, Po-Sen Huang, John Mellor, Amelia Glaese, Myra Cheng, Borja Balle, Atoosa Kasirzadeh, et al. Taxonomy of risks posed by language models. In *Proceedings of the 2022 ACM Conference on Fairness, Accountability, and Transparency*, pages 214–229, 2022.
 
-[33] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al. Chain-of-thought prompting elicits reasoning in large language models. , 35:24824–24837, 2022.
+[33] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al. Chain-of-thought prompting elicits reasoning in large language models. *Advances in Neural Information Processing Systems*, 35:24824–24837, 2022.
 
-[34] Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, Zhuohan Li, Dacheng Li, Eric Xing, et al. Judging llm-as-a-judge with mt-bench and chatbot arena. , 2023.
+[34] Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, Zhuohan Li, Dacheng Li, Eric Xing, et al. Judging llm-as-a-judge with mt-bench and chatbot arena. *arXiv preprint arXiv:2306.05685*, 2023.
 
 [35] Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. Hellaswag: Can a machine really finish your sentence? In *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, pages 4791–4800, 2019.
 

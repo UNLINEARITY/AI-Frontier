@@ -5,7 +5,6 @@ source_url: https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/
 source_sha256: 4d0991344677190711c3e37a85dd0ecf87336624113430483d1149c2b8aa7f0f
 ocr_sha256: eb376f7784211b52ed114b4d3e9b08439376bdf52d3fdf8e96859afe82aaa8cc
 ---
-
 # RL Infrastructure at Microsoft AI
 
 Long, stable, and numerically accurate Reinforcement Learning (RL) is an essential piece of Microsoft AI’s (MAI) path to Humanist Superintelligence. We aim to climb capabilities from the base model through RL itself, which means runs of many thousands of training steps spanning weeks to months on thousands of GPUs, rather than a short RL phase at the end of post-training. Over runs that long, small numerical mismatches and system inefficiencies compound, so we built Rocket, MAI’s in-house RL framework, to enable us to post-models at increasing scale. We recently shared an update on our new three-trillion-parameter base model, MAI Base 2, in Frontier Pre-training at Microsoft AI. MAI Base 2 is now being post-trained with Rocket, climbing from the base model through RL without distillation from third-party models. This work is separate from the MAI Code 2 models.
@@ -86,7 +85,7 @@ For MAI Thinking 1, we prioritized numerical fidelity by retaining BF16 weights 
 
 ![](images/f6dce6c1c0a4850a9a2091042b4e86507bc8dc5c86efdac3bc10936c693e935e.webp)  
 Figure 5: The storage precision choices in sampler and learner.  
-\*Local-attention and the final three global-attention layers use BF16 with no conversion.
+*Local-attention and the final three global-attention layers use BF16 with no conversion.
 
 MoE expert weights account for over 95% of the model’s parameters. Storing these weights in MXFP8 rather than BF16 nearly halves the sampler’s weight memory footprint, enabling a smaller expert-parallel (EP) degree and fewer GPUs per sampler replica. In our experiments, performing the expert matrix multiplications in MXFP8 produced larger sampler–learner log-probability discrepancies than dequantizing the MXFP8 weights to BF16 and multiplying them with BF16 activations. We therefore store MoE weights in MXFP8 but dequantize them to BF16 for computation. This retains most of the speed benefits while keeping the sampler closer to the learner. To improve training stability, we reproduce the sampler’s weight quantization in the learner by quantizing MoE weights to MXFP8 and immediately dequantizing them to BF16 for computation.
 
@@ -159,7 +158,7 @@ Figure 8: Rocket is one of the ingredients that enables hill-climbing model prog
 
 The steadiness of our model progress matters as much as where it stands today. Across the run, the climb has continued without plateauing or destabilizing, which makes further progress a predictable function of RL data and compute. This gives us confidence that continuing to scale both will keep carrying our models toward the frontier. Infrastructure is one of the ingredients in this climb, and we look forward to sharing more details and model results soon.
 
-We are continuously improving improving Rocket to support improved RL, longer rollouts, more complex agentic interactions, larger deployments, and other areas. We are particularly excited by the work to prepare Rocket for MAI’s next generation of larger models as we scale towards Superintelligence. If these are problems you want to work on, we are hiring.
+We are continuously improving Rocket to support improved RL, longer rollouts, more complex agentic interactions, larger deployments, and other areas. We are particularly excited by the work to prepare Rocket for MAI’s next generation of larger models as we scale towards Superintelligence. If these are problems you want to work on, we are hiring.
 
 ## Citation
 

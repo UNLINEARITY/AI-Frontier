@@ -6,6 +6,8 @@
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-18 | Nemotron-Labs Cascade-3 model card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) |
+| 2026-12-15 | NVIDIA-Nemotron-3.5-Decision-8B-BF16 model card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) |
 | Unknown | NVIDIA-Nemotron-3.5-Transcribe-30B-A4B model card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8) |
 | Unknown | NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 model card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16) |
 | Unknown | NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 model card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) |

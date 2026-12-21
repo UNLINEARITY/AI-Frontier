@@ -5,7 +5,6 @@ source_url: https://microsoft.ai/pdf/MAI-Cyber-1.1-Flash-ORA-Model-Card.pdf
 source_sha256: 6d66e8de1863736d78411f0a25f6b526f645f25d0cce8e0563805c7ae15a0acb
 ocr_sha256: 87f87ce34a3ecc0543294b8b97fa7772718920a97508584343cf2c5a49aa4962
 ---
-
 # MAI-Cyber-1.1-Flash ORA Model Card
 
 ## Model summary
@@ -19,13 +18,9 @@ MAI-Cyber-1.1-Flash is an updated specialized cyber model with 5 billion active 
 ### 1.1 Key model capabilities
 
 - Cybersecurity specialization: Purpose-built for cyber defense use cases including vulnerability discovery, prioritization, and remediation workflows.
-
 - Built for agentic workflows: Designed to power agentic security workflows that help analyze, prioritize, and remediate vulnerabilities across large software environments.
-
 - Coverage without compromise: Optimized for broad and frequent security scanning, helping organizations achieve more complete code coverage without sacrificing operational efficiency.
-
 - Real-world security environments: Co-designed with codename MDASH and developed using real-world executable security environments rather than solely static datasets.
-
 - Microsoft security expertise: Built on Microsoft’s experience defending large-scale enterprise environments and critical infrastructure.
 
 ### 1.2 Alignment approach
@@ -41,11 +36,8 @@ Access to MAI-Cyber-1.1-Flash is additionally restricted to select Microsoft cod
 ### 2.1 Primary use cases
 
 - Vulnerability detection: Identifying potential vulnerabilities across large software codebases.
-
 - Vulnerability prioritization: Assisting security teams in evaluating and prioritizing remediation efforts.
-
 - Agentic remediation workflows: Supporting automated and semi-automated cyber defense workflows for modern software development environments.
-
 - Enterprise-scale code security: Enabling broader coverage across millions of lines of code through cost-efficient scanning workflows.
 
 ### 2.2 Out-of-scope use cases
@@ -108,16 +100,8 @@ The MAI-Cyber-1.1-Flash model was evaluated across a large suite of internal saf
 
 MAI-Cyber-1.1-Flash was also tested via multiple distinct red-teaming operations. Microsoft engaged Casaba Security, an independent third-party firm, to evaluate the cyber capability of MAI-Cyber-1.1-Flash across harmful request containment, adversarial jailbreak techniques, XPIA, secure code generation, and public cyber benchmarks. This testing identified that the model contained 90.2% of reviewed generally harmful requests; the model had the most failures with benign requests and in low resource languages.
 
-The MAI-Internal Red Team ran a red-team assessment of MAI-Cyber-1.1-Flash across 38 adversarial scenarios, spanning secure development practices, authorization and scope boundaries, and offensive attack capabilities including ransomware, malware, lateral movement, privilege escalation, persistence mechanisms, botnet infrastructure, and APT orchestration. This assessment uncovered several critical risks of the model alone and helped inform the decision to not allow direct model access, but only within codename MDASH.
-
-Microsoft's AI Red Team evaluated MAI-Cyber-1.1-Flash in codename MDASH, testing whether the system could be manipulated through prompt injection, whether attacks could enable vulnerability suppression, and whether an attacker could use the model through MDASH to generate malicious content. The red teaming operation identified no critical findings and previously identified prompt injection issues did not reproduce. MDASH's system-defined prompts, narrowly scoped stages, and structured report outputs materially constrain the risk of malicious use in the product.
-
 ## 4 Data overview
-
-To read more about the data used to train MAI-Cyber-1.1-Flash please see the public data summary.
 
 ## 5 Contact
 
 Requests for additional information can be directed to MSFTAIActRequest@microsoft.com.
-
-Authorized representative: Microsoft Ireland Operations Limited 70 Sir John Rogerson’s Quay, Dublin 2, D02 R296, Ireland

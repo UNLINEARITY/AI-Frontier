@@ -16,15 +16,15 @@ We present *WorldMirror*, a unified feed-forward model for comprehensive 3D geom
 
 # 1 Introduction
 
-Visual geometry learning is fundamental to augmented reality, robotics, and autonomous navigation. Traditional SfM \[43\] and MVS rely on costly iterative optimization. Recently, the field has shifted toward feed-forward foundation models, with models like DUSt3R \[54\] and VGGT \[57\] demonstrating remarkable capabilities in reconstructing geometry from image pairs, videos, and multi-view inputs. Yet, compared to foundation models in other domains, these methods remain limited in scope.
+Visual geometry learning is fundamental to augmented reality, robotics, and autonomous navigation. Traditional SfM [43] and MVS rely on costly iterative optimization. Recently, the field has shifted toward feed-forward foundation models, with models like DUSt3R [54] and VGGT [57] demonstrating remarkable capabilities in reconstructing geometry from image pairs, videos, and multi-view inputs. Yet, compared to foundation models in other domains, these methods remain limited in scope.
 
-Foundation models in language and 2D vision have demonstrated the power of unified architectures that handle diverse inputs and tasks within a single framework. However, no such unified model exists for 3D geometry. Current methods remain fragmented, typically assuming RGB images as the sole input and ignoring auxiliary cues such as camera intrinsics, poses, or depth measurements that are often available in practice. They also target isolated tasks such as depth estimation \[62\], point map regression \[54\], or camera pose prediction \[53\], requiring separate models for each application.
+Foundation models in language and 2D vision have demonstrated the power of unified architectures that handle diverse inputs and tasks within a single framework. However, no such unified model exists for 3D geometry. Current methods remain fragmented, typically assuming RGB images as the sole input and ignoring auxiliary cues such as camera intrinsics, poses, or depth measurements that are often available in practice. They also target isolated tasks such as depth estimation [62], point map regression [54], or camera pose prediction [53], requiring separate models for each application.
 
-We argue that a foundation model for 3D geometry should possess two key properties: (1) accepting flexible inputs that leverage auxiliary cues when available, and (2) producing comprehensive geometric outputs within a single architecture. Recent works have explored these directions separately. Pow3R \[18\] enables prior-conditioned binocular reconstruction but outputs only point maps, while VGGT \[57\] predicts multiple geometric quantities but lacks the ability to incorporate auxiliary inputs. Unifying both properties, however, is non-trivial: flexible input conditioning must generalize across diverse auxiliary modalities without entangling with task-specific designs, while multiple outputs demand careful training strategies that become more complex with heterogeneous inputs.
+We argue that a foundation model for 3D geometry should possess two key properties: (1) accepting flexible inputs that leverage auxiliary cues when available, and (2) producing comprehensive geometric outputs within a single architecture. Recent works have explored these directions separately. Pow3R [18] enables prior-conditioned binocular reconstruction but outputs only point maps, while VGGT [57] predicts multiple geometric quantities but lacks the ability to incorporate auxiliary inputs. Unifying both properties, however, is non-trivial: flexible input conditioning must generalize across diverse auxiliary modalities without entangling with task-specific designs, while multiple outputs demand careful training strategies that become more complex with heterogeneous inputs.
 
 To address these challenges, we introduce WorldMirror, a unified end-to-end framework that performs comprehensive 3D tasks while flexibly leveraging any available geometric modalities. Unlike existing approaches that either focus on prior injection or multi-task prediction in isolation, *WorldMirror* jointly addresses both through two core designs. The first is **Multi-modal Tokenization**, which encodes all input modalities, including images, camera intrinsics, poses, and depth maps, as tokens within a unified sequence, enabling seamless integration of any available priors without architectural modifications. All tokens are then jointly fed into the transformer backbone, allowing the model to reason over heterogeneous inputs in a unified manner. The second is **Unified Spatial Prediction**, a transformer-based architecture with unified decoder heads that handles the full spectrum of tasks from camera and depth estimation to point maps, normals, and novel view synthesis, coordinated by curriculum learning. As expected, we observe that any-modal prior injection does not merely help reconstruction, but universally boosts all output predictions. This emergent synergy highlights the advantage of unifying input flexibility and multi-task prediction within a single architecture, where shared representations enable different modalities and tasks to benefit from each other.
 
-Extensive experiments demonstrate that *WorldMirror* achieves state-of-the-art performance across diverse benchmarks and tasks. It surpasses recent 3D reconstruction methods, such as VGGT \[57\] and $\pi^3$ \[56\] in point map and camera estimation, while outperforming StableNormal \[66\] and GeoWizard \[15\] in surface normal prediction and significantly exceeding recent method AnySplat \[20\] in novel view synthesis.
+Extensive experiments demonstrate that *WorldMirror* achieves state-of-the-art performance across diverse benchmarks and tasks. It surpasses recent 3D reconstruction methods, such as VGGT [57] and $\pi^3$ [56] in point map and camera estimation, while outperforming StableNormal [66] and GeoWizard [15] in surface normal prediction and significantly exceeding recent method AnySplat [20] in novel view synthesis.
 
 We summarize our contributions as follows: (1) We present *WorldMirror*, a unified end-to-end framework for 3D geometry that jointly addresses flexible prior conditioning and comprehensive multi-task prediction within a single model. (2) We propose Multi-modal Tokenization, which treats multiple input types including RGB images, camera intrinsics, poses, and depth as tokens, enabling seamless integration of these geometric priors without architectural modifications. (3) We introduce a Unified Spatial Prediction architecture with a decoupled sequential training that effectively coordinates multi-task training across camera poses, depth, normals, point maps, and novel view synthesis. (4) Extensive experiments demonstrate state-of-the-art performance across diverse benchmarks, outperforming recent methods in point map estimation, camera pose prediction, surface normal estimation, and novel view synthesis.
 
@@ -34,13 +34,13 @@ Figure 1: **Overview of *WorldMirror*.** Our framework employs *Multi-modal Toke
 
 # 2 Related Works
 
-**Feed-Forward 3D Reconstruction.** Feed-forward 3D reconstruction models have emerged as powerful alternatives to traditional SfM/MVS pipelines. DUSt3R \[54\] pioneers point map prediction, with subsequent works improving scalability \[63\], introducing multi-task learning \[57\], and extending to large-scale sequences \[13, 56\]. Building on these advances, *WorldMirror* unifies camera poses, depth, normals, point maps, and 3D Gaussians in a single feed-forward pass.
+**Feed-Forward 3D Reconstruction.** Feed-forward 3D reconstruction models have emerged as powerful alternatives to traditional SfM/MVS pipelines. DUSt3R [54] pioneers point map prediction, with subsequent works improving scalability [63], introducing multi-task learning [57], and extending to large-scale sequences [13, 56]. Building on these advances, *WorldMirror* unifies camera poses, depth, normals, point maps, and 3D Gaussians in a single feed-forward pass.
 
-**3D Prior Guidance.** Traditional methods like COLMAP \[42\] leverage known camera parameters for reconstruction. Learning-based approaches explore various priors: intrinsics for monocular depth \[36\], camera trajectories for video generation \[16, 17\], and multi-modal inputs for sparse-view reconstruction \[18\]. Concurrently, MapAnything \[23\] fuses heterogeneous geometric cues with unified additive priors, while OmniVGGT \[35\] injects priors via per-layer zero-convolution adapters. WorldMirror instead mixes token concatenation (global) with selective dense additions by modality, and further predicts normals and 3D Gaussians for novel view synthesis. We study multi-modal prior injection for versatile spatial prediction under this design.
+**3D Prior Guidance.** Traditional methods like COLMAP [42] leverage known camera parameters for reconstruction. Learning-based approaches explore various priors: intrinsics for monocular depth [36], camera trajectories for video generation [16, 17], and multi-modal inputs for sparse-view reconstruction [18]. Concurrently, MapAnything [23] fuses heterogeneous geometric cues with unified additive priors, while OmniVGGT [35] injects priors via per-layer zero-convolution adapters. WorldMirror instead mixes token concatenation (global) with selective dense additions by modality, and further predicts normals and 3D Gaussians for novel view synthesis. We study multi-modal prior injection for versatile spatial prediction under this design.
 
-**Multi-task Learning.** Multi-task learning (MTL) for dense prediction has been extensively studied, including uncertainty-based loss weighting \[24\], task relationship modeling \[70\], and cross-task representation sharing \[74\]. While joint training succeeds in 2D settings, we find that 3DGS heads (optimizing for rendering) conflict with geometry heads (optimizing for accuracy). We address this via curriculum learning: training geometry tasks first, then the GS head with frozen geometry features.
+**Multi-task Learning.** Multi-task learning (MTL) for dense prediction has been extensively studied, including uncertainty-based loss weighting [24], task relationship modeling [70], and cross-task representation sharing [74]. While joint training succeeds in 2D settings, we find that 3DGS heads (optimizing for rendering) conflict with geometry heads (optimizing for accuracy). We address this via curriculum learning: training geometry tasks first, then the GS head with frozen geometry features.
 
-**Generalizable Novel View Synthesis.** Novel view synthesis has advanced with NeRF \[31\] and 3D Gaussian Splatting \[25\], though these require per-scene optimization. Generalizable methods \[68, 32, 9, 33\] enable feed-forward NVS but often rely on known camera parameters or fixed view counts. Recent pose-free approaches \[65, 20\] eliminate calibration but with limitations in flexibility. We advance beyond these by enabling pose-free NVS with flexible view counts, optional prior injection, and superior rendering quality.
+**Generalizable Novel View Synthesis.** Novel view synthesis has advanced with NeRF [31] and 3D Gaussian Splatting [25], though these require per-scene optimization. Generalizable methods [68, 32, 9, 33] enable feed-forward NVS but often rely on known camera parameters or fixed view counts. Recent pose-free approaches [65, 20] eliminate calibration but with limitations in flexibility. We advance beyond these by enabling pose-free NVS with flexible view counts, optional prior injection, and superior rendering quality.
 
 # 3 Method
 
@@ -70,7 +70,7 @@ Figure 2: **Feed-Forward 3D Gaussians Predicted by *WorldMirror*  with In-The-
 
 To achieve a truly unified multi-task framework, we design a comprehensive architecture that jointly predicts point maps, camera parameters, depth maps, surface normals, and 3D Gaussians within a single feed-forward pass. However, jointly optimizing these tasks poses significant challenges: the entanglement of geometry and appearance learning often limits individual task performance. To address these issues, we introduce a decoupled modeling strategy that separates geometry prediction from appearance reconstruction, along with a curriculum learning scheme that progressively balances task difficulties during training.
 
-**Geometry Modeling.** Inspired by the architecture used in VGGT \[57\], we construct a Transformer backbone with a global–local attention mechanism and multi-head decoders for multi-task regression. The input images along with optional priors are tokenized as described in Sec. 3.1, and the resulting tokens ${\bm{T}}_i$ are fed into the backbone to extract multi-view features ${\bm{F}}_i$. These features are subsequently passed to DPT decoders \[38\] to produce dense predictions, including 3D point maps $\hat{{\bm{P}}}_i$, multi-view depth maps $\hat{{\bm{D}}}_i$, and surface normal maps $\hat{{\bm{N}}}_i$. Additionally, ${\bm{F}}_i$ is processed by an MLP decoder to estimate camera parameters $\hat{{\bm{E}}}_i$.
+**Geometry Modeling.** Inspired by the architecture used in VGGT [57], we construct a Transformer backbone with a global–local attention mechanism and multi-head decoders for multi-task regression. The input images along with optional priors are tokenized as described in Sec. 3.1, and the resulting tokens ${\bm{T}}_i$ are fed into the backbone to extract multi-view features ${\bm{F}}_i$. These features are subsequently passed to DPT decoders [38] to produce dense predictions, including 3D point maps $\hat{{\bm{P}}}_i$, multi-view depth maps $\hat{{\bm{D}}}_i$, and surface normal maps $\hat{{\bm{N}}}_i$. Additionally, ${\bm{F}}_i$ is processed by an MLP decoder to estimate camera parameters $\hat{{\bm{E}}}_i$.
 
 For the surface normal estimation task, which is not included in VGGT, we apply L2 normalization to ensure unit-length vector outputs: $$\begin{equation}
     \hat{{\bm{N}}}_i=\mathtt{DPT}_n(\hat{{\bm{T}}}^{img}_i)~/~||\mathtt{DPT}_n(\hat{{\bm{T}}}^{img}_i)||_2.
@@ -84,11 +84,11 @@ To address the scarcity of ground-truth normal annotations, we leverage both ann
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | Acc. $\downarrow$ | Comp. $\downarrow$ | Acc. $\downarrow$ | Comp. $\downarrow$ | Acc. $\downarrow$ | Comp. $\downarrow$ |  |  |  |  |  |  |
 |  | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. |
-| Fast3R \[63\] | 0.096 | 0.065 | 0.145 | 0.093 | 0.135 | 0.091 | 0.163 | 0.104 | 3.340 | 1.919 | 2.929 | 1.125 |
-| CUT3R \[55\] | 0.094 | 0.051 | 0.101 | 0.050 | 0.104 | 0.041 | 0.079 | 0.031 | 4.742 | 2.600 | 3.400 | 1.316 |
-| FLARE \[72\] | 0.085 | 0.058 | 0.142 | 0.104 | 0.053 | 0.024 | 0.051 | 0.025 | 2.541 | 1.468 | 3.174 | 1.420 |
-| VGGT \[57\] | 0.046 | 0.026 | 0.057 | 0.034 | 0.051 | 0.029 | 0.066 | 0.038 | 1.338 | 0.779 | 1.896 | 0.992 |
-| $\pi^3$\[56\] | 0.048 | 0.028 | 0.072 | 0.047 | 0.026 | 0.015 | 0.028 | 0.014 | 1.198 | 0.646 | 1.849 | 0.607 |
+| Fast3R [63] | 0.096 | 0.065 | 0.145 | 0.093 | 0.135 | 0.091 | 0.163 | 0.104 | 3.340 | 1.919 | 2.929 | 1.125 |
+| CUT3R [55] | 0.094 | 0.051 | 0.101 | 0.050 | 0.104 | 0.041 | 0.079 | 0.031 | 4.742 | 2.600 | 3.400 | 1.316 |
+| FLARE [72] | 0.085 | 0.058 | 0.142 | 0.104 | 0.053 | 0.024 | 0.051 | 0.025 | 2.541 | 1.468 | 3.174 | 1.420 |
+| VGGT [57] | 0.046 | 0.026 | 0.057 | 0.034 | 0.051 | 0.029 | 0.066 | 0.038 | 1.338 | 0.779 | 1.896 | 0.992 |
+| $\pi^3$[56] | 0.048 | 0.028 | 0.072 | 0.047 | 0.026 | 0.015 | 0.028 | 0.014 | 1.198 | 0.646 | 1.849 | 0.607 |
 | WorldMirror | 0.043 | 0.026 | 0.049 | 0.028 | 0.041 | 0.020 | 0.045 | 0.019 | 1.017 | 0.564 | 1.780 | 0.690 |
 | WorldMirror (w/ intrinsics) | 0.042 | 0.028 | 0.048 | 0.026 | 0.041 | 0.020 | 0.045 | 0.019 | 0.977 | 0.542 | 1.762 | 0.682 |
 | WorldMirror (w/ depth) | 0.038 | 0.024 | 0.039 | 0.023 | 0.032 | 0.015 | 0.031 | 0.014 | 0.831 | 0.506 | 1.022 | 0.599 |
@@ -98,14 +98,14 @@ To address the scarcity of ground-truth normal annotations, we leverage both ann
 | **Method** | **RealEstate10K** (mixed, static) | **Sintel** (outdoor, dynamic) | **TUM-dynamics** (indoor, dynamic) |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | RRA@30 $\uparrow$ | RTA@30 $\uparrow$ | AUC@30 $\uparrow$ | ATE$\downarrow$ | RPE trans$\downarrow$ | RPE rot$\downarrow$ | ATE$\downarrow$ | RPE trans$\downarrow$ | RPE rot$\downarrow$ |
-| Fast3R\[63\] | 99.05 | 81.86 | 61.68 | 0.371 | 0.298 | 13.75 | 0.090 | 0.101 | 1.425 |
-| CUT3R \[55\] | 99.82 | 95.10 | 81.47 | 0.217 | 0.070 | 0.636 | 0.047 | 0.015 | 0.451 |
-| FLARE \[72\] | 99.69 | 95.23 | 80.01 | 0.207 | 0.090 | 3.015 | 0.026 | 0.013 | 0.475 |
-| VGGT \[57\] | 99.97 | 93.13 | 77.62 | 0.167 | 0.062 | 0.491 | 0.012 | 0.010 | 0.312 |
-| $\pi^3$ \[56\] | 99.99 | 95.62 | 85.90 | 0.074 | 0.040 | 0.282 | 0.014 | 0.009 | 0.312 |
+| Fast3R[63] | 99.05 | 81.86 | 61.68 | 0.371 | 0.298 | 13.75 | 0.090 | 0.101 | 1.425 |
+| CUT3R [55] | 99.82 | 95.10 | 81.47 | 0.217 | 0.070 | 0.636 | 0.047 | 0.015 | 0.451 |
+| FLARE [72] | 99.69 | 95.23 | 80.01 | 0.207 | 0.090 | 3.015 | 0.026 | 0.013 | 0.475 |
+| VGGT [57] | 99.97 | 93.13 | 77.62 | 0.167 | 0.062 | 0.491 | 0.012 | 0.010 | 0.312 |
+| $\pi^3$ [56] | 99.99 | 95.62 | 85.90 | 0.074 | 0.040 | 0.282 | 0.014 | 0.009 | 0.312 |
 | WorldMirror | 99.99 | 95.81 | 86.28 | 0.096 | 0.058 | 0.490 | 0.010 | 0.009 | 0.297 |
 
-**Appearance Modeling.** We model appearance using 3D Gaussian Splatting to render high-quality novel view images. A special DPT decoder $\mathtt{DPT}_{g}(\cdot)$ is used to regress pixel-wise 3DGS attributes, including position $x_{g}$, color $c_{g}$, opacity $\sigma_{g}$, scale $s_{g}$, and rotation $r_{g}$. The Gaussian positions are computed from the predicted depths $\hat{{\bm{D}}}_{g}$ and ground-truth camera parameters $[{\bm{R}}|{\bm{t}}]$. Gaussian colors are obtained by combining the original image RGB values with a predicted RGB residual. To reduce Gaussian redundancy caused by overlapping regions across multiple views, we cluster and prune per-pixel Gaussians through voxelization, similar to AnySplat \[20\].
+**Appearance Modeling.** We model appearance using 3D Gaussian Splatting to render high-quality novel view images. A special DPT decoder $\mathtt{DPT}_{g}(\cdot)$ is used to regress pixel-wise 3DGS attributes, including position $x_{g}$, color $c_{g}$, opacity $\sigma_{g}$, scale $s_{g}$, and rotation $r_{g}$. The Gaussian positions are computed from the predicted depths $\hat{{\bm{D}}}_{g}$ and ground-truth camera parameters $[{\bm{R}}|{\bm{t}}]$. Gaussian colors are obtained by combining the original image RGB values with a predicted RGB residual. To reduce Gaussian redundancy caused by overlapping regions across multiple views, we cluster and prune per-pixel Gaussians through voxelization, similar to AnySplat [20].
 
 Simultaneously predicting Gaussian attributes, point cloud positions, and camera parameters is inherently challenging, as it constitutes an ill-posed problem. To mitigate the entanglement between geometric and appearance information, we carefully design $\mathtt{DPT}_{g}(\cdot)$ and the novel-view training strategy. Specifically, we apply **dual rendering supervision** on both input and novel views, compelling the model to learn a geometrically consistent 3D representation across viewpoints and effectively suppress floating artifacts. To prevent the accumulation of camera errors from corrupting appearance supervision, 3DGS rendering relies on ground-truth camera parameters rather than predicted ones. Moreover, the GS head predicts Gaussian positions independently instead of reusing outputs from the depth or point map heads, enabling the rendering task to autonomously balance geometric accuracy and appearance quality without degrading other tasks. Finally, we find that these carefully designed components stabilize training and significantly enhance rendering performance, as shown in Tab. 6.
 
@@ -116,13 +116,13 @@ Simultaneously predicting Gaussian attributes, point cloud positions, and camera
 | **Method** | **ScanNet** | **NYUv2** | **iBims-1** |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | mean $\downarrow$ | med $\downarrow$ | $22.5^\circ\uparrow$ | $30^\circ\uparrow$ | mean $\downarrow$ | med $\downarrow$ | $22.5^\circ\uparrow$ | $30^\circ\uparrow$ | mean $\downarrow$ | med $\downarrow$ | $22.5^\circ\uparrow$ | $30^\circ\uparrow$ |
-| OASIS \[10\] | 32.8 | 28.5 | 38.5 | 52.6 | 29.2 | 23.4 | 48.4 | 60.7 | 32.6 | 24.6 | 46.6 | 57.4 |
-| EESNU \[5\] | \- | \- | \- | \- | 16.2 | 8.5 | 77.2 | 83.5 | 20.0 | 8.4 | 73.4 | 78.2 |
-| Omnidata v1 \[14\] | 22.9 | 12.3 | 66.1 | 73.2 | 23.1 | 12.9 | 66.3 | 73.6 | 19.0 | 7.5 | 76.1 | 80.1 |
-| Omnidata v2 \[21\] | 16.2 | 8.5 | 79.5 | 84.7 | 17.2 | 9.7 | 76.5 | 83.0 | 18.2 | 7.0 | 77.4 | 81.1 |
-| DSine \[6\] | 16.2 | 8.3 | 78.7 | 84.4 | 16.4 | 8.4 | 77.7 | 83.5 | 17.1 | 6.1 | 79.0 | 82.3 |
-| GeoWizard \[15\] | 16.7 | 9.5 | 78.3 | 84.2 | 19.5 | 11.7 | 74.5 | 81.6 | 20.4 | 9.4 | 76.4 | 80.6 |
-| StableNormal \[66\] | 16.0 | 9.9 | 81.5 | 86.5 | 18.5 | 11.2 | 77.5 | 83.6 | 17.9 | 8.5 | 80.4 | 83.9 |
+| OASIS [10] | 32.8 | 28.5 | 38.5 | 52.6 | 29.2 | 23.4 | 48.4 | 60.7 | 32.6 | 24.6 | 46.6 | 57.4 |
+| EESNU [5] | \- | \- | \- | \- | 16.2 | 8.5 | 77.2 | 83.5 | 20.0 | 8.4 | 73.4 | 78.2 |
+| Omnidata v1 [14] | 22.9 | 12.3 | 66.1 | 73.2 | 23.1 | 12.9 | 66.3 | 73.6 | 19.0 | 7.5 | 76.1 | 80.1 |
+| Omnidata v2 [21] | 16.2 | 8.5 | 79.5 | 84.7 | 17.2 | 9.7 | 76.5 | 83.0 | 18.2 | 7.0 | 77.4 | 81.1 |
+| DSine [6] | 16.2 | 8.3 | 78.7 | 84.4 | 16.4 | 8.4 | 77.7 | 83.5 | 17.1 | 6.1 | 79.0 | 82.3 |
+| GeoWizard [15] | 16.7 | 9.5 | 78.3 | 84.2 | 19.5 | 11.7 | 74.5 | 81.6 | 20.4 | 9.4 | 76.4 | 80.6 |
+| StableNormal [66] | 16.0 | 9.9 | 81.5 | 86.5 | 18.5 | 11.2 | 77.5 | 83.6 | 17.9 | 8.5 | 80.4 | 83.9 |
 | WorldMirror | 13.8 | 7.3 | 82.5 | 87.3 | 15.1 | 8.0 | 80.1 | 85.7 | 16.6 | 6.4 | 80.1 | 83.7 |
 
 | **Method** | **Prior Condition** | **Resolution** | **DL3DV** (8 Views) | **DL3DV** (24 Views) | **DL3DV** (64 Views) |  |  |  |  |  |  |
@@ -159,9 +159,9 @@ We evaluate *WorldMirror* on comprehensive tasks: point map reconstruction, cam
 
 ## 5.1 Evaluation on Different Tasks
 
-**Point Map Reconstruction.** We evaluate point map reconstruction on scene-level datasets, including 7-Scenes \[46\], NRGBD \[4\] and object-level dataset DTU \[19\], using the same sequence mappings as \[56\]. As shown in Tab. 1, our method without priors already surpasses VGGT and $\pi^3$, with 10.4% and 17.8% accuracy gains on 7-Scenes and DTU. Incorporating priors further improves results; using all priors yields 58.1% and 53.1% accuracy gains on 7-Scenes and NRGBD over our no-prior baseline, demonstrating effective prior utilization.
+**Point Map Reconstruction.** We evaluate point map reconstruction on scene-level datasets, including 7-Scenes [46], NRGBD [4] and object-level dataset DTU [19], using the same sequence mappings as [56]. As shown in Tab. 1, our method without priors already surpasses VGGT and $\pi^3$, with 10.4% and 17.8% accuracy gains on 7-Scenes and DTU. Incorporating priors further improves results; using all priors yields 58.1% and 53.1% accuracy gains on 7-Scenes and NRGBD over our no-prior baseline, demonstrating effective prior utilization.
 
-**Camera Pose Estimation.** Following the protocol of \[56\], we evaluate camera pose estimation on RealEstate10K \[73\], Sintel \[7\], and TUM-dynamics \[49\]. We report RRA, RTA, and AUC@30° for RealEstate10K, and ATE, RPE for Sintel and TUM-dynamics. As shown in Tab. 2, our method achieves superior zero-shot performance on RealEstate10K and TUM-dynamics, while remaining competitive on Sintel despite limited outdoor dynamic scenes data involved in the training datasets.
+**Camera Pose Estimation.** Following the protocol of [56], we evaluate camera pose estimation on RealEstate10K [73], Sintel [7], and TUM-dynamics [49]. We report RRA, RTA, and AUC@30° for RealEstate10K, and ATE, RPE for Sintel and TUM-dynamics. As shown in Tab. 2, our method achieves superior zero-shot performance on RealEstate10K and TUM-dynamics, while remaining competitive on Sintel despite limited outdoor dynamic scenes data involved in the training datasets.
 
 |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -180,9 +180,9 @@ We evaluate *WorldMirror* on comprehensive tasks: point map reconstruction, cam
 | w/o GS DPT | 20.28 | 0.693 | 0.195 | 20.55 | 0.667 | 0.218 | 25.08 | 0.798 | 0.191 |
 | Ours | 20.29 | 0.693 | 0.192 | 20.91 | 0.671 | 0.198 | 25.75 | 0.811 | 0.198 |
 
-**Surface Normal Estimation.** Following \[6\], we evaluate on iBims-1 \[26\], NYUv2 \[47\], and ScanNet \[11\], reporting mean/median angular error and percentage below 22.5°/30.0° thresholds. Tab. 3 shows substantial improvements over existing methods, demonstrating that multi-task learning with shared representations can outperform specialized single-task approaches.
+**Surface Normal Estimation.** Following [6], we evaluate on iBims-1 [26], NYUv2 [47], and ScanNet [11], reporting mean/median angular error and percentage below 22.5°/30.0° thresholds. Tab. 3 shows substantial improvements over existing methods, demonstrating that multi-task learning with shared representations can outperform specialized single-task approaches.
 
-**Novel View Synthesis.** We introduce a multi-resolution benchmark on DL3DV \[29\] following FLARE \[72\] to fairly compare methods with different input resolutions (details in Sec. B.2). As shown in Tab. 4, our method consistently outperforms DepthSplat \[60\] at 8, 24, and 64 views, with gains increasing as view count grows. This improvement likely stems from a combination of our unified architecture and the broader training data scale, where the expanded data coverage provides richer scene diversity and contributes to the observed gains. While acknowledging this data advantage, our unified design still better exploits multi-view correlations as more observations become available. Trained with dynamic resolutions, our model generalizes robustly across varying resolutions and consistently surpasses baselines. Additional results on post-optimization, more input views, and two-view settings are provided in Sec. B.3, Sec. B.4, and Sec. B.5.
+**Novel View Synthesis.** We introduce a multi-resolution benchmark on DL3DV [29] following FLARE [72] to fairly compare methods with different input resolutions (details in Sec. B.2). As shown in Tab. 4, our method consistently outperforms DepthSplat [60] at 8, 24, and 64 views, with gains increasing as view count grows. This improvement likely stems from a combination of our unified architecture and the broader training data scale, where the expanded data coverage provides richer scene diversity and contributes to the observed gains. While acknowledging this data advantage, our unified design still better exploits multi-view correlations as more observations become available. Trained with dynamic resolutions, our model generalizes robustly across varying resolutions and consistently surpasses baselines. Additional results on post-optimization, more input views, and two-view settings are provided in Sec. B.3, Sec. B.4, and Sec. B.5.
 
 ## 5.2 Evaluation on Different Input Configurations
 
@@ -190,13 +190,13 @@ Fig. 5 illustrates how different priors contribute to reconstruction quality, w
 
 ## 5.3 Comparison with Prior-guided Methods
 
-We also compare with recent prior-guided methods Pow3R \[18\] and MapAnything \[23\] under different prior conditions. Note that Pow3R was designed for 2-view reconstruction; we extend it to multi-view scenarios using Procrustes alignment for camera pose estimation. Results are shown in Fig. 4. As demonstrated, *WorldMirror* consistently outperforms both methods across most conditions. Compared to Pow3R, our method employs more multi-view-friendly embedding strategies that better preserve geometric consistency. Compared to MapAnything, our model benefits from fine-tuning on VGGT, leading to improved generalization on out-of-domain data.
+We also compare with recent prior-guided methods Pow3R [18] and MapAnything [23] under different prior conditions. Note that Pow3R was designed for 2-view reconstruction; we extend it to multi-view scenarios using Procrustes alignment for camera pose estimation. Results are shown in Fig. 4. As demonstrated, *WorldMirror* consistently outperforms both methods across most conditions. Compared to Pow3R, our method employs more multi-view-friendly embedding strategies that better preserve geometric consistency. Compared to MapAnything, our model benefits from fine-tuning on VGGT, leading to improved generalization on out-of-domain data.
 
 ## 5.4 Ablation Study
 
 **Prior Embedding Ablation.** We explore different ways of embedding priors in Tab. 5. For camera poses, we experiment with (1) dense Plücker ray embeddings that are added element-wise to the image tokens, and (2) a single token concatenation approach where the pose is compressed into a single token and concatenated to the sequence. For camera intrinsics, we similarly compare dense raymap embeddings that are added to the image tokens versus a single token. Our experiments reveal that the single token approach achieves better performance for embedding both camera poses and intrinsics, suggesting that a compact global representation is more effective than dense per-pixel conditioning while being more efficient.
 
-**Novel View Synthesis Ablation.** Tab. 6 reports ablation analysis on novel view synthesis: (1) We replace ground-truth camera parameters with predicted ones for 3DGS rendering to examine their importance. (2) We remove novel-view rendering supervision similar to \[20\] to assess the necessity of supervising both input and novel views. (3) The GS head predicts all Gaussian attributes except positions, which are derived from depth maps estimated by the Depth head. These studies confirm that both our 3DGS prediction framework and training strategy are essential for optimal performance.
+**Novel View Synthesis Ablation.** Tab. 6 reports ablation analysis on novel view synthesis: (1) We replace ground-truth camera parameters with predicted ones for 3DGS rendering to examine their importance. (2) We remove novel-view rendering supervision similar to [20] to assess the necessity of supervising both input and novel views. (3) The GS head predicts all Gaussian attributes except positions, which are derived from depth maps estimated by the Depth head. These studies confirm that both our 3DGS prediction framework and training strategy are essential for optimal performance.
 
 # 6 Conclusion
 
@@ -376,7 +376,7 @@ Our model is trained end-to-end by minimizing a composite loss function, $\mathc
 
 To enhance robustness in novel views, at each training iteration, we partition the input views $I$ into $K$ candidate context and novel view splits. The pixel overlap rate between the ground truth depth map and camera parameters is computed for each novel view in the context of the candidate context views. The split with the highest pixel overlap rate is selected, with the corresponding context views and novel views being used for further training. Next, based on the selected context images, we regress the 3DGS positions and properties, and render both context view images and novel view images $\hat{I}$. Then, the RGB rendering loss across all views is defined as follows: $$\begin{equation}
 \mathcal{L}_{rgb} = \Sigma_{i=1}^N\|I_i[M_i] - \hat{I}_i[M_i]\| + \lambda_{\text{lpips}} \mathtt{LPIPS}(I_i[M_i], \hat{I_i}[M_i]),
-\end{equation}$$ where $M$ denotes the mask indicating whether the pixels in the current view are visible from the context views, analogous to the novel view mask introduced in \[48\].
+\end{equation}$$ where $M$ denotes the mask indicating whether the pixels in the current view are visible from the context views, analogous to the novel view mask introduced in [48].
 
 To explicitly supervise the locations of the 3D Gaussian splats, we introduce the depth supervision loss $\mathcal{L}_{\text{gsdepth}}$, which enforces consistency between the ground truth depth map and the depth map predicted by the GS head. The formulation of $\mathcal{L}_{gsdepth}$ follows the same definition as Eq. 5. It is worth noting that, instead of using the depth estimated by the depth head to compute the Gaussian positions, we rely on the GS head to directly predict both the positions and other attributes of the splats. This design choice is further validated in our ablation studies (see Tab. 6). However, due to inherent ambiguities in multi-view rendering and potential noise in the ground truth depth, relying solely on $\mathcal{L}_{\text{rgb}}$ and $\mathcal{L}_{gsdepth}$ often leads to the presence of floating points in the predicted 3DGS. To mitigate this issue, we introduce a gradient consistency loss $\mathcal{L}_{\text{consis}}$, which regularizes the gradients of the GS-rendered depth map $\tilde{D}$ to be consistent with the pseudo depth $\hat{D}$ predicted by the depth head: $$\begin{equation}
 \mathcal{L}_{\text{consis}} = \Sigma_{i=1}^N\|{\nabla\hat{D}_i}[\hat{M}_i] - \nabla\tilde{D}_i[\hat{M}_i]\|,
@@ -385,14 +385,14 @@ To explicitly supervise the locations of the 3D Gaussian splats, we introduce th
 | **Method** | **NYU-v2** (Monocular) | **Sintel** (Monocular) | **KITTI** (Video) | **Sintel** (Video) |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | Abs Rel $\downarrow$ | $\delta < 1.25 \uparrow$ | Abs Rel $\downarrow$ | $\delta < 1.25 \uparrow$ | Abs Rel $\downarrow$ | $\delta < 1.25 \uparrow$ | Abs Rel $\downarrow$ | $\delta < 1.25 \uparrow$ |
-| DUSt3R \[54\] | 0.081 | 0.909 | 0.488 | 0.532 | 0.143 | 0.814 | 0.662 | 0.434 |
-| MASt3R \[27\] | 0.11 | 0.865 | 0.413 | 0.569 | 0.115 | 0.848 | 0.558 | 0.487 |
-| MonST3R \[71\] | 0.094 | 0.887 | 0.492 | 0.525 | 0.107 | 0.884 | 0.399 | 0.519 |
-| Fast3R \[63\] | 0.093 | 0.898 | 0.544 | 0.509 | 0.138 | 0.834 | 0.638 | 0.422 |
-| CUT3R \[55\] | 0.081 | 0.914 | 0.418 | 0.52 | 0.122 | 0.876 | 0.417 | 0.507 |
-| FLARE \[72\] | 0.089 | 0.898 | 0.606 | 0.402 | 0.356 | 0.57 | 0.729 | 0.336 |
-| VGGT \[57\] | 0.056 | 0.951 | 0.606 | 0.599 | <u>0.062</u> | <u>0.969</u> | 0.299 | 0.638 |
-| $\pi^3$ \[56\] | <u>0.054</u> | <u>0.956</u> | **0.277** | <u>0.614</u> | **0.038** | **0.986** | **0.233** | <u>0.664</u> |
+| DUSt3R [54] | 0.081 | 0.909 | 0.488 | 0.532 | 0.143 | 0.814 | 0.662 | 0.434 |
+| MASt3R [27] | 0.11 | 0.865 | 0.413 | 0.569 | 0.115 | 0.848 | 0.558 | 0.487 |
+| MonST3R [71] | 0.094 | 0.887 | 0.492 | 0.525 | 0.107 | 0.884 | 0.399 | 0.519 |
+| Fast3R [63] | 0.093 | 0.898 | 0.544 | 0.509 | 0.138 | 0.834 | 0.638 | 0.422 |
+| CUT3R [55] | 0.081 | 0.914 | 0.418 | 0.52 | 0.122 | 0.876 | 0.417 | 0.507 |
+| FLARE [72] | 0.089 | 0.898 | 0.606 | 0.402 | 0.356 | 0.57 | 0.729 | 0.336 |
+| VGGT [57] | 0.056 | 0.951 | 0.606 | 0.599 | <u>0.062</u> | <u>0.969</u> | 0.299 | 0.638 |
+| $\pi^3$ [56] | <u>0.054</u> | <u>0.956</u> | **0.277** | <u>0.614</u> | **0.038** | **0.986** | **0.233** | <u>0.664</u> |
 | **WorldMirror** | **0.052** | **0.957** | <u>0.339</u> | **0.624** | 0.063 | 0.968 | <u>0.289</u> | **0.668** |
 
 | **Method** | **Iterations** | **RealEstate10K** (32 views) | **DL3DV** (64 views) | **VRNeRF** (64 views) |  |  |  |  |  |  |  |  |  |
@@ -412,7 +412,7 @@ To explicitly supervise the locations of the 3D Gaussian splats, we introduce th
 
 **Implementation Details.** Our model undergoes a two-phase training process. Initially, we train for 100 epochs using multi-modal prior prompting with a normal head, followed by 50 epochs of fine-tuning with a Gaussian head. Throughout both phases, we implement dynamic image resolutions, maintaining total pixel counts between 100,000 and 250,000, while sampling aspect ratios from 0.5 to 2.0. We employ a dynamic batch sizing approach similar to VGGT, processing 24 images per GPU across a cluster of 32 H20 GPUs. Our optimization strategy features parameter-specific learning rates: 2e-5 for patch embedding layers, 1e-4 for alternated attention modules and pre-trained pointmap, depth, and camera head, and 2e-4 for newly introduced parameters. We use a CosineAnnealing scheduler that gradually decreases from maximum to minimum values following a cosine curve. For our composite loss function, we carefully balance component weights as follows: $\lambda_{\text{points}}=1.0$, $\lambda_{\text{depth}}=1.0$, $\lambda_{\text{cam}}=5.0$, $\lambda_{\text{normal}}=1.0$, $\lambda_{\text{3dgs}}=1.0$, $\lambda_{\text{lpips}}=0.05$, $\lambda_{\text{gsdepth}}=0.1$, $\lambda_{\text{consis}}=0.1$.
 
-**Training Data.** The training data comprises a diverse collection of 15 datasets spanning various scene types and capture conditions. This heterogeneous mix includes both established benchmarks and recent collections: DL3DV \[29\], BlenderMVS \[64\], TartanAir \[52\], ASE \[34\], Unreal4K \[51\], Habitat \[41\], MapFree \[3\], MVS-Synth \[1\], ArkitScenes \[12\], ScanNet++ \[67\], MegaDepth \[2\], Hypersim \[40\], Matterport3D \[8\], Co3dv2 \[39\], and WildRGBD \[58\] datasets. This extensive dataset aggregation provides rich supervision across indoor/outdoor environments, real/synthetic scenes, and static/dynamic objects, enabling our model to learn generalizable geometric representations.
+**Training Data.** The training data comprises a diverse collection of 15 datasets spanning various scene types and capture conditions. This heterogeneous mix includes both established benchmarks and recent collections: DL3DV [29], BlenderMVS [64], TartanAir [52], ASE [34], Unreal4K [51], Habitat [41], MapFree [3], MVS-Synth [1], ArkitScenes [12], ScanNet++ [67], MegaDepth [2], Hypersim [40], Matterport3D [8], Co3dv2 [39], and WildRGBD [58] datasets. This extensive dataset aggregation provides rich supervision across indoor/outdoor environments, real/synthetic scenes, and static/dynamic objects, enabling our model to learn generalizable geometric representations.
 
 # B Additional Comparisons
 
@@ -422,15 +422,15 @@ In Tab. 7, we evaluate *WorldMirror* in comparison with contemporary approache
 
 ## B.2 Implementation details for the evaluation of novel view synthesis
 
-We evaluate zero-shot novel view synthesis on three datasets: RealEstate10K \[73\], DL3DV \[29\], and VR-NeRF \[59\] under both sparse-view and dense-view settings. For RealEstate10K, we randomly sample 200 scenes from the NopoSplat \[65\] test split, using 3 novel views per scene in the sparse-view setting and 4 novel views per scene in the dense-view setting. For DL3DV, we follow the FLARE test split and evaluate in 112 unseen scenes, each containing 9 novel views. For VR-NeRF, consistent with AnySplat, we select 5 scenes, each with 64 input views and 6 novel views. For calculating the rendering metrics, we follow the *test-time camera pose alignment* introduced by AnySplat to ensure fair evaluation.
+We evaluate zero-shot novel view synthesis on three datasets: RealEstate10K [73], DL3DV [29], and VR-NeRF [59] under both sparse-view and dense-view settings. For RealEstate10K, we randomly sample 200 scenes from the NopoSplat [65] test split, using 3 novel views per scene in the sparse-view setting and 4 novel views per scene in the dense-view setting. For DL3DV, we follow the FLARE test split and evaluate in 112 unseen scenes, each containing 9 novel views. For VR-NeRF, consistent with AnySplat, we select 5 scenes, each with 64 input views and 6 novel views. For calculating the rendering metrics, we follow the *test-time camera pose alignment* introduced by AnySplat to ensure fair evaluation.
 
 Tab. 9 reports the quantitative evaluation results at a unified resolution of $518\times378$ for novel view synthesis under the feed-forward setting. Our method achieves substantial improvements over the previous state-of-the-art AnySplat, with consistent gains across all metrics on both datasets, demonstrating the effectiveness of our unified geometric representation for high-quality view synthesis.
 
 | **Method** | **RealEstate10K** (2 views) | **DL3DV** (8 views) | **RealEstate10K** (32 views) | **DL3DV** (64 views) |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
-| FLARE \[72\] | 16.33 | 0.574 | 0.410 | 15.35 | 0.516 | 0.591 | \- | \- | \- | \- | \- | \- |
-| AnySplat \[20\] | 17.62 | 0.616 | 0.242 | 18.31 | 0.569 | 0.258 | 19.96 | 0.718 | 0.234 | 18.40 | 0.602 | 0.286 |
+| FLARE [72] | 16.33 | 0.574 | 0.410 | 15.35 | 0.516 | 0.591 | \- | \- | \- | \- | \- | \- |
+| AnySplat [20] | 17.62 | 0.616 | 0.242 | 18.31 | 0.569 | 0.258 | 19.96 | 0.718 | 0.234 | 18.40 | 0.602 | 0.286 |
 | WorldMirror | 20.62 | 0.706 | 0.187 | 20.92 | 0.667 | 0.203 | 25.14 | 0.859 | 0.109 | 21.25 | 0.703 | 0.223 |
 | WorldMirror (w/ intrinsics) | <u>22.03</u> | <u>0.765</u> | <u>0.165</u> | <u>22.08</u> | <u>0.723</u> | <u>0.175</u> | <u>25.71</u> | <u>0.877</u> | **0.101** | <u>21.55</u> | <u>0.731</u> | <u>0.207</u> |
 | WorldMirror (w/ camera pose) | 20.84 | 0.713 | 0.182 | 21.18 | 0.674 | 0.197 | 25.14 | 0.865 | <u>0.107</u> | 21.28 | 0.700 | 0.222 |
@@ -439,16 +439,16 @@ Tab. 9 reports the quantitative evaluation results at a unified resolution of $
 | **Method** | **MatrixCity** (100 views) | **MatrixCity** (150 views) | **MatrixCity** (200 views) |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
-| 3D-GS \[25\] | 18.21 | 0.568 | 0.445 | 18.86 | 0.593 | 0.412 | 19.54 | 0.612 | 0.388 |
-| Mip-Splatting \[69\] | 17.97 | 0.536 | 0.450 | 18.24 | 0.579 | 0.438 | 18.63 | 0.588 | 0.414 |
-| AnySplat \[20\] | 20.51 | 0.620 | **0.347** | 19.24 | 0.601 | 0.399 | 19.18 | 0.605 | 0.397 |
+| 3D-GS [25] | 18.21 | 0.568 | 0.445 | 18.86 | 0.593 | 0.412 | 19.54 | 0.612 | 0.388 |
+| Mip-Splatting [69] | 17.97 | 0.536 | 0.450 | 18.24 | 0.579 | 0.438 | 18.63 | 0.588 | 0.414 |
+| AnySplat [20] | 20.51 | 0.620 | **0.347** | 19.24 | 0.601 | 0.399 | 19.18 | 0.605 | 0.397 |
 | **WorldMirror** | **20.88** | **0.640** | 0.360 | **20.62** | **0.626** | **0.370** | **20.36** | **0.630** | **0.375** |
 
 | **Method** | **Prior-Type** | **RealEstate10K** (2 views) | **DL3DV** (2 views) |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
-| NoPoSplat \[65\] | Intrinsics | **25.06** | **0.836** | 0.164 | 19.00 | 0.575 | 0.350 |
-| AnySplat \[20\] | None | 18.01 | 0.602 | 0.207 | 13.56 | 0.368 | 0.338 |
+| NoPoSplat [65] | Intrinsics | **25.06** | **0.836** | 0.164 | 19.00 | 0.575 | 0.350 |
+| AnySplat [20] | None | 18.01 | 0.602 | 0.207 | 13.56 | 0.368 | 0.338 |
 | WorldMirror | None | 23.48 | 0.805 | 0.124 | 18.41 | 0.582 | 0.270 |
 | WorldMirror | Intrinsics | 23.89 | 0.826 | **0.113** | **19.08** | **0.636** | **0.250** |
 
@@ -460,11 +460,11 @@ As shown in Tab. 8, we compare (i) feed-forward baselines and (ii) post-optimiz
 
 ## B.4 Novel view synthesis with large-scale multi-view inputs
 
-We evaluate novel view synthesis with 100, 150, and 200 input views on the MatrixCity dataset \[28\]. Following AnySplat \[20\], we use a resolution of $448\times448$ for all methods and compare *WorldMirror*  with AnySplat \[20\], 3D-GS \[25\], and Mip-Splatting \[69\]. As shown in the Tab. 10, the experiment demonstrates that our method generalizes far beyond the maximum of 24 input views used during training, and achieves superior performance to both feed-forward and optimization-based approaches, without any post-processing or additional refinement.
+We evaluate novel view synthesis with 100, 150, and 200 input views on the MatrixCity dataset [28]. Following AnySplat [20], we use a resolution of $448\times448$ for all methods and compare *WorldMirror*  with AnySplat [20], 3D-GS [25], and Mip-Splatting [69]. As shown in the Tab. 10, the experiment demonstrates that our method generalizes far beyond the maximum of 24 input views used during training, and achieves superior performance to both feed-forward and optimization-based approaches, without any post-processing or additional refinement.
 
 ## B.5 Novel view synthesis in the two-view setting
 
-We conduct two-view NVS experiments on both RealEstate10K \[73\] and DL3DV \[29\] compared with NoPoSplat \[65\]. NoPoSplat takes inputs at a resolution of $256\times256$, whereas AnySplat \[20\] and *WorldMirror* use input images at $406\times406$ (center-cropping and resizing to ensure an equivalent receptive field to $256\times256$). All methods are evaluated at $256\times256$ by downsampling the rendered results. As shown in the Tab. 11, our model is not trained specifically on RealEstate10K for the two-view setting, yet it achieves performance comparable to NoPoSplat across most metrics. Moreover, when compared to AnySplat, which more closely matches our training configuration, our method substantially outperforms it.
+We conduct two-view NVS experiments on both RealEstate10K [73] and DL3DV [29] compared with NoPoSplat [65]. NoPoSplat takes inputs at a resolution of $256\times256$, whereas AnySplat [20] and *WorldMirror* use input images at $406\times406$ (center-cropping and resizing to ensure an equivalent receptive field to $256\times256$). All methods are evaluated at $256\times256$ by downsampling the rendered results. As shown in the Tab. 11, our model is not trained specifically on RealEstate10K for the two-view setting, yet it achieves performance comparable to NoPoSplat across most metrics. Moreover, when compared to AnySplat, which more closely matches our training configuration, our method substantially outperforms it.
 
 | **Prior Type** | **Noise Level** | **7S-Acc.** $\downarrow$ | **7S-Comp.** $\downarrow$ | **DTU-Acc.** $\downarrow$ | **DTU-Comp.** $\downarrow$ |
 |:---|:---|:--:|:--:|:--:|:--:|
@@ -488,7 +488,7 @@ Figure 6: **Geometric Priors Boosts Model’s Feed-Forward Performance across Al
 
 ## B.6 Additional experiments under different input configurations
 
-To demonstrate the benefits of incorporating priors into model predictions, we evaluate model performance across various input configurations. We present four key metrics: the inlier ratio at a relative threshold of 1.03% of points and depths, the area under the curve at a 5° error threshold (AUC@5), and the average focal error in pixels, measured across the ETH3D \[44\] and DTU \[19\] datasets. As shown in Fig.6, incorporating even a single modality prior yields dual benefits: it enhances both the corresponding task prediction and the model’s capacity to infer other geometric attributes.
+To demonstrate the benefits of incorporating priors into model predictions, we evaluate model performance across various input configurations. We present four key metrics: the inlier ratio at a relative threshold of 1.03% of points and depths, the area under the curve at a 5° error threshold (AUC@5), and the average focal error in pixels, measured across the ETH3D [44] and DTU [19] datasets. As shown in Fig.6, incorporating even a single modality prior yields dual benefits: it enhances both the corresponding task prediction and the model’s capacity to infer other geometric attributes.
 
 # C Additional Ablation Studies
 
@@ -519,7 +519,7 @@ Table 14: **Sensitivity analysis on the prior dropout probability $p$.** Perform
 
 # D Robustness to Noisy or Low-Quality Priors
 
-To evaluate the robustness of our method to noisy or low-quality priors, we conducted comprehensive experiments with controlled noise injection across different prior types. Following Pow3R \[18\], we designed realistic noise patterns that simulate real-world sensor inaccuracies and calibration errors.
+To evaluate the robustness of our method to noisy or low-quality priors, we conducted comprehensive experiments with controlled noise injection across different prior types. Following Pow3R [18], we designed realistic noise patterns that simulate real-world sensor inaccuracies and calibration errors.
 
 **Noise injection settings.** For Camera Pose, we follow Pow3R and apply rotational noise by rotating the rotation matrix clockwise by 0° (clean), 20°, and 40°. In addition to rotation errors, we also consider isotropic Gaussian noise on the camera translation component with standard deviation $\sigma=0.0$ (clean), $0.05$, and $0.1$. For Camera Intrinsics, we follow Pow3R and scale the intrinsic parameters by factors of $1.0\times$ (clean), $0.8\times$, and $0.6\times$. For Depth Prior, we apply pixel-wise multiplicative noise to depth maps by scaling each pixel with a random factor $\sim \mathcal{N}(1.0, \sigma)$, where $\sigma=0.0$ (clean), $0.05$, and $0.1$. We evaluate reconstruction quality on 7-Scenes and DTU datasets, comparing against the baseline model without any priors (None). The results are shown in Tab. 12.
 
@@ -547,7 +547,7 @@ To demonstrate that depth prior normalization improves relative geometry, we con
 | Unnormalized | 0.11 | 0.12 | 0.66 | 0.67 | 2.60 | 5.96 | 0.52 | 0.51 |
 | Normalized (Ours) | **0.06** | **0.06** | **0.77** | **0.78** | **0.79** | **0.97** | **0.70** | **0.71** |
 
-The substantial improvement demonstrates that normalized depth effectively provides geometric priors for better relative-scale reconstruction. We hypothesize this is because normalization offers several key advantages: (1) Consistent Feature Range: Normalization maps depth values from diverse scenes with varying absolute scales into a unified \[0,1\] range, enabling the model to learn consistent depth-to-geometry mappings across different environments. (2) Improved Training Stability: Unnormalized depth values can vary by orders of magnitude across scenes, leading to unstable gradients during training. Normalization mitigates this issue by providing a bounded input space.
+The substantial improvement demonstrates that normalized depth effectively provides geometric priors for better relative-scale reconstruction. We hypothesize this is because normalization offers several key advantages: (1) Consistent Feature Range: Normalization maps depth values from diverse scenes with varying absolute scales into a unified [0,1] range, enabling the model to learn consistent depth-to-geometry mappings across different environments. (2) Improved Training Stability: Unnormalized depth values can vary by orders of magnitude across scenes, leading to unstable gradients during training. Normalization mitigates this issue by providing a bounded input space.
 
 # F More Details of Training and Inference
 
@@ -564,7 +564,7 @@ We evaluate the GPU memory requirements on a single H20 GPU with input resolutio
 |     256     |   23.732   |    23.050    |  23.050   |   23.050   |  60.540  |
 |     512     |   42.102   |    41.421    |  41.421   |   41.421   |   OOM    |
 
-The memory consumption scales approximately linearly with the number of input views for most prediction tasks (camera, pointmap, depth, normal), growing from $\sim$5GB for single-view to $\sim$23GB for 256 views. However, the 3D Gaussian Splatting task exhibits significantly higher memory usage (60.5GB for 256 views), primarily due to additional convolutional layers in the GS head that decode high-dimensional Gaussian attributes (position, rotation, scaling, opacity, spherical harmonics) from dense feature maps. Further memory reduction could be achieved through optimized attention mechanisms and more compact 3D representations, following recent approaches like FastVGGT \[45\] and ReSplat \[61\], which we leave for future work.
+The memory consumption scales approximately linearly with the number of input views for most prediction tasks (camera, pointmap, depth, normal), growing from $\sim$5GB for single-view to $\sim$23GB for 256 views. However, the 3D Gaussian Splatting task exhibits significantly higher memory usage (60.5GB for 256 views), primarily due to additional convolutional layers in the GS head that decode high-dimensional Gaussian attributes (position, rotation, scaling, opacity, spherical harmonics) from dense feature maps. Further memory reduction could be achieved through optimized attention mechanisms and more compact 3D representations, following recent approaches like FastVGGT [45] and ReSplat [61], which we leave for future work.
 
 ## F.2 Maximum Number of Input Views
 
@@ -595,11 +595,11 @@ We agree that a systematic comparison under uniform hardware is crucial. We prov
 
 Table 19: **Inference speed comparison across different methods and view counts.** Median inference times are measured in milliseconds.
 
-As shown in Tab. 19, *WorldMirror*  (Geo) matches VGGT’s latency, indicating that our prior injection adds negligible computational cost. The full model introduces $\sim$13% overhead at 64 views but completes all five tasks in a single forward pass. Regarding practical usability, the 3DGS head is modular and on-demand. At 64 views, the Geo model uses 9.96 GB of memory, while the Full model uses 17.82 GB; both fit comfortably on a single GPU. Furthermore, techniques such as chunked rendering or efficient attention mechanisms \[13, 45\] can be employed to further reduce memory consumption for higher view counts.
+As shown in Tab. 19, *WorldMirror*  (Geo) matches VGGT’s latency, indicating that our prior injection adds negligible computational cost. The full model introduces $\sim$13% overhead at 64 views but completes all five tasks in a single forward pass. Regarding practical usability, the 3DGS head is modular and on-demand. At 64 views, the Geo model uses 9.96 GB of memory, while the Full model uses 17.82 GB; both fit comfortably on a single GPU. Furthermore, techniques such as chunked rendering or efficient attention mechanisms [13, 45] can be employed to further reduce memory consumption for higher view counts.
 
 # G Limitations and Future Works
 
-Despite the promising results achieved by our approach, several limitations remain. First, our method demonstrates suboptimal performance on dynamic scenes and autonomous driving environments \[30\], primarily due to the under-representation of such data in our training distribution. We plan to address this through strategic dataset expansion to enhance model generalization \[56\]. In addition, incorporating physical motion priors \[37\] to enhance the model’s capability in dynamic environments represents a promising direction for future research. Additionally, our current implementation supports input resolutions ranging from 300 to 700 pixels and cannot effectively handle scenarios where the number of input views reaches into the thousands. This constraint becomes particularly apparent when running on consumer-grade GPUs. Future work will explore computational optimizations \[50\] to improve model efficiency and enable processing of longer visual sequences with reduced memory requirements.
+Despite the promising results achieved by our approach, several limitations remain. First, our method demonstrates suboptimal performance on dynamic scenes and autonomous driving environments [30], primarily due to the under-representation of such data in our training distribution. We plan to address this through strategic dataset expansion to enhance model generalization [56]. In addition, incorporating physical motion priors [37] to enhance the model’s capability in dynamic environments represents a promising direction for future research. Additionally, our current implementation supports input resolutions ranging from 300 to 700 pixels and cannot effectively handle scenarios where the number of input views reaches into the thousands. This constraint becomes particularly apparent when running on consumer-grade GPUs. Future work will explore computational optimizations [50] to improve model efficiency and enable processing of longer visual sequences with reduced memory requirements.
 
 # H More Visual Results
 
@@ -615,7 +615,7 @@ We provide additional visual comparisons of point map reconstruction in Fig. 9 
 
 ## I.1 Surface Reconstruction.
 
-*WorldMirror* supports high-quality 3D surface reconstruction with the predicted smooth normal maps. As shown in <span style="color: black">Fig. 7</span>, by leveraging the predicted normals instead of traditional geometric normal estimation from point clouds, *WorldMirror*  produces a cleaner surface with sharp details via Poisson surface reconstruction \[22\].
+*WorldMirror* supports high-quality 3D surface reconstruction with the predicted smooth normal maps. As shown in <span style="color: black">Fig. 7</span>, by leveraging the predicted normals instead of traditional geometric normal estimation from point clouds, *WorldMirror*  produces a cleaner surface with sharp details via Poisson surface reconstruction [22].
 
 ![](images/0b8d884e6d6b200a288b5475e6d29f4f6134a04c67e33545b173bad423dd8340.webp)
 

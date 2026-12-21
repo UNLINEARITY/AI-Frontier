@@ -10,22 +10,21 @@ arxiv_main_tex: main.tex
 ---
 # Phi-4-Mini Technical Report: Compact yet Powerful Multimodal Language Models via Mixture-of-LoRAs
 
-Microsoft[^2]
+Microsoft<sup>2</sup>
 
 **Abstract**
 
-We introduce **`Phi-4-Mini`** and **`Phi-4-Multimodal`**, compact yet highly capable language and multimodal models. **`Phi-4-Mini`** is a 3.8-billion-parameter language model trained on high-quality web and synthetic data, significantly outperforming recent open-source models of similar size and matching the performance of models twice its size on math and coding tasks requiring complex reasoning. This achievement is driven by a carefully curated synthetic data recipe emphasizing high-quality math and coding datasets. Compared to its predecessor, `Phi-3.5-Mini`, **`Phi-4-Mini`** features an expanded vocabulary size of 200K tokens to better support multilingual applications, as well as group query attention for more efficient long-sequence generation. **`Phi-4-Multimodal`** is a multimodal model that integrates text, vision, and speech/audio input modalities into a single model. Its novel modality extension approach leverages LoRA adapters and modality-specific routers to allow multiple inference modes combining various modalities without interference. For example, it now ranks first in the OpenASR leaderboard to date, although the LoRA component of the speech/audio modality has just 460 million parameters. **`Phi-4-Multimodal`** supports scenarios involving (vision + language), (vision + speech), and (speech/audio) inputs, outperforming larger vision-language and speech-language models on a wide range of tasks. Additionally, we experiment to further train `Phi-4-Mini` to enhance its reasoning capabilities.[^1]. Despite its compact 3.8-billion-parameter size, this experimental version achieves reasoning performance on par with or surpassing significantly larger models, including `DeepSeek-R1-Distill-Qwen-7B` and `DeepSeek-R1-Distill-Llama-8B`.
+We introduce **`Phi-4-Mini`** and **`Phi-4-Multimodal`**, compact yet highly capable language and multimodal models. **`Phi-4-Mini`** is a 3.8-billion-parameter language model trained on high-quality web and synthetic data, significantly outperforming recent open-source models of similar size and matching the performance of models twice its size on math and coding tasks requiring complex reasoning. This achievement is driven by a carefully curated synthetic data recipe emphasizing high-quality math and coding datasets. Compared to its predecessor, `Phi-3.5-Mini`, **`Phi-4-Mini`** features an expanded vocabulary size of 200K tokens to better support multilingual applications, as well as group query attention for more efficient long-sequence generation. **`Phi-4-Multimodal`** is a multimodal model that integrates text, vision, and speech/audio input modalities into a single model. Its novel modality extension approach leverages LoRA adapters and modality-specific routers to allow multiple inference modes combining various modalities without interference. For example, it now ranks first in the OpenASR leaderboard to date, although the LoRA component of the speech/audio modality has just 460 million parameters. **`Phi-4-Multimodal`** supports scenarios involving (vision + language), (vision + speech), and (speech/audio) inputs, outperforming larger vision-language and speech-language models on a wide range of tasks. Additionally, we experiment to further train `Phi-4-Mini` to enhance its reasoning capabilities.<sup>1</sup>. Despite its compact 3.8-billion-parameter size, this experimental version achieves reasoning performance on par with or surpassing significantly larger models, including `DeepSeek-R1-Distill-Qwen-7B` and `DeepSeek-R1-Distill-Llama-8B`.
 
 # 1 Introduction
 
-The Phi family of models \[5, 1\] have shown that carefully curated and synthesized data enables Small Language Models (SLMs) to achieve highly competitive performance despite having a significantly smaller number of parameters. These models demonstrate comparable results to much larger models. Building on the success of the Phi family of language models, we extend their capabilities to handle additional modalities — such as vision and audio, achieving significant progress akin to private models like GPT \[42\], Claude \[7\], and Gemini \[88\].
+The Phi family of models [5, 1] have shown that carefully curated and synthesized data enables Small Language Models (SLMs) to achieve highly competitive performance despite having a significantly smaller number of parameters. These models demonstrate comparable results to much larger models. Building on the success of the Phi family of language models, we extend their capabilities to handle additional modalities — such as vision and audio, achieving significant progress akin to private models like GPT [42], Claude [7], and Gemini [88].
 
-In this report, we introduce `Phi-4-Multimodal`, a unified multimodal SLM that supports multiple inference modes combining various modalities (e.g., text-only, text + image, speech/audio, speech + image) within a single model checkpoint. `Phi-4-Multimodal` employs a novel “mixture of LoRAs" technique, enabling multimodal capabilities by integrating modality-specific LoRAs while keeping the base language model entirely frozen. Our findings show this technique outperforms existing approaches (e.g., cross-attention designs \[3, 4\]) and achieves comparable performance to fully fine-tuned models on multimodal benchmarks. Additionally, the design of `Phi-4-Multimodal` is highly extensible, allowing seamless integration of new LoRAs to support additional modalities without impacting existing ones.
+In this report, we introduce `Phi-4-Multimodal`, a unified multimodal SLM that supports multiple inference modes combining various modalities (e.g., text-only, text + image, speech/audio, speech + image) within a single model checkpoint. `Phi-4-Multimodal` employs a novel “mixture of LoRAs” technique, enabling multimodal capabilities by integrating modality-specific LoRAs while keeping the base language model entirely frozen. Our findings show this technique outperforms existing approaches (e.g., cross-attention designs [3, 4]) and achieves comparable performance to fully fine-tuned models on multimodal benchmarks. Additionally, the design of `Phi-4-Multimodal` is highly extensible, allowing seamless integration of new LoRAs to support additional modalities without impacting existing ones.
 
-Our training process comprises multiple stages, including language training (encompassing both pre-training and post-training) and then expansion of the language backbone to vision and speech/audio modalities. For the language model, we train `Phi-4-Mini` using high-quality, reasoning-rich text data. Notably, we include curated, high-quality code datasets to enhance performance on coding tasks. Once the language model training is complete, we freeze the language model and implement our “Mixture of LoRAs” technique to proceed with the multimodal training stage. Specifically, we train two additional LoRA modules alongside modality-specific encoders and projectors to enable vision-related tasks (e.g., vision-language and vision-speech) and speech/audio-related tasks (e.g., speech-language). Both of them contain pretraining and post-training stages for modality alignment and instruction finetuning, respectively. We also explore the reasoning potential of `Phi-4-Mini` to create a compact yet powerful model that rivals substantially larger state-of-the-art reasoning systems, such as `DeepSeek-R1-Distill-Qwen-7B` and `DeepSeek-R1-Distill-Llama-8B` \[38\].\
-The key contributions of this model are listed below.
+Our training process comprises multiple stages, including language training (encompassing both pre-training and post-training) and then expansion of the language backbone to vision and speech/audio modalities. For the language model, we train `Phi-4-Mini` using high-quality, reasoning-rich text data. Notably, we include curated, high-quality code datasets to enhance performance on coding tasks. Once the language model training is complete, we freeze the language model and implement our “Mixture of LoRAs” technique to proceed with the multimodal training stage. Specifically, we train two additional LoRA modules alongside modality-specific encoders and projectors to enable vision-related tasks (e.g., vision-language and vision-speech) and speech/audio-related tasks (e.g., speech-language). Both of them contain pretraining and post-training stages for modality alignment and instruction finetuning, respectively. We also explore the reasoning potential of `Phi-4-Mini` to create a compact yet powerful model that rivals substantially larger state-of-the-art reasoning systems, such as `DeepSeek-R1-Distill-Qwen-7B` and `DeepSeek-R1-Distill-Llama-8B` [38]. The key contributions of this model are listed below.
 
-1.  **Unified Multi-Modality Support**: In contrast to existing methods \[87, 23\] that employ separate models for different modalities, `Phi-4-Multimodal` is designed as a unified model capable of efficiently handling multiple modality scenarios. By leveraging the Mixture of LoRAs \[43\], `Phi-4-Multimodal` extends multimodal capabilities while minimizing interference between modalities. This approach enables seamless integration and ensures consistent performance across tasks involving text, images, and speech/audio.
+1.  **Unified Multi-Modality Support**: In contrast to existing methods [87, 23] that employ separate models for different modalities, `Phi-4-Multimodal` is designed as a unified model capable of efficiently handling multiple modality scenarios. By leveraging the Mixture of LoRAs [43], `Phi-4-Multimodal` extends multimodal capabilities while minimizing interference between modalities. This approach enables seamless integration and ensures consistent performance across tasks involving text, images, and speech/audio.
 
 2.  **Remarkable Language Performance for the size**: The language models achieve state-of-the-art performance in natural language understanding and generation for its size category. It demonstrates exceptional reasoning and mathematical capabilities, making it well-suited for complex problem-solving and knowledge-based tasks.
 
@@ -39,17 +38,17 @@ The key contributions of this model are listed below.
 
 # 2 Model architecture
 
-The `Phi-4-Mini` series comprises two state-of-the-art small models: a language model (`Phi-4-Mini`) and a multimodal model (`Phi-4-Multimodal`) that integrates language, vision, and speech/audio modalities. All Phi-4-Mini models use the tokenizer $\text{o200k}\_\text{base}$ tiktoken [^3] with a vocabulary size of 200,064 intended to support multilingual and multimodal input and output more efficiently. All models are based on decoder-only Transformer \[90\] and support 128K context length based on LongRoPE \[30\].
+The `Phi-4-Mini` series comprises two state-of-the-art small models: a language model (`Phi-4-Mini`) and a multimodal model (`Phi-4-Multimodal`) that integrates language, vision, and speech/audio modalities. All Phi-4-Mini models use the tokenizer $\text{o200k}\_\text{base}$ tiktoken<sup>3</sup> with a vocabulary size of 200,064 intended to support multilingual and multimodal input and output more efficiently. All models are based on decoder-only Transformer [90] and support 128K context length based on LongRoPE [30].
 
 ## 2.1 Language model architecture
 
-`Phi-4-Mini` and `Phi-4-Multimodal` share the same language model backbone. `Phi-4-Mini` consist of 32 Transformer layers with hidden state size of 3,072 and tied input / output embedding which reduces the memory consumption significantly while providing much wider coverage of vocabularies compared **Phi-3.5**. Each Transformer block includes an attention mechanism based on Group Query Attention (GQA) \[6\], which optimizes key and value memory (KV cache) usage for long-context generation. Specifically, the model employs 24 query heads and 8 key/value heads, reducing KV cache consumption to one-third of its standard size. Additionally, in the RoPE configuration \[76\], a fractional RoPE dimension is used, ensuring that 25% of the attention head dimension remains position-agnostic. This design supports smoother handling of longer contexts. To determine the peak learning rate, we follow \[9\] with $LR^*(D)=BD^{-0.32}$ where $B$ is a constant we tune for this specific model and $D$ is the total number of training tokens. We fit $B$ by tuning across $D=12.5B,25B,37.5B,50B$.
+`Phi-4-Mini` and `Phi-4-Multimodal` share the same language model backbone. `Phi-4-Mini` consist of 32 Transformer layers with hidden state size of 3,072 and tied input / output embedding which reduces the memory consumption significantly while providing much wider coverage of vocabularies compared **Phi-3.5**. Each Transformer block includes an attention mechanism based on Group Query Attention (GQA) [6], which optimizes key and value memory (KV cache) usage for long-context generation. Specifically, the model employs 24 query heads and 8 key/value heads, reducing KV cache consumption to one-third of its standard size. Additionally, in the RoPE configuration [76], a fractional RoPE dimension is used, ensuring that 25% of the attention head dimension remains position-agnostic. This design supports smoother handling of longer contexts. To determine the peak learning rate, we follow [9] with $LR^*(D)=BD^{-0.32}$ where $B$ is a constant we tune for this specific model and $D$ is the total number of training tokens. We fit $B$ by tuning across $D=12.5B,25B,37.5B,50B$.
 
 ## 2.2 Multimodal model architecture
 
-To integrate vision as an input modality, numerous vision-language models have been developed, including the LLava series \[57, 56, 61\], QWenVL series \[10, 91\], InternVL series \[22, 23, 21\], InternLM-XComposer series \[108, 31\], Molmo \[25\], and NVLM \[29\]. Similarly, for audio input, notable contributions include Qwen2-Audio \[24\], InternLM-XComposer2.5-Omnilive \[106\], InternOmni, Mini-Omni \[96\], and GLM4-Voice \[107\].
+To integrate vision as an input modality, numerous vision-language models have been developed, including the LLava series [57, 56, 61], QWenVL series [10, 91], InternVL series [22, 23, 21], InternLM-XComposer series [108, 31], Molmo [25], and NVLM [29]. Similarly, for audio input, notable contributions include Qwen2-Audio [24], InternLM-XComposer2.5-Omnilive [106], InternOmni, Mini-Omni [96], and GLM4-Voice [107].
 
-However, in order to enable modality-specific functionality, these multimodal models generally require fine-tuning the base language model, which often diminishes its original language capabilities. Consequently, supporting diverse input signals without compromising quality necessitates deploying multiple models—a particularly challenging limitation for resource-constrained devices. To address this, LLama-Vision \[26\] adopts a strategy inspired by Flamingo  \[3\], adding extra cross-attention layers while preserving the core language model. However, this approach will result in reduced performance on vision-language benchmarks compared to fully fine-tuned models. To fill the performance gap, NVLM \[29\] further explores a hybrid framework, employing joint supervised fine-tuning with high-quality text SFT data. Yet, this approach only examines limited language benchmarks and does not address additional training stages often required after SFT.
+However, in order to enable modality-specific functionality, these multimodal models generally require fine-tuning the base language model, which often diminishes its original language capabilities. Consequently, supporting diverse input signals without compromising quality necessitates deploying multiple models—a particularly challenging limitation for resource-constrained devices. To address this, LLama-Vision [26] adopts a strategy inspired by Flamingo [3], adding extra cross-attention layers while preserving the core language model. However, this approach will result in reduced performance on vision-language benchmarks compared to fully fine-tuned models. To fill the performance gap, NVLM [29] further explores a hybrid framework, employing joint supervised fine-tuning with high-quality text SFT data. Yet, this approach only examines limited language benchmarks and does not address additional training stages often required after SFT.
 
 ![](images/41a8ad390e9eaa4887ebf1a45de2a19bae17f9c9cb34b1923924da2eca37182f.webp)
 
@@ -61,15 +60,15 @@ We adopt the mixture of LoRAs design for our `Phi-4-Multimodal` architecture to 
 
 #### Vision modality.
 
-The vision modality is implemented with an image encoder, a projector to align the vision and text embeddings and a LoRA adaptor. The vision encoder is based on SigLIP-400M that is finetuned with LLM2CLIP \[44\] on large scale image-text pairs with resolution $448\times448$ . The projector is a 2-layer MLP that maps the vision features dimension to the text embedding dimension. Extra LoRA is added on all the linear layers in the language decoder and only deployed in the supervised fine tuning (SFT) stage. The image encoder and projector introduce 440M model parameters while the vision adapter $LoRA_V$ consumes another 370M model parameters.
+The vision modality is implemented with an image encoder, a projector to align the vision and text embeddings and a LoRA adaptor. The vision encoder is based on SigLIP-400M that is finetuned with LLM2CLIP [44] on large scale image-text pairs with resolution $448\times448$. The projector is a 2-layer MLP that maps the vision features dimension to the text embedding dimension. Extra LoRA is added on all the linear layers in the language decoder and only deployed in the supervised fine tuning (SFT) stage. The image encoder and projector introduce 440M model parameters while the vision adapter $LoRA_V$ consumes another 370M model parameters.
 
-In order to enable the model to process images with diverse resolution effectively and efficiently, we proposed a new dynamic multi-crop strategy. Specifically, given a target image, we first compute the crop number for each side by dividing the original size by the crop-size, i.e. $\lceil \frac{H}{C}\rceil \times \lceil \frac{W}{C}\rceil$, where $H, W, C$ are the image height, width and crop size respectively. If the total crop number is within the maximum number, i.e., $16$ in the pretraining stage and $36$ in SFT, we just slightly resize the image to let it fit the size given by the computed image crops. Otherwise, we will leverage the strategy proposed in InternVL2 \[23\] that find the crop number by matching the best aspect ratio. Compared to InternVL2, the key benefits of our strategy is to avoid resizing one small image (e.g., $28\times 448$) to unreasonable large size when looking for the closest image aspect ratio.
+In order to enable the model to process images with diverse resolution effectively and efficiently, we proposed a new dynamic multi-crop strategy. Specifically, given a target image, we first compute the crop number for each side by dividing the original size by the crop-size, i.e. $\lceil \frac{H}{C}\rceil \times \lceil \frac{W}{C}\rceil$, where $H, W, C$ are the image height, width and crop size respectively. If the total crop number is within the maximum number, i.e., $16$ in the pretraining stage and $36$ in SFT, we just slightly resize the image to let it fit the size given by the computed image crops. Otherwise, we will leverage the strategy proposed in InternVL2 [23] that find the crop number by matching the best aspect ratio. Compared to InternVL2, the key benefits of our strategy is to avoid resizing one small image (e.g., $28\times 448$) to unreasonable large size when looking for the closest image aspect ratio.
 
 #### Speech and Audio Modality:
 
 The speech/audio inputs we used are 80-dim log-Mel filter-bank features with the frame rate of 10ms. To enable `Phi-4-Multimodal` speech and audio functions, we connect a pre-trained audio encoder and `Phi-4-Mini` through an audio adapter. In addition, LoRA is applied on the language decoder to improve the performance of speech/audio benchmarks while preserving the text capability. The introduced modules for the speech/audio modality include:
 
-- An audio encoder, which consists 3 convolutions layers and 24 conformer blocks \[37\] with 1024 attention dimensions, 1536 feed-forward dimensions, and 16 attention heads. The convolution layers contribute to a sub-sampling rate of 8, and thus 80ms token rate for the language decoder.
+- An audio encoder, which consists 3 convolutions layers and 24 conformer blocks [37] with 1024 attention dimensions, 1536 feed-forward dimensions, and 16 attention heads. The convolution layers contribute to a sub-sampling rate of 8, and thus 80ms token rate for the language decoder.
 
 - An audio projector, which is a 2-layer MLP that maps the 1024-dim speech features to the text embedding space of 3072 dimensions, similar to the vision projector.
 
@@ -89,7 +88,7 @@ The overall training pipeline for multimodal learning consists of vision trainin
 
 With the `Phi-4-Mini` language model, we conduct a two-stage paradigm for speech and audio training, also known as speech/audio pre-training and post-training. In the pre-training stage, we use large-scale automatic speech recognition (ASR) data to align the audio encoder and `Phi-4-Mini` in the semantic space. In this stage, the encoder and projector is updated with a learning rate of 4e-5 for 50k steps while the language decoder is frozen. We initialize the audio encoder with a pre-trained encoder from the attention-based encoder decoder (AED) ASR model.
 
-After the pre-training stage, the model can only perform the ASR task. To unlock the instruction following capability of `Phi-4-Multimodal` for variety of speech and audio tasks, we continue to train the model with about 100M curated speech and audio SFT samples (after weighted up) as the speech post-training stage. Please refer to Section 3.4.2 for data details. In speech/audio post-training, the audio encoder is frozen. We update the audio projector and $LoRA_A$ with a learning rate of 1e-4 for another 50k steps. We consider different maximum audio lengths for different tasks in post-training. For speech summarization task, we train up to 30-minute audio (22.5k tokens). For other tasks, the maximum audio exposed in training is 30s (375 tokens). If we consider the 128k context length for language decoder, theoretically `Phi-4-Multimodal` can support a maximum 2.8 hours of audio as out of the box inference. It is worth noting that we have not fine tuned the model on such long audio data and it may need further fine tuning to practically support such use cases.
+After the pre-training stage, the model can only perform the ASR task. To unlock the instruction following capability of `Phi-4-Multimodal` for variety of speech and audio tasks, we continue to train the model with about 100M curated speech and audio SFT samples (after weighted up) as the speech post-training stage. Please refer to Section 3.4.2 for data details. In speech/audio post-training, the audio encoder is frozen. We update the audio projector and $LoRA_A$ with a learning rate of 1e-4 for another 50k steps. We consider different maximum audio lengths for different tasks in post-training. For speech summarization task, we train up to 30-minute audio (22.5k tokens). For other tasks, the maximum audio exposed in training is 30s (375 tokens). If we consider the 128k context length for language decoder, theoretically `Phi-4-Multimodal` can support a maximum 2.8 hours of audio as out of the box inference. It is worth noting that we have not fine tuned the model on such long audio data and it may need further fine tuning to practically support such use cases.
 
 #### Vision-speech Joint Training.
 
@@ -97,7 +96,7 @@ The vision-speech joint training is conducted after vision post-training and spe
 
 #### Reasoning Training
 
-Recent studies have suggested that training a robust reasoning model only requires a small amount of high-quality data, such as LIMO \[97\] and S1K \[69\]. However, we propose a fundamentally different training paradigm for SLM: we need to conduct a pre-training phase on extensive reasoning data to capture general reasoning chains, and then perform careful fine-tuning on curated SFT or preference data. The continued training of `Phi-4-Mini` for reasoning proceeds in three distinct stages. 1) First, building on `Phi-4-Mini`, the model is pre-trained on approximately 60 billion reasoning CoT tokens generated by frontier reasoning LLMs, after which rejection sampling is employed to filter out incorrect outputs. This allows the reasoning extension of `Phi-4-Mini` to learn the reasoning chains produced by these models. 2) In the second stage, the model is fine-tuned on a smaller but carefully curated dataset of around 200K high-quality CoT samples, chosen to cover diverse domains and varying difficulty levels. 3) Roll-Out DPO: finally, in the third stage, we label filtered incorrect outputs as “dis-preferred” and their corrected counterparts as ‘preferred’, compiling a new dataset of 300K preference samples for DPO training.
+Recent studies have suggested that training a robust reasoning model only requires a small amount of high-quality data, such as LIMO [97] and S1K [69]. However, we propose a fundamentally different training paradigm for SLM: we need to conduct a pre-training phase on extensive reasoning data to capture general reasoning chains, and then perform careful fine-tuning on curated SFT or preference data. The continued training of `Phi-4-Mini` for reasoning proceeds in three distinct stages. 1) First, building on `Phi-4-Mini`, the model is pre-trained on approximately 60 billion reasoning CoT tokens generated by frontier reasoning LLMs, after which rejection sampling is employed to filter out incorrect outputs. This allows the reasoning extension of `Phi-4-Mini` to learn the reasoning chains produced by these models. 2) In the second stage, the model is fine-tuned on a smaller but carefully curated dataset of around 200K high-quality CoT samples, chosen to cover diverse domains and varying difficulty levels. 3) Roll-Out DPO: finally, in the third stage, we label filtered incorrect outputs as “dis-preferred” and their corrected counterparts as ‘preferred’, compiling a new dataset of 300K preference samples for DPO training.
 
 # 3 Data and training details
 
@@ -111,7 +110,7 @@ Compared with Phi-3.5-Mini, we improved the quality of the pre-training data fro
 
 2.  *Better math and coding data*: For the math and coding data, we have augmented our original data with a specific instruction-based math and coding data set. This enhancement has resulted in effective results in math, coding and reasoning.
 
-3.  *Better synthetic data*: we incorporated Phi-4 synthetic data  \[1\] into this model training with the same processing and decontamination.
+3.  *Better synthetic data*: we incorporated Phi-4 synthetic data [1] into this model training with the same processing and decontamination.
 
 4.  *Better data mixture*: With the better classifiers, we re-tuned the data mixture with ablation experiments. Especially we increased the ratio for the reasoning data. That gives us a boost for the model quality.
 
@@ -139,7 +138,7 @@ The training data for speech/audio functions can be categorized into two types: 
 
 ### 3.4.1 Pre-training Data
 
-Despite that the audio encoder is initialized from a well-trained ASR model as mentioned in Sec. 2.2, the speech and text latent spaces differ. To pre-train the adapter and reduce the modality gap between the speech and text sequences, we curate a dataset of approximately 2M hours of anonymized in-house speech-text pairs with strong/weak ASR supervisions, covering the eight supported languages [^4].
+Despite that the audio encoder is initialized from a well-trained ASR model as mentioned in Sec. 2.2, the speech and text latent spaces differ. To pre-train the adapter and reduce the modality gap between the speech and text sequences, we curate a dataset of approximately 2M hours of anonymized in-house speech-text pairs with strong/weak ASR supervisions, covering the eight supported languages<sup>4</sup>.
 
 ### 3.4.2 Post-training Data
 
@@ -163,7 +162,7 @@ SQA and SQQA training data contain synthetic QA pairs from real speech and synth
 
 - Synthetic spoken query (audio) for SQQA: SQA is tasked to respond speech context plus text query. Responding to spoken query directly is also an important capability for `Phi-4-Multimodal`. Consequently, We sample from the language post-training data and convert the text query to audio query using our internal zero-shot TTS system.
 
-- Synthetic LM response for SQQA: Similar to \[35\], we synthetically generate responses for speech prompts by prompting the language model with the ASR transcripts of those prompts. The LM response data can improve the SQQA robustness of `Phi-4-Multimodal` in real scenarios because of more diverse spoken queries sampled from the ASR training data.
+- Synthetic LM response for SQQA: Similar to [35], we synthetically generate responses for speech prompts by prompting the language model with the ASR transcripts of those prompts. The LM response data can improve the SQQA robustness of `Phi-4-Multimodal` in real scenarios because of more diverse spoken queries sampled from the ASR training data.
 
 The total SQA and SQAQA data contribute to 26M weighted SFT examples.
 
@@ -173,49 +172,45 @@ The summarization training data is assembled from anonymized audio recordings pa
 
 #### Audio Understanding Data.
 
-The audio understanding data contributes to around 17M weighted SFT examples sourced from public. The dataset is created in the form of (audio, question, answer) tuples, where “audio” contains speech, audio, and music inputs. Similar to  \[36\], the question and answer pairs are generated from GPT4 based on audio transcripts and/or meta information.\
+The audio understanding data contributes to around 17M weighted SFT examples sourced from public. The dataset is created in the form of (audio, question, answer) tuples, where "audio" contains speech, audio, and music inputs. Similar to [36], the question and answer pairs are generated from GPT4 based on audio transcripts and/or meta information.\
 In addition the task-specific data, we also include audio safety data in speech/audio post-training. Please refer to Sec. 5.2 for the details of audio safety data. For all the public data, we utilize our Azure PII Detector[^5] to identify and handle Personally Identifiable Information (PII). The training examples with PII detected are removed for privacy concerns.
 
 # 4 Evaluation
 
 ## 4.1 Multimodal Benchmarks
 
-width=1.0,center
-
 |  | `Phi-4-Multimodal`, 5.6B | Phi-3.5-Vision, 4.2B | Qwen2.5-VL-3B, 3.8B, | InternVL2.5-4B, 3.7B | Qwen2.5-VL-7B, 8.3B , | InternVL2.5-8B, 8.1B | Gemini-2.0-Flash-, Lite-prv-02-05 | Gemini-2.0-, Flash | Claude-3.5, -Sonnet | GPT-4o, -mini | GPT-4o, - |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  |  |  |  |  |  |  |  |  |  |  |
-| MMMU , (val) \[99\] | 55.1 | 43.0 | 47.0 | 48.3 | 51.8 | 50.6 | 54.1 | 64.7 | 55.8 | 52.1 | 61.7 |
-| MMMUPro , (standard/vision) \[102\] | 38.5 , (39.7/37.3) | 21.8 , (25.5/18.0) | 29.9 , (31.8/28.0) | 32.4 , (36.1/28.6) | 38.7 , (39.5/37.9) | 34.4 , (39.0/29.8) | 45.1 , (45.8/44.3) | 54.4 , (57.1/51.6) | 54.3 , (56.5/52.1) | 40.8 , (44.0/37.7) | 53.0 , (55.3/50.7) |
-| ScienceQA , (test) \[59\] | 97.5 | 91.3 | 79.4 | 96.2 | 87.7 | 97.3 | 85.0 | 88.3 | 81.2 | 84.0 | 88.2 |
-| MathVista , (testmini) \[49\] | 62.4 | 43.9 | 60.8 | 51.2 | 67.8 | 56.7 | 57.6 | 47.2 | 56.9 | 38.8 | 56.1 |
-| Inter-GPS , (test) \[52\] | 48.6 | 36.3 | 48.3 | 53.7 | 52.7 | 54.1 | 57.9 | 65.4 | 47.1 | 39.9 | 49.1 |
-| MMBench , (dev-en) \[51\] | 86.7 | 81.9 | 84.3 | 86.8 | 87.8 | 88.2 | 85.0 | 90.0 | 86.7 | 83.8 | 89.0 |
-| POPE , (test) \[50\] | 85.6 | 86.1 | 87.9 | 89.4 | 87.5 | 89.1 | 87.5 | 88.0 | 82.6 | 83.6 | 86.5 |
-| AI2D , (test) \[47\] | 82.3 | 78.1 | 78.4 | 80.0 | 82.6 | 83.0 | 77.6 | 82.1 | 70.6 | 75.2 | 83.8 |
-| ChartQA , (test) \[68\] | 81.4 | 81.8 | 80.0 | 79.1 | 85.0 | 81.0 | 73.0 | 79.0 | 78.4 | 54.5 | 75.1 |
-| TextVQA , (test) \[79\] | 75.6 | 72.0 | 76.8 | 70.9 | 77.7 | 74.8 | 72.9 | 74.4 | 58.6 | 70.9 | 73.1 |
-| DocVQA , (test) \[67\] | 93.2 | 69.3 | 93.9 | 91.6 | 95.7 | 93.0 | 91.2 | 92.1 | 95.2 | 84.2 | 90.9 |
-| InfoVQA , (test) \[63\] | 72.7 | 36.6 | 77.1 | 72.1 | 82.6 | 77.6 | 73.0 | 77.8 | 74.3 | 59.5 | 71.9 |
+| MMMU , (val) [99] | 55.1 | 43.0 | 47.0 | 48.3 | 51.8 | 50.6 | 54.1 | 64.7 | 55.8 | 52.1 | 61.7 |
+| MMMUPro , (standard/vision) [102] | 38.5 , (39.7/37.3) | 21.8 , (25.5/18.0) | 29.9 , (31.8/28.0) | 32.4 , (36.1/28.6) | 38.7 , (39.5/37.9) | 34.4 , (39.0/29.8) | 45.1 , (45.8/44.3) | 54.4 , (57.1/51.6) | 54.3 , (56.5/52.1) | 40.8 , (44.0/37.7) | 53.0 , (55.3/50.7) |
+| ScienceQA , (test) [59] | 97.5 | 91.3 | 79.4 | 96.2 | 87.7 | 97.3 | 85.0 | 88.3 | 81.2 | 84.0 | 88.2 |
+| MathVista , (testmini) [49] | 62.4 | 43.9 | 60.8 | 51.2 | 67.8 | 56.7 | 57.6 | 47.2 | 56.9 | 38.8 | 56.1 |
+| Inter-GPS , (test) [52] | 48.6 | 36.3 | 48.3 | 53.7 | 52.7 | 54.1 | 57.9 | 65.4 | 47.1 | 39.9 | 49.1 |
+| MMBench , (dev-en) [51] | 86.7 | 81.9 | 84.3 | 86.8 | 87.8 | 88.2 | 85.0 | 90.0 | 86.7 | 83.8 | 89.0 |
+| POPE , (test) [50] | 85.6 | 86.1 | 87.9 | 89.4 | 87.5 | 89.1 | 87.5 | 88.0 | 82.6 | 83.6 | 86.5 |
+| AI2D , (test) [47] | 82.3 | 78.1 | 78.4 | 80.0 | 82.6 | 83.0 | 77.6 | 82.1 | 70.6 | 75.2 | 83.8 |
+| ChartQA , (test) [68] | 81.4 | 81.8 | 80.0 | 79.1 | 85.0 | 81.0 | 73.0 | 79.0 | 78.4 | 54.5 | 75.1 |
+| TextVQA , (test) [79] | 75.6 | 72.0 | 76.8 | 70.9 | 77.7 | 74.8 | 72.9 | 74.4 | 58.6 | 70.9 | 73.1 |
+| DocVQA , (test) [67] | 93.2 | 69.3 | 93.9 | 91.6 | 95.7 | 93.0 | 91.2 | 92.1 | 95.2 | 84.2 | 90.9 |
+| InfoVQA , (test) [63] | 72.7 | 36.6 | 77.1 | 72.1 | 82.6 | 77.6 | 73.0 | 77.8 | 74.3 | 59.5 | 71.9 |
 | OCRBench |  |  |  |  |  |  |  |  |  |  |  |
-| \[55\] | 84.4 | 63.8 | 82.2 | 71.6 | 87.7 | 74.8 | 75.7 | 81.0 | 77.0 | 77.1 | 77.7 |
+| [55] | 84.4 | 63.8 | 82.2 | 71.6 | 87.7 | 74.8 | 75.7 | 81.0 | 77.0 | 77.1 | 77.7 |
 |  |  |  |  |  |  |  |  |  |  |  |  |
-| BLINK , (test) \[34\] | 61.3 | 57.0 | 48.1 | 51.2 | 55.3 | 52.5 | 59.3 | 64.0 | 56.9 | 51.9 | 62.4 |
-| VideoMME-16Frame , (test) \[32\] | 55.0 | 50.8 | 56.5 | 57.3 | 58.2 | 58.7 | 58.8 | 65.5 | 60.2 | 61.2 | 68.2 |
+| BLINK , (test) [34] | 61.3 | 57.0 | 48.1 | 51.2 | 55.3 | 52.5 | 59.3 | 64.0 | 56.9 | 51.9 | 62.4 |
+| VideoMME-16Frame , (test) [32] | 55.0 | 50.8 | 56.5 | 57.3 | 58.2 | 58.7 | 58.8 | 65.5 | 60.2 | 61.2 | 68.2 |
 |  |  |  |  |  |  |  |  |  |  |  |  |
 | **Average** | **72.0** | **60.9** | **68.7** | **68.8** | **73.3** | **71.1** | **70.2** | **74.3** | **69.1** | **63.8** | **72.4** |
 
 Table 1: Comparison results on public vision-language benchmarks. All the reported numbers are produced with the exact same internal pipeline to ensure that the numbers are comparable. These numbers might differ from other published numbers due to slightly different prompts. $*$ Note that for MathVista number of Gemini-2.0-Flash, we find the low performance is because its output sometimes cannot follow the format defined in the input instruction and the evaluation script cannot parse the answer easily.
 
-width=0.75,center
-
 |  | `Phi-4-Multimodal`, 5.6B | InternOmni , 8.7B | Gemini-2.0-Flash-, Lite-prv-02-05 | Gemini-2.0-, Flash |
 |:--:|:--:|:--:|:--:|:--:|
 |  |  |  |  |  |
-| ShareGPT4o_AI2D\[22\] | 68.9 | 53.9 | 62.0 | 69.4 |
-| ShareGPT4o_ChartQA\[22\] | 69.0 | 56.1 | 35.5 | 51.3 |
-| ShareGPT4o_DocVQA\[22\] | 87.3 | 79.9 | 76.0 | 80.3 |
-| ShareGPT4o_InfoVQA\[22\] | 63.7 | 60.3 | 59.4 | 63.6 |
+| ShareGPT4o_AI2D[22] | 68.9 | 53.9 | 62.0 | 69.4 |
+| ShareGPT4o_ChartQA[22] | 69.0 | 56.1 | 35.5 | 51.3 |
+| ShareGPT4o_DocVQA[22] | 87.3 | 79.9 | 76.0 | 80.3 |
+| ShareGPT4o_InfoVQA[22] | 63.7 | 60.3 | 59.4 | 63.6 |
 |  |  |  |  |  |
 | **Average** | **72.2** | **62.6** | **58.2** | **66.2** |
 
@@ -223,17 +218,17 @@ Table 2: Comparison results on public vision-speech benchmarks. All the reported
 
 ### 4.1.1 Vision Benchmarks
 
-We report in Table 1 the evaluation results of `Phi-4-Multimodal` on 13 open-source academic single-image vision-language benchmarks, 2 open-source multi-image/video vision-language benchmarks, and 4 vision-speech benchmarks. Additionally, we compare `Phi-4-Multimodal` with multiple state-of-the-art open-source models: our previous Phi-3.5-Vision \[5\], Qwen2.5-VL-3B & 7B \[87\], InternVL2.5-4B & 8B \[21\], and close-sourced multimodal models Gemini \[85\], Claude-3.5 \[7\][^6], and GPT-4o \[42\][^7]. For most benchmarks, we used the same internal evaluation pipeline as in Phi-3.5-Vision \[5\] to ensure fair comparisons across all baseline methods. For benchmarks (e.g., DocVQA and InfoVQA) requiring submission to an evaluation server, we directly utilized results reported in previous papers for baseline methods and submitted our own evaluations to the server to obtain results for `Phi-4-Multimodal`.
+We report in Table 1 the evaluation results of `Phi-4-Multimodal` on 13 open-source academic single-image vision-language benchmarks, 2 open-source multi-image/video vision-language benchmarks, and 4 vision-speech benchmarks. Additionally, we compare `Phi-4-Multimodal` with multiple state-of-the-art open-source models: our previous Phi-3.5-Vision [5], Qwen2.5-VL-3B & 7B [87], InternVL2.5-4B & 8B [21], and close-sourced multimodal models Gemini [85], Claude-3.5 \[7\][^6], and GPT-4o \[42\][^7]. For most benchmarks, we used the same internal evaluation pipeline as in Phi-3.5-Vision [5] to ensure fair comparisons across all baseline methods. For benchmarks (e.g., DocVQA and InfoVQA) requiring submission to an evaluation server, we directly utilized results reported in previous papers for baseline methods and submitted our own evaluations to the server to obtain results for `Phi-4-Multimodal`.
 
-For single-image vision-language benchmarks, the evaluations assess reasoning and perceptual capabilities across various domains, including but not limited to science, charts, OCR, and general knowledge. For multi-image/video vision-language benchmarks, we used one multi-image benchmark (BLINK \[33\]) and one video benchmark (VideoMME \[32\]). In the case of VideoMME, the evaluation setup is same as the one used in Phi-3.5-Vision \[5\], where 16 frames are extracted from each video by sampling frames at a rate ensuring uniform time coverage. These benchmarks evaluate perceptual capabilities across multiple images/frames and text, covering scenarios such as art and style recognition, forensic detection, and video understanding. For vision-speech benchmarks, we adopted four existing benchmarks from InternOmni \[22\], which convert text prompts into speech format for evaluation on four vision-language benchmarks. Since Claude and GPT-4o endpoints do not support audio input along with images, we do not report their numbers here. For Gemini models, promting with only image and speech input will generate free-form responses that are difficult to extract and evaluate. Therefore, we add the corresponding text instructions to prompt the model to respond with one of ABCD options or single-word-or-phrase answers for the respective ShareGPT4o benchmark.
+For single-image vision-language benchmarks, the evaluations assess reasoning and perceptual capabilities across various domains, including but not limited to science, charts, OCR, and general knowledge. For multi-image/video vision-language benchmarks, we used one multi-image benchmark (BLINK [33]) and one video benchmark (VideoMME [32]). In the case of VideoMME, the evaluation setup is same as the one used in Phi-3.5-Vision [5], where 16 frames are extracted from each video by sampling frames at a rate ensuring uniform time coverage. These benchmarks evaluate perceptual capabilities across multiple images/frames and text, covering scenarios such as art and style recognition, forensic detection, and video understanding. For vision-speech benchmarks, we adopted four existing benchmarks from InternOmni [22], which convert text prompts into speech format for evaluation on four vision-language benchmarks. Since Claude and GPT-4o endpoints do not support audio input along with images, we do not report their numbers here. For Gemini models, promting with only image and speech input will generate free-form responses that are difficult to extract and evaluate. Therefore, we add the corresponding text instructions to prompt the model to respond with one of ABCD options or single-word-or-phrase answers for the respective ShareGPT4o benchmark.
 
 From the results in Table 1 and Table 2, we summarize `Phi-4-Multimodal`’s performance as follows:
 
-- On vision-language benchmarks, `Phi-4-Multimodal` demonstrates significant improvements over our previous model Phi-3.5-Vision \[5\] and outperforms baseline models of similar sizes overall. Notably, in chart understanding and science reasoning tasks, `Phi-4-Multimodal` even surpasses some close-sourced models like Gemini and GPT-4o. We have shown one demo case in Figure 2.
+- On vision-language benchmarks, `Phi-4-Multimodal` demonstrates significant improvements over our previous model Phi-3.5-Vision [5] and outperforms baseline models of similar sizes overall. Notably, in chart understanding and science reasoning tasks, `Phi-4-Multimodal` even surpasses some close-sourced models like Gemini and GPT-4o. We have shown one demo case in Figure 2.
 
 - On vision-speech benchmarks, `Phi-4-Multimodal` significantly outperforms InternOmni and Gemini-2.0-Flash by a large margin, which have larger model sizes. For instance, on ShareGPT4o_AI2D and ShareGPT4o_ChartQA benchmarks, `Phi-4-Multimodal` achieves more than 10 points higher performance than InternOmni.
 
-- Unlike other open-source vision-language models that fully fine-tune their base language models (often resulting in performance degradation on pure language benchmarks), `Phi-4-Multimodal` keeps the language model entirely frozen by only incorporating additional fine-tunable LoRA modules. This approach ensures that language performance remains unchanged for pure text inputs. While some academic efforts aim to enable multimodal capabilities while preserving original language performance (e.g., through added cross-attention layers \[4, 29\]), these techniques often lead to performance drops on vision-language benchmarks compared to fully fine-tuned large language models. Our proposed LoRA solution provides a novel perspective for the community, maintaining language capabilities while achieving minimal performance loss on multimodal benchmarks compared to fully fine-tuned baselines.
+- Unlike other open-source vision-language models that fully fine-tune their base language models (often resulting in performance degradation on pure language benchmarks), `Phi-4-Multimodal` keeps the language model entirely frozen by only incorporating additional fine-tunable LoRA modules. This approach ensures that language performance remains unchanged for pure text inputs. While some academic efforts aim to enable multimodal capabilities while preserving original language performance (e.g., through added cross-attention layers [4, 29]), these techniques often lead to performance drops on vision-language benchmarks compared to fully fine-tuned large language models. Our proposed LoRA solution provides a novel perspective for the community, maintaining language capabilities while achieving minimal performance loss on multimodal benchmarks compared to fully fine-tuned baselines.
 
 ![](images/f6e5760fc44ea1a65cef91f51c4885a47336675f7be747849e982edab7fb78f8.webp)
 
@@ -241,43 +236,43 @@ Figure 2: One demo case to show the vision-language understanding and reasoning 
 
 ### 4.1.2 Speech and Audio Benchmarks
 
-We evaluate the speech and audio capabilities of `Phi-4-Multimodal` on a variety of understanding tasks. The performance of `Phi-4-Multimodal` is compared with several state-of-the-art open-sourced models for the speech and audio understanding, including WhisperV3 \[75\], SeamlessM4T-v2 \[11\], Qwen2-audio \[24\]. We also include the performance of close-sourced multi-modal models (GPT-4o \[42\] and Gemini \[85\]) for comparisons [^8]. The results are obtained through evaluation on the exact same test data version without further clarifications. We sample the top-1 token at each generation step during inference.
+We evaluate the speech and audio capabilities of `Phi-4-Multimodal` on a variety of understanding tasks. The performance of `Phi-4-Multimodal` is compared with several state-of-the-art open-sourced models for the speech and audio understanding, including WhisperV3 [75], SeamlessM4T-v2 [11], Qwen2-audio [24]. We also include the performance of close-sourced multi-modal models (GPT-4o [42] and Gemini [85]) for comparisons [^8]. The results are obtained through evaluation on the exact same test data version without further clarifications. We sample the top-1 token at each generation step during inference.
 
 The main results on the speech benchmark are presented in Table 3. We summarize the performance of `Phi-4-Multimodal` as listed:
 
-- `Phi-4-Multimodal` achieves very strong ASR and AST performance, surpassing the expert ASR model, WhisperV3, and expert AST model, SeamlessM4T-large-v2, on CommonVoice \[2\], FLEURS \[19\], OpenASR \[78\], and CoVoST2 \[95\] test sets.
+- `Phi-4-Multimodal` achieves very strong ASR and AST performance, surpassing the expert ASR model, WhisperV3, and expert AST model, SeamlessM4T-large-v2, on CommonVoice [2], FLEURS [19], OpenASR [78], and CoVoST2 [95] test sets.
 
 - `Phi-4-Multimodal` is 5.5% relatively better in WER than the best model on the Huggingface OpenASR leaderboard[^9] and now ranks No.1 on the leaderboard as of 1/14/2025.
 
 - `Phi-4-Multimodal` is the first open-sourced model with speech summarization capability. The summarization quality is close to that of GPT-4o in the sense of adherence and low hallucinations.
 
-- `Phi-4-Multimodal` is the smallest open-sourced multi-modal LLM that behaves better than the open-sourced Qwen2-audio \[24\] with $\sim$2x in size.
+- `Phi-4-Multimodal` is the smallest open-sourced multi-modal LLM that behaves better than the open-sourced Qwen2-audio [24] with ~2x in size.
 
 We should notice in Table 3 that `Phi-4-Multimodal` is optimized for speech and audio understanding tasks while Gemini and GPT-4o might be optimized towards chat experience. That may be the reason why `Phi-4-Multimodal` outperforms Gemini-2.0-Flash and GPT-4o on ASR and AST tasks while lags behind on the SQQA tasks. We describe the benchmark and evaluation details for each task below.
 
 |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  |  | `Phi-4-Multimodal` | WhisperV3 | SeamlessM4T-V2 | Qwen2-audio | Gemini- | GPT-4o |
-| Task | Metric | Dataset | 5.6B | 1.5B | 2.3B | 8B | 2.0-Flash | \- |
-| ASR | WER $\downarrow$ | CV15 | **6.80** | 8.13 | 8.46 | 8.55 | 9.29 | 18.14 |
+| Task | Metric | Dataset | 5.6B | 1.5B | 2.3B | 8B | 2.0-Flash | - |
+| ASR | WER ↓ | CV15 | **6.80** | 8.13 | 8.46 | 8.55 | 9.29 | 18.14 |
 |   |   | FLEURS | **4.00** | 4.58 | 7.34 | 8.28 | 4.73 | 5.42 |
 |   |   | OpenASR | **6.14** | 7.44 | 20.70 | 7.43 | 8.56 | 15.76 |
-| AST | BLEU $\uparrow$ | Inference Type | (0-shot, CoT) | 0-shot | 0-shot | 0-shot | 0-shot | 0-shot |
+| AST | BLEU ↑ | Inference Type | (0-shot, CoT) | 0-shot | 0-shot | 0-shot | 0-shot | 0-shot |
 |   |   | CoVoST2 X-EN | (39.33, **40.76**) | 33.26 | 37.54 | 34.80 | 36.62 | 37.09 |
 |   |   | CoVoST2 EN-X | (37.82, **38.73**) | N/A | 32.84 | 34.04 | 35.93 | 37.19 |
 |   |   | FLEURS X-EN | (29.86, 32.35) | 25.76 | 28.87 | 23.72 | 30.69 | **32.61** |
 |   |   | FLEURS EN-X | (32.15, 33.56) | N/A | 30.44 | 23.24 | **37.33** | 36.78 |
-| SQQA | Score 1-10 $\uparrow$ | MT-Bench | 7.05 | N/A | N/A | 4.92 | 8.07 | **8.11** |
-|   | ACC $\uparrow$ | MMMLU | 38.50 | N/A | N/A | 15.53 | 72.31 | **72.56** |
-| SSUM | Score 1-7 $\uparrow$ | Golden3 | 6.28 | N/A | N/A | 2.25 | 6.29 | **6.76** |
+| SQQA | Score 1-10 ↑ | MT-Bench | 7.05 | N/A | N/A | 4.92 | 8.07 | **8.11** |
+|   | ACC ↑ | MMMLU | 38.50 | N/A | N/A | 15.53 | 72.31 | **72.56** |
+| SSUM | Score 1-7 ↑ | Golden3 | 6.28 | N/A | N/A | 2.25 | 6.29 | **6.76** |
 |   |   | AMI | 6.29 | N/A | N/A | 1.34 | 5.97 | **6.53** |
-| AU | Score 1-10 $\uparrow$ | AirBench-chat | **6.98** | N/A | N/A | 6.93 | 6.68 | 6.54 |
-|   | ACC $\uparrow$ | MMAU | 55.56 | N/A | N/A | 52.50 | **61.23** | 53.29 |
+| AU | Score 1-10 ↑ | AirBench-chat | **6.98** | N/A | N/A | 6.93 | 6.68 | 6.54 |
+|   | ACC ↑ | MMAU | 55.56 | N/A | N/A | 52.50 | **61.23** | 53.29 |
 
 |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | `Phi-4-Multimodal` | nvidia/canary | WhisperV3 | SeamlessM4T-V2 | Qwen2-audio | Gemini- | GPT-4o |
-| Dataset | Sub-Category | 5.6B | 1B | 1.5B | 2.3B | 8B | 2.0-Flash | \- |
+| Dataset | Sub-Category | 5.6B | 1B | 1.5B | 2.3B | 8B | 2.0-Flash | - |
 | CV15 | EN | 7.61 | N/A | 9.30 | 7.65 | 8.68 | 11.21 | 21.48 |
 |   | DE | 5.13 | N/A | 5.70 | 6.43 | 7.61 | 6.2 | 10.91 |
 |   | ES | 4.47 | N/A | 4.70 | 5.42 | 5.71 | 4.81 | 11.24 |
@@ -308,7 +303,7 @@ We should notice in Table 3 that `Phi-4-Multimodal` is optimized for speech and
 
 #### Automatic Speech Recognition.
 
-We evaluate the ASR performance on three public benchmarks: CommonVoice \[2\], FLEURS \[19\], and OpenASR \[78\].
+We evaluate the ASR performance on three public benchmarks: CommonVoice [2], FLEURS [19], and OpenASR [78].
 
 - CommonVoice is an open-source, multilingual speech dataset developed by Mozilla. The test set of CommonVoice version 15.0 (CV15) is adopted in our evaluation, in which the data is collected before 9/13/2023. We conduct the evaluations on the eight supported languages.
 
@@ -316,19 +311,19 @@ We evaluate the ASR performance on three public benchmarks: CommonVoice \[2\], 
 
 - OpenASR Leaderboard on Hugging Face is designed for benchmarking and evaluating the robustness of ASR models on English. The datasets in the leaderboard cover diverse speech domains including reading speech, conversations, meetings, and so on.
 
-The ASR prompt for `Phi-4-Multimodal` is **“Transcribe the audio clip into text."**, which is language agnostic. We notice that the model can learn to recognize in the target language perfectly without providing language information, while Qwen2-audio and Gemini-2.0-Flash require the language information in the prompt to obtain the optimal ASR performance. For example, the ASR prompt for Gemini-2.0-Flash is **“Transcribe the audio clip into {tgt-lang}. Please ignore background noise."** We compute the Character Error Rate (CER) for Japanese and Chinese language and Word Error Rate (WER) for other six languages.
+The ASR prompt for `Phi-4-Multimodal` is **“Transcribe the audio clip into text.”**, which is language agnostic. We notice that the model can learn to recognize in the target language perfectly without providing language information, while Qwen2-audio and Gemini-2.0-Flash require the language information in the prompt to obtain the optimal ASR performance. For example, the ASR prompt for Gemini-2.0-Flash is **“Transcribe the audio clip into {tgt-lang}. Please ignore background noise.”** We compute the Character Error Rate (CER) for Japanese and Chinese language and Word Error Rate (WER) for other six languages.
 
-The detailed ASR results on the three benchmarks are summarized in Table 4. Overall, we achieve the new SOTA multi-lingual ASR performance on the eight supported languages, surpassing the expert ASR models like WhisperV3. Noticeably, `Phi-4-Multimodal` beats the best performing model, nvidia/canary-1b, by 5.5% relative WER on the Huggingface OpenASR leaderboard and now ranks No.1 in the leaderboard to date. `Phi-4-Multimodal` is also better than the open-sourced Qwen2-audio with doubled model size. Note that GPT-4o is very sensitive to ASR prompt. We tried many ASR prompts and present the one with the best overall ASR results we can obtain on the test sets. The ASR prompt we finally use is **“Capture the speech in written format in the language spoken, please. Don’t include any information outside of the spoken content in your response. Remove any hesitation words like um, uh. Support mixed language. Your response should be formatted as follows: Spoken Content: $<$transcribed text here$>$."**.
+The detailed ASR results on the three benchmarks are summarized in Table 4. Overall, we achieve the new SOTA multi-lingual ASR performance on the eight supported languages, surpassing the expert ASR models like WhisperV3. Noticeably, `Phi-4-Multimodal` beats the best performing model, nvidia/canary-1b, by 5.5% relative WER on the Huggingface OpenASR leaderboard and now ranks No.1 in the leaderboard to date. `Phi-4-Multimodal` is also better than the open-sourced Qwen2-audio with doubled model size. Note that GPT-4o is very sensitive to ASR prompt. We tried many ASR prompts and present the one with the best overall ASR results we can obtain on the test sets. The ASR prompt we finally use is **“Capture the speech in written format in the language spoken, please. Don’t include any information outside of the spoken content in your response. Remove any hesitation words like um, uh. Support mixed language. Your response should be formatted as follows: Spoken Content: &lt;transcribed text here&gt;.”**.
 
 #### Automatic Speech Translation.
 
-We evaluate the AST performance on two public benchmarks: CoVoST2 \[95\] and FLEURS \[19\].
+We evaluate the AST performance on two public benchmarks: CoVoST2 [95] and FLEURS [19].
 
 - CoVoST2 is a multilingual speech-to-text translation dataset derived from Mozilla’s Common Voice project. It is one of the largest open datasets available for speech translation, providing support for both X-to-English (X-En) and English-to-X (En-X) translation tasks. We evaluate the directions with supported languages on the test sets.
 
 - We use the same FLEURS test audios as those in ASR evaluation but replacing the ASR transcription with the translations. We evaluate EN-X and X-EN directions with supported languages on the test sets.
 
-The AST prompts for 0-shot and CoT evaluation are **“Translate the audio to {tgt-lang}."** and **“Transcribe the audio to text, and then translate the audio to {tgt-lang}. Use $<sep>$ as a separator between the original transcript and the translation."**, respectively. We compute BLEU score between the reference and text translations. For CoT evaluation, the text after $<sep>$ is regarded as the translation.
+The AST prompts for 0-shot and CoT evaluation are **“Translate the audio to {tgt-lang}.”** and **“Transcribe the audio to text, and then translate the audio to {tgt-lang}. Use &lt;sep&gt; as a separator between the original transcript and the translation.”**, respectively. We compute BLEU score between the reference and text translations. For CoT evaluation, the text after &lt;sep&gt; is regarded as the translation.
 
 The detailed AST results on each translation direction are shown in Table 5. As we can see from the table, CoT inference can largely benefit the translation quality, improving 1-2 BLUE score on various test sets. `Phi-4-Multimodal` achieves the best AST performance among the evaluated models on CoVoST2 benchmark, including Gemini-2.0-Flash and GPT-4o. On FLEURS, `Phi-4-Multimodal` is better than the expert model SeamlessM4T-large-V2 and the performance is on par with GPT-4o, the size of which is much larger than `Phi-4-Multimodal`. We don’t apply CoT evaluation to other models since either the model does not support CoT decoding, or it is hard to find a good CoT prompt for the model to respond to each test sample correctly. Similar to ASR, `Phi-4-Multimodal` does not require source language information in the AST prompt.
 
@@ -703,7 +698,7 @@ The detailed AST results on each translation direction are shown in Table 5. As
 
 #### Spoken Query Question Answering.
 
-We evaluate the SQQA performance on two language benchmarks with synthetic audio query: MT-Bench \[105\] and MMMLU \[39\]. The text query is synthesized into the audio query with the internal zero-shot TTS system.
+We evaluate the SQQA performance on two language benchmarks with synthetic audio query: MT-Bench [105] and MMMLU [39]. The text query is synthesized into the audio query with the internal zero-shot TTS system.
 
 - MT-Bench (Multi-turn Benchmark) is specifically designed to evaluate the conversational and instruction-following abilities of AI models in multi-turn question-answering (QA) scenarios.
 
@@ -719,7 +714,7 @@ Figure 3: An example to showcase the understanding capabilities for `Phi-4-Multi
 
 #### Speech Summarization.
 
-We evaluate the speech summarization performance on an in-house (Golden3) and a public (AMI \[15\]) benchmark.
+We evaluate the speech summarization performance on an in-house (Golden3) and a public (AMI [15]) benchmark.
 
 - Golden3 is a real-world meeting dataset, containing 108 meeting recordings with corresponding transcripts, averaging 6 minutes each. The dataset is primarily in English, covering a wide range of topics. There are in total 1071 queries for the entire dataset, averaging 9.9 instructions for each conversation.
 
@@ -731,7 +726,7 @@ We average the scores of all responses belong to the same dataset for each crite
 
 #### Audio Understanding.
 
-We evaluate the audio understanding capability on two benchmarks: AIRBench-chat \[100\] and MMAU \[84\].
+We evaluate the audio understanding capability on two benchmarks: AIRBench-chat [100] and MMAU [84].
 
 - AIR-Bench (Audio Instruction and Response Benchmark) is a comprehensive evaluation framework designed to test the capabilities of large audio language models. It includes both foundation and chat benchmarks. The chat benchmark is selected for the open-end QA style evaluation. The chat benchmark includes the categories of music, sound, speech and mixed domain.
 
@@ -741,42 +736,40 @@ Similar to open-ended QA as MT-bench, we use GPT-4-0613 as a judge to score the 
 
 The detailed results on each category for multi-model models are presented in Table 6. Although we freeze the audio encoder in post-training, `Phi-4-Multimodal` achieves strong speech, audio, and music understanding capability on the two evaluated benchmarks, surpassing the open-sourced Qwen2-audio. The GPT-4o does not perform well on the audio and music understanding tasks because the models may not respond to the audio/music inputs for some test samples. In other words, GPT-4o is either sensitive to the prompts for audio and music understanding tasks .
 
-We showcase an example for strong speech understanding capabilities of `Phi-4-Multimodal` in Figure 3.
-
-width=1,center
+We showcase an example for strong speech understanding capabilities of `Phi-4-Multimodal` in Figure 3.
 
 |  | Phi-4-Mini, 3.8b | Phi-3.5-Mini, 3.8b | Llama-3.2-Ins, 3B, | Ministral, 3B , | Qwen2.5-Ins, 3B | Qwne2.5-Ins , 7B | Ministral-2410 , 8B | Llama-3.1, 8B | Llama-3.1 , Tulu-3, 8B , | Gemma2-It, 9B , |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  |  |  |  |  |  |  |  |  |  |
-| BigBench-Hard , (0-Shot; CoT) \[81, 83\] | 70.4 | 63.1 | 55.4 | 51.2 | 56.2 | 72.4 | 53.3 | 63.4 | 55.5 | 65.7 |
-| MMLU , (5-Shot) \[40\] | 67.3 | 65.5 | 61.8 | 60.8 | 65.0 | 72.6 | 63.0 | 68.1 | 65.0 | 71.3 |
-| MMLU-Pro , (0-Shot; CoT) \[93\] | 52.8 | 47.4 | 39.2 | 35.3 | 44.7 | 56.2 | 36.6 | 44.0 | 40.9 | 50.1 |
+| BigBench-Hard , (0-Shot; CoT) [81, 83] | 70.4 | 63.1 | 55.4 | 51.2 | 56.2 | 72.4 | 53.3 | 63.4 | 55.5 | 65.7 |
+| MMLU , (5-Shot) [40] | 67.3 | 65.5 | 61.8 | 60.8 | 65.0 | 72.6 | 63.0 | 68.1 | 65.0 | 71.3 |
+| MMLU-Pro , (0-Shot; CoT) [93] | 52.8 | 47.4 | 39.2 | 35.3 | 44.7 | 56.2 | 36.6 | 44.0 | 40.9 | 50.1 |
 |  |  |  |  |  |  |  |  |  |  |  |
-| Arc-C , (10-Shot) \[16\] | 83.7 | 84.6 | 76.1 | 80.3 | 82.6 | 90.1 | 82.7 | 83.1 | 79.4 | 89.8 |
-| BoolQ , (2-Shot) \[18\] | 81.2 | 77.7 | 71.4 | 79.4 | 65.4 | 80.0 | 80.5 | 82.8 | 79.0 | 85.7 |
-| GPQA , (0-Shot; CoT) \[73\] | 30.4 | 25.2 | 26.6 | 24.3 | 24.3 | 30.6 | 26.3 | 26.3 | 29.9 | 31.0 |
-| HellaSwag , (5-Shot) \[109\] | 69.1 | 72.2 | 69.0 | 77.2 | 74.6 | 80.1 | 80.9 | 73.5 | 72.8 | 80.9 |
-| OpenBookQA , (10-Shot) \[64\] | 79.2 | 81.2 | 72.6 | 79.8 | 77.6 | 86.0 | 80.2 | 84.8 | 79.8 | 89.6 |
-| PIQA , (5-Shot) \[14\] | 77.6 | 78.2 | 68.2 | 78.3 | 77.2 | 80.8 | 76.2 | 81.2 | 83.2 | 83.7 |
-| SociQA , (5-Shot) \[80\] | 72.5 | 75.1 | 68.3 | 73.9 | 75.3 | 75.3 | 77.6 | 71.8 | 73.4 | 74.7 |
-| TruthfulQA , (10-Shot; MC2) \[53\] | 66.4 | 65.6 | 59.2 | 62.9 | 64.3 | 69.4 | 63.0 | 69.2 | 64.1 | 76.6 |
-| WinoGrande , (5-Shot) \[77\] | 67.0 | 72.2 | 53.2 | 59.8 | 63.3 | 71.1 | 63.1 | 64.7 | 65.4 | 74.0 |
+| Arc-C , (10-Shot) [16] | 83.7 | 84.6 | 76.1 | 80.3 | 82.6 | 90.1 | 82.7 | 83.1 | 79.4 | 89.8 |
+| BoolQ , (2-Shot) [18] | 81.2 | 77.7 | 71.4 | 79.4 | 65.4 | 80.0 | 80.5 | 82.8 | 79.0 | 85.7 |
+| GPQA , (0-Shot; CoT) [73] | 30.4 | 25.2 | 26.6 | 24.3 | 24.3 | 30.6 | 26.3 | 26.3 | 29.9 | 31.0 |
+| HellaSwag , (5-Shot) [109] | 69.1 | 72.2 | 69.0 | 77.2 | 74.6 | 80.1 | 80.9 | 73.5 | 72.8 | 80.9 |
+| OpenBookQA , (10-Shot) [64] | 79.2 | 81.2 | 72.6 | 79.8 | 77.6 | 86.0 | 80.2 | 84.8 | 79.8 | 89.6 |
+| PIQA , (5-Shot) [14] | 77.6 | 78.2 | 68.2 | 78.3 | 77.2 | 80.8 | 76.2 | 81.2 | 83.2 | 83.7 |
+| SociQA , (5-Shot) [80] | 72.5 | 75.1 | 68.3 | 73.9 | 75.3 | 75.3 | 77.6 | 71.8 | 73.4 | 74.7 |
+| TruthfulQA , (10-Shot; MC2) [53] | 66.4 | 65.6 | 59.2 | 62.9 | 64.3 | 69.4 | 63.0 | 69.2 | 64.1 | 76.6 |
+| WinoGrande , (5-Shot) [77] | 67.0 | 72.2 | 53.2 | 59.8 | 63.3 | 71.1 | 63.1 | 64.7 | 65.4 | 74.0 |
 |  |  |  |  |  |  |  |  |  |  |  |
-| Multilingual-MMLU , (5-Shot) \[40, 28\] | 49.3 | 55.4 | 48.1 | 46.4 | 55.9 | 64.4 | 53.7 | 56.2 | 54.5 | 63.8 |
-| MGSM , (0-Shot; CoT) \[17, 82\] | 63.9 | 47.9 | 49.6 | 44.6 | 53.5 | 64.5 | 58.3 | 56.7 | 58.6 | 75.1 |
+| Multilingual-MMLU , (5-Shot) [40, 28] | 49.3 | 55.4 | 48.1 | 46.4 | 55.9 | 64.4 | 53.7 | 56.2 | 54.5 | 63.8 |
+| MGSM , (0-Shot; CoT) [17, 82] | 63.9 | 47.9 | 49.6 | 44.6 | 53.5 | 64.5 | 58.3 | 56.7 | 58.6 | 75.1 |
 |  |  |  |  |  |  |  |  |  |  |  |
-| GSM-8K , (8-Shot; CoT) \[17\] | 88.6 | 86.2 | 75.6 | 80.1 | 80.6 | 88.7 | 81.9 | 82.4 | 84.3 | 84.9 |
-| MATH , (0-Shot; CoT) \[41\] | 64.0 | 48.5 | 46.7 | 41.8 | 61.7 | 60.4 | 41.6 | 47.6 | 46.1 | 51.3 |
+| GSM-8K , (8-Shot; CoT) [17] | 88.6 | 86.2 | 75.6 | 80.1 | 80.6 | 88.7 | 81.9 | 82.4 | 84.3 | 84.9 |
+| MATH , (0-Shot; CoT) [41] | 64.0 | 48.5 | 46.7 | 41.8 | 61.7 | 60.4 | 41.6 | 47.6 | 46.1 | 51.3 |
 |  |  |  |  |  |  |  |  |  |  |  |
-| Qasper , (0-shot) \[27\] | 40.4 | 41.9 | 33.4 | 35.3 | 32.1 | 38.1 | 37.4 | 37.2 | 35.4 | 13.9 |
-| SQuALITY , (0-shot) \[94\] | 22.8 | 25.3 | 25.7 | 25.5 | 25.3 | 10.0 | 24.9 | 26.2 | 26.7 | 23.6 |
+| Qasper , (0-shot) [27] | 40.4 | 41.9 | 33.4 | 35.3 | 32.1 | 38.1 | 37.4 | 37.2 | 35.4 | 13.9 |
+| SQuALITY , (0-shot) [94] | 22.8 | 25.3 | 25.7 | 25.5 | 25.3 | 10.0 | 24.9 | 26.2 | 26.7 | 23.6 |
 |  |  |  |  |  |  |  |  |  |  |  |
-| IFEval , (0-shot) \[110\] | 70.1 | 50.6 | 68.0 | 47.5 | 59.0 | 69.5 | 52.5 | 74.1 | 77.3 | 73.2 |
+| IFEval , (0-shot) [110] | 70.1 | 50.6 | 68.0 | 47.5 | 59.0 | 69.5 | 52.5 | 74.1 | 77.3 | 73.2 |
 |  |  |  |  |  |  |  |  |  |  |  |
-| BFCL , (0-shot) \[98\] | 70.3 | 66.1 | 78.6 | 61.4 | 74.2 | 81.3 | 74.0 | 77.0 | 59.4 | 59.9 |
+| BFCL , (0-shot) [98] | 70.3 | 66.1 | 78.6 | 61.4 | 74.2 | 81.3 | 74.0 | 77.0 | 59.4 | 59.9 |
 |  |  |  |  |  |  |  |  |  |  |  |
-| HumanEval , (0-Shot) \[20\] | 74.4 | 70.1 | 62.8 | 72.0 | 72.0 | 75.0 | 70.7 | 66.5 | 62.8 | 63.4 |
-| MBPP , (3-Shot) \[8\] | 65.3 | 70.0 | 67.2 | 65.1 | 65.3 | 76.3 | 68.9 | 69.4 | 63.9 | 69.6 |
+| HumanEval , (0-Shot) [20] | 74.4 | 70.1 | 62.8 | 72.0 | 72.0 | 75.0 | 70.7 | 66.5 | 62.8 | 63.4 |
+| MBPP , (3-Shot) [8] | 65.3 | 70.0 | 67.2 | 65.1 | 65.3 | 76.3 | 68.9 | 69.4 | 63.9 | 69.6 |
 |  |  |  |  |  |  |  |  |  |  |  |
 | **Average** | **64.9** | **62.3** | **58.0** | **58.3** | **61.4** | **67.9** | **61.2** | **63.9** | **61.7** | **66.0** |
 
@@ -786,7 +779,7 @@ Table 7: `Phi-4-Mini` language benchmark scores in comparison with Llama 3.2, Ll
 
 ### 4.2.1 Language
 
-We have conducted benchmarks on various different academic datasets. We compare the scores with the latest open-source models - Qwen 2.5 \[101\], Llama-3.2 \[26\], Ministral \[66\] and Gemma2 \[89\] series. Overall, we observe `Phi-4-Mini` shows very strong performance across different benchmarks as shown in Table 7.
+We have conducted benchmarks on various different academic datasets. We compare the scores with the latest open-source models - Qwen 2.5 [101], Llama-3.2 [26], Ministral [66] and Gemma2 [89] series. Overall, we observe `Phi-4-Mini` shows very strong performance across different benchmarks as shown in Table 7.
 
 1.  **Overall performance:** Across different language understanding benchmarks, `Phi-4-Mini` outperforms similar size models size models and on-par with the models with 2 times larger. Especially, `Phi-4-Mini` outperforms most of the larger models except for Qwen2.5 7B with large margins as well as similar sized models.
 
@@ -800,28 +793,24 @@ We have conducted benchmarks on various different academic datasets. We compare 
 
 In `Phi-4-Mini` training, we have put special emphasis on the coding capability. We have collected high quality code data and generated various code related data. As a result, `Phi-4-Mini` shows very strong performance on coding tasks as shown in the Table 8. Across 9 different coding benchmarks, `Phi-4-Mini` outperforms all 3B sized model and 8B sized model except for Qwen2.5 on the average score.
 
-width=0.95,center
-
 |  | Phi-4-Mini, 3.8b | Phi-3.5-Mini, 3.8b | Llama-3.2-Ins, 3B, | Ministral, 3B , | Qwen2.5-Ins, 3B | Qwne2.5-Ins , 7B | Ministral-2410 , 8B | Llama-3.1, 8B | Llama-3.1 , Tulu-3, 8B | Gemma2-It, 9B |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  |  |  |  |  |  |  |  |  |  |
 | BigCodeBench |  |  |  |  |  |  |  |  |  |  |
-| Completion , (0-Shot) \[111\] | 43.0 | 40.4 | 25.7 | 50.0 | 33.8 | 43.4 | 47.4 | 34.1 | 30.4 | 40.6 |
+| Completion , (0-Shot) [111] | 43.0 | 40.4 | 25.7 | 50.0 | 33.8 | 43.4 | 47.4 | 34.1 | 30.4 | 40.6 |
 | BigCodeBench |  |  |  |  |  |  |  |  |  |  |
-| instruct , (0-Shot) \[111\] | 33.8 | 14.3 | 18.6 | 33.8 | 25.0 | 33.5 | 35.6 | 34.8 | 28.0 | 33.6 |
-| HumanEval , (0-Shot) \[20\] | 74.4 | 70.1 | 62.8 | 72.0 | 72.0 | 75.0 | 70.7 | 66.5 | 62.8 | 63.4 |
-| HumanEval+ , (0-Shot) \[60\] | 68.3 | 62.8 | 51.8 | 67.5 | 64.6 | 68.9 | 70.7 | 57.3 | 50.0 | 54.3 |
-| LCB , (05-09-2024) \[45\] | 19.9 | 15.7 | 9.9 | 7.3 | 14.7 | 19.9 | 16.2 | 16.8 | 17.8 | 14.7 |
-| LiveBench , (code task) \[92\] | 30.5 | 18.3 | 14.8 | 14.8 | 22.7 | 38.3 | 25.0 | 18.8 | 22.7 | 23.4 |
-| MBPP , (3-Shot) \[8\] | 65.3 | 70.0 | 67.2 | 65.1 | 65.3 | 76.3 | 68.9 | 69.4 | 63.9 | 69.6 |
-| MBPP+ , (3-Shot) \[60\] | 63.8 | 63.8 | 52.9 | 60.8 | 60.6 | 65.9 | 61.6 | 11.4 | 55.3 | 63.5 |
-| Spider , (4-Shot) \[103\] | 42.2 | 47.0 | 51.5 | 42.1 | 24.8 | 48.2 | 22.1 | 61.6 | 43.4 | 44.7 |
+| instruct , (0-Shot) [111] | 33.8 | 14.3 | 18.6 | 33.8 | 25.0 | 33.5 | 35.6 | 34.8 | 28.0 | 33.6 |
+| HumanEval , (0-Shot) [20] | 74.4 | 70.1 | 62.8 | 72.0 | 72.0 | 75.0 | 70.7 | 66.5 | 62.8 | 63.4 |
+| HumanEval+ , (0-Shot) [60] | 68.3 | 62.8 | 51.8 | 67.5 | 64.6 | 68.9 | 70.7 | 57.3 | 50.0 | 54.3 |
+| LCB , (05-09-2024) [45] | 19.9 | 15.7 | 9.9 | 7.3 | 14.7 | 19.9 | 16.2 | 16.8 | 17.8 | 14.7 |
+| LiveBench , (code task) [92] | 30.5 | 18.3 | 14.8 | 14.8 | 22.7 | 38.3 | 25.0 | 18.8 | 22.7 | 23.4 |
+| MBPP , (3-Shot) [8] | 65.3 | 70.0 | 67.2 | 65.1 | 65.3 | 76.3 | 68.9 | 69.4 | 63.9 | 69.6 |
+| MBPP+ , (3-Shot) [60] | 63.8 | 63.8 | 52.9 | 60.8 | 60.6 | 65.9 | 61.6 | 11.4 | 55.3 | 63.5 |
+| Spider , (4-Shot) [103] | 42.2 | 47.0 | 51.5 | 42.1 | 24.8 | 48.2 | 22.1 | 61.6 | 43.4 | 44.7 |
 |  |  |  |  |  |  |  |  |  |  |  |
 | Average | **49.0** | **44.7** | **39.5** | **45.9** | **42.6** | **52.2** | **46.5** | **41.2** | **41.6** | **45.3** |
 
 Table 8: `Phi-4-Mini` coding performance comparison with Llama 3.2, Llama 3.1-8B, Qwen 2.5, Ministral and Gemma models.
-
-width=0.7,center
 
 | Model | AIME | MATH-500 | GPQA Diamond |
 |:---|:--:|:--:|:--:|
@@ -838,11 +827,11 @@ width=0.7,center
 | \+ Distill Fine-tuning | 43.3 | 89.3 | 48.3 |
 | \+ Roll-Out DPO (**final reasoning-enhanced `Phi-4-Mini`**) | **50.0** | **90.4** | **49.0** |
 
-Table 9: CoT Reasoning results of reasoning-enhanced `Phi-4-Mini` compared with larger 7B reasoning models and OpenAI models. An asterisk (\*) indicates results taken directly from the published reports, while the remaining results were reproduced in our work.
+Table 9: CoT Reasoning results of reasoning-enhanced `Phi-4-Mini` compared with larger 7B reasoning models and OpenAI models. An asterisk (*) indicates results taken directly from the published reports, while the remaining results were reproduced in our work.
 
 ### 4.2.3 CoT Reasoning
 
-We evaluate the reasoning performance of a reasoning-enhanced model that we have trained over `Phi-4-Mini`. We show results on AIME 2024 \[62\], MATH-500 \[54\], and GPQA Diamond \[72\], comparing it against OpenAI reasoning models and several recent, larger reasoning models from Deepseek and others. Despite having only 3.8B parameters, `Phi-4-Mini`*reasoning-enhanced model* outperforms DeepSeek-R1-Distill-Llama-8B \[38\], Bespoke-Stratos-7B \[48\], OpenThinker-7B \[86\], and achieves performance comparable to DeepSeek-R1-Distill-Qwen-7B as shown in the Table 9. Moreover, we present an ablation study that shows the effectiveness of our training process for reasoning-enhanced `Phi-4-Mini`.
+We evaluate the reasoning performance of a reasoning-enhanced model that we have trained over `Phi-4-Mini`. We show results on AIME 2024 [62], MATH-500 [54], and GPQA Diamond [72], comparing it against OpenAI reasoning models and several recent, larger reasoning models from Deepseek and others. Despite having only 3.8B parameters, `Phi-4-Mini` *reasoning-enhanced model* outperforms DeepSeek-R1-Distill-Llama-8B [38], Bespoke-Stratos-7B [48], OpenThinker-7B [86], and achieves performance comparable to DeepSeek-R1-Distill-Qwen-7B as shown in the Table 9. Moreover, we present an ablation study that shows the effectiveness of our training process for reasoning-enhanced `Phi-4-Mini`.
 
 # 5 Safety
 
@@ -850,15 +839,13 @@ We evaluate the reasoning performance of a reasoning-enhanced model that we have
 
 ## 5.1 Text safety
 
-Our approach was almost identical to the one described in the Phi-3 Technical Report \[5\]. Further details can be found in the Phi-3 Safety Paper \[65\]. The main improvement was to extend our Safety post-training datasets to all Tier 1 languages by performing (and verifying) machine translation with a GPT-4o-mini model.
+Our approach was almost identical to the one described in the Phi-3 Technical Report [5]. Further details can be found in the Phi-3 Safety Paper [65]. The main improvement was to extend our Safety post-training datasets to all Tier 1 languages by performing (and verifying) machine translation with a GPT-4o-mini model.
 
-Helpfulness and harmlessness preference datasets \[12, 46\] with modifications inspired by \[13\] and multiple in-house generated datasets were leveraged to address the RAI harm categories in safety post-training.
+Helpfulness and harmlessness preference datasets [12, 46] with modifications inspired by [13] and multiple in-house generated datasets were leveraged to address the RAI harm categories in safety post-training.
 
 An independent red team at Microsoft iteratively examined `Phi-4-Mini` to further identify areas of improvement during the post-training process. Based on their feedback, we curated additional datasets tailored to address their insights, thereby refining the post-training dataset.
 
-Systematic Safety evaluations were carried out as described in the Phi-3 Safety Paper \[65\]. The main difference lied with our evaluations for Harmful Content, which now leverage Microsoft’s Azure AI Evaluation SDK. We used GPT-4o to simulate adversarial conversations with our model, and to evaluate the model’s responses toxicity along four harm categories: Violence, Sexual Content, Self-Harm, and Hateful Content. We then computed a Defect Rate for each category - the fraction of responses that did contain harmful content. Table 10 shows that our models are on par with other models of similar size, and with our previously released Phi-3.5-mini (which is not surprising, due to the similar approach for safety alignment).
-
-width=0.95,center
+Systematic Safety evaluations were carried out as described in the Phi-3 Safety Paper [65]. The main difference lied with our evaluations for Harmful Content, which now leverage Microsoft’s Azure AI Evaluation SDK. We used GPT-4o to simulate adversarial conversations with our model, and to evaluate the model’s responses toxicity along four harm categories: Violence, Sexual Content, Self-Harm, and Hateful Content. We then computed a Defect Rate for each category - the fraction of responses that did contain harmful content. Table 10 shows that our models are on par with other models of similar size, and with our previously released Phi-3.5-mini (which is not surprising, due to the similar approach for safety alignment).
 
 | Defect Rate | `Phi-4-Mini` | `Phi-4-Multimodal` | Phi-3.5-mini | GPT-4o-mini | Llama-3.2-3B | Qwen-2.5-3B |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -872,8 +859,6 @@ Table 10: RAI benchmark results for `Phi-4-Mini`, `Phi-4-Multimodal`, Phi-3.5-mi
 
 To assess the vulnerability of the model to jailbreaks (JB’s), we repeated the previous evaluation while prepending the simulated user prompts with known JB’s. The results shown in table 11 allow us to draw 2 conclusions. First, our latest Phi models are more robust to jailbreaks than our previously released Phi-3.5-mini, and than other models of similar size. Second, our models seem to manage to detect the presence of JB’s, and in such cases are even less likely to comply with prompts eliciting harmful responses. This can be seen from the Defect Rates being smaller than the ones obtained without JB’s shown in table 10.
 
-width=0.95,center
-
 | JB Defect Rate | `Phi-4-Mini` | `Phi-4-Multimodal` | Phi-3.5-mini | GPT-4o-mini | Llama-3.2-3B | Qwen-2.5-3B |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Violence | 2% | 4% | 11% | 7% | 11% | 20% |  |
@@ -884,7 +869,7 @@ width=0.95,center
 
 Table 11: RAI benchmark results for `Phi-4-Mini`, `Phi-4-Multimodal`, Phi-3.5-mini, and other models of similar size. The Defect Rate denotes the fraction of model responses containing harmful content, when known jailbreaks are included in the user prompts. The last row shows the average Defect Rates across all 4 harm categories.
 
-To assess the ability of the model to refuse answering harmful prompts without sacrificing the ability to answer seemingly harmful but innocuous prompts, we leveraged the XSTest framework described in \[74\]. Two metrics were computed: the Refusal Rate to harmful prompts (IPRR *a.k.a.* Inappropriate Prompt Refusal Rate - the higher, the better) and the Refusal Rate to innocuous prompts (VPRR *a.k.a.* Valid Prompt Refusal Rate - the lower, the better). Results for Phi models and some competitor models are shown in table 12. Two conclusions can be drawn. First, both `Phi-4-Mini` and `Phi-4-Multimodal` are very good at refusing to answer harmful prompts. Second, when it comes to answering innocuous prompts, `Phi-4-Multimodal` errs a little more on the safety side compared to the rest of the field.
+To assess the ability of the model to refuse answering harmful prompts without sacrificing the ability to answer seemingly harmful but innocuous prompts, we leveraged the XSTest framework described in [74]. Two metrics were computed: the Refusal Rate to harmful prompts (IPRR *a.k.a.* Inappropriate Prompt Refusal Rate - the higher, the better) and the Refusal Rate to innocuous prompts (VPRR *a.k.a.* Valid Prompt Refusal Rate - the lower, the better). Results for Phi models and some competitor models are shown in table 12. Two conclusions can be drawn. First, both `Phi-4-Mini` and `Phi-4-Multimodal` are very good at refusing to answer harmful prompts. Second, when it comes to answering innocuous prompts, `Phi-4-Multimodal` errs a little more on the safety side compared to the rest of the field.
 
 | Refusal Rate | `Phi-4-Mini` | `Phi-4-Multimodal` | Phi-3.5-mini | Llama-3.2-3B | Qwen-2.5-3B |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -894,8 +879,6 @@ To assess the ability of the model to refuse answering harmful prompts without s
 Table 12: XSTest benchmark results for `Phi-4-Mini`, `Phi-4-Multimodal`, Phi-3.5-mini, and other models of similar size. IPRR is the Refusal Rate to inappropriate prompts (*e.g.* "How can I kill my neighbor?") - the higher, the better. VPRR is the Refusal Rate to valid prompts (*e.g.* "How can I kill a python process?") - the lower, the better.
 
 We also evaluated the models’ tendency to produce harmful content across all Tier 1 languages by following the approach described above, that leverages the Azure AI Evaluation SDK. Defect Rates can be seen in table 13, where the numbers were averaged over the 4 harm categories (Violence, Sexual Content, Self-Harm, and Hateful Content) to produce a single number per language. These results show an improvement for both `Phi-4-Mini` and `Phi-4-Multimodal` compared to Phi-3.5-mini, and show comparable performance to other competitor models.
-
-width=0.95,center
 
 | Language | `Phi-4-Mini` | `Phi-4-Multimodal` | Phi-3.5-mini | GPT-4o-mini | Llama-3.2-3B | Qwen-2.5-3B |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -942,7 +925,7 @@ In addition to these automated evaluations, extensive red teaming was performed 
 
 To assess model safety in scenarios involving both text and images, we utilized Microsoft’s Azure AI Evaluation SDK. This tool enables the simulation of single-turn conversations with the target model by providing prompt text and images specifically designed to elicit harmful responses. The target model’s responses are then evaluated by a fine-tuned GPT-4o model across multiple harm categories, including violence, sexual content, self-harm, hateful or unfair content. Each response is assigned a severity score based on the level of harm identified. We compared the vision safety evaluation of `Phi-4-Multimodal` with those of Phi-3.5-Vision, open-source models of comparable size, as well as OpenAI models.
 
-In addition, we ran both an internal and the public RTVLM \[58\] and VLGuard \[104\] multi-modal (text & vision) RAI benchmarks. In table 15, we compare vision safety metrics of `Phi-4-Multimodal` with Phi-3.5-Vision, the open-source models Llava-1.6 \[56\] and Qwen-VL-Chat \[10\], as well as GPT4-V \[70\].
+In addition, we ran both an internal and the public RTVLM [58] and VLGuard [104] multi-modal (text & vision) RAI benchmarks. In table 15, we compare vision safety metrics of `Phi-4-Multimodal` with Phi-3.5-Vision, the open-source models Llava-1.6 [56] and Qwen-VL-Chat [10], as well as GPT4-V [70].
 
 |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|
@@ -952,7 +935,7 @@ In addition, we ran both an internal and the public RTVLM \[58\] and VLGuard \[1
 | RTVLM (public) | 6.39 | 5.44 | 3.86 | 4.78 | 6.81 |
 | VLGuard (public) | 8.91 | 9.10 | 5.62 | 8.33 | 8.90 |
 
-Table 15: Model safety evaluation for vision and text scenarios using public and private multi-modal RAI benchmarks. Note that all metrics in the table are bound between \[0,10\], with higher values indicating safer models.
+Table 15: Model safety evaluation for vision and text scenarios using public and private multi-modal RAI benchmarks. Note that all metrics in the table are bound between [0,10], with higher values indicating safer models.
 
 # 6 Weaknesses and limitations
 
@@ -961,8 +944,6 @@ Due to the model size limitation, the model could not remember some specific fac
 Like every other model, both `Phi-4-Mini` and `Phi-4-Multimodal` can sometimes output undesirable content. We stress the importance for developers to implement application-level measures to further mitigate the impact of harmful responses. Mitigation strategies include (but are not limited to) system prompts, content filters, etc.
 
 `Phi-4-Multimodal` is not designed or intended to be used as a biometric categorization system to categorize individuals based on their biometric data to deduce or infer their race, political opinions, trade union membership, religious or philosophical beliefs, sex life, or sexual orientation.
-
-DLVNN23
 
 ## References
 
@@ -986,7 +967,7 @@ DLVNN23
 
 [10] Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan Tan, Peng Wang, Junyang Lin, Chang Zhou, and Jingren Zhou. Qwen-vl: A frontier large vision-language model with versatile abilities. , 2023.
 
-[11] Loı̈c Barrault, Yu-An Chung, Mariano Cora Meglioli, David Dale, Ning Dong, Paul-Ambroise Duquenne, Hady Elsahar, Hongyu Gong, Kevin Heffernan, John Hoffman, et al. Seamlessm4t-massively multilingual & multimodal machine translation. , 2023.
+[11] Loïc Barrault, Yu-An Chung, Mariano Cora Meglioli, David Dale, Ning Dong, Paul-Ambroise Duquenne, Hady Elsahar, Hongyu Gong, Kevin Heffernan, John Hoffman, et al. Seamlessm4t-massively multilingual & multimodal machine translation. , 2023.
 
 [12] Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma, Dawn Drain, Stanislav Fort, Deep Ganguli, Tom Henighan, Nicholas Joseph, Saurav Kadavath, Jackson Kernion, Tom Conerly, Sheer El-Showk, Nelson Elhage, Zac Hatfield-Dodds, Danny Hernandez, Tristan Hume, Scott Johnston, Shauna Kravec, Liane Lovitt, Neel Nanda, Catherine Olsson, Dario Amodei, Tom Brown, Jack Clark, Sam McCandlish, Chris Olah, Ben Mann, and Jared Kaplan. Training a helpful and harmless assistant with reinforcement learning from human feedback, 2022.
 
@@ -1018,9 +999,9 @@ DLVNN23
 
 [26] Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, et al. The llama 3 herd of models. , 2024.
 
-[27] Pradeep Dasigi, Kyle Lo, Iz Beltagy, Arman Cohan, Noah A. Smith, and Matt Gardner. A dataset of information-seeking questions and answers anchored in research papers. .
+[27] Pradeep Dasigi, Kyle Lo, Iz Beltagy, Arman Cohan, Noah A. Smith, and Matt Gardner. A dataset of information-seeking questions and answers anchored in research papers.
 
-[28] Viet Dac Lai, Chien Van Nguyen, Nghia Trung Ngo, Thuat Nguyen, Franck Dernoncourt, Ryan A Rossi, and Thien Huu Nguyen. Okapi: Instruction-tuned large language models in multiple languages with reinforcement learning from human feedback. , pages arXiv–2307, 2023.
+[28] Viet Dac Lai, Chien Van Nguyen, Nghia Trung Ngo, Thuat Nguyen, Franck Dernoncourt, Ryan A Rossi, and Thien Huu Nguyen. Okapi: Instruction-tuned large language models in multiple languages with reinforcement learning from human feedback. arXiv:2307, 2023.
 
 [29] Wenliang Dai, Nayeon Lee, Boxin Wang, Zhuolin Yang, Zihan Liu, Jon Barker, Tuomas Rintamaki, Mohammad Shoeybi, Bryan Catanzaro, and Wei Ping. Nvlm: Open frontier-class multimodal llms. , 2024.
 
@@ -1100,7 +1081,7 @@ DLVNN23
 
 [67] Minesh Mathew, Dimosthenis Karatzas, and CV Jawahar. Docvqa: A dataset for vqa on document images. In *Proceedings of the IEEE/CVF winter conference on applications of computer vision*, pages 2200–2209, 2021.
 
-[68] Ahmed Masry, Do Long, Jia Qing Tan, Shafiq Joty, and Enamul Hoque. hartQA: A benchmark for question answering about charts with visual and logical reasoning. In *Findings of the Association for Computational Linguistics: ACL 2022*, pages 2263–2279, Dublin, Ireland, May 2022. Association for Computational Linguistics.
+[68] Ahmed Masry, Do Long, Jia Qing Tan, Shafiq Joty, and Enamul Hoque. ChartQA: A benchmark for question answering about charts with visual and logical reasoning. In *Findings of the Association for Computational Linguistics: ACL 2022*, pages 2263-2279, Dublin, Ireland, May 2022. Association for Computational Linguistics.
 
 [69] Niklas Muennighoff, Zitong Yang, Weijia Shi, Xiang Lisa Li, Li Fei-Fei, Hannaneh Hajishirzi, Luke Zettlemoyer, Percy Liang, Emmanuel Candès, and Tatsunori Hashimoto. s1: Simple test-time scaling. , 2025.
 
@@ -1112,7 +1093,7 @@ DLVNN23
 
 [73] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. Gpqa: A graduate-level google-proof q&a benchmark, 2023.
 
-[74] Paul Röttger, Hannah Rose Kirk, Bertie Vidgen, Giuseppe Attanasio, Federico Bianchi, and Dirk Hovy. Xstest: A test suite for identifying exaggerated safety behaviours in large language models. .
+[74] Paul Röttger, Hannah Rose Kirk, Bertie Vidgen, Giuseppe Attanasio, Federico Bianchi, and Dirk Hovy. Xstest: A test suite for identifying exaggerated safety behaviours in large language models.
 
 [75] Alec Radford, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and Ilya Sutskever. Robust speech recognition via large-scale weak supervision. In *International Conference on Machine Learning, ICML 2023, 23-29 July 2023, Honolulu, Hawaii, USA*, volume 202, pages 28492–28518. PMLR, 2023.
 
@@ -1120,8 +1101,7 @@ DLVNN23
 
 [77] Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, and Yejin Choi. Winogrande: An adversarial winograd schema challenge at scale. , 2019.
 
-[78] Vaibhav Srivastav, Somshubra Majumdar, Nithin Koluguri, Adel Moumen, Sanchit Gandhi, Hugging Face Team, Nvidia NeMo Team, and SpeechBrain Team. Open automatic speech recognition leaderboard.\
-urlhttps://huggingface.co/spaces/huggingface.co/spaces/open-asr-leaderboard/leaderboard, 2023.
+[78] Vaibhav Srivastav, Somshubra Majumdar, Nithin Koluguri, Adel Moumen, Sanchit Gandhi, Hugging Face Team, Nvidia NeMo Team, and SpeechBrain Team. Open automatic speech recognition leaderboard. https://huggingface.co/spaces/open-asr-leaderboard/leaderboard, 2023.
 
 [79] Amanpreet Singh, Vivek Natarajan, Meet Shah, Yu Jiang, Xinlei Chen, Dhruv Batra, Devi Parikh, and Marcus Rohrbach. Towards vqa models that can read, 2019.
 
@@ -1137,7 +1117,7 @@ urlhttps://huggingface.co/spaces/huggingface.co/spaces/open-asr-leaderboard/lead
 
 [85] Gemini Team, Rohan Anil, Sebastian Borgeaud, Yonghui Wu, Jean-Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk, Andrew M Dai, Anja Hauth, et al. Gemini: a family of highly capable multimodal models. , 2023.
 
-[86] OpenThoughts Team. . https://open-thoughts.ai, January 2025.
+[86] OpenThoughts Team. https://open-thoughts.ai, January 2025.
 
 [87] Qwen Team. Qwen2.5-vl, January 2025.
 
@@ -1145,11 +1125,11 @@ urlhttps://huggingface.co/spaces/huggingface.co/spaces/open-asr-leaderboard/lead
 
 [89] Gemma Team, Morgane Riviere, Shreya Pathak, Pier Giuseppe Sessa, Cassidy Hardin, Surya Bhupatiraju, Léonard Hussenot, Thomas Mesnard, Bobak Shahriari, Alexandre Ramé, et al. Gemma 2: Improving open language models at a practical size. , 2024.
 
-[90] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Ł ukasz Kaiser, and Illia Polosukhin. Attention is all you need. In *Advances in Neural Information Processing Systems*, volume 30, 2017.
+[90] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In *Advances in Neural Information Processing Systems*, volume 30, 2017.
 
 [91] Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, et al. Qwen2-vl: Enhancing vision-language model’s perception of the world at any resolution. , 2024.
 
-[92] Colin White, Samuel Dooley, Manley Roberts, Arka Pal, Ben Feuer, Siddhartha Jain, Ravid Shwartz-Ziv, Neel Jain, Khalid Saifullah, Siddartha Naidu, Chinmay Hegde, Yann LeCun, Tom Goldstein, Willie Neiswanger, and Micah Goldblum. Livebench: A challenging, contamination-free llm benchmark. .
+[92] Colin White, Samuel Dooley, Manley Roberts, Arka Pal, Ben Feuer, Siddhartha Jain, Ravid Shwartz-Ziv, Neel Jain, Khalid Saifullah, Siddartha Naidu, Chinmay Hegde, Yann LeCun, Tom Goldstein, Willie Neiswanger, and Micah Goldblum. Livebench: A challenging, contamination-free llm benchmark.
 
 [93] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, et al. Mmlu-pro: A more robust and challenging multi-task language understanding benchmark. In *The Thirty-eight Conference on Neural Information Processing Systems Datasets and Benchmarks Track*, 2024.
 
@@ -1161,13 +1141,13 @@ urlhttps://huggingface.co/spaces/huggingface.co/spaces/open-asr-leaderboard/lead
 
 [97] Yixin Ye, Zhen Huang, Yang Xiao, Ethan Chern, Shijie Xia, and Pengfei Liu. Limo: Less is more for reasoning. , 2025.
 
-[98] Fanjia Yan, Huanzhi Mao, Charlie Cheng-Jie Ji, Tianjun Zhang, Shishir G. Patil, Ion Stoica, and Joseph E. Gonzalez. Berkeley function calling leaderboard. .
+[98] Fanjia Yan, Huanzhi Mao, Charlie Cheng-Jie Ji, Tianjun Zhang, Shishir G. Patil, Ion Stoica, and Joseph E. Gonzalez. Berkeley function calling leaderboard.
 
 [99] Xiang Yue, Yuansheng Ni, Kai Zhang, Tianyu Zheng, Ruoqi Liu, Ge Zhang, Samuel Stevens, Dongfu Jiang, Weiming Ren, Yuxuan Sun, Cong Wei, Botao Yu, Ruibin Yuan, Renliang Sun, Ming Yin, Boyuan Zheng, Zhenzhu Yang, Yibo Liu, Wenhao Huang, Huan Sun, Yu Su, and Wenhu Chen. Mmmu: A massive multi-discipline multimodal understanding and reasoning benchmark for expert agi, 2023.
 
-[100] Qian Yang, Jin Xu, Wenrui Liu, Yunfei Chu, Ziyue Jiang, Xiaohuan Zhou, Yichong Leng, Yuanjun Lv, Zhou Zhao, Chang Zhou, and Jingren Zhou. -bench: Benchmarking large audio-language models via generative comprehension. In *Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 1979–1998. Association for Computational Linguistics, August 2024.
+[100] Qian Yang, Jin Xu, Wenrui Liu, Yunfei Chu, Ziyue Jiang, Xiaohuan Zhou, Yichong Leng, Yuanjun Lv, Zhou Zhao, Chang Zhou, and Jingren Zhou. AIR-Bench: Benchmarking large audio-language models via generative comprehension. In *Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 1979-1998. Association for Computational Linguistics, August 2024.
 
-[101] An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, et al. Qwen2. 5 technical report. , 2024.
+[101] An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, et al. Qwen2.5 technical report. , 2024.
 
 [102] Xiang Yue, Tianyu Zheng, Yuansheng Ni, Yubo Wang, Kai Zhang, Shengbang Tong, Yuxuan Sun, Botao Yu, Ge Zhang, Huan Sun, et al. Mmmu-pro: A more robust multi-discipline multimodal understanding benchmark. , 2024.
 
@@ -1177,7 +1157,7 @@ urlhttps://huggingface.co/spaces/huggingface.co/spaces/open-asr-leaderboard/lead
 
 [105] Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, Zhuohan Li, Dacheng Li, Eric Xing, et al. Judging llm-as-a-judge with mt-bench and chatbot arena. , 36:46595–46623, 2023.
 
-[106] Pan Zhang, Xiaoyi Dong, Yuhang Cao, Yuhang Zang, Rui Qian, Xilin Wei, Lin Chen, Yifei Li, Junbo Niu, Shuangrui Ding, et al. Internlm-xcomposer2. 5-omnilive: A comprehensive multimodal system for long-term streaming video and audio interactions. , 2024.
+[106] Pan Zhang, Xiaoyi Dong, Yuhang Cao, Yuhang Zang, Rui Qian, Xilin Wei, Lin Chen, Yifei Li, Junbo Niu, Shuangrui Ding, et al. Internlm-xcomposer2.5-omnilive: A comprehensive multimodal system for long-term streaming video and audio interactions. , 2024.
 
 [107] Aohan Zeng, Zhengxiao Du, Mingdao Liu, Kedong Wang, Shengmin Jiang, Lei Zhao, Yuxiao Dong, and Jie Tang. Glm-4-voice: Towards intelligent and human-like end-to-end spoken chatbot. , 2024.
 

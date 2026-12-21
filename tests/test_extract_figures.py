@@ -97,6 +97,32 @@ class FigureSelectionTests(unittest.TestCase):
             self.assertEqual(first['pdf_sha256'], second['pdf_sha256'])
             self.assertEqual(first['png_sha256'], second['png_sha256'])
 
+    def export_fixture(self, root, selection_extra):
+        source = root / 'source.pdf'
+        self.document.save(source)
+        report = dict(id='moonshot:example', vendor='moonshot', title='Example', models=['Example'],
+                      document_type='technical_report', source_pdf='source.pdf', source_url='https://example.org',
+                      source_sha256=extract_figures.sha(source), source_version='test-v1')
+        selection = dict(id=report['id'], source_sha256=report['source_sha256'], **selection_extra)
+        with patch.object(extract_figures, 'ROOT', root):
+            return extract_figures.export(root/'figures', [selection], [report])[0]
+
+    def test_bare_selection_without_recorded_review_is_rejected(self):
+        # Records added without a figure review used to crash the exporter with KeyError('inspected_pages').
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, r'missing inspected_pages\): moonshot:example'):
+                self.export_fixture(Path(directory), dict(figures=[]))
+
+    def test_pending_selection_exports_an_explicit_pending_record(self):
+        with tempfile.TemporaryDirectory() as directory:
+            record = self.export_fixture(Path(directory), dict(
+                status='figure_review_pending', inspected_pages=[], figures=[], reviewed_at=None,
+                reason_en='Visual figure review has not been performed yet.', reason_cn='尚未进行配图目检。'))
+            self.assertEqual(record['status'], 'figure_review_pending')
+            self.assertEqual(record['figures'], [])
+            self.assertEqual(record['inspected_pages'], [])
+            self.assertEqual(record['reason_cn'], '尚未进行配图目检。')
+
 
 if __name__ == '__main__':
     unittest.main()

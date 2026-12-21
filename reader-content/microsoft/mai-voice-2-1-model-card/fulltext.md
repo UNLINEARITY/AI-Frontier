@@ -5,7 +5,6 @@ source_url: https://microsoft.ai/news/our-first-streaming-transcription-model/
 source_sha256: 779d6bcbfcaebcb556ed7ec4b832bfd7fa9aa6f8329d216177e573ef78e62f32
 ocr_sha256: 1f0d0f8f7d5f6ccdf0715bcafadbb927c4666f4f92606399beccd2276960e468
 ---
-
 # MAI-Voice-2.1 Model Card
 
 Last updated: October 1st, 2026
@@ -55,7 +54,7 @@ Steps to Access Personal Voice (Voice Cloning) with MAI-Voice-2.1:
 
 ## Pricing
 
-\$22 per 1M characters
+$22 per 1M characters
 
 ## Technical specs
 

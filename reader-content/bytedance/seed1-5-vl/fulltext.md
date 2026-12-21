@@ -16,13 +16,13 @@ ByteDance Seed
 
 # 1 Introduction
 
-Vision-language models (VLMs) have emerged as a foundational paradigm for enabling general-purpose AI to perceive, reason, and act in open-ended virtual and physical environments. By aligning visual and textual modalities within a unified model, VLMs have rapidly advanced research frontiers in areas, such as multimodal reasoning \[96, 141, 129\], image editing \[35, 97\], GUI agents \[98, 5, 105\], autonomous driving \[157, 131, 103\], and robotics \[63, 55, 31\], while also powering real-world applications across education, healthcare, chatbots, and wearable devices.
+Vision-language models (VLMs) have emerged as a foundational paradigm for enabling general-purpose AI to perceive, reason, and act in open-ended virtual and physical environments. By aligning visual and textual modalities within a unified model, VLMs have rapidly advanced research frontiers in areas, such as multimodal reasoning [96, 141, 129], image editing [35, 97], GUI agents [98, 5, 105], autonomous driving [157, 131, 103], and robotics [63, 55, 31], while also powering real-world applications across education, healthcare, chatbots, and wearable devices.
 
 However, despite substantial progress, current VLMs still fall short of human-level generality, particularly in tasks requiring 3D spatial understanding, object counting, imaginative visual inference, and interactive game play. These limitations highlight the inherent challenges in VLM development. Unlike large language models (LLMs), which benefit from abundant, high-quality textual corpora that capture a wide spectrum of human knowledge, VLMs lack access to equally rich and diverse vision-language annotations, especially for concepts grounded in low-level perceptual phenomena. Moreover, the heterogeneous nature of multimodal data introduces additional complexity in both training and inference, complicating data pipeline design, parallel training strategies, and evaluation protocols.
 
-In this report, we share the efforts during the development of Seed1.5-VL, our latest multimodal foundation model for vision-language understanding. To address the scarcity of high-quality annotations, we developed a suite of diversified data synthesis pipelines targeting key capabilities, including optical character recognition (OCR), visual grounding, counting, video understanding, and long-tail knowledge during pre-training, as well as visual puzzles and games during post-training. Seed1.5-VL is pre-trained on trillions of multimodal tokens spanning diverse modalities, i.e. , images, videos, text, and human-computer interaction data, to acquire broad visual knowledge and master core visual competencies. We also share the scaling behavior in the pre-training stage. In the post-training phase, we incorporate both human feedback and verifiable reward signals to further strengthen its general reasoning abilities.
+In this report, we share the efforts during the development of Seed1.5-VL, our latest multimodal foundation model for vision-language understanding. To address the scarcity of high-quality annotations, we developed a suite of diversified data synthesis pipelines targeting key capabilities, including optical character recognition (OCR), visual grounding, counting, video understanding, and long-tail knowledge during pre-training, as well as visual puzzles and games during post-training. Seed1.5-VL is pre-trained on trillions of multimodal tokens spanning diverse modalities, i.e., images, videos, text, and human-computer interaction data, to acquire broad visual knowledge and master core visual competencies. We also share the scaling behavior in the pre-training stage. In the post-training phase, we incorporate both human feedback and verifiable reward signals to further strengthen its general reasoning abilities.
 
-We also address the challenge of efficiently training large-scale multimodal models with asymmetrical architecture, especially the imbalance between the vision encoder and the language model. Our contributions include (1) a novel *hybrid parallelism* scheme optimized for this asymmetry and (2) a *vision token redistribution strategy* to balance GPU workloads. In addition, we implement a customized data loader that minimizes I/O bottlenecks under 3D parallelism. These innovations, combined with standard system-level optimizations (e.g. , kernel fusion, selective activation checkpointing, offloading), collectively enhance overall training throughput.
+We also address the challenge of efficiently training large-scale multimodal models with asymmetrical architecture, especially the imbalance between the vision encoder and the language model. Our contributions include (1) a novel *hybrid parallelism* scheme optimized for this asymmetry and (2) a *vision token redistribution strategy* to balance GPU workloads. In addition, we implement a customized data loader that minimizes I/O bottlenecks under 3D parallelism. These innovations, combined with standard system-level optimizations (e.g., kernel fusion, selective activation checkpointing, offloading), collectively enhance overall training throughput.
 
 To establish a comprehensive understanding of the current landscape of VLM capabilities, thereby informing future research directions towards model improvements, we evaluate Seed1.5-VL on an extensive suite of public and internal benchmarks, covering a wide range of tasks including visual reasoning, grounding, counting, video understanding, and computer usage. Specifically, we report results on 60 public benchmarks, where Seed1.5-VL achieves state-of-the-art performance on 38 of them, including 21 out of 34 in vision-language benchmarks, 14 out of 19 in the video benchmarks, and 3 out of 7 in GUI agent tasks. Beyond benchmark performance, we also deploy Seed1.5-VL within an internal chatbot system to monitor its real-world and out-of-distribution (OOD) performance in dynamic, interactive environments.
 
@@ -36,13 +36,13 @@ The remainder of this report is organized as follows. We begin by presenting an 
 
 Figure 1: **The architecture of Seed1.5-VL**. The proposed Seed1.5-VL comprises three main components: (1) SeedViT to encode images and videos, (2) an MLP adapter to project visual features into multimodal tokens, and (3) a Large Language Model to process multimodal inputs. Seed1.5-VL accepts images at various resolutions and processes them using a native-resolution transform to preserve maximum image detail. For video inputs, we propose the dynamic frame-resolution sampling strategy, which dynamically adjusts the sampling frame rate and resolution. Additionally, a timestamp token is added before each frame to enhance the model’s temporal awareness.
 
-The architecture of Seed1.5-VL consists of three components: a vision encoder, an MLP adapter, and a large language model (LLM). The vision encoder natively supports dynamic image resolutions and employs 2D RoPE \[126\] for positional encoding, enabling flexible adaptation to images of arbitrary dimensions. To enhance computational efficiency, the architecture applies average pooling over adjacent 2×2 feature patches; a two-layer MLP subsequently processes these pooled features before being input to the LLM. Encoder-free architectures \[1, 23, 127\] are not considered, as the vision encoder provides efficient image compression, enabling high-resolution image representation with fewer tokens. The overall architecture is shown in Fig. 1.
+The architecture of Seed1.5-VL consists of three components: a vision encoder, an MLP adapter, and a large language model (LLM). The vision encoder natively supports dynamic image resolutions and employs 2D RoPE [126] for positional encoding, enabling flexible adaptation to images of arbitrary dimensions. To enhance computational efficiency, the architecture applies average pooling over adjacent 2×2 feature patches; a two-layer MLP subsequently processes these pooled features before being input to the LLM. Encoder-free architectures [1, 23, 127] are not considered, as the vision encoder provides efficient image compression, enabling high-resolution image representation with fewer tokens. The overall architecture is shown in Fig. 1.
 
 ## 2.1 Vision Encoder
 
-Many contemporary Vision-Language Models (VLMs) \[7, 141, 78, 37, 128, 104, 2, 54, 71, 16, 5\] commonly integrate pre-trained vision encoders designed for a fixed input resolution, typically square images. While this approach simplifies model architecture, it can inadvertently discard fine-grained visual information when processing high-resolution images, videos, or handling tasks requiring intricate detail such as OCR. Recent efforts, such as those in Qwen2-VL \[141\] and InternVL-2.5 \[16\], have explored fine-tuning pre-trained vision encoders to accommodate dynamic-resolution inputs, offering a partial alleviation of this limitation. Nevertheless, these methods still largely depend on adapting existing fixed-resolution architectures and necessitate adjustments to position encodings (e.g. , transitioning from 1D flatten position embedding to 2D RoPE \[141, 16\] or interpolation of 1D position embeddings to various shapes \[99, 135\]), which may not fully retain visual details and precision post-adaptation. Furthermore, we incorporate video data into the pretraining phase to enable the model to learn not only spatial features from images but also spatial-temporal dynamics, thereby enhancing its capacity to process dynamic scenes and complex visual content.
+Many contemporary Vision-Language Models (VLMs) [7, 141, 78, 37, 128, 104, 2, 54, 71, 16, 5] commonly integrate pre-trained vision encoders designed for a fixed input resolution, typically square images. While this approach simplifies model architecture, it can inadvertently discard fine-grained visual information when processing high-resolution images, videos, or handling tasks requiring intricate detail such as OCR. Recent efforts, such as those in Qwen2-VL [141] and InternVL-2.5 [16], have explored fine-tuning pre-trained vision encoders to accommodate dynamic-resolution inputs, offering a partial alleviation of this limitation. Nevertheless, these methods still largely depend on adapting existing fixed-resolution architectures and necessitate adjustments to position encodings (e.g., transitioning from 1D flatten position embedding to 2D RoPE [141, 16] or interpolation of 1D position embeddings to various shapes [99, 135]), which may not fully retain visual details and precision post-adaptation. Furthermore, we incorporate video data into the pretraining phase to enable the model to learn not only spatial features from images but also spatial-temporal dynamics, thereby enhancing its capacity to process dynamic scenes and complex visual content.
 
-Addressing the challenges posed by fixed-resolution processing, we developed Seed-ViT, a vision encoder specifically designed for native-resolution feature extraction. Based on the well-established Vision Transformer (ViT) architecture \[26\], Seed-ViT consists of 532 million parameters. It demonstrates strong capabilities in general visual perception across diverse domains. Notably, on zero-shot classification benchmarks, Seed-ViT attains performance comparable to models with substantially more parameters, such as InternVL-C (6 billion parameters), highlighting its efficiency. Further architectural details and our pretraining approach for Seed-ViT are provided in Sec. 2.1.1 and Sec. 2.1.2, respectively.
+Addressing the challenges posed by fixed-resolution processing, we developed Seed-ViT, a vision encoder specifically designed for native-resolution feature extraction. Based on the well-established Vision Transformer (ViT) architecture [26], Seed-ViT consists of 532 million parameters. It demonstrates strong capabilities in general visual perception across diverse domains. Notably, on zero-shot classification benchmarks, Seed-ViT attains performance comparable to models with substantially more parameters, such as InternVL-C (6 billion parameters), highlighting its efficiency. Further architectural details and our pretraining approach for Seed-ViT are provided in Sec. 2.1.1 and Sec. 2.1.2, respectively.
 
 ### 2.1.1 Architecture
 
@@ -54,9 +54,9 @@ The architectural hyper-parameters of Seed-ViT can be found in Table 1.
 
 Table 1: The architectural hyperparameters of Seed-ViT.
 
-Our vision encoder is designed to accommodate input images of varying dimensions. Initially, input images undergo a pre-processing step involving bilinear interpolation to adjust their resolutions to the nearest multiple of $28\times28$ pixels. Subsequently, each image is segmented into a sequence of non-overlapping patches, each of $14\times14$ pixels. Following the approach outlined in NaViT \[20\], we concatenate patch sequences from multiple input images into a unified sequence. These raw patch sequences are then projected into tokens in the embedding space via a linear patch embedding layer, which are then fed into the transformer blocks. To ensure that tokens belonging to one image do not attend to tokens from other images within the batched sequence, we employ appropriate attention masks during the self-attention computations within the transformer blocks. Finally, a $2\times2$ average pooling operation is applied to the output patch embeddings before they are passed to the subsequent MLP adaptor and the LLM, as described above.
+Our vision encoder is designed to accommodate input images of varying dimensions. Initially, input images undergo a pre-processing step involving bilinear interpolation to adjust their resolutions to the nearest multiple of $28\times28$ pixels. Subsequently, each image is segmented into a sequence of non-overlapping patches, each of $14\times14$ pixels. Following the approach outlined in NaViT [20], we concatenate patch sequences from multiple input images into a unified sequence. These raw patch sequences are then projected into tokens in the embedding space via a linear patch embedding layer, which are then fed into the transformer blocks. To ensure that tokens belonging to one image do not attend to tokens from other images within the batched sequence, we employ appropriate attention masks during the self-attention computations within the transformer blocks. Finally, a $2\times2$ average pooling operation is applied to the output patch embeddings before they are passed to the subsequent MLP adaptor and the LLM, as described above.
 
-### 2.1.2 ViT Pre-training Stage 
+### 2.1.2 ViT Pre-training Stage
 
 | **Categories** | Unlabeled image | Image-text pairs | Video-audio-text tuples |
 |:---|:---|:---|:---|
@@ -71,19 +71,19 @@ Table 2: Training setup and hyperparameters used in the three ViT pre-training s
 
 Our vision transformer, Seed-ViT, undergoes a dedicated pre-training pipeline before integration with the LLM. Guided by empirical evidence, we establish three key guidelines for our pre-training methodology:
 
-- **Better Training Efficiency with ViT-pretraining.** Most successful VLMs \[141, 7, 16\] follow the setup of having a vision encoder (e.g. , CLIP or SigLIP \[171\]) and a few work \[1, 24\] have attempted to remove vision encoder entirely and directly pass image patches in decoder-only LLMs but with mixed results. Beyer et al. \[10\] also concluded that encoder-free VLMs may be a promising future direction but still suffer in training efficiency.
+- **Better Training Efficiency with ViT-pretraining.** Most successful VLMs [141, 7, 16] follow the setup of having a vision encoder (e.g., CLIP or SigLIP [171]) and a few work [1, 24] have attempted to remove vision encoder entirely and directly pass image patches in decoder-only LLMs but with mixed results. Beyer et al. [10] also concluded that encoder-free VLMs may be a promising future direction but still suffer in training efficiency.
 
 - **Early Integration of Native-Resolution Modeling.** We prioritize the early introduction of native-resolution modeling within the pre-training pipeline. The architecture of Seed-ViT is maintained consistently throughout both the ViT pre-training and VLM stages. This ensures the prevention of performance degradation stemming from architectural modifications and eliminates the need for extensive fine-tuning to compensate for such discrepancies.
 
 - **Comprehensive Data Utilization.** The pre-training stage leverages the full spectrum of data intended for VLM training, encompassing unlabeled images, image-text pairs, and videos accompanied by visual and audio captions.
 
-Based on the above guidelines, the ViT pre-training pipeline is divided into three stages: (i) Masked Image Modeling (MIM) \[145\] with 2D RoPE, (ii) Native-Resolution Contrastive Learning, and (iii) Omni-modal Pre-training. Below, we provide more details of each stage.
+Based on the above guidelines, the ViT pre-training pipeline is divided into three stages: (i) Masked Image Modeling (MIM) [145] with 2D RoPE, (ii) Native-Resolution Contrastive Learning, and (iii) Omni-modal Pre-training. Below, we provide more details of each stage.
 
-**MIM with 2D RoPE.** In the first stage, our goal is to enhance the visual perception ability on visual geometry and structure awareness by MIM. We leverage the EVA02-CLIP-E \[29\] as the teacher model, and the student model is randomly initialized following the architecture defined in Table 1. During training, we randomly mask out 75% image patches and the corresponding RoPE embeddings and use the CLIP \[107\] features produced by the teacher as reconstruction targets. This process is optimized by a simple cosine similarity loss between masked-out patches in the student’s and teacher’s outputs. We find that the discrepancy in visual position embeddings between student and teacher models does not harm the performance, as the teacher employs learnable positional embeddings while the student uses 2D RoPE. Instead, 2D RoPE empowers the student with robust native dynamic-resolution recognition. As we scale up this MIM process, the abilities of VLMs on chart/document understanding and OCR are significantly improved.
+**MIM with 2D RoPE.** In the first stage, our goal is to enhance the visual perception ability on visual geometry and structure awareness by MIM. We leverage the EVA02-CLIP-E [29] as the teacher model, and the student model is randomly initialized following the architecture defined in Table 1. During training, we randomly mask out 75% image patches and the corresponding RoPE embeddings and use the CLIP [107] features produced by the teacher as reconstruction targets. This process is optimized by a simple cosine similarity loss between masked-out patches in the student’s and teacher’s outputs. We find that the discrepancy in visual position embeddings between student and teacher models does not harm the performance, as the teacher employs learnable positional embeddings while the student uses 2D RoPE. Instead, 2D RoPE empowers the student with robust native dynamic-resolution recognition. As we scale up this MIM process, the abilities of VLMs on chart/document understanding and OCR are significantly improved.
 
-**Native-Resolution Contrastive Learning.** In the contrastive learning stage, the vision encoder is initialized with our MIM-trained student model, while the text encoder is initialized using the text encoder from EVA-02-CLIP-E. For each given image-text pair, we aggregate the extracted patch features from the vision encoder into a single 1280-dimensional image embedding using attention pooling. Alignment between the image and text embeddings is then achieved by jointly optimizing the SigLIP loss \[171\] and the SuperClass loss \[52\].
+**Native-Resolution Contrastive Learning.** In the contrastive learning stage, the vision encoder is initialized with our MIM-trained student model, while the text encoder is initialized using the text encoder from EVA-02-CLIP-E. For each given image-text pair, we aggregate the extracted patch features from the vision encoder into a single 1280-dimensional image embedding using attention pooling. Alignment between the image and text embeddings is then achieved by jointly optimizing the SigLIP loss [171] and the SuperClass loss [52].
 
-**Omni-modal Pre-training.** This stage adopts the MiCo framework \[174\], constructing aligned tuples consisting of video frames, audio, visual captions, and audio captions from video data. The ViT encodes both video frames and audio, while a separate text encoder processes captions. Through alignment of these embeddings, the ViT learns unified omni-modal representations. Despite consuming only 4.8% of the token budget allocated for the entire ViT pre-training process, this stage significantly enhances the ViT’s performance on image and video understanding tasks.
+**Omni-modal Pre-training.** This stage adopts the MiCo framework [174], constructing aligned tuples consisting of video frames, audio, visual captions, and audio captions from video data. The ViT encodes both video frames and audio, while a separate text encoder processes captions. Through alignment of these embeddings, the ViT learns unified omni-modal representations. Despite consuming only 4.8% of the token budget allocated for the entire ViT pre-training process, this stage significantly enhances the ViT’s performance on image and video understanding tasks.
 
 Table 2 summarizes the training setup and hyperparameters used in each stage.
 
@@ -91,9 +91,9 @@ Table 2 summarizes the training setup and hyperparameters used in each stage.
 
 Effectively encoding video, beyond static image representation, remains a core challenge. A model’s ability to interpret temporal sequences, adapt to varying frame rates, and perceive absolute time is critical for understanding dynamic visual content. Seed1.5-VL addresses these challenges by introducing **Dynamic Frame-Resolution Sampling**, a novel strategy that jointly optimizes sampling across both the temporal (frame) and spatial (resolution) dimensions to balance semantic richness and computational efficiency.
 
-Under this Dynamic Frame-Resolution Sampling strategy, videos are processed as sequences of image frames. The temporal dimension is managed through dynamic frame sampling. Instead of a uniform rate, Seed1.5-VL adjusts the frame sampling frequency based on content complexity and task requirements. The default sampling rate is set at 1 frame per second (FPS), suitable for capturing a general understanding of video content. For tasks \[73, 139\] requiring detailed temporal information, the frame sampling rate is increased to 2 FPS. For tasks such as video counting \[27\] or motion tracking \[48\], the rate is increased to 5 FPS. To explicitly ground each frame within the video’s timeline, we prepend timestamp tokens (i.e. , `[1.5 second]`) to each frame. This explicit timing annotation substantially enhances the model’s temporal awareness and enables it to handle variable frame rates common in real-world scenarios effectively.
+Under this Dynamic Frame-Resolution Sampling strategy, videos are processed as sequences of image frames. The temporal dimension is managed through dynamic frame sampling. Instead of a uniform rate, Seed1.5-VL adjusts the frame sampling frequency based on content complexity and task requirements. The default sampling rate is set at 1 frame per second (FPS), suitable for capturing a general understanding of video content. For tasks [73, 139] requiring detailed temporal information, the frame sampling rate is increased to 2 FPS. For tasks such as video counting [27] or motion tracking [48], the rate is increased to 5 FPS. To explicitly ground each frame within the video’s timeline, we prepend timestamp tokens (i.e., `[1.5 second]`) to each frame. This explicit timing annotation substantially enhances the model’s temporal awareness and enables it to handle variable frame rates common in real-world scenarios effectively.
 
-Considering computational constraints inherent in processing long video sequences, the spatial dimension of the sampling is governed by dynamically adjusting the resolution allocated to each selected frame, managed within a maximum budget of 81,920 tokens per video. The model dynamically adjusts spatial resolutions, assigning tokens per frame through a hierarchical allocation system offering six predefined levels: {640, 512, 384, 256, 160, 128}. This allows for a flexible trade-off, i.e. , using higher resolution for fewer frames or lower resolution to accommodate more frames from longer videos. In cases where a video is exceptionally long and exceeds the maximum encoding length even when using the lowest token allocation (128 tokens per frame), a fallback mechanism is triggered. The model then reduces the total frame count through uniform sampling across the video. While this reduces temporal density, it ensures that the entire video is represented, balancing processing efficiency with the preservation of significant temporal information.
+Considering computational constraints inherent in processing long video sequences, the spatial dimension of the sampling is governed by dynamically adjusting the resolution allocated to each selected frame, managed within a maximum budget of 81,920 tokens per video. The model dynamically adjusts spatial resolutions, assigning tokens per frame through a hierarchical allocation system offering six predefined levels: {640, 512, 384, 256, 160, 128}. This allows for a flexible trade-off, i.e., using higher resolution for fewer frames or lower resolution to accommodate more frames from longer videos. In cases where a video is exceptionally long and exceeds the maximum encoding length even when using the lowest token allocation (128 tokens per frame), a fallback mechanism is triggered. The model then reduces the total frame count through uniform sampling across the video. While this reduces temporal density, it ensures that the entire video is represented, balancing processing efficiency with the preservation of significant temporal information.
 
 This flexible strategy allows Seed1.5-VL to efficiently and accurately process varying video lengths and frame rates, maintaining essential temporal details crucial for diverse video understanding tasks.
 
@@ -107,11 +107,11 @@ The Seed1.5-VL pre-training corpus contains 3 trillion diverse, high-quality sou
 
 ### 3.1.1 Generic Image-Text Pairs & Knowledge Data
 
-Web-sourced image-text pair data, including alt text, image captions, and surrounding text, is available at an unprecedented scale (billions of instances) and exhibits high diversity in both visual and textual concepts. However, this data is inherently noisy (e.g. , irrelevant or inaccurate text) and often exhibits class imbalance.
+Web-sourced image-text pair data, including alt text, image captions, and surrounding text, is available at an unprecedented scale (billions of instances) and exhibits high diversity in both visual and textual concepts. However, this data is inherently noisy (e.g., irrelevant or inaccurate text) and often exhibits class imbalance.
 
-To mitigate these challenges, we first employ a series of filtering techniques, including image-text similarity scoring (e.g. , CLIP-score thresholding), image-based criteria (e.g. , removal of undersized images or those with extreme aspect ratios), text-based criteria (e.g. , filtering of excessively short or long text), deduplication strategies (e.g. , exact and near-duplicate image removal), and URL/domain-based filtering.
+To mitigate these challenges, we first employ a series of filtering techniques, including image-text similarity scoring (e.g., CLIP-score thresholding), image-based criteria (e.g., removal of undersized images or those with extreme aspect ratios), text-based criteria (e.g., filtering of excessively short or long text), deduplication strategies (e.g., exact and near-duplicate image removal), and URL/domain-based filtering.
 
-Furthermore, the distribution of visual concepts within the raw image-text pairs adheres to a long-tail pattern. To empirically test this observation, we conduct a sandbox experiment using Biotrove \[159\], a large-scale dataset for species classification containing 161.9 million images spanning 366,600 species. We train a 1.1 billion-active-parameter variant of our VLM using three distinct data distributions:
+Furthermore, the distribution of visual concepts within the raw image-text pairs adheres to a long-tail pattern. To empirically test this observation, we conduct a sandbox experiment using Biotrove [159], a large-scale dataset for species classification containing 161.9 million images spanning 366,600 species. We train a 1.1 billion-active-parameter variant of our VLM using three distinct data distributions:
 
 - **Random-46M.** 46 million samples randomly selected from the training set.
 
@@ -129,7 +129,7 @@ We evaluate the models on two specially filtered test sets derived from the orig
 
 Table 3: Performance comparison on Balanced10k and Rare2k under three training data distributions, Random-46M, Max1k-46M, and Max100-15M. Evaluation was conducted using an open-ended Question Answering (QA) task, with responses automatically scored by a LLM judge. All models were trained with a fixed budget of 12 billion tokens.
 
-To address the imbalance between common and rare visual knowledge acquisition from image-alt-text pairs, we propose a targeted pre-processing framework. Initially, this framework utilizes a precursor version of our VLM to automatically annotate the data with pertinent semantic domains (e.g. , landmarks, food, commodities, biology) and associated named entities (e.g. , product brands, species names). Named entities exhibiting low corpus frequency are identified as instances of rare visual knowledge. To mitigate data sparsity, we identify domains whose representation constitutes less than 50% of the average domain frequency. Alt-texts corresponding to these underrepresented domains are subsequently duplicated. By merging this augmented subset, enriched with samples from less frequent domains, back into the original corpus, we achieve a more balanced distribution of visual concepts. This re-balancing is designed to enhance the visual knowledge learning component, crucial to our pre-training methodology.
+To address the imbalance between common and rare visual knowledge acquisition from image-alt-text pairs, we propose a targeted pre-processing framework. Initially, this framework utilizes a precursor version of our VLM to automatically annotate the data with pertinent semantic domains (e.g., landmarks, food, commodities, biology) and associated named entities (e.g., product brands, species names). Named entities exhibiting low corpus frequency are identified as instances of rare visual knowledge. To mitigate data sparsity, we identify domains whose representation constitutes less than 50% of the average domain frequency. Alt-texts corresponding to these underrepresented domains are subsequently duplicated. By merging this augmented subset, enriched with samples from less frequent domains, back into the original corpus, we achieve a more balanced distribution of visual concepts. This re-balancing is designed to enhance the visual knowledge learning component, crucial to our pre-training methodology.
 
 ### 3.1.2 Optical Character Recognition (OCR)
 
@@ -151,11 +151,11 @@ Figure 2c:
 
 Figure 2d:
 
-Figure 2: (a) An image generated by SynthDog and the corresponding textual annotations are organized in the following format: `<text>...</text><polygon>...</polygon>`; (b) The synthesized chart data includes two types of annotations: chart-to-text parsing and QA pairs; (c) The original document image undergoes transformations to simulate real-world distortions, such as perspective shifts, bends, and wrinkles. These augmentations enhance the model’s robustness and improve its ability to recognize texts under diverse and challenging conditions; (d) An example of a QA pair generated for the above synthesized table image: <span>*Question: What is the value of log(C/H) for Sigmoid Clouds? Give analytical steps. Answer: We look for the row labeled “Sigmoid Clouds” and the column labeled “log(C/H)”. The value in that cell is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msubsup><mn>2.22</mn><mrow><mi>−</mi><mn>0.19</mn></mrow><mrow><mi>+</mi><mn>0.16</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">-2.22^{+0.16}_{-0.19}</annotation></semantics></math>*</span>.
+Figure 2: (a) An image generated by SynthDog and the corresponding textual annotations are organized in the following format: `<text>...</text><polygon>...</polygon>`; (b) The synthesized chart data includes two types of annotations: chart-to-text parsing and QA pairs; (c) The original document image undergoes transformations to simulate real-world distortions, such as perspective shifts, bends, and wrinkles. These augmentations enhance the model’s robustness and improve its ability to recognize texts under diverse and challenging conditions; (d) An example of a QA pair generated for the above synthesized table image: *Question: What is the value of log(C/H) for Sigmoid Clouds? Give analytical steps. Answer: We look for the row labeled “Sigmoid Clouds” and the column labeled “log(C/H)”. The value in that cell is $-2.22^{+0.16}_{-0.19}$.*.
 
-We build an in-house OCR training dataset containing over 1 billion samples, covering documents, scene text, tables, charts, and flowcharts. For document data, we collected a large volume of pages from various sources and applied our internal tools to extract content and layout information. Furthermore, we curated a diverse set of fonts, including artistic, handwritten, and non-Latin scripts, and subsequently synthesized over 200 million text-intensive images utilizing tools such as SynthDog \[62\] and LaTeX (see Fig. 2(a) for an example). To improve the model’s robustness in understanding textual content within images, we apply various data augmentation techniques to the synthetic data, including blurring, the addition of $\text{moir}\acute{\text{e}}$ patterns, and image distortion. Figure 2(c) illustrates an example of a document image after applying distortion-based augmentation.
+We build an in-house OCR training dataset containing over 1 billion samples, covering documents, scene text, tables, charts, and flowcharts. For document data, we collected a large volume of pages from various sources and applied our internal tools to extract content and layout information. Furthermore, we curated a diverse set of fonts, including artistic, handwritten, and non-Latin scripts, and subsequently synthesized over 200 million text-intensive images utilizing tools such as SynthDog [62] and LaTeX (see Fig. 2(a) for an example). To improve the model’s robustness in understanding textual content within images, we apply various data augmentation techniques to the synthetic data, including blurring, the addition of moiré patterns, and image distortion. Figure 2(c) illustrates an example of a document image after applying distortion-based augmentation.
 
-Our chart dataset combines existing open-source datasets (e.g., FigureQA \[58\]) with newly generated synthetic data. Synthetic charts were generated using both conventional tools (ECharts \[70\], Matplotlib \[53\]) and a novel LLM-based pipeline. In our pipeline, an LLM generates textual chart components (titles, legends, etc.), which are then transformed by an LLM into LaTeX or Python code for rendering (Fig. 2(b)). Chart images were obtained via execution of this code. This multi-pronged approach resulted in a large-scale dataset exceeding 100 million chart examples.
+Our chart dataset combines existing open-source datasets (e.g., FigureQA [58]) with newly generated synthetic data. Synthetic charts were generated using both conventional tools (ECharts [70], Matplotlib [53]) and a novel LLM-based pipeline. In our pipeline, an LLM generates textual chart components (titles, legends, etc.), which are then transformed by an LLM into LaTeX or Python code for rendering (Fig. 2(b)). Chart images were obtained via execution of this code. This multi-pronged approach resulted in a large-scale dataset exceeding 100 million chart examples.
 
 For table data, we extract text in HTML, LaTeX, and Markdown formats from various sources, including web page HTML, GitHub README files, and LaTeX files from arXiv. Using this text, we render over 50 million table images, creating a comprehensive dataset for table parsing. This dataset enables our model to efficiently convert tables into formats such as HTML, LaTeX, and Markdown.
 
@@ -165,9 +165,9 @@ To further enhance the model’s comprehension of textual content within images,
 
 Object grounding, a fundamental capability for multimodal models, involves interpreting user instructions to identify and locate specific object regions within images. In this work, we employ two primary grounding representations for Seed1.5-VL: bounding boxes and center points. Building upon this localization foundation, we extend Seed1.5-VL’s capabilities to include object counting. Accordingly, our training strategy primarily utilizes three data types: bounding box annotations, point annotations, and counting data.
 
-**Bounding Box Data.** Firstly, we adopt widely-used open-source datasets for generic object grounding, including Objects365 \[118\], OpenImages \[66\], and RefCOCO/+/g \[164, 60, 92\]. Rather than directly incorporating those datasets for training, we filter low-quality samples of the open-source datasets and construct diverse grounding tasks. Specifically, we render all object bounding boxes for each category onto the images and adopt the previous version of our VLM to perform data inspection, which allows us to filter out samples with incorrect annotations, missing labels, or redundant annotations. Furthermore, we use these open-source datasets to construct diverse multi-task training data, including: (1) generic 2D grounding, (2) question answering about spatial relationships, and (3) question answering with visual prompts, which results in about 48 million samples and 41 billion tokens. Considering the limitations in the diversity of open-source grounding datasets in terms of both data domains and categories, we develop an efficient automatic annotation pipeline for generic multi-object grounding with large-scale image-text pairs. Specifically, we follow previous work \[17\] and extract noun phrases and entities from captions, and then adopt Grounding DINO \[80, 14\] to annotate diverse open-vocabulary objects in web images. We filter out low-quality annotations with CLIP \[106\] and heuristic metrics, e.g. , non-maximum suppression. The automatic annotation pipeline brings about 200 million samples and 200 billion tokens.
+**Bounding Box Data.** Firstly, we adopt widely-used open-source datasets for generic object grounding, including Objects365 [118], OpenImages [66], and RefCOCO/+/g [164, 60, 92]. Rather than directly incorporating those datasets for training, we filter low-quality samples of the open-source datasets and construct diverse grounding tasks. Specifically, we render all object bounding boxes for each category onto the images and adopt the previous version of our VLM to perform data inspection, which allows us to filter out samples with incorrect annotations, missing labels, or redundant annotations. Furthermore, we use these open-source datasets to construct diverse multi-task training data, including: (1) generic 2D grounding, (2) question answering about spatial relationships, and (3) question answering with visual prompts, which results in about 48 million samples and 41 billion tokens. Considering the limitations in the diversity of open-source grounding datasets in terms of both data domains and categories, we develop an efficient automatic annotation pipeline for generic multi-object grounding with large-scale image-text pairs. Specifically, we follow previous work [17] and extract noun phrases and entities from captions, and then adopt Grounding DINO [80, 14] to annotate diverse open-vocabulary objects in web images. We filter out low-quality annotations with CLIP [106] and heuristic metrics, e.g., non-maximum suppression. The automatic annotation pipeline brings about 200 million samples and 200 billion tokens.
 
-**Point Data.** Initially, we utilized the public data provided by PixMo-Points \[21\]. Recognizing limitations in the diversity and quantity of the available PixMo data, we developed a dedicated pipeline for generating additional pointing data. This pipeline employs Molmo \[21\] and CountGD \[3\] to annotate the center points of objects within a large collection of web images. Notably, CountGD proved particularly effective in annotating objects in dense image scenarios. Following annotation, low-quality data samples were filtered out, resulting in a final dataset comprising approximately 170 million instructions and 110 billion tokens.
+**Point Data.** Initially, we utilized the public data provided by PixMo-Points [21]. Recognizing limitations in the diversity and quantity of the available PixMo data, we developed a dedicated pipeline for generating additional pointing data. This pipeline employs Molmo [21] and CountGD [3] to annotate the center points of objects within a large collection of web images. Notably, CountGD proved particularly effective in annotating objects in dense image scenarios. Following annotation, low-quality data samples were filtered out, resulting in a final dataset comprising approximately 170 million instructions and 110 billion tokens.
 
 **Counting Data.** We further sample from the aforementioned bounding box and point data to construct a counting dataset, containing approximately 8 million samples and 13 billion tokens. Specifically, we developed two variants: box-based counting and point-based counting, following a two-stage pipeline of 1) detection or pointing, then 2) generating counting results based on the numbers of the bounding boxes or points.
 
@@ -175,9 +175,9 @@ During training, we employ relative coordinates and normalize all coordinate val
 
 ### 3.1.4 3D Spatial Understanding
 
-To enable the model’s 3D spatial understanding ability from a single image, we construct data targeting the following three tasks: relative depth sorting, absolute depth estimation, and 3D grounding. To generate the **relative depth sorting** data, we employed DepthAnything V2 \[160\] to infer depth relationships among objects sampled from 2 million internet images. This process yielded a dataset component comprising 3.2 billion tokens associated with this task. In particular, we select the average depth of objects with a relative depth gap beyond 20%.
+To enable the model’s 3D spatial understanding ability from a single image, we construct data targeting the following three tasks: relative depth sorting, absolute depth estimation, and 3D grounding. To generate the **relative depth sorting** data, we employed DepthAnything V2 [160] to infer depth relationships among objects sampled from 2 million internet images. This process yielded a dataset component comprising 3.2 billion tokens associated with this task. In particular, we select the average depth of objects with a relative depth gap beyond 20%.
 
-Data for **absolute depth estimation** was derived from publicly available datasets. For each entity identified by its semantic mask, we determined its absolute depth using the corresponding annotated depth map. This procedure resulted in 18 million instruction pairs (e.g. , query/depth value) and contributed 28 billion tokens to our pre-training corpus.
+Data for **absolute depth estimation** was derived from publicly available datasets. For each entity identified by its semantic mask, we determined its absolute depth using the corresponding annotated depth map. This procedure resulted in 18 million instruction pairs (e.g., query/depth value) and contributed 28 billion tokens to our pre-training corpus.
 
 For **3D grounding** data, we utilized publicly available datasets from the internet. These datasets were then processed and reformulated into question-answering (QA) pairs. Specifically, our reformulation involved prompting for the 3D locations of objects belonging to a particular category. This process yielded a dataset of 770K instruction-following pairs, comprising 1.3 billion tokens.
 
@@ -205,7 +205,7 @@ The construction of these datasets employed hybrid acquisition strategies, integ
 
 ### 3.1.7 Graphical User Interface (GUI)
 
-For GUI data, we mainly include data curated from UI-TARS \[105, 116\]. Specifically, to support robust GUI perception, grounding, and reasoning, we curated a large-scale dataset across web, app, and desktop environments. Each screenshot is paired with structured metadata—element type, bounding box, text, and depth—collected via automated parsing and human-assisted exploration. For **perception**, we constructed tasks including element description, dense captioning, and state transition captioning. These tasks teach the model to identify small UI components, understand overall layouts, and detect subtle visual changes across frames. Visual markers (Set-of-Mark) are also overlaid to strengthen spatial correspondence. For **grounding**, we train the model to predict element coordinates from textual descriptions. Bounding boxes are normalized across resolutions. For **reasoning**, we collect multi-step task trajectories, each annotated with observations, intermediate thoughts, and actions. This data, combining in-house and standardized open-source traces, enables the model to learn step-by-step planning, correction, and reflection.
+For GUI data, we mainly include data curated from UI-TARS [105, 116]. Specifically, to support robust GUI perception, grounding, and reasoning, we curated a large-scale dataset across web, app, and desktop environments. Each screenshot is paired with structured metadata—element type, bounding box, text, and depth—collected via automated parsing and human-assisted exploration. For **perception**, we constructed tasks including element description, dense captioning, and state transition captioning. These tasks teach the model to identify small UI components, understand overall layouts, and detect subtle visual changes across frames. Visual markers (Set-of-Mark) are also overlaid to strengthen spatial correspondence. For **grounding**, we train the model to predict element coordinates from textual descriptions. Bounding boxes are normalized across resolutions. For **reasoning**, we collect multi-step task trajectories, each annotated with observations, intermediate thoughts, and actions. This data, combining in-house and standardized open-source traces, enables the model to learn step-by-step planning, correction, and reflection.
 
 ## 3.2 Training Recipe
 
@@ -221,19 +221,19 @@ For GUI data, we mainly include data curated from UI-TARS \[105, 116\]. Specifi
 
 Table 4: Training setup and hyperparameters in three pre-training stages.
 
-Large multimodal models are typically trained either through joint multimodal learning from the start \[54, 128\], or via post-hoc adaptation after language model pre-training \[141, 16\]. Seed1.5-VL currently adopts the latter for flexible ablation and fast iterative development.
+Large multimodal models are typically trained either through joint multimodal learning from the start [54, 128], or via post-hoc adaptation after language model pre-training [141, 16]. Seed1.5-VL currently adopts the latter for flexible ablation and fast iterative development.
 
-As delineated in Sec. 2, our proposed model comprises three primary modules: a vision encoder, an MLP adapter, and a language model. Prior to the VLM pre-training phase, the vision encoder undergoes an independent training procedure as detailed in Sec. 2.1. The language model is initialized from an internal pre-trained model with approximately 20 billion active parameters. This language model employs a decoder-only Mixture-of-Experts (MoE) architecture \[119\] and has been trained on a large-scale corpus consisting of trillions of high-quality text-only tokens. Our VLM pre-training methodology is structured into three distinct stages, as summarized in Table 4:
+As delineated in Sec. 2, our proposed model comprises three primary modules: a vision encoder, an MLP adapter, and a language model. Prior to the VLM pre-training phase, the vision encoder undergoes an independent training procedure as detailed in Sec. 2.1. The language model is initialized from an internal pre-trained model with approximately 20 billion active parameters. This language model employs a decoder-only Mixture-of-Experts (MoE) architecture [119] and has been trained on a large-scale corpus consisting of trillions of high-quality text-only tokens. Our VLM pre-training methodology is structured into three distinct stages, as summarized in Table 4:
 
 1.  In stage 0, we align the vision encoder with the language model by only training the MLP adapter while keeping the vision encoder and the language model frozen. Omitting this stage yields a slightly higher loss and worse performance.
 
-2.  In stage 1, all model parameters are trainable. This stage focuses on knowledge accumulation and mastering visual grounding and OCR capabilities of the model by training on a multimodal corpus of 3 trillion tokens, mainly composed of captions, interleaved image-text, visual grounding, and OCR data. Empirically, we found that adding a small amount of text-only tokens (e.g. , 5%) can maintain the model’s language-only capabilities. Also, adding a small amount of instruction following data results in more reliable evaluation results, which allows us to decouple pre-training development from post-training’s.
+2.  In stage 1, all model parameters are trainable. This stage focuses on knowledge accumulation and mastering visual grounding and OCR capabilities of the model by training on a multimodal corpus of 3 trillion tokens, mainly composed of captions, interleaved image-text, visual grounding, and OCR data. Empirically, we found that adding a small amount of text-only tokens (e.g., 5%) can maintain the model’s language-only capabilities. Also, adding a small amount of instruction following data results in more reliable evaluation results, which allows us to decouple pre-training development from post-training’s.
 
 3.  In stage 2, we create a more balanced data mixture across different tasks, as well as adding data from new domains, such as video understanding, coding, and 3D spatial understanding. In addition, we increase the sequence length from 32,768 to 131,072, which better accommodates modeling long dependencies in videos and complex reasoning problems. Same as in stage 1, all model parameters are trainable.
 
-We also experimented with an alternative training strategy, similar to approaches employed by \[141, 16\], where in stage-0 both the MLP adaptor and the vision encoder are trained while the language model remains frozen. Empirical evaluation, however, demonstrated that our training recipe yields superior performance. We hypothesize that this difference may stem from the vision encoder attempting to compensate for potential inabilities within the frozen LLM, which could consequently compromise its perceptual capabilities.
+We also experimented with an alternative training strategy, similar to approaches employed by [141, 16], where in stage-0 both the MLP adaptor and the vision encoder are trained while the language model remains frozen. Empirical evaluation, however, demonstrated that our training recipe yields superior performance. We hypothesize that this difference may stem from the vision encoder attempting to compensate for potential inabilities within the frozen LLM, which could consequently compromise its perceptual capabilities.
 
-We employ the AdamW optimizer \[64\] in all three stages’ training with $\beta_1=0.9$, $\beta_2=0.95$, and a weight decay of 0.1. The bias and normalization parameters are omitted from the weight decay, and other training hyperparameters can be found in Table 4. Stage-0 and stage-1 training follow a full cosine decay learning rate schedule, while the starting learning rate in stage 2 is equal to the ending learning rate from stage 1 and is kept constant throughout the training. In stage 2, we load the optimizer states from stage 1, so no learning rate warmup is used.
+We employ the AdamW optimizer [64] in all three stages’ training with $\beta_1=0.9$, $\beta_2=0.95$, and a weight decay of 0.1. The bias and normalization parameters are omitted from the weight decay, and other training hyperparameters can be found in Table 4. Stage-0 and stage-1 training follow a full cosine decay learning rate schedule, while the starting learning rate in stage 2 is equal to the ending learning rate from stage 1 and is kept constant throughout the training. In stage 2, we load the optimizer states from stage 1, so no learning rate warmup is used.
 
 ## 3.3 Scaling Laws
 
@@ -261,25 +261,39 @@ Figure 3e:
 
 Figure 3f:
 
-Figure 3: The relationship between the training loss of most sub-categories and training tokens obeys the power law \[46\]. Also, the relationship between the training loss of a sub-category and the corresponding downstream evaluation metric appears to be log-linear (e.g. , <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">metric</mtext><mo>∼</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">loss</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{metric} \sim \log(\text{loss})</annotation></semantics></math>) within a local neighborhood. (a) The training loss of OCR related dataset as a function of training tokens; (b) Top-1 accuracy on ChartQA \[88\] as a function of the training loss; (c) Top-1 accuracy on InfographicVQA \[90\] as a function of the training loss; (d) The training loss of grounding related dataset as a function of training tokens; (e) Precision@IoU=0.5 on RefCOCO \[164, 60\] as a function of the training loss; (e) Precision@IoU=0.5 on RefCOCO+ \[164, 60\] as a function of the training loss. Note that the evaluation metrics displayed in this figure represent performance after pre-training and are therefore not directly comparable to the final results, which are achieved following reinforcement learning (RL) as detailed in Section 6.
+Figure 3: The relationship between the training loss of most sub-categories and training tokens obeys the power law [46]. Also, the relationship between the training loss of a sub-category and the corresponding downstream evaluation metric appears to be log-linear (e.g., $\text{metric} \sim \log(\text{loss})$) within a local neighborhood. (a) The training loss of OCR related dataset as a function of training tokens; (b) Top-1 accuracy on ChartQA [88] as a function of the training loss; (c) Top-1 accuracy on InfographicVQA [90] as a function of the training loss; (d) The training loss of grounding related dataset as a function of training tokens; (e) Precision@IoU=0.5 on RefCOCO [164, 60] as a function of the training loss; (e) Precision@IoU=0.5 on RefCOCO+ [164, 60] as a function of the training loss. Note that the evaluation metrics displayed in this figure represent performance after pre-training and are therefore not directly comparable to the final results, which are achieved following reinforcement learning (RL) as detailed in Section 6.
 
-The pre-training of Vision-Language Models (VLMs) like Seed1.5-VL differs fundamentally from the standard practice for Large Language Models (LLMs), which typically involves random initialization of all model parameters. In contrast, Seed1.5-VL is built upon pre-trained components, including a vision encoder, an MLP adaptor, and a language model. This section focuses on understanding the scaling behavior of Seed1.5-VL during the stage-1 phase of pre-training. Based on prior work on LLM scaling laws \[45, 59, 46\], the average negative log-likelihood loss $L$ is modelled as a function of model parameters $N$ and training tokens $D$: $$\begin{equation}
+The pre-training of Vision-Language Models (VLMs) like Seed1.5-VL differs fundamentally from the standard practice for Large Language Models (LLMs), which typically involves random initialization of all model parameters. In contrast, Seed1.5-VL is built upon pre-trained components, including a vision encoder, an MLP adaptor, and a language model. This section focuses on understanding the scaling behavior of Seed1.5-VL during the stage-1 phase of pre-training. Based on prior work on LLM scaling laws [45, 59, 46], the average negative log-likelihood loss $L$ is modelled as a function of model parameters $N$ and training tokens $D$:
+
+$$
 \hat{L} \sim \frac{A}{N^\alpha}+\frac{B}{D^\beta}.
-\end{equation}$$ Given that our model architecture and thus the number of parameters are fixed during this stage, Eq. 1 simplifies to a dependency primarily on the scale of the training data: $$\begin{equation}
-\hat{L} \sim \frac{B}{D^\beta}.
-\end{equation}$$ To facilitate analysis, we examine this relationship in log-log space by taking the logarithm of both sides: $$\begin{equation}
-\log(\hat{L}) \sim \log(B)-\beta\log(D)=-a\log(D)+b.
-\end{equation}$$
+$$
 
-We organized our pre-training dataset into distinct categories corresponding to specific capabilities (as detailed in Sec. 3.1). We observed that the training loss for the majority of these data sub-categories exhibits a clear adherence to the scaling relationship defined by Eq. 3. As shown in Fig. 3 (a) and (d), the training losses for OCR and grounding related datasets can be modeled as follows: $$\begin{align*}
+Given that our model architecture and thus the number of parameters are fixed during this stage, Eq. 1 simplifies to a dependency primarily on the scale of the training data: $$
+\hat{L} \sim \frac{B}{D^\beta}.
+$$
+
+To facilitate analysis, we examine this relationship in log-log space by taking the logarithm of both sides: $$
+\log(\hat{L}) \sim \log(B)-\beta\log(D)=-a\log(D)+b.
+$$
+
+We organized our pre-training dataset into distinct categories corresponding to specific capabilities (as detailed in Sec. 3.1). We observed that the training loss for the majority of these data sub-categories exhibits a clear adherence to the scaling relationship defined by Eq. 3. As shown in Fig. 3 (a) and (d), the training losses for OCR and grounding related datasets can be modeled as follows:
+
+$$
+\begin{align*}
 \log(\hat{L}_\text{ocr}) &\approx -0.1817\log(D)-0.7011 \\
 \log(\hat{L}_\text{grounding}) &\approx -0.0785\log(D)-0.0745.
-\end{align*}$$
+\end{align*}
+$$
 
-Beyond the scaling laws of training loss, our analysis reveals that the training loss achieved on specific data sub-categories can serve as a predictor for performance on related downstream tasks. We find that the relationship between a sub-category’s training loss and its corresponding downstream metric is approximately log-linear. However, it is important to note that such a log-linear relationship is likely sustainable only within a local neighborhood of performance values, as the range of typical evaluation metrics (e.g. , accuracy, F1 score) is inherently bounded, usually between 0 and 1. As demonstrated in Fig. 3 (b) and (c), the top-1 accuracies on the ChartQA and InfographicVQA datasets show a clear correlation with the logarithm of the OCR training loss ($\log(\text{loss}_{\text{OCR}})$), as captured by the following approximate linear models: $$\begin{align*}
+Beyond the scaling laws of training loss, our analysis reveals that the training loss achieved on specific data sub-categories can serve as a predictor for performance on related downstream tasks. We find that the relationship between a sub-category’s training loss and its corresponding downstream metric is approximately log-linear. However, it is important to note that such a log-linear relationship is likely sustainable only within a local neighborhood of performance values, as the range of typical evaluation metrics (e.g., accuracy, F1 score) is inherently bounded, usually between 0 and 1. As demonstrated in Fig. 3 (b) and (c), the top-1 accuracies on the ChartQA and InfographicVQA datasets show a clear correlation with the logarithm of the OCR training loss ($\log(\text{loss}_{\text{OCR}})$), as captured by the following approximate linear models: $$
+\begin{align*}
 \text{Acc}_{\text{ChartQA}} &\approx -0.0968\log(\text{loss}_\text{ocr})+0.7139 \\
 \text{Acc}_{\text{InfoVQA}} &\approx -0.1488\log(\text{loss}_\text{ocr})+0.5319
-\end{align*}$$ Analogously, Fig. 3 (e) and (f) detail the estimated relationship between the model’s grounding loss during training and its performance on the RefCOCO evaluation benchmark. Performance prediction remains an active research area, and prior works have used a sigmoid function to model the relationship between LLM performance and loss \[151, 37\] or compute \[101\].
+\end{align*}
+$$
+
+Analogously, Fig. 3 (e) and (f) detail the estimated relationship between the model’s grounding loss during training and its performance on the RefCOCO evaluation benchmark. Performance prediction remains an active research area, and prior works have used a sigmoid function to model the relationship between LLM performance and loss [151, 37] or compute [101].
 
 # 4 Post-training
 
@@ -287,57 +301,57 @@ Beyond the scaling laws of training loss, our analysis reveals that the training
 
 Figure 4: **The overview of post-training for Seed1.5-VL**. The post-training for Seed1.5-VL includes an iterative update combining rejection sampling and online reinforcement learning. We build a data pipeline including collection and curation of hard prompts for augmenting post-training data. A key aspect of our reinforcement learning implementation is that supervision, mediated by reward models and rule verifiers, is applied solely to the final generated output. We intentionally refrain from supervising the detailed chain-of-thought reasoning itself, a distinction highlighted in the illustration’s right section.
 
-The post-training stage equips Seed1.5-VL with robust instruction-following and reasoning abilities through a combination of Supervised Fine-tuning (SFT) and Reinforcement Learning (RL). Depicted in Fig. 4, this begins with an SFT model trained on curated cold-start data. A crucial component is our data pipeline, continuously gathering hard and diverse prompts that feed into RL and improve SFT data via rejection sampling. Post-training proceeds iteratively: the SFT model is progressively enhanced by distilling the RL model’s learnings on diverse prompts. This iterative refinement continues until the prompt pool is exhausted and performance metrics converge. Ultimately, this process yields Seed1.5-VL, capable of generating both swift, succinct replies and in-depth responses featuring long Chain-of-Thought (LongCoT) reasoning \[56\]. We discuss details of each component in the following subsections.
+The post-training stage equips Seed1.5-VL with robust instruction-following and reasoning abilities through a combination of Supervised Fine-tuning (SFT) and Reinforcement Learning (RL). Depicted in Fig. 4, this begins with an SFT model trained on curated cold-start data. A crucial component is our data pipeline, continuously gathering hard and diverse prompts that feed into RL and improve SFT data via rejection sampling. Post-training proceeds iteratively: the SFT model is progressively enhanced by distilling the RL model’s learnings on diverse prompts. This iterative refinement continues until the prompt pool is exhausted and performance metrics converge. Ultimately, this process yields Seed1.5-VL, capable of generating both swift, succinct replies and in-depth responses featuring long Chain-of-Thought (LongCoT) reasoning [56]. We discuss details of each component in the following subsections.
 
 ## 4.1 Supervised Fine-tuning
 
-The Supervised Fine-tuning (SFT) stage is integral to equipping Seed1.5-VL with foundational instruction-following and reasoning capabilities prior to reinforcement learning. Our SFT dataset comprises two primary components targeting distinct capabilities. The first component, General Instruction data, trains Seed1.5-VL on diverse, complex instructions, emphasizing the generation of concise and accurate responses. The second, Long Chain-of-Thought (LongCoT) data, focuses on generating detailed, step-by-step reasoning. This data is generated via prompt engineering and rejection sampling (inspired by \[134\]), mainly using high-quality outputs from Seed1.5-VL; specifics are detailed in Sec. 4.5. Besides, each data type is associated with a distinct system prompt, which allows users to dynamically toggle LongCoT reasoning during inference. The construction methodology for the SFT dataset and the specifics of Seed1.5-VL’s SFT training regimen are further elaborated in Sec. 4.1.1 and Sec. 4.1.2, respectively.
+The Supervised Fine-tuning (SFT) stage is integral to equipping Seed1.5-VL with foundational instruction-following and reasoning capabilities prior to reinforcement learning. Our SFT dataset comprises two primary components targeting distinct capabilities. The first component, General Instruction data, trains Seed1.5-VL on diverse, complex instructions, emphasizing the generation of concise and accurate responses. The second, Long Chain-of-Thought (LongCoT) data, focuses on generating detailed, step-by-step reasoning. This data is generated via prompt engineering and rejection sampling (inspired by [134]), mainly using high-quality outputs from Seed1.5-VL; specifics are detailed in Sec. 4.5. Besides, each data type is associated with a distinct system prompt, which allows users to dynamically toggle LongCoT reasoning during inference. The construction methodology for the SFT dataset and the specifics of Seed1.5-VL’s SFT training regimen are further elaborated in Sec. 4.1.1 and Sec. 4.1.2, respectively.
 
 ### 4.1.1 SFT Data Construction
 
 In the initial phase of SFT data construction, we aimed to equip the model with the ability to address a broad spectrum of application scenarios. To this end, we developed a model capability taxonomy informed by the classification of traditional visual tasks and the empirical application requirements of vision-language models. Guided by this taxonomy, we utilized crowdsourcing to collect images from the internet and generate approximately 13,000 high-quality instruction-tuning data, each comprising a prompt and a corresponding response. These initial responses were designed to exhibit strong alignment with human preferences.
 
-To further enhance the model’s performance, we incorporated an additional 30,000 high-quality data samples sourced from the research community. These samples were curated from our carefully collected open-source repository containing approximately 1.5 million entries. Initially, we utilized a proprietary image-text embedding model to cluster the image-text pairs into task-specific categories. This clustering enabled targeted downsampling, ensuring the dataset preserved a high degree of diversity across various tasks. Subsequently, we leveraged our trained SFT model, aligned with human preferences, to perform multiple roll-outs on this sampled subset. The generated responses were filtered by LLM-as-a-judge \[177\], which justifies the correctness of the model’s generated responses with the original ground truth as reference. On this basis, we further adopted the Reward Model (Sec. 4.2.2) to screen out the responses that are most aligned with human preferences from the retained results, thus obtaining the final rejection sampling fine-tuning data \[134\]. Eventually, we compressed the amount of open-source data in the SFT data from 1.5 million to approximately 30,000 high-quality data. The other open-source data was used in the pre-training stage in advance.
+To further enhance the model’s performance, we incorporated an additional 30,000 high-quality data samples sourced from the research community. These samples were curated from our carefully collected open-source repository containing approximately 1.5 million entries. Initially, we utilized a proprietary image-text embedding model to cluster the image-text pairs into task-specific categories. This clustering enabled targeted downsampling, ensuring the dataset preserved a high degree of diversity across various tasks. Subsequently, we leveraged our trained SFT model, aligned with human preferences, to perform multiple roll-outs on this sampled subset. The generated responses were filtered by LLM-as-a-judge [177], which justifies the correctness of the model’s generated responses with the original ground truth as reference. On this basis, we further adopted the Reward Model (Sec. 4.2.2) to screen out the responses that are most aligned with human preferences from the retained results, thus obtaining the final rejection sampling fine-tuning data [134]. Eventually, we compressed the amount of open-source data in the SFT data from 1.5 million to approximately 30,000 high-quality data. The other open-source data was used in the pre-training stage in advance.
 
-Building upon the enhanced capabilities acquired during pre-training, including complex chart understanding, STEM-related reasoning, grounding, and 3D perception, and video analysis, we iteratively increased the complexity of our fine-tuning data and instructions. This involved reducing the proportion of simple prompts readily solvable with individual capabilities and introducing more challenging questions that previously exposed limitations in the pre-trained model. Leveraging a self-instruct methodology \[143\], we synthesized novel complex prompts and their corresponding model responses by combining multiple simpler prompts according to various logical structures. Responses generated through self-instruct and rejection sampling underwent a manual secondary verification process to identify and rectify errors. Compared to direct human annotation, this approach of refining model-generated responses significantly improves human annotation efficiency. Moreover, it enables the exclusion of data exceeding the model’s current capacity, thereby mitigating the risk of hallucinations.
+Building upon the enhanced capabilities acquired during pre-training, including complex chart understanding, STEM-related reasoning, grounding, and 3D perception, and video analysis, we iteratively increased the complexity of our fine-tuning data and instructions. This involved reducing the proportion of simple prompts readily solvable with individual capabilities and introducing more challenging questions that previously exposed limitations in the pre-trained model. Leveraging a self-instruct methodology [143], we synthesized novel complex prompts and their corresponding model responses by combining multiple simpler prompts according to various logical structures. Responses generated through self-instruct and rejection sampling underwent a manual secondary verification process to identify and rectify errors. Compared to direct human annotation, this approach of refining model-generated responses significantly improves human annotation efficiency. Moreover, it enables the exclusion of data exceeding the model’s current capacity, thereby mitigating the risk of hallucinations.
 
 ### 4.1.2 Training Recipe
 
-For the SFT stage, we assembled a concise and high-quality dataset comprising approximately 50,000 samples. This multimodal SFT data was integrated with an in-house text-only SFT dataset. Together with the Long Chain-of-Thought (LongCoT) SFT data, as described in Sec. 4.5, this combined corpus was used for training over two epochs. During SFT, the vision encoder’s parameters were frozen, while all other model parameters remained trainable. The training was conducted with a sequence length of 131,072 tokens and a batch size equivalent to 16 times the sequence length. We utilized the AdamW optimizer \[64\] for training, with hyperparameters set to $\beta_1=0.9$, $\beta_2=0.95$, and a weight decay of 0.1. The training process included a warm-up phase spanning $10\%$ of the total steps, after which the learning rate decayed from a peak value of $2\times10^{-5}$ to $2\times10^{-6}$ following a cosine decay schedule.
+For the SFT stage, we assembled a concise and high-quality dataset comprising approximately 50,000 samples. This multimodal SFT data was integrated with an in-house text-only SFT dataset. Together with the Long Chain-of-Thought (LongCoT) SFT data, as described in Sec. 4.5, this combined corpus was used for training over two epochs. During SFT, the vision encoder’s parameters were frozen, while all other model parameters remained trainable. The training was conducted with a sequence length of 131,072 tokens and a batch size equivalent to 16 times the sequence length. We utilized the AdamW optimizer [64] for training, with hyperparameters set to $\beta_1=0.9$, $\beta_2=0.95$, and a weight decay of 0.1. The training process included a warm-up phase spanning 10% of the total steps, after which the learning rate decayed from a peak value of $2\times10^{-5}$ to $2\times10^{-6}$ following a cosine decay schedule.
 
 ## 4.2 Reinforcement Learning from Human Feedback
 
-To further boost both human evaluation performance and multimodal understanding capabilities, we conduct reinforcement learning from human feedback (RLHF) \[180\], which involves preference data collection, reward model training, and optimization with reinforcement algorithms.
+To further boost both human evaluation performance and multimodal understanding capabilities, we conduct reinforcement learning from human feedback (RLHF) [180], which involves preference data collection, reward model training, and optimization with reinforcement algorithms.
 
 ### 4.2.1 Preference Data
 
 To train the reward model, we collect list-wise multimodal preference datasets for reward modeling through human annotation and heuristic synthesis.
 
-**Human annotations.** The human-annotated preference data involves comparing several candidate model responses using a 5-scale rating system. The prompts for generating preference data cover all general visual understanding abilities, and maintain a balanced scale across all abilities. We utilize the current top-performing in-house models to randomly sample responses through nucleus sampling \[47\]. To ensure the diversity of responses, we apply filtering techniques—such as editing distance, semantic similarity, and length-balancing strategies—prior to selecting responses for human annotation. Beyond ranking the responses by quality, we instruct human annotators to select one model response that requires minimal editing to correct or improve its quality, which further compensates for the lack of diversity in the limited response sampling. Annotators are also tasked with identifying and highlighting issues within the responses—such as hallucinations, helpfulness, informativeness, etc.—and providing detailed explanations for these issues. To further enhance the efficiency of the annotation process, we employ the latest reward models to pre-annotate the rankings, offering initial guidance for human annotators. This approach not only streamlines the annotation workflow but also ensures more consistent and objective evaluations.
+**Human annotations.** The human-annotated preference data involves comparing several candidate model responses using a 5-scale rating system. The prompts for generating preference data cover all general visual understanding abilities, and maintain a balanced scale across all abilities. We utilize the current top-performing in-house models to randomly sample responses through nucleus sampling [47]. To ensure the diversity of responses, we apply filtering techniques—such as editing distance, semantic similarity, and length-balancing strategies—prior to selecting responses for human annotation. Beyond ranking the responses by quality, we instruct human annotators to select one model response that requires minimal editing to correct or improve its quality, which further compensates for the lack of diversity in the limited response sampling. Annotators are also tasked with identifying and highlighting issues within the responses—such as hallucinations, helpfulness, informativeness, etc.—and providing detailed explanations for these issues. To further enhance the efficiency of the annotation process, we employ the latest reward models to pre-annotate the rankings, offering initial guidance for human annotators. This approach not only streamlines the annotation workflow but also ensures more consistent and objective evaluations.
 
-**Synthetic data.** While some recent approaches \[172, 179\] have used deliberate error introduction to synthesize preference pairs, multiple studies \[4, 162, 75\] demonstrate that such synthetic data often fails to generalize effectively, as the reward model tends to learn the inherent patterns between edited and original responses. Instead, we aggregate a diverse set of multimodal prompts with clear ground-truths, while implementing format constraints such as “Final Answer:”. For each prompt, we generate model responses $K$ times and use existing vision-language models to evaluate their correctness and adherence to format based on the ground-truth. Consequently, we establish list-wise preferences with clear rankings: correct responses with well-defined formats rank highest, followed by incorrect responses with well-defined formats, and lastly, incorrect responses that do not follow the format. Additionally, we follow FeedQuill \[162\] to generate image captioning preference pairs, which helps in reducing hallucinations. All the synthetic preference data is refined using preference strength following  \[137\].
+**Synthetic data.** While some recent approaches [172, 179] have used deliberate error introduction to synthesize preference pairs, multiple studies [4, 162, 75] demonstrate that such synthetic data often fails to generalize effectively, as the reward model tends to learn the inherent patterns between edited and original responses. Instead, we aggregate a diverse set of multimodal prompts with clear ground-truths, while implementing format constraints such as “Final Answer:”. For each prompt, we generate model responses $K$ times and use existing vision-language models to evaluate their correctness and adherence to format based on the ground-truth. Consequently, we establish list-wise preferences with clear rankings: correct responses with well-defined formats rank highest, followed by incorrect responses with well-defined formats, and lastly, incorrect responses that do not follow the format. Additionally, we follow FeedQuill [162] to generate image captioning preference pairs, which helps in reducing hallucinations. All the synthetic preference data is refined using preference strength following [137].
 
 ### 4.2.2 VLM as a Reward Model
 
-We initialize the reward model with an instruction-tuned VLM. Then, following \[86, 120\] we prompt the model $\pi_{\phi}$ to act as a generative classifier that directly outputs answer indicator token $\hat{I}$ regarding the preference between two responses, $y_1$ and $y_2$, given the prompt $x$. This process can be formulated as $\hat{I} \sim \pi_{\phi}(I | x, y_1, y_2)$.
+We initialize the reward model with an instruction-tuned VLM. Then, following [86, 120] we prompt the model $\pi_{\phi}$ to act as a generative classifier that directly outputs answer indicator token $\hat{I}$ regarding the preference between two responses, $y_1$ and $y_2$, given the prompt $x$. This process can be formulated as $\hat{I} \sim \pi_{\phi}(I | x, y_1, y_2)$.
 
-We find that this approach yields a more robust and superior reward model compared to traditional Bradley-Terry reward modeling \[100\] due to its direct handling of token probabilities and response comparisons. To mitigate the potential positional bias inherent in vision-language models \[176\], we compute the probabilities for both possible orderings of the responses, i.e., both $(x, y_1, y_2)$ and $(x, y_2, y_1)$. This ensures that the model’s preference judgment is fair and not affected by the order in which responses are presented. Additionally, during training, we apply an iterative learning strategy to maintain the consistency of annotation principles as standards evolve. This strategy involves continuously updating the training data and annotation guidelines to reflect the most current and accurate criteria. By doing so, we ensure that the reward model remains reliable and adaptable to changing requirements. This approach helps in improving the generalization capability of the model and maintaining high-quality performance over time.
+We find that this approach yields a more robust and superior reward model compared to traditional Bradley-Terry reward modeling [100] due to its direct handling of token probabilities and response comparisons. To mitigate the potential positional bias inherent in vision-language models [176], we compute the probabilities for both possible orderings of the responses, i.e., both $(x, y_1, y_2)$ and $(x, y_2, y_1)$. This ensures that the model’s preference judgment is fair and not affected by the order in which responses are presented. Additionally, during training, we apply an iterative learning strategy to maintain the consistency of annotation principles as standards evolve. This strategy involves continuously updating the training data and annotation guidelines to reflect the most current and accurate criteria. By doing so, we ensure that the reward model remains reliable and adaptable to changing requirements. This approach helps in improving the generalization capability of the model and maintaining high-quality performance over time.
 
 ### 4.2.3 Data Curation for Reinforcement Learning
 
-Our online reinforcement learning implementation employs a variant of the Proximal Policy Optimization (PPO) algorithm \[155\]. In this approach, the reward signal is derived from the probability assigned by a reward model to the generated answer tokens. In addition, the ground truth response or the best-of-N responses from an SFT model are given as the reference answer to the reward model during PPO training.
+Our online reinforcement learning implementation employs a variant of the Proximal Policy Optimization (PPO) algorithm [155]. In this approach, the reward signal is derived from the probability assigned by a reward model to the generated answer tokens. In addition, the ground truth response or the best-of-N responses from an SFT model are given as the reference answer to the reward model during PPO training.
 
 Prompts utilized for RL training were derived from the preference dataset. It was observed that the coverage of the prompt distribution critically influences RL performance. Consequently, our data collection strategy aimed to mirror the distribution of the preference data. However, the collected prompts demonstrated significant heterogeneity in quality, characterized by highly skewed distributions across both task difficulty and ability categories. To address these issues, a multi-stage data refinement pipeline was implemented. Initially, a tagging model was trained to assign capability category labels to prompts, followed by stratified sampling to ensure a balanced representation across different ability categories. Subsequently, for each prompt, $K$ responses were generated using state-of-the-art internal models and evaluated using the most recent iteration of our reward model. A filtering criterion was applied based on the reward score variance: prompts where the difference between the maximum and mean reward across the K responses fell below a predefined threshold were excluded. This step ensures the retention of prompts for which the reward model exhibits significant discriminative capability. Finally, during the initial phases of RL training, prompts exhibiting rapid concurrent increase in both reward and KL divergence, indicative of lower task difficulty, were subject to downsampling.
 
 ## 4.3 Reinforcement Learning with Verifiable Rewards
 
-In addition to human feedback, Reinforcement Learning with Verifiable Rewards (RLVR) \[68\] emerges as an efficient training method for various tasks \[39, 69\], such as mathematical reasoning and coding where we simply use answer matching or constraint verification to train the model, instead of leveraging model-based reward estimation. In this section, we design several visual tasks whose final solutions can be precisely verified by rules or external executors, which will later be incorporated into the RLVR training.
+In addition to human feedback, Reinforcement Learning with Verifiable Rewards (RLVR) [68] emerges as an efficient training method for various tasks [39, 69], such as mathematical reasoning and coding where we simply use answer matching or constraint verification to train the model, instead of leveraging model-based reward estimation. In this section, we design several visual tasks whose final solutions can be precisely verified by rules or external executors, which will later be incorporated into the RLVR training.
 
 ### 4.3.1 Visual STEM
 
-STEM (science, technology, engineering, and mathematics) questions usually have unique and verifiable answers, which are suitable for RLVR. We collect over one million problems with images in STEM fields, mostly on mathematics, from both open-sourced resources \[85\] and internal K-12 education collections.
+STEM (science, technology, engineering, and mathematics) questions usually have unique and verifiable answers, which are suitable for RLVR. We collect over one million problems with images in STEM fields, mostly on mathematics, from both open-sourced resources [85] and internal K-12 education collections.
 
-To prepare the training data, multiple-choice questions were initially transformed into an open-ended format by removing the choices, thus forcing the model to generate the correct answer’s content and preventing random guessing. Subsequently, difficult questions were selected via rejection sampling based on the performance of the SFT model. We carefully remove questions that can be answered by text only or text and captions, ensuring shortcuts on text or superficial visual elements will not be reinforced in RL. Specifically, 16 responses were generated per question, and questions achieving either 0% or greater than 75% accuracy with the SFT model were discarded. This filtering isolates challenging prompts ($0\% < \text{accuracy} \le 75\%$) appropriate for RLVR exploration while removing potentially erroneous or trivial questions. Lastly, a preamble instruction was prepended to prompts, instructing the model to format the final answer using designated LaTeX identifiers (e.g. , `\boxed{answer}`) to enable straightforward automated extraction.
+To prepare the training data, multiple-choice questions were initially transformed into an open-ended format by removing the choices, thus forcing the model to generate the correct answer’s content and preventing random guessing. Subsequently, difficult questions were selected via rejection sampling based on the performance of the SFT model. We carefully remove questions that can be answered by text only or text and captions, ensuring shortcuts on text or superficial visual elements will not be reinforced in RL. Specifically, 16 responses were generated per question, and questions achieving either 0% or greater than 75% accuracy with the SFT model were discarded. This filtering isolates challenging prompts ($0\% < \text{accuracy} \le 75\%$) appropriate for RLVR exploration while removing potentially erroneous or trivial questions. Lastly, a preamble instruction was prepended to prompts, instructing the model to format the final answer using designated LaTeX identifiers (e.g., `\boxed{answer}`) to enable straightforward automated extraction.
 
 Our STEM verifier transforms the predicted answers into a sympy expression and matches it with ground truths. To ensure the accuracy of our verifier, we also remove prompts that contain multiple questions or whose ground truths are complex phrases.
 
@@ -345,11 +359,11 @@ Our STEM verifier transforms the predicted answers into a sympy expression and m
 
 Verifier feedback can also be collected from various visual tasks to enhance the perception and reasoning capabilities of VLMs. Here we present some early explorations on grounding, visual puzzles, and perception-related games.
 
-**Grounding.** The grounding task aims to evaluate a model’s ability to accurately associate (“ground”) textual descriptions with corresponding visual elements within an input image. For easier answer extraction, we add an instruction in the prompt to encourage the model to output the predicted bounding boxes enclosed between `<bbox>` and `</bbox>` tokens. The reward is computed as the intersection over union (IoU) between the predicted bounding box and the ground-truth one. We also optimize for pointing capability in a similar way and put the object’ center point position between `<point>` and `</point>`.
+**Grounding.** The grounding task aims to evaluate a model’s ability to accurately associate (“ground”) textual descriptions with corresponding visual elements within an input image. For easier answer extraction, we add an instruction in the prompt to encourage the model to output the predicted bounding boxes enclosed between `<bbox>` and `</bbox>` tokens. The reward is computed as the intersection over union (IoU) between the predicted bounding box and the ground-truth one. We also optimize for pointing capability in a similar way and put the object’s center point position between `<point>` and `</point>`.
 
-**Visual Instruction Following.** Instruction-following capabilities can be improved with synthetic data and rule-based verifiers \[25, 161\]. Following this idea, we synthesize diverse visual instructions whose outcomes can be verified by corresponding regular expressions to further enhance visual instruction-following capabilities.
+**Visual Instruction Following.** Instruction-following capabilities can be improved with synthetic data and rule-based verifiers [25, 161]. Following this idea, we synthesize diverse visual instructions whose outcomes can be verified by corresponding regular expressions to further enhance visual instruction-following capabilities.
 
-**Visual Puzzles & Games.** Visual puzzles are tasks that require the model to gather information from a visual scene and apply reasoning techniques such as abstract reasoning, inductive reasoning, and deductive reasoning. Similar to \[18, 132\], we synthesize over 20k visual puzzles and their corresponding solutions for RLVR. We carefully decontaminate our synthetic training data with existing visual puzzle benchmarks, such as PuzzleVQA \[18\]. We also involve puzzles in graph reasoning \[146\] and pattern identification. Similar to the STEM verifier, we prompt models to enclose final answers of puzzles in `\boxed{answer}` and verify the prediction through a string matching algorithm.
+**Visual Puzzles & Games.** Visual puzzles are tasks that require the model to gather information from a visual scene and apply reasoning techniques such as abstract reasoning, inductive reasoning, and deductive reasoning. Similar to [18, 132], we synthesize over 20k visual puzzles and their corresponding solutions for RLVR. We carefully decontaminate our synthetic training data with existing visual puzzle benchmarks, such as PuzzleVQA [18]. We also involve puzzles in graph reasoning [146] and pattern identification. Similar to the STEM verifier, we prompt models to enclose final answers of puzzles in `\boxed{answer}` and verify the prediction through a string matching algorithm.
 
 Beyond generating natural language responses, we are exploring VLM output formats that enable direct interaction with or manipulation of image content, aiming to facilitate broader VLM applications through more intuitive and engaging interactions. Imagine, for example, AI-enhanced glasses overlaying a navigation route directly onto the user’s view, rather than relying solely on text or speech—a potentially more intuitive approach. As an initial step towards developing these interactive capabilities, we focus on visual games, which are suitable testbeds because they require strong perceptual skills and have clearly verifiable outcomes indicating success. Specifically, we target the “Spot the Differences” game, tasking the model with identifying discrepancies between two images. Crucially, the model must not only explain these differences using natural language but also output bounding boxes that precisely localize the differing regions directly on the image. We train this capability using synthetically generated data employing two methods: (1) We take images from open-sourced datasets, randomly mask segments, use a diffusion model for inpainting (see Fig. 5 for an example), and then filter out pairs where the inpainted content is too similar to the original; (2) To ensure the model perceives subtle differences like line width or object size, we generate additional image pairs by systematically modifying SVG properties from open-sourced datasets.
 
@@ -359,13 +373,13 @@ Figure 5: An example of a synthesized image pair used for training the “Spot t
 
 ## 4.4 Hybrid Reinforcement Learning
 
-The Seed1.5-VL model is trained utilizing a hybrid RL framework derived from a variant of the PPO algorithm. This framework incorporates a generative RM, as detailed in \[156\], and integrates several advancements and exploration techniques from recent RL research \[170, 121, 165, 167\]. Specifically, our training is a combination of RLHF and RLVR. We present more detailed implementations as follows:
+The Seed1.5-VL model is trained utilizing a hybrid RL framework derived from a variant of the PPO algorithm. This framework incorporates a generative RM, as detailed in [156], and integrates several advancements and exploration techniques from recent RL research [170, 121, 165, 167]. Specifically, our training is a combination of RLHF and RLVR. We present more detailed implementations as follows:
 
 **Format reward.** We predefine a response format of `<think>{thought}</think>{solution}` to ensure models provide comprehensive thoughts before giving the final solution. We set rewards to zero if the model’s responses do not comply with this format. We also apply penalties if responses fail to follow format requirements for different verifiers in various tasks.
 
 **Hybrid reward.** Our training prompts are categorized into general and verifiable prompts based on tasks, rewarded with RM and the verifier, respectively. Prompts are randomly shuffled in each epoch. So, general and verifiable prompts are mixed in each batch. We truncate the thought and only keep the solution in response to the reward model. Therefore, RM will ignore the CoT thought and only focus on providing rewards for the final solution. Such modification can ease constraints on thoughts and encourage models to explore more effective CoT thoughts.
 
-**Shared critic.** A single critic model architecture is employed to estimate the value function corresponding to both reward sources (i.e. , the reward model and verifiers). This unified approach is viable due to both reward signals operating within the same normalized range of $[0,1]$. Specifically, the reward model inherently generates outputs within this interval, while the outcomes derived from all verifiers are explicitly scaled to conform to the same $[0,1]$ range. The critic model’s parameters are initialized using the weights of the pre-trained reward model. Subsequently, the critic undergoes an initial warm-up phase consisting of 100 training steps, utilizing trajectory data (rollouts) generated by the SFT model.
+**Shared critic.** A single critic model architecture is employed to estimate the value function corresponding to both reward sources (i.e., the reward model and verifiers). This unified approach is viable due to both reward signals operating within the same normalized range of $[0,1]$. Specifically, the reward model inherently generates outputs within this interval, while the outcomes derived from all verifiers are explicitly scaled to conform to the same $[0,1]$ range. The critic model’s parameters are initialized using the weights of the pre-trained reward model. Subsequently, the critic undergoes an initial warm-up phase consisting of 100 training steps, utilizing trajectory data (rollouts) generated by the SFT model.
 
 **KL coefficients.** We employ distinct KL divergence coefficients for general and verifiable prompts. Specifically, a coefficient of $1\times10^{-5}$ is applied to general prompts, while a coefficient of 0 is used for verifiable prompts. The application of a small KL coefficient for general prompts serves to mitigate potential reward hacking. Conversely, training verifiable tasks without a KL divergence term facilitates greater exploratory capacity for the model.
 
@@ -379,11 +393,11 @@ In this work, we employ an iterative training strategy to enhance Seed1.5-VL dur
 
 ## 5.1 Large-Scale Pre-training
 
-To accelerate and stabilize pretraining, we have developed a number of training optimizations, including hybrid parallelism, workload balancing, parallelism-aware data loading and robust training. We also apply high-performance attention kernels for context parallelism, selective activation checkpointing and offloading, kernel fusion, and fine-grained communication overlapping \[13, 173\]. The pretraining phase consumes 1.3 million GPU hours in total[^2].
+To accelerate and stabilize pretraining, we have developed a number of training optimizations, including hybrid parallelism, workload balancing, parallelism-aware data loading and robust training. We also apply high-performance attention kernels for context parallelism, selective activation checkpointing and offloading, kernel fusion, and fine-grained communication overlapping [13, 173]. The pretraining phase consumes 1.3 million GPU hours in total[^2].
 
 ### 5.1.1 Hybrid Parallelism
 
-Training a VLM model faces unique challenges due to the heterogeneity of both the data, which consists of visual data and natural language data, and the model, which consists of a small vision encoder and a significantly larger language model. Existing training frameworks are primarily designed for sequential unimodal tasks and fall short in VLM training. They either treat the encoder as preprocessing for the LLM’s data, or completely disaggregate the encoder from the LLM, leading to imbalanced workloads, prolonged device stalls and poor scalability. To tackle these challenges, we develop a hybrid parallelism approach \[30\] that parallelizes the vision encoder and the language model differently. For the vision encoder and the MLP adaptor, we leverage ZeRO data parallelism \[109\], while for the language model, we use standard 4-D parallelism, which combines expert parallelism \[123, 65\], interleaved pipeline parallelism \[50, 93, 94\], ZeRO-1 data parallelism \[109\] and context parallelism \[77\] for context extension. We separate the parallelism strategies for the encoder/adaptor and the LLM for efficiency and simplicity–it is challenging to integrate the encoder and the adaptor into 4-D parallelism without introducing pipeline-level imbalance. Our hybrid parallelism is simple and efficient, significantly accelerating training with minimal changes to model code.
+Training a VLM model faces unique challenges due to the heterogeneity of both the data, which consists of visual data and natural language data, and the model, which consists of a small vision encoder and a significantly larger language model. Existing training frameworks are primarily designed for sequential unimodal tasks and fall short in VLM training. They either treat the encoder as preprocessing for the LLM’s data, or completely disaggregate the encoder from the LLM, leading to imbalanced workloads, prolonged device stalls and poor scalability. To tackle these challenges, we develop a hybrid parallelism approach [30] that parallelizes the vision encoder and the language model differently. For the vision encoder and the MLP adaptor, we leverage ZeRO data parallelism [109], while for the language model, we use standard 4-D parallelism, which combines expert parallelism [123, 65], interleaved pipeline parallelism [50, 93, 94], ZeRO-1 data parallelism [109] and context parallelism [77] for context extension. We separate the parallelism strategies for the encoder/adaptor and the LLM for efficiency and simplicity–it is challenging to integrate the encoder and the adaptor into 4-D parallelism without introducing pipeline-level imbalance. Our hybrid parallelism is simple and efficient, significantly accelerating training with minimal changes to model code.
 
 ### 5.1.2 Workload Balancing
 
@@ -395,11 +409,11 @@ To reduce multimodal data IO overhead, we have also built a parallelism-aware da
 
 ### 5.1.4 Fault Tolerance
 
-To handle various hardware and software faults during training, we use the robust training framework MegaScale \[57\] to achieve fault tolerance. Once the robust training framework detects a fault, it triggers the recovery process and resumes training from the last successful checkpoint. We leverage ByteCheckpoint \[136\] for efficient checkpoint saving and resuming.
+To handle various hardware and software faults during training, we use the robust training framework MegaScale [57] to achieve fault tolerance. Once the robust training framework detects a fault, it triggers the recovery process and resumes training from the last successful checkpoint. We leverage ByteCheckpoint [136] for efficient checkpoint saving and resuming.
 
 ## 5.2 Post-Training Framework
 
-We conduct hybrid reinforcement learning with both human feedback (RLHF) and verifier feedback (RLVF) of Seed1.5-VL on a verl-based \[122\] framework. It combines a single-controller for managing inter-RL-role dataflow and multi-controllers for managing intra-RL-role data and model parallelism. Verifiers are deployed in process-based services to isolate potential verifier faults. This design greatly simplifies deployment and development for various experiments. We use the same training system and optimization techniques as in the pretraining phase for efficient actor and critic updates, and vLLM \[67\] for autoregressive generation of rollouts. Specifically, actor and critic training employs 3-D parallelism \[123, 50, 93, 109\]; rollout generation and reward/reference model inference use replicas, each configured with tensor parallelism \[115\]. The RL phase of Seed1.5-VL costs 60k GPU hours. The reward model is trained using the same framework as the Seed1.5-VL pretraing phase, requiring 24k GPU hours. Post-training phases also leverage ByteCheckpoint \[136\] for efficient checkpoint saving and resuming.
+We conduct hybrid reinforcement learning with both human feedback (RLHF) and verifier feedback (RLVF) of Seed1.5-VL on a verl-based [122] framework. It combines a single-controller for managing inter-RL-role dataflow and multi-controllers for managing intra-RL-role data and model parallelism. Verifiers are deployed in process-based services to isolate potential verifier faults. This design greatly simplifies deployment and development for various experiments. We use the same training system and optimization techniques as in the pretraining phase for efficient actor and critic updates, and vLLM [67] for autoregressive generation of rollouts. Specifically, actor and critic training employs 3-D parallelism [123, 50, 93, 109]; rollout generation and reward/reference model inference use replicas, each configured with tensor parallelism [115]. The RL phase of Seed1.5-VL costs 60k GPU hours. The reward model is trained using the same framework as the Seed1.5-VL pretraing phase, requiring 24k GPU hours. Post-training phases also leverage ByteCheckpoint [136] for efficient checkpoint saving and resuming.
 
 # 6 Evaluation
 
@@ -409,7 +423,7 @@ This section is structured as follows. Quantitative results on public benchmarks
 
 ### 6.1.1 Vision Encoder as a Zero-shot Classifier
 
-We evaluate Seed-ViT using zero-shot image classification benchmarks, including ImageNet-1K \[22\], ImageNet-V2 \[112\], ImageNet-A \[44\], ImageNet-R \[43\], ImageNet-S \[138\], and ObjectNet \[8\]. As detailed in Table 5, Seed-ViT achieves an average zero-shot accuracy of 82.5 across these datasets, which is comparable to that of InternVL-C-6B \[16\], despite the fact that the number of parameters of Seed-ViT is only 9% of that of InternVL-C-6B. Impressively, compared to EVA-CLIP-18B, which has 30$\times$ more parameters, Seed-ViT achieves comparable accuracies on most of the ImageNet variants. Furthermore, compared to DFN-5B-CLIP-H/14++ \[28\], Seed-ViT demonstrates superior performance on ObjectNet (which contains images with challenging backgrounds, rotations, and viewpoints) and ImageNet-A (which contains natural adversarial examples), suggesting greater robustness of Seed-ViT to real-world variations.
+We evaluate Seed-ViT using zero-shot image classification benchmarks, including ImageNet-1K [22], ImageNet-V2 [112], ImageNet-A [44], ImageNet-R [43], ImageNet-S [138], and ObjectNet [8]. As detailed in Table 5, Seed-ViT achieves an average zero-shot accuracy of 82.5 across these datasets, which is comparable to that of InternVL-C-6B [16], despite the fact that the number of parameters of Seed-ViT is only 9% of that of InternVL-C-6B. Impressively, compared to EVA-CLIP-18B, which has 30$\times$ more parameters, Seed-ViT achieves comparable accuracies on most of the ImageNet variants. Furthermore, compared to DFN-5B-CLIP-H/14++ [28], Seed-ViT demonstrates superior performance on ObjectNet (which contains images with challenging backgrounds, rotations, and viewpoints) and ImageNet-A (which contains natural adversarial examples), suggesting greater robustness of Seed-ViT to real-world variations.
 
 |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -427,13 +441,13 @@ Table 5: Comparisons of pre-trained Seed-ViT (before integration with the LLM) a
 
 ### 6.1.2 Vision Task Evaluation
 
-We evaluated the performance of Seed1.5-VL on a comprehensive suite of public image benchmarks, comparing it against several state-of-the-art multimodal models including  (0325 version), , , , and . We compare Seed1.5-VL with  (Preview 03-25) instead of  (Preview 05-06) as  (Preview 03-25) shows stronger capabilities in open visual-language benchmarks (81.7<sub>Preview 03-25</sub> v.s. 79.6<sub>Preview 05-06</sub> in MMMU)[^3]. The evaluation covers capabilities ranging from multimodal reasoning and general visual question answering to document understanding, grounding, and spatial reasoning. Table 6 presents the detailed results, highlighting the highest score in bold and the second highest score underlined for each benchmark, except for FSC-147 and NYU-Depth V2 where lower is better. We report results for Seed1.5-VL in both its standard ‘non-thinking’ mode and an enhanced ‘thinking’ mode, incorporating long chain-of-thought to improve reasoning.
+We evaluated the performance of Seed1.5-VL on a comprehensive suite of public image benchmarks, comparing it against several state-of-the-art multimodal models including (0325 version), , , , and . We compare Seed1.5-VL with (Preview 03-25) instead of (Preview 05-06) as (Preview 03-25) shows stronger capabilities in open visual-language benchmarks (81.7<sub>Preview 03-25</sub> v.s. 79.6<sub>Preview 05-06</sub> in MMMU)[^3]. The evaluation covers capabilities ranging from multimodal reasoning and general visual question answering to document understanding, grounding, and spatial reasoning. Table 6 presents the detailed results, highlighting the highest score in bold and the second highest score underlined for each benchmark, except for FSC-147 and NYU-Depth V2 where lower is better. We report results for Seed1.5-VL in both its standard ‘non-thinking’ mode and an enhanced 'thinking' mode, incorporating long chain-of-thought to improve reasoning.
 
 Results self-collected via API in April 2025.
 
 Invalid results due to failures in following format requirements.
 
-**Multimodal Reasoning.** In complex multimodal reasoning tasks, Seed1.5-VL demonstrates strong capabilities in both thinking and non-thinking modes. Notably, it achieves state-of-the-art (SOTA) performance on MathVista (85.6 thinking), V\* (89.5 non-thinking), VLM are Blind (92.1 thinking), ZeroBench (sub) (30.8 thinking), and VisuLogic (35.0 thinking). On MathVista and VLM are Blind, Seed1.5-VL significantly outperforms all listed counterparts. While leads on benchmarks like MMMU (81.7 vs. 77.9 for the thinking mode in Seed1.5-VL), MMMU-Pro (68.8 vs. 67.6), MathVision (73.3 vs. 68.7), and OlympiadBench (69.8 vs. 65.0), Seed1.5-VL remains competitive, securing the second position. For ZeroBench (main), Seed1.5-VL in the thinking mode solves 2 cases, ranking second alongside , behind and . Seed1.5-VL in the non-thinking mode also significantly excels in all multimodal reasoning compared with its non-thinking counterparts.
+**Multimodal Reasoning.** In complex multimodal reasoning tasks, Seed1.5-VL demonstrates strong capabilities in both thinking and non-thinking modes. Notably, it achieves state-of-the-art (SOTA) performance on MathVista (85.6 thinking), V\* (89.5 non-thinking), VLM are Blind (92.1 thinking), ZeroBench (sub) (30.8 thinking), and VisuLogic (35.0 thinking). On MathVista and VLM are Blind, Seed1.5-VL significantly outperforms all listed counterparts. While leads on benchmarks like MMMU (81.7 vs. 77.9 for the thinking mode in Seed1.5-VL), MMMU-Pro (68.8 vs. 67.6), MathVision (73.3 vs. 68.7), and OlympiadBench (69.8 vs. 65.0), Seed1.5-VL remains competitive, securing the second position. For ZeroBench (main), Seed1.5-VL in the thinking mode solves 2 cases, ranking second alongside , behind and . Seed1.5-VL in the non-thinking mode also significantly excels in all multimodal reasoning compared with its non-thinking counterparts.
 
 We observed that the model naturally exhibited diverse vision-centric strategies during our first round of LongCoT RL training, such as "let me look at the image again" and "analyze details before recognizing a location", as shown in Fig. 9 and Fig. 10, even though we had not labeled related SFT data at that time.
 
@@ -441,9 +455,9 @@ We observed that the model naturally exhibited diverse vision-centric strategies
 
 **Document and Chart Understanding.** Seed1.5-VL excels in document and chart understanding tasks. It sets new SOTA benchmarks on TextVQA (84.2 non-thinking), InfographicVQA (91.2 thinking), and DocVQA (96.9 non-thinking), surpassing strong models like and in these areas. On ChartQA, Seed1.5-VL (89.1 thinking) achieves the second-highest score, only behind (89.5). It also delivers strong performance on AI2D (88.5 non-thinking) and OCRBench (881 non-thinking), ranking competitively behind and . For CharXiv (DQ), Seed1.5-VL (92.6 thinking and non-thinking) ranks second to (94.4). However, on CharXiv (RQ), its performance (60.2 thinking) lags behind the leaders (69.9) and (68.9).
 
-**Grounding and Counting.** This category highlights a significant strength of Seed1.5-VL. It achieves SOTA performance across *all* listed grounding and counting benchmarks. Specifically, Seed1.5-VL leads on BLINK (72.1 thinking), LVIS-MG (73.8 non-thinking), VisualWebBench (87.8 non-thinking), RefCOCO-avg (91.6 non-thinking), CountBench (93.7 thinking), and FSC-147 (17.9 thinking, lower is better). Notably, Seed1.5-VL achieves better performance on LVIS-MG against to traditional detectors, i.e. , Grounding DINO-L \[80, 14\], which obtains 54.4 F1-score, demonstrating the strong capability of Seed1.5-VL in terms of multi-object grounding. The consistent top performance across these diverse tasks underscores Seed1.5-VL’s superior capabilities in object localization, fine-grained visual understanding, and counting.
+**Grounding and Counting.** This category highlights a significant strength of Seed1.5-VL. It achieves SOTA performance across *all* listed grounding and counting benchmarks. Specifically, Seed1.5-VL leads on BLINK (72.1 thinking), LVIS-MG (73.8 non-thinking), VisualWebBench (87.8 non-thinking), RefCOCO-avg (91.6 non-thinking), CountBench (93.7 thinking), and FSC-147 (17.9 thinking, lower is better). Notably, Seed1.5-VL achieves better performance on LVIS-MG against to traditional detectors, i.e., Grounding DINO-L [80, 14], which obtains 54.4 F1-score, demonstrating the strong capability of Seed1.5-VL in terms of multi-object grounding. The consistent top performance across these diverse tasks underscores Seed1.5-VL’s superior capabilities in object localization, fine-grained visual understanding, and counting.
 
-**3D Spatial Understanding.** We select depth estimation, 3D object detection, and multi-view reasoning as the three tasks to evaluate Seed1.5-VL’s capability on 3D spatial understanding. In particular, for depth estimation, we report results on two public benchmarks, DA-2K \[160\] and NYU-Depth V2 \[95\]. In DA-2K, we follow \[160\] and report the accuracy of relative depth estimation between two pixels (e.g. , which pixel is closer). In NYU-Depth V2, we report the standard absolute relative error measured as $|\text{dist}_\text{pred}-\text{dist}_\text{gt}|/\text{dist}_\text{gt}$ where $\text{dist}_\text{pred}$ and $\text{dist}_\text{gt}$ are the predicted and ground truth distances, respectively. As shown in Table 6, Seed1.5-VL-thinking scores 91.7 on DA-2K and 0.136 error rate on NYU Depth V2, which surpasses previous VLMs by a large margin. In non-thinking mode, Seed1.5-VL achieves 91.9 and 0.116 error rate on DA-2K and NYU-Depth V2, respectively. For 3D object detection, we report results on SUN-RGBD \[125\]. In non-thinking mode, our model scores 33.5 AP@15 on SUN-RGBD surpassing Gemini 2.0 Pro Experimental, which scores 32.5 AP@15 \[129\]. However, we observed a performance regression using thinking mode for this task. Namely, the result is decreased to 32.0 AP@15. For multi-view reasoning, we conduct evaluation on All-Angles Bench \[163\]. Seed1.5-VL attains 59.0 in non-thinking mode and 58.6 in thinking mode, which significantly surpasses previous models.
+**3D Spatial Understanding.** We select depth estimation, 3D object detection, and multi-view reasoning as the three tasks to evaluate Seed1.5-VL’s capability on 3D spatial understanding. In particular, for depth estimation, we report results on two public benchmarks, DA-2K [160] and NYU-Depth V2 [95]. In DA-2K, we follow [160] and report the accuracy of relative depth estimation between two pixels (e.g., which pixel is closer). In NYU-Depth V2, we report the standard absolute relative error measured as $|\text{dist}_\text{pred}-\text{dist}_\text{gt}|/\text{dist}_\text{gt}$ where $\text{dist}_\text{pred}$ and $\text{dist}_\text{gt}$ are the predicted and ground truth distances, respectively. As shown in Table 6, Seed1.5-VL-thinking scores 91.7 on DA-2K and 0.136 error rate on NYU Depth V2, which surpasses previous VLMs by a large margin. In non-thinking mode, Seed1.5-VL achieves 91.9 and 0.116 error rate on DA-2K and NYU-Depth V2, respectively. For 3D object detection, we report results on SUN-RGBD [125]. In non-thinking mode, our model scores 33.5 AP@15 on SUN-RGBD surpassing Gemini 2.0 Pro Experimental, which scores 32.5 AP@15 [129]. However, we observed a performance regression using thinking mode for this task. Namely, the result is decreased to 32.0 AP@15. For multi-view reasoning, we conduct evaluation on All-Angles Bench [163]. Seed1.5-VL attains 59.0 in non-thinking mode and 58.6 in thinking mode, which significantly surpasses previous models.
 
 In summary, Seed1.5-VL exhibits state-of-the-art or highly competitive performance across a wide range of visual language benchmarks. It particularly excels in grounding, counting, 3D spatial understanding, document understanding (TextVQA, DocVQA, InfographicVQA), and certain reasoning tasks (MathVista, VLM are Blind, etc.), establishing itself as a powerful and versatile multimodal model.
 
@@ -451,7 +465,7 @@ In summary, Seed1.5-VL exhibits state-of-the-art or highly competitive performan
 
 We conduct an evaluation of Seed1.5-VL’s proficiency in video understanding, assessing its capabilities across five dimensions: short video, long video, streaming video, video reasoning, and video grounding. Table 7 benchmarks Seed1.5-VL against state-of-the-art (SOTA) models. Due to API limitations (e.g., network timeouts, video processing errors), we cannot evaluate certain proprietary models such as Gemini 2.5 Pro across all benchmarks. Therefore, the table reports the highest score obtained, either sourced from public reports or self-collected via API.
 
-For short video understanding, Seed1.5-VL achieves SOTA performance on MotionBench, TVBench, Dream-1K, and TempCompass, demonstrating its exceptional proficiency in processing temporal dynamics and motion patterns characteristic of concise video segments. For long video understanding, it also attains strong results with a 128K token context (up to 640 frames). We recognize the importance of extended temporal understanding and plan future work focused on expanding this context window capacity to further enhance long-form video comprehension. Regarding streaming video understanding, we evaluate on OVBench \[51\], OVOBench \[74\], StreamBench \[153\], and the proactive sub-task of StreamingBench \[76\]. Seed1.5-VL achieves SOTA performance across all these benchmarks, indicating strong potential for real-time applications such as interactive video dialogue systems. In video reasoning (Video-MMMU \[49\], MMVU \[175\]), Seed1.5-VL scores 81.4 and 70.1, respectively, currently trailing top models such as Gemini 2.5 Pro. Furthermore, Seed1.5-VL excels in video grounding tasks, specifically designed to locate temporal segments within videos corresponding to textual descriptions. It achieves SOTA performance on Charades-STA \[34\] and TACoS \[114\], demonstrating precise localization capabilities.
+For short video understanding, Seed1.5-VL achieves SOTA performance on MotionBench, TVBench, Dream-1K, and TempCompass, demonstrating its exceptional proficiency in processing temporal dynamics and motion patterns characteristic of concise video segments. For long video understanding, it also attains strong results with a 128K token context (up to 640 frames). We recognize the importance of extended temporal understanding and plan future work focused on expanding this context window capacity to further enhance long-form video comprehension. Regarding streaming video understanding, we evaluate on OVBench [51], OVOBench [74], StreamBench [153], and the proactive sub-task of StreamingBench [76]. Seed1.5-VL achieves SOTA performance across all these benchmarks, indicating strong potential for real-time applications such as interactive video dialogue systems. In video reasoning (Video-MMMU [49], MMVU [175]), Seed1.5-VL scores 81.4 and 70.1, respectively, currently trailing top models such as Gemini 2.5 Pro. Furthermore, Seed1.5-VL excels in video grounding tasks, specifically designed to locate temporal segments within videos corresponding to textual descriptions. It achieves SOTA performance on Charades-STA [34] and TACoS [114], demonstrating precise localization capabilities.
 
 Results self-collected via API in April 2025.
 
@@ -461,9 +475,9 @@ We adopt mIoU as the main metric for video grounding tasks.
 
 Multimodal agents are systems that perceive the world through visual inputs, understand instructions in natural language, and take actions to complete tasks. Two key scenarios for evaluating such agents are GUI interaction and gameplay, which test real-world usability and complex reasoning. GUI agents simulate human-computer interaction by perceiving and acting on screen interfaces across desktops, browsers, and mobile devices. These tasks require precise visual grounding and multi-step execution. Game agents operate in visually rich and interactive environments, requiring strategic planning, real-time decision-making, and commonsense reasoning. We benchmark Seed1.5-VL across both domains—GUI operation and gameplay—using a diverse set of evaluations. Results are shown in Table 8 and Table 9, where we report Seed1.5-VL’s performance under the thinking mode.
 
-**GUI Grounding.** GUI grounding refers to the model’s ability to understand and localize interface elements—a fundamental skill for vision-based agents. We evaluate this capability on ScreenSpot Pro \[72\], which focuses on expert-annotated tasks in professional settings, and ScreenSpot v2 \[149\], which covers grounding across desktop, mobile, and web interfaces. Seed1.5-VL demonstrates strong grounding performance, achieving $60.9$ on ScreenSpot Pro and $95.2$ on ScreenSpot v2, which outperforms both and . As the foundation of multimodal interaction, GUI grounding enables agents to perceive actionable elements and bridge perception with control.
+**GUI Grounding.** GUI grounding refers to the model’s ability to understand and localize interface elements—a fundamental skill for vision-based agents. We evaluate this capability on ScreenSpot Pro [72], which focuses on expert-annotated tasks in professional settings, and ScreenSpot v2 [149], which covers grounding across desktop, mobile, and web interfaces. Seed1.5-VL demonstrates strong grounding performance, achieving 60.9 on ScreenSpot Pro and 95.2 on ScreenSpot v2, which outperforms both and . As the foundation of multimodal interaction, GUI grounding enables agents to perceive actionable elements and bridge perception with control.
 
-**GUI Agent.** For GUI agent capability evaluation, we compare Seed1.5-VL with strong baselines such as  \[98\] and  \[6\] on different GUI scenarios covering computer use, browser use, and phone use. As illustrated in Table 8, Seed1.5-VL consistently outperforms previous models on several key benchmarks. For instance, on OSWorld \[152\] and Windows Agent Arena \[11\], Seed1.5-VL achieves 36.7% and 39.6%, respectively, surpassing ’s 28.0% and 38.9%. In browser use, Seed1.5-VL scores 87.2% on WebVoyager \[42\] and 76.4% on Online-Mind2Web \[158\], outperforming and , setting new state-of-the-art results. On AndroidWorld \[111\], a challenging mobile interface task, Seed1.5-VL also achieves a high score of 62.1%. Overall, among all the foundation VLMs (i.e., , Kimi VL-A3B, and Qwen 2.5-VL), Seed1.5-VL achieves significantly better performance in GUI agent tasks. These results underscore Seed1.5-VL’s exceptional capabilities in executing GUI tasks and its strong generalization across diverse environments and devices, firmly establishing it as a premier position in GUI domain.
+**GUI Agent.** For GUI agent capability evaluation, we compare Seed1.5-VL with strong baselines such as [98] and [6] on different GUI scenarios covering computer use, browser use, and phone use. As illustrated in Table 8, Seed1.5-VL consistently outperforms previous models on several key benchmarks. For instance, on OSWorld [152] and Windows Agent Arena [11], Seed1.5-VL achieves 36.7% and 39.6%, respectively, surpassing ’s 28.0% and 38.9%. In browser use, Seed1.5-VL scores 87.2% on WebVoyager [42] and 76.4% on Online-Mind2Web [158], outperforming and , setting new state-of-the-art results. On AndroidWorld [111], a challenging mobile interface task, Seed1.5-VL also achieves a high score of 62.1%. Overall, among all the foundation VLMs (i.e., , Kimi VL-A3B, and Qwen 2.5-VL), Seed1.5-VL achieves significantly better performance in GUI agent tasks. These results underscore Seed1.5-VL’s exceptional capabilities in executing GUI tasks and its strong generalization across diverse environments and devices, firmly establishing it as a premier position in GUI domain.
 
 **Game Agent.**
 
@@ -520,9 +534,9 @@ Consequently, we developed our in-house benchmarks guided by several core princi
 
 - **Focus on Core Capabilities over User Alignment**: The benchmarks prioritize assessing fundamental model abilities (e.g., perception, reasoning) rather than superficial alignment characteristics, such as preferences for response verbosity. This approach minimizes the confounding influence of alignment tuning on the evaluation of iterative model improvements.
 
-- **Comprehensive Scope (Atomic and Integrated Capabilities)**: The evaluation suite encompasses assessments of both specific, atomic capabilities (e.g. , fine-grained visual recognition) and complex, integrated multimodal tasks spanning diverse application domains.
+- **Comprehensive Scope (Atomic and Integrated Capabilities)**: The evaluation suite encompasses assessments of both specific, atomic capabilities (e.g., fine-grained visual recognition) and complex, integrated multimodal tasks spanning diverse application domains.
 
-- **Evaluation Accuracy and Methodology**: We employ Large Language Models (LLMs) as judges, advancing beyond traditional rule-based metrics. The prompts and reference answers utilized by these “evaluator” models undergo continuous refinement to ensure high evaluation fidelity. Current evaluator accuracy averages above 95% for multiple-choice or simple-answer questions (e.g. , single word/number responses) and exceeds 90% for open-ended questions (further details in Sec. 10.1).
+- **Evaluation Accuracy and Methodology**: We employ Large Language Models (LLMs) as judges, advancing beyond traditional rule-based metrics. The prompts and reference answers utilized by these "evaluator" models undergo continuous refinement to ensure high evaluation fidelity. Current evaluator accuracy averages above 95% for multiple-choice or simple-answer questions (e.g., single word/number responses) and exceeds 90% for open-ended questions (further details in Sec. 10.1).
 
 - **Mitigation of Benchmark Overfitting**: To prevent inflated performance scores resulting from model overfitting to the benchmark data, we implement a rigorous data deduplication pipeline. Furthermore, task types and data sources within the benchmarks are periodically refreshed.
 
@@ -534,7 +548,7 @@ We compare Seed1.5-VL with leading industry models (Gemini 2.5 Pro, OpenAI o1, O
 
 Seed1.5-VL achieves the second-highest overall score. It achieves state-of-the-art performance in OOD, Agent, Atomic Instruction Following categories, and shows strong capabilities in STEM and Document & Diagram Understanding. Its primary weaknesses relative to the top performer are observed in knowledge, reasoning, code, and captioning/counterfactual tasks. We attribute this gap partly to the scale of the current model, which utilizes a language model with approximately 20B active parameters. Evidence supporting potential gains from further scaling is presented in Fig. 3, where the training loss shows no sign of saturation after 3 trillion tokens, and evaluation metrics correlate strongly with loss. Therefore, we expect the performance gap to diminish as we increase the model size and the training compute.
 
-Grouping models strictly by parameter count is challenging due to the lack of public disclosure of specific parameter details for many models. Our model’s size is comparable to the recently released Llama 4 Maverick \[91\], which is reported to utilize 17 billion active parameters and employs a Mixture-of-Experts (MoE) architecture. Our evaluation demonstrates that Seed1.5-VL achieves significantly better performance than Llama 4 Maverick on this benchmark (Fig. 30).
+Grouping models strictly by parameter count is challenging due to the lack of public disclosure of specific parameter details for many models. Our model's size is comparable to the recently released Llama 4 Maverick [91], which is reported to utilize 17 billion active parameters and employs a Mixture-of-Experts (MoE) architecture. Our evaluation demonstrates that Seed1.5-VL achieves significantly better performance than Llama 4 Maverick on this benchmark (Fig. 30).
 
 ### 6.3.3 Out-of-distribution Generalization
 
@@ -554,9 +568,9 @@ A distinct benchmark, supplementing the internal evaluation, was employed to ass
 
 Despite strong performance across many benchmarks, Seed1.5-VL exhibits certain limitations, particularly in fine-grained visual perception and complex reasoning.
 
-In complex visual perception tasks, Seed1.5-VL struggles with accurately counting objects when they are irregularly arranged, similar in color, or partially occluded. Identifying subtle differences between images also presents a challenge, sometimes leading to missed details or inaccurate descriptions. Furthermore, similar to some contemporaries (e.g., and ), difficulties can arise in precisely interpreting complex spatial relationships, especially with varying perspectives, and accurately responding to visual prompts, occasionally misidentifying content or quantity within specified regions or making localization errors.
+In complex visual perception tasks, Seed1.5-VL struggles with accurately counting objects when they are irregularly arranged, similar in color, or partially occluded. Identifying subtle differences between images also presents a challenge, sometimes leading to missed details or inaccurate descriptions. Furthermore, similar to some contemporaries (e.g., OpenAI GPT-4o and Gemini 2.5 Pro), difficulties can arise in precisely interpreting complex spatial relationships, especially with varying perspectives, and accurately responding to visual prompts, occasionally misidentifying content or quantity within specified regions or making localization errors.
 
-Beyond perception, challenges also emerge in higher-level reasoning, as suggested by both open and internal benchmarks. Seed1.5-VL demonstrates suboptimal performance on reasoning tasks trivial for humans, such as solving Klotski puzzles or navigating simple mazes, suggesting a need for future exploration into techniques like visual Chain-of-Thought (CoT) where the model might augment its process with auxiliary visual aids (e.g. , lines). Reasoning requiring combinatorial search poses a significant challenge for many existing VLMs. Figure 27 and Figure 28 provide two illustrative examples of problems falling into this category. While challenging for current VLM architectures, combinatorial search tasks are often more readily addressed through programmatic or code-based approaches. Consequently, incorporating code-use and other external tools into VLM frameworks represents an important direction for future research aimed at enhancing such reasoning capabilities.
+Beyond perception, challenges also emerge in higher-level reasoning, as suggested by both open and internal benchmarks. Seed1.5-VL demonstrates suboptimal performance on reasoning tasks trivial for humans, such as solving Klotski puzzles or navigating simple mazes, suggesting a need for future exploration into techniques like visual Chain-of-Thought (CoT) where the model might augment its process with auxiliary visual aids (e.g., lines). Reasoning requiring combinatorial search poses a significant challenge for many existing VLMs. Figures 27 and 28 provide two illustrative examples of problems falling into this category. While challenging for current VLM architectures, combinatorial search tasks are often more readily addressed through programmatic or code-based approaches. Consequently, incorporating code-use and other external tools into VLM frameworks represents an important direction for future research aimed at enhancing such reasoning capabilities.
 
 Limitations are observed in 3D spatial reasoning tasks for most VLMs. These challenges include, for example, tasks involving 3D object manipulation or reasoning about the projection of 3D objects. Specific instances illustrating such failure cases are provided in Fig. 25. A potential direction to address this limitation is the incorporation of image generation capabilities into the foundation model, which could further enable visual chain-of-thought mechanisms. This approach remains a subject for future research.
 
@@ -586,11 +600,11 @@ The advancements presented here build upon substantial prior work within the AI 
 
 [4] Elmira Amirloo, Jean-Philippe Fauconnier, Christoph Roesmann, Christian Kerl, Rinu Boney, Yusu Qian, Zirui Wang, Afshin Dehghan, Yinfei Yang, Zhe Gan, et al. Understanding alignment in multimodal llms: A comprehensive study. *arXiv preprint arXiv:2407.02477*, 2024.
 
-[5] Anthropic. Claude 3.7 sonnet system card. .
+[5] Anthropic. Claude 3.7 sonnet system card.
 
 [6] anthropic. Claude’s extended thinking, 2025. URL <https://www.anthropic.com/news/visible-extended-thinking>.
 
-[7] Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, et al. Qwen2. 5-vl technical report. *arXiv preprint arXiv:2502.13923*, 2025.
+[7] Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, et al. Qwen2.5-vl technical report. *arXiv preprint arXiv:2502.13923*, 2025.
 
 [8] Andrei Barbu, David Mayo, Julian Alverio, William Luo, Christopher Wang, Dan Gutfreund, Josh Tenenbaum, and Boris Katz. Objectnet: A large-scale bias-controlled dataset for pushing the limits of object recognition models. *Advances in neural information processing systems*, 32, 2019.
 
@@ -604,7 +618,7 @@ The advancements presented here build upon substantial prior work within the AI 
 
 [13] Li-Wen Chang, Wenlei Bao, Qi Hou, Chengquan Jiang, Ningxin Zheng, Yinmin Zhong, Xuanrun Zhang, Zuquan Song, Chengji Yao, Ziheng Jiang, et al. Flux: Fast software-based communication overlap on gpus through kernel fusion. *arXiv preprint arXiv:2406.06858*, 2024.
 
-[14] Kai Chen, Jiaqi Wang, Jiangmiao Pang, Yuhang Cao, Yu Xiong, Xiaoxiao Li, Shuyang Sun, Wansen Feng, Ziwei Liu, Jiarui Xu, Zheng Zhang, Dazhi Cheng, Chenchen Zhu, Tianheng Cheng, Qijie Zhao, Buyu Li, Xin Lu, Rui Zhu, Yue Wu, Jifeng Dai, Jingdong Wang, Jianping Shi, Wanli Ouyang, Chen Change Loy, and Dahua Lin. : Open mmlab detection toolbox and benchmark. *arXiv preprint arXiv:1906.07155*, 2019.
+[14] Kai Chen, Jiaqi Wang, Jiangmiao Pang, Yuhang Cao, Yu Xiong, Xiaoxiao Li, Shuyang Sun, Wansen Feng, Ziwei Liu, Jiarui Xu, Zheng Zhang, Dazhi Cheng, Chenchen Zhu, Tianheng Cheng, Qijie Zhao, Buyu Li, Xin Lu, Rui Zhu, Yue Wu, Jifeng Dai, Jingdong Wang, Jianping Shi, Wanli Ouyang, Chen Change Loy, and Dahua Lin. MMDetection: Open mmlab detection toolbox and benchmark. *arXiv preprint arXiv:1906.07155*, 2019.
 
 [15] Lin Chen, Jinsong Li, Xiaoyi Dong, Pan Zhang, Yuhang Zang, Zehui Chen, Haodong Duan, Jiaqi Wang, Yu Qiao, Dahua Lin, et al. Are we on the right way for evaluating large vision-language models? *arXiv preprint arXiv:2403.20330*, 2024.
 
@@ -682,15 +696,15 @@ The advancements presented here build upon substantial prior work within the AI 
 
 [52] Zilong Huang, Qinghao Ye, Bingyi Kang, Jiashi Feng, and Haoqi Fan. Classification done right for vision-language pre-training. *Advances in Neural Information Processing Systems*, 37: 96483–96504, 2024.
 
-[53] J. D. Hunter. Matplotlib: A 2d graphics environment. *Computing in Science & Engineering*, 9 (3): 90–95, 2007. .
+[53] J. D. Hunter. Matplotlib: A 2d graphics environment. *Computing in Science & Engineering*, 9 (3): 90–95, 2007.
 
 [54] Aaron Hurst, Adam Lerer, Adam P Goucher, Adam Perelman, Aditya Ramesh, Aidan Clark, AJ Ostrow, Akila Welihinda, Alan Hayes, Alec Radford, et al. Gpt-4o system card. *arXiv preprint arXiv:2410.21276*, 2024.
 
-[55] Physical Intelligence, Kevin Black, Noah Brown, James Darpinian, Karan Dhabalia, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Manuel Y. Galliker, Dibya Ghosh, Lachy Groom, Karol Hausman, Brian Ichter, Szymon Jakubczak, Tim Jones, Liyiming Ke, Devin LeBlanc, Sergey Levine, Adrian Li-Bell, Mohith Mothukuri, Suraj Nair, Karl Pertsch, Allen Z. Ren, Lucy Xiaoyang Shi, Laura Smith, Jost Tobias Springenberg, Kyle Stachowicz, James Tanner, Quan Vuong, Homer Walke, Anna Walling, Haohuan Wang, Lili Yu, and Ury Zhilinsky. : A vision-language-action model with open-world generalization. *arXiv preprint arXiv:2504.16054*, 2025. URL <https://arxiv.org/abs/2504.16054>.
+[55] Physical Intelligence, Kevin Black, Noah Brown, James Darpinian, Karan Dhabalia, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Manuel Y. Galliker, Dibya Ghosh, Lachy Groom, Karol Hausman, Brian Ichter, Szymon Jakubczak, Tim Jones, Liyiming Ke, Devin LeBlanc, Sergey Levine, Adrian Li-Bell, Mohith Mothukuri, Suraj Nair, Karl Pertsch, Allen Z. Ren, Lucy Xiaoyang Shi, Laura Smith, Jost Tobias Springenberg, Kyle Stachowicz, James Tanner, Quan Vuong, Homer Walke, Anna Walling, Haohuan Wang, Lili Yu, and Ury Zhilinsky. π0: A vision-language-action model with open-world generalization. *arXiv preprint arXiv:2504.16054*, 2025. URL <https://arxiv.org/abs/2504.16054>.
 
 [56] Aaron Jaech, Adam Kalai, Adam Lerer, Adam Richardson, Ahmed El-Kishky, Aiden Low, Alec Helyar, Aleksander Madry, Alex Beutel, Alex Carney, et al. Openai o1 system card. *arXiv preprint arXiv:2412.16720*, 2024.
 
-[57] Ziheng Jiang, Haibin Lin, Yinmin Zhong, Qi Huang, Yangrui Chen, Zhi Zhang, Yanghua Peng, Xiang Li, Cong Xie, Shibiao Nong, et al. $\{$MegaScale$\}$: Scaling large language model training to more than 10,000 $\{$GPUs$\}$. In *21st USENIX Symposium on Networked Systems Design and Implementation (NSDI 24)*, pages 745–760, 2024.
+[57] Ziheng Jiang, Haibin Lin, Yinmin Zhong, Qi Huang, Yangrui Chen, Zhi Zhang, Yanghua Peng, Xiang Li, Cong Xie, Shibiao Nong, et al. {MegaScale}: Scaling large language model training to more than 10,000 {GPUs}. In *21st USENIX Symposium on Networked Systems Design and Implementation (NSDI 24)*, pages 745-760, 2024.
 
 [58] Samira Ebrahimi Kahou, Vincent Michalski, Adam Atkinson, Ákos Kádár, Adam Trischler, and Yoshua Bengio. Figureqa: An annotated figure dataset for visual reasoning. *arXiv preprint arXiv:1710.07300*, 2017.
 
@@ -712,7 +726,7 @@ The advancements presented here build upon substantial prior work within the AI 
 
 [67] Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, and Ion Stoica. Efficient memory management for large language model serving with pagedattention, 2023. URL <https://arxiv.org/abs/2309.06180>.
 
-[68] Nathan Lambert, Jacob Morrison, Valentina Pyatkin, Shengyi Huang, Hamish Ivison, Faeze Brahman, Lester James V Miranda, Alisa Liu, Nouha Dziri, Shane Lyu, et al. T$\backslash$" ulu 3: Pushing frontiers in open language model post-training. *arXiv preprint arXiv:2411.15124*, 2024.
+[68] Nathan Lambert, Jacob Morrison, Valentina Pyatkin, Shengyi Huang, Hamish Ivison, Faeze Brahman, Lester James V Miranda, Alisa Liu, Nouha Dziri, Shane Lyu, et al. Tülu 3: Pushing frontiers in open language model post-training. *arXiv preprint arXiv:2411.15124*, 2024.
 
 [69] Nathan Lambert, Jacob Morrison, Valentina Pyatkin, Shengyi Huang, Hamish Ivison, Faeze Brahman, Lester James V. Miranda, Alisa Liu, Nouha Dziri, Shane Lyu, Yuling Gu, Saumya Malik, Victoria Graf, Jena D. Hwang, Jiangjiang Yang, Ronan Le Bras, Oyvind Tafjord, Chris Wilhelm, Luca Soldaini, Noah A. Smith, Yizhong Wang, Pradeep Dasigi, and Hannaneh Hajishirzi. Tulu 3: Pushing frontiers in open language model post-training, 2025. URL <https://arxiv.org/abs/2411.15124>.
 
@@ -758,7 +772,7 @@ The advancements presented here build upon substantial prior work within the AI 
 
 [90] Minesh Mathew, Viraj Bagal, Rubèn Tito, Dimosthenis Karatzas, Ernest Valveny, and CV Jawahar. Infographicvqa. In *Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision*, pages 1697–1706, 2022.
 
-[91] AI Meta. The llama 4 herd: The beginning of a new era of natively multimodal ai innovation. *https://ai.meta.com/blog/llama-4-multimodal-intelligence/*, 2025.
+[91] AI Meta. The llama 4 herd: The beginning of a new era of natively multimodal ai innovation. <https://ai.meta.com/blog/llama-4-multimodal-intelligence/>, 2025.
 
 [92] Varun K Nagaraja, Vlad I Morariu, and Larry S Davis. Modeling context between objects for referring expression understanding. In *Computer Vision–ECCV 2016: 14th European Conference, Amsterdam, The Netherlands, October 11–14, 2016, Proceedings, Part IV 14*, pages 792–807. Springer, 2016.
 
@@ -806,7 +820,7 @@ The advancements presented here build upon substantial prior work within the AI 
 
 [114] Anna Rohrbach, Marcus Rohrbach, Weijian Qiu, Annemarie Friedrich, Manfred Pinkal, and Bernt Schiele. Coherent multi-sentence video description with variable level of detail. In *German Conference on Pattern Recognition*, 2014.
 
-[115] Bytedance Seed. Seed-thinking-v1. 5: Advancing superb reasoning models with reinforcement learning. Technical report, Technical report, ByteDance, 2025. URL https://github. com/ByteDance-Seed …, 2025.
+[115] Bytedance Seed. Seed-thinking-v1.5: Advancing superb reasoning models with reinforcement learning. Technical report, Technical report, ByteDance, 2025. URL https://github.com/ByteDance-Seed …, 2025.
 
 [116] ByteDance Seed. Ui-tars-1.5. <https://seed-tars.com/1.5>, 2025.
 
@@ -816,11 +830,11 @@ The advancements presented here build upon substantial prior work within the AI 
 
 [119] N Shazeer, A Mirhoseini, K Maziarz, A Davis, Q Le, G Hinton, and J Dean. The sparsely-gated mixture-of-experts layer. *Outrageously large neural networks*, 2017.
 
-[120] Wei Shen, Guanlin Liu, Zheng Wu, Ruofei Zhu, Qingping Yang, Chao Xin, Yu Yue, and Lin Yan. Exploring data scaling trends and effects in reinforcement learning from human feedback. . URL <https://api.semanticscholar.org/CorpusID:277435161>.
+[120] Wei Shen, Guanlin Liu, Zheng Wu, Ruofei Zhu, Qingping Yang, Chao Xin, Yu Yue, and Lin Yan. Exploring data scaling trends and effects in reinforcement learning from human feedback. URL <https://api.semanticscholar.org/CorpusID:277435161>.
 
 [121] Wei Shen, Guanlin Liu, Zheng Wu, Ruofei Zhu, Qingping Yang, Chao Xin, Yu Yue, and Lin Yan. Exploring data scaling trends and effects in reinforcement learning from human feedback, 2025. URL <https://arxiv.org/abs/2503.22230>.
 
-[122] Guangming Sheng, Chi Zhang, Zilingfeng Ye, Xibin Wu, Wang Zhang, Ru Zhang, Yanghua Peng, Haibin Lin, and Chuan Wu. Hybridflow: A flexible and efficient rlhf framework. In *Proceedings of the Twentieth European Conference on Computer Systems*, EuroSys ’25, page 1279–1297. ACM, March 2025. . URL <http://dx.doi.org/10.1145/3689031.3696075>.
+[122] Guangming Sheng, Chi Zhang, Zilingfeng Ye, Xibin Wu, Wang Zhang, Ru Zhang, Yanghua Peng, Haibin Lin, and Chuan Wu. Hybridflow: A flexible and efficient rlhf framework. In *Proceedings of the Twentieth European Conference on Computer Systems*, EuroSys '25, page 1279-1297. ACM, March 2025. URL <http://dx.doi.org/10.1145/3689031.3696075>.
 
 [123] Mohammad Shoeybi, Mostofa Patwary, Raul Puri, Patrick LeGresley, Jared Casper, and Bryan Catanzaro. Megatron-lm: Training multi-billion parameter language models using model parallelism. *arXiv preprint arXiv:1909.08053*, 2019.
 
@@ -840,7 +854,7 @@ The advancements presented here build upon substantial prior work within the AI 
 
 [131] Xiaoyu Tian, Junru Gu, Bailin Li, Yicheng Liu, Zhiyong Zhao, Yang Wang, Kun Zhan, Peng Jia, Xianpeng Lang, and Hang Zhao. Drivevlm: The convergence of autonomous driving and large vision-language models. *arXiv preprint arXiv:2402.12289*, 2024.
 
-[132] Vernon Y. H. Toh, Yew Ken Chia, Deepanway Ghosal, and Soujanya Poria. The jumping reasoning curve? tracking the evolution of reasoning performance in gpt-\[n\] and o-\[n\] models on multimodal puzzles, 2025. URL <https://arxiv.org/abs/2502.01081>.
+[132] Vernon Y. H. Toh, Yew Ken Chia, Deepanway Ghosal, and Soujanya Poria. The jumping reasoning curve? tracking the evolution of reasoning performance in gpt-[n] and o-[n] models on multimodal puzzles, 2025. URL <https://arxiv.org/abs/2502.01081>.
 
 [133] Shengbang Tong, Zhuang Liu, Yuexiang Zhai, Yi Ma, Yann LeCun, and Saining Xie. Eyes wide shut? exploring the visual shortcomings of multimodal llms. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 9568–9578, 2024.
 
@@ -855,7 +869,6 @@ The advancements presented here build upon substantial prior work within the AI 
 [138] Haohan Wang, Songwei Ge, Zachary Lipton, and Eric P Xing. Learning robust global representations by penalizing local predictive power. *Advances in neural information processing systems*, 32, 2019.
 
 [139] Jiawei Wang, Liping Yuan, Yuchen Zhang, and Haomiao Sun. Tarsier: Recipes for training and evaluating large video description models, 2024. URL <https://arxiv.org/abs/2407.00634>.
-
 [140] Ke Wang, Junting Pan, Weikang Shi, Zimu Lu, Houxing Ren, Aojun Zhou, Mingjie Zhan, and Hongsheng Li. Measuring multimodal mathematical reasoning with math-vision dataset. *Advances in Neural Information Processing Systems*, 37: 95095–95169, 2024.
 
 [141] Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, et al. Qwen2-vl: Enhancing vision-language model’s perception of the world at any resolution. *arXiv preprint arXiv:2409.12191*, 2024.
@@ -872,7 +885,7 @@ The advancements presented here build upon substantial prior work within the AI 
 
 [147] Haoning Wu, Dongxu Li, Bei Chen, and Junnan Li. Longvideobench: A benchmark for long-context interleaved video-language understanding. *Advances in Neural Information Processing Systems*, 37: 28828–28857, 2024.
 
-[148] Penghao Wu and Saining Xie. V\*: Guided visual search as a core mechanism in multimodal llms, 2023. URL <https://arxiv.org/abs/2312.14135>.
+[148] Penghao Wu and Saining Xie. V*: Guided visual search as a core mechanism in multimodal llms, 2023. URL <https://arxiv.org/abs/2312.14135>.
 
 [149] Zhiyong Wu, Zhenyu Wu, Fangzhi Xu, Yian Wang, Qiushi Sun, Chengyou Jia, Kanzhi Cheng, Zichen Ding, Liheng Chen, Paul Pu Liang, et al. Os-atlas: A foundation action model for generalist gui agents. *arXiv preprint arXiv:2410.23218*, 2024.
 
@@ -941,8 +954,6 @@ The advancements presented here build upon substantial prior work within the AI 
 # 8 Contributions and Acknowledgments
 
 The authors are listed in alphabetical order by their first names. Some names refer to the authors’ internal aliases at the company.
-
-2
 
 ### Core Contributors
 
@@ -1225,13 +1236,13 @@ Figure 19: An example showing model’s ability to estimate objects’ depth ord
 
 ![](images/37c434a5dc34e3fe992c2f3d20978efb31bdf0b31522555d2dc99a279777fbc2.webp)
 
-Figure 20: The first query shows the model’s ability to summarize/segment key events in a video (e.g. , dense video captioning), and the second query shows model’s ability of localizing an event in a video (e.g. , video grounding).
+Figure 20: The first query shows the model’s ability to summarize/segment key events in a video (e.g., dense video captioning), and the second query shows model’s ability of localizing an event in a video (e.g., video grounding).
 
 ## 9.13 OCR Parsing and Document Understanding
 
 ![](images/dc12a81c0db70549f49493d5c341a99ca3466024edacdecc8ded7eb88a8c7501.webp)
 
-Figure 21: Demonstration of Seed1.5-VL’s ability of accurately extracting texts from an image, understanding the user’s query, and retrieving the answer from the document. The final example also highlights model’s instruction following capability (e.g. , “skip the first sentence”). Source: a printout of an earlier draft of the technical report.
+Figure 21: Demonstration of Seed1.5-VL’s ability of accurately extracting texts from an image, understanding the user’s query, and retrieving the answer from the document. The final example also highlights model’s instruction following capability (e.g., “skip the first sentence”). Source: a printout of an earlier draft of the technical report.
 
 ## 9.14 Multilingual OCR Parsing
 
@@ -1267,7 +1278,7 @@ Figure 26: A case study illustrating the inability of Seed1.5-VL, Gemini 2.5 Pro
 
 ![](images/6d9c3eb2282992cd26e64f64bf7342840d110617dc7765716b17ff9f558917d2.webp)
 
-Figure 27: A case study revealing limitations of Seed1.5-VL, Gemini 2.5 Pro, and OpenAI o4-mini on a puzzle requiring combinatorial search. The puzzle involves determining a two-digit and a three-digit number, where each digit must be a prime number from the set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2, 3, 5, 7\}</annotation></semantics></math>. The size of the search space (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mn>5</mn></msup><mo>=</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">4^5=1024</annotation></semantics></math> combinations) appears to exceed the current capabilities of these models for reliable reasoning.
+Figure 27: A case study revealing limitations of Seed1.5-VL, Gemini 2.5 Pro, and OpenAI o4-mini on a puzzle requiring combinatorial search. The puzzle involves determining a two-digit and a three-digit number, where each digit must be a prime number from the set $\{2, 3, 5, 7\}$. The size of the search space ($4^5=1024$ combinations) appears to exceed the current capabilities of these models for reliable reasoning.
 
 ## 9.20 Failure Cases: Combinatorial Search II
 
@@ -1282,6 +1293,8 @@ Figure 28: Example demonstrating the inability of Seed1.5-VL, Gemini 2.5 Pro, an
 Our internal benchmark is structured as a hierarchical tree, as illustrated in Sec. 10.1. The top level comprises two nodes: vision capability and integrated capability. This structure is further subdivided into 11 level-2, 43 level-3, and 29 level-4 categories, with each successively deeper level representing increasingly fine-grained capabilities.
 
 This fine-grained categorization proves critical during our model development process. It allows us to precisely identify specific capabilities that may be deficient in the current iteration, gauge the improvements achieved over previous iterations, and inform future development efforts by guiding the focus towards areas requiring further enhancement.
+
+Figure 29: Structure of the internal evaluation benchmark, categorized by capability level. Includes accuracy metrics for each capability, defined as the alignment rate between LLM-as-a-judge assessments and human evaluations. Table continued on next page.
 
 | Figure 29: Structure of the internal evaluation benchmark, categorized by capability level. Includes accuracy metrics for each capability, defined as the alignment rate between LLM-as-a-judge assessments and human evaluations. Table continued on next page. |  |  |  |  |
 |:---|:---|:---|:---|---:|
@@ -1364,375 +1377,307 @@ Figure 30: A comprehensive comparison of the Seed1.5-VL model against existing m
 
 We use 60 public benchmarks to evaluate Seed1.5-VL across ten different capabilities: multimodal reasoning, general visual question answering, document and chart understanding, visual grounding and counting, spatial understanding, short and long video understanding, streaming video understanding, video grounding, GUI agent. Below, we provide a detailed list of all benchmarks.
 
-- **Multimodal Reasoning:** We use seven benchmarks: MMMU \[168\], MMMU-Pro \[169\], MathVision \[140\], OlympiadBench \[41\], MathVista \[84\], V<sup>\*</sup> \[148\], VLM are Blind \[108\], ZeroBench (Main/Subtasks) \[113\], VisuLogic \[154\], Video-MMMU \[49\], and MMVU \[175\].
+- **Multimodal Reasoning:** We use seven benchmarks: MMMU [168], MMMU-Pro [169], MathVision [140], OlympiadBench [41], MathVista [84], V<sup>*</sup> [148], VLM are Blind [108], ZeroBench (Main/Subtasks) [113], VisuLogic [154], Video-MMMU [49], and MMVU [175].
 
-- **General Visual Question Answering:** We use eight benchmarks: RealWorldQA \[150\], MMStar \[15\], MMVet \[166\], MMBench (English and Chinese) \[81\], MMVP \[133\], HallusionBench \[38\], and BLINK \[33\].
+- **General Visual Question Answering:** We use eight benchmarks: RealWorldQA [150], MMStar [15], MMVet [166], MMBench (English and Chinese) [81], MMVP [133], HallusionBench [38], and BLINK [33].
 
-- **Document and Chart Understanding:** We use seven benchmarks: TextVQA \[124\], AI2D \[61\], ChartQA \[88\], InfographicVQA \[90\], DocVQA \[89\], OCRBench \[83\], and CharXiv (RQ/DQ) \[144\].
+- **Document and Chart Understanding:** We use seven benchmarks: TextVQA [124], AI2D [61], ChartQA [88], InfographicVQA [90], DocVQA [89], OCRBench [83], and CharXiv (RQ/DQ) [144].
 
-- **Grounding and Counting:** We use five benchmarks: LVIS-MG (multi-object grounding derived from LVIS \[40\]), VisualWebBench \[79\], RefCOCO \[164, 92, 60\], CountBench \[102\], FSC-147 \[110\].
+- **Grounding and Counting:** We use five benchmarks: LVIS-MG (multi-object grounding derived from LVIS [40]), VisualWebBench [79], RefCOCO [164, 92, 60], CountBench [102], FSC-147 [110].
 
-- **Spatial Understanding:** We use five benchmarks: DA-2K \[160\], NYU-Depth V2 \[95\], SUN-RGBD \[125\], ARKitScenes \[9\], and All-Angles Bench \[163\].
+- **Spatial Understanding:** We use five benchmarks: DA-2K [160], NYU-Depth V2 [95], SUN-RGBD [125], ARKitScenes [9], and All-Angles Bench [163].
 
-- **Short Video Understanding:** We use six benchmarks: MotionBench \[48\], MVBench \[73\], TOMATO \[117\], TVBench \[19\], Dream-1K \[139\], and TempCompass \[82\].
+- **Short Video Understanding:** We use six benchmarks: MotionBench [48], MVBench [73], TOMATO [117], TVBench [19], Dream-1K [139], and TempCompass [82].
 
-- **Long Video Understanding:** We use six benchmarks: LongVideoBench \[147\], LVBench \[142\], MLVU \[178\], VideoMME \[32\], TemporalBench \[12\], and EgoSchema \[87\].
+- **Long Video Understanding:** We use six benchmarks: LongVideoBench [147], LVBench [142], MLVU [178], VideoMME [32], TemporalBench [12], and EgoSchema [87].
 
-- **Streaming Video Understanding:** We use six benchmarks: OVBench \[51\], OVOBench \[74\], StreamBench \[153\], and StreamingBench \[76\].
+- **Streaming Video Understanding:** We use six benchmarks: OVBench [51], OVOBench [74], StreamBench [153], and StreamingBench [76].
 
-- **Video Grounding:** We use two benchmarks: Charades-STA \[34\] and TACoS \[34\].
+- **Video Grounding:** We use two benchmarks: Charades-STA [34] and TACoS [34].
 
-- **GUI Agent:** We use seven benchmarks: ScreenSpot-V2 \[149\], ScreenSpot-Pro \[72\], OSWorld \[152\], Windows Agent Arena \[11\], WebVoyager \[42\], Online-Mind2Web \[158\], and Android World \[111\].
+- **GUI Agent:** We use seven benchmarks: ScreenSpot-V2 [149], ScreenSpot-Pro [72], OSWorld [152], Windows Agent Arena [11], WebVoyager [42], Online-Mind2Web [158], and Android World [111].
 
 ## 10.4 Evaluation Prompts
 
 All benchmarks are evaluated 0-shot using an instruction-tuned model. To activate thinking mode of Seed1.5-VL, we add the following preamble:
 
-    You should first think about the reasoning process in the mind and then provide the user with the answer. The reasoning process is enclosed within <think> </think> tags, i.e. <think> reasoning process here </think> answer here
+```text
+You should first think about the reasoning process in the mind and then provide the user with the answer. The reasoning process is enclosed within <think> </think> tags, i.e. <think> reasoning process here </think> answer here
+```
 
-Then, we follow it with a prompt that is customized for each benchmark. Prompt templates for each benchmark are listed below. In each template, `{question}` is filled with the actual sample’s question, `{options}` is replaced with sample’s multiple-choice answer options, `<image>` is filled with computed ViT embeddings of the input image, `<label>` is replaced with the object’s label (e.g. , grounding benchmarks), and `<video>` is filled with the ViT embeddings of the video frames (e.g. , video benchmarks). Below, we omit the `[SOI]` and `[EOI]` tokens wrapped around each image.
+Then, we follow it with a prompt that is customized for each benchmark. Prompt templates for each benchmark are listed below. In each template, `{question}` is filled with the actual sample’s question, `{options}` is replaced with sample’s multiple-choice answer options, `<image>` is filled with computed ViT embeddings of the input image, `<label>` is replaced with the object’s label (e.g., grounding benchmarks), and `<video>` is filled with the ViT embeddings of the video frames (e.g., video benchmarks). Below, we omit the `[SOI]` and `[EOI]` tokens wrapped around each image.
 
 **MMMU.** We use the same metric suggested by OpenCompass [^6]. We follow the same image position placeholder as the original samples in MMMU, which can be interleaved.
 
-    <image>
-    Question: {question}
-    Options:
-    {options}
-    Your response can be freely expressed in any format, but the final answer must be presented in this format:
-    "Final answer: [the correct option]"
+```text
+<image>
+Question: {question}
+Options:
+{options}
+Your response can be freely expressed in any format, but the final answer must be presented in this format:
+"Final answer: [the correct option]"
+```
 
 **MMMU-Pro.** We use official metric of MMMU-Pro.
 
-    <image>
-    {question}
+```text
+<image>
+{question}
+```
 
-**MathVision.** As suggested by Wang et al. \[140\], curation of prompt engineering is essential for objective and precise evaluation on MathVision. We use official metric of MathVision. We notice thinking models, such as OpenAI-O1, sometimes provide solutions that cannot be precisely parsed by the official rule-based verifier provided by MathVision, e.g. , prediction 2kg v.s. groundtruth 2, or providing value of the correct option instead of the name of option. Therefore, we carefully design the prompt for OpenAI-O1 to avoid potential underestimation. And we use the same prompt to test Seed1.5-VL and Gemini-2.5-Pro on this benchmark.
+**MathVision.** As suggested by Wang et al. [140], curation of prompt engineering is essential for objective and precise evaluation on MathVision. We use official metric of MathVision. We notice thinking models, such as OpenAI-O1, sometimes provide solutions that cannot be precisely parsed by the official rule-based verifier provided by MathVision, e.g., prediction 2kg v.s. groundtruth 2, or providing value of the correct option instead of the name of option. Therefore, we carefully design the prompt for OpenAI-O1 to avoid potential underestimation. And we use the same prompt to test Seed1.5-VL and Gemini-2.5-Pro on this benchmark.
 
-    <image>
-    {question}
-    Please solve the problem step by step and put your answer in one "\boxed{}". If it is a multiple choice question, only one letter ("\boxed{A}", "\boxed{B}", "\boxed{C}", "\boxed{D}", or "\boxed{E}") is allowed in the "\boxed{}". For example, do NOT output "\boxed{42}" for a multiple choice question.
+```text
+<image>
+{question}
+Please solve the problem step by step and put your answer in one "\boxed{}". If it is a multiple choice question, only one letter ("\boxed{A}", "\boxed{B}", "\boxed{C}", "\boxed{D}", or "\boxed{E}") is allowed in the "\boxed{}". For example, do NOT output "\boxed{42}" for a multiple choice question.
+```
 
 **OlympiadBench.** We use official metric of OlympiadBench.
 
-    <image>
-    {question}
-
 **MathVista.** We use the same metric suggested by OpenCompass.
 
-    <image>
-    {question}
-
-**V\*.** We use official metric of V\*.
-
-    <image>
-    {question}
+**V*.** We use official metric of V*.
 
 **VLM are Blind.** We use official metric of VLM are Blind.
 
-    <image>
-    {question}
-
 **TextVQA.** We use the same metric suggested by OpenCompass.
 
-    <image>
-    {question}
-    Answer the question using a single word or phrase.
+```text
+<image>
+{question}
+Answer the question using a single word or phrase.
+```
 
 **AI2D.** We use the same metric suggested by OpenCompass.
 
-    <image>
-    Question: {question}
-    Options:
-    {}
-    Please select the correct answer from the options above.
+```text
+<image>
+Question: {question}
+Options:
+{}
+Please select the correct answer from the options above.
+```
 
 **ChartQA.** We use the official metric of ChartQA. The correctness tolerates certain error ratio defined by max_relative_change.
 
-    <image>
-    {question}
-    Answer the question using a single word or phrase.
-
 **InfographicVQA.** We collect scores by uploading prediction to the official leaderboard.
-
-    <image>
-    {question}
-    Answer the question using a single word or phrase.
 
 **DocVQA.** We collect scores by uploading prediction to the official leaderboard.
 
-    <image>
-    {question}
-    Answer the question using a single word or phrase.
-
 **OCRBench.** We use the official metric of OCRBench, including lowercase the answers and space removal.
-
-    <image>
-    {question}
 
 **CharXiv.** We use the official metric of Charxiv.
 
-    <image>
-    {question}
-
 **RealWorldQA.** We use the same metric suggested by OpenCompass.
 
-    <image>
-    Question: {question}
-    Options:
-    {options}
-    Please select the correct answer from the options above.
+```text
+<image>
+Question: {question}
+Options:
+{options}
+Please select the correct answer from the options above.
+```
 
 **MMStar.** We use the same metric suggested by OpenCompass.
 
-    <image>
-    Question: {question}
-    Options:
-    {options}
-    Please select the correct answer from the options above.
-
 **MMBench-en.** We use the same metric suggested by OpenCompass.
 
-    <image>
-    Question: {question}
-    Options:
-    {options}
-    Answer with the option's letter from the given choices directly. The correct option is:
+```text
+<image>
+Question: {question}
+Options:
+{options}
+Answer with the option's letter from the given choices directly. The correct option is:
+```
 
 **MMBench-cn.** We use the same metric suggested by OpenCompass.
 
-    <image>
-    问题: {question}
-    选项:
-    {options}
-    请根据选项直接回答选项字母。正确选项为：
+```text
+<image>
+问题: {question}
+选项:
+{options}
+请根据选项直接回答选项字母。正确选项为：
+```
 
 **MMVP.** We use the official metric of MMVP. This dataset is composed of 150 pairs of samples, each pair containing two questions, considered correct only when both questions are correct.
 
-    <image>
-    {question}
-
 **HallusionBench.** We use the same metric suggested by OpenCompass.
-
-    <image>
-    {question}
 
 **BLINK.** We use the same metric suggested by OpenCompass.
 
-    <image>
-    Question: {question}
-    Options:
-    {options}
-    Please select the correct answer from the options above.
-
 **CountBench.**
-
-    <image>
-    {question}
 
 **VisualWebBench.**
 
-    <image>
-    {question}
-
 **FSC-147.**
 
-    <image>
-    Count the number of {label}.\nYou need to point them out first in <point>x y</point> format.
+```text
+<image>
+Count the number of {label}.\nYou need to point them out first in <point>x y</point> format.
+```
 
 **LVIS.**
 
-    <image>
-    Which region does {label} describe? Output the location as <bbox>x1 y1 x2 y2</bbox>.
+```text
+<image>
+Which region does {label} describe? Output the location as <bbox>x1 y1 x2 y2</bbox>.
+```
 
 **RefCOCO.**
 
-    <image>
-    which region does text {label} describe? Output the location as <bbox>x1 y1 x2 y2</bbox>.
+```text
+<image>
+which region does text {label} describe? Output the location as <bbox>x1 y1 x2 y2</bbox>.
+```
 
 **DA-2K.**
 
-    <image>
-    There are two points with different colors in the image, point1 (denoted with blue point) and point2 (denoted with green point), each representing an object. Which object represented by these points is closer to me? Only provide the answer: 'point1' or 'point2'.
+```text
+<image>
+There are two points with different colors in the image, point1 (denoted with blue point) and point2 (denoted with green point), each representing an object. Which object represented by these points is closer to me? Only provide the answer: 'point1' or 'point2'.
+```
 
 **NYU-Depth V2.**
 
-    <image>
-    Here are the detailed camera parameters for the image. Camera intrinsic parameters: Focal length f_x={fx}, f_y={fy}. Principal point coordinate locates at the center of the image, c_x={cx} and c_y={cy}, when image width {width} and height {height}. We do not consider distortion parameters here. Therefore, the intrinsic matrix K = [[{fx}, 0, {cx}], [0, {fy}, {cy}], [0, 0, 1]]. Here, we take the camera coordinate system as the world coordinate system and estimate the absolute depth between camera and the object. Estimate the absolute distance between the photographer and object A (marked with a red dot in the image). Respond directly with the absolute distance in meters only.
+```text
+<image>
+Here are the detailed camera parameters for the image. Camera intrinsic parameters: Focal length f_x={fx}, f_y={fy}. Principal point coordinate locates at the center of the image, c_x={cx} and c_y={cy}, when image width {width} and height {height}. We do not consider distortion parameters here. Therefore, the intrinsic matrix K = [[{fx}, 0, {cx}], [0, {fy}, {cy}], [0, 0, 1]]. Here, we take the camera coordinate system as the world coordinate system and estimate the absolute depth between camera and the object. Estimate the absolute distance between the photographer and object A (marked with a red dot in the image). Respond directly with the absolute distance in meters only.
+```
 
 **SUN RGB-D.**
 
-    <image>
-    Here are the detailed camera parameters for the image. Camera intrinsic parameters: Focal length f_x={fx}, f_y={fy}. Principal point coordinate locates near the center of the image, c_x={cx} and c_y={cy}, when image width {width} and height {height}. We do not consider distortion parameters here. Therefore, the intrinsic matrix K = [[{fx}, 0, {cx}], [0, {fy}, {cy}], [0, 0, 1]]. Camera coordinate: X-axis points rightward, Y-axis points downward, and Z-axis points forward. The origin point is the camera location. We take the camera coordinate system as the world coordinate system, namely the camera extrinsic matrix is [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]. Please output each 3D bounding box in the following format: <3dbbox>x_center y_center z_center x_size y_size z_size pitch yaw roll</3dbbox>. Note: (1) x_center, y_center, z_center: the center of the object in the camera coordinate, in meters. (2) x_size, y_size, z_size: The dimensions of the object along the XYZ axes, in meters, when the rotation angles are zero. (3) pitch, yaw, roll: Euler angles representing rotations around the X, Y, and Z axes, respectively. Each angle is normalized to the range of (-1, 1) and is multiplied by 180 to convert it into degrees. Detect all {} in this image and display the results in the form of 3D bounding boxes.
-
 **All-Angles Bench.**
 
-    <image>
-    Question: {question} Options: {options}. Answer with the option's letter from the given choices directly.
+```text
+<image>
+Question: {question} Options: {options}. Answer with the option's letter from the given choices directly.
+```
 
 **OVBench.**
 
-    <image>
-    {question} The choices are: [{options}]. The answer is:
+```text
+<image>
+{question} The choices are: [{options}]. The answer is:
+```
 
 **OVOBench.**
 
-    <image>
-    {question} The choices are: [{options}]. The answer is:
-
 **StreamingBench(proactive).**
 
-    You will be given an instruction and a video, which requires you to continuosly monitor the video stream and make responses. The instruction is: [{question}]. You are required to determine whether it is the right time to make a response at the end of each frame.
-    <video>
+```text
+You will be given an instruction and a video, which requires you to continuosly monitor the video stream and make responses. The instruction is: [{question}]. You are required to determine whether it is the right time to make a response at the end of each frame.
+<video>
+```
 
 **EgoSchema.**
 
-    <video>
-    You will be given a question about a video and five possible answer options, where C refers to the person wearing the camera. You will be provided frames from the video, sampled evenly across the video. {question} Possible answer choices:{options}
-    Directly output the final answer in the format "X" where X is the correct letter choice. Never say "unknown" or "unsure", or "None", instead provide your most likely guess.
+```text
+<video>
+You will be given a question about a video and five possible answer options, where C refers to the person wearing the camera. You will be provided frames from the video, sampled evenly across the video. {question} Possible answer choices:{options}
+Directly output the final answer in the format "X" where X is the correct letter choice. Never say "unknown" or "unsure", or "None", instead provide your most likely guess.
+```
 
 **Video-MME.**
 
-    <video>
-    Select the best answer to the following multiple-choice question based on the video. 
-    Respond with only the letter (A, B, C, or D) of the correct option.
-    {question} Possible answer choices:
-    {options}
-    The best answer is:
+```text
+<video>
+Select the best answer to the following multiple-choice question based on the video. 
+Respond with only the letter (A, B, C, or D) of the correct option.
+{question} Possible answer choices:
+{options}
+The best answer is:
+```
 
 **TemporalBench.**
 
-    <video>
-    Select the best answer to the following binary-choice question based on the video. Respond with only the letter (A or B) of the correct option.
-    {question} Possible answer choices:
-    {options}
-    The best answer is:
+```text
+<video>
+Select the best answer to the following binary-choice question based on the video. Respond with only the letter (A or B) of the correct option.
+{question} Possible answer choices:
+{options}
+The best answer is:
+```
 
 **LongVideoBench.**
 
-    <video>
-    Select the best answer to the following multiple-choice question based on the video. Respond with only the letter of the correct option.
-    {question} Possible answer choices:
-    {options}
-    The best answer is:
-
 **LVBench.**
-
-    <video>
-    Select the best answer to the following multiple-choice question based on the video. Respond with only the letter of the correct option.
-    {question} Possible answer choices:
-    {options}
-    The best answer is:
 
 **MLVU.**
 
-    <video>
-    Select the best answer to the following multiple-choice question based on the video. Respond with only the letter of the correct option.
-    {question} Possible answer choices:
-    {options}
-    The best answer is:
-
 **MotionBench.**
-
-    <video>
-    Select the best answer to the following multiple-choice question based on the video. Respond with only the letter of the correct option.
-    {question} Possible answer choices:
-    {options}
-    The best answer is:
 
 **MMVU.** **Open-ended:**
 
-    <video>
-    Question: {question}
+```text
+<video>
+Question: {question}
 
-    Answer the given question step by step. Begin by explaining your reasoning process clearly. Conclude by stating the final answer using the following format: 'Therefore, the final answer is: 'Answer: $$ANSWER' (without quotes), where $$ANSWER is the final answer of the question. Think step by step before answering.
+Answer the given question step by step. Begin by explaining your reasoning process clearly. Conclude by stating the final answer using the following format: 'Therefore, the final answer is: 'Answer: $$ANSWER' (without quotes), where $$ANSWER is the final answer of the question. Think step by step before answering.
+```
 
 **Multiple-choice:**
 
-    <video>
-    Question: {question}
-    Options:
-    {options}
+```text
+<video>
+Question: {question}
+Options:
+{options}
 
-    Answer the given multiple-choice question step by step. Begin by explaining your reasoning process clearly. Conclude by stating the final answer using the following format: 'Therefore, the final answer is: $$LETTER' (without quotes), where $$LETTER is one of the options. Think step by step before answering.
+Answer the given multiple-choice question step by step. Begin by explaining your reasoning process clearly. Conclude by stating the final answer using the following format: 'Therefore, the final answer is: $$LETTER' (without quotes), where $$LETTER is one of the options. Think step by step before answering.
+```
 
 **Video-MMMU.**
 
-1\. Open-ended:
+1. Open-ended:
 
-    <video>
-    Question: {question}
-
-    Do not generate any intermediate reasoning process. Directly output the final short answer.
-
-2\. Multiple-choice:
-
-    <video>
-    Select the best answer to the following multiple-choice question based on the video. Respond with only the letter of the correct option.
-    {question} Possible answer choices:
-    {options}
-    The best answer is:
+Do not generate any intermediate reasoning process. Directly output the final short answer.
+```
+2. Multiple-choice:
 
 **MVBench.**
 
-    <video>
-    Select the best answer to the following multiple-choice question based on the video. Respond with only the letter of the correct option.
-    {question} Possible answer choices:
-    {options}
-    The best answer is:
-
 **TOMATO.**
-
-    <video>
-    Select the best answer to the following multiple-choice question based on the video. Respond with only the letter (A, B, C, D, E, F, G, H...) of the correct option.
-    {question} Possible answer choices:
-    {options}
-    The best answer is:
 
 **TVBench.**
 
-    <video>
-    Select the best answer to the following multiple-choice question based on the video. Respond with only the letter (A, B, C, D...) of the correct option.
-    {question} Possible answer choices:
-    {options}
-    The best answer is:
-
 **DREAM-1K.**
 
-    <video>
-    Describe the video in one paragraph, mainly focusing on the dynamic events in the video. Don’t describe feelings or atmosphere.{question}
+```text
+<video>
+Describe the video in one paragraph, mainly focusing on the dynamic events in the video. Don’t describe feelings or atmosphere.{question}
+```
 
 **TempCompass.**
 
-1\. Multiple-choice QA:
+1. Multiple-choice QA:
 
-    <video>
-    {question} Choices are: {options}
-    Please directly give the best option:
+```text
+<video>
+{question} Choices are: {options}
+Please directly give the best option:
+```
 
-2\. Yes/No QA:
+2. Yes/No QA:
 
-    <video>
-    {question}
+```text
+<video>
+{question}
+```
 
-3\. Caption matching:
+3. Caption matching:
 
-    <video>
-    {question}
-
-4\. Caption generation:
-
-    <video>
-    {question}
+4. Caption generation:
 
 **Charades-STA.**
 
-    <video>
-    Find start and end seconds for: "{label}", please return the start and end seconds.
+```text
+<video>
+Find start and end seconds for: "{label}", please return the start and end seconds.
+```
 
 **TACoS.**
-
-    <video>
-    Find start and end seconds for: "{label}", please return the start and end seconds.
 
 [^1]: [https://www.volcengine.com](https://www.volcengine.com/)
 

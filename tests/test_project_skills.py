@@ -142,6 +142,25 @@ class ScopedCollectionTests(unittest.TestCase):
                     collector.collect('openai', ['missing'])
                 fetch.assert_not_called()
 
+    def test_web_only_selection_keeps_unselected_web_rows_of_the_same_vendor(self):
+        # Web-only registrations share an empty pdf_url; collecting one must not drop the others.
+        collector = module('af_collect', ROOT / '.agents/skills/af-collect-reports/scripts/collect_reports.py')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = [dict(vendor='openai', slug='selected', title='Selected web card', pdf_url=''),
+                       dict(vendor='openai', slug='unrelated', title='Unrelated web card', pdf_url='')]
+            (root / 'sources.json').write_text(json.dumps(sources))
+            kept = {key: '' for key in collector.archive.FIELDS}
+            kept.update(vendor='openai', title='Unrelated web card', pdf_url='', status='missing_pdf')
+            selected = {**kept, 'title': 'Selected web card'}
+            with patch.object(collector.archive, 'ROOT', root), patch.object(collector.archive, 'render'), \
+                    patch.object(collector.archive, 'fetch_one', return_value=selected):
+                collector.archive.write_catalog([kept])
+                collector.collect('openai', ['selected'])
+                rows = collector.archive.read_catalog()
+                self.assertEqual(sorted(r['title'] for r in rows), ['Selected web card', 'Unrelated web card'])
+                self.assertTrue(all(r['status'] == 'missing_pdf' for r in rows))
+
 
 if __name__ == '__main__':
     unittest.main()

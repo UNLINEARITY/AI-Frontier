@@ -5,7 +5,6 @@ source_url: https://microsoft.ai/news/introducing-mai-image-2-7/
 source_sha256: 7e52175a83fb6065d19b26e8cb78b5369650497e4d833679f0f9c0b5481f249e
 ocr_sha256: c72629810fa45ab7ab1432ef6c467d821fc7a6f333adb07ce2a96004cebc6e2e
 ---
-
 # MAI Image 2.7 / MAI Image 2.7 Flash Model Card
 
 Date: Nov 2026

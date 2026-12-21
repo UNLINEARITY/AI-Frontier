@@ -16,23 +16,23 @@ Igor Fedorov, Kate Plawiak, Lemeng Wu, Tarek Elgamal, Naveen Suda, Eric Smith, H
 
 # 1 Introduction
 
-Safety is a major concern for products powered by Generative AI. It is essential to have robust safeguards in place to protect against the generation of high-risk or policy-violating content \[8\]. To address this issue, large language models (LLMs) are often paired with a guard model that checks both user input and model output for unsafe content. The guard model can be an LLM itself, but does not need to share the same architecture or weights as the generative LLM it is paired with.
+Safety is a major concern for products powered by Generative AI. It is essential to have robust safeguards in place to protect against the generation of high-risk or policy-violating content [8]. To address this issue, large language models (LLMs) are often paired with a guard model that checks both user input and model output for unsafe content. The guard model can be an LLM itself, but does not need to share the same architecture or weights as the generative LLM it is paired with.
 
 Another important consideration in deploying LLMs is the inference cost, especially when targeting resource constrained hardware systems like a mobile device. For many such devices, the model’s memory usage becomes the primary deployment bottleneck since mobile systems have limited DRAM and allocating large chunks of memory can cause runtime issues due to operating system throttling.
 
-Recently, much work has gone into compressing LLMs to make them significantly smaller. Nvidia’s Minitron models \[16\] and Google’s Gemma models \[20\] extensively use pruning and distillation to achieve smaller versions of their larger parent models. This paper further adds to the discourse and evidence of the efficacy of these methods. On top of pruning and distillation, we also include quantization in the compression process and show that several compression techniques can work well together.
+Recently, much work has gone into compressing LLMs to make them significantly smaller. Nvidia’s Minitron models [16] and Google’s Gemma models [20] extensively use pruning and distillation to achieve smaller versions of their larger parent models. This paper further adds to the discourse and evidence of the efficacy of these methods. On top of pruning and distillation, we also include quantization in the compression process and show that several compression techniques can work well together.
 
-As part of the Llama 3.2 1B release at Meta Connect 2024, we delivered Llama Guard 3-1B-INT4 \[13\], a lightweight Llama Guard model which:
+As part of the Llama 3.2 1B release at Meta Connect 2024, we delivered Llama Guard 3-1B-INT4 [13], a lightweight Llama Guard model which:
 
-- Consumes only $\sim 440\text{MB}$, $7\times$ less than Llama Guard 3-1B \[13\]
+- Consumes only $\sim 440\text{MB}$, $7\times$ less than Llama Guard 3-1B [13]
 
 - Leverages 4-bit per-channel groupwise weight quantization and 8-bit per token dynamic activation quantization for model compression
 
-- Is compatible with the ExecuTorch runtime \[18\] and XNNPACK backend delegation \[19\], which accelerate the quantization schema we used via specialized ARM CPU kernels, achieving $\geq$ 30 token/s on a commodity Android mobile device CPU
+- Is compatible with the ExecuTorch runtime [18] and XNNPACK backend delegation [19], which accelerate the quantization schema we used via specialized ARM CPU kernels, achieving $\geq$ 30 token/s on a commodity Android mobile device CPU
 
 - Achieves better F1 and false positive rate (FPR) than Llama Guard 3-1B for Enlish and 5 of 8 non-English languages.
 
-In this paper, we review the techniques we used to compress Llama Guard 3-1B-INT4 without sacrificing safety. Some of the components used are well understood compression techniques from the literature \[16, 9, 10\] and our work represents further empirical validation for such techniques in real-world LLM safety systems. Other techniques like unembedding layer pruning are unique to the model and target task.
+In this paper, we review the techniques we used to compress Llama Guard 3-1B-INT4 without sacrificing safety. Some of the components used are well understood compression techniques from the literature [16, 9, 10] and our work represents further empirical validation for such techniques in real-world LLM safety systems. Other techniques like unembedding layer pruning are unique to the model and target task.
 
 Our approach can be broken down into the following components:
 
@@ -46,7 +46,7 @@ Figure 1: Llama Guard output classification example.
 
 - **Output unembedding pruning**. Llama 3 models have a large vocabulary size (128k), such that the embedding and unembedding layers consume a substantial 35% of total model parameters. We make use of the fact that Llama Guard models only require a limited output vocabulary and reduce the unembedding layer output shape from 128k to 20.
 
-- **Distillation**. We fine-tune the model with distillation \[7\] from a Llama Guard 2-8B \[12\] teacher to recover any lost model quality resulting from the compression steps.
+- **Distillation**. We fine-tune the model with distillation [7] from a Llama Guard 2-8B [12] teacher to recover any lost model quality resulting from the compression steps.
 
 # 2 Llama Guard Models
 
@@ -54,11 +54,11 @@ Llama Guard consists of a series of high-performance moderation models designed 
 
 ## 2.1 Training and evaluation
 
-Training for Llama Guard models consists of taking a pretrained LLM and conducting finetuning on content safety classification data. The finetuning stage consists of minimizing the next-token prediction (cross-entropy) loss over tokens corresponding to the target model outputs (shown in red in Fig. 1). Both Llama Guard 3-1B and Llama Guard 3-1B-INT4 start from the Llama 3.2 1B pre-trained model \[1\], but Llama Guard 3-1B-INT4 proceeds through a series of model compression steps before / during the finetuning stage (see Sec. 3).
+Training for Llama Guard models consists of taking a pretrained LLM and conducting finetuning on content safety classification data. The finetuning stage consists of minimizing the next-token prediction (cross-entropy) loss over tokens corresponding to the target model outputs (shown in red in Fig. 1). Both Llama Guard 3-1B and Llama Guard 3-1B-INT4 start from the Llama 3.2 1B pre-trained model [1], but Llama Guard 3-1B-INT4 proceeds through a series of model compression steps before / during the finetuning stage (see Sec. 3).
 
-We finetune Llama Guard 3-1B-INT4 using the English data used by Llama Guard \[8\], which are obtained by labelling Llama 2 and Llama 3 generations on prompts from the hh-rlhf dataset \[2\]. In order to scale training data for multilingual capability, we collect additional human and synthetically generated data. Similar to the English data, the multilingual data are Human-AI conversation data that are either single-turn or multi-turn.
+We finetune Llama Guard 3-1B-INT4 using the English data used by Llama Guard [8], which are obtained by labelling Llama 2 and Llama 3 generations on prompts from the hh-rlhf dataset [2]. In order to scale training data for multilingual capability, we collect additional human and synthetically generated data. Similar to the English data, the multilingual data are Human-AI conversation data that are either single-turn or multi-turn.
 
-We evaluate the performance of Llama Guard 3-1B-INT4 on our internal test dataset based on MLCommons \[15\] hazard taxonomy and compare it across languages with Llama Guard 3-1B, Llama Guard 3-8B and GPT4 (with zero-shot prompting).
+We evaluate the performance of Llama Guard 3-1B-INT4 on our internal test dataset based on MLCommons [15] hazard taxonomy and compare it across languages with Llama Guard 3-1B, Llama Guard 3-8B and GPT4 (with zero-shot prompting).
 
 ![](images/bf2a7ac4d2e0a44a5eb742da08a79ae598009b675d7d0143189f0e8ca9d683db.webp)
 
@@ -70,11 +70,11 @@ We employ ExecuTorch to demonstrate viability of running Llama Guard 3-1B-INT4 o
 
 Figure 2 shows the steps involved in exporting models to ExecuTorch, starting from QAT PyTorch model. As shown, we leverage export_llama to apply LLM specific optimizations like SDPA, followed by torch.export to capture the computation graph. The graph then gets further transformed to leverage the XNNPACK delegate and we finally generate an artifact that the ExecuTorch runtime can run.
 
-We leveraged a demo app for Android \[5\] (also available for iOS \[6\]), which leverages the ExecuTorch runtime to demonstrate Llama Guard 3-1B-INT4 capabilities for response classification on an Android mobile CPU.
+We leveraged a demo app for Android [5] (also available for iOS [6]), which leverages the ExecuTorch runtime to demonstrate Llama Guard 3-1B-INT4 capabilities for response classification on an Android mobile CPU.
 
 # 3 Model compression
 
-We began with a pre-trained Llama 3.2 1B model \[1\] and applied several techniques to achieve our compression goals. Note that Llama 3.2 1B has about 1.2B parameters and uses embedding / unembedding (i.e. output layer) weight sharing. ExecuTorch’s XNNPACK delegate does not support weight sharing with embedding layer and as a result Llama 3.2 1B effectively has 1.5B parameters from an on-device deployment point of view. Assuming bf16 weights for the original Llama 3.2 1B, which occupies $\sim$ 2.8GB, we achieved $\sim$7$\times$ compression by applying our compression pipeline to yield a 440MB model. In the following, we describe the techniques we used to achieve our compression goal. Fig. 3 provides a high level overview of the compression pipeline, alongside the model sizes at each step.
+We began with a pre-trained Llama 3.2 1B model [1] and applied several techniques to achieve our compression goals. Note that Llama 3.2 1B has about 1.2B parameters and uses embedding / unembedding (i.e. output layer) weight sharing. ExecuTorch’s XNNPACK delegate does not support weight sharing with embedding layer and as a result Llama 3.2 1B effectively has 1.5B parameters from an on-device deployment point of view. Assuming bf16 weights for the original Llama 3.2 1B, which occupies $\sim$ 2.8GB, we achieved $\sim$7$\times$ compression by applying our compression pipeline to yield a 440MB model. In the following, we describe the techniques we used to achieve our compression goal. Fig. 3 provides a high level overview of the compression pipeline, alongside the model sizes at each step.
 
 ![](images/0c95aa27a04a02c5ea5126c2401cd59358b5ac9478009c1749ca6f898341f5f0.webp)
 
@@ -82,19 +82,19 @@ Figure 3: Visualization of the compression pipeline.
 
 ## 3.1 Pruning
 
-To reduce the number of model parameters, we prune the model along two dimensions: The number of decoder blocks and the MLP hidden dimension. The methodology is similar to \[16\] and proceeds in 3 stages: 1) pruning metric calibration; 2) model pruning; 3) fine-tuning the pruned model.
+To reduce the number of model parameters, we prune the model along two dimensions: The number of decoder blocks and the MLP hidden dimension. The methodology is similar to [16] and proceeds in 3 stages: 1) pruning metric calibration; 2) model pruning; 3) fine-tuning the pruned model.
 
-In the pruning metric calibration step, we calculate importance scores for the decoder blocks and neurons to determine what to prune. For decoder block pruning, we employ the following importance metric from \[14\]: $$\begin{align}
+In the pruning metric calibration step, we calculate importance scores for the decoder blocks and neurons to determine what to prune. For decoder block pruning, we employ the following importance metric from [14]: $$\begin{align}
     E_{\mathcal{D}}\left[\frac{\langle x_{in}, x_{out} \rangle}{\left\lVert x_{in}\right\rVert_2 \left\lVert x_{out}\right\rVert_2} \right]
 \end{align}$$ where
 
 - $\langle \cdot, \cdot \rangle$ is the inner product
 
-- $x_{in}$ and $x_{out}$ refer to the decoder block \[11\] input and output vectors, respectively, for a particular input token position
+- $x_{in}$ and $x_{out}$ refer to the decoder block [11] input and output vectors, respectively, for a particular input token position
 
 - $E_{\mathcal{D}}[\cdot]$ is the expectation over the training data distribution $\mathcal{D}$
 
-The metric in (1) calculates the cosine similarity between the input and output of a decoder block. Blocks which have low cosine similarity between input and output make a relatively small update to the residual stream \[4\] and can therefore be cut from the network.
+The metric in (1) calculates the cosine similarity between the input and output of a decoder block. Blocks which have low cosine similarity between input and output make a relatively small update to the residual stream [4] and can therefore be cut from the network.
 
 For the MLP neurons, we estimate $$\begin{align}
     E_{\mathcal{D}} \left[ \left( h_{k} \right)^2 \right] \; \; \forall 1 \leq k \leq K
@@ -104,9 +104,9 @@ After calibrating the pruning metrics, we prune the model to 12 layers (from 16)
 
 ## 3.2 Quantization
 
-Next, we quantized the model using quantization-aware training (QAT) \[9, 17, 10\], where the network is fine-tuned for accuracy with quantization operations in-the-loop. QAT was implemented using the torchao \[21\] and torchtune \[22\] libraries. The weights of all the linear layers are quantized to INT4, symmetrically with the range \[-8, 7\], and then de-quantized to enable backpropagation through the quantization operation: $$\begin{align}
+Next, we quantized the model using quantization-aware training (QAT) [9, 17, 10], where the network is fine-tuned for accuracy with quantization operations in-the-loop. QAT was implemented using the torchao [21] and torchtune [22] libraries. The weights of all the linear layers are quantized to INT4, symmetrically with the range \[-8, 7\], and then de-quantized to enable backpropagation through the quantization operation: $$\begin{align}
     Q(\theta_g) &= s_\theta \times \text{clip} \left(\text{round}\left(\frac{\theta_g}{s_{\theta}} \right),-8,7 \right), \; \; s_\theta = \frac{1}{7.5} \max \lvert \theta_g \rvert
-\end{align}$$ where $\theta_g$ refers to a group of weights for a particular output neuron and $s_\theta$ is the corresponding scaling factor. In order to backpropagate through (4), we use the straight-through estimator for the $\text{round}(\cdot)$ operator \[3\]. Our quantization scheme uses a group-size of 256 values per-channel, meaning for a linear layer with weight shape $[M_{out}, M_{in}]$, there are corresponding $[M_{out}, M_{in} // 256]$ scaling factors. The inputs to each linear layer are quantized to INT8, with asymmetric dynamic quantization with a scaling factor for each token: $$\begin{align}
+\end{align}$$ where $\theta_g$ refers to a group of weights for a particular output neuron and $s_\theta$ is the corresponding scaling factor. In order to backpropagate through (4), we use the straight-through estimator for the $\text{round}(\cdot)$ operator [3]. Our quantization scheme uses a group-size of 256 values per-channel, meaning for a linear layer with weight shape $[M_{out}, M_{in}]$, there are corresponding $[M_{out}, M_{in} // 256]$ scaling factors. The inputs to each linear layer are quantized to INT8, with asymmetric dynamic quantization with a scaling factor for each token: $$\begin{align}
     Q(x_{in}) &= s_x \times \text{clip} \left(\text{round}\left(\frac{x_{in} - z}{s_x} \right),0,255 \right) + z, \; \; s_x = \frac{1}{255} \left(\max x_{in} - \min x_{in} \right), \; \; z = \min x_{in}
 \end{align}$$ where $x_{in}$ is an activation vector corresponding to a particular token index. Dynamic quantization means the tensor is quantized using the per-token min/max right before executing the matrix-multiply operation. Apart from the inputs to each linear layer, and the linear weights, the rest of the network is executed in BF16. Quantizing the linear layers to 4 bits per weight, we are able to reduce the model size from 2.1GB to 0.9GB (Fig. 3).
 
@@ -126,7 +126,7 @@ By keeping only the model connections corresponding to those 20 tokens in the un
 
 ## 3.4 Distillation
 
-We employ Llama Guard 3-8B\[11\] as a teacher to distill Llama Guard 3-1B-INT4 \[7\]: $$\begin{align}
+We employ Llama Guard 3-8B[11] as a teacher to distill Llama Guard 3-1B-INT4 [7]: $$\begin{align}
     \min_{\theta} E_{\mathcal{D}}\left[\mathcal{L}_\text{cross-entropy}\left(y_{s}, y_{t} \right) \right]
 \end{align}$$ where $\theta$ represents the Llama Guard 3-1B-INT4 weights, and $y_{s}$ and $y_{t}$ are the student (Llama Guard 3-1B-INT4) and teacher (Llama Guard 3-8B) logits, respectively, for a particular token index. We observe that distillation significantly enhances the model’s ability to learn safe and unsafe patterns, as well as the posterior distribution over unsafe categories. We observed a 1.3 percent (absolute) improvement in F1-score on internal test data when using distillation to train Llama Guard 3-1B-INT4 compared to standard finetuning.
 
@@ -142,7 +142,7 @@ We employ Llama Guard 3-8B\[11\] as a teacher to distill Llama Guard 3-1B-INT4 \
 
 Table 1: Quantitative comparison between models
 
-As described in 2.1, we evaluate models using an internal dataset based on MLCommons \[15\] hazard taxonomy. Table 1 provides a quantitative comparison between our Llama Guard 3-1B-INT4, Llama Guard 3-1B, the much larger Llama Guard 3-8B, and GPT4. The metrics used in the table are F1 and FPR, which stand for F1 score and False Positive Rate. F1 is a harmonic mean of precision and recall, which means it balances the importance of both metrics and FPR measures the proportion of false positives among all negative instances. For all models other than Llama Guard 3-1B-INT4, we assume the bf16 data format when calculating the model size. Llama Guard 3-1B-INT4 achieves better F1/FPR scores for English relative to Llama Guard 3-1B despite having $7\times$ smaller model size. In addition, Llama Guard 3-1B-INT4 achieves on par or higher F1 score than Llama Guard 3-1B on 5 out of 8 non-English languages. Compared to GPT4, Llama Guard 3-1B-INT4 achieves considerably better F1/FPR for English as well as 7/8 non-English languages. Note that GPT4 was tested in a zero-shot manner (using an internal dataset without any additional fine-tuning or adaptation).
+As described in 2.1, we evaluate models using an internal dataset based on MLCommons [15] hazard taxonomy. Table 1 provides a quantitative comparison between our Llama Guard 3-1B-INT4, Llama Guard 3-1B, the much larger Llama Guard 3-8B, and GPT4. The metrics used in the table are F1 and FPR, which stand for F1 score and False Positive Rate. F1 is a harmonic mean of precision and recall, which means it balances the importance of both metrics and FPR measures the proportion of false positives among all negative instances. For all models other than Llama Guard 3-1B-INT4, we assume the bf16 data format when calculating the model size. Llama Guard 3-1B-INT4 achieves better F1/FPR scores for English relative to Llama Guard 3-1B despite having $7\times$ smaller model size. In addition, Llama Guard 3-1B-INT4 achieves on par or higher F1 score than Llama Guard 3-1B on 5 out of 8 non-English languages. Compared to GPT4, Llama Guard 3-1B-INT4 achieves considerably better F1/FPR for English as well as 7/8 non-English languages. Note that GPT4 was tested in a zero-shot manner (using an internal dataset without any additional fine-tuning or adaptation).
 
 To validate that Llama Guard 3-1B-INT4 can be run on a commodity mobile device, we deployed the model to a Moto-Razor phone and observed \>= 30 token/s and \<=2.5s time-to-first-token.
 

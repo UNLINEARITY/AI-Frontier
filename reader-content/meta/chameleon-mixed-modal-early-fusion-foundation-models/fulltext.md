@@ -18,7 +18,7 @@ May 17, 2024
 
 Recent multimodal foundation models are very widely adopted but still model different modalities separately, often using modality specific encoders or decoders. This can limit their ability to integrate information across modalities and generate multimodal documents that can contain arbitrary sequences of images and text. In this paper, we present `Chameleon`, a family of mixed-modal foundation models capable of generating and reasoning with mixed sequences of arbitrarily interleaved textual and image content (Figures 2-9). This allows for full multimodal document modeling, which is a direct generalization of standard multimodal tasks such as image generation, understanding and reasoning over images, and text-only LLMs. `Chameleon` is instead designed to be mixed-modal from inception and uses a uniform architecture trained from scratch in an end-to-end fashion on an interleaved mixture of all modalities, i.e., images, text, and code.
 
-Our unified approach uses fully token-based representations for both image and textual modalities (Figure 1). By quantizing images into discrete tokens, analogous to words in text, we can apply the same transformer architecture to sequences of both image and text tokens, without the need for separate image/text encoders \[4, 35, 30\] or domain-specific decoders \[46, 26, 7\]. This early-fusion approach, where all modalities are projected into a shared representational space from the start, allows for seamless reasoning and generation across modalities. However, it also presents significant technical challenges, particularly in terms of optimization stability and scaling.
+Our unified approach uses fully token-based representations for both image and textual modalities (Figure 1). By quantizing images into discrete tokens, analogous to words in text, we can apply the same transformer architecture to sequences of both image and text tokens, without the need for separate image/text encoders [4, 35, 30] or domain-specific decoders [46, 26, 7]. This early-fusion approach, where all modalities are projected into a shared representational space from the start, allows for seamless reasoning and generation across modalities. However, it also presents significant technical challenges, particularly in terms of optimization stability and scaling.
 
 We address these challenges through a combination of architectural innovations and training techniques. We introduce novel modifications to the transformer architecture, such as query-key normalization and revised placement of layer norms, which we find to be crucial for stable training in the mixed-modal setting (Section 2.3). We further show how to adapt the supervised finetuning approaches used for text-only LLMs to the mixed-modal setting, enabling strong alignment at scale (Section 3). Using these techniques, we successfully train `Chameleon``-34B` on 5x the number of tokens as Llama-2 – enabling new mixed-modal applications while still matching or even outperforming existing LLMs on unimodal benchmarks.
 
@@ -28,7 +28,7 @@ Figure 1: `Chameleon` represents all modalities — images, text, and code, as d
 
 Extensive evaluations demonstrate that `Chameleon` is a broadly capable model on a diverse set of tasks. On visual question answering and image captioning benchmarks, `Chameleon``-34B` achieves state-of-the-art performance, outperforming models like Flamingo, IDEFICS and Llava-1.5 (Section 5.2). At the same time, it maintains competitive performance on text-only benchmarks, matching models like Mixtral 8x7B and Gemini-Pro on commonsense reasoning and reading comprehension tasks (Section 5.1). But perhaps most impressively, `Chameleon` unlocks entirely new capabilities in terms of mixed-modal reasoning and generation.
 
-As using only static, public benchmarks to evaluate model performance could be limited \[51\], we also conduct a carefully designed human evaluation experiment by measuring the quality of mixed-modal long form responses to open-ended prompts. `Chameleon``-34B` substantially outperforms strong baselines like Gemini-Pro and GPT-4V (Section 4), achieving a 60.4% preference rate against Gemini-Pro and a 51.6% preference rate against GPT-4V in pairwise comparisons.
+As using only static, public benchmarks to evaluate model performance could be limited [51], we also conduct a carefully designed human evaluation experiment by measuring the quality of mixed-modal long form responses to open-ended prompts. `Chameleon``-34B` substantially outperforms strong baselines like Gemini-Pro and GPT-4V (Section 4), achieving a 60.4% preference rate against Gemini-Pro and a 51.6% preference rate against GPT-4V in pairwise comparisons.
 
 In summary, we present the following contributions:
 
@@ -48,7 +48,7 @@ Figure 2: Sample interleaved image and text generation from Chameleon. The corre
 
 # 2 Pre-Training
 
-`Chameleon` represents images, in addition to text, as a series of discrete tokens and takes advantage of the scaling properties of auto-regressive Transformers \[45, 1, 2, 64\]. We present any ordering of images and text during training ranging from text-only, to single text/image pairs to full interleaved text-image documents.
+`Chameleon` represents images, in addition to text, as a series of discrete tokens and takes advantage of the scaling properties of auto-regressive Transformers [45, 1, 2, 64]. We present any ordering of images and text during training ranging from text-only, to single text/image pairs to full interleaved text-image documents.
 
 ![](images/fefa33af62fa05f1e2ac338d291e813032793f9e1267263e3e92f59d22f1f18d.webp)
 
@@ -58,11 +58,11 @@ Figure 4: Sample generation from Chameleon.
 
 #### **Image Tokenization**
 
-We train a new image tokenizer based on Gafni et al. \[16\], which encodes a $512\times512$ image into $1024$ discrete tokens from a codebook of size $8192$. For training this tokenizer, we use only licensed images. Given the importance of generating human faces, we up-sample the percentage of images with faces during pre-training by 2 times. A core weakness of our tokenizer is in reconstructing images with a large amount of text, therefore upper bounding the capability of our models, when it comes to heavy OCR-related tasks.
+We train a new image tokenizer based on Gafni et al. [16], which encodes a $512\times512$ image into $1024$ discrete tokens from a codebook of size $8192$. For training this tokenizer, we use only licensed images. Given the importance of generating human faces, we up-sample the percentage of images with faces during pre-training by 2 times. A core weakness of our tokenizer is in reconstructing images with a large amount of text, therefore upper bounding the capability of our models, when it comes to heavy OCR-related tasks.
 
 #### **Tokenizer**
 
-We train a new BPE tokenizer \[54\] over a subset of the training data outlined below with a vocabulary size of 65,536, which includes the 8192 image codebook tokens, using the `sentencepiece` library \[29\].
+We train a new BPE tokenizer [54] over a subset of the training data outlined below with a vocabulary size of 65,536, which includes the 8192 image codebook tokens, using the `sentencepiece` library [29].
 
 ## 2.2 Pre-Training Data
 
@@ -78,7 +78,7 @@ In the first stage we use a data mixture consisting of the following very large 
 
 #### **Text-Only:** 
 
-We use a variety of textual datasets, including a combination of the pre-training data used to train LLaMa-2 \[60\] and CodeLLaMa \[47\] for a total of **2.9 trillion** text-only tokens.
+We use a variety of textual datasets, including a combination of the pre-training data used to train LLaMa-2 [60] and CodeLLaMa [47] for a total of **2.9 trillion** text-only tokens.
 
 #### **Text-Image:** 
 
@@ -86,7 +86,7 @@ The text-image data for pre-training is a combination of publicly available data
 
 #### **Text/Image Interleaved:** 
 
-We procure data from publicly available web sources, not including data from Meta’s products or services, for a total of **400 billion** tokens of interleaved text and image data similar to Laurenet al. \[30\]. We apply the same filtering for images, as was applied in **Text-To-Image**.
+We procure data from publicly available web sources, not including data from Meta’s products or services, for a total of **400 billion** tokens of interleaved text and image data similar to Laurenet al. [30]. We apply the same filtering for images, as was applied in **Text-To-Image**.
 
 ### 2.2.2 Second Stage
 
@@ -100,9 +100,9 @@ It was challenging to maintain stable training when scaling the `Chameleon` mode
 
 #### **Architecture**
 
-Our architecture largely follows LLaMa-2 \[60\]. For normalization, we continue to use RMSNorm \[66\]; we use the SwiGLU \[56\] activation function and rotary positional embeddings (RoPE) \[59\].
+Our architecture largely follows LLaMa-2 [60]. For normalization, we continue to use RMSNorm [66]; we use the SwiGLU [56] activation function and rotary positional embeddings (RoPE) [59].
 
-We found that the standard LLaMa architecture showed complex divergences due to slow norm growth in the mid-to-late stages of training. We narrowed down the cause of the divergence to the softmax operation being problematic when training with multiple modalities of significantly varying entropy due to the translation invariant property of softmax (i.e., $softmax(z) = softmax(z + c)$). Because we share all weights of the model across modalities, each modality will try to “compete” with the other by increasing its norms slightly; while not problematic at the beginning of training, it manifests in divergences once we get outside the effective representation range of bf16 (In Figure 16, we show that ablations without image generation did not diverge). In a unimodal setting, this problem has also been named the logit drift problem \[63\]. In Figure 10, we plot the norms of the output of the last transformer layer as training progresses and we find that although training divergences can manifest after as much as even 20-30% of training progress, monitoring uncontrolled growth of output norms is strongly correlated with predicting future loss divergence.
+We found that the standard LLaMa architecture showed complex divergences due to slow norm growth in the mid-to-late stages of training. We narrowed down the cause of the divergence to the softmax operation being problematic when training with multiple modalities of significantly varying entropy due to the translation invariant property of softmax (i.e., $softmax(z) = softmax(z + c)$). Because we share all weights of the model across modalities, each modality will try to “compete” with the other by increasing its norms slightly; while not problematic at the beginning of training, it manifests in divergences once we get outside the effective representation range of bf16 (In Figure 16, we show that ablations without image generation did not diverge). In a unimodal setting, this problem has also been named the logit drift problem [63]. In Figure 10, we plot the norms of the output of the last transformer layer as training progresses and we find that although training divergences can manifest after as much as even 20-30% of training progress, monitoring uncontrolled growth of output norms is strongly correlated with predicting future loss divergence.
 
 ![](images/7c4217813801a41a10fc720aaa90fb0ae4ab5404d73d1badfce6b807c42ffe87.webp)
 
@@ -118,7 +118,7 @@ Figure 12c: An ablation with `Chameleon`-7B with and without `dropout`.
 
 Figure 13: Output norm and training loss curves for `Chameleon` models under various settings.
 
-The softmax operation appears in two places in transformers: the core attention mechanism and the softmax over the logits. As inspired by Dehghani et al. \[15\] and Wortsman et al. \[63\], we first deviate from the Llama architecture by using query-key normalization (QK-Norm). QK-Norm directly controls the norm growth of input to the softmax by applying layer norm to the query and key vectors within the attention. In Figure 11, we show training loss curves for `Chameleon``-7B` with and without QK-Norm, and the latter diverges after approximately 20% of a training epoch.
+The softmax operation appears in two places in transformers: the core attention mechanism and the softmax over the logits. As inspired by Dehghani et al. [15] and Wortsman et al. [63], we first deviate from the Llama architecture by using query-key normalization (QK-Norm). QK-Norm directly controls the norm growth of input to the softmax by applying layer norm to the query and key vectors within the attention. In Figure 11, we show training loss curves for `Chameleon``-7B` with and without QK-Norm, and the latter diverges after approximately 20% of a training epoch.
 
 ![](images/621a7168fe0c4e29eea36635945be673951f5144198330433cfa27e9ebd66f2e.webp)
 
@@ -134,18 +134,18 @@ Figure 17d: For `Chameleon``-34B`, using `dropout` does not fix divergences, bot
 
 Figure 18: Training loss curves for `Chameleon` models under various settings.
 
-We found that to stabilize `Chameleon``-7B` by controlling norm growth, it was necessary to introduce dropout after the attention and feed-forward layers, in addition to QK-norm (see Figure 12). However, this recipe was not enough to stabilitize, `Chameleon``-34B`, which required an additional re-ordering of the norms. Specifically, we use the strategy of normalization proposed in Liu et al. et al. \[36, 37\], within the transformer block. The benefit of the Swin transformer normalization strategy is that it bounds the norm growth of the feedforward block, which can become additionally problematic given the multiplicate nature of the SwiGLU activation function. If $h$ represents the hidden vector at time-step $t$ after self-attention is applied to input $x$, $$\begin{align*}
+We found that to stabilize `Chameleon``-7B` by controlling norm growth, it was necessary to introduce dropout after the attention and feed-forward layers, in addition to QK-norm (see Figure 12). However, this recipe was not enough to stabilitize, `Chameleon``-34B`, which required an additional re-ordering of the norms. Specifically, we use the strategy of normalization proposed in Liu et al. et al. [36, 37], within the transformer block. The benefit of the Swin transformer normalization strategy is that it bounds the norm growth of the feedforward block, which can become additionally problematic given the multiplicate nature of the SwiGLU activation function. If $h$ represents the hidden vector at time-step $t$ after self-attention is applied to input $x$, $$\begin{align*}
     \textbf{Chameleon-34B:} \quad & h = x + \text{attention\_norm}(\text{attention}(x)) \\
                          & \text{output} = h + \text{ffn\_norm}(\text{feed\_forward}(h)) \\
     \textbf{Llama2:} \quad & h = x + \text{attention}(\text{attention\_norm}(x)) \\
                            & \text{output} = h + \text{feed\_forward}(\text{ffn\_norm}(h))
-\end{align*}$$ There was no difference in perplexity when training a model from scratch with and without the normalization re-ordering until the divergence of the LLaMa-2 parameterization. Additionally, we found that this type of normalization did not work well in combination with dropout and therefore, we train `Chameleon``-34B` without dropout (Figure 17). Furthermore, we retroactively found that `Chameleon``-7B` can also be stably trained without dropout, when using norm-reordering, but QK-norm is essential in both cases. We plot training curves for the first 600k steps for both `Chameleon``-7B` and `Chameleon``-34B` in Figure 15. We note that similar attempts at stabilizing multi-modal trainings were concurrently discovered in \[39\].
+\end{align*}$$ There was no difference in perplexity when training a model from scratch with and without the normalization re-ordering until the divergence of the LLaMa-2 parameterization. Additionally, we found that this type of normalization did not work well in combination with dropout and therefore, we train `Chameleon``-34B` without dropout (Figure 17). Furthermore, we retroactively found that `Chameleon``-7B` can also be stably trained without dropout, when using norm-reordering, but QK-norm is essential in both cases. We plot training curves for the first 600k steps for both `Chameleon``-7B` and `Chameleon``-34B` in Figure 15. We note that similar attempts at stabilizing multi-modal trainings were concurrently discovered in [39].
 
 #### **Optimization**
 
-Our training process uses the AdamW optimizer \[38\], with $\beta_1$ set to 0.9 and $\beta_2$ to 0.95, with an $\epsilon=10^{-5}$. We use a linear warm-up of 4000 steps with an exponential decay schedule of the learning rate to 0. Additionally, we apply a weight decay of 0.1 and global gradient clipping at a threshold of 1.0. We use a dropout of 0.1 \[58\] for `Chameleon``-7B` for training stability, but not for `Chameleon``-34B` (see Figure 12 and 17).
+Our training process uses the AdamW optimizer [38], with $\beta_1$ set to 0.9 and $\beta_2$ to 0.95, with an $\epsilon=10^{-5}$. We use a linear warm-up of 4000 steps with an exponential decay schedule of the learning rate to 0. Additionally, we apply a weight decay of 0.1 and global gradient clipping at a threshold of 1.0. We use a dropout of 0.1 [58] for `Chameleon``-7B` for training stability, but not for `Chameleon``-34B` (see Figure 12 and 17).
 
-The application of QK-Norm while helping the inner softmaxes within the Transformer does not solve the problem of logit shift in the final softmax. Following Chowdhery et al. et al. \[11, 63\], we apply `z-loss` regularization. Specifically, we regularize the partition function $Z$ of the softmax function $\sigma(x)_i = \frac{e^{x_i}}{Z}$ where $Z = \sum_{i} e^{x_i}$ by adding $10^{-5} \log^2 Z$ to our loss function.
+The application of QK-Norm while helping the inner softmaxes within the Transformer does not solve the problem of logit shift in the final softmax. Following Chowdhery et al. et al. [11, 63], we apply `z-loss` regularization. Specifically, we regularize the partition function $Z$ of the softmax function $\sigma(x)_i = \frac{e^{x_i}}{Z}$ where $Z = \sum_{i} e^{x_i}$ by adding $10^{-5} \log^2 Z$ to our loss function.
 
 For `Chameleon`-7B it was important to use both dropout and `z-loss` to achieve stability, while `Chameleon`-34B only required `z-loss` (Figure 17).
 
@@ -164,7 +164,7 @@ Table 1: Summary of core architecture and optimization decisions made in `Chamel
 
 #### **Pre-Training Hardware**
 
-Our model pretraining was conducted on Meta’s Research Super Cluster (RSC) \[31\], and our alignment was done on other internal research clusters. NVIDIA A100 80 GB GPUs power both environments. The primary distinction is the interconnect technology: RSC employs NVIDIA Quantum InfiniBand, whereas our research cluster utilizes Elastic Fabric. We report our GPU usage for pre-training in Table 2.
+Our model pretraining was conducted on Meta’s Research Super Cluster (RSC) [31], and our alignment was done on other internal research clusters. NVIDIA A100 80 GB GPUs power both environments. The primary distinction is the interconnect technology: RSC employs NVIDIA Quantum InfiniBand, whereas our research cluster utilizes Elastic Fabric. We report our GPU usage for pre-training in Table 2.
 
 | `Chameleon` | Concurrent GPUs | GPU Hours |
 |:------------|----------------:|----------:|
@@ -185,11 +185,11 @@ Autoregressive, mixed-modal generation introduces unique performance-related cha
 
 - **Fixed-sized text units** — unlike text-only generation, which is inherently variable-length, token-based image generation produces fixed-size blocks of tokens corresponding to an image.
 
-Given these unique challenges, we built a standalone inference pipeline based on PyTorch \[43\] supported with GPU kernels from `xformers` \[32\]. Our inference implementation supports streaming for both text and images. When generating in a streaming fashion, token-dependent conditional logic is needed at each generation step. Without streaming, however, blocks of image tokens can be generated in a fused fashion without conditional computation. In all cases, token masking removes branching on the GPU. Even in the non-streaming setting, however, while generating text, each output token must be inspected for image-start tokens to condition image-specific decoding augmentations.
+Given these unique challenges, we built a standalone inference pipeline based on PyTorch [43] supported with GPU kernels from `xformers` [32]. Our inference implementation supports streaming for both text and images. When generating in a streaming fashion, token-dependent conditional logic is needed at each generation step. Without streaming, however, blocks of image tokens can be generated in a fused fashion without conditional computation. In all cases, token masking removes branching on the GPU. Even in the non-streaming setting, however, while generating text, each output token must be inspected for image-start tokens to condition image-specific decoding augmentations.
 
 # 3 Alignment
 
-We follow recent work in using a light weight alignment stage based on supervised fine tuning on carefully curated high quality datasets \[67\]. We include a range of different types of data, targeting both exposing model capabilities and improving safety.
+We follow recent work in using a light weight alignment stage based on supervised fine tuning on carefully curated high quality datasets [67]. We include a range of different types of data, targeting both exposing model capabilities and improving safety.
 
 ## 3.1 Data
 
@@ -207,13 +207,13 @@ Figure 23e: Interleaved Text/Image Generation
 
 Figure 24: Example alignment data for different categories.
 
-We inherit the `Text` SFT dataset from LLaMa-2 \[60\] and the `Code` SFT from CodeLLaMa \[47\]. For the `Image Generation` SFT dataset, we curate highly aesthetic images by applying and filtering each image in our licensed data, with an aesthetic classifier from Schuhmann et al. \[52\]. We first select images rated as at least six from the aesthetic classifier and then select the top 64K images closest in size and aspect ratio to $512\times512$ (the native resolution of our image tokenizer).
+We inherit the `Text` SFT dataset from LLaMa-2 [60] and the `Code` SFT from CodeLLaMa [47]. For the `Image Generation` SFT dataset, we curate highly aesthetic images by applying and filtering each image in our licensed data, with an aesthetic classifier from Schuhmann et al. [52]. We first select images rated as at least six from the aesthetic classifier and then select the top 64K images closest in size and aspect ratio to $512\times512$ (the native resolution of our image tokenizer).
 
-For both `Visual Chat` and `Interleaved Text/Image Generation` SFT data, we focused on very high-quality data collection using third-party vendors following a similar strategy recommended by Touvron et al. et al. \[60, 67\]. We do not include any Meta user data. We present our dataset’s statistics in Table 3.
+For both `Visual Chat` and `Interleaved Text/Image Generation` SFT data, we focused on very high-quality data collection using third-party vendors following a similar strategy recommended by Touvron et al. et al. [60, 67]. We do not include any Meta user data. We present our dataset’s statistics in Table 3.
 
 #### **Safety Data**
 
-We include a collection of prompts that can potentially provoke the model to produce unsafe content, and match them with a refusal response (e.g. “I can’t help with that.”). These prompts cover a wide variety of sensitive topics, such as violence, controlled substances, privacy, and sexual content. Our collection of safety tuning data includes examples from LLaMa-2-Chat \[60\], synthetic text-based examples generated with Rainbow Teaming \[49\], image generation prompts manually selected from Pick-A-Pic \[27\] for safety testing, examples for cyber security safety \[47\], as well as mixed-modal prompts collected internally through manual annotation and automatic expansion \[21\]. Collecting mixed-modal prompts is of particular importance, since it addresses potential multi-modal attack vectors, which are outside the distribution of text-only and text-to-image safety tuning datasets.
+We include a collection of prompts that can potentially provoke the model to produce unsafe content, and match them with a refusal response (e.g. “I can’t help with that.”). These prompts cover a wide variety of sensitive topics, such as violence, controlled substances, privacy, and sexual content. Our collection of safety tuning data includes examples from LLaMa-2-Chat [60], synthetic text-based examples generated with Rainbow Teaming [49], image generation prompts manually selected from Pick-A-Pic [27] for safety testing, examples for cyber security safety [47], as well as mixed-modal prompts collected internally through manual annotation and automatic expansion [21]. Collecting mixed-modal prompts is of particular importance, since it addresses potential multi-modal attack vectors, which are outside the distribution of text-only and text-to-image safety tuning datasets.
 
 |  | **Category** | **\# of Samples** | **\# of Tokens** | **\# of Images** |
 |:---|:---|---:|---:|---:|
@@ -325,7 +325,7 @@ Given the general capabilities of `Chameleon`, there is not a single model that 
 
 ## 5.1 Text
 
-We evaluate the general text-only capabilities of our pre-trained (not SFT’d) model against other state-of-the-art text-only large language models. We follow the evaluation protocol outlined by Touvron et al. \[60\]. Specifically we evaluate all models, using an in-house evaluation platform on the areas of commonsense reasoning, reading comprehension, math problems, and world knowledge. We report our results in Table 6.
+We evaluate the general text-only capabilities of our pre-trained (not SFT’d) model against other state-of-the-art text-only large language models. We follow the evaluation protocol outlined by Touvron et al. [60]. Specifically we evaluate all models, using an in-house evaluation platform on the areas of commonsense reasoning, reading comprehension, math problems, and world knowledge. We report our results in Table 6.
 
 |  | ****Chameleon**** | **Llama-2** | **Mistral** | **Gemini Pro** | **GPT-4** |  |  |  |  |
 |:--:|:---|:---|:--:|:--:|:---|:---|:---|:---|:---|
@@ -348,21 +348,21 @@ We evaluate the general text-only capabilities of our pre-trained (not SFT’d) 
 | **MMLU** | 52.1 | 65.8 | 45.3 | 62.6 | 68.9 | 60.1 | 70.6 | 71.8 | 86.4 |
 
 Table 6: Comparison of overall performance on collective academic benchmarks against open-source foundational models. $^*$ Evaluated using our framework/using API. For GSM8k/MATH, we report maj@1 unless mentioned otherwise.\
-$^{**}$ From Gemini et al. \[17\].
+$^{**}$ From Gemini et al. [17].
 
-- **Commonsense Reasoning and Reading Comprehension:** We report 0-shot performance on the following benchmarks that measure commonsense reasoning and reading comprehension capabilities: `PIQA` \[8\], `SIQA` \[50\], `HellaSwag` \[65\], `WinoGrande` \[48\], `ARC-Easy` \[13\], `ARC-Challenge` \[13\], `OpenBookQA` \[41\], and `BoolQ` \[12\]. We score the prompt with each candidate answer and compute accuracy using the candidate with the highest score. All baseline model performances except a few are taken directly from the reported sources. We observe that `Chameleon``-7B` and `Chameleon``-34B` are competitive with the corresponding Llama-2 models, with `Chameleon``-34B` even outperforming Llama-2 70B on $5/8$ tasks and performing on par with Mixtral 8x7B.
+- **Commonsense Reasoning and Reading Comprehension:** We report 0-shot performance on the following benchmarks that measure commonsense reasoning and reading comprehension capabilities: `PIQA` [8], `SIQA` [50], `HellaSwag` [65], `WinoGrande` [48], `ARC-Easy` [13], `ARC-Challenge` [13], `OpenBookQA` [41], and `BoolQ` [12]. We score the prompt with each candidate answer and compute accuracy using the candidate with the highest score. All baseline model performances except a few are taken directly from the reported sources. We observe that `Chameleon``-7B` and `Chameleon``-34B` are competitive with the corresponding Llama-2 models, with `Chameleon``-34B` even outperforming Llama-2 70B on $5/8$ tasks and performing on par with Mixtral 8x7B.
 
-- **MATH and World Knowledge** We report 8-shot performance on `GSM8K` \[14\] i.e., grade school math word problems and 4-shot performance on the `MATH` \[20\] benchmark. We report maj@N exact match accuracy for both benchmarks by sampling N generations from the model (greedy sampling for N=1) and choosing the answer via majority voting. Despite training for additional modalities, both `Chameleon` models demonstrate strong math capabilities. On `GSM8k`, `Chameleon``-7B` outperforms the corresponding Llama-2 models, with performance comparable to Mistral 7B (50.9 vs 52.1 maj@8). Furthermore, `Chameleon``-34B` can outperform Llama2-70B on maj@1 (61.4 vs 56.8) and Mixtral 8x7B on maj@32 (77.0 vs 75.1). Similarly, on MATH, `Chameleon``-7B` outperforms Llama-2 and matches Mistral 7B on maj@4, while `Chameleon``-34B` outperforms Llama2-70B, approaching the performance of Mixtral 8x7B on maj@4 (24.7 vs 28.4).
+- **MATH and World Knowledge** We report 8-shot performance on `GSM8K` [14] i.e., grade school math word problems and 4-shot performance on the `MATH` [20] benchmark. We report maj@N exact match accuracy for both benchmarks by sampling N generations from the model (greedy sampling for N=1) and choosing the answer via majority voting. Despite training for additional modalities, both `Chameleon` models demonstrate strong math capabilities. On `GSM8k`, `Chameleon``-7B` outperforms the corresponding Llama-2 models, with performance comparable to Mistral 7B (50.9 vs 52.1 maj@8). Furthermore, `Chameleon``-34B` can outperform Llama2-70B on maj@1 (61.4 vs 56.8) and Mixtral 8x7B on maj@32 (77.0 vs 75.1). Similarly, on MATH, `Chameleon``-7B` outperforms Llama-2 and matches Mistral 7B on maj@4, while `Chameleon``-34B` outperforms Llama2-70B, approaching the performance of Mixtral 8x7B on maj@4 (24.7 vs 28.4).
 
-  We also report performance on MMLU \[19\], which measures world/in-domain knowledge and problem-solving abilities using 57 subjects, including elementary mathematics, US history, computer science, and law. Both `Chameleon` models outperform their Llama-2 counterparts with `Chameleon``-34B` approaching the performance of Mixtral 8x7B/Gemini-Pro (65.8 vs 70.6/71.8).
+  We also report performance on MMLU [19], which measures world/in-domain knowledge and problem-solving abilities using 57 subjects, including elementary mathematics, US history, computer science, and law. Both `Chameleon` models outperform their Llama-2 counterparts with `Chameleon``-34B` approaching the performance of Mixtral 8x7B/Gemini-Pro (65.8 vs 70.6/71.8).
 
-Overall, `Chameleon` outperforms LLaMa-2 across the board, with performance approaching Mistral 7B/Mixtral 8x7B \[24, 25\] on some tasks. These gains are likely due to multiple factors. First, we do two epochs over the LLaMa-2 pre-training data, and in general use more compute for pretraining. Second, including code data significantly improves performance on text-only reasoning tasks. Lastly, having higher quality data in the last 20% of pre-training significantly improves performance.
+Overall, `Chameleon` outperforms LLaMa-2 across the board, with performance approaching Mistral 7B/Mixtral 8x7B [24, 25] on some tasks. These gains are likely due to multiple factors. First, we do two epochs over the LLaMa-2 pre-training data, and in general use more compute for pretraining. Second, including code data significantly improves performance on text-only reasoning tasks. Lastly, having higher quality data in the last 20% of pre-training significantly improves performance.
 
 ## 5.2 Image-To-Text
 
 We next evaluate `Chameleon` on the segment of tasks that requires text generation conditioned on an image, specifically on image captioning and visual question-answering tasks, and present results of `Chameleon``-34B` in Table 9. Together with our pre-trained model, we also present results with a model fine-tuned on all tasks together (`Chameleon``-34B`-MultiTask), as well as models exclusively fine-tuned for the specific evaluation tasks (`Chameleon``-34B`-SFT).
 
-We evaluate against available open-source late-fusion models: specifically Flamingo 80B \[4\], IDEFICS 80B \[30\], and Llava-1.5 \[34\], as well as recent closed-source models, such as Gemini \[17\] and GPT4-V \[42\]. We note that we did not take any special care when formatting the pre-training data to ensure that 0-shot inference can be effectively done. Therefore, we augment the input images or questions with the published prompts used by other models. This was purposefully done to maintain the fidelity of the pre-training data.
+We evaluate against available open-source late-fusion models: specifically Flamingo 80B [4], IDEFICS 80B [30], and Llava-1.5 [34], as well as recent closed-source models, such as Gemini [17] and GPT4-V [42]. We note that we did not take any special care when formatting the pre-training data to ensure that 0-shot inference can be effectively done. Therefore, we augment the input images or questions with the published prompts used by other models. This was purposefully done to maintain the fidelity of the pre-training data.
 
 <table>
 <caption>Table 9: Model Performances on Image-to-Text Capabilities. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> Evaluated using API.</caption>
@@ -469,21 +469,21 @@ We evaluate against available open-source late-fusion models: specifically Flami
 </tbody>
 </table>
 
-- **Image Captioning:** For image captioning evaluations we report CiDER \[62\] scores on the Karpathy test split of MS-COCO \[33\], and the Karpathy test split of Flickr30k \[44\] using the `pycocoevalcap` \[10\] package. For `Chameleon` models, we restrict captions to $30$ tokens. We evaluated GPT-4V and Gemini models using several prompts and generation lengths via their APIs and report the best performance that we were able to achieve.
+- **Image Captioning:** For image captioning evaluations we report CiDER [62] scores on the Karpathy test split of MS-COCO [33], and the Karpathy test split of Flickr30k [44] using the `pycocoevalcap` [10] package. For `Chameleon` models, we restrict captions to $30$ tokens. We evaluated GPT-4V and Gemini models using several prompts and generation lengths via their APIs and report the best performance that we were able to achieve.
 
   In the open-source pre-trained category, `Chameleon``-34B` (2-shot) outperforms the larger 80B models of both Flamingo and IDEFICS on COCO with 32-shots, while matching their performance on Flickr30k. With respect to fine-tuned/closed-source models, both multi-task and SFT variants of `Chameleon``-34B` outperform all other models on COCO, while for Flickr30k, the SFT model outperforms other models with the multitask model being a close competitor.
 
-- **Visual Question Answering:** For visual question answering (VQA) we report performance on the test-dev split of VQA-v2 \[18\]. For VQA-v2, the pre-trained `Chameleon``-34B` model with 2-shots matches the 32-shot performance of the larger Flamingo and IDEFICS models, while for fine-tuned/closed models, `Chameleon``-34B`-Multitask approaches the performance of IDEFICS-80B-Instruct and Gemini Pro, but trails larger models such as Flamingo-80B-FT, GPT-4V, and Gemini Ultra. Llava-1.5 outperforms `Chameleon``-34B` on VQAv2 potentially owing to its additional fine-tuning on conversations from GPT-4, ShareGPT \[55\], GQA \[22\], and region-level VQA datasets, but significantly trails behind on the other tasks.
+- **Visual Question Answering:** For visual question answering (VQA) we report performance on the test-dev split of VQA-v2 [18]. For VQA-v2, the pre-trained `Chameleon``-34B` model with 2-shots matches the 32-shot performance of the larger Flamingo and IDEFICS models, while for fine-tuned/closed models, `Chameleon``-34B`-Multitask approaches the performance of IDEFICS-80B-Instruct and Gemini Pro, but trails larger models such as Flamingo-80B-FT, GPT-4V, and Gemini Ultra. Llava-1.5 outperforms `Chameleon``-34B` on VQAv2 potentially owing to its additional fine-tuning on conversations from GPT-4, ShareGPT [55], GQA [22], and region-level VQA datasets, but significantly trails behind on the other tasks.
 
 In general, we find `Chameleon` is fairly competitive on both image captioning and VQA tasks. It rivals other models by using much fewer in-context training examples and with smaller model sizes, in both pre-trained and fine-tuned model evaluations.
 
 # 6 Related Work
 
-Chameleon builds upon the lineage of works exploring token-based approaches for multimodal learning. The idea of using discrete tokens to represent continuous modalities like images was first explored in works like BEiT \[6\], which proposed a self-supervised vision representation learning method based on tokenized image patches. Aghajanyan et al. \[1\] extended this idea to learning from mixed-modal documents through interleaved image and text tokens, allowing for joint reasoning over both modalities within a unified architecture. CM3Leon \[64\] further scaled up this approach to autoregressive text-to-image generation, building on the initial proposal of token-based image generation in DALL-E \[45\].
+Chameleon builds upon the lineage of works exploring token-based approaches for multimodal learning. The idea of using discrete tokens to represent continuous modalities like images was first explored in works like BEiT [6], which proposed a self-supervised vision representation learning method based on tokenized image patches. Aghajanyan et al. [1] extended this idea to learning from mixed-modal documents through interleaved image and text tokens, allowing for joint reasoning over both modalities within a unified architecture. CM3Leon [64] further scaled up this approach to autoregressive text-to-image generation, building on the initial proposal of token-based image generation in DALL-E [45].
 
-As a fully token-based early-fusion model, Chameleon differs from late-fusion approaches like Flamingo \[4\] which encode images and text separately before combining them at a later stage. Other models like LLaVA \[34\], IDEFICS \[30\], and VisualGPT \[9\] also maintain separate image and text encoders. In contrast, Chameleon’s unified token space allows it to seamlessly reason over and generate interleaved image and text sequences, without the need for modality-specific components. This early-fusion approach, however, comes with significant challenges in terms of representation learning and alignment, as discussed in Baltruet al. \[5\].
+As a fully token-based early-fusion model, Chameleon differs from late-fusion approaches like Flamingo [4] which encode images and text separately before combining them at a later stage. Other models like LLaVA [34], IDEFICS [30], and VisualGPT [9] also maintain separate image and text encoders. In contrast, Chameleon’s unified token space allows it to seamlessly reason over and generate interleaved image and text sequences, without the need for modality-specific components. This early-fusion approach, however, comes with significant challenges in terms of representation learning and alignment, as discussed in Baltruet al. [5].
 
-The most similar model to Chameleon is Gemini \[17\], which also uses an early-fusion token-based approach. However, a key difference is that Gemini uses separate image decoders, whereas Chameleon is an end-to-end dense model without any routing components. This makes Chameleon a more general-purpose model for both multimodal understanding and generation tasks, similar in spirit to the Perceiver \[23\] architecture which also aims for a unified model across modalities and tasks.
+The most similar model to Chameleon is Gemini [17], which also uses an early-fusion token-based approach. However, a key difference is that Gemini uses separate image decoders, whereas Chameleon is an end-to-end dense model without any routing components. This makes Chameleon a more general-purpose model for both multimodal understanding and generation tasks, similar in spirit to the Perceiver [23] architecture which also aims for a unified model across modalities and tasks.
 
 In summary, Chameleon builds on a rich history of work in multimodal learning and token-based architectures, while pushing the boundaries in terms of model scale and architecture design. By demonstrating strong performance across a wide range of vision-language tasks and enabling new capabilities in mixed-modal reasoning and generation, Chameleon represents a significant step towards realizing the vision of general-purpose multimodal foundation models.
 
@@ -854,6 +854,6 @@ Table 16: Complete Win Rates: `Chameleon` vs. GPT-4V.
 
 [^2]: The win rate is calculated by adding 1 point for a win and 0.5 points for a tie.
 
-[^3]: For the question of task fulfillment, the inter-rater reliability derived by Krippendorff’s Alpha \[28, 40\] is $0.338$; the 95% confidence interval is $[0.319, 0.356]$, based on bootstrap sampling of 1,000 iterations.
+[^3]: For the question of task fulfillment, the inter-rater reliability derived by Krippendorff’s Alpha [28, 40] is $0.338$; the 95% confidence interval is $[0.319, 0.356]$, based on bootstrap sampling of 1,000 iterations.
 
 [^4]: When comparing `Chameleon` with Gemini+ and GPT-4V+, the Krippendorff’s Alpha values are $0.337$ $[0.293, 0.378]$ and $0.396$ $[0.353, 0.435]$, respectively.

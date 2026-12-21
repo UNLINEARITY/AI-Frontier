@@ -27,9 +27,9 @@ Expanding the language coverage of speech technology has the potential to improv
 
 # 1 Introduction
 
-Speech technology has made much progress over the past decade \[16, 35, 5, 82\] and has been integrated into many consumer products, such as home assistants and smartphones. Despite this progress, speech technology is still absent for the vast majority of the over 7,000 languages spoken around the world \[57\]. Moreover, many of these languages are at risk of disappearing by the end of this century and the narrow language coverage of current technology may contribute to this trend \[12\].
+Speech technology has made much progress over the past decade [16, 35, 5, 82] and has been integrated into many consumer products, such as home assistants and smartphones. Despite this progress, speech technology is still absent for the vast majority of the over 7,000 languages spoken around the world [57]. Moreover, many of these languages are at risk of disappearing by the end of this century and the narrow language coverage of current technology may contribute to this trend [12].
 
-Speech models have traditionally been built by training models on large amounts of labeled training data which is only available for a small number of languages. More recently, self-supervised speech representations have dramatically lowered the amount of labeled data required to build speech systems \[96, 88, 5\]. But despite this progress, prominent recent work still only supports about 100 languages \[82, 104\].
+Speech models have traditionally been built by training models on large amounts of labeled training data which is only available for a small number of languages. More recently, self-supervised speech representations have dramatically lowered the amount of labeled data required to build speech systems [96, 88, 5]. But despite this progress, prominent recent work still only supports about 100 languages [82, 104].
 
 To address this, we build a new dataset comprising a moderate amount of labeled data for 1,107 languages and another dataset of unlabeled speech in 3,809 languages (§3). We leverage this data to pre-train wav2vec 2.0 models supporting several times more languages than any known prior work (§4) and then fine-tune these models to build a multilingual speech recognition model supporting 1,107 languages (§5), language identification models for 4,017 languages (§6) and text-to-speech models for 1,107 languages (§7).
 
@@ -43,29 +43,29 @@ Figure 14: Illustration of where the languages supported by MMS are spoken aroun
 
 #### Multilingual Speech Datasets.
 
-Current multilingual speech datasets with transcriptions are drawn from a variety of domains, including Wikipedia \[1, 27\], political speech \[98\], audiobooks \[79\] to name a few. They are limited to about 100 languages with some datasets only containing data for European languages \[98, 79\]. Multilingual datasets without transcriptions include VoxLingua107 \[95\] spanning data in 107 languages, or VoxPopuli \[98\] which contains large amounts of unlabeled data for European languages. Leong et al. \[56\] covers 56 low-resource languages and 428 hours of data.
+Current multilingual speech datasets with transcriptions are drawn from a variety of domains, including Wikipedia [1, 27], political speech [98], audiobooks [79] to name a few. They are limited to about 100 languages with some datasets only containing data for European languages [98, 79]. Multilingual datasets without transcriptions include VoxLingua107 [95] spanning data in 107 languages, or VoxPopuli [98] which contains large amounts of unlabeled data for European languages. Leong et al. [56] covers 56 low-resource languages and 428 hours of data.
 
-Compared to prior work utilizing read versions of the New Testament \[10\], MMS covers many more languages (58% more for MMS-lab and over five times more for MMS-unlab) and our alignments are of much higher quality which leads to better models as we show in §3.3.1. We also use the resulting data to train self-supervised models, build speech recognition systems as well as language identification models while as Black \[10\] focused on speech synthesis.
+Compared to prior work utilizing read versions of the New Testament [10], MMS covers many more languages (58% more for MMS-lab and over five times more for MMS-unlab) and our alignments are of much higher quality which leads to better models as we show in §3.3.1. We also use the resulting data to train self-supervised models, build speech recognition systems as well as language identification models while as Black [10] focused on speech synthesis.
 
 #### Multilingual Automatic Speech Recognition (ASR).
 
-Prior work on multilingual speech recognition includes both non-neural methods \[13, 63\], hybrid neural and HMM models \[38\] and more recently neural systems \[21, 94, 49, 58\]. Li et al. \[59\] built multilingual ASR for up to 15 languages, Pratap et al. et al. \[77, 66, 93\] trained and explored several strategies for 50`+` languages.
+Prior work on multilingual speech recognition includes both non-neural methods [13, 63], hybrid neural and HMM models [38] and more recently neural systems [21, 94, 49, 58]. Li et al. [59] built multilingual ASR for up to 15 languages, Pratap et al. et al. [77, 66, 93] trained and explored several strategies for 50`+` languages.
 
-Whisper \[82\] mines 680K hours of data from the web and their model supports the transcription of 99 different languages. \[104\] trained a multilingual ASR model based on YouTube audio data and successfully scaled to 100 languages. A notable exception is Li et al. \[60\] who created ASR for 1,909 languages by mapping the phoneme-like output of an eight language multilingual model to appropriate phonemes for the language of interest. In contrast, MMS uses actual paired speech and text for over 1,100 languages and present a comparison to their approach below (§3.3.2).
+Whisper [82] mines 680K hours of data from the web and their model supports the transcription of 99 different languages. [104] trained a multilingual ASR model based on YouTube audio data and successfully scaled to 100 languages. A notable exception is Li et al. [60] who created ASR for 1,909 languages by mapping the phoneme-like output of an eight language multilingual model to appropriate phonemes for the language of interest. In contrast, MMS uses actual paired speech and text for over 1,100 languages and present a comparison to their approach below (§3.3.2).
 
 #### Spoken Language Identification (LID).
 
-Whisper \[82\] also supports language identification and can distinguish between 99 different languages. Fan et al. \[33\] utilizes wav2vec 2.0 for language identification using the API17-OLR dataset that consists of ten Asian languages. Later, Tjandra et al. \[92\] demonstrated that a cross-lingual self-supervised model can improve language identification performance by training a language identification model for 26 languages using a proprietary dataset. Babu et al. \[3\] fine-tunes a pre-trained model to perform LID for 107 languages using the VoxLingua-107 dataset \[95\]. In this work, we scale the number of languages to over 4,000 which to our knowledge is the broadest coverage spoken language identification model so far.
+Whisper [82] also supports language identification and can distinguish between 99 different languages. Fan et al. [33] utilizes wav2vec 2.0 for language identification using the API17-OLR dataset that consists of ten Asian languages. Later, Tjandra et al. [92] demonstrated that a cross-lingual self-supervised model can improve language identification performance by training a language identification model for 26 languages using a proprietary dataset. Babu et al. [3] fine-tunes a pre-trained model to perform LID for 107 languages using the VoxLingua-107 dataset [95]. In this work, we scale the number of languages to over 4,000 which to our knowledge is the broadest coverage spoken language identification model so far.
 
 #### Multilingual Text-To-Speech (TTS).
 
-Speech synthesis has been undergoing a transition from controlled settings to the generation of more diverse speech, with multilinguality being a crucial aspect \[15, 105\]. However, the lack of multilingual training data, particularly for low-resource languages, presents a common obstacle in scaling TTS to more languages. To address data scarcity, prior work explored various approaches including byte encoding to unify text representations which was evaluated on English, Spanish, and Chinese \[58\] Further studies explored other input representations, including phonemes \[103\] and phonological features \[89\].
+Speech synthesis has been undergoing a transition from controlled settings to the generation of more diverse speech, with multilinguality being a crucial aspect [15, 105]. However, the lack of multilingual training data, particularly for low-resource languages, presents a common obstacle in scaling TTS to more languages. To address data scarcity, prior work explored various approaches including byte encoding to unify text representations which was evaluated on English, Spanish, and Chinese [58] Further studies explored other input representations, including phonemes [103] and phonological features [89].
 
-Additionally, various modeling schemes have been developed to encourage knowledge sharing between languages, such as parameter generation networks \[71\] and leveraging unpaired speech or text data for pre-training \[87, 86\]. Despite these efforts, most prior work still covers a small number of languages but there are a few efforts which scaled to 46 languages \[36\] or use unsupervised techniques to scale to 101 languages \[87\]. Meyer et al. \[70\] also builds VITS models based on readings of the Bible but their work is limited to ten African languages.
+Additionally, various modeling schemes have been developed to encourage knowledge sharing between languages, such as parameter generation networks [71] and leveraging unpaired speech or text data for pre-training [87, 86]. Despite these efforts, most prior work still covers a small number of languages but there are a few efforts which scaled to 46 languages [36] or use unsupervised techniques to scale to 101 languages [87]. Meyer et al. [70] also builds VITS models based on readings of the Bible but their work is limited to ten African languages.
 
 #### Multilingual NLP.
 
-Multilinguality has been a very active research area in NLP where researchers introduced cross-lingually pre-trained sentence encoders \[24\] spanning 100 languages, or pre-trained multilingual sequence to sequence models \[65\] applied to machine translation. Multilingual machine translation models have also been scaled to 200 languages \[72\] and even 1,000 languages \[8\].
+Multilinguality has been a very active research area in NLP where researchers introduced cross-lingually pre-trained sentence encoders [24] spanning 100 languages, or pre-trained multilingual sequence to sequence models [65] applied to machine translation. Multilingual machine translation models have also been scaled to 200 languages [72] and even 1,000 languages [8].
 
 # 3 Dataset Creation
 
@@ -77,7 +77,7 @@ Figure 1a: Labeled Datasets.
 
 Figure 1b: Unlabeled Datasets.
 
-Figure 1: **Dataset Overview.** MMS-lab, MMS-lab-U and MMS-unlab compared to existing multilingual speech corpora in terms of the supported languages and dataset size. We compare to BABEL \[34\], CMU Wilderness \[10\], CommonVoice \[1\], Dhwani \[45\], FLEURS \[27\], M-AILABS \[67\], MLS \[79\], VoxLingua107 \[95\], and VoxPopuli \[98\] .
+Figure 1: **Dataset Overview.** MMS-lab, MMS-lab-U and MMS-unlab compared to existing multilingual speech corpora in terms of the supported languages and dataset size. We compare to BABEL [34], CMU Wilderness [10], CommonVoice [1], Dhwani [45], FLEURS [27], M-AILABS [67], MLS [79], VoxLingua107 [95], and VoxPopuli [98] .
 
 ## 3.1 Paired Data for 1,107 Languages (MMS-lab)
 
@@ -111,7 +111,7 @@ Depending on the downstream task, we handle these cases differently: for languag
 
 #### Micro and Macro Language Distinction.
 
-When there is a micro and macro language distinction, then we generally keep micro languages as distinct languages. However, for languages which are part of benchmarks we use for evaluation, e.g., FLEURS \[27\], we deviate from this policy if the respective benchmark only contains the macro language, by merging the micro languages. For example, Azerbaijani is a macro language and MMS-lab provides data for two associated micro languages, North Azerbaijani and South Azerbaijani. For ASR, our evaluation benchmarks also keep the same distinction and so we model both micro languages separately, however, for LID, one of our benchmarks, VoxLingua-107 \[95\], only contains the macro language, and therefore, for LID only, we merge both micro languages into a single macro language.
+When there is a micro and macro language distinction, then we generally keep micro languages as distinct languages. However, for languages which are part of benchmarks we use for evaluation, e.g., FLEURS [27], we deviate from this policy if the respective benchmark only contains the macro language, by merging the micro languages. For example, Azerbaijani is a macro language and MMS-lab provides data for two associated micro languages, North Azerbaijani and South Azerbaijani. For ASR, our evaluation benchmarks also keep the same distinction and so we model both micro languages separately, however, for LID, one of our benchmarks, VoxLingua-107 [95], only contains the macro language, and therefore, for LID only, we merge both micro languages into a single macro language.
 
 #### Recordings with Background Music.
 
@@ -143,17 +143,17 @@ Figure 15: **Illustration of Data Alignment.** Forced alignment enables segmenti
 
 #### Generating Posterior Probabilities.
 
-Forced alignment requires posterior probabilities from an acoustic model which we use for alignment (§3.1.4). This acoustic model is a Transformer which requires substantial amounts of memory to store activations which makes it infeasible to use for long audio files. As a workaround, we chunk the audio files into 15 second segments, generate posterior probabilities for each audio frame using the alignment model, and then concatenate these posterior probabilities into a single matrix again. The acoustic model is trained with Connectionist Temporal Classification (CTC; \[35\]).
+Forced alignment requires posterior probabilities from an acoustic model which we use for alignment (§3.1.4). This acoustic model is a Transformer which requires substantial amounts of memory to store activations which makes it infeasible to use for long audio files. As a workaround, we chunk the audio files into 15 second segments, generate posterior probabilities for each audio frame using the alignment model, and then concatenate these posterior probabilities into a single matrix again. The acoustic model is trained with Connectionist Temporal Classification (CTC; [35]).
 
 #### Forced Alignment using CTC.
 
-Next, we perform forced alignment which finds the most likely path in the posterior probabilities for a given input audio sequence of length $T$ and a text transcription of length $L$. These posterior probabilities require $\mathcal{O}(T \times L)$ memory and a path will be of length $T$. This path is computed using the Viterbi algorithm. There are open source libraries implementing the algorithm on CPU \[55, 48\], however, the CPU versions are slow to run, particularly on long recordings, as we will show below.
+Next, we perform forced alignment which finds the most likely path in the posterior probabilities for a given input audio sequence of length $T$ and a text transcription of length $L$. These posterior probabilities require $\mathcal{O}(T \times L)$ memory and a path will be of length $T$. This path is computed using the Viterbi algorithm. There are open source libraries implementing the algorithm on CPU [55, 48], however, the CPU versions are slow to run, particularly on long recordings, as we will show below.
 
 #### Efficient Forced Alignment on GPUs.
 
-In order to make force alignment efficient for our purpose, we implemented a GPU version that computes the Viterbi path memory in a memory efficient way. Storing all $\mathcal{O}(T \times L)$ forward values for the Viterbi algorithm is infeasible on GPUs due to memory constraints. We therefore only store forward values for the current and the previous time-step and regularly transfer the computed backtracking matrices to CPU memory. This reduces the required GPU memory to $\mathcal{O}(L)$ compared to $\mathcal{O}(T \times L)$ and enables forced alignment for very long audio sequences at high speed. Appendix A illustrates the algorithm and an implementation is available as part of TorchAudio \[101\].[^6]
+In order to make force alignment efficient for our purpose, we implemented a GPU version that computes the Viterbi path memory in a memory efficient way. Storing all $\mathcal{O}(T \times L)$ forward values for the Viterbi algorithm is infeasible on GPUs due to memory constraints. We therefore only store forward values for the current and the previous time-step and regularly transfer the computed backtracking matrices to CPU memory. This reduces the required GPU memory to $\mathcal{O}(L)$ compared to $\mathcal{O}(T \times L)$ and enables forced alignment for very long audio sequences at high speed. Appendix A illustrates the algorithm and an implementation is available as part of TorchAudio [101].[^6]
 
-Figure 11 shows that the forced alignment implementation scales much better to longer sequences than CPU alternatives such as ctc-segmentation \[55\], a popular segmentation library used in ESPNet \[99\], SpeechBrain \[84\] and Flashlight \[48\].
+Figure 11 shows that the forced alignment implementation scales much better to longer sequences than CPU alternatives such as ctc-segmentation [55], a popular segmentation library used in ESPNet [99], SpeechBrain [84] and Flashlight [48].
 
 #### Robust Alignment for Noisy Transcripts.
 
@@ -165,21 +165,21 @@ For many recordings, speakers introduce the chapter name and the version of the 
 
 Figure 12: **Illustration of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>*</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle \ast \rangle</annotation></semantics></math> Token in Forced Alignment.** We show the text to which we would like to align the audio at the top and what is actually spoken at the bottom in italics. Left: erroneous alignment when the provided text is incomplete. The word *some* is aligned incorrectly. Right: using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>*</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle \ast \rangle</annotation></semantics></math> token at the beginning enables correct alignment of the provided text.
 
-To enable robust alignment in both cases, we introduce a star token ($\langle \ast \rangle$; \[80, 14\]) to which audio segments can be mapped if there is no good alternative in the text.[^7] We insert $\langle \ast \rangle$ at the beginning of the text data of each chapter and replace numerical digits with $\langle \ast \rangle$ throughout. The posterior probability for this token is set to one. After alignment, we add back the original digits and the subsequent data filtering often removes segments where the audio contains additional information not present in the aligned text (§3.1.6). Figure 12 illustrates how adding the $\langle \ast \rangle$ token helps to improve alignment when the paired text does not cover the beginning of the audio.
+To enable robust alignment in both cases, we introduce a star token ($\langle \ast \rangle$; [80, 14]) to which audio segments can be mapped if there is no good alternative in the text.[^7] We insert $\langle \ast \rangle$ at the beginning of the text data of each chapter and replace numerical digits with $\langle \ast \rangle$ throughout. The posterior probability for this token is set to one. After alignment, we add back the original digits and the subsequent data filtering often removes segments where the audio contains additional information not present in the aligned text (§3.1.6). Figure 12 illustrates how adding the $\langle \ast \rangle$ token helps to improve alignment when the paired text does not cover the beginning of the audio.
 
 ### 3.1.4 Initial Data Alignment
 
 #### Acoustic Model.
 
-To perform the forced alignment, prior work typically uses acoustic models trained on data in the same language. For example, for the eight languages of the MLS dataset \[79\] the authors used acoustic models trained on existing data for these languages. However, our setting includes many languages for which no datasets or acoustic models exist. We therefore train a multilingual acoustic model on FLEURS \[27\] and CommonVoice 8.0 \[1\] to learn a shared representation across languages which we hope to generalize to unseen languages. The multilingual model is based on fine-tuning XLS-R \[3\] using a total 8K hours of data covering 127 languages.
+To perform the forced alignment, prior work typically uses acoustic models trained on data in the same language. For example, for the eight languages of the MLS dataset [79] the authors used acoustic models trained on existing data for these languages. However, our setting includes many languages for which no datasets or acoustic models exist. We therefore train a multilingual acoustic model on FLEURS [27] and CommonVoice 8.0 [1] to learn a shared representation across languages which we hope to generalize to unseen languages. The multilingual model is based on fine-tuning XLS-R [3] using a total 8K hours of data covering 127 languages.
 
 ![](images/93cd209779e42619bbcf069f5b9d46a5fe0e09afa8eab7b7570afd9904cfaa5d.webp)
 
 #### Text Encoding.
 
-The text data is represented using the uroman transliteration tool \[39\] which maps different writing scripts to a common Latin script representation.[^8] This is done using character descriptions based on Unicode tables and a large number of additional heuristics and it has language-specific romanization rules for some languages. Prior work \[10\] used Unitran \[102, 81, 10\] which converts UTF-8 encoded text into a phonetic transcription in either WorldBet \[40\] or X-SAMPA \[100\].
+The text data is represented using the uroman transliteration tool [39] which maps different writing scripts to a common Latin script representation.[^8] This is done using character descriptions based on Unicode tables and a large number of additional heuristics and it has language-specific romanization rules for some languages. Prior work [10] used Unitran [102, 81, 10] which converts UTF-8 encoded text into a phonetic transcription in either WorldBet [40] or X-SAMPA [100].
 
-Inspired by Black \[10\], we initially investigated X-SAMPA but found that uroman led to similar quality results and we decided to use uroman since it is easier to interpret compared to International Phonetic Alphabet (IPA) based symbols generated by Unitran. Table 3 shows some example outputs from uroman. We lowercase all the letters of the uroman output and retain only *a* to *z* characters as well as the apostrophe character to train acoustic models for forced alignment (Section 3.1.3).
+Inspired by Black [10], we initially investigated X-SAMPA but found that uroman led to similar quality results and we decided to use uroman since it is easier to interpret compared to International Phonetic Alphabet (IPA) based symbols generated by Unitran. Table 3 shows some example outputs from uroman. We lowercase all the letters of the uroman output and retain only *a* to *z* characters as well as the apostrophe character to train acoustic models for forced alignment (Section 3.1.3).
 
 ### 3.1.5 Improved Data Alignment
 
@@ -221,7 +221,7 @@ Figure 3: **MMS-unlab: Amount of Speech Data across Languages.** We show the siz
 
 #### Pre-processing.
 
-We convert the audio files to single channel and a sample rate of 16kHz. Next, we use inaSpeechSegmenter \[32\], a CNN-based audio segmentation model, to identify segments of speech, music, noise and silence in the audio. If two segments of speech are separated by intermediate segments containing music or noise, then we consider joining these segments if the intermediate segment is no longer than 20% of all segments together. This is to build samples that are of longer duration and still contain mostly speech. The remaining non-speech segments are discarded.
+We convert the audio files to single channel and a sample rate of 16kHz. Next, we use inaSpeechSegmenter [32], a CNN-based audio segmentation model, to identify segments of speech, music, noise and silence in the audio. If two segments of speech are separated by intermediate segments containing music or noise, then we consider joining these segments if the intermediate segment is no longer than 20% of all segments together. This is to build samples that are of longer duration and still contain mostly speech. The remaining non-speech segments are discarded.
 
 Next, we randomly split the speech segments into portions of between 5.5 and 30 seconds. This makes the data usable for training downstream models and creates a length distribution of the samples that is in line with other datasets such as FLEURS where the average sample length is about 12 seconds.
 
@@ -231,13 +231,13 @@ Finally, we split the samples of each language randomly into 80% training data, 
 
 ## 3.3 Comparison to Existing Broad Coverage Approaches and Other Datasets
 
-In this section, we present a comparison to two related studies which aimed to expand speech technology to many languages. The CMU Wilderness project \[10\] also used New Testament data to build speech synthesis models for 699 languages (§3.3.1) and ASR-2K \[60\] focused on automatic speech recognition for nearly two thousand languages (§3.3.2). Finally, we assess the viability of the new data for building machine learning models by comparing the performance of ASR models trained on MMS-lab to models trained on an existing dataset in an out-of-domain setting (§3.3.3).
+In this section, we present a comparison to two related studies which aimed to expand speech technology to many languages. The CMU Wilderness project [10] also used New Testament data to build speech synthesis models for 699 languages (§3.3.1) and ASR-2K [60] focused on automatic speech recognition for nearly two thousand languages (§3.3.2). Finally, we assess the viability of the new data for building machine learning models by comparing the performance of ASR models trained on MMS-lab to models trained on an existing dataset in an out-of-domain setting (§3.3.3).
 
 ### 3.3.1 CMU Wilderness Dataset
 
-The most comparable prior work is the CMU Wilderness project which used data from similar sources \[10\]. To better understand how our data creation process compares to their method, we conduct a best effort side-by-side reproduction of their process and use the resulting data to train monolingual ASR models under the same settings.[^12]
+The most comparable prior work is the CMU Wilderness project which used data from similar sources [10]. To better understand how our data creation process compares to their method, we conduct a best effort side-by-side reproduction of their process and use the resulting data to train monolingual ASR models under the same settings.[^12]
 
-To compare the effectiveness of their data creation method to ours (§3.1), we take the original data from our data source and apply either our protocol or the protocol of Black \[10\]. For languages where multiple recordings exist, we only use the recordings used in the CMU Wilderness dataset to enable a better comparison. Next, we use the resulting data to fine-tune XLS-R models \[3\] for monolingual ASR and then measure accuracy in terms of character error rate on the FLEURS dev set.
+To compare the effectiveness of their data creation method to ours (§3.1), we take the original data from our data source and apply either our protocol or the protocol of Black [10]. For languages where multiple recordings exist, we only use the recordings used in the CMU Wilderness dataset to enable a better comparison. Next, we use the resulting data to fine-tune XLS-R models [3] for monolingual ASR and then measure accuracy in terms of character error rate on the FLEURS dev set.
 
 Figure 10 shows that the MMS-lab data preparation process results in better quality ASR models compared to CMU Wilderness with improvements between 2.1%-4.7% CER, depending on the language. Our alignment procedure also retains a much larger amount of the training data compared to the CMU Wilderness protocol: for Telugu, there are 26.5 hours of data, MMS-lab retains 26.2 hours compared to 11.1 hours for the CMU Wilderness process. For English, we start with 17.3 hours, MMS-lab retains 17 hours vs. 10.6 hours for CMU Wilderness.
 
@@ -245,7 +245,7 @@ Figure 10: **<span>MMS-lab</span> vs. Common Voice.** Character Error Rate on FL
 
 ### 3.3.2 ASR-2K
 
-The most comparable multilingual ASR work to ours is ASR-2K \[60\] which covers 1,909 languages. Their approach is based on mapping the output of an eight language multilingual model to appropriate phonemes for the language of interest. In contrast, MMS-lab has actual paired speech and text data.
+The most comparable multilingual ASR work to ours is ASR-2K [60] which covers 1,909 languages. Their approach is based on mapping the output of an eight language multilingual model to appropriate phonemes for the language of interest. In contrast, MMS-lab has actual paired speech and text data.
 
 ASR-2K reports average character error rate (CER) on 34 languages of Common Voice 6.0 and uses a language model for decoding. MMS-lab covers 22 out of these 34 languages and we use it to train monolingual ASR models without language models. The monolingual models trained on MMS-lab dataset obtain an average CER of 9.6 on 22 languages. ASR-2K reports CER 50.9 on 34 languages. While not a like for like comparison, this difference suggest that MMS-lab enables higher quality ASR models. We stress that this is a best effort comparison and does not enable strong conclusions.[^13]
 
@@ -253,25 +253,25 @@ ASR-2K reports average character error rate (CER) on 34 languages of Common Voic
 
 The MMS-lab covers a large number of languages but it also has potential downsides: it is both from a particular narrow domain and most recordings are from a single speaker. This may lead to poor performance on other domains or when the systems are applied to unseen speakers.
 
-To get a better sense of both issues, we train monolingual ASR models by finetuning XLSR \[3\] on MMS-lab and evaluate these models on the FLEURS benchmark. For comparison, we train another set of ASR models on labeled data from Common Voice which is an existing dataset and does not have the aforementioned downsides: the domain is general and the data contains multiple speakers. We control the amount of training data of both datasets by using exactly ten hours of training data and one hour of development data from both datasets.
+To get a better sense of both issues, we train monolingual ASR models by finetuning XLSR [3] on MMS-lab and evaluate these models on the FLEURS benchmark. For comparison, we train another set of ASR models on labeled data from Common Voice which is an existing dataset and does not have the aforementioned downsides: the domain is general and the data contains multiple speakers. We control the amount of training data of both datasets by using exactly ten hours of training data and one hour of development data from both datasets.
 
 Figure 10 shows that models trained on CommonVoice perform better on 18 languages of FLEURS (average CER 9.3 vs. 12.2) but the models MMS-lab still enable good performance.[^14] This is despite the fact that MMS-lab utterances are often from a single speaker and are from a very narrow domain. While there is certainly higher quality data for head languages, this result suggests that the quality of the MMS-lab data can enable high quality speech systems for a large number of other languages.
 
 # 4 Cross-lingual Self-supervised Speech Representation Learning
 
-As a first step, we train a self-supervised model of speech representations on the data outlined above as well as other existing public corpora. We use wav2vec 2.0 for pre-training on unlabeled data which we later use as the basis for several downstream speech tasks (\[5\]; §4.1). The resulting models were pre-trained on 1,406 languages which is over four times the number of languages of known prior work (\[104\]; §4.2). The increased language coverage results in better performance for both ASR and LID compared to XLS-R (\[3\]; §4.3) which covered 128 languages and is publicly available.
+As a first step, we train a self-supervised model of speech representations on the data outlined above as well as other existing public corpora. We use wav2vec 2.0 for pre-training on unlabeled data which we later use as the basis for several downstream speech tasks ([5]; §4.1). The resulting models were pre-trained on 1,406 languages which is over four times the number of languages of known prior work ([104]; §4.2). The increased language coverage results in better performance for both ASR and LID compared to XLS-R ([3]; §4.3) which covered 128 languages and is publicly available.
 
 ## 4.1 Method: wav2vec 2.0 and XLS-R
 
-Our work builds on Babu et al. \[3\] who pretrain wav2vec models on data from multiple languages. The wav2vec project created a series of models for learning self-supervised speech representations \[88, 4, 5\] from unlabeled speech data. The resulting models can then be used to solve downstream speech tasks by fine-tuning them on labeled data or by tackling these tasks without labeled data using unsupervised learning \[6, 64\].
+Our work builds on Babu et al. [3] who pretrain wav2vec models on data from multiple languages. The wav2vec project created a series of models for learning self-supervised speech representations [88, 4, 5] from unlabeled speech data. The resulting models can then be used to solve downstream speech tasks by fine-tuning them on labeled data or by tackling these tasks without labeled data using unsupervised learning [6, 64].
 
-The most prominent one is wav2vec 2.0 \[5\] which enables building speech recognition models with only ten minutes of labeled data and even no labeled data at all \[6\]. The basic architecture of wav2vec 2.0 is as follows: a convolutional feature encoder $f: \mathcal{X}\mapsto \mathcal{Z}$ maps raw audio $\mathcal{X}$ to latent speech representations $z_1, \dots, z_T$ which are input to a Transformer $g: \mathcal{Z}\mapsto \mathcal{C}$ to output context representations $c_1, \dots, c_T$ \[4\]. Each $z_t$ represents 25ms of audio strided by 20ms and the Transformer architecture follows BERT \[97, 29\].
+The most prominent one is wav2vec 2.0 [5] which enables building speech recognition models with only ten minutes of labeled data and even no labeled data at all [6]. The basic architecture of wav2vec 2.0 is as follows: a convolutional feature encoder $f: \mathcal{X}\mapsto \mathcal{Z}$ maps raw audio $\mathcal{X}$ to latent speech representations $z_1, \dots, z_T$ which are input to a Transformer $g: \mathcal{Z}\mapsto \mathcal{C}$ to output context representations $c_1, \dots, c_T$ [4]. Each $z_t$ represents 25ms of audio strided by 20ms and the Transformer architecture follows BERT [97, 29].
 
-During training the feature encoder representations are discretized to $q_1, \dots, q_T$ with a quantization module $\mathcal{Z}\mapsto \mathcal{Q}$ to represent the targets in the objective. The quantization module uses a Gumbel softmax to choose entries form the codebooks and the chosen entries are concatenated \[46, 44, 4\].
+During training the feature encoder representations are discretized to $q_1, \dots, q_T$ with a quantization module $\mathcal{Z}\mapsto \mathcal{Q}$ to represent the targets in the objective. The quantization module uses a Gumbel softmax to choose entries form the codebooks and the chosen entries are concatenated [46, 44, 4].
 
-The model is trained by solving a contrastive task over masked feature encoder outputs. At training time, spans of ten time steps with random starting indices are masked. The objective requires identifying the true quantized latent $q_t$ for a masked time-step within a set of $K=100$ distractors sampled from other masked time steps. The objective is augmented by a codebook diversity penalty to encourage the model to use all codebook entries \[30\].
+The model is trained by solving a contrastive task over masked feature encoder outputs. At training time, spans of ten time steps with random starting indices are masked. The objective requires identifying the true quantized latent $q_t$ for a masked time-step within a set of $K=100$ distractors sampled from other masked time steps. The objective is augmented by a codebook diversity penalty to encourage the model to use all codebook entries [30].
 
-XLSR and XLS-R train wav2vec 2.0 on many different languages from several datasets to obtain cross-lingual representations \[25, 3\]. In order to balance the training data, two data sampling steps are performed. First, for each dataset, we sample the data for the different languages $L$ from a distribution $p_l\sim\left(\frac{n_l}{N}\right)^{\beta_L}$ where $l=1,\ldots,L$, $n_l$ is the amount of unlabeled data for each language in the dataset, $N$ is the total amount of training in the dataset, and $\beta_L$ is the upsampling factor which controls the trade-off between high- and low-resource languages during pretraining. Second, we balance the different datasets by treating each dataset as a language in the above sampling scheme with a sampling parameter $\beta_D$.
+XLSR and XLS-R train wav2vec 2.0 on many different languages from several datasets to obtain cross-lingual representations [25, 3]. In order to balance the training data, two data sampling steps are performed. First, for each dataset, we sample the data for the different languages $L$ from a distribution $p_l\sim\left(\frac{n_l}{N}\right)^{\beta_L}$ where $l=1,\ldots,L$, $n_l$ is the amount of unlabeled data for each language in the dataset, $N$ is the total amount of training in the dataset, and $\beta_L$ is the upsampling factor which controls the trade-off between high- and low-resource languages during pretraining. Second, we balance the different datasets by treating each dataset as a language in the above sampling scheme with a sampling parameter $\beta_D$.
 
 | Model | \#langs | Datasets | $B$ | $M$ | $F$ | $A$ | \#params |  |  |
 |:---|---:|:---|---:|---:|---:|---:|---:|---:|---:|
@@ -287,25 +287,25 @@ XLSR and XLS-R train wav2vec 2.0 on many different languages from several datase
 
 #### Hyperparameters.
 
-We largely follow prior work in training cross-lingual wav2vec 2.0 models \[25, 3\] and use the wav2vec 2.0 implementation available in fairseq \[73\] to train models with roughly 300M and 1B parameters (Table 1). To make efficient use of GPU memory, we use a fully sharded backend \[83\] as well as activation checkpointing \[18\] implemented in FairScale \[7\].
+We largely follow prior work in training cross-lingual wav2vec 2.0 models [25, 3] and use the wav2vec 2.0 implementation available in fairseq [73] to train models with roughly 300M and 1B parameters (Table 1). To make efficient use of GPU memory, we use a fully sharded backend [83] as well as activation checkpointing [18] implemented in FairScale [7].
 
-Our models are optimized with Adam \[51\] and the learning rate is warmed up for the first 32K steps followed by polynomial decay to zero for the remainder of training. Training audio sequences are cropped to a maximum of 320K samples, or 20 seconds, and all models were pre-trained for a total of one million updates on A100 GPUs with 80GB of memory. The MMS (0.3B) model was trained with an effective batch size of 2.3 hours of data across 48 GPUs and the MMS (1B) model was trained with an effective batch size of 3.5 hours on 64 GPUs.
+Our models are optimized with Adam [51] and the learning rate is warmed up for the first 32K steps followed by polynomial decay to zero for the remainder of training. Training audio sequences are cropped to a maximum of 320K samples, or 20 seconds, and all models were pre-trained for a total of one million updates on A100 GPUs with 80GB of memory. The MMS (0.3B) model was trained with an effective batch size of 2.3 hours of data across 48 GPUs and the MMS (1B) model was trained with an effective batch size of 3.5 hours on 64 GPUs.
 
 #### Data.
 
-The pre-training data covers about 491K hours in 1,406 languages. This data is drawn from six training corpora with different characteristics, including the corpora used in XLS-R \[3\]:
+The pre-training data covers about 491K hours in 1,406 languages. This data is drawn from six training corpora with different characteristics, including the corpora used in XLS-R [3]:
 
 - MMS-lab-U: 1,362 languages comprising 55K hours (§3.1).
 
-- Multilingual Librispech (MLS): 8 European languages of read books totaling 50K hours \[79\]
+- Multilingual Librispech (MLS): 8 European languages of read books totaling 50K hours [79]
 
-- CommonVoice (CV): 89 languages totaling 8.8 hours of read Wikipedia text; we use v9.0 of the corpus \[1\])
+- CommonVoice (CV): 89 languages totaling 8.8 hours of read Wikipedia text; we use v9.0 of the corpus [1])
 
-- VoxLingua-107 (VL): 107 languages totaling 5.3K hours of YouTube content \[95\]
+- VoxLingua-107 (VL): 107 languages totaling 5.3K hours of YouTube content [95]
 
-- BABEL (BBL): 17 African and Asian languages totaling about 1K hours of conversational telephone data \[34\]
+- BABEL (BBL): 17 African and Asian languages totaling about 1K hours of conversational telephone data [34]
 
-- VoxPopuli (VP): 371K hours of unlabeled speech data in 23 languages derived from European Parliament event recordings \[98\]
+- VoxPopuli (VP): 371K hours of unlabeled speech data in 23 languages derived from European Parliament event recordings [98]
 
 Pre-training only uses the speech audio and none of the transcriptions and we balance the data following the strategy outlined in §4.1 using $\beta_L = \beta_D = 0.5$
 
@@ -329,15 +329,15 @@ We first turn to the task of transcribing speech in up to 1,107 different langua
 
 ## 5.1 Modeling and Training Approach
 
-We train multilingual speech recognition models by fine-tuning our pre-trained MMS (1B) model (§4) using labeled data, similar to Baevski et al. \[5\]. To output transcriptions, we add a linear layer on top of the model which maps to an output vocabulary which is the set of letters in the labeled training data of all languages considered in a particular setting. Next, we fine-tune the entire model with the Connectionist Temporal Classification (CTC) criterion \[35\].
+We train multilingual speech recognition models by fine-tuning our pre-trained MMS (1B) model (§4) using labeled data, similar to Baevski et al. [5]. To output transcriptions, we add a linear layer on top of the model which maps to an output vocabulary which is the set of letters in the labeled training data of all languages considered in a particular setting. Next, we fine-tune the entire model with the Connectionist Temporal Classification (CTC) criterion [35].
 
 #### Optimization.
 
-We use Adam \[51\] with exponential decay rates $\beta_1=0.9$, $\beta_2=0.98$ to train model weights using a tri-stage schedule where the learning rate is warmed up for the first 10% of updates, held constant for the next 40% updates, and then decayed in the final 50% updates. We experimented with different learning rates ($\num[exponent-product = \times]{1e-4}$, $\num[exponent-product = \times]{7e-4}$, $\num[exponent-product = \times]{3e-4}$ $\num[exponent-product = \times]{1e-5}$, $\num[exponent-product = \times]{7e-6}$, $\num[exponent-product = \times]{3e-6}$, $\num[exponent-product = \times]{1e-6}$) and number of updates (50K, 100K, 200K, 300K). Unless otherwise mentioned, we fine-tune models for a total of 50K updates with a batch size of 0.8 hours of data using 16 A100 GPUs with 80GB of memory.
+We use Adam [51] with exponential decay rates $\beta_1=0.9$, $\beta_2=0.98$ to train model weights using a tri-stage schedule where the learning rate is warmed up for the first 10% of updates, held constant for the next 40% updates, and then decayed in the final 50% updates. We experimented with different learning rates ($\num[exponent-product = \times]{1e-4}$, $\num[exponent-product = \times]{7e-4}$, $\num[exponent-product = \times]{3e-4}$ $\num[exponent-product = \times]{1e-5}$, $\num[exponent-product = \times]{7e-6}$, $\num[exponent-product = \times]{3e-6}$, $\num[exponent-product = \times]{1e-6}$) and number of updates (50K, 100K, 200K, 300K). Unless otherwise mentioned, we fine-tune models for a total of 50K updates with a batch size of 0.8 hours of data using 16 A100 GPUs with 80GB of memory.
 
 #### Language-specific Adapters, Head and Fine-Tuning (LSAH).
 
-In addition to training dense models which share all parameters across languages, we also consider adding adapter modules \[41\] to models where we use a different set of adapter weights for each language. Specifically, we introduce adapters at every block of the transformer, and the adapter is added after the last feed-forward block. The adapter module consists of a LayerNorm \[2\] layer, a downward linear projection followed by a ReLU activation and an upward linear projection; the inner dimension of the projections is 16.
+In addition to training dense models which share all parameters across languages, we also consider adding adapter modules [41] to models where we use a different set of adapter weights for each language. Specifically, we introduce adapters at every block of the transformer, and the adapter is added after the last feed-forward block. The adapter module consists of a LayerNorm [2] layer, a downward linear projection followed by a ReLU activation and an upward linear projection; the inner dimension of the projections is 16.
 
 For each language, using an adapter increases the number of parameters by 2M or about 2% of the total number of parameters without adapters. We then perform a second stage of fine-tuning for each language where we introduce a randomly initialized linear layer mapping to the specific output vocabulary of a language in addition to language-specific adapter and fine-tune these additional parameters only for another 2K updates on the labeled data of the respective language.
 
@@ -353,11 +353,11 @@ In summary, this shows that scaling multilingual ASR models to over one thousand
 
 ## 5.3 Comparison to Other Work
 
-Next, we present comparisons to other recent related work on multilingual ASR: Whisper \[82\] uses large quantities of labeled web data to train a model supporting 99 languages (§5.3.1) and Google USM \[104\] builds multilingual ASR models supporting 100 languages by pre-training on YouTube data (§5.3.2).
+Next, we present comparisons to other recent related work on multilingual ASR: Whisper [82] uses large quantities of labeled web data to train a model supporting 99 languages (§5.3.1) and Google USM [104] builds multilingual ASR models supporting 100 languages by pre-training on YouTube data (§5.3.2).
 
 ### 5.3.1 Whisper
 
-Whisper is a multilingual model trained on 680K hours of weakly labeled audio data from the web and able to transcribe speech in 99 languages \[82\]. The model uses a sequence to sequence architecture \[90\] which has a neural sequence model as decoder that acts in part like a language model. The decoder has been trained on the target side text of the labeled training data which likely amounts to several billions of words of text from the web.[^15]
+Whisper is a multilingual model trained on 680K hours of weakly labeled audio data from the web and able to transcribe speech in 99 languages [82]. The model uses a sequence to sequence architecture [90] which has a neural sequence model as decoder that acts in part like a language model. The decoder has been trained on the target side text of the labeled training data which likely amounts to several billions of words of text from the web.[^15]
 
 |                  |        |               |           |      |
 |:-----------------|-------:|--------------:|----------:|-----:|
@@ -374,26 +374,26 @@ Whisper is a multilingual model trained on 680K hours of weakly labeled audio da
 
 Table 8: **Comparison to Whisper.** We report average WER on the 54 languages of the FLEURS benchmark supported by both Whisper and MMS (FLEURS-54). MMS is a CTC-based model and to enable a fairer comparison we use n-gram models trained on web data when comparing to Whisper whose decoder is a neural sequence-model that serves as a language model and was trained on billions of web tokens.
 
-In contrast, MMS is a CTC model whose decoder is a simple linear layer mapping to a set of characters (§5.1). When comparing CTC models to models with sequence-model based decoders, the former are typically paired with an external language model to enable a fairer comparison. We therefore train simple n-gram models on web data (Common Crawl) for each language and use it during inference time (CC LM; \[37, 26, 72\]); Appendix B details the training procedure. We evaluate both models on the 54 languages of FLEURS supported by both Whisper and MMS (FLEURS-54) and report word error rate except for Thai, Lao, Burmese and Khmer where we use character error rate.[^16]
+In contrast, MMS is a CTC model whose decoder is a simple linear layer mapping to a set of characters (§5.1). When comparing CTC models to models with sequence-model based decoders, the former are typically paired with an external language model to enable a fairer comparison. We therefore train simple n-gram models on web data (Common Crawl) for each language and use it during inference time (CC LM; [37, 26, 72]); Appendix B details the training procedure. We evaluate both models on the 54 languages of FLEURS supported by both Whisper and MMS (FLEURS-54) and report word error rate except for Thai, Lao, Burmese and Khmer where we use character error rate.[^16]
 
 The results (Table 8) show that MMS reduces the word error rate of Whisper by a relative 58% while supporting over 11 times the number of languages. Moreover, MMS was trained on 44.7K hours of labeled data compared to 680K for Whisper.[^17] A reduced version of MMS trained on 61 languages can still outperform Whisper to a similar degree while being trained on only about 3K hours of labeled training data. Overall, MMS (LSAH) outperforms Whisper on 31 out of the 54 languages. Appendix C provides a per-language breakdown of the results.
 
 ### 5.3.2 Google USM
 
-This model is pre-trained on 12M hours of proprietary YouTube audio spanning 300 languages and then fine-tuned to perform ASR for up to 100 languages on a labeled dataset of 90K hours \[104\] which results in large improvements over Whisper.[^18] In a best effort comparison, we adopt the USM setup where the authors fine-tune their pre-trained model on the labeled FLEURS data. We follow the same training regime as outlined above (§5.1) but fine-tune this model for a total of 300K updates. Results are in terms of character error rate.[^19]
+This model is pre-trained on 12M hours of proprietary YouTube audio spanning 300 languages and then fine-tuned to perform ASR for up to 100 languages on a labeled dataset of 90K hours [104] which results in large improvements over Whisper.[^18] In a best effort comparison, we adopt the USM setup where the authors fine-tune their pre-trained model on the labeled FLEURS data. We follow the same training regime as outlined above (§5.1) but fine-tune this model for a total of 300K updates. Results are in terms of character error rate.[^19]
 
-There are several important differences between their approach and MMS: first, USM uses an RNN-T model \[16\] which has a built-in neural language model while as MMS is a CTC-based acoustic model.[^20] Second, some of the USM models were pre-trained on large quantities of unlabeled text as well as 20K hours of labeled audio data (USM-M/USM-M-adapter) while as MMS is pre-trained only on unlabeled speech data.
+There are several important differences between their approach and MMS: first, USM uses an RNN-T model [16] which has a built-in neural language model while as MMS is a CTC-based acoustic model.[^20] Second, some of the USM models were pre-trained on large quantities of unlabeled text as well as 20K hours of labeled audio data (USM-M/USM-M-adapter) while as MMS is pre-trained only on unlabeled speech data.
 
 |                        |            |      |
 |:-----------------------|-----------:|-----:|
 |                        | FLEURS-102 |      |
 |                        |        dev | test |
 | *Prior Work*           |            |      |
-| w2v-BERT \[20\]        |         \- | 12.3 |
-| Maestro-U \[20\]       |         \- |  8.7 |
-| USM \[104\]            |         \- |  6.9 |
-| USM-M \[104\]          |         \- |  6.5 |
-| USM-M-adapter \[104\]  |         \- |  6.7 |
+| w2v-BERT [20]        |         \- | 12.3 |
+| Maestro-U [20]       |         \- |  8.7 |
+| USM [104]            |         \- |  6.9 |
+| USM-M [104]          |         \- |  6.5 |
+| USM-M-adapter [104]  |         \- |  6.7 |
 | *This Work*            |            |      |
 | MMS FL-102 (LSFT) + LM |        6.3 |  6.3 |
 
@@ -408,12 +408,12 @@ Table 11 shows that MMS performs very competitively compared to USM. We note tha
 |                                      | \#lang | FLEURS |   CV |       VP |   MLS |
 |:-------------------------------------|-------:|-------:|-----:|---------:|------:|
 | *Prior Work*                         |        |        |      |          |       |
-| VoxPopuli \[98\]                     |      1 |        |      |     15.3 |       |
-| Maestro \[20\]                       |     14 |        |      |      8.1 |       |
-| RNN-T 1B \[59\]                      |     15 |        |      |          |   7.9 |
-| Whisper \[82\]                       |     99 |        |      | 13.6$^*$ | 7.3\* |
-| ML-IO \[93\]                         |     70 |        |      |          |   7.5 |
-| USM-M \[104\]                        |    102 |    6.5 |      |          |       |
+| VoxPopuli [98]                     |      1 |        |      |     15.3 |       |
+| Maestro [20]                       |     14 |        |      |      8.1 |       |
+| RNN-T 1B [59]                      |     15 |        |      |          |   7.9 |
+| Whisper [82]                       |     99 |        |      | 13.6$^*$ | 7.3\* |
+| ML-IO [93]                         |     70 |        |      |          |   7.5 |
+| USM-M [104]                        |    102 |    6.5 |      |          |       |
 | *This Work - Single-Domain training* |        |        |      |          |       |
 | FL                                   |    102 |    6.4 |      |          |       |
 | CV                                   |     76 |        | 19.7 |          |       |
@@ -422,9 +422,9 @@ Table 11 shows that MMS performs very competitively compared to USM. We note tha
 | *This Work - Multi-Domain training*  |        |        |      |          |       |
 | MMS-lab+FL+CV+VP+MLS                 |  1,162 |    6.2 | 19.6 |     10.6 |   9.0 |
 
-Table 13: **Evaluation of MMS on Multilingual Benchmarks.** MMS is fine-tuned on MMS-lab, FLEURS, CommonVoice, Voxpopuli and MLS. We report CER on FLEURS and WER on the other benchmarks. Results are averaged over all languages of a benchmark and $^{(*)}$ indicates results with a different data normalization which does not enable a strict comparison to other results \[82\]. Our models use n-gram language models trained on Common Crawl during inference. For each approach, we show the number of languages an individual models supports and some prior results are based on multiple models, e.g., Wang et al. \[98\].
+Table 13: **Evaluation of MMS on Multilingual Benchmarks.** MMS is fine-tuned on MMS-lab, FLEURS, CommonVoice, Voxpopuli and MLS. We report CER on FLEURS and WER on the other benchmarks. Results are averaged over all languages of a benchmark and $^{(*)}$ indicates results with a different data normalization which does not enable a strict comparison to other results [82]. Our models use n-gram language models trained on Common Crawl during inference. For each approach, we show the number of languages an individual models supports and some prior results are based on multiple models, e.g., Wang et al. [98].
 
-In this section, we turn to building multilingual ASR models on data from multiple domains following a similar approach as prior work for English-only models \[62, 17, 42\]. We fine-tune the pre-trained MMS (1B) model on MMS-lab, FLEURS, CommonVoice, VoxPopuli, and MLS data to support 1,162 language and perform 300K updates; we denote this as multi-domain training. During fine-tuninig, the data of each language and dataset is balanced similar to pre-training (§4.2; using $\beta_D=0$ and $\beta_L=0.3$). The validation set for this model is the concatenation of the dev sets of each dataset for every language.
+In this section, we turn to building multilingual ASR models on data from multiple domains following a similar approach as prior work for English-only models [62, 17, 42]. We fine-tune the pre-trained MMS (1B) model on MMS-lab, FLEURS, CommonVoice, VoxPopuli, and MLS data to support 1,162 language and perform 300K updates; we denote this as multi-domain training. During fine-tuninig, the data of each language and dataset is balanced similar to pre-training (§4.2; using $\beta_D=0$ and $\beta_L=0.3$). The validation set for this model is the concatenation of the dev sets of each dataset for every language.
 
 We evaluate this single model on FLEURS, CommonVoice, VoxPopuli and MLS. For FLEURS we measure average CER on the 102 languages of FLEURS, for CommonVoice WER over 76 languages, for VoxPopuli WER over 14 languages and for MLS WER over eight languages. We also fine-tune MMS (1B) on each benchmark individually (single-domain training).[^21] During inference, we use n-gram models trained on CommonCrawl data.
 
@@ -450,7 +450,7 @@ Table 15 shows that our model meets the CER quality threshold for 96% of the 1,1
 
 # 6 Language Identification
 
-Language Identification (LID) is the task of determining the language which is spoken in a given utterance. This has several important applications: despite much work on multilingual speech recognition \[13, 63, 38, 11, 21, 94, 49, 58, 78\], many deployed systems are still trained on data in a single language despite the need to transcribe speech in different languages. It is therefore crucial to route utterances to the correct system and this routing depends on an LID model. Moreover, much work on mining speech data from the web relies on LID, including some of the most recent large-scale weakly-supervised work \[82\]. Training a language identification system requires speech data for which the spoken language is known, however, the most diverse public corpora span no more than about 100 languages \[95, 27\].
+Language Identification (LID) is the task of determining the language which is spoken in a given utterance. This has several important applications: despite much work on multilingual speech recognition [13, 63, 38, 11, 21, 94, 49, 58, 78], many deployed systems are still trained on data in a single language despite the need to transcribe speech in different languages. It is therefore crucial to route utterances to the correct system and this routing depends on an LID model. Moreover, much work on mining speech data from the web relies on LID, including some of the most recent large-scale weakly-supervised work [82]. Training a language identification system requires speech data for which the spoken language is known, however, the most diverse public corpora span no more than about 100 languages [95, 27].
 
 In this section, we first describe our methodology to build LID models (§6.1), then evaluate the feasibility of training LID systems using MMS-lab-U and MMS-unlab data compared data from existing corpora (§6.2) and then build LID models with 40x more languages compared to existing systems (§6.3).[^22]
 
@@ -458,7 +458,7 @@ In this section, we first describe our methodology to build LID models (§6.1), 
 
 We train models by fine-tuning the MMS (1B) pre-trained model (§4.2) for language identification. This is done by stacking a linear classifier on top of the pre-trained model, which maps to the set of possible languages for a particular task, followed by fine-tuning all parameters, including the pre-trained model.
 
-We optimize models with Adam with exponential decay rates $\beta_1=0.9$ and $\beta_2=0.98$ and a tri-state learning rate schedule where the learning rate is warmed up for the first 10% of updates, held constant for the next 40% and then linearly decayed for the remainder of training \[51\]. During development, we experiment with different hyper-parameters and perform final model selection based on development set accuracy. We experiment with different learning rates ($\num[exponent-product = \times]{1e-5}$, $\num[exponent-product = \times]{3e-5}$, $\num[exponent-product = \times]{3e-6}$, $\num[exponent-product = \times]{5e-6}$, $\num[exponent-product = \times]{7e-6}$), training updates (10K, 20K, 30K, 40K, 50K) and batch sizes (1.5min, 3min, 6min). We train models on 16 GPUs.
+We optimize models with Adam with exponential decay rates $\beta_1=0.9$ and $\beta_2=0.98$ and a tri-state learning rate schedule where the learning rate is warmed up for the first 10% of updates, held constant for the next 40% and then linearly decayed for the remainder of training [51]. During development, we experiment with different hyper-parameters and perform final model selection based on development set accuracy. We experiment with different learning rates ($\num[exponent-product = \times]{1e-5}$, $\num[exponent-product = \times]{3e-5}$, $\num[exponent-product = \times]{3e-6}$, $\num[exponent-product = \times]{5e-6}$, $\num[exponent-product = \times]{7e-6}$), training updates (10K, 20K, 30K, 40K, 50K) and batch sizes (1.5min, 3min, 6min). We train models on 16 GPUs.
 
 To balance the different languages and corpora during training, we first balance the data of every language in the different corpora, using sampling parameter $\beta_L$. This is followed by balancing each language using the resampled data of the first step, using sampling parameter $\beta_D$ with the sampling distribution outlined in §4.1. We experiment with $\beta_L$ and $\beta_D$ settings 0, 0.3, 0.5, 0.7 and 1.
 
@@ -481,12 +481,12 @@ The results (Figure 8) show that MMS-lab-U+unlab enables LID with slightly lower
 |  |  | FLEURS | VL | BABEL | VoxPopuli |  |
 |  |  | (102 lang.) | (33 lang.) | (23 lang.) | (25 lang.) |  |
 | *Prior Work* |  |  |  |  |  |  |
-| mSLAM \[9\] | 102 | 77.7 | \- | \- | \- |  |
-| Whisper \[82\] | 82 | 64.5 | \- | \- | \- |  |
-| ASRL \[19\] | 102 | 95.9 | \- | \- | \- |  |
-| XLS-R \[3\] | 107 | \- | 94.3 | \- | \- |  |
-| SpeechBrain \[84\] | 107 | \- | 93.3 | \- | \- |  |
-| AmberNet \[47\] | 107 | \- | 95.3 | \- | \- |  |
+| mSLAM [9] | 102 | 77.7 | \- | \- | \- |  |
+| Whisper [82] | 82 | 64.5 | \- | \- | \- |  |
+| ASRL [19] | 102 | 95.9 | \- | \- | \- |  |
+| XLS-R [3] | 107 | \- | 94.3 | \- | \- |  |
+| SpeechBrain [84] | 107 | \- | 93.3 | \- | \- |  |
+| AmberNet [47] | 107 | \- | 95.3 | \- | \- |  |
 | *Our Baselines (based on existing datasets)* |  |  |  |  |  |  |
 | MMS (FL) | 102 | 96.2 | \- | \- | \- |  |
 | MMS (VL) | 107 | \- | 94.7 | \- | \- |  |
@@ -501,23 +501,23 @@ The results (Figure 8) show that MMS-lab-U+unlab enables LID with slightly lower
 
 Next, we scale spoken language identification from about 100 languages to 4,017 languages by combining MMS-lab-U, MMS-unlab, FLEURS, and VoxLingua-107 data. Our primary goal is to understand how accuracy is impacted as models support more and more languages. We start with 126 languages, the union of the languages in both FLEURS and VoxLingua-107, and then add languages from MMS-lab-U+unlab, roughly doubling the number of languages at every experiment. Languages are sorted by descending speaker count and we add the most spoken languages first.[^23]
 
-Performance is evaluated on FLEURS and VoxLingua-107 which is in-domain with respect to the models we train. To get a sense of how the models perform on domains not seen in the training data, we also evaluate on two other datasets which are out-of-domain with respect to the training data domain: first, BABEL is conversational telephone speech data and we evaluate on 23 African and Asian languages \[34\].[^24] Second, VoxPopuli \[98\] consists of parliamentary speech in 25 languages from the European parliament. We evaluate on 2.5 hours of data for each language sampled from the VoxPopuli unlabeled data portion.
+Performance is evaluated on FLEURS and VoxLingua-107 which is in-domain with respect to the models we train. To get a sense of how the models perform on domains not seen in the training data, we also evaluate on two other datasets which are out-of-domain with respect to the training data domain: first, BABEL is conversational telephone speech data and we evaluate on 23 African and Asian languages [34].[^24] Second, VoxPopuli [98] consists of parliamentary speech in 25 languages from the European parliament. We evaluate on 2.5 hours of data for each language sampled from the VoxPopuli unlabeled data portion.
 
 Table 2 shows that MMS models scale very well: increasing the number of languages from 126 to 4,017 results in a modest performance drop of just 0.3% on FLEURS and no drop on VoxLingua-107. Out-of-domain we observe a drop of 3.6% on BABEL and 0.2% on VoxPopuli. The results are also competitive to models trained only on in-domain data: On FLEURS evaluation data, the 4,017 language MMS model performs 1% better than the baseline trained only on FLEURS data and is only 0.2% behind the baseline trained on both FLEURS and VoxLingua-107. On VoxLingua-107 evaluation data, the gap is 0.4-0.8%. This shows that scaling LID to 4,017 can result in models with competitive performance to models trained on much fewer languages.
 
 # 7 Speech Synthesis
 
-As a final downstream task we consider speech synthesis or text-to-speech (TTS) where models output speech for a corresponding input text. Most prior work focuses on English using clean corpora and high quality phonemizers \[91\]. These resources are only available for a small number of languages which is why expanding TTS to 1,107 languages requires different choices. Black \[10\] built TTS systems for 699 languages using data from a similar source as MMS-lab. Encouraged by our initial results indicating higher quality data (§3.3.1), we extend their work by building models for 1,107 languages.
+As a final downstream task we consider speech synthesis or text-to-speech (TTS) where models output speech for a corresponding input text. Most prior work focuses on English using clean corpora and high quality phonemizers [91]. These resources are only available for a small number of languages which is why expanding TTS to 1,107 languages requires different choices. Black [10] built TTS systems for 699 languages using data from a similar source as MMS-lab. Encouraged by our initial results indicating higher quality data (§3.3.1), we extend their work by building models for 1,107 languages.
 
 We first describe the model architecture on which we build (§7.1), how we pre-process the data to train TTS models (§7.2) and how we evaluate our models (§7.3). Next, we present an ablation of our design choices compared to a highly optimized setup used for English (§7.4). We also measure performance when synthesizing out-of-domain data for 61 languages of the FLEURS benchmark (§7.5), and finally present results for all 1,107 languages (§7.6).
 
 ## 7.1 Text-To-Speech Model
 
-Our Text-to-Speech (TTS) model is based on VITS \[50\], which is one of the state-of-the-art TTS approaches. While VITS has previously been applied in a multilingual setting for English, Portuguese, and French \[15\], we scale it to 1,107 languages.
+Our Text-to-Speech (TTS) model is based on VITS [50], which is one of the state-of-the-art TTS approaches. While VITS has previously been applied in a multilingual setting for English, Portuguese, and French [15], we scale it to 1,107 languages.
 
-VITS is an end-to-end speech generation network that predicts the raw speech waveform from a text sequence. It can be viewed as a conditional variational auto-encoder (VAE; \[52\]) that estimates audio features based on the input text. The spectrogram-based acoustic features are generated by a flow-based sub-network, which includes multiple affine coupling layers \[31\] and a text encoder. The waveform is decoded using a stack of transposed convolutional layers that have been adapted from HiFi-GAN \[54\]. The model is trained end-to-end with a combination of losses derived from variational lower bound and adversarial training. During inference, the text encodings are upsampled based on an internal duration prediction module and then mapped into the waveform using a cascade of the flow module and HiFi-GAN decoder.
+VITS is an end-to-end speech generation network that predicts the raw speech waveform from a text sequence. It can be viewed as a conditional variational auto-encoder (VAE; [52]) that estimates audio features based on the input text. The spectrogram-based acoustic features are generated by a flow-based sub-network, which includes multiple affine coupling layers [31] and a text encoder. The waveform is decoded using a stack of transposed convolutional layers that have been adapted from HiFi-GAN [54]. The model is trained end-to-end with a combination of losses derived from variational lower bound and adversarial training. During inference, the text encodings are upsampled based on an internal duration prediction module and then mapped into the waveform using a cascade of the flow module and HiFi-GAN decoder.
 
-We train separate VITS models for each language. Most of our hyperparameters are identical to the VITS model trained on LJSpeech \[43, 50\] except for these differences: Instead of training the model for 800K steps, we train each model for 100K steps using eight V100-GPUs with a batch size of 64 per GPU. This setup was only slightly worse than the original configuration but reduced training time by approximately eight times which made training a large number of TTS systems feasible (§7.3). We experimented with different learning rate settings and found that the original learning rate schedule of VITS worked best.
+We train separate VITS models for each language. Most of our hyperparameters are identical to the VITS model trained on LJSpeech [43, 50] except for these differences: Instead of training the model for 800K steps, we train each model for 100K steps using eight V100-GPUs with a batch size of 64 per GPU. This setup was only slightly worse than the original configuration but reduced training time by approximately eight times which made training a large number of TTS systems feasible (§7.3). We experimented with different learning rate settings and found that the original learning rate schedule of VITS worked best.
 
 ## 7.2 Text and Speech Data Pre-processing
 
@@ -527,15 +527,15 @@ To train models we use the MMS-lab dataset which provides paired speech and text
 
 #### Text Representations.
 
-Most current TTS models convert text to phonemes using grapheme-to-phoneme tools such as g2p \[74\] which rely on a lexicon to map input characters to phonetic representations. However, such lexicons are not available for most low resource languages since they require manual annotation. In order to scale TTS to over one thousand languages, we represent the input text as individual letters for languages with a small vocabulary. For languages with 200 or more characters, we use a uroman encoding (\[39\]; §3.1.4). We validated this strategy on the languages of FLEURS where found that letter-based models outperform uroman-based systems across all languages, except for Amharic and Korean, which both have large character sets of between 200-1,000 characters. We therefore used this mixed strategy.[^25]
+Most current TTS models convert text to phonemes using grapheme-to-phoneme tools such as g2p [74] which rely on a lexicon to map input characters to phonetic representations. However, such lexicons are not available for most low resource languages since they require manual annotation. In order to scale TTS to over one thousand languages, we represent the input text as individual letters for languages with a small vocabulary. For languages with 200 or more characters, we use a uroman encoding ([39]; §3.1.4). We validated this strategy on the languages of FLEURS where found that letter-based models outperform uroman-based systems across all languages, except for Amharic and Korean, which both have large character sets of between 200-1,000 characters. We therefore used this mixed strategy.[^25]
 
 #### Speech Data Pre-processing.
 
-For drama recordings, we remove background music to enhance the quality of TTS models. We use a denoiser model \[28\] to remove background music. We also noticed that some utterances contain multiple speakers, usually voicing different characters in the read stories. We use a simple heuristic to detect those utterances and remove them from the training data. The heuristic computes the variance of the pitch on voiced frames and removes utterances with high variance in the pitch; the pitch estimation is based on Mauch and Dixon \[68\]. We found that removing 15% of the utterances with the highest pitch variance in each recording removed many multi-speaker utterances.
+For drama recordings, we remove background music to enhance the quality of TTS models. We use a denoiser model [28] to remove background music. We also noticed that some utterances contain multiple speakers, usually voicing different characters in the read stories. We use a simple heuristic to detect those utterances and remove them from the training data. The heuristic computes the variance of the pitch on voiced frames and removes utterances with high variance in the pitch; the pitch estimation is based on Mauch and Dixon [68]. We found that removing 15% of the utterances with the highest pitch variance in each recording removed many multi-speaker utterances.
 
 ## 7.3 Evaluation Methodology
 
-Evaluation of speech synthesis is not straightforward even in the most researched English setting comprising a clean corpus with single speaker data \[43\] and expanding evaluation to a large number of languages poses additional challenges. Similar to prior work, we rely on both automatic metrics (MCD and ASR) and human studies which we detail next.
+Evaluation of speech synthesis is not straightforward even in the most researched English setting comprising a clean corpus with single speaker data [43] and expanding evaluation to a large number of languages poses additional challenges. Similar to prior work, we rely on both automatic metrics (MCD and ASR) and human studies which we detail next.
 
 #### Mel-Cepstral Distortion (MCD).
 
@@ -547,13 +547,13 @@ Transcribing the synthesized speech with automatic speech recognition and then m
 
 #### Mean Opinion Score (MOS).
 
-Finally, we evaluate models using MOS and because it is very hard to find human raters proficient for a large number of languages, we ask raters to judge the fidelity of the synthesized samples together with how natural the speech sounds. We rely on ASR to get a sense of how much of the content is preserved in the TTS outputs and consider the MOS score for generation quality and naturalness. We evaluate 50 samples per method of each language, collect ten judgements per sample and ask raters to judge the quality from 1 (lowest quality) to 5 (highest quality). Results are reported in terms of the mean score as well as the 95% confidence interval. We use the CrowdMOS \[85\] package with the recommended recipes for detecting and discarding inaccurate ratings. We do not require raters to be able to speak the respective language (except for English) as it is very hard to find raters that speak all the languages we consider. We rely on the ASR error rate to get a sense of content preservation in the TTS models.
+Finally, we evaluate models using MOS and because it is very hard to find human raters proficient for a large number of languages, we ask raters to judge the fidelity of the synthesized samples together with how natural the speech sounds. We rely on ASR to get a sense of how much of the content is preserved in the TTS outputs and consider the MOS score for generation quality and naturalness. We evaluate 50 samples per method of each language, collect ten judgements per sample and ask raters to judge the quality from 1 (lowest quality) to 5 (highest quality). Results are reported in terms of the mean score as well as the 95% confidence interval. We use the CrowdMOS [85] package with the recommended recipes for detecting and discarding inaccurate ratings. We do not require raters to be able to speak the respective language (except for English) as it is very hard to find raters that speak all the languages we consider. We rely on the ASR error rate to get a sense of content preservation in the TTS models.
 
 ## 7.4 Evaluation of Design Choices
 
 ### 7.4.1 Training Setup
 
-We first analyze the quality of our training setup (§7.1) and compare it to the common VITS setup \[50\] which trains models for up to 800K updates on the clean LJSpeech corpus \[43\] with text data pre-processed by a high-quality phonemizer \[74\]. This contrasts to our setup where we train the same model for 100K updates on the MMS-lab data using letters.
+We first analyze the quality of our training setup (§7.1) and compare it to the common VITS setup [50] which trains models for up to 800K updates on the clean LJSpeech corpus [43] with text data pre-processed by a high-quality phonemizer [74]. This contrasts to our setup where we train the same model for 100K updates on the MMS-lab data using letters.
 
 |  |  |  |  |  |  |  |  |  |
 |:---|:---|:---|---:|---:|---:|---:|---:|---:|
@@ -579,9 +579,9 @@ Table 4: **Ablation of Training Setup.** Our design choices (last row) lead to a
 
 Table 5: **Ablation of Building TTS Models using Data with Background Music.** Curating the training data containing background music results in TTS systems which approach the performance of models trained on recordings without background music. We show MOS ratings as well as ASR CER on three different benchmarks for English data for the development sets of MMS-lab, LJSpeech and FLEURS. The TTS model labeled "no background music" is identical to the last row in Table 4 and we use the MMS-lab development set of the non-drama recording.
 
-We evaluate performance on the development sets of MMS-lab which is in-domain for MMS-lab models, LJSpeech (LJS; \[43\]) which is in-domain for the original VITS setup and FLEURS which is out-of-domain for both.[^26] The audio of FLEURS frequently contains high levels of noise and reverberation and it is relatively uncommon to use it for TTS, however, it does cover a large number of languages and it is out-of-domain with respect to the MMS-lab training data which makes it an interesting evaluation set, particularly for the experiment in §7.5.
+We evaluate performance on the development sets of MMS-lab which is in-domain for MMS-lab models, LJSpeech (LJS; [43]) which is in-domain for the original VITS setup and FLEURS which is out-of-domain for both.[^26] The audio of FLEURS frequently contains high levels of noise and reverberation and it is relatively uncommon to use it for TTS, however, it does cover a large number of languages and it is out-of-domain with respect to the MMS-lab training data which makes it an interesting evaluation set, particularly for the experiment in §7.5.
 
-Table 4 shows that our reduced setup (row 5) generally performs less well than the highly optimized setup of VITS for LJSpeech (row 2; \[50\]) and each design choice (fewer training updates, MMS-lab training data and character inputs) leads to a reduction in quality. In terms of character error rate, the degradation is most pronounced on out-of-domain settings with respect to our reduced setup (row 5) and less so on the in-dmain MMS-lab development set. We stress that these choices enable scaling TTS to over 1,000 languages at manageable compute requirements and no need for language-specific text processing tools.
+Table 4 shows that our reduced setup (row 5) generally performs less well than the highly optimized setup of VITS for LJSpeech (row 2; [50]) and each design choice (fewer training updates, MMS-lab training data and character inputs) leads to a reduction in quality. In terms of character error rate, the degradation is most pronounced on out-of-domain settings with respect to our reduced setup (row 5) and less so on the in-dmain MMS-lab development set. We stress that these choices enable scaling TTS to over 1,000 languages at manageable compute requirements and no need for language-specific text processing tools.
 
 Note that the CER of almost all models on FLEURS data is lower than for the corresponding natural speech and that the MOS scores of the human reference utterances is also lower than for other datasets. We attribute this to the high levels of noise and reverberation in the FLEURS audio which results in increased CER for the original samples compared to the CER of the synthesized samples.
 
@@ -652,7 +652,7 @@ The general methodology of our analysis is to identify a set of biased words in 
 
 #### Identifying Biased Words.
 
-We were not able to find speakers for most of the considered languages of this study and therefore use the following automatic procedure to determine religious words: for each word that occurs in the training data of MMS-lab, we compare the relative token frequency, that is, the rate at which the word type occurs in the MMS-lab data, to the relative token frequency in a general domain corpus; we use Common Crawl \[26\] as a general domain corpus. If the relative word frequency is at least twice as high in MMS-lab compared to Common Crawl, then we add it to the subset of words we include in our study. This enables us to evaluate on 51 languages of the FLEURS corpus since not all languages are covered by MMS-lab and we also need to find data in Common Crawl for each language. The automatic procedure has the added benefit of avoiding any potential biases introduced by human annotators.
+We were not able to find speakers for most of the considered languages of this study and therefore use the following automatic procedure to determine religious words: for each word that occurs in the training data of MMS-lab, we compare the relative token frequency, that is, the rate at which the word type occurs in the MMS-lab data, to the relative token frequency in a general domain corpus; we use Common Crawl [26] as a general domain corpus. If the relative word frequency is at least twice as high in MMS-lab compared to Common Crawl, then we add it to the subset of words we include in our study. This enables us to evaluate on 51 languages of the FLEURS corpus since not all languages are covered by MMS-lab and we also need to find data in Common Crawl for each language. The automatic procedure has the added benefit of avoiding any potential biases introduced by human annotators.
 
 #### Results.
 
@@ -668,7 +668,7 @@ Figure 9: **Analysis of Language Produced by MMS ASR Models.** MMS models genera
 
 Our consultations with Christian ethicists concluded that most Christians would not regard the New Testament, and translations thereof, as too sacred to be used in machine learning. The same is not true for all religious texts: for example, the Quran was originally not supposed to be translated. There is also the risk of religious training data biasing the models with respect to a particular world view, however, our analysis of the language generated by our models suggests that the language produced by the resulting speech recognition models exhibit only little bias compared to baseline models trained on other domains (§8.2).
 
-This project follows a long line of research utilizing the New Testament to train and evaluate machine learning models. The most related project is the CMU Wilderness effort \[10\] which created speech synthesis models for 699 languages using speech and text data from similar sources as our datasets. For machine translation, researchers used data from the Bible both for training and evaluation \[22, 69, 72\]. For speech processing, researchers trained speech synthesis models for ten African languages based on readings of the bible \[70\].
+This project follows a long line of research utilizing the New Testament to train and evaluate machine learning models. The most related project is the CMU Wilderness effort [10] which created speech synthesis models for 699 languages using speech and text data from similar sources as our datasets. For machine translation, researchers used data from the Bible both for training and evaluation [22, 69, 72]. For speech processing, researchers trained speech synthesis models for ten African languages based on readings of the bible [70].
 
 # 9 Conclusions and Open Problems
 
@@ -676,11 +676,11 @@ We presented the first study which scaled speech technology to over one thousand
 
 #### Scaling to even more languages and dialects.
 
-Even though, we built speech systems supporting between 1,100-4,000 languages, there are currently over 7,000 languages being spoken around the world today. Moreover, there are many more dialects which are often not adequately represented in the training data, even for high-resource languages such as English. This can lead to undesirable biases in the performance of these models \[53\].
+Even though, we built speech systems supporting between 1,100-4,000 languages, there are currently over 7,000 languages being spoken around the world today. Moreover, there are many more dialects which are often not adequately represented in the training data, even for high-resource languages such as English. This can lead to undesirable biases in the performance of these models [53].
 
 #### Multi-task models.
 
-Another avenue is to train single models for several downstream tasks such as speech recognition, language identification etc. which can then all be performed by a single model. There has been work on a moderate number of languages \[82\] but we hope that this approach can be scaled to many more languages and with a smaller focus on head languages.
+Another avenue is to train single models for several downstream tasks such as speech recognition, language identification etc. which can then all be performed by a single model. There has been work on a moderate number of languages [82] but we hope that this approach can be scaled to many more languages and with a smaller focus on head languages.
 
 #### Tackling more speech tasks.
 
@@ -918,17 +918,17 @@ CTC assumes every output is conditionally independent of the other outputs given
     P(\boldsymbol{\pi} | X) = \prod_{t=1}^{T} P(\boldsymbol{\pi_t} | t, X) = \prod_{t=1}^{T} y^t_{\pi_t}
 \end{equation}$$
 
-Equation 2 can be computed efficiently using dynamic programming and backtracking. An efficient version of this algorithm is implemented in flashlight \[48\] on CPU. We implement a parallel version on CUDA, incorporating memory optimizations that offload memory to CPU, allowing it to process long audio files efficiently as shown in Algorithm 1.
+Equation 2 can be computed efficiently using dynamic programming and backtracking. An efficient version of this algorithm is implemented in flashlight [48] on CPU. We implement a parallel version on CUDA, incorporating memory optimizations that offload memory to CPU, allowing it to process long audio files efficiently as shown in Algorithm 1.
 
 #### Relationship to Other Alignment Generation Approaches.
 
-For dealing with noisy transcripts, a commonly used alternative to forced alignment is as follows \[75\]: first segment the audio into shorter segments that can be input to an acoustic model composed with a language model and generate a transcription for each segment.[^27] Then align the generated transcription with the original text to determine the audio segment for each word. If the generated transcriptions cannot be well aligned, then these segments are discarded.
+For dealing with noisy transcripts, a commonly used alternative to forced alignment is as follows [75]: first segment the audio into shorter segments that can be input to an acoustic model composed with a language model and generate a transcription for each segment.[^27] Then align the generated transcription with the original text to determine the audio segment for each word. If the generated transcriptions cannot be well aligned, then these segments are discarded.
 
 The advantage of this approach is that it enables alignment when the audio and the text do not correspond entirely to each other. However, the alignments are performed on a segment per segment basis, whereas our forced alignment process performs a global alignment taking the entire sequence into account.
 
 # B *n*-gram Language Models
 
-We train 5-gram language models on Common Crawl data using KenLM \[37\] for each language in FLEURS. For languages that do not use spaces to separate words, we train 20-gram character-level language models. These languages are Mandarin Chinese (cmn), Cantonese Chinese (yue), Japanese (jpn), Thai (tha), Lao (lao), Burmese (mya) and Khmer (khm). The text is pre-processed following Section 3.1.2 and we also remove emojis.[^28].
+We train 5-gram language models on Common Crawl data using KenLM [37] for each language in FLEURS. For languages that do not use spaces to separate words, we train 20-gram character-level language models. These languages are Mandarin Chinese (cmn), Cantonese Chinese (yue), Japanese (jpn), Thai (tha), Lao (lao), Burmese (mya) and Khmer (khm). The text is pre-processed following Section 3.1.2 and we also remove emojis.[^28].
 
 For word-level models, we limit the training data to 40GB and select the 250K most-frequent words as the vocabulary. For character-level models, we limit the training data to 6GB. We provide example commands used for training the LMs below:
 
@@ -938,7 +938,7 @@ For word-level models, we limit the training data to 40GB and select the 250K mo
 `> kenlm/build/bin/lmplz --prune 0 0 0 0 0 1 1 1 2 3 -o 20 trie -S 90% -T /tmp/ < input.txt > output.arpa`\
 For n-gram models trained on the FLEURS training data transcriptions, we build 15-gram character level language models without any pruning on all languages in FLEURS. For the comparison with Whisper, we only use the Common Crawl language models.
 
-We use the CTC beam-search decoder from the Flashlight \[48\] library for decoding our models. For decoding with word-level LMs, we use the lexicon-based decoder of Collobert et al. et al. \[23, 76\] and for character-level LMs, we use the lexicon-free beam-search decoder of Likhomanenko et al. \[61\]. We tune the language model weight and word insertion penalty on the validation set to select the best hyperparameters for decoding the test set.
+We use the CTC beam-search decoder from the Flashlight [48] library for decoding our models. For decoding with word-level LMs, we use the lexicon-based decoder of Collobert et al. et al. [23, 76] and for character-level LMs, we use the lexicon-free beam-search decoder of Likhomanenko et al. [61]. We tune the language model weight and word insertion penalty on the validation set to select the best hyperparameters for decoding the test set.
 
 # C Comparison to Whisper
 
@@ -1219,7 +1219,7 @@ Table 12: **Analysis of Gender Bias.** We compare ASR models trained on MMS-lab 
 
 [^18]: We were not able to obtain the list of languages involved in their comparison to Whisper and therefore resort to a comparison not involving the labeled YouTube data. This has the downside of removing the impact of the labeled datasets of each approach in the comparison.
 
-[^19]: Zhang et al. \[104\] did not perform any additional pre-processing on the reference transcriptions when reporting CER which enables a comparison to their results \[Yu Zhang, personal communication 5 May 2023\].
+[^19]: Zhang et al. [104] did not perform any additional pre-processing on the reference transcriptions when reporting CER which enables a comparison to their results \[Yu Zhang, personal communication 5 May 2023\].
 
 [^20]: RNN-T may benefit particularly from pre-training on unlabeled text data in the case of USM-M, effectively training a strong neural language model.
 
@@ -1233,7 +1233,7 @@ Table 12: **Analysis of Gender Bias.** We compare ASR models trained on MMS-lab 
 
 [^25]: For all 1,107 languages, the following languages use a uroman encoding: Amharic, Gumuz, Korean, Sebat Bet Gurage and Tigrinya.
 
-[^26]: For measuring CER on LJSpeech, we remove punctuation and capitalization of both references and hypothesis using the normalization of Radford et al. \[82\].
+[^26]: For measuring CER on LJSpeech, we remove punctuation and capitalization of both references and hypothesis using the normalization of Radford et al. [82].
 
 [^27]: <https://github.com/mozilla/DSAlign>
 

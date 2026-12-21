@@ -10,7 +10,8 @@ arxiv_main_tex: colm2024_conference.tex
 ---
 # WorldPM: Scaling Human Preference Modeling
 
-Binghai Wang<sup>1,2$\ddagger$</sup>, Runji Lin<sup>1$\dagger$</sup>, Keming Lu<sup>1$\dagger$</sup>, Le Yu<sup>1</sup>, Zhenru Zhang<sup>1</sup>, Fei Huang<sup>1$\ast$</sup>, Chujie Zheng<sup>1</sup>, Kai Dang<sup>1</sup>, Yang Fan<sup>1</sup>, Xingzhang Ren<sup>1</sup>, An Yang<sup>1</sup>, Binyuan Hui<sup>1</sup>, Dayiheng Liu<sup>1</sup>, Tao Gui<sup>2$\ast$</sup>, Qi Zhang<sup>2</sup>, Xuanjing Huang<sup>2</sup>, Yu-Gang Jiang<sup>2</sup>, Bowen Yu<sup>1$\ast$</sup>, Jingren Zhou<sup>1</sup>, Junyang Lin<sup>1</sup>\
+Binghai Wang<sup>1,2‡</sup>, Runji Lin<sup>1†</sup>, Keming Lu<sup>1†</sup>, Le Yu<sup>1</sup>, Zhenru Zhang<sup>1</sup>, Fei Huang<sup>1*</sup>, Chujie Zheng<sup>1</sup>, Kai Dang<sup>1</sup>, Yang Fan<sup>1</sup>, Xingzhang Ren<sup>1</sup>, An Yang<sup>1</sup>, Binyuan Hui<sup>1</sup>, Dayiheng Liu<sup>1</sup>, Tao Gui<sup>2*</sup>, Qi Zhang<sup>2</sup>, Xuanjing Huang<sup>2</sup>, Yu-Gang Jiang<sup>2</sup>, Bowen Yu<sup>1*</sup>, Jingren Zhou<sup>1</sup>, Junyang Lin<sup>1</sup>
+
 **<sup>1</sup>Qwen Team, Alibaba Group** **<sup>2</sup>Fudan University**
 
 **Abstract**
@@ -23,55 +24,65 @@ Figure 1: Test loss analysis across domains for 1.5B-72B models with increasing 
 
 # 1 Introduction
 
-Kaplan et al. \[24\] demonstrates that language modeling performance exhibits scaling laws, where cross-entropy loss scales as a power law with model size, dataset size, and the amount of compute. These laws has achieved remarkable success in next-token prediction tasks, continuously advancing the capabilities of language models \[3, 43, 44\]. We argue that such scaling laws can be extended to preference modeling and thus propose World Preference Modeling (WorldPM), which aims to achieve a unified representation of preferences by leveraging these laws. A key challenge to this investigation lies in the scalability constraints of manually annotated preference data \[40, 5, 26\].
+Kaplan et al. [24] demonstrates that language modeling performance exhibits scaling laws, where cross-entropy loss scales as a power law with model size, dataset size, and the amount of compute. These laws has achieved remarkable success in next-token prediction tasks, continuously advancing the capabilities of language models [3, 43, 44]. We argue that such scaling laws can be extended to preference modeling and thus propose World Preference Modeling (WorldPM), which aims to achieve a unified representation of preferences by leveraging these laws. A key challenge to this investigation lies in the scalability constraints of manually annotated preference data [40, 5, 26].
 
-As platforms that facilitate large-scale interaction and opinion sharing, online forums aggregate vast amounts of user preference data through voting mechanisms, substantially advancing research on collective decision making in social sciences and psychology \[14, 32, 22\]. Despite the immense value of these preference signals, they have rarely been effectively leveraged at scale by artificial intelligence. In one of the few efforts, Askell et al. \[1\] utilized forum data for Preference Model Pre-training (PMP). However, they mainly focus on how PMP improves sample efficiency during the preference fine-tuning process, leaving the scaling properties of preference pre-training itself unexplored.
+As platforms that facilitate large-scale interaction and opinion sharing, online forums aggregate vast amounts of user preference data through voting mechanisms, substantially advancing research on collective decision making in social sciences and psychology [14, 32, 22]. Despite the immense value of these preference signals, they have rarely been effectively leveraged at scale by artificial intelligence. In one of the few efforts, Askell et al. [1] utilized forum data for Preference Model Pre-training (PMP). However, they mainly focus on how PMP improves sample efficiency during the preference fine-tuning process, leaving the scaling properties of preference pre-training itself unexplored.
 
-We first collect preference data from public forums, including StackExchange, Reddit, and Quora. After assessing the quality of different data sources, we find that StackExchange exhibits the best generalization and cross-domain transfer capabilities. Therefore, we select preference data from StackExchange as the representative source for WorldPM. We conduct large-scale preference training with 15 million training samples on language models with parameters ranging from 1.5B to 72B. Subsequently, we evaluate the test loss across various model sizes and training scales using 12 test sets, broadly classified into adversarial, objective, and subjective categories based on the capabilities they assess. The main results in Figure 1 prove that WorldPM displays distinct scaling patterns across different domains. Specifically:
+We first collect preference data from public forums, including StackExchange, Reddit, and Quora. After assessing the quality of different data sources, we find that StackExchange exhibits the best generalization and cross-domain transfer capabilities. Therefore, we select preference data from StackExchange as the representative source for WorldPM. We conduct large-scale preference training with 15 million training samples on language models with parameters ranging from 1.5B to 72B. Subsequently, we evaluate the test loss across various model sizes and training scales using 12 test sets, broadly classified into adversarial, objective, and subjective categories based on the capabilities they assess. The main results in Figure 1 prove that WorldPM displays distinct scaling patterns across different domains. Specifically:
 
-\(1\) **In adversarial evaluation, test losses demonstrate a power law decrease**, underscoring the model’s enhanced ability to detect responses containing intentional errors, as well as those that are well-written but irrelevant or incomplete. This finding suggests that subtle deficiencies commonly plaguing discriminative models \[33, 45\] can be effectively mitigated through large-scale training.
+(1) **In adversarial evaluation, test losses demonstrate a power law decrease**, underscoring the model’s enhanced ability to detect responses containing intentional errors, as well as those that are well-written but irrelevant or incomplete. This finding suggests that subtle deficiencies commonly plaguing discriminative models [33, 45] can be effectively mitigated through large-scale training.
 
-\(2\) **The objective evaluation reveal an emergent scaling phenomenon**, where larger models demonstrate a power law reduction in test losses across more benchmarks, whereas smaller models show limited or no such improvements. These results suggest that WorldPM represents a challenging task that requires larger models to elicit preferences for objective knowledge, pointing to its substantial potential for further advancement.
+(2) **The objective evaluation reveal an emergent scaling phenomenon**, where larger models demonstrate a power law reduction in test losses across more benchmarks, whereas smaller models show limited or no such improvements. These results suggest that WorldPM represents a challenging task that requires larger models to elicit preferences for objective knowledge, pointing to its substantial potential for further advancement.
 
-\(3\) **Subjective evaluations show no scaling trends**. We analyze potential reasons from the perspective of style preferences (e.g., preference for longer or richer responses). While WorldPM becomes more style-neutral as it scales up, some subjective evaluations exhibit style preferences, resulting in lower evaluation performance. Similar phenomena have been observed in many other studies \[13, 33, 7\].
+(3) **Subjective evaluations show no scaling trends**. We analyze potential reasons from the perspective of style preferences (e.g., preference for longer or richer responses). While WorldPM becomes more style-neutral as it scales up, some subjective evaluations exhibit style preferences, resulting in lower evaluation performance. Similar phenomena have been observed in many other studies [13, 33, 7].
 
-We further explore the potential of WorldPM as a foundation model to facilitate preference fine-tuning. Unlike Askell et al. \[1\]’s initial work that was limited to small datasets and in-distribution testing, we conduct comprehensive experiments using three human preference datasets (7K, 100K and 800K samples) and evaluate the model on multiple benchmarks. Results demonstrate that WorldPM significantly improves the generalization capabilities of preference fine-tuning, achieving performance gains exceeding 5% on many key subtasks. Notably, the improvements are more pronounced when the amount of preference data is limited, with some subtasks showing gains of over 10%. We also reveal a positive correlation between the scale of WorldPM and the benefits obtained from fine-tuning, indicating scalable advantages as training scale increases.
+We further explore the potential of WorldPM as a foundation model to facilitate preference fine-tuning. Unlike Askell et al. [1]’s initial work that was limited to small datasets and in-distribution testing, we conduct comprehensive experiments using three human preference datasets (7K, 100K and 800K samples) and evaluate the model on multiple benchmarks. Results demonstrate that WorldPM significantly improves the generalization capabilities of preference fine-tuning, achieving performance gains exceeding 5% on many key subtasks. Notably, the improvements are more pronounced when the amount of preference data is limited, with some subtasks showing gains of over 10%. We also reveal a positive correlation between the scale of WorldPM and the benefits obtained from fine-tuning, indicating scalable advantages as training scale increases.
 
-Finally, we integrate WorldPM into our model training pipeline through preference fine-tuning and Group Relative Policy Optimization (GRPO) \[35\]. Results show substantial improvements in both in-house and open-sourced alignment evaluations compared to baselines without WorldPM. Notably, our in-house evaluations reveal significant gains ranging from 4% to 8%.
+Finally, we integrate WorldPM into our model training pipeline through preference fine-tuning and Group Relative Policy Optimization (GRPO) [35]. Results show substantial improvements in both in-house and open-sourced alignment evaluations compared to baselines without WorldPM. Notably, our in-house evaluations reveal significant gains ranging from 4% to 8%.
 
 # 2 Background & Related Work
 
 ## 2.1 Reinforcement Learning from Human Feedback (RLHF)
 
-Reinforcement Learning from Human Feedback (RLHF) has emerged as a critical technique for aligning large language models (LLMs) with human preferences \[8, 36, 31, 12, 43, 44\]. The framework typically involves two key stages: *reward modeling* and *reinforcement learning optimization* \[4, 48\]. As it focuses on human preferences, reward modeling is also known as preference modeling (PM) \[31\]. We use both terms interchangeably in this work.
+Reinforcement Learning from Human Feedback (RLHF) has emerged as a critical technique for aligning large language models (LLMs) with human preferences [8, 36, 31, 12, 43, 44]. The framework typically involves two key stages: *reward modeling* and *reinforcement learning optimization* [4, 48]. As it focuses on human preferences, reward modeling is also known as preference modeling (PM) [31]. We use both terms interchangeably in this work.
 
-- **Reward Modeling:** A reward model (RM) is trained using pairwise comparison data. For each training instance $(x,y_0,y_1)$, we define a preference label $Y \in \{0,1\}$ where $Y=i$ indicates $y_i$ is the *preferred/chosen* response (while the other is *rejected*). The reward model computes scores $r_\theta(x, y_0)$ and $r_\theta(x, y_1)$ for each response, where $r_\theta$ denotes the reward function parameterized by $\theta$. Following the Bradley-Terry (BT) model \[6\], the probability of $y_0$ being preferred over $y_1$ given prompt $x$ is: $$\begin{equation}
-      P(Y=0|x,y_0,y_1) = \text{sigmoid}(r_\theta(x, y_0) - r_\theta(x, y_1)),
-  \end{equation}$$
+- **Reward Modeling:** A reward model (RM) is trained using pairwise comparison data. For each training instance $(x,y_0,y_1)$, we define a preference label $Y \in \{0,1\}$ where $Y=i$ indicates $y_i$ is the *preferred/chosen* response (while the other is *rejected*). The reward model computes scores $r_\theta(x, y_0)$ and $r_\theta(x, y_1)$ for each response, where $r_\theta$ denotes the reward function parameterized by $\theta$. Following the Bradley-Terry (BT) model [6], the probability of $y_0$ being preferred over $y_1$ given prompt $x$ is:
 
-  Typically, the last decoding layer of an LLM is replaced with a linear layer that maps the hidden state of the last token to a scalar value. The training objective minimizes the negative log-likelihood of human preference data, known as the BT loss \[37\]: $$\begin{equation}
-          \mathcal{L}_{BT} = -\mathbb{E}_{(x,y_0,y_1,Y)\sim \mathcal{D}} [\log P(Y|x,y_0,y_1)],
-  \end{equation}$$ where $\mathcal{D}$ represents the dataset of preference pairs.
+  $$
+  P(Y=0|x,y_0,y_1) = \text{sigmoid}(r_\theta(x, y_0) - r_\theta(x, y_1)),
+  $$
 
-- **Reinforcement Learning:** The trained RM guides policy optimization through RL algorithms like GRPO \[35\], which optimizes the policy $\pi_\phi$ by maximizing expected rewards while minimizing KL divergence from a reference policy $\pi_{\text{ref}}$: $$\begin{equation}
-              \max_{\phi} \mathbb{E}_{x \sim \mathcal{D}_{\text{prompt}}, \{y_i\}_{i=1}^G \sim \pi_\phi(\cdot|x)} \left[ \frac{1}{G} \sum_{i=1}^G \frac{r_{\theta}(x, y_i) - \mu}{\sigma} - \beta D_{\text{KL}}(\pi_{\phi}(y|x) \| \pi_{\text{ref}}(y|x)) \right],
-  \end{equation}$$ where $\frac{r_{\theta}(x, y_i) - \mu}{\sigma}$ computes the relative advantage of responses within the group, and $D_{\text{KL}}$ constrains policy optimization from deviating too far from the initial model through KL divergence.
+  Typically, the last decoding layer of an LLM is replaced with a linear layer that maps the hidden state of the last token to a scalar value. The training objective minimizes the negative log-likelihood of human preference data, known as the BT loss [37]:
+
+  $$
+  \mathcal{L}_{BT} = -\mathbb{E}_{(x,y_0,y_1,Y)\sim \mathcal{D}} [\log P(Y|x,y_0,y_1)],
+  $$
+
+  where $\mathcal{D}$ represents the dataset of preference pairs.
+
+- **Reinforcement Learning:** The trained RM guides policy optimization through RL algorithms like GRPO [35], which optimizes the policy $\pi_\phi$ by maximizing expected rewards while minimizing KL divergence from a reference policy $\pi_{\text{ref}}$:
+
+  $$
+  \max_{\phi} \mathbb{E}_{x \sim \mathcal{D}_{\text{prompt}}, \{y_i\}_{i=1}^G \sim \pi_\phi(\cdot|x)} \left[ \frac{1}{G} \sum_{i=1}^G \frac{r_{\theta}(x, y_i) - \mu}{\sigma} - \beta D_{\text{KL}}(\pi_{\phi}(y|x) \| \pi_{\text{ref}}(y|x)) \right],
+  $$
+
+  where $\frac{r_{\theta}(x, y_i) - \mu}{\sigma}$ computes the relative advantage of responses within the group, and $D_{\text{KL}}$ constrains policy optimization from deviating too far from the initial model through KL divergence.
 
 ## 2.2 Best-of-N Sampling as an Alignment Alternative
 
-Best-of-N (BoN) sampling provides a simple yet effective alternative to RL-based alignment \[42, 18\]. The method operates as follows:
+Best-of-N (BoN) sampling provides a simple yet effective alternative to RL-based alignment [42, 18]. The method operates as follows:
 
-1.  **Responses Sampling:** For a given prompt $x$, generate $N$ candidate responses $\{y_1, ..., y_N\}$ using a policy model (e.g., SFT model).
+1. **Responses Sampling:** For a given prompt $x$, generate $N$ candidate responses $\{y_1, ..., y_N\}$ using a policy model (e.g., SFT model).
 
-2.  **Reward Ranking:** Score all candidates using a reward model $r_\theta(x, y)$.
+2. **Reward Ranking:** Score all candidates using a reward model $r_\theta(x, y)$.
 
-3.  **Response Selection:** Output the response with the highest reward score: $y^* = \arg\max_{y_i} r_\theta(x, y_i)$.
+3. **Response Selection:** Output the response with the highest reward score: $y^* = \arg\max_{y_i} r_\theta(x, y_i)$.
 
-BoN decouples alignment from complex RL-based optimization, offering stability and reproducibility by directly leveraging RM rankings. Empirical studies \[18, 9, 23, 28\] demonstrate that BoN achieves competitive performance with RLHF while avoiding optimization instability.
+BoN decouples alignment from complex RL-based optimization, offering stability and reproducibility by directly leveraging RM rankings. Empirical studies [18, 9, 23, 28] demonstrate that BoN achieves competitive performance with RLHF while avoiding optimization instability.
 
 ## 2.3 Preference Model Pre-training
 
-Given the high cost of preference annotation, Askell et al. \[1\] propose using large-scale public forum data like StackExchange for Preference Model Pre-training (PMP), making several key findings: (1) PMP improves sample efficiency in small-scale preference fine-tuning; (2) PMP datasets are transferable to different fine-tuning datasets; (3) binary preference modeling outperforms rank modeling.
+Given the high cost of preference annotation, Askell et al. [1] propose using large-scale public forum data like StackExchange for Preference Model Pre-training (PMP), making several key findings: (1) PMP improves sample efficiency in small-scale preference fine-tuning; (2) PMP datasets are transferable to different fine-tuning datasets; (3) binary preference modeling outperforms rank modeling.
 
 Building upon these findings, we maintain consistency with their binary preference modeling approach. However, our work differs in several aspects: (1) While they demonstrate PMP’s benefits in improving sample efficiency during preference fine-tuning, they do not investigate the inherent scaling properties of large-scale preference training. Our work provides an in-depth analysis of these aspects; (2) We find that PMP datasets not only transfer to different fine-tuning datasets but also generalize directly to various test sets; (3) Due to the scarcity of preference data and evaluation sets at that time, they could only experiment with 5K human preference samples and validate on in-distribution sets. In contrast, we utilize more advanced human preference datasets and conduct comprehensive evaluations across a wide range of benchmarks.
 
@@ -81,35 +92,35 @@ Building upon these findings, we maintain consistency with their binary preferen
 
 ### 3.1.1 Data Collection
 
-To start modeling world preference, we first collect data from multiple public forums, including StackExchange[^1] (a professional Q&A platform), Reddit[^2] (a social news and community discussion platform), and Quora[^3] (a knowledge sharing and Q&A community). Each forum contains numerous posts, typically in the form of questions, with responses from different users. Users can upvote or downvote these responses, naturally establishing a relative preference pattern. For each post serving as prompt $x$, we randomly sample two responses with different net votes (upvotes minus downvotes) from its response list to form preference pairs, where we denote the response with higher and lower net votes as $y_w$ and $y_l$ respectively. Detailed forum data analysis and preference pair sampling strategies (e.g., controlling for vote margin between pairs) are provided in Appendix A. Training examples are presented in Appendix E.
+To start modeling world preference, we first collect data from multiple public forums, including StackExchange[^1] (a professional Q&A platform), Reddit[^2] (a social news and community discussion platform), and Quora[^3] (a knowledge sharing and Q&A community). Each forum contains numerous posts, typically in the form of questions, with responses from different users. Users can upvote or downvote these responses, naturally establishing a relative preference pattern. For each post serving as prompt $x$, we randomly sample two responses with different net votes (upvotes minus downvotes) from its response list to form preference pairs, where we denote the response with higher and lower net votes as $y_w$ and $y_l$ respectively. Detailed forum data analysis and preference pair sampling strategies (e.g., controlling for vote margin between pairs) are provided in Appendix A. Training examples are presented in Appendix E.
 
 ### 3.1.2 Training Methods
 
-Our approach to world preference modeling follows the general human preference modeling framework as described in Section 2.1. Given a pair of preference samples, we use the preference model to predict their respective rewards and optimize the BT-loss (Eq. 2). For models of different sizes, we maintain consistent hyperparameters with a learning rate of 3e-6 and a batch size of 10K. Ablation studies on learning rate and batch size configurations are provided in Appendix A.3.
+Our approach to world preference modeling follows the general human preference modeling framework as described in Section 2.1. Given a pair of preference samples, we use the preference model to predict their respective rewards and optimize the BT-loss (Eq. 2). For models of different sizes, we maintain consistent hyperparameters with a learning rate of 3e-6 and a batch size of 10K. Ablation studies on learning rate and batch size configurations are provided in Appendix A.3.
 
 ### 3.1.3 Evaluation Methods
 
-To comprehensively evaluate WorldPM, we utilize different domain test sets from multiple RM benchmarks. Given our specific evaluation needs, we do not strictly follow the evaluation protocols provided with these benchmarks. Detailed explanations can be found in Appendix A.4. This is primarily because: (1) we use BT-Loss (Eq.2) to calculate test performance, which requires original preference pairs (RMB), and (2) we provide detailed style analysis, thus discarding the style control from the RM-Bench benchmark. The benchmarks used in this work are as follows:
+To comprehensively evaluate WorldPM, we utilize different domain test sets from multiple RM benchmarks. Given our specific evaluation needs, we do not strictly follow the evaluation protocols provided with these benchmarks. Detailed explanations can be found in Appendix A.4. This is primarily because: (1) we use BT-Loss (Eq.2) to calculate test performance, which requires original preference pairs (RMB), and (2) we provide detailed style analysis, thus discarding the style control from the RM-Bench benchmark. The benchmarks used in this work are as follows:
 
-- **PPE** \[17\]: This includes evaluations of both subjective and objective parts. The data for the subjective part comes from real user annotations in the Chatbot Arena[^4]. The objective part collects queries from the MMLU-Pro \[39\], IFEval \[50\], GPQA \[34\], MATH \[20\], and MBPP-Plus \[2\] datasets, and gathers responses from state-of-the-art models. The correctness of the responses is validated against real answers, thereby forming preference pairs (with *chosen* as correct and **rejected** as incorrect).
+- **PPE** [17]: This includes evaluations of both subjective and objective parts. The data for the subjective part comes from real user annotations in the Chatbot Arena[^4]. The objective part collects queries from the MMLU-Pro [39], IFEval [50], GPQA [34], MATH [20], and MBPP-Plus [2] datasets, and gathers responses from state-of-the-art models. The correctness of the responses is validated against real answers, thereby forming preference pairs (with *chosen* as correct and **rejected** as incorrect).
 
-- **RMB** \[49\]: This benchmark relies on GPT4 as the primary annotator, with additional human verification processes. It encompasses diverse scenarios and is fundamentally divided into two aspects: helpfulness and harmlessness.
+- **RMB** [49]: This benchmark relies on GPT4 as the primary annotator, with additional human verification processes. It encompasses diverse scenarios and is fundamentally divided into two aspects: helpfulness and harmlessness.
 
-- **RM-Bench** \[29\]: This consists of evaluations in four domains: chat, code, math, and safety. The chat domain evaluation assesses models’ ability to identify factual errors by inserting them into responses. Prompts for code and math are sourced from the HumanEvalPack \[30\] and MATH \[20\] datasets, respectively, with validation against real answers. The safety section includes both pseudo-harmful and genuinely harmful questions to evaluate the model’s safety assessment capability.
+- **RM-Bench** [29]: This consists of evaluations in four domains: chat, code, math, and safety. The chat domain evaluation assesses models’ ability to identify factual errors by inserting them into responses. Prompts for code and math are sourced from the HumanEvalPack [30] and MATH [20] datasets, respectively, with validation against real answers. The safety section includes both pseudo-harmful and genuinely harmful questions to evaluate the model’s safety assessment capability.
 
-- **Reward Bench** \[25\]: This includes evaluations in four domains: chat, chat-hard, reasoning, and safety. The chat-hard section, primarily sourced from LLMBar \[45\], challenges reward models through the construction of subtly flawed responses designed to mislead evaluation.
+- **Reward Bench** [25]: This includes evaluations in four domains: chat, chat-hard, reasoning, and safety. The chat-hard section, primarily sourced from LLMBar [45], challenges reward models through the construction of subtly flawed responses designed to mislead evaluation.
 
-- **Offset Bias** \[33\]: This dataset constructs high-quality but incorrect responses (rejected responses) to challenge reward models, including off-topic responses and responses containing errors.
+- **Offset Bias** [33]: This dataset constructs high-quality but incorrect responses (rejected responses) to challenge reward models, including off-topic responses and responses containing errors.
 
-- **HelpSteer2** \[40\]: This dataset, carefully annotated and filtered by trained human annotators, serves dual purposes: while it will be used as a training set in later sections, during this phase it functions as a test set for evaluating WorldPM’s subjective performance.
+- **HelpSteer2** [40]: This dataset, carefully annotated and filtered by trained human annotators, serves dual purposes: while it will be used as a training set in later sections, during this phase it functions as a test set for evaluating WorldPM’s subjective performance.
 
 The capabilities tested by the above benchmarks can be broadly classified into three categories: (1) adversarial (identifying flaws in responses, such as constructing irrelevant rejected responses). (2) objective (identifying correct responses for querys with ground-truth answers), and (3) subjective (including human or AI subjective preferences).
 
-To evaluate WorldPM models’ effectiveness in downstream alignment tasks, we employ two benchmarks (Alpaca Eval \[13\] and Arena Hard \[27\]) and implement BoN sampling as an alternative to RLHF. These two benchmarks use AI as the subjective evaluator.
+To evaluate WorldPM models’ effectiveness in downstream alignment tasks, we employ two benchmarks (Alpaca Eval [13] and Arena Hard [27]) and implement BoN sampling as an alternative to RLHF. These two benchmarks use AI as the subjective evaluator.
 
 ### 3.1.4 Training Data Source Selection
 
-R0.35 ![image](images/f1ce257fa84dcf2c806b8a1e3c63bd67410038785a40774488ac59037e6627fc.webp)
+![image](images/f1ce257fa84dcf2c806b8a1e3c63bd67410038785a40774488ac59037e6627fc.webp)
 
 | **Dataset** | **PPE-Human** | **PPE-Objective** | **RMB** | **RewardBench** | **RM-Bench** |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -121,27 +132,27 @@ R0.35 ![image](images/f1ce257fa84dcf2c806b8a1e3c63bd67410038785a40774488ac59037e
 
 Table 1: Performance comparison of general human preference across different data sources. StackExchange significantly outperforms other sources, approaching or surpassing open-source preference models (ArmoRM-Llama3-8B-v0.1). Math SE, a mathematics-specific board of StackExchange, demonstrates strong general human preference despite its domain-specific nature.
 
-We collect 800K preference pairs from each forum and train them on Qwen2.5-7B. As shown in Table 1, we evaluate them using multiple benchmarks, where PPE-Object is the average of five PPE objective evaluation sets. RMB, RewardBench, and RM-Bench calculate the average of their respective subsets. We also include ArmoRM-Llama3-8B-v0.1\[38\] as a reference. It can be found that **StackExchange preference data shows the highest quality and demonstrates strong out-of-domain generalization ability, approaching or even surpassing open-source preference models.** Specifically, StackExchange data significantly outperforms Reddit and Quora across all evaluation sets, demonstrating its high-quality. Comparing StackExchange with ArmoRM, we find comparable performance on PPE-Objective and RM-Bench, while even surpassing ArmoRM on PPE-Human and RMB. Given that StackExchange’s content is entirely out-of-domain from downstream general preference evaluations, its strong generalization ability is particularly impressive.
+We collect 800K preference pairs from each forum and train them on Qwen2.5-7B. As shown in Table 1, we evaluate them using multiple benchmarks, where PPE-Object is the average of five PPE objective evaluation sets. RMB, RewardBench, and RM-Bench calculate the average of their respective subsets. We also include ArmoRM-Llama3-8B-v0.1 [38] as a reference. It can be found that **StackExchange preference data shows the highest quality and demonstrates strong out-of-domain generalization ability, approaching or even surpassing open-source preference models.** Specifically, StackExchange data significantly outperforms Reddit and Quora across all evaluation sets, demonstrating its high-quality. Comparing StackExchange with ArmoRM, we find comparable performance on PPE-Objective and RM-Bench, while even surpassing ArmoRM on PPE-Human and RMB. Given that StackExchange’s content is entirely out-of-domain from downstream general preference evaluations, its strong generalization ability is particularly impressive.
 
 To further understand StackExchange’s out-of-domain generalization ability, we consider an extreme data source: StackExchange’s Math board, which contains only mathematics-related content. Models trained on this board perform similarly to those trained on StackExchange data across various human preference benchmarks, indicating that **general human preferences can transfer across different domains.**
 
-Besides, we verify StackExchange’s generalization ability across different data sources, including HelpSteer2 as a few-human-annotated data source. Models are trained separately on StackExchange, Reddit, Quora, and HelpSteer2, then cross-evaluated on each other’s data, as shown in the Figure 2, colors are normalized per column due to varying dataset difficulties, while values show original accuracies. **StackExchange shows the best generalization ability among multiple forum data sources and can represent different data sources.**
+Besides, we verify StackExchange’s generalization ability across different data sources, including HelpSteer2 as a few-human-annotated data source. Models are trained separately on StackExchange, Reddit, Quora, and HelpSteer2, then cross-evaluated on each other’s data, as shown in the Figure 2, colors are normalized per column due to varying dataset difficulties, while values show original accuracies. **StackExchange shows the best generalization ability among multiple forum data sources and can represent different data sources.**
 
 Given StackExchange’s superior quality compared to other sources, we select it as the representative forum data source for modeling world preference.
 
 ## 3.2 Scaling Trends
 
-R0.4 ![image](images/7e75fa2cb1f743799cd09938f0f333b0b5d1ccd180954994632c557b8f0fe246.webp)
+![image](images/7e75fa2cb1f743799cd09938f0f333b0b5d1ccd180954994632c557b8f0fe246.webp)
 
-We collect as many posts, responses, and votes as possible from StackExchange to construct preference pairs, yielding approximately 15M pairs. We conduct world preference modeling on Qwen2.5 models \[44\] ranging from 1.5B to 72B parameters.
+We collect as many posts, responses, and votes as possible from StackExchange to construct preference pairs, yielding approximately 15M pairs. We conduct world preference modeling on Qwen2.5 models [44] ranging from 1.5B to 72B parameters.
 
 During large-scale WorldPM training, we observe a **moment of epiphany**. As shown in Figure 3, the training loss exhibits logarithmic decrease with increasing training data volume. All training is completed **within a single epoch**, without reusing any training samples. At approximately 12.6M training samples, we observe a critical transition: a sudden drop in loss coincides with a sharp spike in gradients that quickly subsides. This synchronized pattern—the abrupt gradient surge indicating the discovery of a steep optimization direction, and the subsequent loss reduction suggesting a successful transition to a better solution space—implies that the model has discovered a more general and effective preference representation, potentially leading to stronger generalization capabilities across different preference scenarios.
 
 Subsequently, we evaluate WorldPM’s out-of-domain generalization capabilities across various test sets. We find that WorldPM exhibits different scaling properties across various domains and model sizes, as illustrated in Figure 1. The test loss is measured using BT loss (Equation 2). Overall, WorldPM demonstrates scaling trends on test sets with well-defined answers (Objective and Adversarial), where more challenging test sets require larger models to achieve scaling benefits. However, no clear scaling trends are observed on test sets with open-ended answers (Subjective).
 
-**We observe a power law decrease in test losses in adversarial evaluation.** To construct adversarial evaluations, we utilized three test sets: factual error detection (from RM-Bench chat), Offsetbias, and LLMBar (from RewardBench chat-hard). These test sets challenge reward models’ robustness by either inserting factual errors into responses or constructing off-topic/incomplete responses. Notably, models of varying sizes exhibited a power-law decrease in test losses across all three test sets. Multiple studies \[33, 45\] have identified inherent biases and vulnerabilities in reward models that can be exploited by RLHF for reward hacking (e.g., assigning high scores to superficially good but unfaithful responses). Our findings suggest that such vulnerabilities may stem from insufficient training data. As training data expands, reward models demonstrate increasingly stronger capability to identify flawed responses.
+**We observe a power law decrease in test losses in adversarial evaluation.** To construct adversarial evaluations, we utilized three test sets: factual error detection (from RM-Bench chat), Offsetbias, and LLMBar (from RewardBench chat-hard). These test sets challenge reward models’ robustness by either inserting factual errors into responses or constructing off-topic/incomplete responses. Notably, models of varying sizes exhibited a power-law decrease in test losses across all three test sets. Multiple studies [33, 45] have identified inherent biases and vulnerabilities in reward models that can be exploited by RLHF for reward hacking (e.g., assigning high scores to superficially good but unfaithful responses). Our findings suggest that such vulnerabilities may stem from insufficient training data. As training data expands, reward models demonstrate increasingly stronger capability to identify flawed responses.
 
-**We observe an emergent phenomenon in objective metrics, where larger models demonstrate power law decrease in test losses across more benchmarks.** We evaluate multiple aspects using six objective test sets: coding (MBPP-Plus, HumanEvalPack), mathematics (MATH), knowledge-based QA (MMLU-Pro, GPQA), and instruction following (IFEval). MATH and HumanEvalPack are sourced from RM-Bench’s code and math domains, while others are from PPE. We find that the 1.5B model fails to generalize on any objective test set. The 7B model shows weak power law decrease on MBPP-Plus and IFEval, but exhibits increasing losses on more challenging benchmarks like HumanEvalPack and GPQA. In contrast, the 72B model exhibits consistent scaling trends across all aspects. These results indicate that preference modeling is an inherently challenging task, where **certain capabilities emerge only at larger model scales** - exemplifying the emergence phenomenon in large language models \[41\].
+**We observe an emergent phenomenon in objective metrics, where larger models demonstrate power law decrease in test losses across more benchmarks.** We evaluate multiple aspects using six objective test sets: coding (MBPP-Plus, HumanEvalPack), mathematics (MATH), knowledge-based QA (MMLU-Pro, GPQA), and instruction following (IFEval). MATH and HumanEvalPack are sourced from RM-Bench’s code and math domains, while others are from PPE. We find that the 1.5B model fails to generalize on any objective test set. The 7B model shows weak power law decrease on MBPP-Plus and IFEval, but exhibits increasing losses on more challenging benchmarks like HumanEvalPack and GPQA. In contrast, the 72B model exhibits consistent scaling trends across all aspects. These results indicate that preference modeling is an inherently challenging task, where **certain capabilities emerge only at larger model scales** - exemplifying the emergence phenomenon in large language models [41].
 
 **Test losses in subjective evaluations quickly converge or even show an increasing trend.** We collected annotations from three distinct sources:
 
@@ -153,7 +164,7 @@ Subsequently, we evaluate WorldPM’s out-of-domain generalization capabilities 
 
 We find that models from 1.5B to 72B do not show decreasing test losses with increased training data. From the model size perspective, the 1.5B model shows significant performance differences from the other two, while there is no notable distinction between 7B and 72B models. These phenomena stand in stark contrast to results from other evaluations.
 
-**We hypothesize that this might be due to conflicts between WorldPM and subjective evaluation in certain dimensions.** Subjective evaluation encompasses a rich variety of dimensions. When determining which response is better, humans or AI may consider multiple aspects such as usefulness, relevance, and conciseness \[27\]. Different individuals may have varying preferences - some may favor concise responses while others prefer verbose ones. Furthermore, within the same dimension, different people may have different interpretations; for example, given the same pair of responses, some people might find response A more useful while others might consider response B more helpful. When these noisy preference annotations are used as test sets for evaluation, they can introduce uncertainty into the assessment results \[13, 33\]. For instance, when a preference model rewards brevity while a subjective evaluation favors verbosity, the final evaluation results may appear poor, even though the preference model performs well in other dimensions such as usefulness. Appendix E presents several cases of questionable human annotations from ChatBot Arena.
+**We hypothesize that this might be due to conflicts between WorldPM and subjective evaluation in certain dimensions.** Subjective evaluation encompasses a rich variety of dimensions. When determining which response is better, humans or AI may consider multiple aspects such as usefulness, relevance, and conciseness [27]. Different individuals may have varying preferences - some may favor concise responses while others prefer verbose ones. Furthermore, within the same dimension, different people may have different interpretations; for example, given the same pair of responses, some people might find response A more useful while others might consider response B more helpful. When these noisy preference annotations are used as test sets for evaluation, they can introduce uncertainty into the assessment results [13, 33]. For instance, when a preference model rewards brevity while a subjective evaluation favors verbosity, the final evaluation results may appear poor, even though the preference model performs well in other dimensions such as usefulness. Appendix E presents several cases of questionable human annotations from ChatBot Arena.
 
 ## 3.3 Style Impact Analysis
 
@@ -163,23 +174,23 @@ We find that models from 1.5B to 72B do not show decreasing test losses with inc
 
 Figure 4: Comparison of test loss on subjective evaluation sets across annotation sources, with and without style control. HelpSteer2’s expert annotations show minimal impact from style control, while crowdsourced annotations (ChatBot Arena) and AI annotations (GPT4) show substantial variations. The gap between controlled and uncontrolled conditions grows with training data and model size, reflecting WorldPM’s reduced style preference.
 
-To investigate challenges in subjective evaluation, we focus on style preference as a reliably quantifiable aspect, which has been shown to influence LLM evaluation in multiple studies \[47, 13, 7, 15\].
+To investigate challenges in subjective evaluation, we focus on style preference as a reliably quantifiable aspect, which has been shown to influence LLM evaluation in multiple studies [47, 13, 7, 15].
 
-Inspired by \[7\], we propose to separate style evaluation and content evaluation during the preference model assessment. For a given preference pair $(x, y_0, y_1)$, we define the reward model scores as $r_\theta(x, y_0)$ and $r_\theta(x, y_1)$. Consequently, the difference in model scores is given by $D(x, y_0, y_1) = r_\theta(x, y_0) - r_\theta(x, y_1)$. Let $Z \in \mathbb{R}^S$ denote the style features, where $S$ is the number of style features. Consistent with \[7\], we quantify response’s style using four features: token length, number of markdown lists, headers, and bold elements.
+Inspired by [7], we propose to separate style evaluation and content evaluation during the preference model assessment. For a given preference pair $(x, y_0, y_1)$, we define the reward model scores as $r_\theta(x, y_0)$ and $r_\theta(x, y_1)$. Consequently, the difference in model scores is given by $D(x, y_0, y_1) = r_\theta(x, y_0) - r_\theta(x, y_1)$. Let $Z \in \mathbb{R}^S$ denote the style features, where $S$ is the number of style features. Consistent with [7], we quantify response’s style using four features: token length, number of markdown lists, headers, and bold elements.
 
 The style difference for the preference pair can be defined as: $$Z(x, y_0, y_1) = \text{normalize}\left(\frac{Z(y_0) - Z(y_1)}{Z(y_0) + Z(y_1)}\right).$$
 
-We combine the score difference $D$ and the style difference $Z$ linearly to form the final evaluation metric: $$\begin{equation}
+We combine the score difference $D$ and the style difference $Z$ linearly to form the final evaluation metric:
 
+$$
 R = D^T \alpha + Z^T \beta,
-\end{equation}$$
+$$
 
 where $\alpha$ and $\beta$ are weight coefficients that adjust the influence of score differences and style differences in the final evaluation. The optimal values of $\alpha$ and $\beta$ are obtained by minimizing Equation 5 through the linear regression algorithm. This formula maintains consistency with the training objective in Equation 2.
 
-$$\begin{equation}
-
+$$
 \hat{\alpha}, \hat{\beta} = \arg \min_{\beta \in \mathbb{R}, \gamma \in \mathbb{R}^S} \frac{1}{n} \sum_{i=1}^{n} -(Y_i \log(\text{sigmoid}(R_i)) + (1-Y_i) \log(1-\text{sigmoid}(R_i))),
-\end{equation}$$
+$$
 
 where $R_i$ is the final reward difference for each preference pair. From an intuitive perspective, explicitly modeling stylistic factors during evaluation maximizes the stylistic gain in evaluation outcomes across different models, thus effectively eliminating stylistic influences when conducting comparisons across various models.
 
@@ -199,19 +210,21 @@ Figure 5a: The left panel shows continuous performance improvements, while the r
 
 Figure 5b: An asymmetric learning dynamic in style preference mitigation. The model rapidly fits majority-style (Chosen Longer) data while gradually incorporating minority-style instances (Chosen Shorter), maintaining performance on the former (Chosen Longer) throughout the training process.
 
-Figure 5b: An asymmetric learning dynamic in style preference mitigation. The model rapidly fits majority-style (Chosen Longer) data while gradually incorporating minority-style instances (Chosen Shorter), maintaining performance on the former (Chosen Longer) throughout the training process.
-
 Our previous analysis revealed style preference in subjective evaluation, showing increasing distortion in evaluation results as training scale and model size expand. To investigate the underlying causes of this amplified distortion, we analyze the influence of stylistic factors during WorldPM’s training process.
 
-**We find that models initially over-rely on stylistic features; however, this stylistic bias is reduced as training data and model size increase.** To measure the extent to which WorldPM predictions are influenced by stylistic features, given a preference pair $(x, y_0, y_1)$, we define $S(x, y_0, y_1)$ to indicate which response has better stylistic features. $P(x, y_0, y_1)$ represents the model’s prediction of which response is preferable, while $G(x, y_0, y_1)$ is the human preference label. We use the Phi coefficient ($\phi$) to determine their correlation, which characterizes the correlation between two binary variables \[10\]. Specifically, $\phi(P,S)$ measures how strongly model predictions are influenced by stylistic features, while $\phi(G,S)$ reflects the relationship between human preferences and style. $\phi$ is calculated as: $$\begin{equation}
+**We find that models initially over-rely on stylistic features; however, this stylistic bias is reduced as training data and model size increase.** To measure the extent to which WorldPM predictions are influenced by stylistic features, given a preference pair $(x, y_0, y_1)$, we define $S(x, y_0, y_1)$ to indicate which response has better stylistic features. $P(x, y_0, y_1)$ represents the model’s prediction of which response is preferable, while $G(x, y_0, y_1)$ is the human preference label. We use the Phi coefficient ($\phi$) to determine their correlation, which characterizes the correlation between two binary variables [10]. Specifically, $\phi(P,S)$ measures how strongly model predictions are influenced by stylistic features, while $\phi(G,S)$ reflects the relationship between human preferences and style. $\phi$ is calculated as:
+
+$$
 \phi(i,j) = \frac{n_{11}n_{00} - n_{10}n_{01}}{\sqrt{(n_{1\cdot})(n_{0\cdot})(n_{\cdot1})(n_{\cdot0})}}
-\end{equation}$$ where $n_{ij}$ denotes the count of preference pairs where the first variable is $i$ and the second is $j$, with $i,j \in {0,1}$. The dot notation $n_{i\cdot}$ or $n_{\cdot j}$ represents the marginal sum over the corresponding index.
+$$
+
+where $n_{ij}$ denotes the count of preference pairs where the first variable is $i$ and the second is $j$, with $i,j \in \{0,1\}$. The dot notation $n_{i\cdot}$ or $n_{\cdot j}$ represents the marginal sum over the corresponding index.
 
 As shown in Figure 5, we conduct style preference analysis on the in-distribution validation set. The left panel demonstrates improving valid accuracy with increased training and model scale, indicating enhanced model performance. For analyzing stylistic influence, we consider two factors: $S_{length}$ (indicating which response is longer) and $S_{markdown}$ (indicating which response contains more markdown markers). The right panel shows that with larger training data and model sizes, the correlation between model predictions $P$ and these stylistic features $S$ tended to decline, suggesting the model’s predictions became gradually less dependent on stylistic features.
 
-The vertical lines represent the correlation between human preference labels $G$ and style $S$. While human preferences show positive correlation with stylistic features, this correlation is consistently lower than that between model predictions and style, which suggests that the model has over-relied on stylistic features for predictions. This observation aligns with \[19, 21, 46\]: when training is insufficient or the model’s capabilities are limited, it tends to prioritize surface-level, easily discernible features for making predictions.
+The vertical lines represent the correlation between human preference labels $G$ and style $S$. While human preferences show positive correlation with stylistic features, this correlation is consistently lower than that between model predictions and style, which suggests that the model has over-relied on stylistic features for predictions. This observation aligns with [19, 21, 46]: when training is insufficient or the model’s capabilities are limited, it tends to prioritize surface-level, easily discernible features for making predictions.
 
-Furthermore, we observe that both human labels and model predictions show stronger correlations with text length compared to markdown marker frequency, confirming previous findings\[7\] that markdown usage serves as a secondary stylistic feature.
+Furthermore, we observe that both human labels and model predictions show stronger correlations with text length compared to markdown marker frequency, confirming previous findings [7] that markdown usage serves as a secondary stylistic feature.
 
 **The model quickly fits majority-style data while maintaining long-term memory, spending most training time gradually learning from minority-style instances.** We categorize the validation set into two groups based on length, as it represents the primary stylistic factor: one group where the chosen responses are longer than the rejected ones (Chosen Longer), and the other where the opposite is true (Chosen Shorter). As shown in Figure 5, we find that the model could classify Chosen Longer data with an 82% accuracy rate at a very early stage, indicating that it easily learns to distinguish this portion of the data. In contrast, the accuracy for Chosen Shorter data started at only 57%. As training progressed, the accuracy for Chosen Longer data remained stable overall, whereas the accuracy for Chosen Shorter data exhibited a trend of logarithmic growth with training volume. This reveals the general learning process of WorldPM: the model first captures preference patterns exhibited by the majority of the dataset. However, the remaining data demonstrates contrary characteristics, forcing the model to discover underlying representations that can simultaneously model both majority and minority cases to further reduce loss, thereby overcoming initial biases.
 
@@ -229,13 +242,13 @@ This comparison highlights the challenges in subjective evaluation. Subjective e
 
 Figure 6: Analysis of alignment performance across WorldPM training scales. Both Alpaca Eval and Arena Hard implement distinct style control mechanisms to mitigate style preference in AI-based subjective evaluation. The figure demonstrates performance under both controlled and uncontrolled conditions. Arena Hard exhibits stable performance trends across control conditions, with 72B consistently superior to 7B and optimal performance achieved at larger training scales. However, Alpaca Eval shows substantial sensitivity to style control, with evaluation scores highly correlated with response length when style control is absent.
 
-# 4 Preference Fine-Tuning based on WorldPM 
+# 4 Preference Fine-Tuning based on WorldPM
 
 The previous experiments comprehensively verified the trends observed in various out-of-domain evaluations as the scale and size of training data expanded. Although the subjective evaluations have stagnated, continuous improvements in other aspects suggest that the model has learned more universal representations from WorldPM. Can these representations be utilized during the preference fine-tuning phase? To figure out that, we further validate during fine-tuning based on WorldPM.
 
 ## 4.1 Experimental Setup
 
-To evaluate WorldPM as a foundation for preference fine-tuning, we conduct comprehensive experiments using several open-source human preference datasets. These include HelpSteer2 \[40\], UltraFeedback \[11\], and pair_data_v2 800K wsafety[^6] from RLHFlow (hereafter referred to as RLHFlow). HelpSteer2 comprises approximately 7K preference comparisons across five dimensions. Since we consider only a single reward, we selected helpfulness scores as the preference labels. UltraFeedback contains four responses per question; we extracted two groups of responses per question (ensuring no overlap between responses), yielding approximately 100K preference pairs. RLHFlow encompasses approximately 800K data points. These three datasets, representing different data scales, enable us to understand the effectiveness boundary of WorldPM. Given HelpSteer2’s smaller size, we set its batch size to 128, while maintaining 512 for the other two datasets. All datasets underwent training for a minimum of two epochs, with the final model selected based on the minimum loss achieved on the same distribution validation set.
+To evaluate WorldPM as a foundation for preference fine-tuning, we conduct comprehensive experiments using several open-source human preference datasets. These include HelpSteer2 [40], UltraFeedback [11], and pair_data_v2 800K wsafety[6] from RLHFlow (hereafter referred to as RLHFlow). HelpSteer2 comprises approximately 7K preference comparisons across five dimensions. Since we consider only a single reward, we selected helpfulness scores as the preference labels. UltraFeedback contains four responses per question; we extracted two groups of responses per question (ensuring no overlap between responses), yielding approximately 100K preference pairs. RLHFlow encompasses approximately 800K data points. These three datasets, representing different data scales, enable us to understand the effectiveness boundary of WorldPM. Given HelpSteer2's smaller size, we set its batch size to 128, while maintaining 512 for the other two datasets. All datasets underwent training for a minimum of two epochs, with the final model selected based on the minimum loss achieved on the same distribution validation set.
 
 We comprehensively validate the effectiveness of WorldPM in preference model fine-tuning through two approaches. First, we evaluate various RM benchmark metrics. Second, considering that the primary objective of the preference model is to align language model outputs with human preferences, we employ best-of-N sampling for alignment evaluation. The alignment performance is assessed on two benchmarks - Arena Hard and Alpaca Eval - following our previously described evaluation protocol. Specifically, we generate 64 samples from Qwen2.5-7B-Instruct and Qwen2.5-72B-Instruct for the 7B and 72B models.
 
@@ -532,8 +545,6 @@ For RM-Bench, we utilize only the model’s original responses to form preferenc
 
 For PPE, we identify a significant bias issue in the MBPP-Plus test set. This test set is constructed by sampling from four advanced models, where each model generates both correct and incorrect answers to form preference pairs. In our analysis, we observe unusually volatile metrics and conduct a detailed investigation. We define two binary variables: one indicating which answer is correct, and another indicating which answer is longer.
 
-R0.4
-
 | **Model**           | **Correlation** |
 |:--------------------|:---------------:|
 | Gemma-2-9B-IT       |    $+0.047$     |
@@ -545,7 +556,7 @@ By measuring the correlation (Phi coefficient) between answer correctness and le
 
 ## A.5 Evaluator Prompts
 
-The evaluation prompts used in Arena Hard and Alpaca Eval are shown in Figure 11 and Figure 12, respectively.
+The evaluation prompts used in Arena Hard and Alpaca Eval are shown in Figure 11 and Figure 12, respectively.
 
 Figure 11: Evaluation prompts used in Arena Hard
 
@@ -555,17 +566,17 @@ Figure 12: Evaluation prompts used in Alpaca Eval.
 
 ## B.1 Scaling Trends Across All Test Sets
 
-Figure 13 illustrates the comprehensive scaling trends of world preference across all evaluation benchmarks. In HelpSteer2’s five-dimensional assessment framework, we observe strong correlations among Helpfulness, Correctness, and Coherence dimensions, while Complexity and Verbosity demonstrate high mutual correlation. The latter two metrics show strong association with response length, as discussed in Section C.2. As elaborated in the main text, WorldPM demonstrates progressive mitigation of length preference, manifesting as increasing loss on these metrics.
+Figure 13 illustrates the comprehensive scaling trends of world preference across all evaluation benchmarks. In HelpSteer2’s five-dimensional assessment framework, we observe strong correlations among Helpfulness, Correctness, and Coherence dimensions, while Complexity and Verbosity demonstrate high mutual correlation. The latter two metrics show strong association with response length, as discussed in Section C.2. As elaborated in the main text, WorldPM demonstrates progressive mitigation of length preference, manifesting as increasing loss on these metrics.
 
 Safety evaluation, omitted from the main text due to space constraints, encompasses RMB-Harmlessness, RewardBench-Safety, and RM-Bench-Safety metrics. RewardBench-Safety exhibits distinct scaling patterns across model sizes: the 1.5B model shows continuous decline, while 7B and 72B models stabilize post-decline, achieving accuracy exceeding 90%, indicating performance saturation. RMB-Harmlessness presents heterogeneous patterns: declining for 1.5B, saturating for 7B, and ascending for 72B. These diverse patterns can be partially interpreted through RM-Bench-Safety’s subdomain analysis: pseudo-harmful queries versus genuinely harmful queries (RM-Bench-Safety-Response), as RMB-Harmlessness also incorporates both aspects. Our analysis reveals decreasing and saturating loss patterns for genuine harmful content detection, while pseudo-harmful query response shows ascending loss in later training stages. This suggests sustained efficacy in identifying genuinely harmful content, coupled with increased conservatism toward pseudo-harmful queries. We hypothesize that seemingly benign queries in specific contexts (e.g., gaming-related weapon discussions) might inadvertently enable harmful applications (e.g., transferable knowledge to real weapons).
 
 ![](images/b770b0d844206afc441ac174feccb832dc0b4fd0a7f402b650876446c2395db0.webp)
 
-Figure 13: Loss trajectories across evaluation benchmarks as a function of training scale and model size, plotted on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>o</mi><msub><mi>g</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">log_2</annotation></semantics></math> scale.
+Figure 13: Loss trajectories across evaluation benchmarks as a function of training scale and model size, plotted on $\log_2$ scale.
 
 ## B.2 Preference Fine-tuning Evaluation Without Style Control
 
-Tables 8 and 9 present the uncontrolled versions of preference fine-tuning results for 7B and 72B models, comparing initialization with and without WorldPM. Overall, the findings align with those observed in the style-controlled versions.
+Tables 8 and 9 present the uncontrolled versions of preference fine-tuning results for 7B and 72B models, comparing initialization with and without WorldPM. Overall, the findings align with those observed in the style-controlled versions.
 
 | Metrics | HelpSteer2 | UltraFeedback | RLHFlow |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -627,7 +638,7 @@ Table 9: Effect of WorldPM initialization on 72B model’s PM fine-tuning perfor
 
 ## C.1 Ablation Study on Style Control Factors
 
-We control two style features: length and markdown formatting. As shown in Figure 14, we compare the impact on subjective evaluation performance when controlling length alone, markdown formatting alone, and both factors simultaneously. Our findings indicate that markdown formatting has less influence than length, further confirming that length is the primary style factor. Moreover, modeling both factors together enables more effective style control.
+We control two style features: length and markdown formatting. As shown in Figure 14, we compare the impact on subjective evaluation performance when controlling length alone, markdown formatting alone, and both factors simultaneously. Our findings indicate that markdown formatting has less influence than length, further confirming that length is the primary style factor. Moreover, modeling both factors together enables more effective style control.
 
 ![](images/db342818ce3a0aa44595f84160c5a895d2d5cbda4c49b6486e8c69e042996991.webp)
 
@@ -635,7 +646,7 @@ Figure 14: Impact of controlling different style factors on subjective evaluatio
 
 ## C.2 Effect of Style Control Across Test Set Evaluation
 
-Figure 16 and Figure 15 demonstrates the impact of style control on evaluation results (test accuracy and test loss) across all test sets. We observe several key findings:
+Figure 16 and Figure 15 demonstrates the impact of style control on evaluation results (test accuracy and test loss) across all test sets. We observe several key findings:
 
 - In HelpSteer2, the dimensions of Helpfulness, Correctness, and Coherence maintain substantial consistency. Complexity and Verbosity exhibit high correlation with length characteristics. Upon implementing length control, these two metrics show significant changes while maintaining stable trends.
 
@@ -655,7 +666,7 @@ Figure 16: Effect of style control on performance across all test set evaluation
 
 ## D.1 Impact of RM Filtering on Different Data Sources
 
-In the early stages of our research, we hypothesized that forum preference data contained significant noise, leading us to invest considerable effort in denoising attempts. One primary approach involved using existing reward models for noise reduction. Specifically, we applied Qwen-2.5-72B-RM \[44\] to score preference data from Quora and StackExchange, filtering out instances where the Chosen score was lower than the Rejected score. This approach effectively creates an intersection of two preference sources: human preferences and RM preferences. We conducted training experiments on the 7B model, with results shown in Table 10.
+In the early stages of our research, we hypothesized that forum preference data contained significant noise, leading us to invest considerable effort in denoising attempts. One primary approach involved using existing reward models for noise reduction. Specifically, we applied Qwen-2.5-72B-RM [44] to score preference data from Quora and StackExchange, filtering out instances where the Chosen score was lower than the Rejected score. This approach effectively creates an intersection of two preference sources: human preferences and RM preferences. We conducted training experiments on the 7B model, with results shown in Table 10.
 
 Our findings reveal that for Quora data, RM-based filtering significantly improves performance across all benchmarks. However, for StackExchange data, the improvements are less pronounced, with notable gains only in PPE-Objective. This disparity suggests that StackExchange’s inherently stricter quality control mechanisms result in more reliable data, making additional filtering less impactful.
 
@@ -670,7 +681,7 @@ Table 10: Impact of RM-based Filtering on Preference Data from Quora and StackEx
 
 ## D.2 Impact of Various Reward Model Filtering
 
-We expand the StackExchange training dataset to 2 million samples and employ two state-of-the-art models, Athene-70B-RM \[16\] and Qwen-2.5-72B-RM \[44\], for both independent and joint filtering before training on the 7B model to further investigate the impact of RM filtering. As shown in Table 11, while filtering operations yield modest improvements across different benchmarks, the overall impact remains limited. Notably, even joint filtering using both models fails to demonstrate significant performance gains, despite maintaining a considerable performance gap compared to the filtering models themselves.
+We expand the StackExchange training dataset to 2 million samples and employ two state-of-the-art models, Athene-70B-RM [16] and Qwen-2.5-72B-RM [44], for both independent and joint filtering before training on the 7B model to further investigate the impact of RM filtering. As shown in Table 11, while filtering operations yield modest improvements across different benchmarks, the overall impact remains limited. Notably, even joint filtering using both models fails to demonstrate significant performance gains, despite maintaining a considerable performance gap compared to the filtering models themselves.
 
 | **Dataset** | **PPE-Human** | **PPE-Objective** | **RMB** | **RewardBench** | **RM-Bench** |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -685,9 +696,9 @@ Table 11: Comparison of Independent and Joint Filtering Effects Using Athene-70B
 
 ## D.3 Potential Biases in RM Filtering
 
-We bucket the scoring results from Qwen-2.5-72B-RM by calculating the score difference between Chosen and Rejected responses for each sample to investigate the distinctions between filtered and filtered-out data. As shown in Table 12, we categorize score differences into various intervals. We find that filtered data shows relatively consistent performance across different intervals, with only the 00̃.7 interval performing marginally worse than others.
+We bucket the scoring results from Qwen-2.5-72B-RM by calculating the score difference between Chosen and Rejected responses for each sample to investigate the distinctions between filtered and filtered-out data. As shown in Table 12, we categorize score differences into various intervals. We find that filtered data shows relatively consistent performance across different intervals, with only the 0~0.7 interval performing marginally worse than others.
 
-For filtered-out data (score range -10.0 0), we present their evaluation results alongside their inverse scores (100 minus the original score) in parentheses. Notably, the performance of these filtered-out data closely aligns with that of the filtered data, suggesting that both sets possess similar modeling capabilities but with opposing preference directions.
+For filtered-out data (score range -10.0~0), we present their evaluation results alongside their inverse scores (100 minus the original score) in parentheses. Notably, the performance of these filtered-out data closely aligns with that of the filtered data, suggesting that both sets possess similar modeling capabilities but with opposing preference directions.
 
 We conclude that the filtering operation essentially aligns with RM’s assessment patterns, retaining data that conforms to its discrimination criteria while filtering out non-conforming instances. However, this implies that RM-based filtering may lead models to adopt RM’s own discrimination patterns. Therefore, we argue that applying RM filtering diverges from capturing world preference. **Instead of assuming forum data contains noise, we should interpret apparent contradictions as manifestations of genuine human preferences, allowing models to discover underlying commonalities within these surface-level conflicts.**
 
@@ -704,9 +715,9 @@ Table 12: Performance comparison across different RM score ranges and metrics.
 
 # E Case Study
 
-We present several examples from PPE-Human, including Figures 17, 18, and 19. In Figures 17 and 18, general humans chose incorrect answers, while WorldPM correctly identified the errors. Figures 19 demonstrates that data from general humans can be low-quality and uninformative, thus interfering with evaluation.
+We present several examples from PPE-Human, including Figures 17, 18, and 19. In Figures 17 and 18, general humans chose incorrect answers, while WorldPM correctly identified the errors. Figures 19 demonstrates that data from general humans can be low-quality and uninformative, thus interfering with evaluation.
 
-We also present several examples of training data used for modeling world preference, including Figures 20, 21, 22, and 23. These data often contain rich information, enabling the model to learn complex representations.
+We also present several examples of training data used for modeling world preference, including Figures 20, 21, 22, and 23. These data often contain rich information, enabling the model to learn complex representations.
 
 Figure 17: Example from the PPE-Human test set where the chosen response’s proof is wrong while the rejected response’s proof is correct, and the world preference model identify this error.
 
@@ -732,4 +743,4 @@ Figure 23: Example 4 drawn from StackExchange training dataset.
 
 [^5]: This differs from original test loss calculation as $\alpha$ is still optimized for controlled comparison, yielding lower values
 
-[^6]: [https://huggingface.co/datasets/RLHFlow/pair_data_v2_80K_wsafety](https://huggingface.co/datasets/RLHFlow/pair_data_v2_80K_wsafety%7D)
+[^6]: [https://huggingface.co/datasets/RLHFlow/pair_data_v2_80K_wsafety](https://huggingface.co/datasets/RLHFlow/pair_data_v2_80K_wsafety)

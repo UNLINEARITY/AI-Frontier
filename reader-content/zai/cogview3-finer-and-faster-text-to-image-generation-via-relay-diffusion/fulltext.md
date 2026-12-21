@@ -23,13 +23,13 @@ Figure 1: Showcases of CogView3 generation of resolution <math display="inline" 
 
 # 1 Introduction
 
-Diffusion models have emerged as the mainstream framework in today’s text-to-image generation systems \[3, 17, 5, 21, 19\]. In contrast to the paradigm of auto-regressive models \[6, 31, 20\] and generative adversial networks \[12\], the diffusion models conceptualize the task of image synthesis as a multi-step denoising process that starts from an isotropic Gaussian noise \[8\]. With the surge in the volume of training data and computation cost of neural networks, the framework of diffusion models has achieved effectiveness in the realm of visual generation, able to follow user instructions and generate images with commendable details.
+Diffusion models have emerged as the mainstream framework in today’s text-to-image generation systems [3, 17, 5, 21, 19]. In contrast to the paradigm of auto-regressive models [6, 31, 20] and generative adversial networks [12], the diffusion models conceptualize the task of image synthesis as a multi-step denoising process that starts from an isotropic Gaussian noise [8]. With the surge in the volume of training data and computation cost of neural networks, the framework of diffusion models has achieved effectiveness in the realm of visual generation, able to follow user instructions and generate images with commendable details.
 
-Current state-of-the-art text-to-image diffusion models mostly operate in a single stage, conducting the diffusion process at high image resolutions, such as $1024\times 1024$ \[3, 17, 5\]. The direct modeling on high resolution images aggravates the inference costs since every denoising step is performed on the high resolution space. To address such an issue, Luo et al. \[14\] and Sauer et al. \[23\] propose to distill diffusion models to significantly reduce the number of sampling steps. However, the generation quality tends to degrade noticeably during diffusion distillation, unless a GAN loss is introduced, which otherwise complicates the distillation and could lead to instability of training.
+Current state-of-the-art text-to-image diffusion models mostly operate in a single stage, conducting the diffusion process at high image resolutions, such as $1024\times 1024$ [3, 17, 5]. The direct modeling on high resolution images aggravates the inference costs since every denoising step is performed on the high resolution space. To address such an issue, Luo et al. [14] and Sauer et al. [23] propose to distill diffusion models to significantly reduce the number of sampling steps. However, the generation quality tends to degrade noticeably during diffusion distillation, unless a GAN loss is introduced, which otherwise complicates the distillation and could lead to instability of training.
 
-In this work, we propose CogView3, a novel text-to-image generation system that employs relay diffusion \[27\]. Relay diffusion is a new cascaded diffusion framework, decomposing the process of generating high-resolution images into multiple stages. It first generates low-resolution images and subsequently performs relaying super-resolution generation. Unlike previous cascaded diffusion frameworks that condition every step of the super-resolution stage on low-resolution generations \[9, 21, 19\], relaying super-resolution adds Gaussian noise to the low-resolution generations and starts diffusion from these noised images. This enables the super-resolution stage of relay diffusion to rectify unsatisfactory artifacts produced by the previous diffusion stage. In CogView3, we apply relay diffusion in the latent image space rather than at pixel level as the original version, by utilizing a simplified linear blurring schedule and a correspondingly formulated sampler. By the iterative implementation of the super-resolution stage, CogView3 is able to generate images with extremely high resolutions such as $2048\times 2048$.
+In this work, we propose CogView3, a novel text-to-image generation system that employs relay diffusion [27]. Relay diffusion is a new cascaded diffusion framework, decomposing the process of generating high-resolution images into multiple stages. It first generates low-resolution images and subsequently performs relaying super-resolution generation. Unlike previous cascaded diffusion frameworks that condition every step of the super-resolution stage on low-resolution generations [9, 21, 19], relaying super-resolution adds Gaussian noise to the low-resolution generations and starts diffusion from these noised images. This enables the super-resolution stage of relay diffusion to rectify unsatisfactory artifacts produced by the previous diffusion stage. In CogView3, we apply relay diffusion in the latent image space rather than at pixel level as the original version, by utilizing a simplified linear blurring schedule and a correspondingly formulated sampler. By the iterative implementation of the super-resolution stage, CogView3 is able to generate images with extremely high resolutions such as $2048\times 2048$.
 
-Given that the cost of lower-resolution inference is quadratically smaller than that of higher-resolution, CogView3 can produce competitive generation results at significantly reduced inference costs by properly allocating sampling steps between the base and super-resolution stages. Our results of human evaluation show that CogView3 outperforms SDXL \[17\] with a win rate of 77.0%. Moreover, through progressive distillation of diffusion models, CogView3 is able to produce comparable results while utilizing only 1/10 of the time required for the inference of SDXL. Our contributions can be summarized as follows:
+Given that the cost of lower-resolution inference is quadratically smaller than that of higher-resolution, CogView3 can produce competitive generation results at significantly reduced inference costs by properly allocating sampling steps between the base and super-resolution stages. Our results of human evaluation show that CogView3 outperforms SDXL [17] with a win rate of 77.0%. Moreover, through progressive distillation of diffusion models, CogView3 is able to produce comparable results while utilizing only 1/10 of the time required for the inference of SDXL. Our contributions can be summarized as follows:
 
 - We propose CogView3, the first text-to-image system in the framework of relay diffusion. CogView3 is able to generate high quality images with extremely high resolutions such as $2048\times 2048$.
 
@@ -41,7 +41,7 @@ Given that the cost of lower-resolution inference is quadratically smaller than 
 
 ## 2.1 Text-to-Image Diffusion Models
 
-Diffusion models, as defined by Ho et al. \[8\], establish a forward diffusion process that gradually adds Gaussian noise to corrupt real data $\Vec{x}_0$ as follows: $$\begin{equation}
+Diffusion models, as defined by Ho et al. [8], establish a forward diffusion process that gradually adds Gaussian noise to corrupt real data $\Vec{x}_0$ as follows: $$\begin{equation}
     q(\Vec{x}_t|\Vec{x}_{t-1})=\mathcal{N}(\Vec{x}_t; \sqrt{1-\beta_t}\Vec{x}_{t-1},\beta_t\mathbf{I}),\ t\in \{1,...,T\},
 \end{equation}$$ where $\beta_t$ defines a noise schedule in control of diffusion progression. Conversely, the backward process generates images from pure Gaussian noise by step-by-step denoising, adhering a Markov chain.
 
@@ -49,13 +49,13 @@ A neural network is trained at each time step to predict denoised results based 
     \mathbb{E}_{\Vec{x}_0\sim p_{data}}\mathbb{E}_{\mathbf{\Vec{\epsilon}}\sim\mathcal{N}(\mathbf{0}, \mathbf{I}),t}\Vert \mathcal{D}(\Vec{x}_0+\sigma_t \mathbf{\Vec{\epsilon}},t,c)-\Vec{x}_0\Vert^2,
 \end{equation}$$ where $\sigma_t$ denotes the noise scale controlled by the noise schedule. $c$ denotes input conditions including the text embeddings.
 
-Recent works \[17, 3\] consistently apply diffusion models to the latent space, resulting in a substantial saving of both training and inference costs. They first use a pretrained autoencoder to compress the image $\Vec{x}$ into a latent representation $\Vec{z}$ with lower dimension, which is approximately recoverable by its decoder. The diffusion model learns to generate latent representations of images.
+Recent works [17, 3] consistently apply diffusion models to the latent space, resulting in a substantial saving of both training and inference costs. They first use a pretrained autoencoder to compress the image $\Vec{x}$ into a latent representation $\Vec{z}$ with lower dimension, which is approximately recoverable by its decoder. The diffusion model learns to generate latent representations of images.
 
 ## 2.2 Relay Diffusion Models
 
-Cascaded diffusion \[9, 21\] refers to a multi-stage diffusion generation framework. It first generates low-resolution images using standard diffusion and subsequently performs super-resolution. The super-resolution stage of the original cascaded diffusion conditions on low-resolution samples $\Vec{x}^L$ at every diffusion step, by channel-wise concatenation of $\Vec{x}^L$ with noised diffusion states. Such conditioning necessitates augmentation techniques to bridge the gap in low-resolution input between real images and base stage generations.
+Cascaded diffusion [9, 21] refers to a multi-stage diffusion generation framework. It first generates low-resolution images using standard diffusion and subsequently performs super-resolution. The super-resolution stage of the original cascaded diffusion conditions on low-resolution samples $\Vec{x}^L$ at every diffusion step, by channel-wise concatenation of $\Vec{x}^L$ with noised diffusion states. Such conditioning necessitates augmentation techniques to bridge the gap in low-resolution input between real images and base stage generations.
 
-As a new variant of cascaded diffusion, the super-resolution stage of relay diffusion \[27\] instead starts diffusion from low-resolution images $\Vec{x}^L$ corrupted by Gaussian noise $\sigma_{T_r}\Vec{\epsilon}$, where $T_r$ denotes the starting point of the blurring schedule in the super-resolution stage. The forward process is formulated as: $$\begin{equation}
+As a new variant of cascaded diffusion, the super-resolution stage of relay diffusion [27] instead starts diffusion from low-resolution images $\Vec{x}^L$ corrupted by Gaussian noise $\sigma_{T_r}\Vec{\epsilon}$, where $T_r$ denotes the starting point of the blurring schedule in the super-resolution stage. The forward process is formulated as: $$\begin{equation}
     q(\Vec{x}_t | \Vec{x}_0) = \mathcal{N}(\Vec{x}_t | F(\Vec{x}_0, t), {\sigma_t}^2\mathbf{I}), \quad t\in\{0,...,T\},
 \end{equation}$$ where $F(\cdot)$ is a pre-defined transition along time $t$ from high-resolution images $\Vec{x}=\Vec{x}_0$ to the upsampled low-resolution images $\Vec{x}^L$. The endpoint of $F$ is set as $F(\vec{x}_0, T_r)=\vec{x}^L$ to ensure a seamless transition. Conversely, the backward process of relaying super-resolution is a combination of denoising and deblurring.
 
@@ -63,9 +63,9 @@ This design allows relay diffusion to circumvent the need for intricate augmenta
 
 ## 2.3 Diffusion Distillation
 
-Knowledge distillation \[7\] is a training process aiming to transfer a larger teacher model to the smaller student model. In the context of diffusion models, distillation has been explored as a means to reduce sampling steps thus saving computation costs of inference, while preventing significant degradation of the generation performance \[22, 26, 14, 23\].
+Knowledge distillation [7] is a training process aiming to transfer a larger teacher model to the smaller student model. In the context of diffusion models, distillation has been explored as a means to reduce sampling steps thus saving computation costs of inference, while preventing significant degradation of the generation performance [22, 26, 14, 23].
 
-As one of the prominent paradigms in diffusion distillation, progressive distillation \[22\] trains the student model to match every two steps of the teacher model with a single step in each training stage. This process is repeated, progressively halving the sampling steps. On the other hand, consistency models \[26, 14\] propose a fine-tuning approach for existing diffusion models to project every diffusion step to the latest one to ensure step-wise consistency, which also reduces sampling steps of the model. While previous diffusion distillation methods mostly compromise on the quality of generation, adversial diffusion distillation \[23\] mitigates this by incorporating an additional GAN loss in the distillation. However, this makes the process of distillation more challenging due to the instability of GAN training.
+As one of the prominent paradigms in diffusion distillation, progressive distillation [22] trains the student model to match every two steps of the teacher model with a single step in each training stage. This process is repeated, progressively halving the sampling steps. On the other hand, consistency models [26, 14] propose a fine-tuning approach for existing diffusion models to project every diffusion step to the latest one to ensure step-wise consistency, which also reduces sampling steps of the model. While previous diffusion distillation methods mostly compromise on the quality of generation, adversial diffusion distillation [23] mitigates this by incorporating an additional GAN loss in the distillation. However, this makes the process of distillation more challenging due to the instability of GAN training.
 
 # 3 Method
 
@@ -73,9 +73,9 @@ As one of the prominent paradigms in diffusion distillation, progressive distill
 
 ### 3.1.1 Image Recaption
 
-Following DALL-E-3 \[3\], we develop an automatic pipeline to re-caption images from the training dataset. While DALL-E-3 derives instruction-tuning data of the re-caption model from human labelers, we extract triplets of `<image, old_cap, new_cap>` by automatically prompting GPT-4V \[1\], as shown in Figure 2. Generally, we prompt GPT-4V to propose several questions about the content of the uploaded image. The first question is forced to be about a brief description. Finally, we instruct the model to combine the answers together with the original caption to build a new caption.
+Following DALL-E-3 [3], we develop an automatic pipeline to re-caption images from the training dataset. While DALL-E-3 derives instruction-tuning data of the re-caption model from human labelers, we extract triplets of `<image, old_cap, new_cap>` by automatically prompting GPT-4V [1], as shown in Figure 2. Generally, we prompt GPT-4V to propose several questions about the content of the uploaded image. The first question is forced to be about a brief description. Finally, we instruct the model to combine the answers together with the original caption to build a new caption.
 
-We collect approximately 70,000 recaption triplets with this paradigm and finetune CogVLM-17B \[28\] by these examples to obtain a recaption model. We finetune the model by a moderate degree, with batch size 256 and 1,500 steps to prevent model from severe overfitting. Eventually the model is utilized to re-caption the whole training dataset. The re-caption results provide comprehensive, graceful and detailed descriptions of images, in contrast to the original short and less relevant captions from the dataset. The prefix statement we use to prompt GPT-4V and the template we use in fine-tuning the recaption model are both provided in Appendix B.
+We collect approximately 70,000 recaption triplets with this paradigm and finetune CogVLM-17B [28] by these examples to obtain a recaption model. We finetune the model by a moderate degree, with batch size 256 and 1,500 steps to prevent model from severe overfitting. Eventually the model is utilized to re-caption the whole training dataset. The re-caption results provide comprehensive, graceful and detailed descriptions of images, in contrast to the original short and less relevant captions from the dataset. The prefix statement we use to prompt GPT-4V and the template we use in fine-tuning the recaption model are both provided in Appendix B.
 
 ![](images/d86f3824a72160bc65f6d520508bf508866f5569a2a1c1a06534b50dd61c9eda.webp)
 
@@ -83,7 +83,7 @@ Figure 2: An example of re-caption data collection from GPT-4V.
 
 ### 3.1.2 Prompt Expansion
 
-On account that CogView3 is trained on datasets with comprehensive re-captions while users of text-to-image generation systems may tend to provide brief prompts lacking descriptive information, this introduces an explicit misalignment between model training and inference \[3\]. Therefore, we also explore to expand user prompts before sampling with the diffusion models. We prompt language models to expand user prompts into comprehensive descriptions, while encouraging the model generation to preserve the original intention from users. With human evaluation, we find results of the expanded prompts to achieve higher preference. We provide the template and showcases of our prompt expansion in Appendix B.
+On account that CogView3 is trained on datasets with comprehensive re-captions while users of text-to-image generation systems may tend to provide brief prompts lacking descriptive information, this introduces an explicit misalignment between model training and inference [3]. Therefore, we also explore to expand user prompts before sampling with the diffusion models. We prompt language models to expand user prompts into comprehensive descriptions, while encouraging the model generation to preserve the original intention from users. With human evaluation, we find results of the expanded prompts to achieve higher preference. We provide the template and showcases of our prompt expansion in Appendix B.
 
 ## 3.2 Model Formulation
 
@@ -93,15 +93,15 @@ Figure 3: **(left)** The pipeline of CogView3. User prompts are rewritten by a t
 
 ### 3.2.1 Model Framework
 
-The backbone of CogView3 is a 3-billion parameter text-to-image diffusion model with a 3-stage UNet architecture. The model operates in the latent image space, which is $8\times$ compressed from the pixel space by a variational KL-regularized autoencoder. We employ the pretrained T5-XXL \[18\] encoder as the text encoder to improve model’s capacity for text understanding and instruction following, which is frozen during the training of the diffusion model. To ensure alignment between training and inference, user prompts are first rewritten by language models as mentioned in the previous section. We set the input token length for the text encoder as 225 to facilitate the implementation of the expanded prompts.
+The backbone of CogView3 is a 3-billion parameter text-to-image diffusion model with a 3-stage UNet architecture. The model operates in the latent image space, which is $8\times$ compressed from the pixel space by a variational KL-regularized autoencoder. We employ the pretrained T5-XXL [18] encoder as the text encoder to improve model’s capacity for text understanding and instruction following, which is frozen during the training of the diffusion model. To ensure alignment between training and inference, user prompts are first rewritten by language models as mentioned in the previous section. We set the input token length for the text encoder as 225 to facilitate the implementation of the expanded prompts.
 
 As shown in Figure 3(left), CogView3 is implemented as a 2-stage relay diffusion. The base stage of CogView3 is a diffusion model that generates images at a resolution of $512\times 512$. The second stage model performs $2\times$ super-resolution, generating $1024\times 1024$ images from $512\times 512$ inputs. It is noteworthy that the super-resolution stage can be directly transferred to higher resolutions and iteratively applied, enabling the final outputs to reach higher resolutions such as $2048\times 2048$, as cases illustrated from the top line of Figure 1.
 
 ### 3.2.2 Training Pipeline
 
-We use Laion-2B \[24\] as our basic source of the training dataset, after removing images with politically-sensitive, pornographic or violent contents to ensure appropriateness and quality of the training data. The filtering process is executed by a pre-defined list of sub-strings to block a group of source links associated with unwanted images. In correspondence with Betker et al. \[3\], we replace 95% of the original data captions with the newly-produced captions.
+We use Laion-2B [24] as our basic source of the training dataset, after removing images with politically-sensitive, pornographic or violent contents to ensure appropriateness and quality of the training data. The filtering process is executed by a pre-defined list of sub-strings to block a group of source links associated with unwanted images. In correspondence with Betker et al. [3], we replace 95% of the original data captions with the newly-produced captions.
 
-Similar to the training approach used in SDXL \[17\], we train Cogview3 progressively to develop multiple stages of models. This greatly reduced the overall training cost. Owing to such a training setting, the different stages of CogView3 share a same model architecture.
+Similar to the training approach used in SDXL [17], we train Cogview3 progressively to develop multiple stages of models. This greatly reduced the overall training cost. Owing to such a training setting, the different stages of CogView3 share a same model architecture.
 
 The base stage of CogView3 is trained on the image resolution of $256\times 256$ for 600,000 steps with batch size 2048 and continued to be trained on $512\times 512$ for 200,000 steps with batch size 2048. We finetune the pretrained $512\times 512$ model on a highly aesthetic internal dataset for 10,000 steps with batch size 1024, to achieve the released version of the base stage model. To train the super-resolution stage of CogView3, we train on the basis of the pretrained $512\times 512$ model on $1024\times 1024$ resolution for 100,000 steps with batch size 1024, followed by a 20,000 steps of finetuning with the loss objective of relaying super-resolution to achieve the final version.
 
@@ -109,7 +109,7 @@ The base stage of CogView3 is trained on the image resolution of $256\times 256$
 
 ### 3.3.1 Latent Relay Diffusion
 
-The second stage of CogView3 performs super-resolution by relaying, starting diffusion from the results of base stage generation. While the original relay diffusion handles the task of image generation in the pixel level \[27\], we implement relay diffusion in the latent space and utilize a simple linear transformation instead of the original patch-wise blurring. The formulation of latent relay diffusion is illustrated by Figure 3(right). Given an image $\Vec{x}_0$ and its low-resolution version $\Vec{x}^L=\text{Downsample}(\Vec{x}_0)$, they are first transformed into latent space by the autoencoder as $\Vec{z}_0=\mathcal{E}(\Vec{x}_0),\ \Vec{z}^L=\mathcal{E}(\Vec{x}^L)$. Then the linear blurring transformation is defined as:
+The second stage of CogView3 performs super-resolution by relaying, starting diffusion from the results of base stage generation. While the original relay diffusion handles the task of image generation in the pixel level [27], we implement relay diffusion in the latent space and utilize a simple linear transformation instead of the original patch-wise blurring. The formulation of latent relay diffusion is illustrated by Figure 3(right). Given an image $\Vec{x}_0$ and its low-resolution version $\Vec{x}^L=\text{Downsample}(\Vec{x}_0)$, they are first transformed into latent space by the autoencoder as $\Vec{z}_0=\mathcal{E}(\Vec{x}_0),\ \Vec{z}^L=\mathcal{E}(\Vec{x}^L)$. Then the linear blurring transformation is defined as:
 
 $$\begin{equation}
     \Vec{z}_0^t=\mathcal{F}(\Vec{z}_0, t)=\frac{T_r-t}{T_r}\Vec{z}_0+\frac{t}{T_r}\Vec{z}^L,
@@ -126,7 +126,7 @@ $$\begin{equation}
 
 ### 3.3.2 Sampler Formulation
 
-Next we introduce the sampler designed for the relaying super-resolution. Given samples $X^L$ generated in the base stage, we bilinearly upsample $X^L$ into $\Vec{x}^L$. The starting point of relay diffusion is defined as $\Vec{z}_{T_r}=\Vec{z}_0^{T_r}+\sigma_{T_r}\Vec{\epsilon}$, where $\Vec{\epsilon}$ denotes a unit isotropic Gaussian noise and $\Vec{z}_0^{T_r}=\mathcal{E}(\Vec{x}^L)$ is the latent representation of the bilinearly-upsampled base-stage generation. Corresponding to the forward process of relaying super-resolution formulated in Equation 5, the backward process is defined in the DDIM \[25\] paradigm: $$\begin{equation}
+Next we introduce the sampler designed for the relaying super-resolution. Given samples $X^L$ generated in the base stage, we bilinearly upsample $X^L$ into $\Vec{x}^L$. The starting point of relay diffusion is defined as $\Vec{z}_{T_r}=\Vec{z}_0^{T_r}+\sigma_{T_r}\Vec{\epsilon}$, where $\Vec{\epsilon}$ denotes a unit isotropic Gaussian noise and $\Vec{z}_0^{T_r}=\mathcal{E}(\Vec{x}^L)$ is the latent representation of the bilinearly-upsampled base-stage generation. Corresponding to the forward process of relaying super-resolution formulated in Equation 5, the backward process is defined in the DDIM [25] paradigm: $$\begin{equation}
 ~
     q(\Vec{z}_{t-1} | \Vec{z}_t,\Vec{z}_0) = \mathcal{N}(\Vec{z}_{t-1} | a_t\Vec{z}_t + b_t\Vec{z}_0 + c_t\Vec{z}_0^t, \delta_t^2\mathbf{I}),
 \end{equation}$$ where $a_t=\sqrt{\sigma_{t-1}^2-\delta_t^2}/\sigma_t$, $b_t=1/t$, $c_t=(t-1)/t - a_t$, $\Vec{z}_0^t$ is defined in Equation 4 and $\delta_t$ represents the random degree of the sampler. In practice, we simply set $\delta_t$ as 0 to be an ODE sampler. The procedure is shown in Algorithm 1. A detailed proof of the consistency between the sampler and the formulation of latent relay diffusion is shown in Appendix A.
@@ -135,7 +135,7 @@ $\Vec{z}_{T_r}=\Vec{z}_0^{T_r}+\sigma_{T_r}\Vec{\epsilon}$ <span style="color: g
 
 ## 3.4 Distillation of Relay Diffusion
 
-We combine the method of progressive distillation \[15\] and the framework of relay diffusion to achieve the distilled version of CogView3. While the base stage of CogView3 performs standard diffusion, the distillation procedure follows the original implementation.
+We combine the method of progressive distillation [15] and the framework of relay diffusion to achieve the distilled version of CogView3. While the base stage of CogView3 performs standard diffusion, the distillation procedure follows the original implementation.
 
 For the super-resolution stage, we merge the blurring schedule into the diffusion distillation training, progressively halving sampling steps by matching two steps from the latent relaying sampler of the teacher model with one step of the student model. The teacher steps are formulated as:
 
@@ -152,7 +152,7 @@ $$\begin{equation}
     \Vec{\hat{z}}_{t-2} = \frac{\sigma_{t-2}}{\sigma_t}\Vec{z}_t + \frac{\Tilde{\Vec{z}}_0(\Vec{z}_t,t)_{student}}{t} + (\frac{t-2}{t}-\frac{\sigma_{t-2}}{\sigma_t})\Vec{z}_0^t.
 \end{equation}$$
 
-The training objective is defined as the mean square error between $\Vec{\hat{z}}_{t-2}$ and $\Vec{z}_{t-2}$. Following Meng et al. \[15\], we incorporate the property of the classifier-free guidance (CFG) \[10\] strength $w$ into the diffusion model in the meantime of distillation by adding learnable projection embeddings of $w$ into timestep embeddings. Instead of using an independent stage for the adaptation, we implement the incorporation at the first round of the distillation and directly condition on $w$ at subsequent rounds.
+The training objective is defined as the mean square error between $\Vec{\hat{z}}_{t-2}$ and $\Vec{z}_{t-2}$. Following Meng et al. [15], we incorporate the property of the classifier-free guidance (CFG) [10] strength $w$ into the diffusion model in the meantime of distillation by adding learnable projection embeddings of $w$ into timestep embeddings. Instead of using an independent stage for the adaptation, we implement the incorporation at the first round of the distillation and directly condition on $w$ at subsequent rounds.
 
 The inference costs of the low-resolution base stage are quadratically lower than the high-resolution counterparts, while it ought to be called from a complete diffusion schedule. On the other hand, the super-resolution stage starts diffusion at an intermediate point of the diffusion schedule. This greatly eases the task and reduces the potential error that could be made by diffusion distillation. Therefore, we are able to distribute final sampling steps for relaying distillation as 8 steps for the base stage and 2 steps for the super-resolution stage, or even reduce to 4 steps and 1 step respectively, which achieves both greatly-reduced inference costs and mostly-retained generation quality.
 
@@ -160,31 +160,31 @@ The inference costs of the low-resolution base stage are quadratically lower tha
 
 ## 4.1 Experimental Setting
 
-We implement a comprehensive evaluation process to demonstrate the performance of CogView3. With an overall diffusion schedule of 1000 time steps, we set the starting point of the relaying super-resolution at 500, a decision informed by a brief ablation study detailed in Section 4.4.1. To generate images for comparison, we sample 50 steps by the base stage of CogView3 and 10 steps by the super-resolution stage, both utilizing a classifier-free guidance \[10\] of 7.5, unless specified otherwise. The comparison is all conducted at the image resolution of $1024\times 1024$.
+We implement a comprehensive evaluation process to demonstrate the performance of CogView3. With an overall diffusion schedule of 1000 time steps, we set the starting point of the relaying super-resolution at 500, a decision informed by a brief ablation study detailed in Section 4.4.1. To generate images for comparison, we sample 50 steps by the base stage of CogView3 and 10 steps by the super-resolution stage, both utilizing a classifier-free guidance [10] of 7.5, unless specified otherwise. The comparison is all conducted at the image resolution of $1024\times 1024$.
 
 ### 4.1.1 Dataset
 
-We choose a combination of image-text pair datasets and collections of prompts for comparative analysis. Among these, MS-COCO \[13\] is a widely applied dataset for evaluating the quality of text-to-image generation. We randomly pick a subset of 5000 image-text pairs from MS-COCO, named as COCO-5k. We also incorporate DrawBench \[21\] and PartiPrompts \[31\], two well-known sets of prompts for text-to-image evaluation. DrawBench comprises 200 challenging prompts that assess both the quality of generated samples and the alignment between images and text. In contrast, PartiPrompts contains 1632 text prompts and provides a comprehensive evaluation critique.
+We choose a combination of image-text pair datasets and collections of prompts for comparative analysis. Among these, MS-COCO [13] is a widely applied dataset for evaluating the quality of text-to-image generation. We randomly pick a subset of 5000 image-text pairs from MS-COCO, named as COCO-5k. We also incorporate DrawBench [21] and PartiPrompts [31], two well-known sets of prompts for text-to-image evaluation. DrawBench comprises 200 challenging prompts that assess both the quality of generated samples and the alignment between images and text. In contrast, PartiPrompts contains 1632 text prompts and provides a comprehensive evaluation critique.
 
 ### 4.1.2 Baselines
 
-In our evaluation, we employ state-of-the-art open-source text-to-image models, specifically SDXL \[17\] and Stable Cascade \[16\] as our baselines. SDXL is a single-stage latent diffusion model capable of generating images at and near a resolution of $1024\times 1024$. On the other hand, Stable Cascade implements a cascaded pipeline, generating $16\times 24\times 24$ priors at first and subsequently conditioning on the priors to produce images at a resolution of $1024\times 1024$. We sample SDXL for 50 steps and Stable Cascade for 20 and 10 steps respectively for its two stages. In all instances, we adhere to their recommended configurations of the classifier-free guidance.
+In our evaluation, we employ state-of-the-art open-source text-to-image models, specifically SDXL [17] and Stable Cascade [16] as our baselines. SDXL is a single-stage latent diffusion model capable of generating images at and near a resolution of $1024\times 1024$. On the other hand, Stable Cascade implements a cascaded pipeline, generating $16\times 24\times 24$ priors at first and subsequently conditioning on the priors to produce images at a resolution of $1024\times 1024$. We sample SDXL for 50 steps and Stable Cascade for 20 and 10 steps respectively for its two stages. In all instances, we adhere to their recommended configurations of the classifier-free guidance.
 
 ### 4.1.3 Evaluation Metrics
 
-We use Aesthetic Score (Aes) \[24\] to evaluate the image quality of generated samples. We also adopt Human Preference Score v2 (HPS v2) \[29\] and ImageReward \[30\] to evaluate text-image alignment and human preference. Aes is obtained by an aesthetic score predictor trained from LAION datasets, neglecting alignment of prompts and images. HPS v2 and ImageReward are both used to predict human preference for images, including evaluation of text-image alignment, human aesthetic, etc. Besides machine evaluation, we also conduct human evaluation to further assess the performance of models, covering image quality and semantic accuracy.
+We use Aesthetic Score (Aes) [24] to evaluate the image quality of generated samples. We also adopt Human Preference Score v2 (HPS v2) [29] and ImageReward [30] to evaluate text-image alignment and human preference. Aes is obtained by an aesthetic score predictor trained from LAION datasets, neglecting alignment of prompts and images. HPS v2 and ImageReward are both used to predict human preference for images, including evaluation of text-image alignment, human aesthetic, etc. Besides machine evaluation, we also conduct human evaluation to further assess the performance of models, covering image quality and semantic accuracy.
 
 ## 4.2 Results of Machine Evaluation
 
-Table 1 shows results of machine metrics on DrawBench and Partiprompts. While CogView3 has the lowest inference cost, it outperforms SDXL and Stable Cascade in most of the comparisons except for a slight setback to Stable Cascade on the ImageReward of PartiPrompts. Similar results are observed from comparisons on COCO-5k, as shown in Table 2. The distilled version of CogView3 takes an extremely low inference time of 1.47s but still achieves a comparable performance. The results of the distilled variant of CogView3 significantly outperform the previous distillation paradigm of latent consistency model \[14\] on SDXL, as illustrated in the table.
+Table 1 shows results of machine metrics on DrawBench and Partiprompts. While CogView3 has the lowest inference cost, it outperforms SDXL and Stable Cascade in most of the comparisons except for a slight setback to Stable Cascade on the ImageReward of PartiPrompts. Similar results are observed from comparisons on COCO-5k, as shown in Table 2. The distilled version of CogView3 takes an extremely low inference time of 1.47s but still achieves a comparable performance. The results of the distilled variant of CogView3 significantly outperform the previous distillation paradigm of latent consistency model [14] on SDXL, as illustrated in the table.
 
 |  | Steps | Time Cost | **DrawBench** | **PartiPrompts** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  |  | Aes$\uparrow$ | HPS v2$\uparrow$ | ImageReward$\uparrow$ | Aes$\uparrow$ | HPS v2$\uparrow$ | ImageReward$\uparrow$ |
-| SDXL \[17\] | 50 | 19.67s | 5.54 | <u>0.288</u> | 0.676 | 5.78 | 0.287 | 0.915 |
-| StableCascade \[16\] | 20+10 | 10.83s | 5.88 | 0.285 | 0.677 | 5.93 | 0.285 | **1.029** |
+| SDXL [17] | 50 | 19.67s | 5.54 | <u>0.288</u> | 0.676 | 5.78 | 0.287 | 0.915 |
+| StableCascade [16] | 20+10 | 10.83s | 5.88 | 0.285 | 0.677 | 5.93 | 0.285 | **1.029** |
 | **CogView3** | 50+10 | **10.33s** | **5.97** | **0.290** | **0.847** | **6.15** | **0.290** | <u>1.025</u> |
-| LCM-SDXL \[14\] | 4 | 2.06s | 5.45 | 0.279 | 0.394 | 5.59 | 0.280 | 0.689 |
+| LCM-SDXL [14] | 4 | 2.06s | 5.45 | 0.279 | 0.394 | 5.59 | 0.280 | 0.689 |
 | **CogView3-distill** | 4+1 | **1.47s** | 5.87 | <u>0.288</u> | <u>0.731</u> | 6.12 | 0.287 | 0.968 |
 | **CogView3-distill** | 8+2 | 1.96s | <u>5.90</u> | 0.285 | 0.655 | <u>6.13</u> | <u>0.288</u> | 0.963 |
 
@@ -193,10 +193,10 @@ Table 1: Results of machine metrics on DrawBench and PartiPrompts. All samples a
 | **COCO-5k** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
 | Model | Steps | Time Cost | FID$\downarrow$ | Aes$\uparrow$ | HPS v2$\uparrow$ | ImageReward$\uparrow$ |
-| SDXL \[17\] | 50 | 19.67s | **26.29** | 5.63 | 0.291 | 0.820 |
-| StableCascade \[16\] | 20+10 | 10.83s | 36.59 | 5.89 | 0.283 | 0.734 |
+| SDXL [17] | 50 | 19.67s | **26.29** | 5.63 | 0.291 | 0.820 |
+| StableCascade [16] | 20+10 | 10.83s | 36.59 | 5.89 | 0.283 | 0.734 |
 | **CogView3** | 50+10 | **10.33s** | 31.63 | **6.01** | **0.294** | **0.967** |
-| LCM-SDXL \[14\] | 4 | 2.06s | <u>27.16</u> | 5.39 | 0.281 | 0.566 |
+| LCM-SDXL [14] | 4 | 2.06s | <u>27.16</u> | 5.39 | 0.281 | 0.566 |
 | **CogView3-distill** | 4+1 | **1.47s** | 34.03 | 5.99 | 0.292 | 0.920 |
 | **CogView3-distill** | 8+2 | 1.96s | 35.53 | <u>6.00</u> | <u>0.293</u> | <u>0.921</u> |
 
@@ -214,11 +214,11 @@ Figure 4: Results of human evaluation on DrawBench generation. **(left)** Compar
 
 Figure 5: Results of human evaluation on Drawbench generation for distilled models. **(left)** Comparison results about prompt alignment, **(right)** comparison results about aesthetic quality. “(expanded)” indicates that prompts used for generation is text-expanded. We sample 8+2 steps for CogView3-distill and 4 steps for LCM-SDXL.
 
-We conduct human evaluation for CogView3 by having annotators perform pairwise comparisons. The human annotators are asked to provide results of win, lose or tie based on the prompt alignment and aesthetic quality of the generation. We use DrawBench \[21\] as the evaluation benchmark. For the generation of CogView3, we first expand the prompts from DrawBench to detailed descriptions as explained in Section 3.1.2, using the expanded prompts as the input of models. For a comprehensive evaluation, we compare CogView3 generation with SDXL and Stable Cascade by both the original prompts and the expanded prompts.
+We conduct human evaluation for CogView3 by having annotators perform pairwise comparisons. The human annotators are asked to provide results of win, lose or tie based on the prompt alignment and aesthetic quality of the generation. We use DrawBench [21] as the evaluation benchmark. For the generation of CogView3, we first expand the prompts from DrawBench to detailed descriptions as explained in Section 3.1.2, using the expanded prompts as the input of models. For a comprehensive evaluation, we compare CogView3 generation with SDXL and Stable Cascade by both the original prompts and the expanded prompts.
 
 As shown in Figure 4, CogView3 significantly outperforms SDXL and Stable Cascade in terms of both prompt alignment and aesthetic quality, achieving average win rates of 77.0% and 78.1% respectively. Similar results are observed on comparison with SDXL and Stable Cascade generation by the expanded prompts, where CogView3 achieves average win rates of 74.8% and 82.1% respectively.
 
-To evaluate the distillation, we compare the distilled CogView3 with SDXL distilled in the framework of latent consistency model \[14\]. As shown in Figure 5, the performance of the distilled CogView3 significantly surpasses that of LCM-distilled SDXL, which is consistent with the results from Section 4.2.
+To evaluate the distillation, we compare the distilled CogView3 with SDXL distilled in the framework of latent consistency model [14]. As shown in Figure 5, the performance of the distilled CogView3 significantly surpasses that of LCM-distilled SDXL, which is consistent with the results from Section 4.2.
 
 ## 4.4 Additional Ablations
 
@@ -249,7 +249,7 @@ Figure 8: Comparison of the effect of prompt expansion for CogView3 and SDXL.
 
 ### 4.4.3 Methods of Iterative Super-Resolution
 
-Although straightforward implementation of the super-resolution stage model on higher image resolutions achieves desired outputs, this introduces excessive requirements of the CUDA memory, which is unbearable on the resolution of $4096\times 4096$. Tiled diffusion \[2\] \[11\] is a series of inference methods for diffusion models tackling such an issue. It separates an inference step of large images into overlapped smaller blocks and mix them together to obtain the overall prediction of the step. As shown in Figure 9, comparable results can be achieved with tiled inference. This enables CogView3 to generate images with higher resolution by a limited CUDA memory usage. It is also possible to generate $4096\times 4096$ images with tiled methods, which we leave for future work.
+Although straightforward implementation of the super-resolution stage model on higher image resolutions achieves desired outputs, this introduces excessive requirements of the CUDA memory, which is unbearable on the resolution of $4096\times 4096$. Tiled diffusion [2] [11] is a series of inference methods for diffusion models tackling such an issue. It separates an inference step of large images into overlapped smaller blocks and mix them together to obtain the overall prediction of the step. As shown in Figure 9, comparable results can be achieved with tiled inference. This enables CogView3 to generate images with higher resolution by a limited CUDA memory usage. It is also possible to generate $4096\times 4096$ images with tiled methods, which we leave for future work.
 
 ![](images/a3f2733b8bb1a840af3ff1058ceae8334035c48bd8e805a81437ae50892fe2e3.webp)
 
@@ -346,7 +346,7 @@ First, based on $$\begin{equation}
     q(\Vec{z}_{t-1} | \Vec{z}_t,\Vec{z}_0) = \mathcal{N}(\Vec{z}_{t-1} | a_t\Vec{z}_t + b_t\Vec{z}_0 + c_t\Vec{z}_0^t, \delta_t^2\mathbf{I})
 \end{equation}$$ and $$\begin{equation}
     q(\Vec{z}_t|\Vec{z}_0) = \mathcal{N}(\Vec{z}_0^t, \sigma^2_t\mathbf{I}).
-\end{equation}$$ Next, from Bishop and Nasrabad \[4\], we know that $q(\Vec{z}_{t-1} | \Vec{z}_0)$ is also Gaussian, denoted as $\mathcal{N}(\Vec{\mu}_{t-1}, \mathbf{\Sigma}_{t-1})$. So, from Equation 12, it can be derived that $$\begin{equation}
+\end{equation}$$ Next, from Bishop and Nasrabad [4], we know that $q(\Vec{z}_{t-1} | \Vec{z}_0)$ is also Gaussian, denoted as $\mathcal{N}(\Vec{\mu}_{t-1}, \mathbf{\Sigma}_{t-1})$. So, from Equation 12, it can be derived that $$\begin{equation}
 \begin{aligned}
     \Vec{\mu}_{t-1} &= a_t\Vec{z}_0^t+b_t\Vec{z}_0+c_t\Vec{z}_0^t \\
                     &= \frac{\sqrt{\sigma_{t-1}^2-\delta_t^2}}{\sigma_t}\Vec{z}_0^t + \frac{\Vec{z}_0}{t} + (\frac{t-1}{t}-\frac{\sqrt{\sigma_{t-1}^2-\delta_t^2}}{\sigma_t})\Vec{z}_0^t \\

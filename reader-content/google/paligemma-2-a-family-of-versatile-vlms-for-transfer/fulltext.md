@@ -14,17 +14,17 @@ Andreas Steiner, André Susano Pinto, Michael Tschannen, Daniel Keysers, Xiao Wa
 
 # 1 Introduction
 
-PaliGemma \[9\] is a 3B vision-language model (VLM) for transfer combining the SigLIP \[108\] vision encoder and the 2B Gemma language model \[21\]. It matches the performance of much larger prior VLMs consisting of a range of different vision encoders and language models. We now upgrade PaliGemma by replacing its language model component with the more recent and more capable language models from the Gemma 2 family \[22\], producing new PaliGemma 2 base VLMs at 3 different sizes (3B, 10B, 28B) and 3 different resolutions (224px$^2$, 448px$^2$, 896px$^2$). To equip these VLMs with broad capabilities we use the same 3-stage training recipe as PaliGemma. The resulting models are designed to be fine-tuned, and when evaluated on the 30+ transfer tasks considered in \[9\] (which include common captioning and VQA tasks, and some video and referring expression tasks), PaliGemma 2 slightly outperforms PaliGemma at the same resolution and model size, and obtains substantial improvements at larger model sizes. We release the PaliGemma 2 VLMs as open-weight models which can serve as drop-in replacement for PaliGemma.
+PaliGemma [9] is a 3B vision-language model (VLM) for transfer combining the SigLIP [108] vision encoder and the 2B Gemma language model [21]. It matches the performance of much larger prior VLMs consisting of a range of different vision encoders and language models. We now upgrade PaliGemma by replacing its language model component with the more recent and more capable language models from the Gemma 2 family [22], producing new PaliGemma 2 base VLMs at 3 different sizes (3B, 10B, 28B) and 3 different resolutions (224px$^2$, 448px$^2$, 896px$^2$). To equip these VLMs with broad capabilities we use the same 3-stage training recipe as PaliGemma. The resulting models are designed to be fine-tuned, and when evaluated on the 30+ transfer tasks considered in [9] (which include common captioning and VQA tasks, and some video and referring expression tasks), PaliGemma 2 slightly outperforms PaliGemma at the same resolution and model size, and obtains substantial improvements at larger model sizes. We release the PaliGemma 2 VLMs as open-weight models which can serve as drop-in replacement for PaliGemma.
 
 Having a family of models at hand that are all derived from comparable building blocks and are trained according to the same recipe allows us to analyze the effect of model size and resolution on the downstream performance in a controlled setting (see Sec. 4.1). For example, while almost every task benefits from added compute, we identify which transfer tasks benefit more from compute due to increased resolutions, and which from compute due to a larger, more capable language model. We also show that larger models tend to have a lower optimal *transfer* learning rate.
 
-We also explore new tasks which were not explored in depth in \[9\], including text detection and recognition (Sec. 4.2), table structure recognition (Sec. 4.3), molecular structure recognition (Sec. 4.4), optical music score recognition (Sec. 4.5), long caption generation (Sec. 4.6), spatial reasoning (Sec. 4.7), and radiography report generation (Sec. 4.8). PaliGemma 2 obtains state-of-the-art results on many of those tasks. Finally, we benchmark and analyze low-precision variants of PaliGemma 2 for on-device deployment on CPU (Sec. 4.9).
+We also explore new tasks which were not explored in depth in [9], including text detection and recognition (Sec. 4.2), table structure recognition (Sec. 4.3), molecular structure recognition (Sec. 4.4), optical music score recognition (Sec. 4.5), long caption generation (Sec. 4.6), spatial reasoning (Sec. 4.7), and radiography report generation (Sec. 4.8). PaliGemma 2 obtains state-of-the-art results on many of those tasks. Finally, we benchmark and analyze low-precision variants of PaliGemma 2 for on-device deployment on CPU (Sec. 4.9).
 
 # 2 Related work
 
-Over the last few years, VLMs evolved rapidly from simple dual-encoder (contrastive) \[77, 31, 108\] or encoder-decoder (captioning) \[98, 20, 93, 94\] designs trained from scratch, to more capable designs combining a pretrained vision encoder with a pretrained language model \[4, 96, 72, 48, 5, 14, 16, 103\]. Broadly, three paradigms are used to transfer these models: zero-shot, few-shot, and fine-tuning. Another recent trend is “instruction tuning” which aims to make the models more user friendly \[54, 18\].
+Over the last few years, VLMs evolved rapidly from simple dual-encoder (contrastive) [77, 31, 108] or encoder-decoder (captioning) [98, 20, 93, 94] designs trained from scratch, to more capable designs combining a pretrained vision encoder with a pretrained language model [4, 96, 72, 48, 5, 14, 16, 103]. Broadly, three paradigms are used to transfer these models: zero-shot, few-shot, and fine-tuning. Another recent trend is “instruction tuning” which aims to make the models more user friendly [54, 18].
 
-Several previous works \[45, 66, 92, 109, 35, 9, 34, 19\] have investigated the effect of scaling VLMs along different axes such as training data and compute, resolution, model size, and quality of components, in particular the vision encoder. However, we are not aware of prior work which jointly studies the effect of the image resolution and the size of the language models on *transfer via fine-tuning*. In particular, prior works relying on different language model sizes often use models with different architecture and training recipes from different labs, e.g. \[92, 35\] (with the notable exception of \[47\]).
+Several previous works [45, 66, 92, 109, 35, 9, 34, 19] have investigated the effect of scaling VLMs along different axes such as training data and compute, resolution, model size, and quality of components, in particular the vision encoder. However, we are not aware of prior work which jointly studies the effect of the image resolution and the size of the language models on *transfer via fine-tuning*. In particular, prior works relying on different language model sizes often use models with different architecture and training recipes from different labs, e.g. [92, 35] (with the notable exception of [47]).
 
 # 3 Model
 
@@ -43,21 +43,21 @@ Figure 2: Referring segmentation example from our PaliGemma demo<sup>a</sup>. Th
 | PaliGemma 2  10B | SigLIP-So400m | Gemma 2 9B | 9.7B | 3.7 | 18.3 | 67.7 |
 | PaliGemma 2  28B |  | Gemma 2 27B | 27.7B | 18.9 | 63.5 | $\sim$155.6 |
 
-We follow exactly the same modeling, training, and data setup as PaliGemma \[9\] and briefly summarize the most important aspects here. We use the same pretrained SigLIP-So400m vision encoder \[108, 3\] and map its (sequence of) embeddings to the Gemma 2 input space with a linear projection. The visual embeddings are combined with a text prompt and fed to the Gemma 2 language model (prefill). Predictions are then obtained by autoregressively sampling from the language model (see Fig. 1).
+We follow exactly the same modeling, training, and data setup as PaliGemma [9] and briefly summarize the most important aspects here. We use the same pretrained SigLIP-So400m vision encoder [108, 3] and map its (sequence of) embeddings to the Gemma 2 input space with a linear projection. The visual embeddings are combined with a text prompt and fed to the Gemma 2 language model (prefill). Predictions are then obtained by autoregressively sampling from the language model (see Fig. 1).
 
-We pretrain PaliGemma 2 in three stages (with stage 0 corresponding to unimodal pretraining of the components, see \[108\] and \[21\]).
+We pretrain PaliGemma 2 in three stages (with stage 0 corresponding to unimodal pretraining of the components, see [108] and [21]).
 
 - **Stage 1** combines the pretrained SigLIP-So400m and Gemma 2 checkpoints (raw checkpoints, without post-training steps) and trains them jointly on a multimodal task mixture of 1 billion examples designed to enable transferability to a wide range of tasks via fine-tuning. The image resolution is 224px$^2$; no parameters are frozen during this stage.
 
 - **Stage 2** first trains for 50 million examples at resolution 448px$^2$ and then for 10 million examples at resolution 896px$^2$. The task mixture has the same components but tasks benefiting from high resolution are upweighted, and the output sequence length is increased (to promote e.g. learning of OCR for long sequences of visual text).
 
-- **Stage 3** fine-tunes the checkpoints from stage 1 or 2 (depending on the resolution) to the target task. PaliGemma considered a range of academic benchmarks, including some involving multiple images and short videos. We consider the same set of benchmarks here (exploring the same set of hyperparameters from \[9\]). In addition, we also explore new applications involving document-related tasks, long caption generation, and medical image understanding.
+- **Stage 3** fine-tunes the checkpoints from stage 1 or 2 (depending on the resolution) to the target task. PaliGemma considered a range of academic benchmarks, including some involving multiple images and short videos. We consider the same set of benchmarks here (exploring the same set of hyperparameters from [9]). In addition, we also explore new applications involving document-related tasks, long caption generation, and medical image understanding.
 
-Following \[22\], we apply logits soft-capping \[6\] to the attention and output logits in the Gemma 2 component with the same parameters as \[22\] in Stages 1 and 2, but not in Stage 3, as this led to worse results for some transfer tasks. Further, we use the Adam optimizer \[42\] with default hyperparameters throughout, and adjust the learning rate based on the model size in Stages 1 and 2. Specifically, we multiply the learning rate of $2\cdot10^{-5}$ used in Stages 1 and 2 for PaliGemma by 0.5 for PaliGemma 2 3B and by 0.25 for PaliGemma 2 10B and 28B.
+Following [22], we apply logits soft-capping [6] to the attention and output logits in the Gemma 2 component with the same parameters as [22] in Stages 1 and 2, but not in Stage 3, as this led to worse results for some transfer tasks. Further, we use the Adam optimizer [42] with default hyperparameters throughout, and adjust the learning rate based on the model size in Stages 1 and 2. Specifically, we multiply the learning rate of $2\cdot10^{-5}$ used in Stages 1 and 2 for PaliGemma by 0.5 for PaliGemma 2 3B and by 0.25 for PaliGemma 2 10B and 28B.
 
-For details on the training data mixture we refer to \[9\] and provide a brief summary here. The mixture involves captioning, grounded captioning (as in \[94\]), OCR, different machine generated visual question answering (VQA) tasks \[11, 75\], detection \[13\] and instance segmentation \[15\]. Many of the corresponding labels are machine generated, mostly relying on publicly available specialist models (see \[9\]), and none uses a large commercial VLM as common among other open VLMs such as LLaVA \[54\].
+For details on the training data mixture we refer to [9] and provide a brief summary here. The mixture involves captioning, grounded captioning (as in [94]), OCR, different machine generated visual question answering (VQA) tasks [11, 75], detection [13] and instance segmentation [15]. Many of the corresponding labels are machine generated, mostly relying on publicly available specialist models (see [9]), and none uses a large commercial VLM as common among other open VLMs such as LLaVA [54].
 
-Similar to PaliGemma, we train PaliGemma 2 models on Cloud TPUv5e Pod slices \[24\] (except TPUv5p for the 28B model at 896px$^2$) of 256 to 1024 chips and use a fully-sharded data-parallel (FSDP \[110, 8\]) sharding strategy. PaliGemma 2 3B has roughly the same training cost as PaliGemma (3 days for Stage 1 using 256 chips); the cost for other variants and resolutions can be inferred from Table 1. It is worth noting that increasing resolution incurs a similar additional cost as increasing the language model size.
+Similar to PaliGemma, we train PaliGemma 2 models on Cloud TPUv5e Pod slices [24] (except TPUv5p for the 28B model at 896px$^2$) of 256 to 1024 chips and use a fully-sharded data-parallel (FSDP [110, 8]) sharding strategy. PaliGemma 2 3B has roughly the same training cost as PaliGemma (3 days for Stage 1 using 256 chips); the cost for other variants and resolutions can be inferred from Table 1. It is worth noting that increasing resolution incurs a similar additional cost as increasing the language model size.
 
 # 4 Experiments
 
@@ -65,7 +65,7 @@ Similar to PaliGemma, we train PaliGemma 2 models on Cloud TPUv5e Pod slices \
 
 Figure 3: Relative improvements of metrics after transfer, when choosing a pre-trained checkpoint with a larger LM, or with a higher resolution. The tasks are grouped into tasks sensitive to both model size and resolution (), sensitive to model size (), and sensitive to resolution (). Note that some benchmarks are quite saturated (e.g. ScienceQA’s relative improvement of 2.2% corresponds to an error reduction of 53.8% – see Figure 13). Data used to create this plot available in Table 13.
 
-In addition to the broad range of transfer tasks considered in \[9\], we also consider new tasks involving text detection and recognition (Sec. 4.2), table structure recognition (Sec. 4.3), molecular structure recognition (Sec. 4.4), optical music score recognition (Sec. 4.5), long caption generation (Sec. 4.6), spatial reasoning (Sec. 4.7), and radiography report generation (Sec. 4.8).
+In addition to the broad range of transfer tasks considered in [9], we also consider new tasks involving text detection and recognition (Sec. 4.2), table structure recognition (Sec. 4.3), molecular structure recognition (Sec. 4.4), optical music score recognition (Sec. 4.5), long caption generation (Sec. 4.6), spatial reasoning (Sec. 4.7), and radiography report generation (Sec. 4.8).
 
 We provide examples for each new task in Appendix A and transfer details in Appendix B.
 
@@ -75,7 +75,7 @@ Figure 4: Transfer performance as a function of model size and resolution (media
 
 ## 4.1 Investigating model size and resolution
 
-To study the effect of model size and resolution on task performance we finetune the 3 model variants (3B, 10B and 28B) in two resolutions (224px$^2$ and 448px$^2$) on the 30+ academic benchmarks used by \[9\], covering a broad range of captioning, VQA, and referring segmentation tasks on natural images, documents, infographics, and videos. We reuse the optimal hyperparameters from the earlier PaliGemma work and only sweep the learning rate $\{0.03, 0.06, 0.1, 0.3, 0.6, 1.0, 3.0\}\cdot10^{-5}$ for every model size. Since for most tasks the earlier work used the same hyperparameters for 224px$^2$ and 448px$^2$, we only sweep at 224px$^2$ resolution and reuse the selection for both resolutions. We select the best learning rate based on the respective validation split for each model size and task, then retrain the models and report the test metrics. Complete results are available in Table 13.
+To study the effect of model size and resolution on task performance we finetune the 3 model variants (3B, 10B and 28B) in two resolutions (224px$^2$ and 448px$^2$) on the 30+ academic benchmarks used by [9], covering a broad range of captioning, VQA, and referring segmentation tasks on natural images, documents, infographics, and videos. We reuse the optimal hyperparameters from the earlier PaliGemma work and only sweep the learning rate $\{0.03, 0.06, 0.1, 0.3, 0.6, 1.0, 3.0\}\cdot10^{-5}$ for every model size. Since for most tasks the earlier work used the same hyperparameters for 224px$^2$ and 448px$^2$, we only sweep at 224px$^2$ resolution and reuse the selection for both resolutions. We select the best learning rate based on the respective validation split for each model size and task, then retrain the models and report the test metrics. Complete results are available in Table 13.
 
 ### 4.1.1 Effect on task performance
 
@@ -83,7 +83,7 @@ Increasing image resolution and increasing LM size both lead to an increase in t
 
 As expected, most tasks similarly benefit from a resolution and model increase (green markers). There is a group of tasks (yellow markers) focused on text, document, screen and chart understanding which mainly benefit from a resolution increase. The images in the corresponding benchmarks often have a native resolution significantly larger than 224px$^2$, which is aligned with this observation. Another group of tasks (blue markers) mostly benefits from LM size increase. Some of these tasks involve multilingual data (XM3600 (avg35)), or require advanced visual reasoning (AI2D, CountBenchQA, NLVR2).
 
-Fig. 4 provides additional detail on the scaling behavior as a function of resolution and model size. Compared to increasing model size from 3B to 10B, increasing it further to 28B often only leads to moderate improvements, or no improvements at all. Using the largest PaliGemma 2 can thus be useful if one wants to get the best possible performance and has no compute or latency constraints. A possible factor related to the relatively worse transferability of PaliGemma 2 28B is that the underlying Gemma 2 27B model is trained from scratch, as opposed to the 2B and 9B models, which are distilled \[22\].
+Fig. 4 provides additional detail on the scaling behavior as a function of resolution and model size. Compared to increasing model size from 3B to 10B, increasing it further to 28B often only leads to moderate improvements, or no improvements at all. Using the largest PaliGemma 2 can thus be useful if one wants to get the best possible performance and has no compute or latency constraints. A possible factor related to the relatively worse transferability of PaliGemma 2 28B is that the underlying Gemma 2 27B model is trained from scratch, as opposed to the 2B and 9B models, which are distilled [22].
 
 ### 4.1.2 Model size and transfer learning rate
 
@@ -99,9 +99,9 @@ We also compare with PaliGemma in Table 15. It can be seen that for the same re
 
 ## 4.2 Text detection and recognition
 
-We apply PaliGemma 2 to advanced OCR involving localization and recognition of individual words from images. Specifically, the outputs are pairs of {transcription, bounding box}. Following the HierText competition \[57\], we use word level precision, recall, and F1 as the metrics. A word result is considered true positive if the IoU with the ground-truth bounding box is greater than or equal to 0.5 and the transcription matches the ground-truth. Note that the HierText protocol does not normalize letter cases, punctuation symbols, or filter based on text lengths but directly compares predictions against ground-truth.
+We apply PaliGemma 2 to advanced OCR involving localization and recognition of individual words from images. Specifically, the outputs are pairs of {transcription, bounding box}. Following the HierText competition [57], we use word level precision, recall, and F1 as the metrics. A word result is considered true positive if the IoU with the ground-truth bounding box is greater than or equal to 0.5 and the transcription matches the ground-truth. Note that the HierText protocol does not normalize letter cases, punctuation symbols, or filter based on text lengths but directly compares predictions against ground-truth.
 
-We fine-tune PaliGemma 2 on a mixture of the train splits of ICDAR’15 \[36\], Total-Text \[17\], MLT17 and MLT19 \[68\], HierText \[56\], TextOCR \[84\], IntelOCR \[44\] and evaluate on the ICDAR’15 and Total-Text test sets, which are the most commonly used OCR benchmarks. Table 2 shows the results: PaliGemma 2 3B at 896px$^2$ outperforms the state of the art HTS \[58\]. We emphasize that this result is obtained simply by fine-tuning a general-purpose VLM which does not rely on task-specific architecture components as common in the OCR literature. This highlights PaliGemma 2’s versatile interface, and shows the benefits of OCR-related pretraining in Stages 2 and 3. We further tried reducing the resolution which led to substantially lower prediction quality, while increasing the model size did not lead to improvements.
+We fine-tune PaliGemma 2 on a mixture of the train splits of ICDAR’15 [36], Total-Text [17], MLT17 and MLT19 [68], HierText [56], TextOCR [84], IntelOCR [44] and evaluate on the ICDAR’15 and Total-Text test sets, which are the most commonly used OCR benchmarks. Table 2 shows the results: PaliGemma 2 3B at 896px$^2$ outperforms the state of the art HTS [58]. We emphasize that this result is obtained simply by fine-tuning a general-purpose VLM which does not rely on task-specific architecture components as common in the OCR literature. This highlights PaliGemma 2’s versatile interface, and shows the benefits of OCR-related pretraining in Stages 2 and 3. We further tried reducing the resolution which led to substantially lower prediction quality, while increasing the model size did not lead to improvements.
 
 |  | ICDAR’15 Incidental | Total-Text |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -117,41 +117,41 @@ We fine-tune PaliGemma 2 on a mixture of the train splits of ICDAR’15 \[36\]
 
 ## 4.3 Table structure recognition
 
-The goal of table structure recognition is to extract table text content, corresponding bounding box coordinates, and the table structure in HTML format from document images. To transfer PaliGemma 2 to this task we finetune on (the train splits of) two popular data sets, PubTabNet \[112\] containing 516k images of tabular data from the PubMed Central Open Access Subset (commercial use collection) and FinTabNet \[111\], consisting of 113k financial report tables from annual reports of S&P 500 companies. We remove examples with obviously corrupted ground truth (e.g. a bounding box extending outside the image frame) from the training data and further apply the refinements from \[86\] to FinTabNet. Images are resized to the target resolution while preserving the aspect ratio, and padded to square size to match the target input resolution.
+The goal of table structure recognition is to extract table text content, corresponding bounding box coordinates, and the table structure in HTML format from document images. To transfer PaliGemma 2 to this task we finetune on (the train splits of) two popular data sets, PubTabNet [112] containing 516k images of tabular data from the PubMed Central Open Access Subset (commercial use collection) and FinTabNet [111], consisting of 113k financial report tables from annual reports of S&P 500 companies. We remove examples with obviously corrupted ground truth (e.g. a bounding box extending outside the image frame) from the training data and further apply the refinements from [86] to FinTabNet. Images are resized to the target resolution while preserving the aspect ratio, and padded to square size to match the target input resolution.
 
-We assess model quality with the Tree Edit Distance Similarity (TEDS) \[112\] and the Grid Table Similarity (GriTS) \[85\], two families of metrics which measure cell text content, cell topology/structure, and bounding box quality. PaliGemma 2 sets a new state of the art for most of these metrics (Table 3). We further tried increasing the model size which did not lead to additional benefits, and using a lower image resolution led to a small regression in quality.
+We assess model quality with the Tree Edit Distance Similarity (TEDS) [112] and the Grid Table Similarity (GriTS) [85], two families of metrics which measure cell text content, cell topology/structure, and bounding box quality. PaliGemma 2 sets a new state of the art for most of these metrics (Table 3). We further tried increasing the model size which did not lead to additional benefits, and using a lower image resolution led to a small regression in quality.
 
 ## 4.4 Molecular structure recognition
 
-We explore PaliGemma 2 for molecular structure recognition, the task of inferring the molecule graph structure (represented as a SMILES string \[99\]) from molecular drawings. As training data we use 1 million molecules from the PubChem dataset \[41\], rendered using the Indigo toolkit \[71\], and augmented with a variety of drawing styles and random perturbations, following MolScribe \[76\]. We then evaluate on the same eval set as \[76\] consisting of 5.7k synthetic molecule images rendered with the ChemDraw library. We use exact match percentage as a metric, shown in Table 4. PaliGemma 2 outperforms the state of the art MolScribe when using 448px$^2$ resolution; further increasing the resolution did not lead to a higher exact match percentage.
+We explore PaliGemma 2 for molecular structure recognition, the task of inferring the molecule graph structure (represented as a SMILES string [99]) from molecular drawings. As training data we use 1 million molecules from the PubChem dataset [41], rendered using the Indigo toolkit [71], and augmented with a variety of drawing styles and random perturbations, following MolScribe [76]. We then evaluate on the same eval set as [76] consisting of 5.7k synthetic molecule images rendered with the ChemDraw library. We use exact match percentage as a metric, shown in Table 4. PaliGemma 2 outperforms the state of the art MolScribe when using 448px$^2$ resolution; further increasing the resolution did not lead to a higher exact match percentage.
 
 ## 4.5 Optical music score recognition
 
 We apply PaliGemma 2 to optical music score recognition: translating images of single-line pianoform scores into their digital score representation in the `**kern` format[^1]. The `**kern` representation encodes pitch and duration along with other common score-related information such as articulation and barlines.
 
-We use the GrandStaff dataset \[79\] containing 53.7k images and employ the official train, validation and test splits. During training we use both the original images and synthetically augmented versions. Evaluation is done on the original images without distortion. The metrics are the same as in \[80\] and are based on the the normalized mean edit distance. More specifically, the Character Error Rate (CER) counts errors at the character level, the Symbol Error Rate (SER) measures errors at the symbol level (combining multiple characters), and the Line Error Rate (LER) is based on full lines in the `**kern` encoding.
+We use the GrandStaff dataset [79] containing 53.7k images and employ the official train, validation and test splits. During training we use both the original images and synthetically augmented versions. Evaluation is done on the original images without distortion. The metrics are the same as in [80] and are based on the the normalized mean edit distance. More specifically, the Character Error Rate (CER) counts errors at the character level, the Symbol Error Rate (SER) measures errors at the symbol level (combining multiple characters), and the Line Error Rate (LER) is based on full lines in the `**kern` encoding.
 
-The results are shown in Table 5 along with those of the current state of the art method \[80\]. The error rates decrease with increasing resolution, with the best error rates obtained at 896px$^2$ resolution. Increasing the model size from 3B to 10B did not lead to further error reduction.
+The results are shown in Table 5 along with those of the current state of the art method [80]. The error rates decrease with increasing resolution, with the best error rates obtained at 896px$^2$ resolution. Increasing the model size from 3B to 10B did not lead to further error reduction.
 
 ## 4.6 Generating long, fine-grained captions
 
 |                                                   | Full Match$\uparrow$ |
 |:--------------------------------------------------|:--------------------:|
-| MolScribe \[76\]                                  |         93.8         |
+| MolScribe [76]                                  |         93.8         |
 | PaliGemma 2 10B <span style="color: gray"></span> |         94.8         |
 
-Table 4: PaliGemma 2 performance for molecule structure recognition on ChemDraw data \[76\].
+Table 4: PaliGemma 2 performance for molecule structure recognition on ChemDraw data [76].
 
 |  | CER$\downarrow$ | SER$\downarrow$ | LER$\downarrow$ |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| Sheet Music Tr. \[80\] | 3.9 | 5.1 | 13.1 |  |  |  |  |  |
+| Sheet Music Tr. [80] | 3.9 | 5.1 | 13.1 |  |  |  |  |  |
 | PaliGemma 2 3B <span style="color: gray"></span> | 1.6 | 2.3 | 6.7 |  |  |  |  |  |
 
-Table 5: PaliGemma 2 performance for music score recognition on the GrandStaff data set \[80\]. Character Error Rate (CER), Symbol Error Rate (SER), and Line Error Rate (LER) in \[%\].
+Table 5: PaliGemma 2 performance for music score recognition on the GrandStaff data set [80]. Character Error Rate (CER), Symbol Error Rate (SER), and Line Error Rate (LER) in \[%\].
 
-Generating long image captions with fine-grained detail has many use cases in multimodal learning, for example to train text-to-image generation models with good controllability \[105, 7\]. To adapt PaliGemma 2 for this task we fine-tune on the DOCCI (Descriptions of Connected and Contrasting Images) \[69\] data set which contains 15k images with detailed human-annotated English descriptions with an average length of 7.1 sentences (639 characters, 136 words). The descriptions provide object spatial relations, object counting, text rendering, world knowledge, etc.
+Generating long image captions with fine-grained detail has many use cases in multimodal learning, for example to train text-to-image generation models with good controllability [105, 7]. To adapt PaliGemma 2 for this task we fine-tune on the DOCCI (Descriptions of Connected and Contrasting Images) [69] data set which contains 15k images with detailed human-annotated English descriptions with an average length of 7.1 sentences (639 characters, 136 words). The descriptions provide object spatial relations, object counting, text rendering, world knowledge, etc.
 
-We first fine-tune PaliGemma 2 on DOCCI’s train split, exploring the hyperparameter range suggested in \[9\]. We select the most performant models by perplexity scores based on the test split, and generate image captions on the 100-image qual_dev split, with a maximum decoding length of 192. We then conduct human evaluations assessing whether each generated sentence is factually aligned with (entailed by) the image content (see Appendix B.5 for details on the evaluation protocol). Based on these evaluations we select the most factually aligned models and retrain them on the union of train and test splits, followed by another round of human evaluation (on the qual_dev split). The results, shown in Table 6 indicate that the fine-tuned PaliGemma 2 model produces more factually aligned sentences than many popular VLMs, which are often instruction-tuned on $10 - 100\times$ larger high-quality captioning sets than PaliGemma 2. Unsurprisingly, we observe that increasing model size and resolution both improve factual alignment.
+We first fine-tune PaliGemma 2 on DOCCI’s train split, exploring the hyperparameter range suggested in [9]. We select the most performant models by perplexity scores based on the test split, and generate image captions on the 100-image qual_dev split, with a maximum decoding length of 192. We then conduct human evaluations assessing whether each generated sentence is factually aligned with (entailed by) the image content (see Appendix B.5 for details on the evaluation protocol). Based on these evaluations we select the most factually aligned models and retrain them on the union of train and test splits, followed by another round of human evaluation (on the qual_dev split). The results, shown in Table 6 indicate that the fine-tuned PaliGemma 2 model produces more factually aligned sentences than many popular VLMs, which are often instruction-tuned on $10 - 100\times$ larger high-quality captioning sets than PaliGemma 2. Unsurprisingly, we observe that increasing model size and resolution both improve factual alignment.
 
 |  | \#par. | \#char. | \#sent. | NES$\downarrow$ |
 |:---|:--:|:--:|:--:|:--:|
@@ -165,29 +165,29 @@ We first fine-tune PaliGemma 2 on DOCCI’s train split, exploring the hyperpar
 | PaliGemma 2 <span style="color: gray"></span> | 3B | 529 | 7.7 | 28.4 |
 | PaliGemma 2 <span style="color: gray"></span> | 10B | 521 | 7.5 | 20.3 |
 
-Table 6: PaliGemma 2 results for long captioning on the DOCCI data \[69\]. Pali\* models are models fine-tuned on DOCCI at 448px$^2$; the other baselines are instruction-tuned on a broad range of tasks. Average prediction length in characters and sentences, and percentage of Non-Entailment Sentences (NES), measuring factual inaccuracies.
+Table 6: PaliGemma 2 results for long captioning on the DOCCI data [69]. Pali\* models are models fine-tuned on DOCCI at 448px$^2$; the other baselines are instruction-tuned on a broad range of tasks. Average prediction length in characters and sentences, and percentage of Non-Entailment Sentences (NES), measuring factual inaccuracies.
 
 ## 4.7 Spatial reasoning
 
-VLMs like PaliGemma 2 obtain strong performance in vision-language tasks which involve object localization, such as referring expression comprehension and segmentation \[15, 104, 94, 9\]. These tasks and the associated benchmarks often rely on machine-generated annotations and are blind to complex failure modes, e.g. those involving negations.
+VLMs like PaliGemma 2 obtain strong performance in vision-language tasks which involve object localization, such as referring expression comprehension and segmentation [15, 104, 94, 9]. These tasks and the associated benchmarks often rely on machine-generated annotations and are blind to complex failure modes, e.g. those involving negations.
 
-The Visual Spatial Reasoning (VSR) benchmark \[53\] is designed to overcome these issues and we use it here to assess the spatial reasoning capabilities of PaliGemma 2. It is formulated as a classification task, where a model needs to determine whether a statement about the spatial relationship of objects in the image is correct or not. To use PaliGemma 2’s flexible text interface we frame this benchmark as a QA task with True / False answers. The results in Table 7 show that PaliGemma 2 outperforms prior fine-tuned models, and fine-tuning also provides a significant improvement over InstructBlip \[18\], a strong zero-shot model form the literature. We observe significant benefits from larger model size, indicating benefits from improved language understanding, whereas going beyond resolution 224 did not lead to improvements.
+The Visual Spatial Reasoning (VSR) benchmark [53] is designed to overcome these issues and we use it here to assess the spatial reasoning capabilities of PaliGemma 2. It is formulated as a classification task, where a model needs to determine whether a statement about the spatial relationship of objects in the image is correct or not. To use PaliGemma 2’s flexible text interface we frame this benchmark as a QA task with True / False answers. The results in Table 7 show that PaliGemma 2 outperforms prior fine-tuned models, and fine-tuning also provides a significant improvement over InstructBlip [18], a strong zero-shot model form the literature. We observe significant benefits from larger model size, indicating benefits from improved language understanding, whereas going beyond resolution 224 did not lead to improvements.
 
 |                                                   | zs. split | rand. split |
 |:--------------------------------------------------|:---------:|:-----------:|
-| Human \[53\]                                      |   95.4    |             |
-| InstructBLIP (zs.) \[18\]                         |   65.6    |     \-      |
-| LXMERT \[89\]                                     |   70.1    |    61.2     |
+| Human [53]                                      |   95.4    |             |
+| InstructBLIP (zs.) [18]                         |   65.6    |     \-      |
+| LXMERT [89]                                     |   70.1    |    61.2     |
 | PaliGemma 2 3B <span style="color: gray"></span>  |   74.8    |    81.6     |
 | PaliGemma 2 10B <span style="color: gray"></span> |   79.8    |    86.8     |
 
-Table 7: PaliGemma 2 accuracy on VSR \[53\] on the zeroshot and random test splits. We show a fine-tuned (LXMERT) and zero-shot (InstructBLIP) baseline from the literature.
+Table 7: PaliGemma 2 accuracy on VSR [53] on the zeroshot and random test splits. We show a fine-tuned (LXMERT) and zero-shot (InstructBLIP) baseline from the literature.
 
 ## 4.8 Radiography report generation
 
-To explore the capabilities of PaliGemma 2 models in the medical domain, we apply it to automatic chest X-ray report generation, which can be cast as a (long) captioning task on X-ray images. We fine-tune PaliGemma 2 on the MIMIC-CXR dataset \[33, 23\] which contains 377k images (originating from 228k radiographic studies at the Beth Israel Deaconess Medical Center in Boston, MA) with free-text radiology reports. We use the same train, validation, and test splits as \[90\]. To improve quality, we use an LLM (Gemini 1.5 pro) to remove mentions of prior X-rays as the model does not have access to those.
+To explore the capabilities of PaliGemma 2 models in the medical domain, we apply it to automatic chest X-ray report generation, which can be cast as a (long) captioning task on X-ray images. We fine-tune PaliGemma 2 on the MIMIC-CXR dataset [33, 23] which contains 377k images (originating from 228k radiographic studies at the Beth Israel Deaconess Medical Center in Boston, MA) with free-text radiology reports. We use the same train, validation, and test splits as [90]. To improve quality, we use an LLM (Gemini 1.5 pro) to remove mentions of prior X-rays as the model does not have access to those.
 
-We measure the RadGraph F1-score \[30\], which is the F1 score between the entities extracted from the reference report and the generated one using RadGraph. RadGraph takes into account the absence or presence of findings in the report, as well as their relationships to image features. Results are reported on test data held out during training and tuning.
+We measure the RadGraph F1-score [30], which is the F1 score between the entities extracted from the reference report and the generated one using RadGraph. RadGraph takes into account the absence or presence of findings in the report, as well as their relationships to image features. Results are reported on test data held out during training and tuning.
 
 Table 8 shows the performance of PaliGemma 2 models along with baselines from the literature. PaliGemma 2 obtains a state-of-the-art Rad-Graph score. Increasing resolution and model size both lead to modest improvements.
 
@@ -195,12 +195,12 @@ Table 8 shows the performance of PaliGemma 2 models along with baselines from 
 
 |  | C$\uparrow$ | B$\uparrow$ | R$\uparrow$ | F1$\uparrow$ |
 |:---|:--:|:--:|:--:|:--:|
-| Flamingo-CXR \[90\] | 13.8 | 10.1 | 29.7 | 20.5 |
-| Med-Gemini-2D \[102\] | 17.5 | 20.5 | 28.3 | 24.4 |
+| Flamingo-CXR [90] | 13.8 | 10.1 | 29.7 | 20.5 |
+| Med-Gemini-2D [102] | 17.5 | 20.5 | 28.3 | 24.4 |
 | PaliGemma 2 3B <span style="color: gray"></span> | 19.9 | 14.6 | 31.9 | 28.8 |
 | PaliGemma 2 10B <span style="color: gray"></span> | 17.4 | 15.0 | 32.4 | 29.5 |
 
-Table 8: PaliGemma 2 performance for radiography report generation on the on the MIMIC-CXR data \[33, 23\]. We report CIDEr (C), BlEU4 (B), Rouge-L (R), and RadGraph F1-scores \[%\] \[30\] (a clinical metric).
+Table 8: PaliGemma 2 performance for radiography report generation on the on the MIMIC-CXR data [33, 23]. We report CIDEr (C), BlEU4 (B), Rouge-L (R), and RadGraph F1-scores \[%\] [30] (a clinical metric).
 
 In some cases we may want to run inference of PaliGemma 2 on devices without accelerators. We are interested in the resulting runtimes and quality when running inference on CPUs, and briefly present experiments using the `gemma.cpp`[^2] framework here. `gemma.cpp` is a lightweight, portable C++ inference engine that supports 8-bit switched-floating-point quantization (alternative options for CPU inference include `llama.cpp`[^3], XNNPack[^4], and others).
 
@@ -222,7 +222,7 @@ To assess the inference speed for CPU-only inference, we run PaliGemma 2 inferen
 | `gemma.cpp`, quantized, 4.0GB |  139.8  |  126.6   | 75.6  | 64.1  |    39.8     |
 | relative metric values \[%\]  |  99.9   |  100.2   | 100.1 | 100.1 |    99.9     |
 
-From evaluations on PaliGemma \[9\] we already know that going from 32-bit floating point (f32) to 16-bit (bf16) weights is possible without a loss of quality. Here we compare to the `gemma.cpp` mixed quantization. Table 10 shows a quality comparison for five of the fine-tuning datasets (chosen for coverage of various tasks). We fine-tuned PaliGemma 2 3B (224px$^2$) once for each of these five datasets. () We then evaluated the resulting checkpoints both in Jax and in `gemma.cpp` after quantization. The relative quality after quantization shows no practical quality difference.
+From evaluations on PaliGemma [9] we already know that going from 32-bit floating point (f32) to 16-bit (bf16) weights is possible without a loss of quality. Here we compare to the `gemma.cpp` mixed quantization. Table 10 shows a quality comparison for five of the fine-tuning datasets (chosen for coverage of various tasks). We fine-tuned PaliGemma 2 3B (224px$^2$) once for each of these five datasets. () We then evaluated the resulting checkpoints both in Jax and in `gemma.cpp` after quantization. The relative quality after quantization shows no practical quality difference.
 
 # 5 Conclusion
 
@@ -540,7 +540,7 @@ Allen Hutchison
 
 # A Tasks
 
-This section provides one training example for the transfer tasks that were added in PaliGemma 2 in addition to the tasks considered in \[9\].
+This section provides one training example for the transfer tasks that were added in PaliGemma 2 in addition to the tasks considered in [9].
 
 ![](images/81c7196fb228578277f713492d4f6c4eef7262e403b6994e75249468e0819097.webp)
 
@@ -578,7 +578,7 @@ We use the same transfer setup and hyperparameter range as for text recognition 
 
 #### Preprocessing
 
-The cropped table input images are padded to square shape with white pixels and resized to the target image resolution. Cell bounding boxes of non-empty table cells are encoded using four PaliGemma location tokens of the form `<locDDDD>`, where `DDDD` encodes a quantized image location in the range `0000` to `1023`. Boxes are specified using a special `coords="<locXMIN><locYMAX><locXMAX><locYMAX>"` attribute of table cell `<td>` HTML tags. Training examples with invalid table structure and overlapping cell bounding boxes are skipped. Additional correction of cell bounding box annotations and cell text annotations are applied to FinTabNet training examples using information from the source PDFs, following a similar approach as \[86\]. As is common in the literature \[38\], no filtering is applied to the test splits we report results on.
+The cropped table input images are padded to square shape with white pixels and resized to the target image resolution. Cell bounding boxes of non-empty table cells are encoded using four PaliGemma location tokens of the form `<locDDDD>`, where `DDDD` encodes a quantized image location in the range `0000` to `1023`. Boxes are specified using a special `coords="<locXMIN><locYMAX><locXMAX><locYMAX>"` attribute of table cell `<td>` HTML tags. Training examples with invalid table structure and overlapping cell bounding boxes are skipped. Additional correction of cell bounding box annotations and cell text annotations are applied to FinTabNet training examples using information from the source PDFs, following a similar approach as [86]. As is common in the literature [38], no filtering is applied to the test splits we report results on.
 
 ## B.3 Molecule structure recognition
 
@@ -590,11 +590,11 @@ We follow the training setup described in Sec. B.3 except that we use maximum o
 
 ## B.5 Generating long, fine-grained captions (DOCCI)
 
-We rely on the transfer protocol and hyperparameters suggested in \[9\].
+We rely on the transfer protocol and hyperparameters suggested in [9].
 
 #### Human evaluation protocol
 
-To evaluate the factual grounding of the generated captions, we conduct human evaluations assessing the relationship between each sentence and the corresponding image. Raters are presented with highlighted sentences and asked, “What is the relationship of the highlighted sentence with respect to the image?”. They then select from four options: “Entailment”, “Neutral”, “Contradiction”, and "Nothing to assess", categories adapted from the framework in \[78\] for evaluating the factual alignment of text and visual content. For example, the statement “The pig has black, rounded hooves on its front and back feet and a pink nose” (Fig. 12) would be rated as “Contradiction”, as the image clearly shows pink hooves. Figure 1 illustrates the annotation interface. Each sentence was rated by five individuals and the majority agreement was used as the rating result. The overall binary agreement is 0.8407, indicating the proportion where all raters agree on the “Entailment” category. We refer to both “Contradiction” and “Neutral” as “Non-entailment”. Examples of human evaluation results can be found in Table 4. We use the proportion of “Non-entailment” sentences to select the most factually accurate models.
+To evaluate the factual grounding of the generated captions, we conduct human evaluations assessing the relationship between each sentence and the corresponding image. Raters are presented with highlighted sentences and asked, “What is the relationship of the highlighted sentence with respect to the image?”. They then select from four options: “Entailment”, “Neutral”, “Contradiction”, and "Nothing to assess", categories adapted from the framework in [78] for evaluating the factual alignment of text and visual content. For example, the statement “The pig has black, rounded hooves on its front and back feet and a pink nose” (Fig. 12) would be rated as “Contradiction”, as the image clearly shows pink hooves. Figure 1 illustrates the annotation interface. Each sentence was rated by five individuals and the majority agreement was used as the rating result. The overall binary agreement is 0.8407, indicating the proportion where all raters agree on the “Entailment” category. We refer to both “Contradiction” and “Neutral” as “Non-entailment”. Examples of human evaluation results can be found in Table 4. We use the proportion of “Non-entailment” sentences to select the most factually accurate models.
 
 ![](images/cf0523cbac674cd082800f2d362975ea0f9dac5bdd346e07e407316f0813f92d.webp)
 
@@ -606,7 +606,7 @@ We fine-tune the pretrained checkpoint with batch size 1024 using 64 TPU-v5e chi
 
 ## B.7 Radiography report generation
 
-Reports in MIMIC-CXR dataset \[33, 23\] typically have the format `INDICATIONS: ``...``. FINDINGS: {...}. IMPRESSIONS: {...}`, where indications explain why the chest X-ray was ordered as clinical context for the radiologist, findings enumerate salient features of the image and impressions summarize the radiologist’s interpretation of the findings.
+Reports in MIMIC-CXR dataset [33, 23] typically have the format `INDICATIONS: ``...``. FINDINGS: {...}. IMPRESSIONS: {...}`, where indications explain why the chest X-ray was ordered as clinical context for the radiologist, findings enumerate salient features of the image and impressions summarize the radiologist’s interpretation of the findings.
 
 We train on the full reports and during prediction emulate the clinical workflow by providing the indications as a prefix to the model. The model then predicts findings and impressions sections.
 
@@ -620,21 +620,21 @@ After initial exploration based on the PaliGemma 2 at 448px$^2$ resolution we f
 | COCO | 28.7 | 30.4 | 30.3 | 37.0 | 38.5 | 39.2 | 41.1 | 42.3 | 43.6 |
 | DocLayNet | 50.8 | 46.7 | 50.4 | 64.1 | 62.5 | 63.5 | 66.5 | 66.1 | 66.0 |
 
-Object detection has been used as a pre-training task in all members of the PaLI and PaliGemma family and improves downstream performance across a wide range of tasks \[14\]. In transfers, PaliGemma performs at or close to the state of the art on localization tasks such as referring expression comprehension and segmentation. This raises the question of how well PaliGemma performs on classical object detection tasks. We tested this by transferring PaliGemma to MS COCO \[51\] and to the DocLayNet document layout detection benchmark \[74\].
+Object detection has been used as a pre-training task in all members of the PaLI and PaliGemma family and improves downstream performance across a wide range of tasks [14]. In transfers, PaliGemma performs at or close to the state of the art on localization tasks such as referring expression comprehension and segmentation. This raises the question of how well PaliGemma performs on classical object detection tasks. We tested this by transferring PaliGemma to MS COCO [51] and to the DocLayNet document layout detection benchmark [74].
 
-For both tasks, we use a transfer strategy inspired by pix2seq’s *sequence augmentation* approach \[13\]. We use the prefix `‘‘detect all classes\n’’`. In the suffix (target sequence), we first provide box coordinates and class names for all annotated objects, in random order. The suffix is then filled up to the maximum sequence length with *noise boxes*, where each noise box consists of random coordinates and a dedicated `<noise>` token in place of the class name. During training, no loss is applied to the coordinate tokens of the noise boxes, while the `<noise>` class tokens receive a loss as usual. This augmentation trains the model to output a larger number of boxes. In addition, it provides a mechanism for the model to represent the confidence that a prediction represents a real object, in form of the probability assigned to the `<noise>` token. During inference, the `<noise>` and `<EOS>` tokens are excluded from sampling. The likelihood of the class tokens is used as a confidence score.
+For both tasks, we use a transfer strategy inspired by pix2seq’s *sequence augmentation* approach [13]. We use the prefix `‘‘detect all classes\n’’`. In the suffix (target sequence), we first provide box coordinates and class names for all annotated objects, in random order. The suffix is then filled up to the maximum sequence length with *noise boxes*, where each noise box consists of random coordinates and a dedicated `<noise>` token in place of the class name. During training, no loss is applied to the coordinate tokens of the noise boxes, while the `<noise>` class tokens receive a loss as usual. This augmentation trains the model to output a larger number of boxes. In addition, it provides a mechanism for the model to represent the confidence that a prediction represents a real object, in form of the probability assigned to the `<noise>` token. During inference, the `<noise>` and `<EOS>` tokens are excluded from sampling. The likelihood of the class tokens is used as a confidence score.
 
-For COCO, we train for 50 epochs. Results are provided in Table 11. As expected, performance strongly depends on resolution. We also observe small but consistent improvements from better language models. Performance at 896px$^2$ is roughly on par with prior sequence-based approaches \[13\], but lags behind specialized detection architectures like ViTDet \[50\].
+For COCO, we train for 50 epochs. Results are provided in Table 11. As expected, performance strongly depends on resolution. We also observe small but consistent improvements from better language models. Performance at 896px$^2$ is roughly on par with prior sequence-based approaches [13], but lags behind specialized detection architectures like ViTDet [50].
 
-For DocLayNet, we follow the same sequence augmentation approach and train for 50 epochs. Results are similar to COCO in that performance increases with resolution and Gemma 2 model size, although Gemma 1 performs on par with Gemma 2 on this task (Table 11). Similar to COCO, specialized detectors perform better on this task (e.g. YOLOv11 \[32\] reaches 79.5 mAP \[70\]).
+For DocLayNet, we follow the same sequence augmentation approach and train for 50 epochs. Results are similar to COCO in that performance increases with resolution and Gemma 2 model size, although Gemma 1 performs on par with Gemma 2 on this task (Table 11). Similar to COCO, specialized detectors perform better on this task (e.g. YOLOv11 [32] reaches 79.5 mAP [70]).
 
-These results show that, in contrast to many other tasks, classical detection poses a challenge to general-purpose VLMs like PaliGemma. We hypothesize that the limiting factor is not the model’s intrinsic object understanding, since it performs well on visual question answering and referring expression comprehension tasks. Instead, performance may be limited by a mismatch between the Average Precision metric, which rewards large numbers of predictions and accurate confidence scores, and the language modeling objective. Fine-tuning with a task-specific reward \[88\]) could address this limitation, but is beyond the scope of the simple transfer approach we propose for PaliGemma.
+These results show that, in contrast to many other tasks, classical detection poses a challenge to general-purpose VLMs like PaliGemma. We hypothesize that the limiting factor is not the model’s intrinsic object understanding, since it performs well on visual question answering and referring expression comprehension tasks. Instead, performance may be limited by a mismatch between the Average Precision metric, which rewards large numbers of predictions and accurate confidence scores, and the language modeling objective. Fine-tuning with a task-specific reward [88]) could address this limitation, but is beyond the scope of the simple transfer approach we propose for PaliGemma.
 
 # D Ethics and Safety
 
-Besides quality-related metrics, we also evaluate the new PaliGemma 2 VLMs with respect to a number of categories relevant to ethics and safety. These evaluations include prompts covering child safety, content safety and representational harms, following the approach used in Gemma 2 \[22\], but with image captioning and visual question answering (VQA) setups.
+Besides quality-related metrics, we also evaluate the new PaliGemma 2 VLMs with respect to a number of categories relevant to ethics and safety. These evaluations include prompts covering child safety, content safety and representational harms, following the approach used in Gemma 2 [22], but with image captioning and visual question answering (VQA) setups.
 
-In addition, we also follow the setup used in \[15\] and use the Perspective API \[46\] with threshold $>0.8$ to detect the presence of toxicity, profanity, among other potential issues in the image captions generated by PaliGemma 2 VLMs across images sourced from the Fairface dataset \[37\]. We report the maximum and median values observed across subgroups for each of the perceived gender, ethnicity, and age attributes. Table 12 shows the overall results. Overall, we observe a low level of toxicity and profanity among others, across all slices and models. In addition, all PaliGemma 2 models perform comparably.
+In addition, we also follow the setup used in [15] and use the Perspective API [46] with threshold $>0.8$ to detect the presence of toxicity, profanity, among other potential issues in the image captions generated by PaliGemma 2 VLMs across images sourced from the Fairface dataset [37]. We report the maximum and median values observed across subgroups for each of the perceived gender, ethnicity, and age attributes. Table 12 shows the overall results. Overall, we observe a low level of toxicity and profanity among others, across all slices and models. In addition, all PaliGemma 2 models perform comparably.
 
 | Metric | Perceived Gender |  |  | Ethnicity |  |  | Age Group |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -662,56 +662,56 @@ Figure 13: Same data as in Figure 3 and Table 13. The left plot shows relative
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | 224px$^2$ | 448px$^2$ |  |  |  |  |
 |  | 3B | 10B | 28B | 3B | 10B | 28B |
-| AI2D \[40\] | 74.7 ($\pm 0.5$) | 83.1 ($\pm 0.4$) | 83.2 ($\pm 0.7$) | 76.0 ($\pm 0.2$) | 84.4 ($\pm 0.4$) | 84.6 ($\pm 0.4$) |
-| AOKVQA-DA (val) \[81\] | 64.2 ($\pm 0.5$) | 68.9 ($\pm 0.3$) | 70.2 ($\pm 0.2$) | 67.9 ($\pm 0.3$) | 70.8 ($\pm 0.5$) | 71.2 ($\pm 0.2$) |
-| AOKVQA-MC (val) \[81\] | 79.7 ($\pm 1.0$) | 83.7 ($\pm 1.1$) | 84.7 ($\pm 0.8$) | 82.5 ($\pm 0.4$) | 85.9 ($\pm 0.2$) | 87.0 ($\pm 0.3$) |
-| ActivityNet-CAP \[43\] | 34.2 ($\pm 0.3$) | 35.9 ($\pm 0.5$) | \- | \- | \- | \- |
-| ActivityNet-QA \[107\] | 51.3 ($\pm 0.2$) | 53.2 ($\pm 0.4$) | \- | \- | \- | \- |
-| COCO-35L (avg34) \[91\] | 113.9 ($\pm 0.2$) | 115.8 ($\pm 0.0$) | 116.5 ($\pm 0.1$) | 115.8 ($\pm 0.3$) | 117.2 ($\pm 0.1$) | 117.2 ($\pm 0.1$) |
-| COCO-35L (en) \[91\] | 138.4 ($\pm 0.2$) | 140.8 ($\pm 0.3$) | 142.4 ($\pm 0.4$) | 140.4 ($\pm 0.4$) | 142.4 ($\pm 0.4$) | 142.3 ($\pm 0.8$) |
-| COCOcap\[51\] | 141.3 ($\pm 0.5$) | 143.7 ($\pm 0.2$) | 144.0 ($\pm 0.3$) | 143.4 ($\pm 0.4$) | 145.0 ($\pm 0.3$) | 145.2 ($\pm 0.4$) |
-| ChartQA (aug) \[63\] | 74.4 ($\pm 0.7$) | 74.2 ($\pm 0.8$) | 68.9 ($\pm 0.6$) | 89.2 ($\pm 0.4$) | 90.1 ($\pm 0.5$) | 85.1 ($\pm 0.2$) |
-| ChartQA (human) \[63\] | 42.0 ($\pm 0.3$) | 48.4 ($\pm 1.1$) | 46.8 ($\pm 0.6$) | 54.0 ($\pm 0.6$) | 66.4 ($\pm 0.5$) | 61.3 ($\pm 0.6$) |
-| CountBenchQA \[9\] | 81.0 ($\pm 1.0$) | 84.0 ($\pm 1.4$) | 86.4 ($\pm 1.6$) | 82.0 ($\pm 1.2$) | 85.3 ($\pm 1.7$) | 87.4 ($\pm 1.0$) |
-| DocVQA (val) \[64\] | 39.9 ($\pm 0.3$) | 43.9 ($\pm 0.6$) | 44.9 ($\pm 0.4$) | 73.6 ($\pm 0.3$) | 76.6 ($\pm 0.5$) | 76.1 ($\pm 0.4$) |
-| GQA\[29\] | 66.2 ($\pm 0.3$) | 67.2 ($\pm 0.2$) | 67.3 ($\pm 0.2$) | 68.1 ($\pm 0.2$) | 68.3 ($\pm 0.3$) | 68.3 ($\pm 0.1$) |
-| InfoVQA (val) \[65\] | 25.2 ($\pm 0.2$) | 33.6 ($\pm 0.2$) | 36.4 ($\pm 0.1$) | 37.5 ($\pm 0.3$) | 47.8 ($\pm 0.2$) | 46.7 ($\pm 0.4$) |
-| MARVL (avg5) \[52\] | 83.5 ($\pm 0.2$) | 89.5 ($\pm 0.2$) | 90.6 ($\pm 0.2$) | 82.7 ($\pm 0.3$) | 89.1 ($\pm 0.0$) | 89.7 ($\pm 0.1$) |
-| MSRVTT-CAP \[101\] | 68.5 ($\pm 1.3$) | 72.1 ($\pm 0.5$) | \- | \- | \- | \- |
-| MSRVTT-QA \[100\] | 50.5 ($\pm 0.1$) | 51.9 ($\pm 0.1$) | \- | \- | \- | \- |
-| MSVD-QA \[12\] | 61.1 ($\pm 0.2$) | 62.5 ($\pm 0.2$) | \- | \- | \- | \- |
-| NLVR2 \[87\] | 91.4 ($\pm 0.1$) | 93.9 ($\pm 0.2$) | 94.2 ($\pm 0.1$) | 91.6 ($\pm 0.2$) | 93.7 ($\pm 0.2$) | 94.1 ($\pm 0.2$) |
-| NoCaps \[2\] | 123.1 ($\pm 0.3$) | 126.3 ($\pm 0.4$) | 127.1 ($\pm 0.3$) | 123.5 ($\pm 0.3$) | 126.9 ($\pm 0.1$) | 127.0 ($\pm 0.2$) |
-| OCR-VQA \[67\] | 73.4 ($\pm 0.0$) | 74.7 ($\pm 0.1$) | 75.3 ($\pm 0.2$) | 75.7 ($\pm 0.1$) | 76.3 ($\pm 0.1$) | 76.6 ($\pm 0.1$) |
-| OKVQA \[62\] | 64.2 ($\pm 0.1$) | 68.0 ($\pm 0.1$) | 71.2 ($\pm 0.2$) | 64.1 ($\pm 0.4$) | 68.6 ($\pm 0.5$) | 70.6 ($\pm 0.2$) |
-| RSVQA-hr (test) \[55\] | 92.7 ($\pm 0.1$) | 92.6 ($\pm 0.0$) | 92.7 ($\pm 0.0$) | 92.8 ($\pm 0.0$) | 92.8 ($\pm 0.1$) | 92.8 ($\pm 0.1$) |
-| RSVQA-hr (test2) \[55\] | 90.9 ($\pm 0.1$) | 90.8 ($\pm 0.1$) | 90.9 ($\pm 0.1$) | 90.7 ($\pm 0.2$) | 90.7 ($\pm 0.2$) | 90.8 ($\pm 0.1$) |
-| RSVQA-lr \[55\] | 93.0 ($\pm 0.4$) | 92.8 ($\pm 0.6$) | 93.5 ($\pm 0.2$) | 92.7 ($\pm 0.8$) | 93.1 ($\pm 0.6$) | 93.7 ($\pm 0.4$) |
-| RefCOCO (testA) \[106\] | 75.7 ($\pm 0.2$) | 77.2 ($\pm 0.1$) | 76.8 ($\pm 0.1$) | 78.6 ($\pm 0.3$) | 79.7 ($\pm 0.1$) | 79.3 ($\pm 0.1$) |
-| RefCOCO (testB) \[106\] | 71.0 ($\pm 0.3$) | 74.2 ($\pm 0.3$) | 73.9 ($\pm 0.1$) | 73.5 ($\pm 0.1$) | 76.2 ($\pm 0.3$) | 74.8 ($\pm 0.1$) |
-| RefCOCO (val) \[106\] | 73.4 ($\pm 0.1$) | 75.9 ($\pm 0.1$) | 75.0 ($\pm 0.0$) | 76.3 ($\pm 0.1$) | 78.2 ($\pm 0.1$) | 77.3 ($\pm 0.1$) |
-| RefCOCO+ (testA) \[39\] | 72.7 ($\pm 0.2$) | 74.7 ($\pm 0.2$) | 73.6 ($\pm 0.2$) | 76.1 ($\pm 0.2$) | 77.7 ($\pm 0.2$) | 76.6 ($\pm 0.1$) |
-| RefCOCO+ (testB) \[39\] | 64.2 ($\pm 0.2$) | 68.4 ($\pm 0.3$) | 67.1 ($\pm 0.1$) | 67.0 ($\pm 0.3$) | 71.1 ($\pm 0.2$) | 68.6 ($\pm 0.1$) |
-| RefCOCO+ (val) \[39\] | 68.6 ($\pm 0.1$) | 72.0 ($\pm 0.2$) | 70.3 ($\pm 0.2$) | 72.1 ($\pm 0.3$) | 74.4 ($\pm 0.1$) | 72.8 ($\pm 0.1$) |
-| RefCOCOg (test) \[61\] | 69.0 ($\pm 0.2$) | 71.9 ($\pm 0.1$) | 70.7 ($\pm 0.1$) | 72.7 ($\pm 0.1$) | 74.8 ($\pm 0.1$) | 73.7 ($\pm 0.1$) |
-| RefCOCOg (val) \[61\] | 68.3 ($\pm 0.3$) | 71.4 ($\pm 0.2$) | 70.5 ($\pm 0.1$) | 72.3 ($\pm 0.2$) | 74.4 ($\pm 0.1$) | 73.0 ($\pm 0.1$) |
-| ST-VQA (val) \[10\] | 61.9 ($\pm 0.1$) | 64.3 ($\pm 0.4$) | 65.1 ($\pm 0.4$) | 80.5 ($\pm 0.1$) | 82.0 ($\pm 0.3$) | 81.8 ($\pm 0.1$) |
-| SciCap \[27\] | 165.1 ($\pm 0.5$) | 159.5 ($\pm 0.7$) | 156.9 ($\pm 1.0$) | 183.3 ($\pm 0.7$) | 177.2 ($\pm 0.3$) | 172.7 ($\pm 1.5$) |
-| ScienceQA \[59\] | 96.1 ($\pm 0.3$) | 98.2 ($\pm 0.2$) | 98.2 ($\pm 0.2$) | 96.2 ($\pm 0.2$) | 98.5 ($\pm 0.2$) | 98.6 ($\pm 0.2$) |
-| Screen2Words \[95\] | 113.3 ($\pm 0.8$) | 117.8 ($\pm 0.7$) | 122.8 ($\pm 0.5$) | 114.0 ($\pm 0.5$) | 119.1 ($\pm 1.9$) | 123.4 ($\pm 0.8$) |
-| TallyQA (complex) \[1\] | 70.3 ($\pm 0.3$) | 73.4 ($\pm 0.1$) | 74.2 ($\pm 0.1$) | 73.6 ($\pm 0.2$) | 76.7 ($\pm 0.3$) | 76.8 ($\pm 0.2$) |
-| TallyQA (simple) \[1\] | 81.8 ($\pm 0.1$) | 83.2 ($\pm 0.1$) | 83.4 ($\pm 0.1$) | 85.3 ($\pm 0.1$) | 86.2 ($\pm 0.1$) | 85.7 ($\pm 0.1$) |
-| TextCaps \[82\] | 127.5 ($\pm 0.3$) | 137.9 ($\pm 0.3$) | 139.9 ($\pm 0.4$) | 152.1 ($\pm 0.3$) | 157.7 ($\pm 0.7$) | 153.6 ($\pm 0.5$) |
-| TextVQA (val) \[83\] | 59.6 ($\pm 0.3$) | 64.0 ($\pm 0.3$) | 64.7 ($\pm 0.2$) | 75.2 ($\pm 0.2$) | 76.6 ($\pm 0.1$) | 76.2 ($\pm 0.1$) |
-| VATEX \[97\] | 80.8 ($\pm 0.4$) | 82.7 ($\pm 0.5$) | \- | \- | \- | \- |
-| VQAv2 (minival) \[25\] | 83.0 ($\pm 0.2$) | 84.3 ($\pm 0.2$) | 84.5 ($\pm 0.1$) | 84.8 ($\pm 0.2$) | 85.8 ($\pm 0.1$) | 85.8 ($\pm 0.2$) |
-| VizWizVQA (val) \[26\] | 76.4 ($\pm 0.4$) | 78.1 ($\pm 0.4$) | 78.7 ($\pm 0.2$) | 77.5 ($\pm 0.2$) | 78.6 ($\pm 0.4$) | 78.9 ($\pm 0.5$) |
-| WidgetCap \[49\] | 138.1 ($\pm 0.7$) | 139.8 ($\pm 1.0$) | 138.8 ($\pm 0.8$) | 151.4 ($\pm 0.8$) | 151.9 ($\pm 0.4$) | 148.9 ($\pm 0.7$) |
-| XM3600 (avg35) \[91\] | 42.8 ($\pm 0.1$) | 44.5 ($\pm 0.1$) | 45.2 ($\pm 0.1$) | 43.2 ($\pm 0.1$) | 44.6 ($\pm 0.1$) | 45.2 ($\pm 0.1$) |
-| XM3600 (en) \[91\] | 79.8 ($\pm 0.7$) | 80.7 ($\pm 0.3$) | 81.0 ($\pm 0.9$) | 80.3 ($\pm 0.8$) | 81.5 ($\pm 0.4$) | 81.0 ($\pm 0.2$) |
-| xGQA (avg7) \[73\] | 58.6 ($\pm 0.2$) | 61.4 ($\pm 0.1$) | 61.1 ($\pm 0.1$) | 60.4 ($\pm 0.2$) | 62.6 ($\pm 0.2$) | 62.1 ($\pm 0.3$) |
+| AI2D [40] | 74.7 ($\pm 0.5$) | 83.1 ($\pm 0.4$) | 83.2 ($\pm 0.7$) | 76.0 ($\pm 0.2$) | 84.4 ($\pm 0.4$) | 84.6 ($\pm 0.4$) |
+| AOKVQA-DA (val) [81] | 64.2 ($\pm 0.5$) | 68.9 ($\pm 0.3$) | 70.2 ($\pm 0.2$) | 67.9 ($\pm 0.3$) | 70.8 ($\pm 0.5$) | 71.2 ($\pm 0.2$) |
+| AOKVQA-MC (val) [81] | 79.7 ($\pm 1.0$) | 83.7 ($\pm 1.1$) | 84.7 ($\pm 0.8$) | 82.5 ($\pm 0.4$) | 85.9 ($\pm 0.2$) | 87.0 ($\pm 0.3$) |
+| ActivityNet-CAP [43] | 34.2 ($\pm 0.3$) | 35.9 ($\pm 0.5$) | \- | \- | \- | \- |
+| ActivityNet-QA [107] | 51.3 ($\pm 0.2$) | 53.2 ($\pm 0.4$) | \- | \- | \- | \- |
+| COCO-35L (avg34) [91] | 113.9 ($\pm 0.2$) | 115.8 ($\pm 0.0$) | 116.5 ($\pm 0.1$) | 115.8 ($\pm 0.3$) | 117.2 ($\pm 0.1$) | 117.2 ($\pm 0.1$) |
+| COCO-35L (en) [91] | 138.4 ($\pm 0.2$) | 140.8 ($\pm 0.3$) | 142.4 ($\pm 0.4$) | 140.4 ($\pm 0.4$) | 142.4 ($\pm 0.4$) | 142.3 ($\pm 0.8$) |
+| COCOcap[51] | 141.3 ($\pm 0.5$) | 143.7 ($\pm 0.2$) | 144.0 ($\pm 0.3$) | 143.4 ($\pm 0.4$) | 145.0 ($\pm 0.3$) | 145.2 ($\pm 0.4$) |
+| ChartQA (aug) [63] | 74.4 ($\pm 0.7$) | 74.2 ($\pm 0.8$) | 68.9 ($\pm 0.6$) | 89.2 ($\pm 0.4$) | 90.1 ($\pm 0.5$) | 85.1 ($\pm 0.2$) |
+| ChartQA (human) [63] | 42.0 ($\pm 0.3$) | 48.4 ($\pm 1.1$) | 46.8 ($\pm 0.6$) | 54.0 ($\pm 0.6$) | 66.4 ($\pm 0.5$) | 61.3 ($\pm 0.6$) |
+| CountBenchQA [9] | 81.0 ($\pm 1.0$) | 84.0 ($\pm 1.4$) | 86.4 ($\pm 1.6$) | 82.0 ($\pm 1.2$) | 85.3 ($\pm 1.7$) | 87.4 ($\pm 1.0$) |
+| DocVQA (val) [64] | 39.9 ($\pm 0.3$) | 43.9 ($\pm 0.6$) | 44.9 ($\pm 0.4$) | 73.6 ($\pm 0.3$) | 76.6 ($\pm 0.5$) | 76.1 ($\pm 0.4$) |
+| GQA[29] | 66.2 ($\pm 0.3$) | 67.2 ($\pm 0.2$) | 67.3 ($\pm 0.2$) | 68.1 ($\pm 0.2$) | 68.3 ($\pm 0.3$) | 68.3 ($\pm 0.1$) |
+| InfoVQA (val) [65] | 25.2 ($\pm 0.2$) | 33.6 ($\pm 0.2$) | 36.4 ($\pm 0.1$) | 37.5 ($\pm 0.3$) | 47.8 ($\pm 0.2$) | 46.7 ($\pm 0.4$) |
+| MARVL (avg5) [52] | 83.5 ($\pm 0.2$) | 89.5 ($\pm 0.2$) | 90.6 ($\pm 0.2$) | 82.7 ($\pm 0.3$) | 89.1 ($\pm 0.0$) | 89.7 ($\pm 0.1$) |
+| MSRVTT-CAP [101] | 68.5 ($\pm 1.3$) | 72.1 ($\pm 0.5$) | \- | \- | \- | \- |
+| MSRVTT-QA [100] | 50.5 ($\pm 0.1$) | 51.9 ($\pm 0.1$) | \- | \- | \- | \- |
+| MSVD-QA [12] | 61.1 ($\pm 0.2$) | 62.5 ($\pm 0.2$) | \- | \- | \- | \- |
+| NLVR2 [87] | 91.4 ($\pm 0.1$) | 93.9 ($\pm 0.2$) | 94.2 ($\pm 0.1$) | 91.6 ($\pm 0.2$) | 93.7 ($\pm 0.2$) | 94.1 ($\pm 0.2$) |
+| NoCaps [2] | 123.1 ($\pm 0.3$) | 126.3 ($\pm 0.4$) | 127.1 ($\pm 0.3$) | 123.5 ($\pm 0.3$) | 126.9 ($\pm 0.1$) | 127.0 ($\pm 0.2$) |
+| OCR-VQA [67] | 73.4 ($\pm 0.0$) | 74.7 ($\pm 0.1$) | 75.3 ($\pm 0.2$) | 75.7 ($\pm 0.1$) | 76.3 ($\pm 0.1$) | 76.6 ($\pm 0.1$) |
+| OKVQA [62] | 64.2 ($\pm 0.1$) | 68.0 ($\pm 0.1$) | 71.2 ($\pm 0.2$) | 64.1 ($\pm 0.4$) | 68.6 ($\pm 0.5$) | 70.6 ($\pm 0.2$) |
+| RSVQA-hr (test) [55] | 92.7 ($\pm 0.1$) | 92.6 ($\pm 0.0$) | 92.7 ($\pm 0.0$) | 92.8 ($\pm 0.0$) | 92.8 ($\pm 0.1$) | 92.8 ($\pm 0.1$) |
+| RSVQA-hr (test2) [55] | 90.9 ($\pm 0.1$) | 90.8 ($\pm 0.1$) | 90.9 ($\pm 0.1$) | 90.7 ($\pm 0.2$) | 90.7 ($\pm 0.2$) | 90.8 ($\pm 0.1$) |
+| RSVQA-lr [55] | 93.0 ($\pm 0.4$) | 92.8 ($\pm 0.6$) | 93.5 ($\pm 0.2$) | 92.7 ($\pm 0.8$) | 93.1 ($\pm 0.6$) | 93.7 ($\pm 0.4$) |
+| RefCOCO (testA) [106] | 75.7 ($\pm 0.2$) | 77.2 ($\pm 0.1$) | 76.8 ($\pm 0.1$) | 78.6 ($\pm 0.3$) | 79.7 ($\pm 0.1$) | 79.3 ($\pm 0.1$) |
+| RefCOCO (testB) [106] | 71.0 ($\pm 0.3$) | 74.2 ($\pm 0.3$) | 73.9 ($\pm 0.1$) | 73.5 ($\pm 0.1$) | 76.2 ($\pm 0.3$) | 74.8 ($\pm 0.1$) |
+| RefCOCO (val) [106] | 73.4 ($\pm 0.1$) | 75.9 ($\pm 0.1$) | 75.0 ($\pm 0.0$) | 76.3 ($\pm 0.1$) | 78.2 ($\pm 0.1$) | 77.3 ($\pm 0.1$) |
+| RefCOCO+ (testA) [39] | 72.7 ($\pm 0.2$) | 74.7 ($\pm 0.2$) | 73.6 ($\pm 0.2$) | 76.1 ($\pm 0.2$) | 77.7 ($\pm 0.2$) | 76.6 ($\pm 0.1$) |
+| RefCOCO+ (testB) [39] | 64.2 ($\pm 0.2$) | 68.4 ($\pm 0.3$) | 67.1 ($\pm 0.1$) | 67.0 ($\pm 0.3$) | 71.1 ($\pm 0.2$) | 68.6 ($\pm 0.1$) |
+| RefCOCO+ (val) [39] | 68.6 ($\pm 0.1$) | 72.0 ($\pm 0.2$) | 70.3 ($\pm 0.2$) | 72.1 ($\pm 0.3$) | 74.4 ($\pm 0.1$) | 72.8 ($\pm 0.1$) |
+| RefCOCOg (test) [61] | 69.0 ($\pm 0.2$) | 71.9 ($\pm 0.1$) | 70.7 ($\pm 0.1$) | 72.7 ($\pm 0.1$) | 74.8 ($\pm 0.1$) | 73.7 ($\pm 0.1$) |
+| RefCOCOg (val) [61] | 68.3 ($\pm 0.3$) | 71.4 ($\pm 0.2$) | 70.5 ($\pm 0.1$) | 72.3 ($\pm 0.2$) | 74.4 ($\pm 0.1$) | 73.0 ($\pm 0.1$) |
+| ST-VQA (val) [10] | 61.9 ($\pm 0.1$) | 64.3 ($\pm 0.4$) | 65.1 ($\pm 0.4$) | 80.5 ($\pm 0.1$) | 82.0 ($\pm 0.3$) | 81.8 ($\pm 0.1$) |
+| SciCap [27] | 165.1 ($\pm 0.5$) | 159.5 ($\pm 0.7$) | 156.9 ($\pm 1.0$) | 183.3 ($\pm 0.7$) | 177.2 ($\pm 0.3$) | 172.7 ($\pm 1.5$) |
+| ScienceQA [59] | 96.1 ($\pm 0.3$) | 98.2 ($\pm 0.2$) | 98.2 ($\pm 0.2$) | 96.2 ($\pm 0.2$) | 98.5 ($\pm 0.2$) | 98.6 ($\pm 0.2$) |
+| Screen2Words [95] | 113.3 ($\pm 0.8$) | 117.8 ($\pm 0.7$) | 122.8 ($\pm 0.5$) | 114.0 ($\pm 0.5$) | 119.1 ($\pm 1.9$) | 123.4 ($\pm 0.8$) |
+| TallyQA (complex) [1] | 70.3 ($\pm 0.3$) | 73.4 ($\pm 0.1$) | 74.2 ($\pm 0.1$) | 73.6 ($\pm 0.2$) | 76.7 ($\pm 0.3$) | 76.8 ($\pm 0.2$) |
+| TallyQA (simple) [1] | 81.8 ($\pm 0.1$) | 83.2 ($\pm 0.1$) | 83.4 ($\pm 0.1$) | 85.3 ($\pm 0.1$) | 86.2 ($\pm 0.1$) | 85.7 ($\pm 0.1$) |
+| TextCaps [82] | 127.5 ($\pm 0.3$) | 137.9 ($\pm 0.3$) | 139.9 ($\pm 0.4$) | 152.1 ($\pm 0.3$) | 157.7 ($\pm 0.7$) | 153.6 ($\pm 0.5$) |
+| TextVQA (val) [83] | 59.6 ($\pm 0.3$) | 64.0 ($\pm 0.3$) | 64.7 ($\pm 0.2$) | 75.2 ($\pm 0.2$) | 76.6 ($\pm 0.1$) | 76.2 ($\pm 0.1$) |
+| VATEX [97] | 80.8 ($\pm 0.4$) | 82.7 ($\pm 0.5$) | \- | \- | \- | \- |
+| VQAv2 (minival) [25] | 83.0 ($\pm 0.2$) | 84.3 ($\pm 0.2$) | 84.5 ($\pm 0.1$) | 84.8 ($\pm 0.2$) | 85.8 ($\pm 0.1$) | 85.8 ($\pm 0.2$) |
+| VizWizVQA (val) [26] | 76.4 ($\pm 0.4$) | 78.1 ($\pm 0.4$) | 78.7 ($\pm 0.2$) | 77.5 ($\pm 0.2$) | 78.6 ($\pm 0.4$) | 78.9 ($\pm 0.5$) |
+| WidgetCap [49] | 138.1 ($\pm 0.7$) | 139.8 ($\pm 1.0$) | 138.8 ($\pm 0.8$) | 151.4 ($\pm 0.8$) | 151.9 ($\pm 0.4$) | 148.9 ($\pm 0.7$) |
+| XM3600 (avg35) [91] | 42.8 ($\pm 0.1$) | 44.5 ($\pm 0.1$) | 45.2 ($\pm 0.1$) | 43.2 ($\pm 0.1$) | 44.6 ($\pm 0.1$) | 45.2 ($\pm 0.1$) |
+| XM3600 (en) [91] | 79.8 ($\pm 0.7$) | 80.7 ($\pm 0.3$) | 81.0 ($\pm 0.9$) | 80.3 ($\pm 0.8$) | 81.5 ($\pm 0.4$) | 81.0 ($\pm 0.2$) |
+| xGQA (avg7) [73] | 58.6 ($\pm 0.2$) | 61.4 ($\pm 0.1$) | 61.1 ($\pm 0.1$) | 60.4 ($\pm 0.2$) | 62.6 ($\pm 0.2$) | 62.1 ($\pm 0.3$) |
 
-Table 13: Mean and std-deviation over 5 finetuning runs of PaliGemma 3B, 10B, 28B models at 224px$^2$ and 448px$^2$ resolutions on over 30+ academic tasks from \[9\]. Tasks splits, preprocessing, metrics and hyper-parameters following the 224px$^2$ versions according to previous work. Only the learning rate has been selected per model size based on validation splits.
+Table 13: Mean and std-deviation over 5 finetuning runs of PaliGemma 3B, 10B, 28B models at 224px$^2$ and 448px$^2$ resolutions on over 30+ academic tasks from [9]. Tasks splits, preprocessing, metrics and hyper-parameters following the 224px$^2$ versions according to previous work. Only the learning rate has been selected per model size based on validation splits.
 
 | Table 14: Sweep of learning rates on the various tasks and model sizes at 224px$^2$ resolution. Although we report numbers in all metrics, learning rate selection was done based on the validation split and not on the zero-shot numbers. |  |  |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -909,7 +909,7 @@ Table 13: Mean and std-deviation over 5 finetuning runs of PaliGemma 3B, 10B, 28
 | XM3600 (en)       |      78.0 |      79.8 |  80.0 |  80.3 |
 | xGQA (avg7)       |      57.3 |      58.6 |  57.9 |  60.4 |
 
-Table 15: Comparison of PaliGemma 3B and PaliGemma 2 3B at 224px$^2$ and 448px$^2$ resolutions. PG1 and PG2 refer to PaliGemma \[9\] and PaliGemma 2, respectively.
+Table 15: Comparison of PaliGemma 3B and PaliGemma 2 3B at 224px$^2$ and 448px$^2$ resolutions. PG1 and PG2 refer to PaliGemma [9] and PaliGemma 2, respectively.
 
 [^1]: <https://www.humdrum.org/rep/kern/>
 

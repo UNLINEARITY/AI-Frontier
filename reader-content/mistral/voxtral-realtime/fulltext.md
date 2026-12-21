@@ -27,11 +27,11 @@ Figure 1: **Voxtral Realtime approaches offline accuracy at sub-second latency.*
 
 # 1 Introduction
 
-Automatic speech recognition (ASR) systems achieve strong performance in offline settings \[25, 18\], where the entire audio input is available before transcription begins. However, many real-world applications—such as voice assistants, live captioning, and interactive speech interfaces—require transcriptions to be produced in real time while audio is streaming, under strict latency constraints. Bridging the gap between offline transcription quality and real-time streaming remains a central challenge in speech recognition \[16, 33\].
+Automatic speech recognition (ASR) systems achieve strong performance in offline settings [25, 18], where the entire audio input is available before transcription begins. However, many real-world applications—such as voice assistants, live captioning, and interactive speech interfaces—require transcriptions to be produced in real time while audio is streaming, under strict latency constraints. Bridging the gap between offline transcription quality and real-time streaming remains a central challenge in speech recognition [16, 33].
 
-A common approach to streaming adapts offline models by processing audio in short chunks as it arrives \[21\]. While effective at moderate latencies, this strategy has a fundamental limitation: offline models are typically trained with access to bidirectional acoustic context (and often full-sequence conditioning), whereas a streaming system must emit tokens before future audio is available. This training–inference mismatch becomes increasingly severe as latency is reduced, and often leads to degraded accuracy in low-delay regimes and out-of-distribution settings.
+A common approach to streaming adapts offline models by processing audio in short chunks as it arrives [21]. While effective at moderate latencies, this strategy has a fundamental limitation: offline models are typically trained with access to bidirectional acoustic context (and often full-sequence conditioning), whereas a streaming system must emit tokens before future audio is available. This training–inference mismatch becomes increasingly severe as latency is reduced, and often leads to degraded accuracy in low-delay regimes and out-of-distribution settings.
 
-Native streaming architectures address this by reformulating the learning problem so that each output token is predicted using only past inputs and a bounded amount of lookahead, making latency a tunable constraint. This requires (i) an explicit alignment between input audio and output text (e.g., word- or frame-level alignments), and (ii) an architecture that processes new audio incrementally as it arrives. A common instantiation is a neural transducer (RNN-T) with a streaming encoder that limits right context through chunking, memory, and caching \[16, 2, 6, 22\]. Delayed Streams Modeling (DSM) \[33\] follows the same alignment-based principle, but replaces the transducer with a decoder-only model over aligned audio and text streams, enabling simpler designs that leverage pre-trained language decoders. DSM approaches offline accuracy at high delay settings. However, achieving offline-level performance at sub-second latency—particularly in multilingual and multi-domain settings—has remained an open challenge.
+Native streaming architectures address this by reformulating the learning problem so that each output token is predicted using only past inputs and a bounded amount of lookahead, making latency a tunable constraint. This requires (i) an explicit alignment between input audio and output text (e.g., word- or frame-level alignments), and (ii) an architecture that processes new audio incrementally as it arrives. A common instantiation is a neural transducer (RNN-T) with a streaming encoder that limits right context through chunking, memory, and caching [16, 2, 6, 22]. Delayed Streams Modeling (DSM) [33] follows the same alignment-based principle, but replaces the transducer with a decoder-only model over aligned audio and text streams, enabling simpler designs that leverage pre-trained language decoders. DSM approaches offline accuracy at high delay settings. However, achieving offline-level performance at sub-second latency—particularly in multilingual and multi-domain settings—has remained an open challenge.
 
 We address this challenge by introducing *Voxtral Realtime*, a 4B parameter natively streaming ASR model that supports 13 languages. Concretely, our contributions are:
 
@@ -41,7 +41,7 @@ We address this challenge by introducing *Voxtral Realtime*, a 4B parameter nati
 
 - Pretraining at scale on a large-scale dataset spanning 13 languages, enabling robust generalization across languages and domains.
 
-At a delay of 480 ms, Voxtral Realtime achieves performance competitive with Whisper \[25\] and ElevenLabs Scribe v2 Realtime \[26\]. At higher delay settings (e.g., 960 ms), it matches or surpasses strong offline baselines such as Voxtral Mini Transcribe V2 on several English and multilingual benchmarks \[30\]. These results demonstrate that offline-level transcription quality can be achieved within a fully streaming framework at sub-second latency.
+At a delay of 480 ms, Voxtral Realtime achieves performance competitive with Whisper [25] and ElevenLabs Scribe v2 Realtime [26]. At higher delay settings (e.g., 960 ms), it matches or surpasses strong offline baselines such as Voxtral Mini Transcribe V2 on several English and multilingual benchmarks [30]. These results demonstrate that offline-level transcription quality can be achieved within a fully streaming framework at sub-second latency.
 
 We release the resulting model as open weights under the Apache 2.0 license. The remainder of this report details the model architecture, training and inference methodology, and empirical evaluations that support these findings.
 
@@ -60,17 +60,17 @@ Figure 2: **Voxtral Realtime architecture and decoding scheme for a target delay
 | Language Decoder | 26 | 3072 | 32 (8 KV) | 8192 | 3.4B |
 | **Total** | — | — | — | — | 4.4B |
 
-Table 1: **Voxtral Realtime configuration**. For the decoder, we use grouped-query attention (GQA) \[3\]; the number in parentheses indicates KV heads. Sliding window sizes are in frames (encoder) and tokens (decoder).
+Table 1: **Voxtral Realtime configuration**. For the decoder, we use grouped-query attention (GQA) [3]; the number in parentheses indicates KV heads. Sliding window sizes are in frames (encoder) and tokens (decoder).
 
 ## 2.1 Audio Encoder
 
-Audio encoders for offline ASR systems are typically trained with bidirectional attention \[4, 25\], since the full audio signal is available. However, in real-time settings the encoder must produce representations causally, attending only to current and past inputs.
+Audio encoders for offline ASR systems are typically trained with bidirectional attention [4, 25], since the full audio signal is available. However, in real-time settings the encoder must produce representations causally, attending only to current and past inputs.
 
-Therefore, we define a causal audio encoder architecture and train it from scratch. The waveform is converted to a log-Mel spectrogram \[11\] with 128 Mel bins and a hop length of 160 samples (10 ms at 16 kHz). Features are processed by a causal convolutional stem with 2x temporal downsampling, followed by a stack of causal self-attention layers. The encoder emits one embedding every 20 ms (50 Hz).
+Therefore, we define a causal audio encoder architecture and train it from scratch. The waveform is converted to a log-Mel spectrogram [11] with 128 Mel bins and a hop length of 160 samples (10 ms at 16 kHz). Features are processed by a causal convolutional stem with 2x temporal downsampling, followed by a stack of causal self-attention layers. The encoder emits one embedding every 20 ms (50 Hz).
 
 The convolutional stem induces a finite history dependency: the output at step $t$ depends on the previous four input frames (two kernel-3 convolutions, including a strided downsampling layer). During streaming inference, we maintain a 4-frame history buffer to compute the current encoder state exactly.
 
-In the Transformer backbone, we adopt RMSNorm, SwiGLU and RoPE—architectural choices that have been shown to improve training stability and downstream performance \[34, 27, 28, 29\]. The self-attention uses a sliding window of 750 frames (15 s at 50 Hz) \[8, 5\], bounding memory while enabling unbounded streaming. The differences in relation to the Whisper encoder are summarized in Table 2.
+In the Transformer backbone, we adopt RMSNorm, SwiGLU and RoPE—architectural choices that have been shown to improve training stability and downstream performance [34, 27, 28, 29]. The self-attention uses a sliding window of 750 frames (15 s at 50 Hz) [8, 5], bounding memory while enabling unbounded streaming. The differences in relation to the Whisper encoder are summarized in Table 2.
 
 | **Model** | **Attention** | **Norm** | **FFN** | **Pos-Enc** | **Window** | **Params (M)** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -83,11 +83,11 @@ Table 2: **Whisper vs. Voxtral Realtime encoder architectures.** Voxtral Realtim
 
 To reduce the effective sequence length processed by the language decoder, we insert a lightweight adapter layer between the audio encoder and the decoder. This adapter consists of a single MLP that temporally downsamples the encoder outputs, reducing computational cost in the language decoder while preserving relevant acoustic information.
 
-Following Voxtral \[18\], we apply a downsampling factor of 4x, resulting in an effective frame rate of 12.5 Hz. Therefore, each downsampled audio embedding represents 80 ms of audio.
+Following Voxtral [18], we apply a downsampling factor of 4x, resulting in an effective frame rate of 12.5 Hz. Therefore, each downsampled audio embedding represents 80 ms of audio.
 
 ## 2.3 Language Decoder
 
-The language decoder is a decoder-only Transformer that operates synchronously with the adapter stream, closely following the delayed-streams decoding scheme of DSM \[33\]. At each adapter step (80 ms), the model performs one autoregressive decoding step. The emitted token can be either a text token or a non-emitting placeholder. The placeholder allows the model to “wait” when acoustic evidence is insufficient, deferring text emission until the target delay has elapsed. This mechanism enables the model to learn emission timing end-to-end, without external voice activity detection (VAD) or forced alignments. The construction of training targets is described in Section 3.
+The language decoder is a decoder-only Transformer that operates synchronously with the adapter stream, closely following the delayed-streams decoding scheme of DSM [33]. At each adapter step (80 ms), the model performs one autoregressive decoding step. The emitted token can be either a text token or a non-emitting placeholder. The placeholder allows the model to “wait” when acoustic evidence is insufficient, deferring text emission until the target delay has elapsed. This mechanism enables the model to learn emission timing end-to-end, without external voice activity detection (VAD) or forced alignments. The construction of training targets is described in Section 3.
 
 We condition the decoder on a target streaming delay $\tau$, which specifies a minimum offset between acoustic evidence and the earliest time at which corresponding text tokens may be produced, using an Adaptive RMSNorm (AdaRMSNorm) mechanism. $\tau$ is embedded as a sinusoidal embedding and projected using a small MLP with a GELU activation to a vector $g(\tau)\in\mathbb{R}^d$, where $d$ is the model dimension. This conditioning is injected additively in the normalized space on the feed-forward branch of every Transformer block; the attention branch remains unconditioned.
 
@@ -111,19 +111,19 @@ During training, the target delay $\tau$ is sampled uniformly from 80 ms to 24
 
 ## 3.3 Optimization
 
-We initialize the encoder and adapter randomly and the decoder from Ministral 3B \[19\]. Training proceeds in two phases:
+We initialize the encoder and adapter randomly and the decoder from Ministral 3B [19]. Training proceeds in two phases:
 
 1.  **Encoder warm-up (5% of training):** The decoder is frozen and only the encoder and adapter are trained. This prevents the randomly initialized encoder from destabilizing the pre-trained decoder representations before it has learned to produce useful audio embeddings.
 
 2.  **End-to-end (95% of training):** The full model is trained jointly.
 
-We use the AdamW optimizer \[20\] with a batch size of 370 hours. For the encoder warm-up, we use a learning rate of $4 \times 10^{-4}$, and for the end-to-end phase $6 \times 10^{-5}$.
+We use the AdamW optimizer [20] with a batch size of 370 hours. For the encoder warm-up, we use a learning rate of $4 \times 10^{-4}$, and for the end-to-end phase $6 \times 10^{-5}$.
 
-We observed that logit magnitudes in the language decoder grew unboundedly over training. Since we tie the language modeling head and text embedding matrices, this caused text embedding norms to grow proportionally, while audio embedding norms steadily diminished. The resulting imbalance caused the model to increasingly rely on the text stream and ignore audio. We address this by applying a z-loss penalty on the logit norm \[12, 10\], which encourages the softmax normalizer to remain close to zero. This allows the audio and text embedding norms to converge to stable values.
+We observed that logit magnitudes in the language decoder grew unboundedly over training. Since we tie the language modeling head and text embedding matrices, this caused text embedding norms to grow proportionally, while audio embedding norms steadily diminished. The resulting imbalance caused the model to increasingly rely on the text stream and ignore audio. We address this by applying a z-loss penalty on the logit norm [12, 10], which encourages the softmax normalizer to remain close to zero. This allows the audio and text embedding norms to converge to stable values.
 
 # 4 Inference and Serving in vLLM
 
-While low theoretical transcription delay is critical, practical deployments must maintain low latency under realistic conditions (e.g., batching, concurrency, and network overhead). In collaboration with the library authors and community contributors, we contribute realtime serving to the vLLM framework \[17\] by combining (i) a paged-attention backend for temporally heterogeneous encoder/decoder KV caches, (ii) resumable streaming sessions that preserve KV state across incremental updates, and (iii) a WebSocket-based realtime endpoint for incremental audio ingestion and token output streaming. Together, these features enable serving Voxtral Realtime with low operational complexity while achieving high throughput.
+While low theoretical transcription delay is critical, practical deployments must maintain low latency under realistic conditions (e.g., batching, concurrency, and network overhead). In collaboration with the library authors and community contributors, we contribute realtime serving to the vLLM framework [17] by combining (i) a paged-attention backend for temporally heterogeneous encoder/decoder KV caches, (ii) resumable streaming sessions that preserve KV state across incremental updates, and (iii) a WebSocket-based realtime endpoint for incremental audio ingestion and token output streaming. Together, these features enable serving Voxtral Realtime with low operational complexity while achieving high throughput.
 
 ## 4.1 Paged Attention with Temporally Heterogeneous KV Caches
 
@@ -164,11 +164,11 @@ To make streaming sessions accessible in production, we contribute a realtime We
 
 Table 3: **Macro-average WER (%) across benchmark categories.**. English Short and Long results are averaged across tasks; MCV and FLEURS results are averaged across languages. The definition of "target delay" differs across Realtime APIs and is a function of the audio input. Hence, we omit the delay for the APIs. **Bold** indicates the best realtime result. indicates that the multilingual task is unsupported for a mono or bilingual model.
 
-We evaluate Voxtral Realtime across English and multilingual benchmarks, comparing against offline systems, realtime APIs, and open-source streaming models. Figure 1 illustrates the latency–accuracy trade-off of Voxtral Realtime on the FLEURS multilingual benchmark over 13 languages. Full results for each language are presented in Table 7. At a delay of 480 ms, Voxtral Realtime approaches the accuracy of Scribe v2 Realtime, the industry-leading realtime API model, as well as Whisper \[25\], the most widely adopted offline ASR system. Increasing the delay to 960 ms further closes the gap, with Voxtral Realtime surpassing past both Scribe v2 Realtime and Whisper. At a higher delay of 2400 ms, the model continues to improve, achieving accuracy within 1% of Voxtral Mini Transcribe V2, a state-of-the-art offline transcription model.
+We evaluate Voxtral Realtime across English and multilingual benchmarks, comparing against offline systems, realtime APIs, and open-source streaming models. Figure 1 illustrates the latency–accuracy trade-off of Voxtral Realtime on the FLEURS multilingual benchmark over 13 languages. Full results for each language are presented in Table 7. At a delay of 480 ms, Voxtral Realtime approaches the accuracy of Scribe v2 Realtime, the industry-leading realtime API model, as well as Whisper [25], the most widely adopted offline ASR system. Increasing the delay to 960 ms further closes the gap, with Voxtral Realtime surpassing past both Scribe v2 Realtime and Whisper. At a higher delay of 2400 ms, the model continues to improve, achieving accuracy within 1% of Voxtral Mini Transcribe V2, a state-of-the-art offline transcription model.
 
 Table 3 reports macro-average WER across four benchmark categories: English short-form, English long-form, FLEURS, and Mozilla Common Voice (MCV). English results are macro-averaged across tasks, while FLEURS and MCV results are averaged across languages. Full results for each task are presented in Appendix A.1.
 
-Across all benchmark categories, Voxtral Realtime substantially outperforms existing open-source streaming baselines at comparable latencies. Prior natively streaming approaches such as DSM achieve competitive accuracy only at substantially higher delays, while Nemotron Streaming \[22\] exhibits a more limited latency–accuracy trade-off and reduced robustness, particularly in long-form settings. In contrast, Voxtral Realtime consistently improves as latency increases and maintains strong performance across distributions. Notably, Voxtral Realtime supports 13 languages, while other recent open-source models such as DSM support only English and French. Taken together, these results demonstrate that Voxtral Realtime achieves offline-level transcription quality at sub-second latency with a natively streaming architecture.
+Across all benchmark categories, Voxtral Realtime substantially outperforms existing open-source streaming baselines at comparable latencies. Prior natively streaming approaches such as DSM achieve competitive accuracy only at substantially higher delays, while Nemotron Streaming [22] exhibits a more limited latency–accuracy trade-off and reduced robustness, particularly in long-form settings. In contrast, Voxtral Realtime consistently improves as latency increases and maintains strong performance across distributions. Notably, Voxtral Realtime supports 13 languages, while other recent open-source models such as DSM support only English and French. Taken together, these results demonstrate that Voxtral Realtime achieves offline-level transcription quality at sub-second latency with a natively streaming architecture.
 
 # 6 Analysis
 
@@ -216,7 +216,7 @@ Figure 4: **Ablation of target construction schemes.** Word error-rate on three 
 
 During inference, we explored inserting additional left-padding before the first audio frame. This does not affect streaming delay, as it only increases the size of the prefill step. We pad the audio stream with zeros (equivalent to silence) and the text stream with the corresponding number of `[P]` tokens.
 
-Table 4 shows the WER results across the four benchmark categories as the amount of padding is increased. Increasing the left-padding from 0 to 16 frames improves results across task categories. Further increasing to 32 frames yields additional gains all bar MCV. We hypothesize that left-padding introduces initial tokens that serve a similar role to attention sinks \[32\], but leave investigating this to future works.
+Table 4 shows the WER results across the four benchmark categories as the amount of padding is increased. Increasing the left-padding from 0 to 16 frames improves results across task categories. Further increasing to 32 frames yields additional gains all bar MCV. We hypothesize that left-padding introduces initial tokens that serve a similar role to attention sinks [32], but leave investigating this to future works.
 
 | **Padding Frames** | **En-Short** | **En-Long** | **FLEURS** | **MCV** |
 |:------------------:|:------------:|:-----------:|:----------:|:-------:|
@@ -320,7 +320,7 @@ We are grateful to Salvatore Sanfilippo, Awni Hannun, Prince Canuma, TrevorS, Eu
 
 ## A.1 Speech Recognition Results
 
-Table 5 shows a task-breakdown of short-form English speech recognition results for LibriSpeech Test Clean \[24\], LibriSpeech Test Other, GigaSpeech \[7\], VoxPopuli \[31\], SwitchBoard \[15\], CallHome, CHiME-4 \[9\], SPGISpeech \[23\], TED-LIUM \[1\] and Earnings-22 \[14\].
+Table 5 shows a task-breakdown of short-form English speech recognition results for LibriSpeech Test Clean [24], LibriSpeech Test Other, GigaSpeech [7], VoxPopuli [31], SwitchBoard [15], CallHome, CHiME-4 [9], SPGISpeech [23], TED-LIUM [1] and Earnings-22 [14].
 
 | **Model** | **Delay (ms)** | **LS-C** | **LS-O** | **GS** | **VP** | **SB** | **CH** | **C-4** | **SPGI** | **TED** | **E22** | **AVG** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -342,7 +342,7 @@ Table 5 shows a task-breakdown of short-form English speech recognition results 
 
 Table 5: English Short-Form WER (%) results. We report scores for LibriSpeech Test Clean (LS-C), LibriSpeech Test Other (LS-O), GigaSpeech (GS), VoxPopuli (VP), SwitchBoard (SB), CallHome (CH), CHiME-4 (C-4), SPGISPeech (SPGI), TED-LIUM (TED) and Earnings-22 (E22).
 
-For English long-form, we report Meanwhile \[25\] and the long-form version of TED-LIUM. We also take the one-hour long earnings calls from Earnings-21 \[13\] and Earnings-22 \[14\], and segment them into shorter, 10 minute variants.
+For English long-form, we report Meanwhile [25] and the long-form version of TED-LIUM. We also take the one-hour long earnings calls from Earnings-21 [13] and Earnings-22 [14], and segment them into shorter, 10 minute variants.
 
 | **Model** | **Delay (ms)** | **MW** | **E21** | **E22** | **TED** | **AVG** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|

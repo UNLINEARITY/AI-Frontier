@@ -10,33 +10,33 @@ arxiv_main_tex: main.tex
 ---
 # Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models
 
-\
-Yanzhao Zhang\*Mingxin Li\*Dingkun Long\*Xin Zhang\*\
-Huan LinBaosong YangPengjun XieAn Yang\
-Dayiheng LiuJunyang LinFei HuangJingren Zhou\
-**Tongyi LabAlibaba Group**
+Yanzhao Zhang<sup>*</sup> Mingxin Li<sup>*</sup> Dingkun Long<sup>*</sup> Xin Zhang<sup>*</sup>
+
+Huan Lin Baosong Yang Pengjun Xie An Yang
+
+Dayiheng Liu Junyang Lin Fei Huang Jingren Zhou
+
+**Tongyi Lab Alibaba Group**
+
+<sup>*</sup> Equal contribution
 
 **Abstract**
 
 In this work, we introduce the Qwen3 Embedding series, a significant advancement over its predecessor, the GTE-Qwen series, in text embedding and reranking capabilities, built upon the Qwen3 foundation models. Leveraging the Qwen3 LLMs’ robust capabilities in multilingual text understanding and generation, our innovative multi-stage training pipeline combines large-scale unsupervised pre-training with supervised fine-tuning on high-quality datasets. Effective model merging strategies further ensure the robustness and adaptability of the Qwen3 Embedding series. During the training process, the Qwen3 LLMs serve not only as backbone models but also play a crucial role in synthesizing high-quality, rich, and diverse training data across multiple domains and languages, thus enhancing the training pipeline. The Qwen3 Embedding series offers a spectrum of model sizes (0.6B, 4B, 8B) for both embedding and reranking tasks, addressing diverse deployment scenarios where users can optimize for either efficiency or effectiveness. Empirical evaluations demonstrate that the Qwen3 Embedding series achieves state-of-the-art results across diverse benchmarks. Notably, it excels on the multilingual evaluation benchmark MTEB for text embedding, as well as in various retrieval tasks, including code retrieval, cross-lingual retrieval and multilingual retrieval. To facilitate reproducibility and promote community-driven research and development, the Qwen3 Embedding models are publicly available under the Apache 2.0 license.
 
-|     |                                             |
-|----:|:--------------------------------------------|
-|     | <https://huggingface.co/Qwen>               |
-|     | <https://modelscope.cn/organization/qwen>   |
-|     | <https://github.com/QwenLM/Qwen3-Embedding> |
-
-[^1]
+- <https://huggingface.co/Qwen>
+- <https://modelscope.cn/organization/qwen>
+- <https://github.com/QwenLM/Qwen3-Embedding>
 
 # 1 Introduction
 
-Text embedding and reranking are fundamental components in numerous natural language processing and information retrieval applications, including web search, question answering, recommendation systems, and beyond \[6, 4, 27, 26\]. High-quality embeddings enable models to capture semantic relationships between texts, while effective reranking mechanisms ensure that the most relevant results are prioritized. Recently, emerging application paradigms such as Retrieval-Augmented Generation (RAG) and agent systems, driven by the advancement of large language models (e.g., Qwen3 \[23\], GPT-4o \[5\]), have introduced new requirements and challenges for text embedding and reranking, both in terms of model training paradigms and application scenarios. Despite significant advancements, training embedding and reranking models that perform well in scalability, contextual understanding, and alignment with specific downstream tasks remains challenging.
+Text embedding and reranking are fundamental components in numerous natural language processing and information retrieval applications, including web search, question answering, recommendation systems, and beyond [6, 4, 27, 26]. High-quality embeddings enable models to capture semantic relationships between texts, while effective reranking mechanisms ensure that the most relevant results are prioritized. Recently, emerging application paradigms such as Retrieval-Augmented Generation (RAG) and agent systems, driven by the advancement of large language models (e.g., Qwen3 [23], GPT-4o [5]), have introduced new requirements and challenges for text embedding and reranking, both in terms of model training paradigms and application scenarios. Despite significant advancements, training embedding and reranking models that perform well in scalability, contextual understanding, and alignment with specific downstream tasks remains challenging.
 
-The emergence of large language models (LLMs) has significantly advanced the development of text embedding and reranking models. Prior to the introduction of LLMs, the predominant approach involved using encoder-only pretrained language models like BERT as the foundational model for training \[17\]. The richer world knowledge, text understanding, and reasoning abilities inherent in LLMs have led to further enhancements in models trained on these architectures. Additionally, there has been considerable research facilitating the integration of LLMs into processes such as training data synthesis and quality data filtering \[20, 7, 9\]. The fundamental characteristics of LLMs have also inspired the introduction of new training paradigms. For instance, during the embedding model training process, incorporating differentiated tasks across aspects such as instruction type, domain, and language has yielded improved performance in downstream tasks \[18\]. Similarly, for reranking model training, advancements have been realized through both zero-shot methods based on user prompts and approaches combining supervised fine-tuning \[12, 16, 24, 28\].
+The emergence of large language models (LLMs) has significantly advanced the development of text embedding and reranking models. Prior to the introduction of LLMs, the predominant approach involved using encoder-only pretrained language models like BERT as the foundational model for training [17]. The richer world knowledge, text understanding, and reasoning abilities inherent in LLMs have led to further enhancements in models trained on these architectures. Additionally, there has been considerable research facilitating the integration of LLMs into processes such as training data synthesis and quality data filtering [20, 7, 9]. The fundamental characteristics of LLMs have also inspired the introduction of new training paradigms. For instance, during the embedding model training process, incorporating differentiated tasks across aspects such as instruction type, domain, and language has yielded improved performance in downstream tasks [18]. Similarly, for reranking model training, advancements have been realized through both zero-shot methods based on user prompts and approaches combining supervised fine-tuning [12, 16, 24, 28].
 
 In this work, we introduce the Qwen3 Embedding series models, which are constructed on top of the Qwen3 foundation models. The Qwen3 foundation has simultaneously released base and instruct model versions, and we exploit the robust multilingual text understanding and generation capabilities of these models to fully realize their potential in training embedding and reranking models. To train the embedding models, we implement a multi-stage training pipeline that involves large-scale unsupervised pre-training followed by supervised fine tuning on high-quality datasets. We also employ model merging with various model checkpoints to enhance robustness and generalization. The Qwen3 instruct model allows for efficient synthesis of a vast, high-quality, multilingual, and multi-task text relevance dataset. This synthetic data is utilized in the initial unsupervised training stage, while a subset of high-quality, small-scale data is selected for the second stage of supervised training. For the reranking models, we adopt a two-stage training scheme in a similar manner, consisting of high-quality supervised fine tuning and a model merging stage. Based on different sizes of the Qwen3 backbone models (including 0.6B, 4B, and 8B), we ultimately trained three text embedding models and three text reranking models. To facilitate their application in downstream tasks, the Qwen3 Embedding series supports several practical features, such as flexible dimension representation for embedding models and customizable instructions for both embedding and reranking models.
 
-We evaluate the Qwen3 Embedding series across a comprehensive set of benchmarks spanning multiple tasks and domains. Experimental results demonstrate that our embedding and reranking models achieve state-of-the-art performance, performing competitively against leading proprietary models in several retrieval tasks. For example, the flagship model Qwen3-8B-Embedding attains a score of 70.58 on the MTEB Multilingual benchmark \[2\] and 80.68 on the MTEB Code benchmark \[2\], surpassing the previous state-of-the-art proprietary embedding model, Gemini-Embedding \[9\]. Moreover, our reranking model delivers competitive results across a range of retrieval tasks. The Qwen3-Reranker-0.6B model exceeds previously top-performing models in numerous retrieval tasks, while the larger Qwen3-Reranker-8B model demonstrates even superior performance, improving ranking results by 3.0 points over the 0.6B model across multiple tasks. Furthermore, we include a constructive ablation study to elucidate the key factors contributing to the superior performance of the Qwen3 Embedding series, providing insights into its effectiveness.
+We evaluate the Qwen3 Embedding series across a comprehensive set of benchmarks spanning multiple tasks and domains. Experimental results demonstrate that our embedding and reranking models achieve state-of-the-art performance, performing competitively against leading proprietary models in several retrieval tasks. For example, the flagship model Qwen3-8B-Embedding attains a score of 70.58 on the MTEB Multilingual benchmark [2] and 80.68 on the MTEB Code benchmark [2], surpassing the previous state-of-the-art proprietary embedding model, Gemini-Embedding [9]. Moreover, our reranking model delivers competitive results across a range of retrieval tasks. The Qwen3-Reranker-0.6B model exceeds previously top-performing models in numerous retrieval tasks, while the larger Qwen3-Reranker-8B model demonstrates even superior performance, improving ranking results by 3.0 points over the 0.6B model across multiple tasks. Furthermore, we include a constructive ablation study to elucidate the key factors contributing to the superior performance of the Qwen3 Embedding series, providing insights into its effectiveness.
 
 In the following sections, we describe the design of the model architecture, detail the training procedures, present the experimental results for both the embedding and reranking models of the Qwen3 Embedding Series, and conclude this technical report by summarizing the key findings and outlining potential directions for future research.
 
@@ -58,24 +58,30 @@ For text embeddings, we utilize LLMs with causal attention, appending an `[EOS]`
 
 To ensure embeddings follow instructions during downstream tasks, we concatenate the instruction and the query into a single input context, while leaving the document unchanged before processing with LLMs. The input format for queries is as follows:
 
-    {Instruction} {Query}<|endoftext|>
+```text
+{Instruction} {Query}<|endoftext|>
+```
 
 #### Reranking Models
 
 To more accurately evaluate text similarity, we employ LLMs for point-wise reranking within a single context. Similar to the embedding model, to enable instruction-following capability, we include the instruction in the input context. We use the LLM chat template and frame the similarity assessment task as a binary classification problem. The input to LLMs adheres to the template shown below:
 
-    <|im_start|>system
-    Judge whether the Document meets the requirements based on the Query and the Instruct provided. Note that the answer can only be "yes" or "no".<|im_end|>
-    <|im_start|>user
-    <Instruct>: {Instruction}
-    <Query>: {Query}
-    <Document>: {Document}<|im_end|>
-    <|im_start|>assistant
-    <think>\n\n</think>\n\n
+```text
+<|im_start|>system
+Judge whether the Document meets the requirements based on the Query and the Instruct provided. Note that the answer can only be "yes" or "no".<|im_end|>
+<|im_start|>user
+<Instruct>: {Instruction}
+<Query>: {Query}
+<Document>: {Document}<|im_end|>
+<|im_start|>assistant
+<think>\n\n</think>\n\n
+```
 
-To calculate the relevance score based on the given input, we assess the likelihood of the next token being "yes" or "no." This is expressed mathematically as follows: $$\begin{equation*}
-    \textrm{score}(q,d) = \frac{e^{P(\text{yes}|I,q,d)}}{e^{P(\text{yes}|I,q,d)}+e^{P(\text{no}|I,q,d)}}
-\end{equation*}$$
+To calculate the relevance score based on the given input, we assess the likelihood of the next token being "yes" or "no." This is expressed mathematically as follows:
+
+$$
+\textrm{score}(q,d) = \frac{e^{P(\text{yes}|I,q,d)}}{e^{P(\text{yes}|I,q,d)}+e^{P(\text{no}|I,q,d)}}
+$$
 
 <table>
 <caption>Table 1: Model architecture of Qwen3 Embedding models. “MRL Support” indicates whether the embedding model supports custom dimensions for the final embedding. “Instruction Aware” notes whether the embedding or reranker model supports customizing the input instruction according to different tasks.</caption>
@@ -85,50 +91,10 @@ To calculate the relevance score based on the given input, we assess the likelih
 <th style="text-align: left;">Models</th>
 <th style="text-align: right;">Size</th>
 <th style="text-align: center;">Layers</th>
-<th style="text-align: center;"><table>
-<caption>Table 1: Model architecture of Qwen3 Embedding models. “MRL Support” indicates whether the embedding model supports custom dimensions for the final embedding. “Instruction Aware” notes whether the embedding or reranker model supports customizing the input instruction according to different tasks.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Sequence</td>
-</tr>
-<tr>
-<td style="text-align: center;">Length</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 1: Model architecture of Qwen3 Embedding models. “MRL Support” indicates whether the embedding model supports custom dimensions for the final embedding. “Instruction Aware” notes whether the embedding or reranker model supports customizing the input instruction according to different tasks.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Embedding</td>
-</tr>
-<tr>
-<td style="text-align: center;">Dimension</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 1: Model architecture of Qwen3 Embedding models. “MRL Support” indicates whether the embedding model supports custom dimensions for the final embedding. “Instruction Aware” notes whether the embedding or reranker model supports customizing the input instruction according to different tasks.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">MRL</td>
-</tr>
-<tr>
-<td style="text-align: center;">Support</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 1: Model architecture of Qwen3 Embedding models. “MRL Support” indicates whether the embedding model supports custom dimensions for the final embedding. “Instruction Aware” notes whether the embedding or reranker model supports customizing the input instruction according to different tasks.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Instruction</td>
-</tr>
-<tr>
-<td style="text-align: center;">Aware</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;">Sequence<br>Length</th>
+<th style="text-align: center;">Embedding<br>Dimension</th>
+<th style="text-align: center;">MRL<br>Support</th>
+<th style="text-align: center;">Instruction<br>Aware</th>
 </tr>
 </thead>
 <tbody>
@@ -205,35 +171,49 @@ In this section, we describe the multi-stage training pipeline adopted and prese
 
 ## 3.1 Training Objective
 
-Before introducing our training pipeline, we first outline the optimized loss functions used for the embedding and reranking models during the training process. For the embedding model, we utilize an improved contrastive loss based on the InfoNCE framework \[15\]. Given a batch of $N$ training instances, the loss is defined as: $$\begin{equation}
+Before introducing our training pipeline, we first outline the optimized loss functions used for the embedding and reranking models during the training process. For the embedding model, we utilize an improved contrastive loss based on the InfoNCE framework [15]. Given a batch of $N$ training instances, the loss is defined as:
 
-    L_\textrm{embedding} = - \frac{1}{N} \sum_i^N \log\frac{e^{(s(q_i, d_i^+)/\tau)}}{Z_i},
-\end{equation}$$ where $s(\cdot, \cdot)$ is a similarity function (we use cosine similarity), $\tau$ is a temperature parameter, and $Z_i$ is the normalization factor that aggregates the similarity scores of the positive pair against various negative pairs: $$\begin{equation*}
-    Z_i = e^{(s(q_i, d_i^+) / \tau)}  + \sum_k^K m_{ik}e^{(s(q_i, d_{i,k}^-)/\tau)} + \sum_{j\neq i} m_{ij}e^{(s(q_i, q_j) / \tau)} + \sum_{j\neq i} m_{ij}e^{(s(d_i^+, d_j) / \tau)} + \sum_{j\neq i} m_{ij}e^{(s(q_i, d_j) / \tau)}
-\end{equation*}$$ where these terms represent similarities with: (1) the positive document $d_i^+$, (2) $K$ hard negatives $d_{i,k}^-$, (3) other in-batch queries $q_j$, (4) other in-batch documents $d_j$ compared against the positive document $d_i^+$. (5) other in-batch documents $d_j$ compared against the query $q_i$. The mask factor $m_{ij}$ is designed to mitigate the impact of false negatives and is defined as: $$\begin{equation*}
- m_{ij} = 
-\begin{cases} 
+$$
+L_\textrm{embedding} = - \frac{1}{N} \sum_i^N \log\frac{e^{(s(q_i, d_i^+)/\tau)}}{Z_i},
+$$
+
+where $s(\cdot, \cdot)$ is a similarity function (we use cosine similarity), $\tau$ is a temperature parameter, and $Z_i$ is the normalization factor that aggregates the similarity scores of the positive pair against various negative pairs:
+
+$$
+Z_i = e^{(s(q_i, d_i^+) / \tau)} + \sum_k^K m_{ik}e^{(s(q_i, d_{i,k}^-)/\tau)} + \sum_{j\neq i} m_{ij}e^{(s(q_i, q_j) / \tau)} + \sum_{j\neq i} m_{ij}e^{(s(d_i^+, d_j) / \tau)} + \sum_{j\neq i} m_{ij}e^{(s(q_i, d_j) / \tau)}
+$$
+
+where these terms represent similarities with: (1) the positive document $d_i^+$, (2) $K$ hard negatives $d_{i,k}^-$, (3) other in-batch queries $q_j$, (4) other in-batch documents $d_j$ compared against the positive document $d_i^+$. (5) other in-batch documents $d_j$ compared against the query $q_i$. The mask factor $m_{ij}$ is designed to mitigate the impact of false negatives and is defined as:
+
+$$
+m_{ij} =
+\begin{cases}
 0 & \text{if } s_{ij} > s(q_i, d_i^+) + 0.1 \text{ or } d_j == d_i^+, \\
 1 & \text{otherwise},
 \end{cases}
-\end{equation*}$$ among which $s_{ij}$ is the corresponding score of $q_i, d_j$ or $q_i, q_j$.
+$$
 
-For the reranking model, we optimize the Supervised Fine-Tuning (SFT) loss defined as: $$\begin{equation}
+among which $s_{ij}$ is the corresponding score of $q_i, d_j$ or $q_i, q_j$.
 
-        L_\textrm{reranking} = -\log p(l|\mathcal{P}(q,d)),
-\end{equation}$$ where $p(\cdot|*)$ denotes the probability assigned by LLM. The label $l$ is “yes” for positive documents and “no” for negatives. This loss function encourages the model to assign higher probabilities to correct labels, thereby improving the ranking performance.
+For the reranking model, we optimize the Supervised Fine-Tuning (SFT) loss defined as:
+
+$$
+L_\textrm{reranking} = -\log p(l|\mathcal{P}(q,d)),
+$$
+
+where $p(\cdot|*)$ denotes the probability assigned by LLM. The label $l$ is "yes" for positive documents and "no" for negatives. This loss function encourages the model to assign higher probabilities to correct labels, thereby improving the ranking performance.
 
 ## 3.2 Multi-stage Training
 
-The multi-stage training approach is a common practice for training text embedding models \[11, 19, 1\]. This strategy typically begins with initial training on large-scale, semi-supervised data that includes noise, followed by fine-tuning using smaller, high-quality supervised datasets. This two-step process enhances the performance and generalization capabilities of embedding models. Large-scale weakly supervised training data contribute significantly to the model’s generalization, while fine-tuning with high-quality data in subsequent stages further improves model performance. Both stages of training for embedding models utilize the optimization objective defined in Equation 1, whereas the reranking model training employs the loss function defined in Equation 2 as the optimization target.
+The multi-stage training approach is a common practice for training text embedding models [11, 19, 1]. This strategy typically begins with initial training on large-scale, semi-supervised data that includes noise, followed by fine-tuning using smaller, high-quality supervised datasets. This two-step process enhances the performance and generalization capabilities of embedding models. Large-scale weakly supervised training data contribute significantly to the model's generalization, while fine-tuning with high-quality data in subsequent stages further improves model performance. Both stages of training for embedding models utilize the optimization objective defined in Equation 1, whereas the reranking model training employs the loss function defined in Equation 2 as the optimization target.
 
 Building upon the existing multi-stage training framework, the Qwen3 Embedding series introduces the following key innovations:
 
-- Large-Scale Synthetic Data-Driven Weak Supervision Training: Unlike previous works (e.g., GTE, E5, BGE models), where weakly supervised training data are primarily collected from open-source communities such as Q$\&$A forums or academic papers, we propose leveraging the text understanding and generation capabilities of foundation models to synthesize pair data directly. This approach allows for arbitrary definition of various dimensions of the desired pair data, such as task, language, length, and difficulty within the synthesis prompts. Compared to data collection from open-domain sources, foundation model-driven data synthesis offers greater controllability, enabling precise management of the quality and diversity of the generated data, particularly in low-resource scenarios and languages.
+- Large-Scale Synthetic Data-Driven Weak Supervision Training: Unlike previous works (e.g., GTE, E5, BGE models), where weakly supervised training data are primarily collected from open-source communities such as Q&A forums or academic papers, we propose leveraging the text understanding and generation capabilities of foundation models to synthesize pair data directly. This approach allows for arbitrary definition of various dimensions of the desired pair data, such as task, language, length, and difficulty within the synthesis prompts. Compared to data collection from open-domain sources, foundation model-driven data synthesis offers greater controllability, enabling precise management of the quality and diversity of the generated data, particularly in low-resource scenarios and languages.
 
 - High-Quality Synthetic Data Utilization in Supervised Fine Tuning: Due to the exceptional performance of the Qwen3 Foundation model, the synthesized data is of notably high quality. Therefore, in the second stage of supervised training, selective incorporation of this high-quality synthetic data further enhances the overall model performance and generalization capabilities.
 
-- Model Merging: Inspired by previous work \[10\], after completing the supervised fine-tuning, we applied a model merging technique based on spherical linear interpolation (slerp). This technique involves merging multiple model checkpoints saved during the fine-tuning process. This step aims to boost the model’s robustness and generalization performance across various data distributions.
+- Model Merging: Inspired by previous work [10], after completing the supervised fine-tuning, we applied a model merging technique based on spherical linear interpolation (slerp). This technique involves merging multiple model checkpoints saved during the fine-tuning process. This step aims to boost the model's robustness and generalization performance across various data distributions.
 
 It is important to note that the reranking model’s training process does not include a first-stage weakly supervised training phase.
 
@@ -249,94 +229,14 @@ Finally, we create a total of approximately 150 million pairs of multi-task weak
 <tr>
 <th style="text-align: left;"><strong>Model</strong></th>
 <th style="text-align: right;"><strong>Size</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: Performance on MTEB Multilingual [2]. For compared models, the scores are retrieved from MTEB online <a href="https://huggingface.co/spaces/mteb/leaderboard">leaderboard</a> on June 4th, 2025.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Mean</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>(Task)</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: Performance on MTEB Multilingual [2]. For compared models, the scores are retrieved from MTEB online <a href="https://huggingface.co/spaces/mteb/leaderboard">leaderboard</a> on June 4th, 2025.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Mean</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>(Type)</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: Performance on MTEB Multilingual [2]. For compared models, the scores are retrieved from MTEB online <a href="https://huggingface.co/spaces/mteb/leaderboard">leaderboard</a> on June 4th, 2025.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Bitext</td>
-</tr>
-<tr>
-<td style="text-align: center;">Mining</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: Performance on MTEB Multilingual [2]. For compared models, the scores are retrieved from MTEB online <a href="https://huggingface.co/spaces/mteb/leaderboard">leaderboard</a> on June 4th, 2025.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Class-</td>
-</tr>
-<tr>
-<td style="text-align: center;">ification</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: Performance on MTEB Multilingual [2]. For compared models, the scores are retrieved from MTEB online <a href="https://huggingface.co/spaces/mteb/leaderboard">leaderboard</a> on June 4th, 2025.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Clus-</td>
-</tr>
-<tr>
-<td style="text-align: center;">tering</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: Performance on MTEB Multilingual [2]. For compared models, the scores are retrieved from MTEB online <a href="https://huggingface.co/spaces/mteb/leaderboard">leaderboard</a> on June 4th, 2025.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Inst.</td>
-</tr>
-<tr>
-<td style="text-align: center;">Retrieval</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: Performance on MTEB Multilingual [2]. For compared models, the scores are retrieved from MTEB online <a href="https://huggingface.co/spaces/mteb/leaderboard">leaderboard</a> on June 4th, 2025.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Multilabel</td>
-</tr>
-<tr>
-<td style="text-align: center;">Class.</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: Performance on MTEB Multilingual [2]. For compared models, the scores are retrieved from MTEB online <a href="https://huggingface.co/spaces/mteb/leaderboard">leaderboard</a> on June 4th, 2025.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Pair</td>
-</tr>
-<tr>
-<td style="text-align: center;">Class.</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Mean</strong><br><strong>(Task)</strong></th>
+<th style="text-align: center;"><strong>Mean</strong><br><strong>(Type)</strong></th>
+<th style="text-align: center;">Bitext<br>Mining</th>
+<th style="text-align: center;">Class-<br>ification</th>
+<th style="text-align: center;">Clus-<br>tering</th>
+<th style="text-align: center;">Inst.<br>Retrieval</th>
+<th style="text-align: center;">Multilabel<br>Class.</th>
+<th style="text-align: center;">Pair<br>Class.</th>
 <th style="text-align: center;">Rerank</th>
 <th style="text-align: center;">Retrieval</th>
 <th style="text-align: center;">STS</th>
@@ -577,39 +477,39 @@ We conduct comprehensive and fair evaluations across multiple benchmarks to asse
 
 ## 4.1 Settings
 
-For the text embedding models, we utilize the Massive Multilingual Text Embedding Benchmark (MMTEB) \[2\] for evaluation. MMTEB is a large-scale, community-driven expansion of MTEB \[13\], covering over 500 quality-controlled evaluation tasks across more than 250 languages. In addition to classic text tasks such as as a variety of retrieval, classification, and semantic textual similarity, MMTEB includes a diverse set of challenging and novel tasks, such as instruction following, long-document retrieval, and code retrieval, representing the largest multilingual collection of evaluation tasks for embedding models to date. Our MMTEB evaluations encompass 216 individual evaluation tasks, consisting of 131 tasks for MTEB (Multilingual) \[2\], 41 tasks for MTEB (English, v2) \[13\], 32 tasks for CMTEB \[22\], and 12 code retrieval tasks for MTEB (Code) \[2\].
+For the text embedding models, we utilize the Massive Multilingual Text Embedding Benchmark (MMTEB) [2] for evaluation. MMTEB is a large-scale, community-driven expansion of MTEB [13], covering over 500 quality-controlled evaluation tasks across more than 250 languages. In addition to classic text tasks such as as a variety of retrieval, classification, and semantic textual similarity, MMTEB includes a diverse set of challenging and novel tasks, such as instruction following, long-document retrieval, and code retrieval, representing the largest multilingual collection of evaluation tasks for embedding models to date. Our MMTEB evaluations encompass 216 individual evaluation tasks, consisting of 131 tasks for MTEB (Multilingual) [2], 41 tasks for MTEB (English, v2) [13], 32 tasks for CMTEB [22], and 12 code retrieval tasks for MTEB (Code) [2].
 
-Moreover, we select a series of text retrieval tasks to assess the text reranking capabilities of our models. We explore three types of retrieval tasks: (1) Basic Relevance Retrieval, categorized into English, Chinese, and Multilingual, evaluated on MTEB \[13\], CMTEB \[22\], MMTEB \[2\], and MLDR \[1\], respectively; (2) Code Retrieval, evaluated on MTEB-Code \[2\], which comprises only code-related retrieval data.; and (3) Complex Instruction Retrieval, evaluated on FollowIR \[21\].
+Moreover, we select a series of text retrieval tasks to assess the text reranking capabilities of our models. We explore three types of retrieval tasks: (1) Basic Relevance Retrieval, categorized into English, Chinese, and Multilingual, evaluated on MTEB [13], CMTEB [22], MMTEB [2], and MLDR [1], respectively; (2) Code Retrieval, evaluated on MTEB-Code [2], which comprises only code-related retrieval data.; and (3) Complex Instruction Retrieval, evaluated on FollowIR [21].
 
 #### Compared Methods
 
-We compare our models with the most prominent open-source text embedding models and commercial API services. The open-source models include the GTE \[11, 25\], E5 \[19\], and BGE \[22\] series, as well as NV-Embed-v2 \[8\], GritLM-7B \[14\]. The commercial APIs evaluated are text-embedding-3-large from OpenAI, Gemini-embedding from Google, and Cohere-embed-multilingual-v3.0. For reranking, we compare with the rerankers of jina[^2], mGTE \[25\] and BGE-m3 \[1\].
+We compare our models with the most prominent open-source text embedding models and commercial API services. The open-source models include the GTE [11, 25], E5 [19], and BGE [22] series, as well as NV-Embed-v2 [8], GritLM-7B [14]. The commercial APIs evaluated are text-embedding-3-large from OpenAI, Gemini-embedding from Google, and Cohere-embed-multilingual-v3.0. For reranking, we compare with the rerankers of jina[^2], mGTE [25] and BGE-m3 [1].
 
-| Model | Size | Dim | MTEB (Eng, v2) | CMTEB | MTEB (Code) |  |  |
+| Model | Size | Dim | MTEB (Eng, v2) |  | CMTEB |  | MTEB (Code) |
 |:---|---:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  |  | Mean (Task) | Mean (Type) | Mean (Task) | Mean (Type) |  |
 | **Selected Open-Source Models** |  |  |  |  |  |  |  |
-| NV-Embed-v2 | 7B | 4096 | 69.81 | 65.00 | 63.0 | 62.0 | \- |
-| GritLM-7B | 7B | 4096 | 67.07 | 63.22 | \- | \- | 73.6$^\alpha$ |
-| multilingual-e5-large-instruct | 0.6B | 1024 | 65.53 | 61.21 | \- | \- | 65.0$^\alpha$ |
-| gte-Qwen2-1.5b-instruct | 1.5B | 1536 | 67.20 | 63.26 | 67.12 | 67.79 | \- |
-| gte-Qwen2-7b-instruct | 7B | 3584 | 70.72 | 65.77 | 71.62 | 72.19 | 56.41$^\gamma$ |
+| NV-Embed-v2 | 7B | 4096 | 69.81 | 65.00 | 63.0 | 62.0 | - |
+| GritLM-7B | 7B | 4096 | 67.07 | 63.22 | - | - | 73.6<sup>α</sup> |
+| multilingual-e5-large-instruct | 0.6B | 1024 | 65.53 | 61.21 | - | - | 65.0<sup>α</sup> |
+| gte-Qwen2-1.5b-instruct | 1.5B | 1536 | 67.20 | 63.26 | 67.12 | 67.79 | - |
+| gte-Qwen2-7b-instruct | 7B | 3584 | 70.72 | 65.77 | 71.62 | 72.19 | 56.41<sup>γ</sup> |
 | **Commercial APIs** |  |  |  |  |  |  |  |
-| text-embedding-3-large | \- | 3072 | 66.43 | 62.15 | \- | \- | 58.95$^\gamma$ |
-| cohere-embed-multilingual-v3.0 | \- | 1024 | 66.01 | 61.43 | \- | \- | 51.94$^\gamma$ |
-| Gemini Embedding | \- | 3072 | 73.30 | 67.67 | \- | \- | 74.66$^\gamma$ |
+| text-embedding-3-large | - | 3072 | 66.43 | 62.15 | - | - | 58.95<sup>γ</sup> |
+| cohere-embed-multilingual-v3.0 | - | 1024 | 66.01 | 61.43 | - | - | 51.94<sup>γ</sup> |
+| Gemini Embedding | - | 3072 | 73.30 | 67.67 | - | - | 74.66<sup>γ</sup> |
 | **Qwen3 Embedding Models** |  |  |  |  |  |  |  |
 | **Qwen3-Embedding-0.6B** | 0.6B | 1024 | 70.70 | 64.88 | 66.33 | 67.44 | 75.41 |
 | **Qwen3-Embedding-4B** | 4B | 2560 | 74.60 | 68.09 | 72.26 | 73.50 | 80.06 |
 | **Qwen3-Embedding-8B** | 8B | 4096 | **75.22** | **68.70** | **73.83** | **75.00** | **80.68** |
 
-Table 3: Performance on MTEB Engilish, MTEB Chinese, MTEB Code. $^\alpha$Taken from \[2\]. $^\gamma$Taken from \[9\]. For other compared models, the scores are retrieved from MTEB online [leaderboard](https://huggingface.co/spaces/mteb/leaderboard) on June 4th, 2025.
+Table 3: Performance on MTEB Engilish, MTEB Chinese, MTEB Code. <sup>α</sup>Taken from [2]. <sup>γ</sup>Taken from [9]. For other compared models, the scores are retrieved from MTEB online [leaderboard](https://huggingface.co/spaces/mteb/leaderboard) on June 4th, 2025.
 
 ## 4.2 Main Results
 
 #### Embedding
 
-In Table 2, we present the evaluation results on MMTEB \[2\], which comprehensively covers a wide range of embedding tasks across multiple languages. Our Qwen3-Embedding-4B/8B models achieve the best performance, and our smallest model, Qwen3-Embedding-0.6B, only lags behind the best-performing baseline method (Gemini-Embedding), despite having only 0.6B parameters. In Table 3, we present the evaluation results on MTEB (English, v2) \[13\], CMTEB \[22\], and MTEB (Code) \[2\]. The scores reflect similar trends as MMTEB, with our Qwen3-Embedding-4B/8B models consistently outperforming others. Notably, the Qwen3-Embedding-0.6B model ranks just behind the Gemini-Embedding, while being competitive with the gte-Qwen2-7B-instruct.
+In Table 2, we present the evaluation results on MMTEB [2], which comprehensively covers a wide range of embedding tasks across multiple languages. Our Qwen3-Embedding-4B/8B models achieve the best performance, and our smallest model, Qwen3-Embedding-0.6B, only lags behind the best-performing baseline method (Gemini-Embedding), despite having only 0.6B parameters. In Table 3, we present the evaluation results on MTEB (English, v2) [13], CMTEB [22], and MTEB (Code) [2]. The scores reflect similar trends as MMTEB, with our Qwen3-Embedding-4B/8B models consistently outperforming others. Notably, the Qwen3-Embedding-0.6B model ranks just behind the Gemini-Embedding, while being competitive with the gte-Qwen2-7B-instruct.
 
 #### Reranking
 
@@ -626,7 +526,7 @@ In Table 4, we present the evaluation results on various reranking tasks (§4.1)
 | **Qwen3-Reranker-4B** | 4B | **69.76** | 75.94 | 72.74 | 69.97 | 81.20 | **14.84** |
 | **Qwen3-Reranker-8B** | 8B | 69.02 | **77.45** | **72.94** | **70.19** | **81.22** | 8.05 |
 
-Table 4: Evaluation results for reranking models. We use the retrieval subsets of MTEB(eng, v2), MTEB(cmn, v1) and MMTEB, which are MTEB-R, CMTEB-R and MMTEM-R. The rest are all retrieval tasks. All scores are our runs based on the retrieval top-$100$ results from the first row.
+Table 4: Evaluation results for reranking models. We use the retrieval subsets of MTEB(eng, v2), MTEB(cmn, v1) and MMTEB, which are MTEB-R, CMTEB-R and MMTEM-R. The rest are all retrieval tasks. All scores are our runs based on the retrieval top-100 results from the first row.
 
 ## 4.3 Analysis
 
@@ -653,7 +553,7 @@ In this technical report, we present the Qwen3-Embedding series, a comprehensive
 
 [1] Jianlyu Chen, Shitao Xiao, Peitian Zhang, Kun Luo, Defu Lian, and Zheng Liu. 3-embedding: Multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation. In *Findings of the Association for Computational Linguistics: ACL 2024*, pp. 2318–2335, Bangkok, Thailand, August 2024. Association for Computational Linguistics. URL <https://aclanthology.org/2024.findings-acl.137/>.
 
-[2] Kenneth Enevoldsen, Isaac Chung, Imene Kerboua, Márton Kardos, Ashwin Mathur, David Stap, Jay Gala, Wissam Siblini, Dominik Krzemiński, Genta Indra Winata, et al. : Massive multilingual text embedding benchmark. In *The Thirteenth International Conference on Learning Representations*, 2025. URL <https://openreview.net/forum?id=zl3pfz4VCV>.
+[2] Kenneth Enevoldsen, Isaac Chung, Imene Kerboua, Márton Kardos, Ashwin Mathur, David Stap, Jay Gala, Wissam Siblini, Dominik Krzemiński, Genta Indra Winata, et al. MMTEB: Massive multilingual text embedding benchmark. In *The Thirteenth International Conference on Learning Representations*, 2025. URL <https://openreview.net/forum?id=zl3pfz4VCV>.
 
 [3] Tao Ge, Xin Chan, Xiaoyang Wang, Dian Yu, Haitao Mi, and Dong Yu. Scaling synthetic data creation with 1,000,000,000 personas. *arXiv preprint arXiv:2406.20094*, 2024.
 
@@ -665,7 +565,7 @@ In this technical report, we present the Qwen3-Embedding series, a comprehensive
 
 [7] Chankyu Lee, Rajarshi Roy, Mengyao Xu, Jonathan Raiman, Mohammad Shoeybi, Bryan Catanzaro, and Wei Ping. Nv-embed: Improved techniques for training llms as generalist embedding models. *arXiv preprint arXiv:2405.17428*, 2024.
 
-[8] Chankyu Lee, Rajarshi Roy, Mengyao Xu, Jonathan Raiman, Mohammad Shoeybi, Bryan Catanzaro, and Wei Ping. -embed: Improved techniques for training LLMs as generalist embedding models. In *The Thirteenth International Conference on Learning Representations*, 2025. URL <https://openreview.net/forum?id=lgsyLSsDRe>.
+[8] Chankyu Lee, Rajarshi Roy, Mengyao Xu, Jonathan Raiman, Mohammad Shoeybi, Bryan Catanzaro, and Wei Ping. NV-embed: Improved techniques for training LLMs as generalist embedding models. In *The Thirteenth International Conference on Learning Representations*, 2025. URL <https://openreview.net/forum?id=lgsyLSsDRe>.
 
 [9] Jinhyuk Lee, Feiyang Chen, Sahil Dua, Daniel Cer, Madhuri Shanbhogue, Iftekhar Naim, Gustavo Hernández Ábrego, Zhe Li, Kaifeng Chen, Henrique Schechter Vera, et al. Gemini embedding: Generalizable embeddings from gemini. *arXiv preprint arXiv:2503.07891*, 2025.
 
@@ -675,7 +575,7 @@ In this technical report, we present the Qwen3-Embedding series, a comprehensive
 
 [12] Xueguang Ma, Xinyu Zhang, Ronak Pradeep, and Jimmy Lin. Zero-shot listwise document reranking with a large language model. *arXiv preprint arXiv:2305.02156*, 2023.
 
-[13] Niklas Muennighoff, Nouamane Tazi, Loic Magne, and Nils Reimers. : Massive text embedding benchmark. In *Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics*, pp. 2014–2037, Dubrovnik, Croatia, May 2023. Association for Computational Linguistics. URL <https://aclanthology.org/2023.eacl-main.148/>.
+[13] Niklas Muennighoff, Nouamane Tazi, Loic Magne, and Nils Reimers. MTEB: Massive text embedding benchmark. In *Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics*, pp. 2014-2037, Dubrovnik, Croatia, May 2023. Association for Computational Linguistics. URL <https://aclanthology.org/2023.eacl-main.148/>.
 
 [14] Niklas Muennighoff, Hongjin SU, Liang Wang, Nan Yang, Furu Wei, Tao Yu, Amanpreet Singh, and Douwe Kiela. Generative representational instruction tuning. In *The Thirteenth International Conference on Learning Representations*, 2025. URL <https://openreview.net/forum?id=BC4lIvfSzv>.
 
@@ -699,7 +599,7 @@ In this technical report, we present the Qwen3-Embedding series, a comprehensive
 
 [24] Longhui Zhang, Yanzhao Zhang, Dingkun Long, Pengjun Xie, Meishan Zhang, and Min Zhang. A two-stage adaptation of large language models for text ranking. In *Findings of the Association for Computational Linguistics ACL 2024*, pp. 11880–11891, 2024.
 
-[25] Xin Zhang, Yanzhao Zhang, Dingkun Long, Wen Xie, Ziqi Dai, Jialong Tang, Huan Lin, Baosong Yang, Pengjun Xie, Fei Huang, Meishan Zhang, Wenjie Li, and Min Zhang. : Generalized long-context text representation and reranking models for multilingual text retrieval. In Franck Dernoncourt, Daniel Preoţiuc-Pietro, and Anastasia Shimorina (eds.), *Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track*, pp. 1393–1412, Miami, Florida, US, November 2024. Association for Computational Linguistics. . URL <https://aclanthology.org/2024.emnlp-industry.103/>.
+[25] Xin Zhang, Yanzhao Zhang, Dingkun Long, Wen Xie, Ziqi Dai, Jialong Tang, Huan Lin, Baosong Yang, Pengjun Xie, Fei Huang, Meishan Zhang, Wenjie Li, and Min Zhang. mGTE: Generalized long-context text representation and reranking models for multilingual text retrieval. In Franck Dernoncourt, Daniel Preoţiuc-Pietro, and Anastasia Shimorina (eds.), *Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track*, pp. 1393-1412, Miami, Florida, US, November 2024. Association for Computational Linguistics. URL <https://aclanthology.org/2024.emnlp-industry.103/>.
 
 [26] Wayne Xin Zhao, Jing Liu, Ruiyang Ren, and Ji-Rong Wen. Dense text retrieval based on pretrained language models: A survey. *ACM Transactions on Information Systems*, 42 (4): 1–60, 2024.
 
@@ -711,54 +611,58 @@ In this technical report, we present the Qwen3-Embedding series, a comprehensive
 
 ## A.1 Synthetic Data
 
-We construct four types of synthetic data—retrieval, bitext mining, semantic textual similarity, and classification to enable the model to adapt to various similarity tasks during pre-training. To ensure both multilingual and cross-lingual diversity, the data is generated using Qwen3 32B. Below is an example of a synthetic retrieval text pair. The retrieval data is synthesized using a document-to-query approach. We collect a multilingual corpus from the pre-training corpus of the Qwen3 base model to serve as the document source. A two-stage generation pipeline is then applied, consisting of: (1) configuration and (2) query generation. In the configuration stage, we use large language models (LLMs) to determine the “Question Type”, “Difficulty”, and “Character” for the synthetic query. The candidate characters are retrieved from Persona Hub \[3\], selecting the top five most relevant to the given document. This step aims to enhance the diversity of the generated queries. The template used is as follows:
+We construct four types of synthetic data-retrieval, bitext mining, semantic textual similarity, and classification to enable the model to adapt to various similarity tasks during pre-training. To ensure both multilingual and cross-lingual diversity, the data is generated using Qwen3 32B. Below is an example of a synthetic retrieval text pair. The retrieval data is synthesized using a document-to-query approach. We collect a multilingual corpus from the pre-training corpus of the Qwen3 base model to serve as the document source. A two-stage generation pipeline is then applied, consisting of: (1) configuration and (2) query generation. In the configuration stage, we use large language models (LLMs) to determine the "Question Type", "Difficulty", and "Character" for the synthetic query. The candidate characters are retrieved from Persona Hub [3], selecting the top five most relevant to the given document. This step aims to enhance the diversity of the generated queries. The template used is as follows:
 
-    Given a **Passage** and **Character**, select the appropriate option from three fields: Character, Question_Type, Difficulty, and return the output in JSON format.
-    First, select the Character who are likely to be interested in the Passage from the candidates. Then select the Question_Type that the Character might ask about the Passage; Finally, choose the Difficulty of the possible question based on the Passage, the Character, and the Question_Type.
-    Character: Given by input **Character**
+```text
+Given a **Passage** and **Character**, select the appropriate option from three fields: Character, Question_Type, Difficulty, and return the output in JSON format.
+First, select the Character who are likely to be interested in the Passage from the candidates. Then select the Question_Type that the Character might ask about the Passage; Finally, choose the Difficulty of the possible question based on the Passage, the Character, and the Question_Type.
+Character: Given by input **Character**
 
-    Question_Type:
-    - keywords: ...
-    - acquire_knowledge: ...
-    - summary: ...
-    - yes_or_no: ...
-    - background: ...
+Question_Type:
+- keywords: ...
+- acquire_knowledge: ...
+- summary: ...
+- yes_or_no: ...
+- background: ...
 
-    Difficulty:
-    - high_school: ...
-    - university: ...
-    - phd: ...
+Difficulty:
+- high_school: ...
+- university: ...
+- phd: ...
 
-    Here are some examples
-    <Example1> <Example2> <Example3>
+Here are some examples
+<Example1> <Example2> <Example3>
 
-    Now, generate the **output** based on the **Passage** and **Character** from user, the **Passage** will be in {language} language and the **Character** will be in English.
-    Ensure to generate only the JSON output with content in English.
+Now, generate the **output** based on the **Passage** and **Character** from user, the **Passage** will be in {language} language and the **Character** will be in English.
+Ensure to generate only the JSON output with content in English.
 
-    **Passage**:
-    {passage}
-    **Character**:
-    {character}
+**Passage**:
+{passage}
+**Character**:
+{character}
+```
 
 In the query generation stage, we use the configuration selected in the first stage to guide the generation of queries. Additionally, we explicitly specify the desired length and language of the generated query. The template used is as follows:
 
-    Given a **Character**, **Passage**, and **Requirement**, generate a query from the **Character**'s perspective that satisfies the **Requirement** and can be used to retrieve the **Passage**. Please return the result in JSON format.
+```text
+Given a **Character**, **Passage**, and **Requirement**, generate a query from the **Character**'s perspective that satisfies the **Requirement** and can be used to retrieve the **Passage**. Please return the result in JSON format.
 
-    Here is an example:
-    <example>
+Here is an example:
+<example>
 
-    Now, generate the **output** based on the **Character**, **Passage** and **Requirement** from user, the **Passage** will be in {corpus_language} language, the **Character** and **Requirement** will be in English.
-    Ensure to generate only the JSON output, with the key in English and the value in {queries_language} language.
+Now, generate the **output** based on the **Character**, **Passage** and **Requirement** from user, the **Passage** will be in {corpus_language} language, the **Character** and **Requirement** will be in English.
+Ensure to generate only the JSON output, with the key in English and the value in {queries_language} language.
 
-    **Character**
-    {character}
-    **Passage**
-    {passage}
-    **Requirment**
-    - Type: {type};
-    - Difficulty: {difficulty};
-    - Length: the length of the generated sentences should be {length} words;
-    - Languange: the language in which the results are generated should be {language} language;
+**Character**
+{character}
+**Passage**
+{passage}
+**Requirment**
+- Type: {type};
+- Difficulty: {difficulty};
+- Length: the length of the generated sentences should be {length} words;
+- Languange: the language in which the results are generated should be {language} language;
+```
 
 <table>
 <thead>
@@ -772,48 +676,17 @@ In the query generation stage, we use the configuration selected in the first st
 <tr>
 <td style="text-align: left;">Weakly Supervised Pre-Training</td>
 <td style="text-align: center;">Synthetic Data</td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mn>150</mn><mtext mathvariant="normal">M</mtext></mrow><annotation encoding="application/x-tex">\sim 150\text{M}</annotation></semantics></math></td>
-</tr>
-</tbody>
-</table></td>
 </tr>
 <tr>
 <td style="text-align: left;">Supervised Fine Tuning</td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">MS MARCO, NQ, HotpotQA, NLI,</td>
-</tr>
-<tr>
-<td style="text-align: center;">Dureader, T<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math>-Ranking, SimCLUE,</td>
-</tr>
-<tr>
-<td style="text-align: center;">MIRACL, MLDR, Mr.TyDi,</td>
-</tr>
-<tr>
-<td style="text-align: center;">Multi-CPR, CodeSearchNet .etc</td>
-</tr>
-<tr>
-<td style="text-align: center;">+ High-quality Synthetic Data</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Labeled Data: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mn>7</mn><mtext mathvariant="normal">M</mtext></mrow><annotation encoding="application/x-tex">\sim 7\text{M}</annotation></semantics></math></td>
-</tr>
-<tr>
-<td style="text-align: center;">Synthetic Data: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mn>12</mn><mtext mathvariant="normal">M</mtext></mrow><annotation encoding="application/x-tex">\sim 12\text{M}</annotation></semantics></math></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">MS MARCO, NQ, HotpotQA, NLI,<br>Dureader, T<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math>-Ranking, SimCLUE,<br>MIRACL, MLDR, Mr.TyDi,<br>Multi-CPR, CodeSearchNet .etc<br>+ High-quality Synthetic Data</td>
+<td style="text-align: center;">Labeled Data: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mn>7</mn><mtext mathvariant="normal">M</mtext></mrow><annotation encoding="application/x-tex">\sim 7\text{M}</annotation></semantics></math><br>Synthetic Data: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mn>12</mn><mtext mathvariant="normal">M</mtext></mrow><annotation encoding="application/x-tex">\sim 12\text{M}</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table>
+
+Table 6: Statistics of training data utilized at each stage.
 
 ## A.2 Detail Results
 
@@ -822,56 +695,11 @@ In the query generation stage, we use the configuration selected in the first st
 <tr>
 <th style="text-align: left;"><strong>MTEB(eng, v2)</strong></th>
 <th style="text-align: center;"><strong>Param</strong></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Mean</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>(Task)</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Mean</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>(Type)</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Class-</td>
-</tr>
-<tr>
-<td style="text-align: center;">ification</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Clus-</td>
-</tr>
-<tr>
-<td style="text-align: center;">tering</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Pair</td>
-</tr>
-<tr>
-<td style="text-align: center;">Class.</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Mean</strong><br><strong>(Task)</strong></th>
+<th style="text-align: center;"><strong>Mean</strong><br><strong>(Type)</strong></th>
+<th style="text-align: center;">Class-<br>ification</th>
+<th style="text-align: center;">Clus-<br>tering</th>
+<th style="text-align: center;">Pair<br>Class.</th>
 <th style="text-align: center;">Rerank</th>
 <th style="text-align: center;">Retrieval</th>
 <th style="text-align: center;">STS</th>
@@ -1028,56 +856,11 @@ In the query generation stage, we use the configuration selected in the first st
 <tr>
 <th style="text-align: left;"><strong>MTEB(cmn, v1)</strong></th>
 <th style="text-align: center;"><strong>Param</strong></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Mean</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>(Task)</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Mean</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>(Type)</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Class-</td>
-</tr>
-<tr>
-<td style="text-align: center;">ification</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Clus-</td>
-</tr>
-<tr>
-<td style="text-align: center;">tering</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Pair</td>
-</tr>
-<tr>
-<td style="text-align: center;">Class.</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Mean</strong><br><strong>(Task)</strong></th>
+<th style="text-align: center;"><strong>Mean</strong><br><strong>(Type)</strong></th>
+<th style="text-align: center;">Class-<br>ification</th>
+<th style="text-align: center;">Clus-<br>tering</th>
+<th style="text-align: center;">Pair<br>Class.</th>
 <th style="text-align: center;">Rerank</th>
 <th style="text-align: center;">Retrieval</th>
 <th style="text-align: center;">STS</th>
@@ -1164,141 +947,18 @@ In the query generation stage, we use the configuration selected in the first st
 <tr>
 <th style="text-align: left;">MTEB(Code, v1)</th>
 <th style="text-align: center;">Avg.</th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Apps</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">COIR-</td>
-</tr>
-<tr>
-<td style="text-align: center;">CodeSearch-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Net</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Code-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Edit-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Search</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Code-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Feedback-</td>
-</tr>
-<tr>
-<td style="text-align: center;">MT</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Code-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Feedback-</td>
-</tr>
-<tr>
-<td style="text-align: center;">ST</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Code-</td>
-</tr>
-<tr>
-<td style="text-align: center;">SearchNet-</td>
-</tr>
-<tr>
-<td style="text-align: center;">CCR</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Code-</td>
-</tr>
-<tr>
-<td style="text-align: center;">SearchNet</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Code-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Trans-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Ocean-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Contest</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Code-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Trans-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Ocean-DL</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;">Apps</th>
+<th style="text-align: center;">COIR-<br>CodeSearch-<br>Net</th>
+<th style="text-align: center;">Code-<br>Edit-<br>Search</th>
+<th style="text-align: center;">Code-<br>Feedback-<br>MT</th>
+<th style="text-align: center;">Code-<br>Feedback-<br>ST</th>
+<th style="text-align: center;">Code-<br>SearchNet-<br>CCR</th>
+<th style="text-align: center;">Code-<br>SearchNet</th>
+<th style="text-align: center;">Code-<br>Trans-<br>Ocean-<br>Contest</th>
+<th style="text-align: center;">Code-<br>Trans-<br>Ocean-DL</th>
 <th style="text-align: center;">CosQA</th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Stack-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Overflow-</td>
-</tr>
-<tr>
-<td style="text-align: center;">QA</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Synthetic-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Text2SQL</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;">Stack-<br>Overflow-<br>QA</th>
+<th style="text-align: center;">Synthetic-<br>Text2SQL</th>
 <th style="text-align: center;"></th>
 </tr>
 </thead>
@@ -1509,7 +1169,3 @@ In the query generation stage, we use the configuration selected in the first st
 </tr>
 </tbody>
 </table>
-
-[^1]: $^{*}$ Equal contribution
-
-[^2]: <https://hf.co/jinaai/jina-reranker-v2-base-multilingual>

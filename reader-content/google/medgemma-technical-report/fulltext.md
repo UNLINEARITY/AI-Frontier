@@ -18,19 +18,19 @@ Artificial intelligence (AI) has significant potential in healthcare application
 
 # 1 Introduction
 
-The landscape of modern healthcare is characterized by the generation and use of an unprecedented volume and diversity of data. Diagnosis, treatment, and monitoring rely on synthesizing information from disparate sources and specialties. Recently developed large multimodal models (LMMs), trained on massive and diverse datasets, exhibit remarkable capabilities in detecting complex patterns, generating coherent text, and processing visual information \[7, 12, 4, 55, 69, 41, 42\]. These capabilities mark a potential paradigm shift in assisting with current workflows and extracting novel insights.
+The landscape of modern healthcare is characterized by the generation and use of an unprecedented volume and diversity of data. Diagnosis, treatment, and monitoring rely on synthesizing information from disparate sources and specialties. Recently developed large multimodal models (LMMs), trained on massive and diverse datasets, exhibit remarkable capabilities in detecting complex patterns, generating coherent text, and processing visual information [7, 12, 4, 55, 69, 41, 42]. These capabilities mark a potential paradigm shift in assisting with current workflows and extracting novel insights.
 
-While general-purpose (non-medically tuned) LMMs demonstrate impressively broad abilities, generic models can lack nuanced medical understanding and the ability to interpret and reason about medical data in a robust way \[63, 64, 68, 22, 35, 70, 79\]. Recognizing this gap, we created MedGemma, a new suite of open, medically-tuned, vision-language foundation models. These models represent the latest addition to the Health AI Developer Foundations \[33\] collection. Built upon the robust architecture of Gemma 3 \[67\], the MedGemma models are designed to interpret and reason about medical images and text while retaining the strong general-purpose capabilities present in Gemma 3.
+While general-purpose (non-medically tuned) LMMs demonstrate impressively broad abilities, generic models can lack nuanced medical understanding and the ability to interpret and reason about medical data in a robust way [63, 64, 68, 22, 35, 70, 79]. Recognizing this gap, we created MedGemma, a new suite of open, medically-tuned, vision-language foundation models. These models represent the latest addition to the Health AI Developer Foundations [33] collection. Built upon the robust architecture of Gemma 3 [67], the MedGemma models are designed to interpret and reason about medical images and text while retaining the strong general-purpose capabilities present in Gemma 3.
 
 ![](images/316a611bfbba5e994abfda5f86a471ae0c670cd557057530a115aa8b3b3541cf.webp)
 
 Figure 1: <span>**Overview of the MedGemma model collection** featuring the MedSigLIP image encoder, MedGemma 4B Multimodal and MedGemma 27B Text</span>
 
-In this report, we focus on two MedGemma models: a 4B variant that can accept text, images, or both as input, and a 27B variant that is optimized for text-only inputs. Both models output text. MedGemma 4B demonstrates strong performance on Vision Question Answering (VQA) benchmarks compared to prior SOTA models like Med-Gemini \[59, 79\] despite being considerably smaller. Both MedGemma 4B and 27B are highly competitive on challenging text-only medical benchmark tasks, including MedQA \[48\], MedMCQA \[47\], PubMedQA \[57\], MMLU Med \[51\], AfriMed-QA \[5\], and AgentClinic \[61\] when compared against other open models of similar scale. In addition to these strong out-of-the-box capabilities, we show how performance can be further improved by fine-tuning MedGemma on subdomains like chest X-ray reporting, histopathology classification, and electronic health record information retrieval.
+In this report, we focus on two MedGemma models: a 4B variant that can accept text, images, or both as input, and a 27B variant that is optimized for text-only inputs. Both models output text. MedGemma 4B demonstrates strong performance on Vision Question Answering (VQA) benchmarks compared to prior SOTA models like Med-Gemini [59, 79] despite being considerably smaller. Both MedGemma 4B and 27B are highly competitive on challenging text-only medical benchmark tasks, including MedQA [48], MedMCQA [47], PubMedQA [57], MMLU Med [51], AfriMed-QA [5], and AgentClinic [61] when compared against other open models of similar scale. In addition to these strong out-of-the-box capabilities, we show how performance can be further improved by fine-tuning MedGemma on subdomains like chest X-ray reporting, histopathology classification, and electronic health record information retrieval.
 
 An additional MedGemma variant, a multimodal version of MedGemma 27B, was also developed and is being released along with the other models. More thorough evaluation of this multimodal 27B variant is ongoing and preliminary results can be found in Appendix Section F. Unless otherwise noted in this report, evaluations that reference “MedGemma 27B” refer to the text-only variant of MedGemma 27B.
 
-In addition to the MedGemma models, we describe the standalone MedSigLIP 400M-parameter medical image encoder. MedSigLIP is based on SigLIP-400M \[80\] and is the same encoder that powers MedGemma’s image interpretation capabilities. When used on its own, MedSigLIP enables data-efficient and zero-shot image classification and retrieval, with performance comparable to or exceeding specialized image encoders.
+In addition to the MedGemma models, we describe the standalone MedSigLIP 400M-parameter medical image encoder. MedSigLIP is based on SigLIP-400M [80] and is the same encoder that powers MedGemma’s image interpretation capabilities. When used on its own, MedSigLIP enables data-efficient and zero-shot image classification and retrieval, with performance comparable to or exceeding specialized image encoders.
 
 A high level overview of the released models is shown in Fig. 1. More details about the MedGemma collection, including tutorials and links to download all of the above models, can be found at <https://goo.gle/medgemma>.
 
@@ -38,7 +38,7 @@ A high level overview of the released models is shown in Fig. 1. More details ab
 
 ## 2.1 Datasets
 
-For general purpose data replay during pretraining, original data mixtures from SigLIP \[80\] and Gemma 3 \[67\] were leveraged. The medical training and evaluation datasets largely followed the datasets in Med-Gemini \[79\]. In this section, we outline the specific changes or differences in datasets relative to Med-Gemini.
+For general purpose data replay during pretraining, original data mixtures from SigLIP [80] and Gemma 3 [67] were leveraged. The medical training and evaluation datasets largely followed the datasets in Med-Gemini [79]. In this section, we outline the specific changes or differences in datasets relative to Med-Gemini.
 
 ### 2.1.1 Training datasets
 
@@ -72,21 +72,21 @@ Vision: Vision encoder enhancement, PT: Pretraining, Distill: Distillation, RL: 
 
 #### Text-only datasets:
 
-For text datasets, we sampled responses and logits from a large IT (instruction-tuned) teacher using the train splits of multiple medical QA datasets, including MedQA \[48\], MedMCQA \[47\], PubMedQA \[57\], MedExpQA \[46\], AfriMed-QA \[5\], HealthSearchQA \[23\], and LiveQA \[43\]. We also sampled responses and logits for approximately 200,000 synthetic medical questions generated by asking the same large IT teacher to generate a new question using 5 randomly sampled questions from the above datasets as examples.
+For text datasets, we sampled responses and logits from a large IT (instruction-tuned) teacher using the train splits of multiple medical QA datasets, including MedQA [48], MedMCQA [47], PubMedQA [57], MedExpQA [46], AfriMed-QA [5], HealthSearchQA [23], and LiveQA [43]. We also sampled responses and logits for approximately 200,000 synthetic medical questions generated by asking the same large IT teacher to generate a new question using 5 randomly sampled questions from the above datasets as examples.
 
 #### Multimodal datasets:
 
-Relative to Med-Gemini, the multimodal capabilities of MedGemma are currently focused on 2D medical images (e.g. X-ray, 2D slices from CT/MRI); 3D volumes and genomic datasets described in \[79\] were not included. Additionally, we and others have identified potential data quality issues in PathVQA and MedVQA. Thus, we removed them from the training dataset. We did not include PAD-UFES-20 in the post-training dataset since it focuses on 6-class classification of very specific lesion types, which is not in line with the goal of more general purpose dermatology capabilities and use cases. For the PMC-OA component of the training data, we only included the single panel medical images from PMC-OA for better data quality. Relative to Med-Gemini we also introduced a larger internal collection for ophthalmology (184,852 more retinal fundus images), dermatology (51,049 more dermatology images with 210 different skin conditions), histopathology (a total of $\sim$32.5 million patch-text pairs), and radiology data (54,573 more CT 2D slices, 47,622 more MRI 2D slices). The additional CT and MRI slices utilized for training were curated based on mention of a specific slice associated with abnormal findings in the radiology report.
+Relative to Med-Gemini, the multimodal capabilities of MedGemma are currently focused on 2D medical images (e.g. X-ray, 2D slices from CT/MRI); 3D volumes and genomic datasets described in [79] were not included. Additionally, we and others have identified potential data quality issues in PathVQA and MedVQA. Thus, we removed them from the training dataset. We did not include PAD-UFES-20 in the post-training dataset since it focuses on 6-class classification of very specific lesion types, which is not in line with the goal of more general purpose dermatology capabilities and use cases. For the PMC-OA component of the training data, we only included the single panel medical images from PMC-OA for better data quality. Relative to Med-Gemini we also introduced a larger internal collection for ophthalmology (184,852 more retinal fundus images), dermatology (51,049 more dermatology images with 210 different skin conditions), histopathology (a total of $\sim$32.5 million patch-text pairs), and radiology data (54,573 more CT 2D slices, 47,622 more MRI 2D slices). The additional CT and MRI slices utilized for training were curated based on mention of a specific slice associated with abnormal findings in the radiology report.
 
 ### 2.1.2 Data Preprocessing
 
-Our data preparation followed \[79\] closely. Image padding and resizing algorithms remain the same, but because the vision encoder is different in Gemma 3, our images were resized to 896$\times$896 instead of 768$\times$768. Following Gemma 3, we use the SentencePiece tokenizer with 262,000 entries. Additionally, for CT images, we preselected three windows and converted them into the RGB color channels of the input image to highlight (1) bone and lung, window-width: 2250, window-level: -100; (2) soft tissue, window-width: 350, window-level: 40; (3) brain, window-width: 80, window-level: 40.
+Our data preparation followed [79] closely. Image padding and resizing algorithms remain the same, but because the vision encoder is different in Gemma 3, our images were resized to 896$\times$896 instead of 768$\times$768. Following Gemma 3, we use the SentencePiece tokenizer with 262,000 entries. Additionally, for CT images, we preselected three windows and converted them into the RGB color channels of the input image to highlight (1) bone and lung, window-width: 2250, window-level: -100; (2) soft tissue, window-width: 350, window-level: 40; (3) brain, window-width: 80, window-level: 40.
 
 ## 2.2 Modeling Methodology
 
 ### 2.2.1 Modeling Architecture and Training Infrastructure
 
-The MedGemma model architecture follows Gemma 3 \[67\] and is compatible with all existing Gemma infrastructure. The vision encoder for Gemma 3 is the 400M variant of the SigLIP encoder \[80\] and is shared across the different Gemma language model sizes (4B, 27B). The input image resolution is 896$\times$896 with pixel values normalized to \[-1, 1\]. The language model component also follows Gemma 3, featuring arbitrary image-text interleaving and long context (128k). Similar to Gemma 3, MedGemma was trained on TPUv4, TPUv5e, and TPUv5p, leveraged pre-computed visual tokens for memory saving, and used data and model shardings for multi-pod training.
+The MedGemma model architecture follows Gemma 3 [67] and is compatible with all existing Gemma infrastructure. The vision encoder for Gemma 3 is the 400M variant of the SigLIP encoder [80] and is shared across the different Gemma language model sizes (4B, 27B). The input image resolution is 896$\times$896 with pixel values normalized to \[-1, 1\]. The language model component also follows Gemma 3, featuring arbitrary image-text interleaving and long context (128k). Similar to Gemma 3, MedGemma was trained on TPUv4, TPUv5e, and TPUv5p, leveraged pre-computed visual tokens for memory saving, and used data and model shardings for multi-pod training.
 
 ### 2.2.2 Model Training
 
@@ -302,7 +302,7 @@ $\dagger$ Out of Distribution: Data not seen during any model development stages
 
 #### Evaluation parameters:
 
-Unless reported otherwise, all evaluations that we performed consisted of a single inference run per example. For MedGemma evaluations, a temperature of 0.0 was used on medical benchmarks and the default temperature was used on non-medical benchmarks. For evaluations of all other models, on all datasets, each model’s default temperature and top-k were used. Due to data privacy and license terms, only publicly available datasets were used in evaluating models involving public APIs (e.g. OpenAI models). In cases where existing literature with performance metrics was available, those values were used and noted (with inclusion criteria for external models described below). For generalist models, we found that giving them a persona in the system message, such as “You are a helpful medical assistant” or “You are a helpful radiology assistant” could improve their performance, we thus added these messages into the evaluation prompts. Detailed prompt usages can be found in Appendix Tables A6 and A7. As the DeepSeek R1 model \[15\] is a text-only model, it was only evaluated on text benchmarks.
+Unless reported otherwise, all evaluations that we performed consisted of a single inference run per example. For MedGemma evaluations, a temperature of 0.0 was used on medical benchmarks and the default temperature was used on non-medical benchmarks. For evaluations of all other models, on all datasets, each model’s default temperature and top-k were used. Due to data privacy and license terms, only publicly available datasets were used in evaluating models involving public APIs (e.g. OpenAI models). In cases where existing literature with performance metrics was available, those values were used and noted (with inclusion criteria for external models described below). For generalist models, we found that giving them a persona in the system message, such as “You are a helpful medical assistant” or “You are a helpful radiology assistant” could improve their performance, we thus added these messages into the evaluation prompts. Detailed prompt usages can be found in Appendix Tables A6 and A7. As the DeepSeek R1 model [15] is a text-only model, it was only evaluated on text benchmarks.
 
 #### Inclusion of previously published model performance data:
 
@@ -310,7 +310,7 @@ Where comparisons to other models were made, we restricted inclusion to models t
 
 ## 3.2 Medical text question-answering
 
-For evaluation of medical and health related capabilities, we used the official, publicly available test splits for MedQA, MedMCQA, PubMedQA, MMLU medical subcategories, AfriMed-QA, and MedXpertQA \[49\]. AfriMed-QA includes a mix of closed and open questions though we limited evaluations to only the closed multiple choice questions (MCQs). No data from MedXpertQA was used in model training, so it is considered an out-of-distribution (OOD) benchmark.
+For evaluation of medical and health related capabilities, we used the official, publicly available test splits for MedQA, MedMCQA, PubMedQA, MMLU medical subcategories, AfriMed-QA, and MedXpertQA [49]. AfriMed-QA includes a mix of closed and open questions though we limited evaluations to only the closed multiple choice questions (MCQs). No data from MedXpertQA was used in model training, so it is considered an out-of-distribution (OOD) benchmark.
 
 ## 3.3 Medical image classification
 
@@ -318,19 +318,19 @@ We evaluated medical image classification on three public chest X-ray datasets, 
 
 #### Chest X-rays:
 
-Prediction accuracy was evaluated for five conditions in the MIMIC-CXR \[29, 30, 21\] and CheXpert \[26\] datasets: atelectasis, cardiomegaly, consolidation, edema, and pleural effusion. Accuracy was evaluated for three conditions in the ChestX-ray14 (CXR14) \[73\] dataset: lung opacity, pneumothorax, and fracture. We used the original condition labels from CheXpert. For MIMIC-CXR, we report performance on two different versions of the test data: (1) using radiologist-adjudicated labels with missing and uncertain labels excluded, as in \[79\] and (2) using original labels from \[2\] with missing and uncertain labels considered to be negative, with the same set of test cases as reported in \[24\]. For the CXR14 data set, radiologist-adjudicated labels as described in \[45\] were used for evaluation. Evaluations on MIMIC-CXR were not performed with the OpenAI o3 model due to data privacy considerations.
+Prediction accuracy was evaluated for five conditions in the MIMIC-CXR [29, 30, 21] and CheXpert [26] datasets: atelectasis, cardiomegaly, consolidation, edema, and pleural effusion. Accuracy was evaluated for three conditions in the ChestX-ray14 (CXR14) [73] dataset: lung opacity, pneumothorax, and fracture. We used the original condition labels from CheXpert. For MIMIC-CXR, we report performance on two different versions of the test data: (1) using radiologist-adjudicated labels with missing and uncertain labels excluded, as in [79] and (2) using original labels from [2] with missing and uncertain labels considered to be negative, with the same set of test cases as reported in [24]. For the CXR14 data set, radiologist-adjudicated labels as described in [45] were used for evaluation. Evaluations on MIMIC-CXR were not performed with the OpenAI o3 model due to data privacy considerations.
 
 #### Dermatology:
 
-“US-Derm MCQA” \[39\] is an internal, de-identified dataset consisting of one image per patient from 1996 patients who were referred to tele-dermatologists by primary care physicians in the United States. There are 136 different skin conditions represented across the images, with ground truth diagnoses provided by dermatologists based on the images and metadata. We converted this dataset into a multiple choice question format where the associated reference condition is included among three other randomly assigned condition labels from the same dataset (four options total per MCQ).
+“US-Derm MCQA” [39] is an internal, de-identified dataset consisting of one image per patient from 1996 patients who were referred to tele-dermatologists by primary care physicians in the United States. There are 136 different skin conditions represented across the images, with ground truth diagnoses provided by dermatologists based on the images and metadata. We converted this dataset into a multiple choice question format where the associated reference condition is included among three other randomly assigned condition labels from the same dataset (four options total per MCQ).
 
 #### Histopathology:
 
-“Path MCQA” is an internal dataset of 450 patches extracted from 354 unique whole slide images associated with specimens from breast cancer, lung cancer, prostate cancer, lymph nodes, and cervical biopsies. These represent test splits (by patient) from several different data sources. Patches comprise magnifications of 5x, 10x, and 20x (2, 1, and 0.5 microns per pixel). A single, multiclass labeling task for each patch was formulated as a multiple choice question, with four to nine possible options per question depending on the tissue type and labeling task associated with the image. These questions focus on identification and grading for breast cancer, prostate cancer, and cervical dysplasia as well as lung cancer histologic classification and histologic sub-typing. Ground truth labels were obtained via annotations provided as region-level labels by US board-certified pathologists \[28, 52, 53, 60\].
+“Path MCQA” is an internal dataset of 450 patches extracted from 354 unique whole slide images associated with specimens from breast cancer, lung cancer, prostate cancer, lymph nodes, and cervical biopsies. These represent test splits (by patient) from several different data sources. Patches comprise magnifications of 5x, 10x, and 20x (2, 1, and 0.5 microns per pixel). A single, multiclass labeling task for each patch was formulated as a multiple choice question, with four to nine possible options per question depending on the tissue type and labeling task associated with the image. These questions focus on identification and grading for breast cancer, prostate cancer, and cervical dysplasia as well as lung cancer histologic classification and histologic sub-typing. Ground truth labels were obtained via annotations provided as region-level labels by US board-certified pathologists [28, 52, 53, 60].
 
 #### Ophthalmology:
 
-We used the de-identified 45-degree fundus imagery dataset from EyePACS \[13\] as described previously \[79\]. We evaluated one image per patient from 3161 patients on clinically-determined 5-class diabetic retinopathy (DR) severity labels, with each task formulated as a multiple choice question with five options: none, mild, moderate, severe or proliferative DR.
+We used the de-identified 45-degree fundus imagery dataset from EyePACS [13] as described previously [79]. We evaluated one image per patient from 3161 patients on clinically-determined 5-class diabetic retinopathy (DR) severity labels, with each task formulated as a multiple choice question with five options: none, mild, moderate, severe or proliferative DR.
 
 ## 3.4 Medical visual question-answering
 
@@ -338,15 +338,15 @@ We measured visual question-answering performance on the radiology SLAKE and VQA
 
 ## 3.5 Chest X-ray report generation
 
-The MedGemma 4B pretrained model was used to generate radiology reports from the MIMIC-CXR test set. The pretrained model was chosen here rather than the post-trained model due to the sensitivity to reporting style of metrics like RadGraph F1 \[27\]. The pretrained model could better follow the style of MIMIC-CXR, as MIMIC-CXR reports are used in training, while the post-trained model conformed more closely to the original Gemma 3 style in terms of report generation.
+The MedGemma 4B pretrained model was used to generate radiology reports from the MIMIC-CXR test set. The pretrained model was chosen here rather than the post-trained model due to the sensitivity to reporting style of metrics like RadGraph F1 [27]. The pretrained model could better follow the style of MIMIC-CXR, as MIMIC-CXR reports are used in training, while the post-trained model conformed more closely to the original Gemma 3 style in terms of report generation.
 
-We measured accuracy of chest X-ray report generation on the MIMIC-CXR dataset by comparing MedGemma-generated reports to the original radiologist reports for both impression and findings using the RadGraph F1 metric \[27\] on the 912 image set used in \[66\] and \[79\].
+We measured accuracy of chest X-ray report generation on the MIMIC-CXR dataset by comparing MedGemma-generated reports to the original radiologist reports for both impression and findings using the RadGraph F1 metric [27] on the 912 image set used in [66] and [79].
 
-We also performed a human expert evaluation on the same 306-case image set as in \[79\] with a US board-certified cardiothoracic radiologist to evaluate both the original and MedGemma-generated reports with respect to the associated chest X-ray image. The evaluation task compared the reports on a five-point scale, as originally described in \[79\] and shown in Appendix Table A1. Although the reviewer was asked to remain neutral in their evaluation, they were not blinded to which report was from the original radiologist vs. from the AI system. This evaluation complements the automated RadGraph-based evaluation as it can both distinguish between major and minor issues as well as account for scenarios in which the original MIMIC-CXR report contains errors or omissions.
+We also performed a human expert evaluation on the same 306-case image set as in [79] with a US board-certified cardiothoracic radiologist to evaluate both the original and MedGemma-generated reports with respect to the associated chest X-ray image. The evaluation task compared the reports on a five-point scale, as originally described in [79] and shown in Appendix Table A1. Although the reviewer was asked to remain neutral in their evaluation, they were not blinded to which report was from the original radiologist vs. from the AI system. This evaluation complements the automated RadGraph-based evaluation as it can both distinguish between major and minor issues as well as account for scenarios in which the original MIMIC-CXR report contains errors or omissions.
 
 ## 3.6 Medical agentic behavior
 
-To provide insights into the capabilities of MedGemma in more complex environments, we measured the ability of MedGemma to operate in an agentic setting. We evaluated on AgentClinic \[61\], which positions MedGemma in the role of a “physician agent” in a simulated clinical environment. Solving tasks in AgentClinic required the model to perform dialogue-driven patient history taking, ordering and interpreting medical exams, and operating under incomplete information in order to accurately provide a final diagnosis. We evaluated on 415 simulated cases using the text-only environments, AgentClinic-MedQA (215 cases) and AgentClinic-MIMIC-IV (200 cases), which are derived from MedQA \[48\] and MIMIC-IV \[31\] respectively.
+To provide insights into the capabilities of MedGemma in more complex environments, we measured the ability of MedGemma to operate in an agentic setting. We evaluated on AgentClinic [61], which positions MedGemma in the role of a “physician agent” in a simulated clinical environment. Solving tasks in AgentClinic required the model to perform dialogue-driven patient history taking, ordering and interpreting medical exams, and operating under incomplete information in order to accurately provide a final diagnosis. We evaluated on 415 simulated cases using the text-only environments, AgentClinic-MedQA (215 cases) and AgentClinic-MIMIC-IV (200 cases), which are derived from MedQA [48] and MIMIC-IV [31] respectively.
 
 ## 3.7 General purpose benchmarks
 
@@ -365,13 +365,13 @@ Across all text-only biomedical QA tasks evaluated, MedGemma demonstrated superi
 | Gemma 3 4B |  | 50.7 | 45.4 | 68.4 | 54.1 | 69.8 | 77.8 | 63.0 | 74.0 | 65.4 | 42.8 | 48.0 |
 | MedGemma 27B , |  | **87.7** | **74.2** | **76.8** | **83.7** | **86.0** | **96.5** | **86.1** | **97.0** | **93.4** | **53.6** | **84.0** |
 | Gemma 3 27B |  | 74.9 | 62.6 | 73.4 | 74.8 | **86.0** | 93.8 | 78.6 | 91.0 | 85.7 | 51.2 | 72.0 |
-| BioMistral DARE 7B <sup>§</sup> ,  \[35\] |  | 51.1 | 48.7 | 77.7 | 55.8 | 62.3 | 66.9 | 58.0 | 67.0 | 61.4 | N/A | N/A |
-| JSL-MedLlama 3 8B v2.0 <sup>§</sup> ,  \[32\] | <sup>\|\|</sup> | 61.4<sup>\*</sup> | 61.2 | 74.2 | 71.9 | 78.1 | 82.6 | 71.1 | 83.0 | 78.7 | N/A | N/A |
-| OpenBioLLM 8B <sup>§</sup> ,  \[3\] |  | 59.0 | 56.9 | 74.1 | 69.8 | 76.1 | 84.2 | 68.0 | 86.1 | 78.2 | N/A | N/A |
-| IQVIA Med-R1 8B <sup>§</sup> ,  \[25\] | \- | 73.3 | 63.3 | 76.4 | 72.6 | 78.5 | 88.2 | 72.8 | 87.0 | 84.9 | N/A | N/A |
+| BioMistral DARE 7B <sup>§</sup> ,  [35] |  | 51.1 | 48.7 | 77.7 | 55.8 | 62.3 | 66.9 | 58.0 | 67.0 | 61.4 | N/A | N/A |
+| JSL-MedLlama 3 8B v2.0 <sup>§</sup> ,  [32] | <sup>\|\|</sup> | 61.4<sup>\*</sup> | 61.2 | 74.2 | 71.9 | 78.1 | 82.6 | 71.1 | 83.0 | 78.7 | N/A | N/A |
+| OpenBioLLM 8B <sup>§</sup> ,  [3] |  | 59.0 | 56.9 | 74.1 | 69.8 | 76.1 | 84.2 | 68.0 | 86.1 | 78.2 | N/A | N/A |
+| IQVIA Med-R1 8B <sup>§</sup> ,  [25] | \- | 73.3 | 63.3 | 76.4 | 72.6 | 78.5 | 88.2 | 72.8 | 87.0 | 84.9 | N/A | N/A |
 | **Large Models** |  |  |  |  |  |  |  |  |  |  |  |  |
-| OpenBioLLM 70B <sup>§</sup> ,  \[3\] |  | 78.2 | 74.0 | 79.0 | 83.9 | 92.9 | 93.8 | 85.7 | 93.2 | 93.8 | N/A | N/A |
-| DeepSeek R1 ,  \[15\] |  | 90.1 | 78.8 | 77.2 | 91.1 | 91.7 | **98.6** | **90.8** | 99.0 | 95.6 | 56.0 | **92.0** |
+| OpenBioLLM 70B <sup>§</sup> ,  [3] |  | 78.2 | 74.0 | 79.0 | 83.9 | 92.9 | 93.8 | 85.7 | 93.2 | 93.8 | N/A | N/A |
+| DeepSeek R1 ,  [15] |  | 90.1 | 78.8 | 77.2 | 91.1 | 91.7 | **98.6** | **90.8** | 99.0 | 95.6 | 56.0 | **92.0** |
 | Gemini 2.5 Flash | \- | 92.0 | 79.7 | 76.2 | 91.1 | 91.7 | **98.6** | 87.9 | 97.0 | 96.0 | **59.6** | 84.0 |
 | Gemini 2.5 Pro | \- | 92.6 | 81.1 | 75.8 | 91.1 | 91.7 | **98.6** | 89.0 | 96.0 | **96.3** | 56.0 | 84.0 |
 | GPT-4o | \- | 86.5 | 76.1 | 78.4 | 86.7 | 89.4 | 94.4 | 86.7 | 98.0 | 93.0 | 58.4 | 80.0 |
@@ -554,7 +554,7 @@ MedGemma is also capable of engaging in open-ended clinical reasoning tasks. Exa
 </tbody>
 </table>
 
-Radiologist adjudicated labels are used \[79\] Section A.1.1., so metrics may not be directly comparable to those reported in the literature for external models.
+Radiologist adjudicated labels are used [79] Section A.1.1., so metrics may not be directly comparable to those reported in the literature for external models.
 
 † RadVLM macro F1 was calculated based on the individual F1 scores reported, estimated from the associated bar chart
 
@@ -621,15 +621,15 @@ $\S$ Prior reported results
 
 #### Medical visual question answering:
 
-Performance for SLAKE \[40\] and VQA-RAD \[36\] are summarized in Table 9. Again, MedGemma 4B demonstrated superior performance over the standard Gemma 3 model variant of the same size, as well as competitive performance with much larger models in many cases. Of note, we did not compare to models for which these metrics are calculated using a discriminative, embedding-based approach. Such approaches can be informative, but use the train set to define the set of possible text answers, and thus represent a classification task instead of a more flexible open-ended VQA task. Additionally, LLaVA-Med and BiomedGPT-B are included in the results table using previously reported metrics \[38, 81\] and demonstrated very strong performance, with the qualifier that such performance involves supervised fine-tuning for the specific datasets. Additionally, LLaVA-Tri \[75\] has reported even higher performance metrics, but the reported methodological details for these metrics are insufficient to inform direct comparison. In addition to these statistical results, we show several anecdotal examples of open-ended visual question-answering in Figures 2 and 3.
+Performance for SLAKE [40] and VQA-RAD [36] are summarized in Table 9. Again, MedGemma 4B demonstrated superior performance over the standard Gemma 3 model variant of the same size, as well as competitive performance with much larger models in many cases. Of note, we did not compare to models for which these metrics are calculated using a discriminative, embedding-based approach. Such approaches can be informative, but use the train set to define the set of possible text answers, and thus represent a classification task instead of a more flexible open-ended VQA task. Additionally, LLaVA-Med and BiomedGPT-B are included in the results table using previously reported metrics [38, 81] and demonstrated very strong performance, with the qualifier that such performance involves supervised fine-tuning for the specific datasets. Additionally, LLaVA-Tri [75] has reported even higher performance metrics, but the reported methodological details for these metrics are insufficient to inform direct comparison. In addition to these statistical results, we show several anecdotal examples of open-ended visual question-answering in Figures 2 and 3.
 
 #### Chest X-ray report generation:
 
-Results of performance on CXR report generation based on the MIMIC-CXR dataset and the RadGraph F1 metric are shown in Table 10. The results demonstrate that our pretrained MedGemma models can achieve SOTA-level results by training with MIMIC-CXR dataset as our only CXR-related dataset. This shows the versatility of Gemma’s architecture in adapting to complex medical use cases. In addition, expert human evaluation shown in Figure 4 found that 68% and 49% of generated reports in normal and abnormal studies respectively were equal or superior to the original reports, with 81% of generated reports overall resulting in the same or superior clinical decisions in comparison to the original reports. For comparison, in a similar study, 73% of reports generated by the larger Med-Gemini model would have resulted in the same or superior clinical decisions in comparison to the original reports \[79\].
+Results of performance on CXR report generation based on the MIMIC-CXR dataset and the RadGraph F1 metric are shown in Table 10. The results demonstrate that our pretrained MedGemma models can achieve SOTA-level results by training with MIMIC-CXR dataset as our only CXR-related dataset. This shows the versatility of Gemma’s architecture in adapting to complex medical use cases. In addition, expert human evaluation shown in Figure 4 found that 68% and 49% of generated reports in normal and abnormal studies respectively were equal or superior to the original reports, with 81% of generated reports overall resulting in the same or superior clinical decisions in comparison to the original reports. For comparison, in a similar study, 73% of reports generated by the larger Med-Gemini model would have resulted in the same or superior clinical decisions in comparison to the original reports [79].
 
 #### Medical agentic behavior:
 
-To provide initial insights into the capabilities of MedGemma in the setting of more realistic use cases beyond single turn question answering, we also evaluated MedGemma in an agentic role using the AgentClinic benchmark \[61\]. In this task, the model functions as a “physician agent” in simulated clinical encounters, requiring tasks like patient history taking, exam interpretation, and diagnosis under uncertainty to reach correct answers. Using the text-only AgentClinic-MedQA and AgentClinic-MIMIC-IV environments (with GPT-4o for the patient agent and measurement), MedGemma 27B showed superior performance to Gemma 3 27B, exceeding performance of human physicians on AgentClinic-MedQA, and approaching performance of much larger models on both datasets. Results are summarized in Table 11. Of note, the 4B variants (MedGemma and Gemma 3) were not well suited for this task, demonstrating difficulty following system instructions for the agentic framework as provided by AgentClinic.
+To provide initial insights into the capabilities of MedGemma in the setting of more realistic use cases beyond single turn question answering, we also evaluated MedGemma in an agentic role using the AgentClinic benchmark [61]. In this task, the model functions as a “physician agent” in simulated clinical encounters, requiring tasks like patient history taking, exam interpretation, and diagnosis under uncertainty to reach correct answers. Using the text-only AgentClinic-MedQA and AgentClinic-MIMIC-IV environments (with GPT-4o for the patient agent and measurement), MedGemma 27B showed superior performance to Gemma 3 27B, exceeding performance of human physicians on AgentClinic-MedQA, and approaching performance of much larger models on both datasets. Results are summarized in Table 11. Of note, the 4B variants (MedGemma and Gemma 3) were not well suited for this task, demonstrating difficulty following system instructions for the agentic framework as provided by AgentClinic.
 
 ![](images/0a7b9541e447bc6f487156bfc5486780c9c3589242166d629fb2605b8b2ecf96.webp)
 
@@ -639,17 +639,17 @@ Figure 2: <span>**Example of CXR and dermatology image dialogue via open-ended q
 
 Figure 3: <span>**Example of histopathology open-ended question answering with MedGemma 4B.**</span>
 
-|  | **SLAKE (English)** |  |  | **VQA-RAD**, Test split from \[76\] |  |
+|  | **SLAKE (English)** |  |  | **VQA-RAD**, Test split from [76] |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
 | **Model** | overall, token f1 | open-ended, token recall | closed-ended, accuracy | overall, token f1 | closed Q&A, accuracy |
 | **Small Models** |  |  |  |  |  |
 | MedGemma 4B | 72.3 | 63.3 | 87.6 | **49.9** | **69.1** |
 | Gemma 3 4B | 40.2 | 33.3 | 53.0 | 33.6 | 48.7 |
 | Gemma 3 27B  | 42.5 | 30.8 | 64.5 | 42.7 | 59.4  |
-| BiomedGPT-B \[81\]<sup>$\S$</sup>  | **85.2** | \- | **89.9** | \* | \* |
-| LLaVA-Med \[38\]<sup>$\S$</sup>  | \- | **87.1** | 86.8 | \* | \* |
+| BiomedGPT-B [81]<sup>$\S$</sup>  | **85.2** | \- | **89.9** | \* | \* |
+| LLaVA-Med [38]<sup>$\S$</sup>  | \- | **87.1** | 86.8 | \* | \* |
 | **Large Models** |  |  |  |  |  |
-| Med-Gemini \[79\] | **75.8** | **72.2** | **84.6** | 50.1 | 69.7  |
+| Med-Gemini [79] | **75.8** | **72.2** | **84.6** | 50.1 | 69.7  |
 | Gemini 2.5 Flash  | 54.6 | 42.2 | 80.9 | 53.6 | 70.2 |
 | Gemini 2.5 Pro  | 53.1 | 40.4 | 78.6 | **54.2** | 71.4 |
 | o3 | 55.5 | 45.0 | 76.3 | 52.5 | **71.9** |
@@ -665,19 +665,19 @@ $\S$ Prior reported results
 | **Model**                          | **Sections** | **Clinical Metric (%)**  |
 |:-----------------------------------|:------------:|:------------------------:|
 |  |  | RadGraph F1 <sup>§</sup> |
-| CXR-RePaiR \[18\]                  |    F only    |           9.1            |
-| $\mathcal{M}^2$ Transformer \[50\] |    F only    |           22.0           |
-| Med-PaLM M, 12B \[70\]             |    F only    |           25.2           |
-| Med-PaLM M, 84B \[70\]             |    F only    |           26.7           |
-| MAIRA-1 \[24\]                     |    F only    |           24.3           |
-| MAIRA-2 \[8\]                      |    F only    |         **34.6**         |
-| R2Gen \[11\]                       |    F + I     |           13.4           |
-| WCT \[77\]                         |    F + I     |           14.3           |
-| CvT-21DistillGPT2 \[54\]           |    F + I     |           15.4           |
-| Flamingo-CXR \[66\]                |    F + I     |           20.5           |
-| Med-Gemini-2D \[79\]               |    F + I     |           24.4           |
-| PaliGemma 2 10B \[65\]             |    F + I     |           29.5           |
-| MedVersa \[82\]                    |    F + I     |         **30.0**         |
+| CXR-RePaiR [18]                  |    F only    |           9.1            |
+| $\mathcal{M}^2$ Transformer [50] |    F only    |           22.0           |
+| Med-PaLM M, 12B [70]             |    F only    |           25.2           |
+| Med-PaLM M, 84B [70]             |    F only    |           26.7           |
+| MAIRA-1 [24]                     |    F only    |           24.3           |
+| MAIRA-2 [8]                      |    F only    |         **34.6**         |
+| R2Gen [11]                       |    F + I     |           13.4           |
+| WCT [77]                         |    F + I     |           14.3           |
+| CvT-21DistillGPT2 [54]           |    F + I     |           15.4           |
+| Flamingo-CXR [66]                |    F + I     |           20.5           |
+| Med-Gemini-2D [79]               |    F + I     |           24.4           |
+| PaliGemma 2 10B [65]             |    F + I     |           29.5           |
+| MedVersa [82]                    |    F + I     |         **30.0**         |
 | MedGemma 4B PT                     |    F + I     |           29.5           |
 
 Table 10: **Automated report generation metrics on the MIMIC-CXR dataset.** This table presents the performance of various models on generating radiology reports for chest X-rays using the publicly available MIMIC-CXR dataset. The *Sections* column indicates whether the model generates the FINDINGS (F) or IMPRESSION (I) section of the report, with metrics sourced from published research. For all of the metrics, higher is better. Bold values highlight the best results in each section. MedGemma addresses the more challenging task of creating both sections (F + I) for frontal chest X-rays (anterior-posterior or posterior-anterior views), aiming to capture the radiologist’s comprehensive interpretation of the study. Note that reported metrics across all models may not be directly comparable due to differences in exclusion and inclusion criteria for the test set in the respective citations.
@@ -694,14 +694,14 @@ Figure 4:
 | MedGemma 27B | **56.2** | **46.0** |
 | Gemma 3 27B | 50.7 | 35.2 |
 | **Large Models** |  |  |
-| DeepSeek R1** \[15\]** | 58.1 | 43.8 |
+| DeepSeek R1** [15]** | 58.1 | 43.8 |
 | Gemini 2.5 Pro | 58.3 | 48.4 |
 | o3 | **65.8** | **50.6** |
 | Human physician | 54.0<sup>\*</sup> | N/A |
 
 Table 11: **Performance on AgentClinic benchmarks.**
 
-Human metric based on GPT-4 patient agent as reported in \[61\]. All other metrics were recalculated using GPT-4o as patient agent to minimize deviation from original AgentClinic report.
+Human metric based on GPT-4 patient agent as reported in [61]. All other metrics were recalculated using GPT-4o as patient agent to minimize deviation from original AgentClinic report.
 
 #### General purpose benchmarks:
 
@@ -729,25 +729,25 @@ We also observed that performance on older, established benchmarks tended to imp
 
 <span style="color: black">While the MedGemma models achieved strong baseline performance, users who seek to improve performance in specialized scenarios (e.g. conforming to a specific reporting style, classification with classes difficult to describe using language alone, new domains that the base models haven’t been trained on) will need to further adapt the models.</span>
 
-We conducted four fine-tuning experiments to demonstrate MedGemma’s capacity to be adapted. There are three multimodal tasks, (1) MIMIC-CXR clinical report generation, (2) SIIM-ARC CXR pneumothorax classification \[62\], and (3) CRC100k histopathology patch classification \[1\], as well as one text-only task involving long-context electronic health record (EHR) question answering. In these experiments, we adapted the released models via supervised fine-tuning (SFT) for the multimodal tasks and RL for the EHR task. We note that the only task that strictly required the usage of SFT instead of RL is MIMIC-CXR report generation, in order to capture the implicit reporting style; other tasks can be fine-tuned through either SFT or RL. In our experience, the performance trade-off between these two methods needs to be established on a case-by-case basis given the dataset size, distribution shift compared to the original training datasets, and difficulty of the task.
+We conducted four fine-tuning experiments to demonstrate MedGemma’s capacity to be adapted. There are three multimodal tasks, (1) MIMIC-CXR clinical report generation, (2) SIIM-ARC CXR pneumothorax classification [62], and (3) CRC100k histopathology patch classification [1], as well as one text-only task involving long-context electronic health record (EHR) question answering. In these experiments, we adapted the released models via supervised fine-tuning (SFT) for the multimodal tasks and RL for the EHR task. We note that the only task that strictly required the usage of SFT instead of RL is MIMIC-CXR report generation, in order to capture the implicit reporting style; other tasks can be fine-tuned through either SFT or RL. In our experience, the performance trade-off between these two methods needs to be established on a case-by-case basis given the dataset size, distribution shift compared to the original training datasets, and difficulty of the task.
 
 ## 5.1 Fine-tuning for multimodal tasks
 
 <span style="color: black">We utilized the instruction-tuned version of MedGemma 4B as the base model for the multimodal fine-tuning tasks. For MIMIC-CXR report generation tasks, the image and the indication section of the report were used as the input, and the model was trained to complete the finding and impression sections of the report. For pneumothorax classification and histopathology patch classification, the classification task was formulated as a multiple choice question, the image and a multiple choice question prompt were used as the input, and the model was trained to produce the correct choice. The model was fine-tuned through SFT which involves full parameter updates by optimizing a standard cross-entropy loss function for next token prediction. The input image and prompt were excluded from the loss computation. For SIIM-ARC and CRC100k, since these data sets provide no validation split, we reserved a random 10% per label of the original training data to form a validation set. For each task, we conducted a hyperparameter sweep across three learning rates (1e–7, 5e–7, 1e–6) and fine-tuned the model for a single epoch. The checkpoints that achieved the highest performance on the validation set were selected for the final evaluation on the test set.</span>
 
-<span style="color: black">The results in Table 13 show the effectiveness of further adapting the MedGemma models to specific use cases. The adapted models more closely approached SOTA models on these tasks \[82, 14, 10\]. Notably, the fine-tuned MedGemma 4B established a new SOTA performance with a RadGraph F1 score of 30.3 on the MIMIC-CXR report generation task.</span>
+<span style="color: black">The results in Table 13 show the effectiveness of further adapting the MedGemma models to specific use cases. The adapted models more closely approached SOTA models on these tasks [82, 14, 10]. Notably, the fine-tuned MedGemma 4B established a new SOTA performance with a RadGraph F1 score of 30.3 on the MIMIC-CXR report generation task.</span>
 
 | **Task** | **Dataset** | **Metric** | **MedGemma 4B** | **SOTA**<sup>§</sup> |  |
 |:---|:---|:---|:--:|:--:|:---|
 |  |  |  | **Out-of-box** | **Fine-tuned** |  |
 | CXR report generation | MIMIC-CXR | RadGraph F1 | 29.5 | **30.3** | 30.0    |
-|  |  |  |  |  | MedVersa \[82\] |
+|  |  |  |  |  | MedVersa [82] |
 | CXR binary classification | SIIM-ACR , Pneumothorax , (OOD) | Accuracy | 85.9 | 87.8 | **88.9** |
-|  |  |  |  |  | Unichest FT \[14\] |
+|  |  |  |  |  | Unichest FT [14] |
 |  |  | F1 | 59.7 | 71.5 | **72.5** |
-|  |  |  |  |  | Unichest FT \[14\] |
+|  |  |  |  |  | Unichest FT [14] |
 | Histopathology classification | CRC100k (OOD) | Weighted F1 | 32.8 | 94.5 | **97.3** |
-|  |  |  |  |  | Virchow \[71\] |
+|  |  |  |  |  | Virchow [71] |
 |  |  |  |  |  |  |
 
 Table 13: <span style="color: black">**MedGemma fine-tuning results.**</span>
@@ -756,9 +756,9 @@ $\S$ Prior reported results
 
 ## 5.2 Fine-tuning for EHR information retrieval and reasoning
 
-<span style="color: black">While numerous benchmarks assess the ability of language models to reason over EHRs, including emrQA \[56\], emrKBQA \[58\], EHRSQL \[37\], EHRNoteQA \[34\], and MedAlign \[20\], we developed a new benchmark for MedGemma specifically focused on longitudinal, outpatient EHR data. Our benchmark, which we call EHRQA, is based on a programmatic framework to generate question-answer (QA) pairs from synthetic, FHIR-formatted records. These records were produced using Synthea \[72\], a tool that simulates complete patient medical histories based on population statistics and disease progression models. From an initial 100 synthetic records, we selected 81 that fit within a 32k context window, splitting them into training (42), validation (20), and test (19) sets. Each patient record is comprehensive, containing hundreds to thousands of FHIR entries across various resource types like Conditions, Medications, and Observations. A key limitation of this dataset, however, is the absence of clinical notes, which we hope to address in future work.</span>
+<span style="color: black">While numerous benchmarks assess the ability of language models to reason over EHRs, including emrQA [56], emrKBQA [58], EHRSQL [37], EHRNoteQA [34], and MedAlign [20], we developed a new benchmark for MedGemma specifically focused on longitudinal, outpatient EHR data. Our benchmark, which we call EHRQA, is based on a programmatic framework to generate question-answer (QA) pairs from synthetic, FHIR-formatted records. These records were produced using Synthea [72], a tool that simulates complete patient medical histories based on population statistics and disease progression models. From an initial 100 synthetic records, we selected 81 that fit within a 32k context window, splitting them into training (42), validation (20), and test (19) sets. Each patient record is comprehensive, containing hundreds to thousands of FHIR entries across various resource types like Conditions, Medications, and Observations. A key limitation of this dataset, however, is the absence of clinical notes, which we hope to address in future work.</span>
 
-<span style="color: black">Our QA generation framework treated each patient’s FHIR record as a collection of ground truth facts. It expanded upon these facts through a multi-hop reasoning process \[78\] that integrated information from external medical knowledge bases (SNOMED, RxNorm, LOINC), applied programmatic reasoning (e.g., temporal, arithmetic), and leveraged inter-dependencies within the patient’s data programmatically. These derived facts are then converted into natural language QA pairs using templated questions and large language model (LLM) rephrasing. In collaboration with clinicians, we developed 42 distinct question types, grouped into 10 categories, to reflect queries from both healthcare professionals and consumers (see Appendix Table A8 for more details). This process generated approximately 200 questions per patient. In total, there are 10,437 QA examples in the training split, 5,133 QA examples in the validation split, and 4,377 QA examples in the test split. All questions were designed for automated evaluation (e.g., regex matching) and support multiple-choice, Yes/No, and simple free-response formats. For evaluation, the model is prompted with a condensed, plain-text representation of the patient’s FHIR data and the corresponding question. Final accuracies are calculated by averaging the scores across the 10 question categories. The prompts used for rephrasing and evaluation are available in Appendix Table A9.</span>
+<span style="color: black">Our QA generation framework treated each patient’s FHIR record as a collection of ground truth facts. It expanded upon these facts through a multi-hop reasoning process [78] that integrated information from external medical knowledge bases (SNOMED, RxNorm, LOINC), applied programmatic reasoning (e.g., temporal, arithmetic), and leveraged inter-dependencies within the patient’s data programmatically. These derived facts are then converted into natural language QA pairs using templated questions and large language model (LLM) rephrasing. In collaboration with clinicians, we developed 42 distinct question types, grouped into 10 categories, to reflect queries from both healthcare professionals and consumers (see Appendix Table A8 for more details). This process generated approximately 200 questions per patient. In total, there are 10,437 QA examples in the training split, 5,133 QA examples in the validation split, and 4,377 QA examples in the test split. All questions were designed for automated evaluation (e.g., regex matching) and support multiple-choice, Yes/No, and simple free-response formats. For evaluation, the model is prompted with a condensed, plain-text representation of the patient’s FHIR data and the corresponding question. Final accuracies are calculated by averaging the scores across the 10 question categories. The prompts used for rephrasing and evaluation are available in Appendix Table A9.</span>
 
 <span style="color: black">Our initial results revealed a performance gap between MedGemma 27B and larger models. To address this, we fine-tuned MedGemma 27B using RL on the EHRQA training set. Applying RL to the MedGemma 27B resulted in a substantial improvement in its EHRQA accuracy, closing the gap with top-performing models, as shown in Table 14. Notably, the greatest gains were observed in question categories requiring reasoning across inter-dependent records (Appendix Figure A3). This experiment underscores the potential of fine-tuning smaller, specialized models like MedGemma for effective use in EHR applications.</span>
 
@@ -774,7 +774,7 @@ Table 14: <span style="color: black">**EHRQA accuracy results (OOD)**</span>
 
 MedSigLIP was evaluated both on zero-shot classification performance and linear probe classification performance (also referred to as data-efficient classification). Zero-shot classification performance was assessed as a measure of baseline performance, and linear probe performance was assessed to gauge performance on target conditions after additional training with logistic regression.
 
-Evaluation datasets spanned four modalities: chest X-ray, dermatology, ophthalmology and histopathology. For chest X-ray, we followed the evaluation datasets and framework in ELIXR \[76\]. For linear probing, we utilized the same data from CheXpert and CXR14 and evaluated on seven findings (atelectasis, cardiomegaly, airspace opacity, fracture, pneumothorax, consolidation, pleural effusion, and pulmonary edema). For zero-shot, we compared with ELIXR on the 13 positive findings from CheXpert test set. For dermatology, we evaluated on US-Derm MCQA. The US-Derm MCQA test set has 79 dermatological conditions that overlap with the classification labels from the training dataset, thus we pick this 79-condition subset (1612 patients) for our vision based classification and zero-shot evaluation. For ophthalmology, we used the EyePACS test dataset. For histopathology, patches were extracted from whole slide images across a variety of tissue types and tasks as in \[79\] and these patches were treated as individual images. See Appendix Table A2 for a description of the detailed classes for the evaluations.
+Evaluation datasets spanned four modalities: chest X-ray, dermatology, ophthalmology and histopathology. For chest X-ray, we followed the evaluation datasets and framework in ELIXR [76]. For linear probing, we utilized the same data from CheXpert and CXR14 and evaluated on seven findings (atelectasis, cardiomegaly, airspace opacity, fracture, pneumothorax, consolidation, pleural effusion, and pulmonary edema). For zero-shot, we compared with ELIXR on the 13 positive findings from CheXpert test set. For dermatology, we evaluated on US-Derm MCQA. The US-Derm MCQA test set has 79 dermatological conditions that overlap with the classification labels from the training dataset, thus we pick this 79-condition subset (1612 patients) for our vision based classification and zero-shot evaluation. For ophthalmology, we used the EyePACS test dataset. For histopathology, patches were extracted from whole slide images across a variety of tissue types and tasks as in [79] and these patches were treated as individual images. See Appendix Table A2 for a description of the detailed classes for the evaluations.
 
 #### Zero-shot evaluation approach and metrics:
 
@@ -782,17 +782,17 @@ For each class within each condition, one or more text prompts were used to repr
 
 #### Linear probe evaluation approach and metrics:
 
-Linear probe (data efficient) classification was assessed by extracting image embeddings from MedSigLIP (without use of the text encoder) and training a logistic regression using the SAGA solver \[16\] on the train set embeddings, with the hyper-parameters chosen on the validation set, then evaluating on the test set.
+Linear probe (data efficient) classification was assessed by extracting image embeddings from MedSigLIP (without use of the text encoder) and training a logistic regression using the SAGA solver [16] on the train set embeddings, with the hyper-parameters chosen on the validation set, then evaluating on the test set.
 
 # 7 MedSigLIP Results
 
-Zero-shot and linear probe classification results and evaluation tasks for MedSigLIP and corresponding Health AI Developer Foundations (HAI-DEF) \[33\] models are summarized below. For the HAI-DEF Derm Foundation and Path Foundation models, zero-shot classification was not possible with the comparator models because of their image-only nature.
+Zero-shot and linear probe classification results and evaluation tasks for MedSigLIP and corresponding Health AI Developer Foundations (HAI-DEF) [33] models are summarized below. For the HAI-DEF Derm Foundation and Path Foundation models, zero-shot classification was not possible with the comparator models because of their image-only nature.
 
 ![](images/8054226262e272481c5e5819269d410812960f65d731b801183f6e5f8537bf47.webp)
 
 Figure 5: <span>**Average results for data efficient learning on 7 Chest X-ray findings on CheXpert and CXR14 datasets compared to HAI-DEF’s CXR Foundation model based on ELIXR [76]. Individual results per condition per dataset can be found in Appendix Figures A1 and A2.** </span>
 
-On CXR, MedSigLIP is compared to the HAI-DEF CXR Foundation model, which is based on ELIXR \[76\], with zero-shot results shown in Table 16 and linear probe classification results shown in Figure 5. On average, MedSigLIP’s zero-shot CXR performance was 2.0% higher than CXR Foundation despite MedSigLIP’s lower image resolution (448$\times$448 vs 1280$\times$1280) and multi-domain expertise, suggesting that MedSigLIP can serve as a strong foundation model. Notably, classification of fractures, which has historically proven difficult, improved over ELIXR by 7.1%. Across the 7 findings used for linear probing, MedSigLIP also demonstrated strong performance when training set sample size is larger or equal to 512 examples, Figure 5.
+On CXR, MedSigLIP is compared to the HAI-DEF CXR Foundation model, which is based on ELIXR [76], with zero-shot results shown in Table 16 and linear probe classification results shown in Figure 5. On average, MedSigLIP’s zero-shot CXR performance was 2.0% higher than CXR Foundation despite MedSigLIP’s lower image resolution (448$\times$448 vs 1280$\times$1280) and multi-domain expertise, suggesting that MedSigLIP can serve as a strong foundation model. Notably, classification of fractures, which has historically proven difficult, improved over ELIXR by 7.1%. Across the 7 findings used for linear probing, MedSigLIP also demonstrated strong performance when training set sample size is larger or equal to 512 examples, Figure 5.
 
 |  |  |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -810,7 +810,7 @@ On CXR, MedSigLIP is compared to the HAI-DEF CXR Foundation model, which is base
 |  | Tissue Types | 5000 | 16 |  | 0.930 | 0.972 |  | 0.947 |  |
 | **Average** |  |  |  | 0.870 | 0.878 |  | **0.897** |  |  |
 
-Table 15: **AUCs for dermatology, ophthalmology, and histopathology findings with MedSigLIP and HAI-DEF image models \[33\].**
+Table 15: **AUCs for dermatology, ophthalmology, and histopathology findings with MedSigLIP and HAI-DEF image models [33].**
 
 $\S$ Prior reported results. HAI-DEF (image) refers to the image-only foundation models in HAI-DEF: Derm Foundation and Path Foundation models while MedSigLIP is a single model.
 
@@ -835,7 +835,7 @@ Dermatology, ophthalmology and histopathology results are summarized in Table 15
 |  | Support Devices |  |  |  | 0.852 |  | 0.894 |
 | **Average** |  |  |  | **0.844** |  | 0.824 |  |
 
-Table 16: **Zero-shot AUCs for chest X-ray findings with MedSigLIP and HAI-DEF’s chest X-ray foundation model based on ELIXR \[76\].**
+Table 16: **Zero-shot AUCs for chest X-ray findings with MedSigLIP and HAI-DEF’s chest X-ray foundation model based on ELIXR [76].**
 
 $\S$ Prior reported results
 
@@ -851,7 +851,7 @@ When compared to general API-based models like Gemini, MedGemma is likely the pr
 
 The MedGemma collection of models enables a wide range of potential downstream applications for the developer community. The multimodal capabilities, including access to image and text embeddings, may be particularly useful for medical image retrieval. This could aid in interpretation by referencing similar past cases as well as enabling development of research cohorts and creating educational tools. MedGemma allows for the integration of diverse data, linking radiology, histopathology, ophthalmology, and dermatology images with clinical information. The specialized text capabilities of the models can also extract key concepts from imaging reports and clinical notes, streamlining tasks such as matching patients for clinical trials, conducting pharmacovigilance reviews, or analyzing healthcare quality metrics. The models’ ability to understand medical images and generate reports can also be fine-tuned to better assist radiologists and other clinicians in their workflow and improve how findings are communicated to patients. In addition to standalone use, these models can also serve as powerful tools within agentic frameworks, combining abilities across different modalities for customized and comprehensive solutions.
 
-In this report, we evaluated the performance of MedGemma and MedSigLIP on a broad set of established benchmarks in order to provide a snapshot of the model capabilities. However, we note that limitations exist for these benchmarks. For one, automated benchmarks represent only the first step towards validating real-world utility \[6, 44\]. Additionally, some benchmarks may be near saturation in terms of model performance, with minimal headroom for improvements, thus hindering the measurement of progress. As such, further work is warranted to continue evaluation of these models on new, high quality (and more challenging) benchmarks aimed at better reflecting real-world utility \[9\]. More work is also needed to understand the performance capabilities and requirements in regard to actual application development, including their incorporation into agentic frameworks. These efforts will inform optimal use cases as well as development of future model versions with extended capabilities.
+In this report, we evaluated the performance of MedGemma and MedSigLIP on a broad set of established benchmarks in order to provide a snapshot of the model capabilities. However, we note that limitations exist for these benchmarks. For one, automated benchmarks represent only the first step towards validating real-world utility [6, 44]. Additionally, some benchmarks may be near saturation in terms of model performance, with minimal headroom for improvements, thus hindering the measurement of progress. As such, further work is warranted to continue evaluation of these models on new, high quality (and more challenging) benchmarks aimed at better reflecting real-world utility [9]. More work is also needed to understand the performance capabilities and requirements in regard to actual application development, including their incorporation into agentic frameworks. These efforts will inform optimal use cases as well as development of future model versions with extended capabilities.
 
 We openly released MedGemma and MedSigLIP to facilitate their widespread evaluation, improvement, and adaptation by the community. Openness is critical in many healthcare applications, as it provides developers with predictability and the flexibility for extensive model adaptation and evaluation. We hope that our approach accelerates the development of AI applications across a broad array of healthcare use cases.
 
@@ -1923,7 +1923,7 @@ Table A6: Zero shot prompts for text-based medical evaluations.
 
 # C Comparison of CXR data-efficient learning
 
-To compare with previous research on CXR image encoder-based data-efficient learning, we compared MedSigLIP to ELIXR \[76\]. Performance of MedSigLIP and ELIXR are compared for various CXR findings at different training set sizes on CheXpert (Figure A1) and CXR14 (Figure A2).
+To compare with previous research on CXR image encoder-based data-efficient learning, we compared MedSigLIP to ELIXR [76]. Performance of MedSigLIP and ELIXR are compared for various CXR findings at different training set sizes on CheXpert (Figure A1) and CXR14 (Figure A2).
 
 ![](images/0fac648b72e9f10156dba1173252eeaff9856cccba5da59d4222dd881c7479b3.webp)
 
@@ -2214,7 +2214,7 @@ Tables A10, A11, A12 and A13 show additional medical reasoning examples, with c
 
 # F MedGemma 27B multimodal model
 
-In addition to the MedGemma 4B multimodal and 27B text-only variants described earlier in this report, we are also releasing a MedGemma 27B multimodal variant. The training methodology for this variant was the same as for the MedGemma 4B multimodal model with the addition of two training datasets: EHRQA (details in Section 5.2), to improve the model’s inherent EHR understanding, and Chest ImaGenome \[74, 21\], to enable anatomy localization on chest X-ray images.
+In addition to the MedGemma 4B multimodal and 27B text-only variants described earlier in this report, we are also releasing a MedGemma 27B multimodal variant. The training methodology for this variant was the same as for the MedGemma 4B multimodal model with the addition of two training datasets: EHRQA (details in Section 5.2), to improve the model’s inherent EHR understanding, and Chest ImaGenome [74, 21], to enable anatomy localization on chest X-ray images.
 
 The MedGemma 27B multimodal variant provides all of the capabilities of the 4B multimodal variant but with significantly improved language capabilities as well as improved EHR understanding and anatomy localization. Formal evaluation of this variant is ongoing but preliminary results can be found in Table A14.
 

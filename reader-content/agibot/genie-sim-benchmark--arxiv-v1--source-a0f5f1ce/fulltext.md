@@ -34,13 +34,13 @@ A simulation benchmark is useful only when its task outcomes remain informative 
 
 Matching joint and gripper behavior addresses only one part of the reality gap. Object geometry, contact response, rotational resistance and initial state can determine whether a grasp, handover or placement succeeds. We organize the report around Genie Sim Benchmark: which task families are covered, which execution and interaction errors can change their outcomes, and whether frozen real–simulation evaluations preserve task scores and failure stages. Section 2 presents benchmark coverage, the paired-evaluation protocol, reported scores and failure boundaries. Sections 3 and 4 then explain the Real2Sim pipeline and the robot/object identification methods supporting this evaluation.
 
-We examine 22 final Score pairs and 14 G2/Arx before/after system-identification comparisons. Robot-identification replay and five G2 object recordings provide complementary evidence on execution and contact response. The evaluation compares real and simulated task Scores and physical responses, and examines how these discrepancies change after system identification \[1, 4, 5\].
+We examine 22 final Score pairs and 14 G2/Arx before/after system-identification comparisons. Robot-identification replay and five G2 object recordings provide complementary evidence on execution and contact response. The evaluation compares real and simulated task Scores and physical responses, and examines how these discrepancies change after system identification [1, 4, 5].
 
 # 2 Genie Sim Benchmark: Protocol, Coverage and Real–Sim Evaluation
 
 ## 2.1 Genie Sim Benchmark: platform and capability dimensions
 
-Genie Sim Benchmark is an embodied-model evaluation platform built around a systematic, multidimensional assessment framework \[27\]. It uses high-fidelity simulation evaluation closely aligned with real-robot performance to help developers identify model strengths and weaknesses and guide continuous improvement. The platform reports 78 simulation tasks across four capability dimensions. Per-dimension results, completed substeps and failure-stage diagnostics help developers localize limitations and prioritize model and training-data improvements.
+Genie Sim Benchmark is an embodied-model evaluation platform built around a systematic, multidimensional assessment framework [27]. It uses high-fidelity simulation evaluation closely aligned with real-robot performance to help developers identify model strengths and weaknesses and guide continuous improvement. The platform reports 78 simulation tasks across four capability dimensions. Per-dimension results, completed substeps and failure-stage diagnostics help developers localize limitations and prioritize model and training-data improvements.
 
 #### Platform capability dimensions
 
@@ -72,7 +72,7 @@ Table 1 summarizes the complete task coverage; Figure 2 illustrates representa
 
 Paired layouts and scoring. Simulation evaluation uses a fixed Genie Sim experimental branch. Each simulation layout corresponds to a real-robot test layout instance by instance. Evaluation criteria, scene layouts, test conditions and test settings are aligned between the two environments. Test personnel participate throughout real-robot testing, assign the scores manually and adjudicate failures and timeouts. Simulation scores are assigned automatically using the aligned evaluation criteria.
 
-Identification comparison. G2 Swiftpicker, G2 Wuji and Arx X5 have simulation Scores reported before and after system identification. G1 Omnipicker data are taken from the experiments reported in Genie Sim 3.0 \[28\]; we did not perform system identification specifically for G1 in this study. All newly added experiments underwent system identification. The 22 final pairs use the G1 reference Scores and the post-identification Scores of the other configurations; the 14 before/after comparisons revisit existing robot–task pairs (Tables B1–B2). Section 4 details representative robot and object studies; the X5 study retains its simplified-model scope.
+Identification comparison. G2 Swiftpicker, G2 Wuji and Arx X5 have simulation Scores reported before and after system identification. G1 Omnipicker data are taken from the experiments reported in Genie Sim 3.0 [28]; we did not perform system identification specifically for G1 in this study. All newly added experiments underwent system identification. The 22 final pairs use the G1 reference Scores and the post-identification Scores of the other configurations; the 14 before/after comparisons revisit existing robot–task pairs (Tables B1–B2). Section 4 details representative robot and object studies; the X5 study retains its simplified-model scope.
 
 The evaluator distinguishes stage-averaged Score from its separate E2E field. Task families and instruction modes can use different scored stages. We retain the final results table’s Score label and report $\Delta$ = Sim $-$ Real.
 
@@ -84,7 +84,7 @@ The current results contain 22 robot–task pairs across G1 Omnipicker (8), G2 S
 
 Real and simulation evaluations use the same number of trials. Experimental settings are summarized in Table B1.
 
-Model training and inference. The newly added experiments use the $\pi_{0.5}$ \[29\] baseline with supervised fine-tuning (SFT) on real-robot data collected for the corresponding task. The resulting task-specific models are evaluated by inference in both the real and simulated environments. The paired study tests whether a real-data-trained model exhibits corresponding task performance in simulation and on the physical robot.
+Model training and inference. The newly added experiments use the $\pi_{0.5}$ [29] baseline with supervised fine-tuning (SFT) on real-robot data collected for the corresponding task. The resulting task-specific models are evaluated by inference in both the real and simulated environments. The paired study tests whether a real-data-trained model exhibits corresponding task performance in simulation and on the physical robot.
 
 ## 2.5 Paired Scores and identification comparison
 
@@ -162,7 +162,7 @@ $$\begin{equation}
 \begin{aligned}\boldsymbol\pi_i=[&m_i,h_{x,i},h_{y,i},h_{z,i},I_{xx,i},I_{xy,i},\\&I_{yy,i},I_{xz,i},I_{yz,i},I_{zz,i}]^T\end{aligned}
 \end{equation}$$ Here i indexes the seven links, and $\boldsymbol{\pi _{i}}$ contains the ten standard inertial parameters of link i: mass m<sub>i</sub> (kg), three first moments $h_{x,i}$, $h_{y,i}$ and $h_{z,i}$ (kg$\cdot$m), and six independent entries of the symmetric inertia tensor $\boldsymbol{I_{O,i}}$ (kg$\cdot$m<sup>2</sup>). The first-moment vector is $\boldsymbol{h_{i}}$ = m<sub>i</sub>$\boldsymbol{c_{i}}$, where $\boldsymbol{c_{i}}$ is the centre of mass relative to the link-local origin; x, $\boldsymbol{y}$ and z denote the local coordinate axes. $\boldsymbol{I_{O,i}}$ is about that origin, expressed in the same axes, and the superscript T denotes transpose. The full $\boldsymbol{\pi }$ concatenates these seven link blocks. Thus the model has 70 inertial, seven armature, fourteen friction and seven bias unknowns: 98 scalars per arm.
 
-These 98 coordinates are not all independently observable from joint torque. Rigid-body regressors contain structural dependencies, while limited excitation can further correlate inertia, armature and friction columns. A simultaneous fit therefore cannot generally recover a unique full physical parameter vector. We separate the experiments and regularize physically feasible estimates; this reduces coupling without claiming unique identification of every link property \[12–16\].
+These 98 coordinates are not all independently observable from joint torque. Rigid-body regressors contain structural dependencies, while limited excitation can further correlate inertia, armature and friction columns. A simultaneous fit therefore cannot generally recover a unique full physical parameter vector. We separate the experiments and regularize physically feasible estimates; this reduces coupling without claiming unique identification of every link property [12–16].
 
 Both dynamic stages require each link’s pseudo-inertia matrix to be positive semidefinite, constrain mass to 50%–150% of its original URDF/CAD reference, and enforce nonnegative armature/friction; bias signs are unrestricted.
 
@@ -234,7 +234,7 @@ Across both arms, per-joint position RMSE spans 0.00614–0.03522 rad and curren
 
 #### Supplementary result: simplified X5 identification
 
-X5-related platform and simulation references include LeggedManip_Lab \[9\], DISCOVERSE \[10\], and SIM1 \[11\]; repository-level references do not establish which assets were reused. X5 lacks force control, so we use a simplified model for its Real2Sim parameter identification. This is a supplementary result; the detailed robot SysID study focuses on G2 crsB.
+X5-related platform and simulation references include LeggedManip_Lab [9], DISCOVERSE [10], and SIM1 [11]; repository-level references do not establish which assets were reused. X5 lacks force control, so we use a simplified model for its Real2Sim parameter identification. This is a supplementary result; the detailed robot SysID study focuses on G2 crsB.
 
 ## 4.2 Object Identification and Cross-Engine Diagnostics
 
@@ -531,7 +531,7 @@ Figure 17: Independent teleoperation validation, left-arm J1–J7: position and 
 
 ## 8.4 Joint-side sensor diagnostics under the original configuration
 
-These sensor diagnostics retain their separately frozen, gripper-free full-robot configuration. They use joint-side sensor torque rather than the current-derived torque of Section C.3. Both grippers are removed; remaining degrees of freedom remain live, with XML-rest non-arm targets and a compliant base fixture. The original controller uses Kp = 1000 N$\cdot$m/rad and Kd = \[1,5,1,1,1,1,1\] N$\cdot$m$\cdot$s/rad, with damping on simulated velocity and no target-velocity term. Table D1 retains these gains alongside the object-replay settings.
+These sensor diagnostics retain their separately frozen, gripper-free full-robot configuration. They use joint-side sensor torque rather than the current-derived torque of Section C.3. Both grippers are removed; remaining degrees of freedom remain live, with XML-rest non-arm targets and a compliant base fixture. The original controller uses Kp = 1000 N$\cdot$m/rad and Kd = [1,5,1,1,1,1,1] N$\cdot$m$\cdot$s/rad, with damping on simulated velocity and no target-velocity term. Table D1 retains these gains alongside the object-replay settings.
 
 At each 1 ms step, the controller applies position-error torque minus velocity damping. No explicit drive saturation is applied. Motor-side Coulomb friction and the fixed offset are subtracted once from applied force; viscous friction is installed once as joint damping and armature once as joint inertia. The six live base coordinates use fixture gains of 200000 N/m and 20000 N$\cdot$s/m for translation, and 200000 N$\cdot$m/rad and 20000 N$\cdot$m$\cdot$s/rad for rotation, relative to the initial base state. These are simulation boundary assumptions.
 
@@ -616,7 +616,7 @@ Figure 22: Separately frozen robot configurations. Object arm arrays are verifie
 | Robot and load | G2 crsB; both grippers removed; flange frames retained | G2 with both Swiftpicker grippers; fixed within the object study |
 | Dynamics / drive source | Identified arm inertials and A/F/D/b; explicit simulation PD (Appendix C) | G2 simulation priors; accepted gripper settings reported below |
 | Arm Kp (N$\cdot$m/rad) | Left: \[1000, 1000, 1000, 1000, 1000, 1000, 1000\] | Each arm: \[13500, 13500, 7200, 7200, 7200, 1800, 1800\] |
-| Arm Kd (N$\cdot$m$\cdot$s/rad) | Left: \[1, 5, 1, 1, 1, 1, 1\] | Each arm: \[360, 360, 138, 138, 138, 74, 74\] |
+| Arm Kd (N$\cdot$m$\cdot$s/rad) | Left: [1, 5, 1, 1, 1, 1, 1] | Each arm: [360, 360, 138, 138, 138, 74, 74] |
 | Passive / effort settings | Frozen identified A/F/D/b; no explicit drive saturation in the validation controller | Native armature: \[0.05, 0.05, 0.05, 0.05, 0.05, 0.02, 0.02\]; native friction tuple $\approx$\[0.3, 0.3, 1\]; arm effort limit 10<sup>7</sup> N$\cdot$m (simulation prior) |
 | Initialization / integration | Left measured q/v initialized once; other joints at XML rest; compliant base fixture; 1 ms | Recorded initial robot feedback; 22 joint + 2 gripper targets; $\approx$100 Hz zero-order hold; 1 ms |
 | Observation | Joint-side torque sensor; wrist direction term only in predicted sensor output | Object RGB/RGB-D and gripper feedback; sponge/handover camera adjustment uses finger geometry and real-feedback FK |

@@ -6,6 +6,7 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-17 | Mistral 5. Nano and Flash（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://mistral.ai/news/mistral-5/) |
 | 2026-11-30 | Mistral-Multimodal-Embed-1B Model Card (Clipstral / Mistral Multimodal Embed)（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) |
 | 2026-10-29 | Mistral-Large-4-1T-A52B Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
 | 未确认 | Timestral-209M Model Card (Mistral Time Series collection)（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/mistralai/Timestral-209M) |

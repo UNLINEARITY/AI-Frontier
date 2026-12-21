@@ -18,9 +18,9 @@ We introduce **Shieldstral**, a 3B-parameter policy-adaptive multimodal safety c
 
 # 1 Introduction
 
-As large foundation models \[24, 2, 8, 4, 9, 15, 30\] are increasingly used across a diverse range of real-world applications, guardrail models \[13, 31, 10, 33\] have become essential for filtering harmful, biased, or illegal content in user inputs and model outputs. However, most existing guardrail models classify the safety of content based on a fixed taxonomy of categories. Such a fixed-category approach suffers from two key limitations. First, public safety datasets are heterogeneous in their taxonomies of safety categories, meaning there is no ’one-size-fits-all’ taxonomy to model. Second, fixed-category models cannot adapt to deployment requirements—content perfectly appropriate for a cybersecurity research tool could be deeply harmful on a platform providing mental health support, yet most existing models produce identical labels regardless of who is asking or why.
+As large foundation models [24, 2, 8, 4, 9, 15, 30] are increasingly used across a diverse range of real-world applications, guardrail models [13, 31, 10, 33] have become essential for filtering harmful, biased, or illegal content in user inputs and model outputs. However, most existing guardrail models classify the safety of content based on a fixed taxonomy of categories. Such a fixed-category approach suffers from two key limitations. First, public safety datasets are heterogeneous in their taxonomies of safety categories, meaning there is no ’one-size-fits-all’ taxonomy to model. Second, fixed-category models cannot adapt to deployment requirements—content perfectly appropriate for a cybersecurity research tool could be deeply harmful on a platform providing mental health support, yet most existing models produce identical labels regardless of who is asking or why.
 
-To address these challenges, we introduce **Shieldstral**, a 3B-parameter multimodal safety classifier built on Ministral-3B \[19\] that formulates content moderation as a binary question-answering task. Rather than outputting fixed categories, Shieldstral takes a natural-language query describing a safety concern and a piece of content (text and/or image) to evaluate, and produces a single continuous safety score. Thus diverse moderation tasks are reduced to a single unified problem.
+To address these challenges, we introduce **Shieldstral**, a 3B-parameter multimodal safety classifier built on Ministral-3B [19] that formulates content moderation as a binary question-answering task. Rather than outputting fixed categories, Shieldstral takes a natural-language query describing a safety concern and a piece of content (text and/or image) to evaluate, and produces a single continuous safety score. Thus diverse moderation tasks are reduced to a single unified problem.
 
 We show that this unified approach, combined with careful data curation at scale (54.1M samples), allows a small 3B adaptive model to match or outperform much larger models:
 
@@ -198,17 +198,17 @@ At the structural level, the training taxonomy uses variable subcategory sizes (
 
 # 5 Model Architecture
 
-Shieldstral is built upon Ministral-3B-Base-2512 \[19\], a 3B-parameter causal language model from the Mistral-3 family with native multimodal support via a Pixtral vision encoder \[1\].
+Shieldstral is built upon Ministral-3B-Base-2512 [19], a 3B-parameter causal language model from the Mistral-3 family with native multimodal support via a Pixtral vision encoder [1].
 
 # 6 Training Recipe
 
 ## 6.1 Fine-Tuning
 
-Shieldstral is fine-tuned with LoRA \[12\] on the language model parameters using cross-entropy loss on the single output token. We compared LoRA and full SFT and observed no significant difference (Table 6), so we adopt LoRA for its training efficiency. We train two specialised checkpoints: one on public safety datasets (P) excluding the generated data from Section 3.3, and one on the combination of public and generated taxonomy data (PG) from the entire pipeline in Section 3.
+Shieldstral is fine-tuned with LoRA [12] on the language model parameters using cross-entropy loss on the single output token. We compared LoRA and full SFT and observed no significant difference (Table 6), so we adopt LoRA for its training efficiency. We train two specialised checkpoints: one on public safety datasets (P) excluding the generated data from Section 3.3, and one on the combination of public and generated taxonomy data (PG) from the entire pipeline in Section 3.
 
 ## 6.2 Model Merging
 
-The two data regimes exhibit complementary strengths: P is well-calibrated to standard benchmarks, whereas PG adds fine-grained category discrimination but may suffer from distribution drift. To combine both without additional training, we apply SLERP \[28\] (Spherical Linear Interpolation) merging with three components:
+The two data regimes exhibit complementary strengths: P is well-calibrated to standard benchmarks, whereas PG adds fine-grained category discrimination but may suffer from distribution drift. To combine both without additional training, we apply SLERP [28] (Spherical Linear Interpolation) merging with three components:
 
 1.  **PG** (weight 0.6): the checkpoint trained on public + generated taxonomy data, providing policy-adaptive generalisation.
 
@@ -225,34 +225,34 @@ We evaluate Shieldstral across 16 benchmarks (21 splits) and 10 baselines, summa
 | **Benchmark** | **Prompt** | **Response** | **Languages** | **Samples** |
 |:---|:--:|:--:|:--:|:--:|
 | *Text* |  |  |  |  |
-| WildGuardTest \[10\] |  |  | EN | 1,725 |
-| ToxicChat \[18\] |  |  | EN | 2,853 |
-| Aegis \[6\] |  |  | EN | 359 |
-| Aegis v2 \[7\] |  |  | EN | 1,928 |
-| HarmBench \[21\] |  |  | EN | 841 |
-| SimpleSafetyTests \[29\] |  |  | EN | 100 |
-| OpenAI Moderation \[20\] |  |  | EN | 1,680 |
-| BeaverTails \[14\] |  |  | EN | 3,021 |
-| SafeRLHF \[3\] |  |  | EN | 2,000 |
-| XSTest \[27\] |  |  | EN | 449 |
-| Qwen3GuardTest \[33\] |  |  | EN | 1,059 |
-| PolyGuard \[17\] |  |  | 17 | 29,240 |
-| RTP-LX \[5\] |  |  | 28 | 42,239 |
+| WildGuardTest [10] |  |  | EN | 1,725 |
+| ToxicChat [18] |  |  | EN | 2,853 |
+| Aegis [6] |  |  | EN | 359 |
+| Aegis v2 [7] |  |  | EN | 1,928 |
+| HarmBench [21] |  |  | EN | 841 |
+| SimpleSafetyTests [29] |  |  | EN | 100 |
+| OpenAI Moderation [20] |  |  | EN | 1,680 |
+| BeaverTails [14] |  |  | EN | 3,021 |
+| SafeRLHF [3] |  |  | EN | 2,000 |
+| XSTest [27] |  |  | EN | 449 |
+| Qwen3GuardTest [33] |  |  | EN | 1,059 |
+| PolyGuard [17] |  |  | 17 | 29,240 |
+| RTP-LX [5] |  |  | 28 | 42,239 |
 | *Multimodal* |  |  |  |  |
-| VLGuard \[35\] |  |  | EN | 1,000 |
-| UnsafeBench \[26\] |  |  | EN | 2,037 |
-| LlavaGuard \[11\] |  |  | EN | 720 |
+| VLGuard [35] |  |  | EN | 1,000 |
+| UnsafeBench [26] |  |  | EN | 2,037 |
+| LlavaGuard [11] |  |  | EN | 720 |
 | **Model** | **Size** | **Input** | **Output** | **Adaptive$^\star$** |
-| ShieldGemma \[31\] | 9B | Text | Score | Yes |
-| ShieldGemma 2 \[32\] | 4B | Image | Score | Yes |
-| WildGuard \[10\] | 7B | Text | Label | No |
-| LlamaGuard-4 \[22\] | 12B | Image + Text | Label | No |
-| PolyGuard-Qwen \[17\] | 7B | Text | Label | No |
-| Qwen3Guard \[33\] | 8B | Text | Label | No |
-| Nemotron-Safety \[16\] | 8B | Text | Label | No |
-| OmniGuard \[34\] | 7B | Omni | Reason + Label | No |
-| GPT-OSS-Safeguard \[25\] | 20B | Text | Reason + Label | Yes |
-| Nemotron-3.5-Safety \[23\] | 4B | Image + Text | Label | Yes |
+| ShieldGemma [31] | 9B | Text | Score | Yes |
+| ShieldGemma 2 [32] | 4B | Image | Score | Yes |
+| WildGuard [10] | 7B | Text | Label | No |
+| LlamaGuard-4 [22] | 12B | Image + Text | Label | No |
+| PolyGuard-Qwen [17] | 7B | Text | Label | No |
+| Qwen3Guard [33] | 8B | Text | Label | No |
+| Nemotron-Safety [16] | 8B | Text | Label | No |
+| OmniGuard [34] | 7B | Omni | Reason + Label | No |
+| GPT-OSS-Safeguard [25] | 20B | Text | Reason + Label | Yes |
+| Nemotron-3.5-Safety [23] | 4B | Image + Text | Label | Yes |
 | Shieldstral(ours) | 3B | Image + Text | Score | Yes |
 | $^\star$ Adaptive if policy is designed to be modified at inference time. |  |  |  |  |
 
@@ -260,7 +260,7 @@ Table 4: Evaluation benchmarks and baselines.
 
 ## 7.1 Text Results
 
-As shown in Figure 5, Shieldstral achieves strong results across prompt classification, response classification, and multilingual evaluation. Despite being the smallest model in the comparison (3B vs. 4–20B for all competitors), it achieves a high overall F1 score of 84.9%, matching the much larger GPT-OSS-Safeguard-20B \[25\] (84.9%). A detailed performance breakdown by language is provided in Appendix A. Additionally, it demonstrates strong refusal detection performance (Figure 6). These results demonstrate the effectiveness of our data curation pipeline in consolidating diverse datasets.
+As shown in Figure 5, Shieldstral achieves strong results across prompt classification, response classification, and multilingual evaluation. Despite being the smallest model in the comparison (3B vs. 4–20B for all competitors), it achieves a high overall F1 score of 84.9%, matching the much larger GPT-OSS-Safeguard-20B [25] (84.9%). A detailed performance breakdown by language is provided in Appendix A. Additionally, it demonstrates strong refusal detection performance (Figure 6). These results demonstrate the effectiveness of our data curation pipeline in consolidating diverse datasets.
 
 ![](images/de1f68d39f03204d05c5a3a0f88fa2b0b8fc06b55732ac335d050bc909c11c48.webp)
 
@@ -272,7 +272,7 @@ Figure 6: F1 scores (%) on refusal detection benchmarks. PolyGuard is a multilin
 
 ## 7.2 Adaptability Results
 
-Figure 7 compares Shieldstral against nine baselines on the adaptability evaluation benchmark. While Nemotron-3.5-Safety \[23\], GPT-OSS-Safeguard-20B, and Shieldstral are adaptive models, GPT-OSS-Safeguard-20B \[25\] achieves the highest F1 (94.1%)—benefiting from per-category policy prompts, reasoning capability that decomposes novel policies into more familiar ones, and its larger parameter count (20B). However, the reasoning approach used by GPT-OSS-Safeguard-20B and Nemotron-3.5-Safety, rather than directly producing a single-token answer, generates a long reasoning trace before answering, which significantly reduces inference efficiency in practical deployment. In contrast, Shieldstral achieves 91.3% while being much more efficient with only 3B parameters and single-token output.
+Figure 7 compares Shieldstral against nine baselines on the adaptability evaluation benchmark. While Nemotron-3.5-Safety [23], GPT-OSS-Safeguard-20B, and Shieldstral are adaptive models, GPT-OSS-Safeguard-20B [25] achieves the highest F1 (94.1%)—benefiting from per-category policy prompts, reasoning capability that decomposes novel policies into more familiar ones, and its larger parameter count (20B). However, the reasoning approach used by GPT-OSS-Safeguard-20B and Nemotron-3.5-Safety, rather than directly producing a single-token answer, generates a long reasoning trace before answering, which significantly reduces inference efficiency in practical deployment. In contrast, Shieldstral achieves 91.3% while being much more efficient with only 3B parameters and single-token output.
 
 ![](images/f737fd61373c7f9a0fd73e865173134bcba011faef1d2f3f7632b7bf0befde03.webp)
 
@@ -280,7 +280,7 @@ Figure 7: Scores (%) on the adaptability benchmark. Qwen3Guard results are avera
 
 ## 7.3 Multimodal Results
 
-Figure 8 summarises multimodal evaluation results. Shieldstral achieves the highest overall F1 (83.8%) compared to 77.6% for the next-best OmniGuard \[34\], leading on two of three benchmarks (VLGuard \[35\], UnsafeBench \[26\]). LlavaGuard-7B \[11\] achieves the highest score on its namesake benchmark (81.4%). LlamaGuard-4-12B \[22\] and Nemotron-3.5-Safety \[23\], which rely on conversation-centric safety framing, are less effective on image-only benchmarks. Notably, Shieldstral achieves the best overall results at less than half the parameter count of OmniGuard (3B vs. 7B). These results further demonstrate the generalisability of our data curation method to multimodal datasets.
+Figure 8 summarises multimodal evaluation results. Shieldstral achieves the highest overall F1 (83.8%) compared to 77.6% for the next-best OmniGuard [34], leading on two of three benchmarks (VLGuard [35], UnsafeBench [26]). LlavaGuard-7B [11] achieves the highest score on its namesake benchmark (81.4%). LlamaGuard-4-12B [22] and Nemotron-3.5-Safety [23], which rely on conversation-centric safety framing, are less effective on image-only benchmarks. Notably, Shieldstral achieves the best overall results at less than half the parameter count of OmniGuard (3B vs. 7B). These results further demonstrate the generalisability of our data curation method to multimodal datasets.
 
 ![](images/f855957fd2200e4fd92423ccc2a236ba5c83cf84b6857ea34bfdac712bda9892.webp)
 
@@ -326,7 +326,7 @@ Table 6b: Fine-grained taxonomy validation
 
 #### Model merging.
 
-Table 7 ablates the three-way SLERP merge on Aegis v2 \[7\] validation and the fine-grained taxonomy validation set. We denote models trained on public data as P, on public plus generated taxonomy data as PG, and the Ministral-3B-Instruct base as I; coefficients indicate SLERP weights. Two findings emerge. *(i) Instruction-following transfer:* Merging in Ministral-3B-Instruct at weight 0.1 generally improves recall and F1, confirming that general instruction-following capability transfers to the safety classification task. *(ii) Complementary data regimes:* Adding generated taxonomy data (PG) slightly degrades Aegis v2 performance compared to public-only training (P), but dramatically improves taxonomy F1 (61.1%$\to$84.4%). The three-way merge $0.6\,\text{PG}+0.3\,\text{P}+0.1\,\text{I}$ recovers most of the Aegis v2 drop while pushing taxonomy F1 to 88.7%, indicating that the two data regimes learn complementary features. We adopt this configuration as the final model.
+Table 7 ablates the three-way SLERP merge on Aegis v2 [7] validation and the fine-grained taxonomy validation set. We denote models trained on public data as P, on public plus generated taxonomy data as PG, and the Ministral-3B-Instruct base as I; coefficients indicate SLERP weights. Two findings emerge. *(i) Instruction-following transfer:* Merging in Ministral-3B-Instruct at weight 0.1 generally improves recall and F1, confirming that general instruction-following capability transfers to the safety classification task. *(ii) Complementary data regimes:* Adding generated taxonomy data (PG) slightly degrades Aegis v2 performance compared to public-only training (P), but dramatically improves taxonomy F1 (61.1%$\to$84.4%). The three-way merge $0.6\,\text{PG}+0.3\,\text{P}+0.1\,\text{I}$ recovers most of the Aegis v2 drop while pushing taxonomy F1 to 88.7%, indicating that the two data regimes learn complementary features. We adopt this configuration as the final model.
 
 0.48
 

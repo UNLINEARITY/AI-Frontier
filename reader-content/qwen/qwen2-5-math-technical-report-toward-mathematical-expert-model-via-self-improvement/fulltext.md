@@ -10,10 +10,8 @@ arxiv_main_tex: main.tex
 ---
 # Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement
 
-\
-\
-An Yang, Beichen Zhang, Binyuan Hui, Bofei Gao, Bowen Yu$^{\dag}$, Chengpeng Li, Dayiheng Liu$^{\dag}$, Jianhong Tu, Jingren Zhou, Junyang Lin$^{\dag}$, Keming Lu, Mingfeng Xue, Runji Lin, Tianyu Liu, Xingzhang Ren, Zhenru Zhang\
-Qwen Team, Alibaba Group\
+An Yang, Beichen Zhang, Binyuan Hui, Bofei Gao, Bowen Yu<sup>†</sup>, Chengpeng Li, Dayiheng Liu<sup>†</sup>, Jianhong Tu, Jingren Zhou, Junyang Lin<sup>†</sup>, Keming Lu, Mingfeng Xue, Runji Lin, Tianyu Liu, Xingzhang Ren, Zhenru Zhang\
+Qwen Team, Alibaba Group
 
 **Abstract**
 
@@ -29,13 +27,13 @@ The base models, instruct models, and reward model of the Qwen2.5-Math series ar
 
 Figure 1: The pass@1 performance of Qwen2.5-Math-72B-Instruct on MATH by the Chain-of-Thought reasoning.
 
-Over the past year, we have devoted considerable effort to researching and enhancing the reasoning capabilities of large language models, with a particular emphasis on their ability to solve arithmetic and mathematical problems. In this report, we introduce a series of math-specific large language models, Qwen2.5-Math, Qwen2.5-Math-RM, and Qwen2.5-Math-Instruct-1.5B/7B/72B. To provide a comprehensive understanding of the technical developments behind Qwen2.5-Math, we also offer a detailed overview of its predecessor, Qwen2-Math \[19\].
+Over the past year, we have devoted considerable effort to researching and enhancing the reasoning capabilities of large language models, with a particular emphasis on their ability to solve arithmetic and mathematical problems. In this report, we introduce a series of math-specific large language models, Qwen2.5-Math, Qwen2.5-Math-RM, and Qwen2.5-Math-Instruct-1.5B/7B/72B. To provide a comprehensive understanding of the technical developments behind Qwen2.5-Math, we also offer a detailed overview of its predecessor, Qwen2-Math [19].
 
-We introduce a series of self-improvement techniques to develop Qwen2.5-Math models on top of the Qwen2-Math. Self-improvement techniques take advantage of supervision from large language models themselves \[4\]. Specifically, we apply self-improvement from three aspects during the training of Qwen2.5-Math. In pre-training, we employ Qwen2-Math-Instruct to synthesize math queries and corresponding responses on a large scale to enrich the pre-training corpus of Qwen2.5-Math. In post-training, we train a reward model on massive sampling from previous models and apply it to the iterative evolution of data in supervised fine-tuning. The better mathematical models trained from this enhancement lead to a more robust reward model, Qwen2.5-Math-RM. Then, we use this reward model in reinforcement learning and best-of-N sampling during inference. Synthetic data and judgment play a significant role in the enhancement of Qwen2.5-Math compared with its predecessor.
+We introduce a series of self-improvement techniques to develop Qwen2.5-Math models on top of the Qwen2-Math. Self-improvement techniques take advantage of supervision from large language models themselves [4]. Specifically, we apply self-improvement from three aspects during the training of Qwen2.5-Math. In pre-training, we employ Qwen2-Math-Instruct to synthesize math queries and corresponding responses on a large scale to enrich the pre-training corpus of Qwen2.5-Math. In post-training, we train a reward model on massive sampling from previous models and apply it to the iterative evolution of data in supervised fine-tuning. The better mathematical models trained from this enhancement lead to a more robust reward model, Qwen2.5-Math-RM. Then, we use this reward model in reinforcement learning and best-of-N sampling during inference. Synthetic data and judgment play a significant role in the enhancement of Qwen2.5-Math compared with its predecessor.
 
-Specifically, the overall pipelines for developing Qwen2-Math and Qwen2.5-Math are illustrated in Figure 2. First, the Qwen2-Math base models are trained on a high-quality mathematical pre-training dataset called the *Qwen Math Corpus v1*, which contains approximately 700 billion tokens. Second, we train a math-specific reward model Qwen2-Math-RM, derived from Qwen2-Math-72B, to create the Qwen2-Math-Instruct models. This reward model is used to construct Supervised Fine-Tuning (SFT) data through Rejection Sampling \[28\]. Moreover, the reward model plays a key role in the reinforcement learning stage, where we employ Group Relative Policy Optimization (GRPO) \[20\] following SFT. Third, leveraging the Qwen2-Math-72B-Instruct model, we synthesize additional high-quality mathematical pre-training data, which serves as the foundation for *Qwen Math Corpus v2*. This updated corpus contains over 1 trillion tokens and is used to pre-train the Qwen2.5-Math models. Lastly, similar to the process used for the Qwen2-Math-Instruct models, we construct the Qwen2.5-Math-RM and Qwen2.5-Math-Instruct models. An important distinction in this stage is the inclusion of both English and Chinese Chain-of-Thought (CoT) reasoning data, as well as Tool-Integrated Reasoning (TIR) data, for training the Qwen2.5-Math-Instruct models, as opposed to using only English CoT data as was done for Qwen2-Math-Instruct.
+Specifically, the overall pipelines for developing Qwen2-Math and Qwen2.5-Math are illustrated in Figure 2. First, the Qwen2-Math base models are trained on a high-quality mathematical pre-training dataset called the *Qwen Math Corpus v1*, which contains approximately 700 billion tokens. Second, we train a math-specific reward model Qwen2-Math-RM, derived from Qwen2-Math-72B, to create the Qwen2-Math-Instruct models. This reward model is used to construct Supervised Fine-Tuning (SFT) data through Rejection Sampling [28]. Moreover, the reward model plays a key role in the reinforcement learning stage, where we employ Group Relative Policy Optimization (GRPO) [20] following SFT. Third, leveraging the Qwen2-Math-72B-Instruct model, we synthesize additional high-quality mathematical pre-training data, which serves as the foundation for *Qwen Math Corpus v2*. This updated corpus contains over 1 trillion tokens and is used to pre-train the Qwen2.5-Math models. Lastly, similar to the process used for the Qwen2-Math-Instruct models, we construct the Qwen2.5-Math-RM and Qwen2.5-Math-Instruct models. An important distinction in this stage is the inclusion of both English and Chinese Chain-of-Thought (CoT) reasoning data, as well as Tool-Integrated Reasoning (TIR) data, for training the Qwen2.5-Math-Instruct models, as opposed to using only English CoT data as was done for Qwen2-Math-Instruct.
 
-We evaluate our math-specific models on eight English and Chinese math benchmarks. Notably, the Qwen2.5-Math-7B base model achieves scores of 91.6, 55.4, and 57.6 on GSM8K \[5\], MATH \[8\], and GaoKao Math Cloze \[31\], respectively, outperforming the Qwen2-72B \[26\] general model, which achieves scores of 89.5, 51.1, and 55.9 on the same datasets. Additionally, the Qwen2.5-Math-72B base model sets a new state-of-the-art on the MATH benchmark, achieving a score of 66.8—an improvement of 5.3 points over Qwen2-Math-72B and 15.7 points over Qwen2-72B.
+We evaluate our math-specific models on eight English and Chinese math benchmarks. Notably, the Qwen2.5-Math-7B base model achieves scores of 91.6, 55.4, and 57.6 on GSM8K [5], MATH [8], and GaoKao Math Cloze [31], respectively, outperforming the Qwen2-72B [26] general model, which achieves scores of 89.5, 51.1, and 55.9 on the same datasets. Additionally, the Qwen2.5-Math-72B base model sets a new state-of-the-art on the MATH benchmark, achieving a score of 66.8-an improvement of 5.3 points over Qwen2-Math-72B and 15.7 points over Qwen2-72B.
 
 For the Instruct models, in CoT mode, the Qwen2.5-Math-1.5B-Instruct model surpasses the performance of all currently available open-source models on most metrics, including models as large as 70B parameters. Furthermore, the Qwen2.5-Math-7B-Instruct model nearly matches the performance of the Qwen2-Math-72B-Instruct model, indicating that improvements to the training data and strategy can, to a certain extent, compensate for the scaling up of parameters. The Qwen2.5-Math-72B-Instruct model outperforms the Qwen2-Math-72B-Instruct model by an average margin of 4.4 and 6.1 points in English and Chinese, respectively, establishing itself as the best open-source mathematical model currently available. Moreover, all model sizes demonstrate significant improvements in their Chinese math problem-solving capabilities. In our newly introduced TIR mode, performance sees further enhancement compared to CoT. For instance, the 72B model achieves close to 90 points on the MATH benchmark, and even the 1.5B model scores around 80, demonstrating that Qwen2.5 is now highly proficient at leveraging the Python Interpreter for accurate mathematical computation.
 
@@ -45,9 +43,9 @@ Figure 2: The development pipelines of Qwen2-Math and Qwen2.5-Math.
 
 # 2 Qwen2.5-Math Pre-training
 
-In mathematical pre-training, our primary focus is on constructing a high-quality dataset rich in mathematical content. This dataset encompasses a wide variety of sources, including math-related web texts, code snippets, encyclopedias, exam questions, and synthetic mathematical data generated by Qwen2 \[26\]. The process of assembling this pre-training dataset involves several key steps: data recall, deduplication, filtering, data synthesis, and optimization of the data mixture. The final curated dataset, which forms the foundation of our pre-training, is termed the *Qwen Math Corpus v1*. The Qwen2-Math base models, initialized with Qwen2-1.5B/7B/72B, undergo continuous pre-training using the *Qwen Math Corpus v1*.
+In mathematical pre-training, our primary focus is on constructing a high-quality dataset rich in mathematical content. This dataset encompasses a wide variety of sources, including math-related web texts, code snippets, encyclopedias, exam questions, and synthetic mathematical data generated by Qwen2 [26]. The process of assembling this pre-training dataset involves several key steps: data recall, deduplication, filtering, data synthesis, and optimization of the data mixture. The final curated dataset, which forms the foundation of our pre-training, is termed the *Qwen Math Corpus v1*. The Qwen2-Math base models, initialized with Qwen2-1.5B/7B/72B, undergo continuous pre-training using the *Qwen Math Corpus v1*.
 
-Prior to the construction of *Qwen Math Corpus v1*, we observe that the suboptimal performance of general language models in mathematical reasoning stems from an insufficiency of mathematical data during pre-training. The existing endeavors pre-training to large-scale, specialized LLMs focused on mathematics \[20, 27, 10, 2\] have unequivocally demonstrated the value of extracting a considerable corpus of mathematical texts from digital databases. Our initial strategy involves the recall of mathematical data from web sources, such as Common Crawl, to escalate the quantity of data. Concretely, we train a FastText \[9\] classifier utilizing high-quality mathematical seed data and general text data. We leverage iterative training with more math data each epoch to continuously enhance the performance of the classifier. To recognize the missing mathematical-related data in the corpus pool, we leverage meta-information, such as URLs, from the recalled data to expand the data pool for mathematical data retrieval. Subsequently, deduplication techniques, including MinHash \[3\], are employed to filter out similar mathematical documents. Upon collecting a substantial volume of mathematical data, our focus shifts toward enhancing its quality. For this, we implement a language-model-based filtering technique to further curate the dataset. Specifically, we utilize the Qwen2-0.5B-Instruct model \[26\], augmented with prompt engineering, to evaluate the quality of potential data entries. Data that receive higher scores, indicating higher quality according to the language model, are prioritized for inclusion in the final dataset. Beyond recalling a diverse set of mathematical documents and filtering out low-quality data, we draw inspiration from previous efforts in generating synthetic mathematical data \[30, 33\]. We employ the Qwen2-72B-Instruct model to synthesize a large amount of mathematical pre-training corpus. At this stage, the high-quality mathematical data already collected are used as reference materials. Using the Qwen2-72B-Instruct model, we: (1) extract and refine existing mathematical question-answer data from these references, and (2) directly generate new mathematical question-answer pairs. In the final phase, we conduct ablation studies on data mixture using a small math-specific language model, Qwen2-Math-1.5B. Based on the findings, we construct the *Qwen Math Corpus v1*, which comprises 700 billion tokens in total. We initialize the Qwen2-Math-1.5B/7B/72B pre-training with intermediate checkpoints from the corresponding Qwen2-1.5B/7B/72B base models. These models are then continuously pre-trained on *Qwen Math Corpus v1* with a context length of 4K.
+Prior to the construction of *Qwen Math Corpus v1*, we observe that the suboptimal performance of general language models in mathematical reasoning stems from an insufficiency of mathematical data during pre-training. The existing endeavors pre-training to large-scale, specialized LLMs focused on mathematics [20, 27, 10, 2] have unequivocally demonstrated the value of extracting a considerable corpus of mathematical texts from digital databases. Our initial strategy involves the recall of mathematical data from web sources, such as Common Crawl, to escalate the quantity of data. Concretely, we train a FastText [9] classifier utilizing high-quality mathematical seed data and general text data. We leverage iterative training with more math data each epoch to continuously enhance the performance of the classifier. To recognize the missing mathematical-related data in the corpus pool, we leverage meta-information, such as URLs, from the recalled data to expand the data pool for mathematical data retrieval. Subsequently, deduplication techniques, including MinHash [3], are employed to filter out similar mathematical documents. Upon collecting a substantial volume of mathematical data, our focus shifts toward enhancing its quality. For this, we implement a language-model-based filtering technique to further curate the dataset. Specifically, we utilize the Qwen2-0.5B-Instruct model [26], augmented with prompt engineering, to evaluate the quality of potential data entries. Data that receive higher scores, indicating higher quality according to the language model, are prioritized for inclusion in the final dataset. Beyond recalling a diverse set of mathematical documents and filtering out low-quality data, we draw inspiration from previous efforts in generating synthetic mathematical data [30, 33]. We employ the Qwen2-72B-Instruct model to synthesize a large amount of mathematical pre-training corpus. At this stage, the high-quality mathematical data already collected are used as reference materials. Using the Qwen2-72B-Instruct model, we: (1) extract and refine existing mathematical question-answer data from these references, and (2) directly generate new mathematical question-answer pairs. In the final phase, we conduct ablation studies on data mixture using a small math-specific language model, Qwen2-Math-1.5B. Based on the findings, we construct the *Qwen Math Corpus v1*, which comprises 700 billion tokens in total. We initialize the Qwen2-Math-1.5B/7B/72B pre-training with intermediate checkpoints from the corresponding Qwen2-1.5B/7B/72B base models. These models are then continuously pre-trained on *Qwen Math Corpus v1* with a context length of 4K.
 
 Following the training of the Qwen2-Math base models, we further upgrade them to Qwen2.5-Math models through three primary avenues: (1) We utilize the Qwen2-Math-72B-Instruct model, further post-trained with the steps described in Section 3, to synthesize additional high-quality mathematical pre-training data. 2) We aggregate more high-quality mathematical data, especially in Chinese, sourced from web documents, books, and code repositories across multiple recall cycles. As a result of these efforts, we compile the *Qwen Math Corpus v2* for Qwen2.5-Math-1.5B/7B/72B pre-training, while maintaining a context length of 4K. Compared to *Qwen Math Corpus v1*, the total token count of *Qwen Math Corpus v2* escalates from 700B to over 1T. (3) Instead of initializing from the Qwen2 series, we leverage the Qwen2.5 series base models for parameter initialization, as they exhibit enhanced capabilities in language understanding, code generation, and text reasoning. Qwen2.5-Math models are continuously pre-trained on *Qwen Math Corpus v2* under a math pre-training setup similar to Qwen2-Math. Benefiting from the improvements in both the dataset and the base model, Qwen2.5-Math models demonstrate further advancements in mathematical reasoning abilities beyond Qwen2-Math.
 
@@ -57,29 +55,29 @@ After completing extensive mathematical pre-training, we proceed with post-train
 
 ## 3.1 Supervised Fine-tuning
 
-We aim for Qwen-Math to excel in two core capabilities: solving math problems through step-by-step natural language reasoning \[24\], and leveraging external tools (e.g., a Python interpreter) to address complex mathematical or algorithmic reasoning tasks \[29\]. We have constructed dedicated datasets for both Chain-of-Though (CoT) and Tool-integrated Reasoning (TIR) and combined these datasets to train the model jointly. All models are trained for 3 epochs with a sequence length of 4,096 tokens. For the 72B model, we use a batch size of 256 and a learning rate of $5\times 10^{-6}$. For the 1.5B and 7B models, we set the batch size to 128 and the learning rate to $2\times 10^{-5}$. During training, the learning rate gradually decays to a final value of $7\times 10^{-7}$.
+We aim for Qwen-Math to excel in two core capabilities: solving math problems through step-by-step natural language reasoning [24], and leveraging external tools (e.g., a Python interpreter) to address complex mathematical or algorithmic reasoning tasks [29]. We have constructed dedicated datasets for both Chain-of-Though (CoT) and Tool-integrated Reasoning (TIR) and combined these datasets to train the model jointly. All models are trained for 3 epochs with a sequence length of 4,096 tokens. For the 72B model, we use a batch size of 256 and a learning rate of $5\times 10^{-6}$. For the 1.5B and 7B models, we set the batch size to 128 and the learning rate to $2\times 10^{-5}$. During training, the learning rate gradually decays to a final value of $7\times 10^{-7}$.
 
 ### 3.1.1 Chain-of-Thought Data Synthesis
 
 #### Query Construction.
 
-The chain-of-thought dataset comprises a wide-ranging collection of 580K English and 500K Chinese mathematical problems, including both annotated and synthesized items. The annotated problems are derived from well-established sources such as the training set of GSM8K \[5\], MATH \[8\], and NuminaMath \[14\]. In an effort to bolster the Chinese reasoning capabilities of Qwen2.5-Math, we have further enriched the dataset with additional Chinese mathematical problems from exclusive K-12 problem collections. The synthesized problems are evolved from the annotated ones using the MuggleMath approach \[13\]. To maintain a balanced distribution across varying levels of problem complexity, we utilize a difficulty-scoring model to categorize our problem set effectively.
+The chain-of-thought dataset comprises a wide-ranging collection of 580K English and 500K Chinese mathematical problems, including both annotated and synthesized items. The annotated problems are derived from well-established sources such as the training set of GSM8K [5], MATH [8], and NuminaMath [14]. In an effort to bolster the Chinese reasoning capabilities of Qwen2.5-Math, we have further enriched the dataset with additional Chinese mathematical problems from exclusive K-12 problem collections. The synthesized problems are evolved from the annotated ones using the MuggleMath approach [13]. To maintain a balanced distribution across varying levels of problem complexity, we utilize a difficulty-scoring model to categorize our problem set effectively.
 
 #### Response Construction.
 
-We adopt an iterative approach that leverages rejection sampling, guided by reward modeling and annotated answers, to incrementally enhance the quality of responses \[28\]. At each iteration, the current best model is deployed to generate multiple reasoning pathways for the given problems, expanding the pool of candidate solutions. For problems with annotated answers, we select the top-$k$ reasoning paths with correct final answers from the pool. For synthesized problems lacking definitive answers, we implement a weighted majority voting mechanism to deduce the most plausible correct reasoning paths. From these, we choose the top-$k$ pathways that receive the highest reward scores. In the development of Qwen2.5-Math, an additional iteration is conducted using the Qwen2-Math-Instruct models to polish the quality of responses further. The final CoT training set encompasses 2000K English samples and 500K Chinese samples.
+We adopt an iterative approach that leverages rejection sampling, guided by reward modeling and annotated answers, to incrementally enhance the quality of responses [28]. At each iteration, the current best model is deployed to generate multiple reasoning pathways for the given problems, expanding the pool of candidate solutions. For problems with annotated answers, we select the top-$k$ reasoning paths with correct final answers from the pool. For synthesized problems lacking definitive answers, we implement a weighted majority voting mechanism to deduce the most plausible correct reasoning paths. From these, we choose the top-$k$ pathways that receive the highest reward scores. In the development of Qwen2.5-Math, an additional iteration is conducted using the Qwen2-Math-Instruct models to polish the quality of responses further. The final CoT training set encompasses 2000K English samples and 500K Chinese samples.
 
 ### 3.1.2 Tool-integrated Reasoning Data Synthesis
 
-It is important to recognize that while CoT prompting plays a crucial role in enhancing the reasoning skills of large language models, it faces challenges in achieving computational accuracy and in handling complex mathematical or algorithmic problems, such as finding the roots of quadratic equations or computing the eigenvalues of matrices \[29\]. To overcome these limitations and improve the model’s proficiency in precise calculations, symbolic manipulation, and algorithmic reasoning, we have developed a dataset that incorporates a tool-integrated reasoning format. This innovative format enables the model to leverage a Python interpreter as an auxiliary resource in reasoning tasks.
+It is important to recognize that while CoT prompting plays a crucial role in enhancing the reasoning skills of large language models, it faces challenges in achieving computational accuracy and in handling complex mathematical or algorithmic problems, such as finding the roots of quadratic equations or computing the eigenvalues of matrices [29]. To overcome these limitations and improve the model’s proficiency in precise calculations, symbolic manipulation, and algorithmic reasoning, we have developed a dataset that incorporates a tool-integrated reasoning format. This innovative format enables the model to leverage a Python interpreter as an auxiliary resource in reasoning tasks.
 
 #### Query Construction.
 
-The tool-integrated reasoning dataset consists of 190K annotated problems and 205K synthesized problems. The annotated problems are sourced from the training sets of established benchmarks, including GSM8K \[5\], MATH \[8\], CollegeMath \[22\], and NuminaMath \[14\]. The synthesized problems are generated by employing techniques from MuggleMath \[13\] and DotaMath \[12\] designed to facilitate query evolution within the GSM8K and MATH training sets. Additionally, we have selected 75K annotated problems for translation into Chinese using the Qwen2-72B model \[26\], aimed at enhancing the model’s reasoning capabilities in Chinese.
+The tool-integrated reasoning dataset consists of 190K annotated problems and 205K synthesized problems. The annotated problems are sourced from the training sets of established benchmarks, including GSM8K [5], MATH [8], CollegeMath [22], and NuminaMath [14]. The synthesized problems are generated by employing techniques from MuggleMath [13] and DotaMath [12] designed to facilitate query evolution within the GSM8K and MATH training sets. Additionally, we have selected 75K annotated problems for translation into Chinese using the Qwen2-72B model [26], aimed at enhancing the model’s reasoning capabilities in Chinese.
 
 #### Response Construction.
 
-For the annotated problems, we utilize an online Rejection Fine-Tuning (RFT) \[28, 21\] approach to iteratively generate tool-integrated reasoning paths whose final answers align with the reference answers. In each RFT iteration, we carry out multiple nucleus samplings with the currently best model at various temperatures, increasing the sample size for particularly challenging problems. After each iteration, to enhance data diversity, we apply a deduplication process to the responses, and the resulting cleaned dataset is then used to fine-tune the model for the next iteration. For the synthesized problems, we employ the optimal model derived from the online RFT process to generate reasoning samples. Majority voting is employed to select the most probable correct reasoning paths, which are subsequently incorporated into the overall dataset.
+For the annotated problems, we utilize an online Rejection Fine-Tuning (RFT) [28, 21] approach to iteratively generate tool-integrated reasoning paths whose final answers align with the reference answers. In each RFT iteration, we carry out multiple nucleus samplings with the currently best model at various temperatures, increasing the sample size for particularly challenging problems. After each iteration, to enhance data diversity, we apply a deduplication process to the responses, and the resulting cleaned dataset is then used to fine-tune the model for the next iteration. For the synthesized problems, we employ the optimal model derived from the online RFT process to generate reasoning samples. Majority voting is employed to select the most probable correct reasoning paths, which are subsequently incorporated into the overall dataset.
 
 ## 3.2 Reward Model Training
 
@@ -93,11 +91,11 @@ To establish the preference signals among the responses, we check the final answ
 
 ### 3.2.2 Training Strategy
 
-We initialize the reward model from the supervised fine-tuning model. In terms of architecture, we replace the language modeling head originally used for next-token prediction with a scalar-value head, consisting of two linear layers. As previously mentioned, each query in the reward model’s training dataset is paired with $6$ responses, comprising both positive and negative candidates. If there are $k$ positive responses, then the remaining $6-k$ are negative. Following \[18\], the loss function for the reward model can therefore be formulated as follows:
+We initialize the reward model from the supervised fine-tuning model. In terms of architecture, we replace the language modeling head originally used for next-token prediction with a scalar-value head, consisting of two linear layers. As previously mentioned, each query in the reward model’s training dataset is paired with $6$ responses, comprising both positive and negative candidates. If there are $k$ positive responses, then the remaining $6-k$ are negative. Following [18], the loss function for the reward model can therefore be formulated as follows:
 
-$$\begin{equation}
+$$
 \mathcal{L}_{rm}(\theta) = -\frac{1}{k \times (6-k)} E_{(x,y_{pos},y_{neg}) \sim D} \left[ \log \left( \sigma \left( r_{\theta}(x,y_{pos}) - r_{\theta}(x,y_{neg}) \right) \right) \right].
-\end{equation}$$
+$$
 
 Here, $r_{\theta}(x,y)$ denotes the output of the reward model, where $x$ represents the problem and $y$ is the corresponding response. Rather than breaking these into multiple individual pairs and computing the loss in a pairwise fashion, we adopt a listwise approach to compute the ranking loss directly over valid pairs. This method enhances both training efficiency and effectiveness.
 
@@ -109,20 +107,32 @@ The queries for reinforcement learning training are selected from the reward mod
 
 #### Group Relative Policy Optimization (GRPO).
 
-As introduced by \[20\], GRPO is a reinforcement learning method specifically designed for large language models, obviating the need for additional value function approximation as in PPO. GRPO uses the average rewards of a group of sampled outputs as a baseline to calculate the advantages of each output. The objective of GRPO is defined as Eq. 2: $$\begin{align}
+As introduced by [20], GRPO is a reinforcement learning method specifically designed for large language models, obviating the need for additional value function approximation as in PPO. GRPO uses the average rewards of a group of sampled outputs as a baseline to calculate the advantages of each output. The objective of GRPO is defined as Eq. 2:
+
+$$
+\begin{align}
     \mathcal{J}_{GRPO}(\theta) &= \mathbb{E}_{[q\sim P(Q),\{o_i\}_{i=1}^G\sim \pi_{\theta_{old}}(O|q)]} \\
     &\frac{1}{G}\sum_{i=1}^G\frac{1}{\vert o_i\vert}\sum_{t=1}^{\vert o_i\vert}\{\min[\frac{\pi_{\theta}^{i,t}}{\pi_{\theta_{old}}^{i,t}}\hat{A}_{i,t},\textrm{clip}(\frac{\pi_{\theta}^{i,t}}{\pi_{\theta_{old}}^{i,t}}, 1-\epsilon, 1+\epsilon)\hat{A}_{i,t}]-\beta\mathbb{D}_{KL}[\pi_{\theta}\vert\vert\pi_{\textrm{ref}}]\},
-\end{align}$$ where $\pi^{i,t}=\pi(o_{i,t}|q, o_{i,<t})$, G is the number of responses in a group. $\pi_{ref}$, $\pi_{\theta}$, and $\pi_{old}$ are reference, training, and sampling models, respectively. $q$ and $\{o_i\}_{i=1}^G$ are questions and generated responses set in training. The advantage of each responses $\hat{A}_i$ is calculated by $\hat{A}_i=\frac{r_i - \text{mean}(r_i)}{\text{std}(r_i)}$. Then this sequence-level advantage is applied to each token in the response as $\hat{A}_{i,t}$.
+\end{align}
+$$
+
+where $\pi^{i,t}=\pi(o_{i,t}|q, o_{i,<t})$, G is the number of responses in a group. $\pi_{ref}$, $\pi_{\theta}$, and $\pi_{old}$ are reference, training, and sampling models, respectively. $q$ and $\{o_i\}_{i=1}^G$ are questions and generated responses set in training. The advantage of each responses $\hat{A}_i$ is calculated by $\hat{A}_i=\frac{r_i - \text{mean}(r_i)}{\text{std}(r_i)}$. Then this sequence-level advantage is applied to each token in the response as $\hat{A}_{i,t}$.
 
 #### Reward Shaping.
 
 We combine the rewards from both a rule-based verifier and the reward model to shape the overall reward signal. The rule-based verifier extracts potential answers from each response and compares them against the gold-standard answer.
 
-Given that the output of the reward model is denoted as $r_m\in \mathbb{R}$, and the sparse reward from the rule-based verifier as $r_v\in\{0, 1\}$, the overall reward is calculated as follows: $$\begin{equation}
-    r= \sigma(\alpha \cdot r_m) + (r_v - 1),
-\end{equation}$$ where $\alpha$ is set as $0.5$ in all of our experiments.
+Given that the output of the reward model is denoted as $r_m\in \mathbb{R}$, and the sparse reward from the rule-based verifier as $r_v\in\{0, 1\}$, the overall reward is calculated as follows:
 
-This shaping mechanism ensures that correct responses consistently receive higher overall rewards compared to incorrect ones. Within each of the correct and incorrect groups, the responses are ranked based on the scores from the reward models. ecially in hard samples.
+$$
+\begin{equation}
+    r= \sigma(\alpha \cdot r_m) + (r_v - 1),
+\end{equation}
+$$
+
+where $\alpha$ is set as $0.5$ in all of our experiments.
+
+This shaping mechanism ensures that correct responses consistently receive higher overall rewards compared to incorrect ones. Within each of the correct and incorrect groups, the responses are ranked based on the scores from the reward models. especially in hard samples.
 
 #### Implementations.
 
@@ -130,7 +140,7 @@ Our experiments are implemented based on the open-source RLHF framework ChatLear
 
 # 4 Decontamination
 
-Decontamination is critical to ensuring unbiased model performance evaluation. Following prior work \[26\], we exclude potentially contaminated training samples using 13-gram matching. To improve the accuracy of this matching process, we perform text normalization, removing irrelevant punctuation and symbols. To further reduce false negatives, particularly for common mathematical expressions, we introduce an additional criterion: the ratio of the longest common subsequence must exceed $0.6$ for a sample to be considered contaminated. For pre-training data, we filter potentially contaminated samples against datasets such as GSM8K \[5\] and MATH \[8\]. When dealing with post-training data, including SFT data, RM training data, and the RL query set, we exclude any potentially contaminated problems or solutions across all reported evaluation datasets. These evaluation datasets include GSM8K \[5\], MATH \[8\], Minerva Math \[11\], Gaokao 2023 En \[15\], Olympiad Bench \[6\], College Math \[23\], MMLU STEM \[7\], GaoKao \[32\], CMATH \[25\], CN Middle School 24, AIME 24, and AMC 23. During the analysis of contaminated samples, we identify that some existing training datasets (e.g., the MATH training dataset) contain a significant proportion of problems that share highly similar concepts or structures with those found in test datasets. Although these variations are not exact duplicates, they could potentially compromise the integrity of our evaluation. Therefore, we continue to exclude such samples from the training corpora. Table 1 provides examples of similar problems identified across the training and test sets.
+Decontamination is critical to ensuring unbiased model performance evaluation. Following prior work [26], we exclude potentially contaminated training samples using 13-gram matching. To improve the accuracy of this matching process, we perform text normalization, removing irrelevant punctuation and symbols. To further reduce false negatives, particularly for common mathematical expressions, we introduce an additional criterion: the ratio of the longest common subsequence must exceed $0.6$ for a sample to be considered contaminated. For pre-training data, we filter potentially contaminated samples against datasets such as GSM8K [5] and MATH [8]. When dealing with post-training data, including SFT data, RM training data, and the RL query set, we exclude any potentially contaminated problems or solutions across all reported evaluation datasets. These evaluation datasets include GSM8K [5], MATH [8], Minerva Math [11], Gaokao 2023 En [15], Olympiad Bench [6], College Math [23], MMLU STEM [7], GaoKao [32], CMATH [25], CN Middle School 24, AIME 24, and AMC 23. During the analysis of contaminated samples, we identify that some existing training datasets (e.g., the MATH training dataset) contain a significant proportion of problems that share highly similar concepts or structures with those found in test datasets. Although these variations are not exact duplicates, they could potentially compromise the integrity of our evaluation. Therefore, we continue to exclude such samples from the training corpora. Table 1 provides examples of similar problems identified across the training and test sets.
 
 |  |  |
 |:---|:---|
@@ -147,18 +157,18 @@ Table 1: Examples of filtered samples in the MATH training set with similar samp
 
 ## 5.1 Base Models
 
-We evaluate our Qwen2-Math and Qwen2.5-Math base models on three widely used English math benchmarks GSM8K \[5\], MATH \[8\], and MMLU-STEM \[7\]. In addition, we also evaluate three Chinese math benchmarks CMATH \[25\], GaoKao Math Cloze \[32\], and GaoKao Math QA \[32\]. All evaluations are tested with few-shot chain-of-thought prompting. The prompts of these benchmarks are shown in Appendix B. For general models, we report the results on LLama-3.1-8B/70B/405B \[1\] and Qwen2-1.5B/7B/72B \[26\]. For specific models, DeepSeekMath-Base-7B \[20\], DeepSeek-Coder-V2-Lite-Base \[34\], and Intermln2-Math-Base-20B \[27\] are used as baselines.
+We evaluate our Qwen2-Math and Qwen2.5-Math base models on three widely used English math benchmarks GSM8K [5], MATH [8], and MMLU-STEM [7]. In addition, we also evaluate three Chinese math benchmarks CMATH [25], GaoKao Math Cloze [32], and GaoKao Math QA [32]. All evaluations are tested with few-shot chain-of-thought prompting. The prompts of these benchmarks are shown in Appendix B. For general models, we report the results on Llama-3.1-8B/70B/405B [1] and Qwen2-1.5B/7B/72B [26]. For specific models, DeepSeekMath-Base-7B [20], DeepSeek-Coder-V2-Lite-Base [34], and Internlm2-Math-Base-20B [27] are used as baselines.
 
 The results are shown in Table 2. We can see that the smallest model of the Qwen2.5-Math series, Qwen2.5-Math-1.5B, outperforms all specific baselines on GSM8K, MATH, CMATH, GaoKao Math Cloze, and Gaokao Math QA. Furthermore, the medium-size model, Qwen2.5-Math-7B, obtains 91.6 and 55.4 scores on GSM8K and MATH, which outperforms Qwen2-72B with 89.5 and 51.1, and Llama-3.1-405B with 89.0 and 53.8. Our flagship Qwen2.5-Math-72B achieves new SOTA on MATH, CMATH, Gaokao Math Cloze, and Gaokao Math QA, which obtains 66.8 on MATH. Compared to Qwen2-Math-1.5B/7B/72B, Qwen2.5-Math-1.5B/7B/72B have achieved significant improvements on all benchmarks. For example, Qwen2.5-Math-1.5B/7B/72B obtains 5.4, 5.0, 6.3 scores improvement on MATH, and 3.4, 12.2, 19.8 scores improvement on Gaokao Math QA, which demonstrates the effectiveness of our *Qwen Math corpus v2*.
 
-|  | **<span class="smallcaps">En</span>** | **<span class="smallcaps">Zh</span>** |  |  |  |  |
+|  | **<span class="smallcaps">En</span>** |  |  | **<span class="smallcaps">Zh</span>** |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-|  | **GSM8K** | **MATH** | **MMLU, STEM** | **CMATH** | **GaoKao, Math Cloze** | **GaoKao, Math QA** |
+|  | **GSM8K** | **MATH** | **MMLU STEM** | **CMATH** | **GaoKao Math Cloze** | **GaoKao Math QA** |
 |  | *8-shot* | *4-shot* | *4-shot* | *6-shot* | *5-shot* | *4-shot* |
 | *General Model* |  |  |  |  |  |  |
 | Llama-3.1-8B | 56.7 | 20.3 | 53.1 | 51.5 | 8.5 | 28.5 |
 | Llama-3.1-70B | 85.5 | 41.4 | 78.1 | 75.5 | 11.9 | 43.3 |
-| Llama-3.1-405B | 89.0 | 53.8 | \- | \- | \- | \- |
+| Llama-3.1-405B | 89.0 | 53.8 | - | - | - | - |
 | Qwen2-1.5B | 58.5 | 21.7 | 44.8 | 55.6 | 12.7 | 35.6 |
 | Qwen2-7B | 79.9 | 44.2 | 67.6 | 76.7 | 37.3 | 51.6 |
 | Qwen2-72B | 89.5 | 51.1 | 79.9 | 85.4 | 55.9 | 72.6 |
@@ -181,9 +191,9 @@ Figure 3: The Performance of Qwen2.5-Math-1.5/7/72B-Instruct on MATH by CoT comp
 
 ## 5.2 Instruction Models
 
-We evaluate Qwen2-Math-Instruct on mathematical benchmarks in both English and Chinese. In addition to the widely-used benchmarks, such as GSM8K \[5\] and MATH \[8\], we also involve more exams that are more challenging to fully inspect the capabilities of Qwen2-Math-Instruct and Qwen2.5-Math-Instruct, such as OlympiadBench \[6\], CollegeMath \[22\], GaoKao 2023 En \[15\], AIME2024 [^7], and AMC2023 [^8]. For Chinese mathematical benchmarks, we use CMATH \[25\], GaoKao (including GaoKao I/II 2024 [^9], GaoKao-Math-QA \[32\], GaoKao-Math-Cloze \[32\] and 91 collected GaoKao problems in 2024), and CN Middle School 24 (101 collected problems from China High School Entrance Examination in 2024). We report greedy, Maj@8, and RM@8 performance on all benchmarks in the zero-shot setting, except for the multi-choice benchmarks (including MMLU STEM and multiple-choice problems in GaoKao and CN Middle School 24) with a 5-shot setting.
+We evaluate Qwen2-Math-Instruct on mathematical benchmarks in both English and Chinese. In addition to the widely-used benchmarks, such as GSM8K [5] and MATH [8], we also involve more exams that are more challenging to fully inspect the capabilities of Qwen2-Math-Instruct and Qwen2.5-Math-Instruct, such as OlympiadBench [6], CollegeMath [22], GaoKao 2023 En [15], AIME2024 <sup>7</sup>, and AMC2023 <sup>8</sup>. For Chinese mathematical benchmarks, we use CMATH [25], GaoKao (including GaoKao I/II 2024 <sup>9</sup>, GaoKao-Math-QA [32], GaoKao-Math-Cloze [32] and 91 collected GaoKao problems in 2024), and CN Middle School 24 (101 collected problems from China High School Entrance Examination in 2024). We report greedy, Maj@8, and RM@8 performance on all benchmarks in the zero-shot setting, except for the multi-choice benchmarks (including MMLU STEM and multiple-choice problems in GaoKao and CN Middle School 24) with a 5-shot setting.
 
-We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and GPT4o-2024-08-06 \[17\] as general model baselines. Besides, DeepSeekMath-7B-RL \[20\], DeepSeek-Coder-V2-Lite-Instruct \[34\], Interlm2-math-plus-7B/20B/mixtral8x7B \[27\], Mathstral-7B-v0.1 \[16\], NuminaMath-7/72B-CoT \[14\] are taken as specific-model baselines.
+We take Qwen2-1.5/7/72B-Instruct [26], Llama-3.1-8/70B-instruct [1], and GPT4o-2024-08-06 [17] as general model baselines. Besides, DeepSeekMath-7B-RL [20], DeepSeek-Coder-V2-Lite-Instruct [34], Interlm2-math-plus-7B/20B/mixtral8x7B [27], Mathstral-7B-v0.1 [16], NuminaMath-7/72B-CoT [14] are taken as specific-model baselines.
 
 <table>
 <caption>Table 3: The results of Qwen2.5-Math-Instruct and other instruct models on English benchmarks. For CoT, we report few-shot pass@1 performance on MMLU(STEM) and zero-shot pass@1 performance on other benchmarks. For PoT, all benchmarks are evaluated in the zero-shot setting. Except for the pass@1 scores, we also provide the Qwen2-Math and Qwen2.5-Math performance with majority voting and reward model best-of-N among 8 sampled responses. Best pass@1 performance in CoT and TIR are marked in <strong>bold</strong>.</caption>
@@ -1235,9 +1245,9 @@ We sincerely appreciate the support from other members of the Qwen team. We woul
 
 [13] Chengpeng Li, Zheng Yuan, Hongyi Yuan, Guanting Dong, Keming Lu, Jiancan Wu, Chuanqi Tan, Xiang Wang, and Chang Zhou. Mugglemath: Assessing the impact of query and response augmentation on math reasoning. In Lun-Wei Ku, Andre Martins, and Vivek Srikumar (eds.), *Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2024, Bangkok, Thailand, August 11-16, 2024*, pp. 10230–10258. Association for Computational Linguistics, 2024.
 
-[14] Jia LI, Edward Beeching, Lewis Tunstall, Ben Lipkin, Roman Soletskyi, Shengyi Costa Huang, Kashif Rasul, Longhui Yu, Albert Jiang, Ziju Shen, Zihan Qin, Bin Dong, Li Zhou, Yann Fleureau, Guillaume Lample, and Stanislas Polu. Numinamath. <a href="[https://github.com/project-numina/aimo-progress-prize](https://github.com/project-numina/aimo-progress-prize/blob/main/report/numina_dataset.pdf)" class="uri">[https://github.com/project-numina/aimo-progress-prize](https://github.com/project-numina/aimo-progress-prize/blob/main/report/numina_dataset.pdf)</a>, 2024.
+[14] Jia LI, Edward Beeching, Lewis Tunstall, Ben Lipkin, Roman Soletskyi, Shengyi Costa Huang, Kashif Rasul, Longhui Yu, Albert Jiang, Ziju Shen, Zihan Qin, Bin Dong, Li Zhou, Yann Fleureau, Guillaume Lample, and Stanislas Polu. Numinamath. [https://github.com/project-numina/aimo-progress-prize](https://github.com/project-numina/aimo-progress-prize/blob/main/report/numina_dataset.pdf), 2024.
 
-[15] Minpeng Liao, Chengxi Li, Wei Luo, Jing Wu, and Kai Fan. math reasoning with code interpreter output - A reproducible pipeline. In Lun-Wei Ku, Andre Martins, and Vivek Srikumar (eds.), *Findings of the Association for Computational Linguistics, ACL 2024, Bangkok, Thailand and virtual meeting, August 11-16, 2024*, pp. 905–924. Association for Computational Linguistics, 2024.
+[15] Minpeng Liao, Chengxi Li, Wei Luo, Jing Wu, and Kai Fan. MARIO: math reasoning with code interpreter output - A reproducible pipeline. In Lun-Wei Ku, Andre Martins, and Vivek Srikumar (eds.), *Findings of the Association for Computational Linguistics, ACL 2024, Bangkok, Thailand and virtual meeting, August 11-16, 2024*, pp. 905-924. Association for Computational Linguistics, 2024.
 
 [16] Team Mistral-AI. Mathstral. *https://mistral.ai/news/mathstral/*, 2024.
 
@@ -1265,11 +1275,11 @@ We sincerely appreciate the support from other members of the Qwen team. We woul
 
 [28] Zheng Yuan, Hongyi Yuan, Chengpeng Li, Guanting Dong, Keming Lu, Chuanqi Tan, Chang Zhou, and Jingren Zhou. Scaling relationship on learning mathematical reasoning with large language models, 2023.
 
-[29] Xiang Yue, Xingwei Qu, Ge Zhang, Yao Fu, Wenhao Huang, Huan Sun, Yu Su, and Wenhu Chen. : Building math generalist models through hybrid instruction tuning. *arXiv preprint arXiv:2309.05653*, 2023.
+[29] Xiang Yue, Xingwei Qu, Ge Zhang, Yao Fu, Wenhao Huang, Huan Sun, Yu Su, and Wenhu Chen. MAmmoTH: Building math generalist models through hybrid instruction tuning. *arXiv preprint arXiv:2309.05653*, 2023.
 
 [30] Xiang Yue, Tuney Zheng, Ge Zhang, and Wenhu Chen. Mammoth2: Scaling instructions from the web. *CoRR*, abs/2405.03548, 2024.
 
-[31] Xiaotian Zhang, Chunyang Li, Yi Zong, Zhengyu Ying, Liang He, and Xipeng Qiu. Evaluating the performance of large language models on GAOKAO benchmark. *CoRR*, abs/2305.12474, 2023. . URL <https://doi.org/10.48550/arXiv.2305.12474>.
+[31] Xiaotian Zhang, Chunyang Li, Yi Zong, Zhengyu Ying, Liang He, and Xipeng Qiu. Evaluating the performance of large language models on GAOKAO benchmark. *CoRR*, abs/2305.12474, 2023. URL <https://doi.org/10.48550/arXiv.2305.12474>.
 
 [32] Wanjun Zhong, Ruixiang Cui, Yiduo Guo, Yaobo Liang, Shuai Lu, Yanlin Wang, Amin Saied, Weizhu Chen, and Nan Duan. Agieval: A human-centric benchmark for evaluating foundation models. In *NAACL-HLT (Findings)*, pp. 2299–2314. Association for Computational Linguistics, 2024.
 
@@ -1283,7 +1293,9 @@ We sincerely appreciate the support from other members of the Qwen team. We woul
 
 **Problem From IMO Shortlist 2002:**
 
-What is the smallest positive integer $t$ such that there exist integers $x_1,x_2,\ldots,x_t$ with $$x^3_1+x^3_2+\,\ldots\,+x^3_t=2002^{2002}\,?$$
+What is the smallest positive integer $t$ such that there exist integers $x_1,x_2,\ldots,x_t$ with
+
+$$x_1^3 + x_2^3 + \cdots + x_t^3 = 2002^{2002}\,?$$
 
 **Qwen2-Math-72B-Instruct Solution**
 
@@ -1375,49 +1387,87 @@ $$\boxed{4}.$$
 
 For a positive integer $n$ we denote by $s(n)$ the sum of the digits of $n$. Let $P(x)=x^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$ be a polynomial, where $n \geq 2$ and $a_i$ is a positive integer for all $0 \leq i \leq n-1$. Could it be the case that, for all positive integers $k$, $s(k)$ and $s(P(k))$ have the same parity?
 
-**Qwen2-Math-72B-Instruct Solution**
-
 To determine whether it is possible for $s(k)$ and $s(P(k))$ to have the same parity for all positive integers $k$, we need to analyze the behavior of the sum of the digits function $s$ and the polynomial $P(x)$.
 
 First, recall that the sum of the digits of a number $k$ modulo 2 is equivalent to $k \mod 2$. This is because the sum of the digits of $k$ in base 10 is congruent to $k \mod 9$, and since $9 \equiv 1 \mod 2$, the sum of the digits modulo 2 is the same as $k \mod 2$.
 
 Given the polynomial $P(x) = x^n + a_{n-1}x^{n-1} + \cdots + a_1x + a_0$, we need to determine the parity of $P(k)$ for any positive integer $k$. Specifically, we need to check if $P(k) \mod 2$ is the same as $k \mod 2$.
 
-Let’s consider the polynomial modulo 2: $$P(x) \equiv x^n + a_{n-1}x^{n-1} + \cdots + a_1x + a_0 \mod 2.$$
+Let’s consider the polynomial modulo 2:
 
-Since $a_i$ are positive integers, $a_i \mod 2$ is either 0 or 1. Let $b_i = a_i \mod 2$. Then we can rewrite the polynomial modulo 2 as: $$P(x) \equiv x^n + b_{n-1}x^{n-1} + \cdots + b_1x + b_0 \mod 2.$$
+$$P(x) \equiv x^n + a_{n-1}x^{n-1} + \cdots + a_1x + a_0 \mod 2.$$
+
+Since $a_i$ are positive integers, $a_i \mod 2$ is either 0 or 1. Let $b_i = a_i \mod 2$. Then we can rewrite the polynomial modulo 2 as:
+
+$$P(x) \equiv x^n + b_{n-1}x^{n-1} + \cdots + b_1x + b_0 \mod 2.$$
 
 Now, we need to check the parity of $P(k)$ for $k \equiv 0 \mod 2$ and $k \equiv 1 \mod 2$.
 
-1\. \*\*Case 1: $k \equiv 0 \mod 2$\*\* $$P(0) \equiv b_0 \mod 2.$$ For $s(P(0))$ to have the same parity as $s(0)$, $b_0$ must be 0. Therefore, $a_0$ must be even.
+1. **Case 1: $k \equiv 0 \mod 2$**
 
-2\. \*\*Case 2: $k \equiv 1 \mod 2$\*\* $$P(1) \equiv 1^n + b_{n-1} \cdot 1^{n-1} + \cdots + b_1 \cdot 1 + b_0 \equiv 1 + b_{n-1} + \cdots + b_1 + b_0 \mod 2.$$ For $s(P(1))$ to have the same parity as $s(1)$, $1 + b_{n-1} + \cdots + b_1 + b_0$ must be odd. Since $1$ is odd, the sum $b_{n-1} + \cdots + b_1 + b_0$ must be even.
+   $$P(0) \equiv b_0 \mod 2.$$
 
-From the above cases, we have: - $a_0$ must be even. - The sum $b_{n-1} + \cdots + b_1 + b_0$ must be even.
+   For $s(P(0))$ to have the same parity as $s(0)$, $b_0$ must be 0. Therefore, $a_0$ must be even.
+
+2. **Case 2: $k \equiv 1 \mod 2$**
+
+   $$P(1) \equiv 1^n + b_{n-1} \cdot 1^{n-1} + \cdots + b_1 \cdot 1 + b_0 \equiv 1 + b_{n-1} + \cdots + b_1 + b_0 \mod 2.$$
+
+   For $s(P(1))$ to have the same parity as $s(1)$, $1 + b_{n-1} + \cdots + b_1 + b_0$ must be odd. Since $1$ is odd, the sum $b_{n-1} + \cdots + b_1 + b_0$ must be even.
+
+From the above cases, we have:
+
+- $a_0$ must be even.
+- The sum $b_{n-1} + \cdots + b_1 + b_0$ must be even.
 
 However, if $a_0$ is even, then $b_0 = 0$. This means the sum $b_{n-1} + \cdots + b_1$ must be even. But since $b_i$ are either 0 or 1, the sum of $b_{n-1} + \cdots + b_1$ being even implies that there must be an even number of 1’s among $b_{n-1}, \ldots, b_1$.
 
-Now, consider the polynomial $P(x) = x^n + 1$. For this polynomial: - $a_0 = 1$ (odd), which contradicts our requirement that $a_0$ must be even. - The sum $b_{n-1} + \cdots + b_1 + b_0 = 1$ (odd), which also contradicts our requirement that the sum must be even.
+Now, consider the polynomial $P(x) = x^n + 1$. For this polynomial:
+
+- $a_0 = 1$ (odd), which contradicts our requirement that $a_0$ must be even.
+- The sum $b_{n-1} + \cdots + b_1 + b_0 = 1$ (odd), which also contradicts our requirement that the sum must be even.
 
 Therefore, it is impossible for $s(k)$ and $s(P(k))$ to have the same parity for all positive integers $k$.
 
-Thus, the final answer is: $$\boxed{\text{No}}$$
+Thus, the final answer is:
+
+$$\boxed{\text{No}}$$
 
 ## A.2 Algebra
 
 **Problem From IMO 2022**
 
-Let $\mathbb{R}^+$ denote the set of positive real numbers. Find all functions $f: \mathbb{R}^+ \to \mathbb{R}^+$ such that for each $x \in \mathbb{R}^+$, there is exactly one $y \in \mathbb{R}^+$ satisfying $$xf(y)+yf(x) \leq 2$$ **Qwen2-Math-72B-Instruct Solution**
+Let $\mathbb{R}^+$ denote the set of positive real numbers. Find all functions $f: \mathbb{R}^+ \to \mathbb{R}^+$ such that for each $x \in \mathbb{R}^+$, there is exactly one $y \in \mathbb{R}^+$ satisfying
 
-To find all functions $f: \mathbb{R}^+ \to \mathbb{R}^+$ such that for each $x \in \mathbb{R}^+$, there is exactly one $y \in \mathbb{R}^+$ satisfying $$xf(y) + yf(x) \leq 2,$$ we will proceed step by step.
+$$xf(y)+yf(x) \leq 2$$
+
+To find all functions $f: \mathbb{R}^+ \to \mathbb{R}^+$ such that for each $x \in \mathbb{R}^+$, there is exactly one $y \in \mathbb{R}^+$ satisfying
+
+$$xf(y) + yf(x) \leq 2,$$
+
+we will proceed step by step.
 
 *Step 1: Analyze the given inequality*
 
-Given $x \in \mathbb{R}^+$, there exists a unique $y \in \mathbb{R}^+$ such that $$xf(y) + yf(x) \leq 2.$$ We need to explore the implications of this condition.
+Given $x \in \mathbb{R}^+$, there exists a unique $y \in \mathbb{R}^+$ such that
+
+$$xf(y) + yf(x) \leq 2.$$
+
+We need to explore the implications of this condition.
 
 *Step 2: Consider the case $x = y$*
 
-Substitute $y = x$ into the inequality: $$xf(x) + xf(x) = 2xf(x) \leq 2.$$ This simplifies to: $$xf(x) \leq 1.$$ Thus, for all $x \in \mathbb{R}^+$, $$f(x) \leq \frac{1}{x}.$$
+Substitute $y = x$ into the inequality:
+
+$$xf(x) + xf(x) = 2xf(x) \leq 2.$$
+
+This simplifies to:
+
+$$xf(x) \leq 1.$$
+
+Thus, for all $x \in \mathbb{R}^+$,
+
+$$f(x) \leq \frac{1}{x}.$$
 
 *Step 3: Consider the uniqueness condition*
 
@@ -1425,7 +1475,19 @@ For each $x \in \mathbb{R}^+$, there is exactly one $y \in \mathbb{R}^+$ such th
 
 *Step 4: Test the function $f(x) = \frac{1}{x}$*
 
-Consider the function $f(x) = \frac{1}{x}$. Substitute $f(x) = \frac{1}{x}$ and $f(y) = \frac{1}{y}$ into the inequality: $$x \cdot \frac{1}{y} + y \cdot \frac{1}{x} = \frac{x}{y} + \frac{y}{x}.$$ We need: $$\frac{x}{y} + \frac{y}{x} \leq 2.$$ Using the AM-GM inequality, we know: $$\frac{x}{y} + \frac{y}{x} \geq 2.$$ Equality holds if and only if $\frac{x}{y} = 1$, which implies $x = y$.
+Consider the function $f(x) = \frac{1}{x}$. Substitute $f(x) = \frac{1}{x}$ and $f(y) = \frac{1}{y}$ into the inequality:
+
+$$x \cdot \frac{1}{y} + y \cdot \frac{1}{x} = \frac{x}{y} + \frac{y}{x}.$$
+
+We need:
+
+$$\frac{x}{y} + \frac{y}{x} \leq 2.$$
+
+Using the AM-GM inequality, we know:
+
+$$\frac{x}{y} + \frac{y}{x} \geq 2.$$
+
+Equality holds if and only if $\frac{x}{y} = 1$, which implies $x = y$.
 
 Thus, for $f(x) = \frac{1}{x}$, the inequality $xf(y) + yf(x) \leq 2$ holds if and only if $x = y$. This satisfies the condition that there is exactly one $y$ for each $x$.
 
@@ -1433,51 +1495,75 @@ Thus, for $f(x) = \frac{1}{x}$, the inequality $xf(y) + yf(x) \leq 2$ holds if a
 
 Suppose there exists another function $g: \mathbb{R}^+ \to \mathbb{R}^+$ such that $g(x) \neq \frac{1}{x}$ for some $x$. Then, for some $x$, $g(x) < \frac{1}{x}$ or $g(x) > \frac{1}{x}$.
 
-\- If $g(x) < \frac{1}{x}$, then $xg(y) + yg(x)$ might not satisfy the inequality for all $y$. - If $g(x) > \frac{1}{x}$, then $xg(y) + yg(x)$ might exceed 2 for some $y$.
+- If $g(x) < \frac{1}{x}$, then $xg(y) + yg(x)$ might not satisfy the inequality for all $y$.
+- If $g(x) > \frac{1}{x}$, then $xg(y) + yg(x)$ might exceed 2 for some $y$.
 
 Thus, any function other than $f(x) = \frac{1}{x}$ would not satisfy the uniqueness condition.
 
 *Conclusion*
 
-The only function $f: \mathbb{R}^+ \to \mathbb{R}^+$ that satisfies the given condition is: $$\boxed{f(x) = \frac{1}{x}}.$$
+The only function $f: \mathbb{R}^+ \to \mathbb{R}^+$ that satisfies the given condition is:
+
+$$\boxed{f(x) = \frac{1}{x}}.$$
 
 **Problem from International Zhautykov Olympiad 2020**
 
-Let $Z$ be the set of all integers. Find all the function $f: Z \to Z$ such that $$f(4x+3y)=f(3x+y)+f(x+2y)$$ For all integers $x,y$
+Let $Z$ be the set of all integers. Find all the function $f: Z \to Z$ such that
 
-**Qwen2-Math-72B-Instruct Solution**
+$$f(4x+3y)=f(3x+y)+f(x+2y)$$
 
-To find all functions $f: \mathbb{Z} \to \mathbb{Z}$ that satisfy the functional equation $$f(4x + 3y) = f(3x + y) + f(x + 2y)$$ for all integers $x$ and $y$, we will proceed step by step.
+For all integers $x,y$
+
+To find all functions $f: \mathbb{Z} \to \mathbb{Z}$ that satisfy the functional equation
+
+$$f(4x + 3y) = f(3x + y) + f(x + 2y)$$
+
+for all integers $x$ and $y$, we will proceed step by step.
 
 #### Step 1: Initial Substitution
 
 First, let’s substitute specific values for $x$ and $y$ to gain insight into the function.
 
-#####  Substitution 1: $x = 0$
+##### Substitution 1: $x = 0$
 
-$$f(4 \cdot 0 + 3y) = f(3 \cdot 0 + y) + f(0 + 2y)$$ $$f(3y) = f(y) + f(2y)$$
+$$f(4 \cdot 0 + 3y) = f(3 \cdot 0 + y) + f(0 + 2y)$$
 
-#####  Substitution 2: $y = 0$
+$$f(3y) = f(y) + f(2y)$$
 
-$$f(4x + 3 \cdot 0) = f(3x + 0) + f(x + 2 \cdot 0)$$ $$f(4x) = f(3x) + f(x)$$
+##### Substitution 2: $y = 0$
+
+$$f(4x + 3 \cdot 0) = f(3x + 0) + f(x + 2 \cdot 0)$$
+
+$$f(4x) = f(3x) + f(x)$$
 
 #### Step 2: Exploring Further Substitutions
 
-We now have two equations: 1. $f(3y) = f(y) + f(2y)$ 2. $f(4x) = f(3x) + f(x)$
+We now have two equations:
 
-#####  Substitution 3: $y = 1$ in the first equation
+1. $f(3y) = f(y) + f(2y)$
+2. $f(4x) = f(3x) + f(x)$
 
-$$f(3 \cdot 1) = f(1) + f(2 \cdot 1)$$ $$f(3) = f(1) + f(2)$$
+##### Substitution 3: $y = 1$ in the first equation
 
-#####  Substitution 4: $x = 1$ in the second equation
+$$f(3 \cdot 1) = f(1) + f(2 \cdot 1)$$
 
-$$f(4 \cdot 1) = f(3 \cdot 1) + f(1)$$ $$f(4) = f(3) + f(1)$$
+$$f(3) = f(1) + f(2)$$
+
+##### Substitution 4: $x = 1$ in the second equation
+
+$$f(4 \cdot 1) = f(3 \cdot 1) + f(1)$$
+
+$$f(4) = f(3) + f(1)$$
 
 #### Step 3: Using the Equations to Find a Pattern
 
-We have: $$f(3) = f(1) + f(2)$$ $$f(4) = f(3) + f(1)$$
+We have:
 
-Substitute $f(3)$ from the first equation into the second equation: $$f(4) = (f(1) + f(2)) + f(1)$$ $$f(4) = 2f(1) + f(2)$$
+Substitute $f(3)$ from the first equation into the second equation:
+
+$$f(4) = (f(1) + f(2)) + f(1)$$
+
+$$f(4) = 2f(1) + f(2)$$
 
 #### Step 4: Generalizing the Function
 
@@ -1485,9 +1571,21 @@ We hypothesize that $f$ might be a linear function. Let’s assume $f(x) = kx$ f
 
 ##### Verification
 
-Substitute $f(x) = kx$ into the original functional equation: $$f(4x + 3y) = k(4x + 3y)$$ $$f(3x + y) = k(3x + y)$$ $$f(x + 2y) = k(x + 2y)$$
+Substitute $f(x) = kx$ into the original functional equation:
 
-The original equation becomes: $$k(4x + 3y) = k(3x + y) + k(x + 2y)$$ $$4kx + 3ky = 3kx + ky + kx + 2ky$$ $$4kx + 3ky = 4kx + 3ky$$
+$$f(4x + 3y) = k(4x + 3y)$$
+
+$$f(3x + y) = k(3x + y)$$
+
+$$f(x + 2y) = k(x + 2y)$$
+
+The original equation becomes:
+
+$$k(4x + 3y) = k(3x + y) + k(x + 2y)$$
+
+$$4kx + 3ky = 3kx + ky + kx + 2ky$$
+
+$$4kx + 3ky = 4kx + 3ky$$
 
 This equation holds true for all $x$ and $y$, confirming that $f(x) = kx$ is a solution.
 
@@ -1495,47 +1593,109 @@ This equation holds true for all $x$ and $y$, confirming that $f(x) = kx$ is a s
 
 The only functions $f: \mathbb{Z} \to \mathbb{Z}$ that satisfy the given functional equation are of the form $f(x) = kx$ for some integer $k$.
 
-Thus, the final answer is: $$\boxed{f(x) = kx \text{ for some integer } k}$$
+$$\boxed{f(x) = kx \text{ for some integer } k}$$
 
 **Problem From Baltic Way 2023**
 
-Find all functions $f: \mathbb{R} \rightarrow \mathbb{R}$ such that $$f(f(x)+y)+xf(y)=f(xy+y)+f(x)$$ for reals $x, y$.
+Find all functions $f: \mathbb{R} \rightarrow \mathbb{R}$ such that
+
+$$f(f(x)+y)+xf(y)=f(xy+y)+f(x)$$
+
+for reals $x, y$.
 
 **Qwen2-Math-72B-Instruct Solution:**
 
-To find all functions $f: \mathbb{R} \rightarrow \mathbb{R}$ that satisfy the functional equation $$f(f(x) + y) + x f(y) = f(xy + y) + f(x),$$ we will proceed step by step.
+To find all functions $f: \mathbb{R} \rightarrow \mathbb{R}$ that satisfy the functional equation
+
+$$f(f(x) + y) + x f(y) = f(xy + y) + f(x),$$
 
 #### Step 1: Initial Substitution
 
-First, let’s substitute $y = 0$ into the equation: $$f(f(x) + 0) + x f(0) = f(x \cdot 0 + 0) + f(x).$$ This simplifies to: $$f(f(x)) + x f(0) = f(0) + f(x).$$ Rearranging terms, we get: $$f(f(x)) = f(x) + f(0) - x f(0).$$
+First, let’s substitute $y = 0$ into the equation:
+
+$$f(f(x) + 0) + x f(0) = f(x \cdot 0 + 0) + f(x).$$
+
+This simplifies to:
+
+$$f(f(x)) + x f(0) = f(0) + f(x).$$
+
+Rearranging terms, we get:
+
+$$f(f(x)) = f(x) + f(0) - x f(0).$$
 
 #### Step 2: Analyzing the Simplified Equation
 
-Let $c = f(0)$. The equation becomes: $$f(f(x)) = f(x) + c - x c.$$
+Let $c = f(0)$. The equation becomes:
+
+$$f(f(x)) = f(x) + c - x c.$$
 
 #### Step 3: Substituting $x = 0$
 
-Next, substitute $x = 0$ into the original equation: $$f(f(0) + y) + 0 \cdot f(y) = f(0 \cdot y + y) + f(0).$$ This simplifies to: $$f(c + y) = f(y) + c.$$
+Next, substitute $x = 0$ into the original equation:
+
+$$f(f(0) + y) + 0 \cdot f(y) = f(0 \cdot y + y) + f(0).$$
+
+This simplifies to:
+
+$$f(c + y) = f(y) + c.$$
 
 #### Step 4: Substituting $y = -c$
 
-Substitute $y = -c$ into the equation $f(c + y) = f(y) + c$: $$f(c - c) = f(-c) + c.$$ This simplifies to: $$f(0) = f(-c) + c.$$ Since $f(0) = c$, we have: $$c = f(-c) + c.$$ Subtracting $c$ from both sides, we get: $$f(-c) = 0.$$
+Substitute $y = -c$ into the equation $f(c + y) = f(y) + c$:
+
+$$f(c - c) = f(-c) + c.$$
+
+This simplifies to:
+
+$$f(0) = f(-c) + c.$$
+
+Since $f(0) = c$, we have:
+
+$$c = f(-c) + c.$$
+
+Subtracting $c$ from both sides, we get:
+
+$$f(-c) = 0.$$
 
 #### Step 5: Substituting $y = -f(x)$
 
-Substitute $y = -f(x)$ into the original equation: $$f(f(x) - f(x)) + x f(-f(x)) = f(x(-f(x)) - f(x)) + f(x).$$ This simplifies to: $$f(0) + x f(-f(x)) = f(-x f(x) - f(x)) + f(x).$$ Since $f(0) = c$, we have: $$c + x f(-f(x)) = f(-x f(x) - f(x)) + f(x).$$
+Substitute $y = -f(x)$ into the original equation:
+
+$$f(f(x) - f(x)) + x f(-f(x)) = f(x(-f(x)) - f(x)) + f(x).$$
+
+This simplifies to:
+
+$$f(0) + x f(-f(x)) = f(-x f(x) - f(x)) + f(x).$$
+
+$$c + x f(-f(x)) = f(-x f(x) - f(x)) + f(x).$$
 
 #### Step 6: Considering $f(x) = 0$
 
-Assume $f(x) = 0$ for all $x$. Substitute $f(x) = 0$ into the original equation: $$f(0 + y) + x f(y) = f(xy + y) + f(x).$$ This simplifies to: $$f(y) + 0 = f(y) + 0,$$ which is always true.
+Assume $f(x) = 0$ for all $x$. Substitute $f(x) = 0$ into the original equation:
+
+$$f(0 + y) + x f(y) = f(xy + y) + f(x).$$
+
+This simplifies to:
+
+$$f(y) + 0 = f(y) + 0,$$
+
+which is always true.
 
 #### Step 7: Verifying $f(x) = x$
 
-Assume $f(x) = x$. Substitute $f(x) = x$ into the original equation: $$f(x + y) + x f(y) = f(xy + y) + f(x).$$ This simplifies to: $$x + y + xy = xy + y + x,$$ which is always true.
+Assume $f(x) = x$. Substitute $f(x) = x$ into the original equation:
+
+$$f(x + y) + x f(y) = f(xy + y) + f(x).$$
+
+This simplifies to:
+
+$$x + y + xy = xy + y + x,$$
 
 #### Conclusion
 
-The only functions that satisfy the given functional equation are $f(x) = 0$ and $f(x) = x$. Therefore, the solutions are: $$\boxed{f(x) = 0 \text{ or } f(x) = x}.$$
+The only functions that satisfy the given functional equation are $f(x) = 0$ and $f(x) = x$. Therefore, the solutions are:
+
+$$\boxed{f(x) = 0 \text{ or } f(x) = x}.$$
 
 ## A.3 Counting & Probability
 
@@ -1543,11 +1703,9 @@ The only functions that satisfy the given functional equation are $f(x) = 0$ and
 
 A long time ago, there existed Martians with $3$ different colours: red, green and blue. As Mars was devastated by an intergalactic war, only $2$ Martians of each colours survived. In order to reconstruct the Martian population, they decided to use a machine that transforms two Martians of distinct colours into four Martians of colour different to the two initial ones. For example, if a red Martian and a blue Martian use the machine, they’ll be transformed into four green Martians.
 
-a\) Is it possible that, after using that machine finitely many times, we have $2022$ red Martians, $2022$ green Martians and $2022$ blue Martians?
+a) Is it possible that, after using that machine finitely many times, we have $2022$ red Martians, $2022$ green Martians and $2022$ blue Martians?
 
-b\) Is it possible that, after using that machine finitely many times, we have $2021$ red Martians, $2022$ green Martians and $2023$ blue Martians?
-
-**Qwen2-Math-72B-Instruct Solution**
+b) Is it possible that, after using that machine finitely many times, we have $2021$ red Martians, $2022$ green Martians and $2023$ blue Martians?
 
 Let’s analyze the problem step by step.
 
@@ -1555,9 +1713,17 @@ Let’s analyze the problem step by step.
 
 We start with 2 red, 2 green, and 2 blue Martians. The machine transforms two Martians of distinct colors into four Martians of the third color. We need to determine if it is possible to end up with 2022 red, 2022 green, and 2022 blue Martians.
 
-First, let’s consider the parity (odd or even nature) of the number of Martians of each color. Initially, we have: - 2 red (even) - 2 green (even) - 2 blue (even)
+First, let’s consider the parity (odd or even nature) of the number of Martians of each color. Initially, we have:
 
-Each transformation changes the parity of the number of Martians of the two initial colors and the parity of the number of Martians of the third color. Specifically: - If we transform 1 red and 1 green Martian, we get 4 blue Martians. This changes the parity of red and green Martians from even to odd, and the parity of blue Martians from even to odd. - If we transform 1 red and 1 blue Martian, we get 4 green Martians. This changes the parity of red and blue Martians from even to odd, and the parity of green Martians from even to odd. - If we transform 1 green and 1 blue Martian, we get 4 red Martians. This changes the parity of green and blue Martians from even to odd, and the parity of red Martians from even to odd.
+- 2 red (even)
+- 2 green (even)
+- 2 blue (even)
+
+Each transformation changes the parity of the number of Martians of the two initial colors and the parity of the number of Martians of the third color. Specifically:
+
+- If we transform 1 red and 1 green Martian, we get 4 blue Martians. This changes the parity of red and green Martians from even to odd, and the parity of blue Martians from even to odd.
+- If we transform 1 red and 1 blue Martian, we get 4 green Martians. This changes the parity of red and blue Martians from even to odd, and the parity of green Martians from even to odd.
+- If we transform 1 green and 1 blue Martian, we get 4 red Martians. This changes the parity of green and blue Martians from even to odd, and the parity of red Martians from even to odd.
 
 In all cases, the parity of the number of Martians of each color changes from even to odd or from odd to even. Therefore, after any number of transformations, the parity of the number of Martians of each color will always be the same as it was initially.
 
@@ -1565,13 +1731,15 @@ Since initially all three colors have an even number of Martians, after any numb
 
 Given that 2022 is an even number, it is possible to have 2022 red, 2022 green, and 2022 blue Martians after a finite number of transformations.
 
-Thus, the answer to part (a) is: $$\boxed{\text{Yes}}$$
+Thus, the answer to part (a) is:
+
+$$\boxed{\text{Yes}}$$
 
 #### Part (b)
 
 We start again with 2 red, 2 green, and 2 blue Martians. We need to determine if it is possible to end up with 2021 red, 2022 green, and 2023 blue Martians.
 
-As in part (a), we consider the parity of the number of Martians of each color. Initially, we have: - 2 red (even) - 2 green (even) - 2 blue (even)
+As in part (a), we consider the parity of the number of Martians of each color. Initially, we have:
 
 Each transformation changes the parity of the number of Martians of the two initial colors and the parity of the number of Martians of the third color. Therefore, after any number of transformations, the parity of the number of Martians of each color will always be the same as it was initially.
 
@@ -1579,33 +1747,44 @@ Since initially all three colors have an even number of Martians, after any numb
 
 Given that 2021 is an odd number, it is impossible to have 2021 red Martians after any number of transformations. Similarly, 2023 is an odd number, making it impossible to have 2023 blue Martians.
 
-Thus, the answer to part (b) is: $$\boxed{\text{No}}$$
+Thus, the answer to part (b) is:
+
+$$\boxed{\text{No}}$$
 
 **Problem From Balkan MO 2023**
 
 Joe and Penny play a game. Initially there are $5000$ stones in a pile, and the two players remove stones from the pile by making a sequence of moves. On the $k$-th move, any number of stones between $1$ and $k$ inclusive may be removed. Joe makes the odd-numbered moves and Penny makes the even-numbered moves. The player who removes the very last stone is the winner. Who wins if both players play perfectly?
 
-**Qwen2-Math-72B-Instruct Solution**
-
 To determine the winner of the game, we need to analyze the strategy and the sequence of moves. Let’s break down the problem step by step.
 
-1\. \*\*Understanding the Game Rules:\*\* - Initially, there are 5000 stones. - Joe makes the first move (odd-numbered move), Penny makes the second move (even-numbered move), and so on. - On the $k$-th move, a player can remove between 1 and $k$ stones. - The player who removes the last stone wins.
+1. **Understanding the Game Rules:**
+   - Initially, there are 5000 stones.
+   - Joe makes the first move (odd-numbered move), Penny makes the second move (even-numbered move), and so on.
+   - On the $k$-th move, a player can remove between 1 and $k$ stones.
+   - The player who removes the last stone wins.
 
-2\. \*\*Key Insight:\*\* - The game is symmetric in the sense that the number of stones a player can remove on their turn increases linearly with the move number. - The total number of moves in the game is equal to the number of stones initially in the pile, which is 5000.
+2. **Key Insight:**
+   - The game is symmetric in the sense that the number of stones a player can remove on their turn increases linearly with the move number.
+   - The total number of moves in the game is equal to the number of stones initially in the pile, which is 5000.
 
-3\. \*\*Total Number of Moves:\*\* - Since there are 5000 stones, there will be 5000 moves in total. - Joe makes the odd-numbered moves: 1st, 3rd, 5th, ..., 4999th. - Penny makes the even-numbered moves: 2nd, 4th, 6th, ..., 5000th.
+3. **Total Number of Moves:**
+   - Since there are 5000 stones, there will be 5000 moves in total.
+   - Joe makes the odd-numbered moves: 1st, 3rd, 5th, ..., 4999th.
+   - Penny makes the even-numbered moves: 2nd, 4th, 6th, ..., 5000th.
 
-4\. \*\*Determining the Winner:\*\* - The last move (5000th move) is an even-numbered move. - Therefore, Penny will make the last move.
+4. **Determining the Winner:**
+   - The last move (5000th move) is an even-numbered move.
+   - Therefore, Penny will make the last move.
 
-5\. \*\*Conclusion:\*\* - Since Penny makes the last move, she will be the one to remove the last stone. - Hence, Penny wins the game if both players play perfectly.
+5. **Conclusion:**
+   - Since Penny makes the last move, she will be the one to remove the last stone.
+   - Hence, Penny wins the game if both players play perfectly.
 
-Thus, the final answer is: $$\boxed{\text{Penny}}$$
+$$\boxed{\text{Penny}}$$
 
 **Problem From Math Odyssey**
 
 The school offers 10 elective courses, and each student can enroll in any number of courses. The director selects $k$ students, where although each student’s combination of courses is different, any two students have at least one course in common. At this point, it is found that any student outside these $k$ students cannot be classmates with these $k$ students regardless of how they enroll (having one course in common is enough to be classmates). Find the maximum number of $k$.
-
-**Qwen2-Math-72B-Instruct Solution**
 
 To solve this problem, we need to determine the maximum number of students $k$ such that each student has a unique combination of elective courses, any two students share at least one course, and no student outside these $k$ students can be classmates with all of them. This means that the set of students chosen must cover all possible courses in such a way that any new student would have to share a course with at least one of the chosen students.
 
@@ -1625,71 +1804,110 @@ Thus, the maximum number of students $k$ is $\boxed{512}$.
 
 Let $ABC$ be a triangle with $\angle A = 90^{\circ}$. Points $D$ and $E$ lie on sides $AC$ and $AB$, respectively, such that $\angle ABD = \angle DBC$ and $\angle ACE = \angle ECB$. Segments $BD$ and $CE$ meet at $I$. Determine whether or not it is possible for segments $AB$, $AC$, $BI$, $ID$, $CI$, $IE$ to all have integer lengths.
 
-**Qwen2-Math-72B-Instruct Solution**
-
 To determine whether it is possible for segments $AB$, $AC$, $BI$, $ID$, $CI$, and $IE$ to all have integer lengths in triangle $ABC$ with $\angle A = 90^\circ$, we start by analyzing the given conditions and properties of the triangle.
 
-Given: - $\angle A = 90^\circ$ - $\angle ABD = \angle DBC$ - $\angle ACE = \angle ECB$ - Segments $BD$ and $CE$ intersect at $I$
+Given:
+
+- $\angle A = 90^\circ$
+- $\angle ABD = \angle DBC$
+- $\angle ACE = \angle ECB$
+- Segments $BD$ and $CE$ intersect at $I$
 
 First, note that since $\angle A = 90^\circ$, triangle $ABC$ is a right triangle with $A$ as the right angle. Points $D$ and $E$ are such that $BD$ and $CE$ are angle bisectors of $\angle ABC$ and $\angle ACB$, respectively. Therefore, $I$ is the incenter of triangle $ABC$.
 
 #### Step 1: Coordinates and Lengths
 
-Assume $A$ is at the origin $(0, 0)$, $B$ is at $(a, 0)$, and $C$ is at $(0, b)$. The lengths of the sides are: - $AB = a$ - $AC = b$ - $BC = \sqrt{a^2 + b^2}$
+Assume $A$ is at the origin $(0, 0)$, $B$ is at $(a, 0)$, and $C$ is at $(0, b)$. The lengths of the sides are:
+
+- $AB = a$
+- $AC = b$
+- $BC = \sqrt{a^2 + b^2}$
 
 #### Step 2: Incenter Coordinates
 
-The incenter $I$ of a right triangle with legs $a$ and $b$ and hypotenuse $\sqrt{a^2 + b^2}$ is located at: $$I = \left( \frac{a}{2}, \frac{b}{2} \right)$$
+The incenter $I$ of a right triangle with legs $a$ and $b$ and hypotenuse $\sqrt{a^2 + b^2}$ is located at:
+
+$$I = \left( \frac{a}{2}, \frac{b}{2} \right)$$
 
 #### Step 3: Lengths of Segments $BI$ and $CI$
 
-Using the distance formula, we calculate $BI$ and $CI$: $$BI = \sqrt{\left( a - \frac{a}{2} \right)^2 + \left( 0 - \frac{b}{2} \right)^2} = \sqrt{\left( \frac{a}{2} \right)^2 + \left( \frac{b}{2} \right)^2} = \frac{\sqrt{a^2 + b^2}}{2}$$ $$CI = \sqrt{\left( 0 - \frac{a}{2} \right)^2 + \left( b - \frac{b}{2} \right)^2} = \sqrt{\left( \frac{a}{2} \right)^2 + \left( \frac{b}{2} \right)^2} = \frac{\sqrt{a^2 + b^2}}{2}$$
+Using the distance formula, we calculate $BI$ and $CI$:
+
+$$BI = \sqrt{\left( a - \frac{a}{2} \right)^2 + \left( 0 - \frac{b}{2} \right)^2} = \sqrt{\left( \frac{a}{2} \right)^2 + \left( \frac{b}{2} \right)^2} = \frac{\sqrt{a^2 + b^2}}{2}$$
+
+$$CI = \sqrt{\left( 0 - \frac{a}{2} \right)^2 + \left( b - \frac{b}{2} \right)^2} = \sqrt{\left( \frac{a}{2} \right)^2 + \left( \frac{b}{2} \right)^2} = \frac{\sqrt{a^2 + b^2}}{2}$$
 
 #### Step 4: Lengths of Segments $ID$ and $IE$
 
-Since $D$ and $E$ are points on $AC$ and $AB$ respectively, and $I$ is the incenter, $ID$ and $IE$ are the distances from the incenter to the sides of the triangle. For a right triangle, these distances are given by: $$ID = IE = r = \frac{a + b - \sqrt{a^2 + b^2}}{2}$$
+Since $D$ and $E$ are points on $AC$ and $AB$ respectively, and $I$ is the incenter, $ID$ and $IE$ are the distances from the incenter to the sides of the triangle. For a right triangle, these distances are given by:
+
+$$ID = IE = r = \frac{a + b - \sqrt{a^2 + b^2}}{2}$$
 
 #### Step 5: Integer Lengths
 
-For $AB$, $AC$, $BI$, $ID$, $CI$, and $IE$ to all be integers, the following must hold: - $a$ and $b$ are integers - $\frac{\sqrt{a^2 + b^2}}{2}$ is an integer - $\frac{a + b - \sqrt{a^2 + b^2}}{2}$ is an integer
+For $AB$, $AC$, $BI$, $ID$, $CI$, and $IE$ to all be integers, the following must hold:
+
+- $a$ and $b$ are integers
+- $\frac{\sqrt{a^2 + b^2}}{2}$ is an integer
+- $\frac{a + b - \sqrt{a^2 + b^2}}{2}$ is an integer
 
 #### Step 6: Analysis
 
-For $\frac{\sqrt{a^2 + b^2}}{2}$ to be an integer, $\sqrt{a^2 + b^2}$ must be an even integer. Let $\sqrt{a^2 + b^2} = 2k$ for some integer $k$. Then: $$a^2 + b^2 = 4k^2$$
+For $\frac{\sqrt{a^2 + b^2}}{2}$ to be an integer, $\sqrt{a^2 + b^2}$ must be an even integer. Let $\sqrt{a^2 + b^2} = 2k$ for some integer $k$. Then:
+
+$$a^2 + b^2 = 4k^2$$
 
 For $\frac{a + b - \sqrt{a^2 + b^2}}{2}$ to be an integer, $a + b - 2k$ must be even. Since $a$ and $b$ are integers, $a + b$ must be even.
 
 #### Conclusion
 
-Given the constraints, it is possible to find integer values for $a$ and $b$ such that all the conditions are satisfied. For example, if $a = 3$ and $b = 4$, then: - $AB = 3$ - $AC = 4$ - $BC = 5$ - $BI = CI = \frac{5}{2} = 2.5$ (not an integer)
+Given the constraints, it is possible to find integer values for $a$ and $b$ such that all the conditions are satisfied. For example, if $a = 3$ and $b = 4$, then:
+
+- $AB = 3$
+- $AC = 4$
+- $BC = 5$
+- $BI = CI = \frac{5}{2} = 2.5$ (not an integer)
 
 Thus, it is not possible for all segments $AB$, $AC$, $BI$, $ID$, $CI$, and $IE$ to have integer lengths simultaneously.
 
-$$\boxed{\text{No}}$$
-
 **Problem from JBMO Shortlist 2011**
 
-Let $AD,BF$ and ${CE}$ be the altitudes of $\vartriangle ABC$. A line passing through ${D}$ and parallel to ${AB}$intersects the line ${EF}$at the point ${G}$. If ${H}$ is the orthocenter of $\vartriangle ABC$, find the angle ${\angle{CGH}}$.
-
-**Qwen2-Math-72B-Instruct Solution**
+Let $AD,BF$ and $CE$ be the altitudes of $\vartriangle ABC$. A line passing through $D$ and parallel to $AB$ intersects the line $EF$ at the point $G$. If $H$ is the orthocenter of $\vartriangle ABC$, find the angle $\angle CGH$.
 
 To solve for the angle $\angle CGH$ in the given triangle $\triangle ABC$ with altitudes $AD$, $BF$, and $CE$ intersecting at the orthocenter $H$, and a line through $D$ parallel to $AB$ intersecting $EF$ at $G$, we will follow these steps:
 
-1\. **Identify Key Points and Properties:** - $D$ is the foot of the altitude from $A$ to $BC$. - $E$ is the foot of the altitude from $B$ to $AC$. - $F$ is the foot of the altitude from $C$ to $AB$. - $H$ is the orthocenter of $\triangle ABC$. - $G$ is the intersection of the line through $D$ parallel to $AB$ and the line $EF$.
+1. **Identify Key Points and Properties:**
+   - $D$ is the foot of the altitude from $A$ to $BC$.
+   - $E$ is the foot of the altitude from $B$ to $AC$.
+   - $F$ is the foot of the altitude from $C$ to $AB$.
+   - $H$ is the orthocenter of $\triangle ABC$.
+   - $G$ is the intersection of the line through $D$ parallel to $AB$ and the line $EF$.
 
-2\. **Use the Property of the Orthocenter:** - The orthocenter $H$ lies on the altitudes $AD$, $BF$, and $CE$. - The points $D$, $E$, and $F$ are collinear with $H$ on the respective altitudes.
+2. **Use the Property of the Orthocenter:**
+   - The orthocenter $H$ lies on the altitudes $AD$, $BF$, and $CE$.
+   - The points $D$, $E$, and $F$ are collinear with $H$ on the respective altitudes.
 
-3\. **Analyze the Parallel Line:** - Since $DG \parallel AB$, $\angle ADG = \angle DAB$ (corresponding angles).
+3. **Analyze the Parallel Line:**
+   - Since $DG \parallel AB$, $\angle ADG = \angle DAB$ (corresponding angles).
 
-4\. **Consider the Cyclic Quadrilateral:** - The quadrilateral $AEHF$ is cyclic because $\angle AEH = \angle AFH = 90^\circ$. - Therefore, $\angle EHF = 180^\circ - \angle EAF$.
+4. **Consider the Cyclic Quadrilateral:**
+   - The quadrilateral $AEHF$ is cyclic because $\angle AEH = \angle AFH = 90^\circ$.
+   - Therefore, $\angle EHF = 180^\circ - \angle EAF$.
+5. **Use the Parallel Line Property Again:**
+   - Since $DG \parallel AB$, $\angle DGE = \angle BAE$ (alternate interior angles).
 
-5\. **Use the Parallel Line Property Again:** - Since $DG \parallel AB$, $\angle DGE = \angle BAE$ (alternate interior angles).
+6. **Relate Angles in Cyclic Quadrilateral:**
+   - In $\triangle AEF$, $\angle EAF = \angle EHF$ because they are opposite angles in the cyclic quadrilateral $AEHF$.
 
-6\. **Relate Angles in Cyclic Quadrilateral:** - In $\triangle AEF$, $\angle EAF = \angle EHF$ because they are opposite angles in the cyclic quadrilateral $AEHF$.
+7. **Determine $\angle CGH$:**
+   - Since $G$ lies on $EF$ and $DG \parallel AB$, $\angle DGE = \angle BAE$.
+   - $\angle BAE = \angle EAF$ (as established).
+   - Therefore, $\angle DGE = \angle EAF$.
 
-7\. **Determine $\angle CGH$:** - Since $G$ lies on $EF$ and $DG \parallel AB$, $\angle DGE = \angle BAE$. - $\angle BAE = \angle EAF$ (as established). - Therefore, $\angle DGE = \angle EAF$.
+8. **Final Angle Calculation:**
+   - Since $\angle EAF = \angle EHF$ and $\angle EHF = 90^\circ$ (as $H$ is the orthocenter and $E$ and $F$ are feet of perpendiculars), we have:
 
-8\. **Final Angle Calculation:** - Since $\angle EAF = \angle EHF$ and $\angle EHF = 90^\circ$ (as $H$ is the orthocenter and $E$ and $F$ are feet of perpendiculars), we have: $$\angle CGH = \angle EHF = 90^\circ.$$
+      $$\angle CGH = \angle EHF = 90^\circ.$$
 
 Thus, the angle $\angle CGH$ is $\boxed{90^\circ}$.
 
@@ -1699,7 +1917,7 @@ Fig 5 to Fig 10 show the prompts used in evaluating the base models. Fig 11 t
 
 ![](images/6b4c851e55982111201118a5c684c40055a3c01ebd8d8af815132e720168080c.webp)
 
-Figure 5: The prompt used in evaluating GSM8K on the base models. For friendly presentation, we denote a line break as a "<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∖</mi><annotation encoding="application/x-tex">\backslash</annotation></semantics></math>newline".
+Figure 5: The prompt used in evaluating GSM8K on the base models. For friendly presentation, we denote a line break as a "\newline".
 
 ![](images/190f590c8f239e4bf487e708902221bc089af60303476205a87306a205f66ffe.webp)
 

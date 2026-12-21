@@ -20,7 +20,7 @@ To this end, we present TranslateGemma, an open variant of the Gemma 3 foundati
 
 Our SFT approach leverages a blend of human-translated and synthetically-generated parallel texts, carefully curated to improve translation quality without compromising the model’s general capabilities. The RL phase employs a combination of reward models designed to optimize translation quality. We demonstrate the efficacy of TranslateGemma on the WMT25 and WMT24 datasets, showing substantial gains across 55 language pairs.
 
-Furthermore, TranslateGemma retains the inherent multimodal capabilities of the original Gemma 3 model. Our experiments on the Vistra corpus \[16\] indicate that the enhancements in text translation also positively impact image translation performance, showcasing the model’s versatility. We believe the release of TranslateGemma will provide a valuable resource for researchers and practitioners in the field of machine translation.
+Furthermore, TranslateGemma retains the inherent multimodal capabilities of the original Gemma 3 model. Our experiments on the Vistra corpus [16] indicate that the enhancements in text translation also positively impact image translation performance, showcasing the model’s versatility. We believe the release of TranslateGemma will provide a valuable resource for researchers and practitioners in the field of machine translation.
 
 # 2 Training data
 
@@ -28,15 +28,15 @@ We use two types of data for the training of the models, most of it shared betwe
 
 ## 2.1 Synthetic Gemini-Generated Translation Data
 
-Our goal is to generate high-quality synthetic data for each language, as this has been shown to greatly improve translation quality \[4\]. As the source of monolingual data we use the MADLAD-400 corpus \[10\].
+Our goal is to generate high-quality synthetic data for each language, as this has been shown to greatly improve translation quality [4]. As the source of monolingual data we use the MADLAD-400 corpus [10].
 
-We aim to produce up to 10K synthetic examples per language pair. In order to select the source sentences that potentially benefit more from the synthetic data generation, we first bucket the original segments by length. We then sample each bucket to obtain 1 million source segments for each language pair we wish to generate synthetic data for. We then run a preliminary filtering step across these source segments where we take 2 samples from Gemini 2.5 Flash, once using greedy decoding and once sampled with a temperature of $1.0$ and compare their scores according to MetricX 24-QE \[9\]. We select the sources where the sample achieves the largest improvement over the greedy decoding. The intuition behind this source filtering approach is that we wish to select sources that will benefit the most from 128-sample QE decoding, so we use 2 samples as a low-cost approximation.
+We aim to produce up to 10K synthetic examples per language pair. In order to select the source sentences that potentially benefit more from the synthetic data generation, we first bucket the original segments by length. We then sample each bucket to obtain 1 million source segments for each language pair we wish to generate synthetic data for. We then run a preliminary filtering step across these source segments where we take 2 samples from Gemini 2.5 Flash, once using greedy decoding and once sampled with a temperature of $1.0$ and compare their scores according to MetricX 24-QE [9]. We select the sources where the sample achieves the largest improvement over the greedy decoding. The intuition behind this source filtering approach is that we wish to select sources that will benefit the most from 128-sample QE decoding, so we use 2 samples as a low-cost approximation.
 
-After this selection process, for each of the sources for each language pair we generate 128 samples from Gemini 2.5 Flash and then apply a MetricX 24-QE filter to select the best-performing examples. We generate translations of two distinct lengths this way: individual sentences and text blobs of up to 512 tokens. This way we aim to support both translations of individual segments as well as longer texts. For generating these translations we used the same prompt as we used for further training (see Section 5.2). In order to avoid formatting issues or erroneous translations, we apply an additional formatting filtering step, again based on Gemini 2.5 Flash. This methodology was applied for all language pairs that are covered by WMT24 \[2\] plus an additional set of 30 language pairs that are specified in Appendix B.
+After this selection process, for each of the sources for each language pair we generate 128 samples from Gemini 2.5 Flash and then apply a MetricX 24-QE filter to select the best-performing examples. We generate translations of two distinct lengths this way: individual sentences and text blobs of up to 512 tokens. This way we aim to support both translations of individual segments as well as longer texts. For generating these translations we used the same prompt as we used for further training (see Section 5.2). In order to avoid formatting issues or erroneous translations, we apply an additional formatting filtering step, again based on Gemini 2.5 Flash. This methodology was applied for all language pairs that are covered by WMT24 [2] plus an additional set of 30 language pairs that are specified in Appendix B.
 
 ## 2.2 Human-Generated Translation Data
 
-To increase the diversity and script coverage of the data we also include data for additional lower-resource languages. For these languages, we opt to use human-generated parallel data instead. This data comes from the SMOL \[1\] and GATITOS \[8\] datasets. SMOL covers 123 languages and GATITOS covers 170.
+To increase the diversity and script coverage of the data we also include data for additional lower-resource languages. For these languages, we opt to use human-generated parallel data instead. This data comes from the SMOL [1] and GATITOS [8] datasets. SMOL covers 123 languages and GATITOS covers 170.
 
 ## 2.3 Language distribution
 
@@ -58,7 +58,7 @@ Our SFT mixture also includes 30% generic instruction-following data from the or
 
 # 3 Supervised Fine-Tuning
 
-For supervised fine-tuning (SFT), we begin with the released Gemma 3 27B, 12B and 4B checkpoints. We use parallel data including both human-generated texts as well as synthetic data generated by Gemini , as described in Section 2. In addition we use generic instruction-following data. We use the Kauldron SFT tooling[^1] to fine-tune the Gemma 3 checkpoints. For fine-tuning we use the AdaFactor optimizer \[17\] with a learning rate of 0.0001 and a batch size of 64, running for 200k steps. We update all model parameters, but freeze the embedding parameters, as preliminary experiments indicated this helped with translation performance for languages and scripts not covered in the SFT data mix.
+For supervised fine-tuning (SFT), we begin with the released Gemma 3 27B, 12B and 4B checkpoints. We use parallel data including both human-generated texts as well as synthetic data generated by Gemini , as described in Section 2. In addition we use generic instruction-following data. We use the Kauldron SFT tooling[^1] to fine-tune the Gemma 3 checkpoints. For fine-tuning we use the AdaFactor optimizer [17] with a learning rate of 0.0001 and a batch size of 64, running for 200k steps. We update all model parameters, but freeze the embedding parameters, as preliminary experiments indicated this helped with translation performance for languages and scripts not covered in the SFT data mix.
 
 # 4 Reinforcement Learning
 
@@ -66,11 +66,11 @@ We performed reinforcement learning on top of the SFT checkpoint, using an ensem
 
 We used the following metrics as reward models during RL:
 
-- MetricX-24-XXL-QE \[9\], a learned, regression-based translation metric producing a floating point score between 0 (best) and 25 (worst), matching the standard <span data-acronym-label="mqm" data-acronym-form="singular+short">mqm</span> score range \[5\]. MetricX scores were linearly rescaled, using $5.0 - \texttt{score}$, when computing rewards, so that higher scores indicate better quality. Although MetricX can take source, reference, and hypothesis as input, we used it as a QE metric by passing in an empty reference.
+- MetricX-24-XXL-QE [9], a learned, regression-based translation metric producing a floating point score between 0 (best) and 25 (worst), matching the standard <span data-acronym-label="mqm" data-acronym-form="singular+short">mqm</span> score range [5]. MetricX scores were linearly rescaled, using $5.0 - \texttt{score}$, when computing rewards, so that higher scores indicate better quality. Although MetricX can take source, reference, and hypothesis as input, we used it as a QE metric by passing in an empty reference.
 
-- Gemma-AutoMQM-QE, a finetuned AutoMQM model \[3\]. This model was initialized from the Gemma 3-27B-IT checkpoint , and was trained on <span data-acronym-label="mqm" data-acronym-form="singular+short">mqm</span> ratings data from WMT 2020 - WMT 2023 \[11, 5\]. Default <span data-acronym-label="mqm" data-acronym-form="singular+short">mqm</span> weights \[5\] were used in computing (token-level) rewards from AutoMQM outputs. As with MetricX, it ignores the reference translation.
+- Gemma-AutoMQM-QE, a finetuned AutoMQM model [3]. This model was initialized from the Gemma 3-27B-IT checkpoint , and was trained on <span data-acronym-label="mqm" data-acronym-form="singular+short">mqm</span> ratings data from WMT 2020 - WMT 2023 [11, 5]. Default <span data-acronym-label="mqm" data-acronym-form="singular+short">mqm</span> weights [5] were used in computing (token-level) rewards from AutoMQM outputs. As with MetricX, it ignores the reference translation.
 
-- ChrF \[12\], a lexical overlap-based translation metric. This was the only reward model for which the (synthetic) references were used. ChrF scores were scaled by a factor of two to be on approximately the same scale as the other rewards.
+- ChrF [12], a lexical overlap-based translation metric. This was the only reward model for which the (synthetic) references were used. ChrF scores were scaled by a factor of two to be on approximately the same scale as the other rewards.
 
 - Naturalness Autorater developed in-house, using the base RL policy model as a prompted LLM-as-a-Judge. As with AutoMQM, this Autorater elicited span-level annotations. This Autorater was instructed to penalize spans in the machine-translated text which did not sound like they were produced by a native speaker (conditioned on the naturalness errors in the output *not* stemming from an unnatural source input).
 
@@ -80,13 +80,13 @@ We used the following metrics as reward models during RL:
 
 Figure 2: Illustration of how sequence-level and token-level rewards are additively combined during advantage computation in RL. Note that advantage is computed from sequence-level rewards as ‘reward-to-go’, meaning that rewards are broadcast uniformly to every token.
 
-We used <span data-acronym-label="rl" data-acronym-form="singular+short">rl</span> algorithms extended to support token-level advantages, which were added to the advantages computed from sequence-level rewards. This allowed us to use fine-grained, span-level reward signals from AutoMQM and the Naturalness Autorater directly, for improved credit assignment and training efficiency in the spirit of \[13\]. See Figure 2 for an illustration of how MetricX and AutoMQM rewards were (additively) combined during advantage computation. The combined advantages were then batch-normalized.
+We used <span data-acronym-label="rl" data-acronym-form="singular+short">rl</span> algorithms extended to support token-level advantages, which were added to the advantages computed from sequence-level rewards. This allowed us to use fine-grained, span-level reward signals from AutoMQM and the Naturalness Autorater directly, for improved credit assignment and training efficiency in the spirit of [13]. See Figure 2 for an illustration of how MetricX and AutoMQM rewards were (additively) combined during advantage computation. The combined advantages were then batch-normalized.
 
 # 5 Automatic Evaluation
 
 ## 5.1 Text translation
 
-We evaluate TranslateGemma using MetricX 24 \[9\] and <span class="smallcaps">Comet22</span>\[14\]. The TranslateGemma models consistently show improved translation quality compared to the baseline Gemma 3 models across all evaluated sizes and metrics, as detailed in Table 1.
+We evaluate TranslateGemma using MetricX 24 [9] and <span class="smallcaps">Comet22</span>[14]. The TranslateGemma models consistently show improved translation quality compared to the baseline Gemma 3 models across all evaluated sizes and metrics, as detailed in Table 1.
 
 llR2R1H Size & System & & C22$\uparrow$ &\
 27B & Gemma 3& 4.037 & 83.1 & 50.5\
@@ -134,7 +134,7 @@ Figure 3: Preferred prompt when using the model. `source_lang` refers to the sou
 
 Figure 4: Example of the pictures included in the Vistra benchmark.
 
-We used the Vistra benchmark \[16\] to assess whether the models retained their ability to translate text within images after our additional training steps. Note that no multimodal training data was used in the <span data-acronym-label="sft" data-acronym-form="singular+short">sft</span> or <span data-acronym-label="rl" data-acronym-form="singular+short">rl</span> steps reported in this work. In order to simplify the evaluation protocol, we selected only images that, according to the reference, contained a single instance of text. This resulted in a set of 264 images. An example is shown in Figure 4. The input to the model was just the image together with a prompt asking it to translate the text in it.[^2] In particular, we did not include any other information about the text, like its location in the image or a previous OCR pass.
+We used the Vistra benchmark [16] to assess whether the models retained their ability to translate text within images after our additional training steps. Note that no multimodal training data was used in the <span data-acronym-label="sft" data-acronym-form="singular+short">sft</span> or <span data-acronym-label="rl" data-acronym-form="singular+short">rl</span> steps reported in this work. In order to simplify the evaluation protocol, we selected only images that, according to the reference, contained a single instance of text. This resulted in a set of 264 images. An example is shown in Figure 4. The input to the model was just the image together with a prompt asking it to translate the text in it.[^2] In particular, we did not include any other information about the text, like its location in the image or a previous OCR pass.
 
 The results, presented in Table 2, show that TranslateGemma retains the image processing capabilities of the base Gemma 3 models. The improvements in translation quality attained by TranslateGemma carry over for this task, with the exception of the 12B model measured in <span class="smallcaps">Comet22</span>. We see MetricX score improvements of nearly 0.5 points in the case of the 27B model, or 0.25 for the 12B model.
 
@@ -150,7 +150,7 @@ llR2R1 Size & System & & C22$\uparrow$\
 
 # 6 Human Evaluation
 
-We conduct an additional human evaluation on a limited set of language directions to measure TranslateGemma’s translation performance. We do so using MQM \[11, 5\], a human evaluation framework where professional translators highlight error spans in translations, with document context, assigning a severity and category to each, with a score being automatically derived by counting the errors with a weighting scheme. We collected the annotations using the open-source Anthea tool.[^3] We evaluate the models in 10 language pairs, from 3 distinct source languages:
+We conduct an additional human evaluation on a limited set of language directions to measure TranslateGemma’s translation performance. We do so using MQM [11, 5], a human evaluation framework where professional translators highlight error spans in translations, with document context, assigning a severity and category to each, with a score being automatically derived by counting the errors with a weighting scheme. We collected the annotations using the open-source Anthea tool.[^3] We evaluate the models in 10 language pairs, from 3 distinct source languages:
 
 - English to German
 
@@ -174,7 +174,7 @@ We conduct an additional human evaluation on a limited set of language direction
 
 We selected this set to have a mix of high- and low-resource languages, in addition to having different language families and writing systems. The source data is all taken from the WMT25 translation task, using the literary, news, and social domains. For all language pairs, we evaluated TranslateGemma 12B and 27B, as well as Gemma 3 27B.
 
-To avoid issues with rater fatigue, each document in the dataset was truncated at paragraph boundaries to have no more than 12 source sentences, skipping documents with more than 12 sentences in the first paragraph. However, for the literary domain, where each document is an entire book chapter, documents were split into “chunks” of 1 or more paragraphs up to the 12-sentence limit, with each chunk being human-evaluated in isolation. Following \[15\], we used a “pseudo-SxS” rater assignment, where all system outputs for a particular source document were evaluated by the same rater.
+To avoid issues with rater fatigue, each document in the dataset was truncated at paragraph boundaries to have no more than 12 source sentences, skipping documents with more than 12 sentences in the first paragraph. However, for the literary domain, where each document is an entire book chapter, documents were split into “chunks” of 1 or more paragraphs up to the 12-sentence limit, with each chunk being human-evaluated in isolation. Following [15], we used a “pseudo-SxS” rater assignment, where all system outputs for a particular source document were evaluated by the same rater.
 
 lR1R1R1 & TranslateGemma & Gemma 3\
 Language Pair & 27B & 12B & 27B\

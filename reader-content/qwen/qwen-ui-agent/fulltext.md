@@ -11,7 +11,7 @@ arxiv_main_tex: main.tex
 # Qwen-UI-Agent Technical Report: Toward Next-Generation Real-World Centric Foundation GUI Agents
 
 MAI-UI Team\
-Alibaba Token Hub , Alibaba Group
+Alibaba Token Hub, Alibaba Group
 
 **Abstract**
 
@@ -24,7 +24,7 @@ Figure 1: Qwen-UI-Agent demonstrates leading or competitive performance across d
 
 # 1 Introduction
 
-Graphical user interfaces (GUIs) are the primary interface through which humans access digital services and applications. A capable GUI agent \[76, 54, 41, 65\] therefore has the potential to become a general purpose executor over existing application ecosystems: it can understand user intent, perceive application states, operate interfaces, and complete tasks without requiring every service to expose a dedicated API. Recent progress in multimodal foundation models has made this direction increasingly practical, leading to rapid improvements in mobile and desktop GUI agents \[6, 11, 19, 49\].
+Graphical user interfaces (GUIs) are the primary interface through which humans access digital services and applications. A capable GUI agent [76, 54, 41, 65] therefore has the potential to become a general purpose executor over existing application ecosystems: it can understand user intent, perceive application states, operate interfaces, and complete tasks without requiring every service to expose a dedicated API. Recent progress in multimodal foundation models has made this direction increasingly practical, leading to rapid improvements in mobile and desktop GUI agents [6, 11, 19, 49].
 
 Despite this progress, GUI agents remain largely optimized for simulated benchmarks, leaving a substantial gap between benchmark performance and real-world utility. To bridge this gap, we envision a next generation of GUI agents that operate reliably on real devices, complete long-horizon tasks, carry workflows across platforms, proactively initiate useful services, combine GUI interaction with CLI execution, and continuously evolve their capabilities with less human effort. To realize this vision, we identify six key transitions: **(1) From simulated environments to real-device execution.** Many GUI agents, especially mobile agents, are optimized for simulated benchmarks, while real mobile devices involve much more complex application functions, varied UI layouts, interruptions, permissions, and changing environments. A model that performs well in simulation often fails on real devices. **(2) From isolated domains to cross-domain, cross-platform workflows.** Existing agents are often built for mobile, web, or desktop separately, while real-world tasks may span several domains and continue across phones and computers. **(3) From GUI-only actions to hybrid GUI+CLI and batched actions.** GUI interaction provides universal access to visual interfaces, while the growing coding capabilities of foundation models make CLI a natural complement for structured tasks such as data processing and file manipulation. By combining these action types and supporting batched actions, agents can better match the execution method to the nature of tasks, improving execution efficiency and expanding task coverage. **(4) From short-horizon tasks to reliable long-horizon task completion.** The practical value of a GUI agent grows with the complexity of the user objectives it can complete and the number of execution steps it can perform on the user’s behalf. However, completing long-horizon tasks requires sustained planning, state tracking, intermediate verification, and recovery from execution errors, making long-horizon reliability a challenging capability. **(5) From human-intensive training pipelines to AutoResearch-style one.** Current GUI agent development still relies heavily on manually constructing tasks, collecting data, training models, running evaluations, and analyzing failures. As agent capabilities improve, this process should become increasingly automated. **(6) From reactive execution to proactive service initiation.** Most agents wait for explicit user instructions, even though many useful tasks can arise directly from digital signals on phones or other devices. An agent that recognizes such actionable moments and proposes appropriate next steps can provide a fundamentally different user experience.
 
@@ -42,7 +42,7 @@ In this report, we introduce Qwen-UI-Agent, a real-world-centric foundation GUI 
 
 - **Proactive Mobile Service.** Consider a flight cancellation notification arriving on a user’s phone. Instead of waiting for the user to notice it and issue an instruction, the agent can identify the affected itinerary, gather alternative travel options, check against user’s schedule, and present a proposed plan for confirmation. To support such experiences, we build a proactive service harness based on mobile notifications. Beyond initiating tasks, the harness forms a coherent understanding of real-world situations, generates personalized tasks, executes approved actions, and continuously evolves from user responses and long-term interaction history.
 
-Empirically, Qwen-UI-Agent achieves state-of-the-art performance across a broad range of evaluation settings, covering real-device and benchmark-based mobile use, computer use, browser use, DeepSearch, and GUI grounding. Across these evaluations, Qwen-UI-Agent generally outperforms leading foundation models, including Opus 4.8 \[1\], GPT-5.6 Sol \[38\], Gemini 3.5 Flash \[15\], and Seed2.1 Pro \[5\], as well as specialized GUI agents. We highlight main results below:
+Empirically, Qwen-UI-Agent achieves state-of-the-art performance across a broad range of evaluation settings, covering real-device and benchmark-based mobile use, computer use, browser use, DeepSearch, and GUI grounding. Across these evaluations, Qwen-UI-Agent generally outperforms leading foundation models, including Opus 4.8 [1], GPT-5.6 Sol [38], Gemini 3.5 Flash [15], and Seed2.1 Pro [5], as well as specialized GUI agents. We highlight main results below:
 
 - **Mobile Use.** On MobileWorld-Real, our real-device benchmark comprising more than 400 tasks across over 100 apps, Qwen-UI-Agent achieves a **92.2%** success rate. It outperforms frontier closed-source models Gemini 3.1 Pro, Claude Opus 4.8, GPT-5.6 Sol, and Seed 2.1 Pro by 6.0, 7.5, 6.8, and 3.5 percentage points, respectively. Qwen-UI-Agent further achieves a near-perfect success rate of **97.5%** on AndroidDaily, another real-device benchmark. On MobileWorld, Qwen-UI-Agent scores **82.1%**, surpassing Opus 4.8, GPT-5.6 Sol, and Seed 2.1 Pro by 14.6, 12.0, and 8.9 percentage points.
 
@@ -68,41 +68,52 @@ Qwen-UI-Agent is designed as a real-world-centric foundation GUI agent that oper
 
 ### 2.1.1 Task Formulation
 
-Qwen-UI-Agent is designed for interactive digital task execution. We define a task as: $$\begin{equation}
-    \tau = \left(I, \mathcal{E}_{\tau}\right),
-\end{equation}$$ where $I$ is the user instruction and $\mathcal{E}_{\tau}$ is the set of digital environments available to the task. Depending on the task, $\mathcal{E}_{\tau}$ may include mobile devices, web browsers, computer systems, DeepSearch systems, or a combination of them. This formulation covers both tasks completed within a single environment and workflows that span multiple platforms \[65, 29\].
+Qwen-UI-Agent is designed for interactive digital task execution. We define a task as:
 
-At decision step $t$, the agent receives a multichannel observation $o_t$ that may combine different forms of environment feedback: $$\begin{equation}
-    o_t =
-    \left(
-    o_t^{\mathrm{GUI}},
-    o_t^{\mathrm{CLI}},
-    o_t^{\mathrm{API}}
-    \right).
-\end{equation}$$ Here, $o_t^{\mathrm{GUI}}$ represents the current screenshot, $o_t^{\mathrm{CLI}}$ contains command execution results, and $o_t^{\mathrm{API}}$ contains structured responses from external services, such as search API. A Component is set to empty when the corresponding channel is unavailable or unnecessary for the current task. This multichannel observation allows the agent to jointly reason over visual interface states and programmatic execution feedback \[18, 25\].
+$$
+\tau = \left(I, \mathcal{E}_{\tau}\right),
+$$
 
-The agent predicts an intermediate reasoning output $r_t$ and an executable action output $\mathbf{a}_t$: $$\begin{equation}
-    \left(r_t,\mathbf{a}_t\right)
-    =
-    \pi_{\theta}
-    \left(
-    I,o_t,h_t
-    \right),
-\end{equation}$$ where $$h_t =
-    \left(
-    o_1,r_1,\mathbf{a}_1,
-    \ldots,
-    o_{t-1},r_{t-1},\mathbf{a}_{t-1}
-    \right)$$ denotes the preceding interaction history.
+where $I$ is the user instruction and $\mathcal{E}_{\tau}$ is the set of digital environments available to the task. Depending on the task, $\mathcal{E}_{\tau}$ may include mobile devices, web browsers, computer systems, DeepSearch systems, or a combination of them. This formulation covers both tasks completed within a single environment and workflows that span multiple platforms [65, 29].
 
-Notably, one model decision step may produce either a single action or an ordered sequence of actions: $$\begin{equation}
-    \mathbf{a}_t =
-    \left(
-    a_t^{(1)},\ldots,a_t^{(K_t)}
-    \right),
-    \qquad
-    a_t^{(k)} \in \mathcal{A}_t,
-\end{equation}$$ where $\mathcal{A}_t$ is the set of actions available in the current environment. When $K_t=1$, the model performs single-action execution. When $K_t>1$, it produces a batched action sequence. Actions within a batch are executed consecutively in this decision step, reducing unnecessary inference and observation steps when multiple operations can be completed without additional environment feedback.
+At decision step $t$, the agent receives a multichannel observation $o_t$ that may combine different forms of environment feedback:
+
+$$
+o_t =
+\left(
+o_t^{\mathrm{GUI}},
+o_t^{\mathrm{CLI}},
+o_t^{\mathrm{API}}
+\right).
+$$
+
+Here, $o_t^{\mathrm{GUI}}$ represents the current screenshot, $o_t^{\mathrm{CLI}}$ contains command execution results, and $o_t^{\mathrm{API}}$ contains structured responses from external services, such as search API. A Component is set to empty when the corresponding channel is unavailable or unnecessary for the current task. This multichannel observation allows the agent to jointly reason over visual interface states and programmatic execution feedback [18, 25].
+
+The agent predicts an intermediate reasoning output $r_t$ and an executable action output $\mathbf{a}_t$:
+
+$$
+\left(r_t,\mathbf{a}_t\right)
+=
+\pi_{\theta}
+\left(
+I,o_t,h_t
+\right),
+$$
+
+where $h_t = \left(o_1,r_1,\mathbf{a}_1,\ldots,o_{t-1},r_{t-1},\mathbf{a}_{t-1}\right)$ denotes the preceding interaction history.
+
+Notably, one model decision step may produce either a single action or an ordered sequence of actions:
+
+$$
+\mathbf{a}_t =
+\left(
+a_t^{(1)},\ldots,a_t^{(K_t)}
+\right),
+\qquad
+a_t^{(k)} \in \mathcal{A}_t,
+$$
+
+where $\mathcal{A}_t$ is the set of actions available in the current environment. When $K_t=1$, the model performs single-action execution. When $K_t>1$, it produces a batched action sequence. Actions within a batch are executed consecutively in this decision step, reducing unnecessary inference and observation steps when multiple operations can be completed without additional environment feedback.
 
 ### 2.1.2 Action Space
 
@@ -145,13 +156,13 @@ Figure 3: The environment infrastructure of Qwen-UI-Agent. (a) Scalable sandbox 
 
 Sandbox environments provide controlled and resettable task states for training, evaluation, and ablation. Our suite spans mobile-use, computer-use, browser-use, and DeepSearch tasks. Each domain retains its native applications, environment-specific context, and state-based verification mechanisms. A key strength of our infrastructure is its scalability: it supports up to **10,000** isolated sandbox environments running in parallel, enabling large-scale rollout and agent training.
 
-- **Mobile Use.** We build our mobile sandbox on the environment provided by MobileWorld, which offers a resettable Android system with 20 applications and supports GUI task execution, agent-user interaction, and MCP tool use \[24\]. To address the scaling bottleneck of KVM-based emulators, we rebuilt the MobileWorld environment on redroid \[46\], which runs Android as a container on the host kernel without QEMU or nested KVM. This design enables complete device-and-backend environments to be replicated across ordinary container hosts. Its containerized device instances and self-hosted application backends provide controllable initial states and reproducible state transitions. Building on this infrastructure, we construct diverse task-relevant environment contexts, synthesize tasks, and generate state-based verifiers. The resulting sandbox provides a stable and scalable environment for trajectory collection and agent training.
+- **Mobile Use.** We build our mobile sandbox on the environment provided by MobileWorld, which offers a resettable Android system with 20 applications and supports GUI task execution, agent-user interaction, and MCP tool use [24]. To address the scaling bottleneck of KVM-based emulators, we rebuilt the MobileWorld environment on redroid [46], which runs Android as a container on the host kernel without QEMU or nested KVM. This design enables complete device-and-backend environments to be replicated across ordinary container hosts. Its containerized device instances and self-hosted application backends provide controllable initial states and reproducible state transitions. Building on this infrastructure, we construct diverse task-relevant environment contexts, synthesize tasks, and generate state-based verifiers. The resulting sandbox provides a stable and scalable environment for trajectory collection and agent training.
 
-- **Computer Use.** We build our computer-use sandbox on the Ubuntu virtual-machine environment provided by OSWorld, which supports real desktop applications, operating-system operations, and cross-application workflows \[63\]. While the standard OSWorld interaction interface is GUI-based, we extend it with direct bash execution, allowing the agent to interleave GUI operations and CLI commands within the same trajectory. For our newly constructed tasks, we further create task-specific initial environment states and state-based verifiers for some of these tasks. Together, these extensions provide a controllable and scalable environment for collecting trajectories and training agents under both GUI-only and hybrid GUI+CLI interaction.
+- **Computer Use.** We build our computer-use sandbox on the Ubuntu virtual-machine environment provided by OSWorld, which supports real desktop applications, operating-system operations, and cross-application workflows [63]. While the standard OSWorld interaction interface is GUI-based, we extend it with direct bash execution, allowing the agent to interleave GUI operations and CLI commands within the same trajectory. For our newly constructed tasks, we further create task-specific initial environment states and state-based verifiers for some of these tasks. Together, these extensions provide a controllable and scalable environment for collecting trajectories and training agents under both GUI-only and hybrid GUI+CLI interaction.
 
-- **Browser Use.** Our web environment is a self-contained browser runtime implemented with FastAPI, Playwright \[32\], and Chromium. Each episode runs in a fresh Playwright `BrowserContext` with isolated cookies, cache, and local storage, and begins from a task-specific page and state. The agent receives rendered screenshots and interacts through browser-native GUI actions. The JavaScript-based verifiers inspect the DOM and persistent application state, allowing alternative action sequences to receive credit when they reach the required state.
+- **Browser Use.** Our web environment is a self-contained browser runtime implemented with FastAPI, Playwright [32], and Chromium. Each episode runs in a fresh Playwright `BrowserContext` with isolated cookies, cache, and local storage, and begins from a task-specific page and state. The agent receives rendered screenshots and interacts through browser-native GUI actions. The JavaScript-based verifiers inspect the DOM and persistent application state, allowing alternative action sequences to receive credit when they reach the required state.
 
-- **DeepSearch.** The DeepSearch environment complements interactive browser control with structured information-access tools. Serper \[48\] provides ranked search results, while Jina Reader \[21\] converts selected web pages and documents into model-consumable text. The agent can iteratively reformulate queries, select sources, retrieve full content, and synthesize evidence across pages. This environment therefore targets open-ended, multi-source information seeking in which the principal observations are search results and retrieved documents rather than rendered GUI states.
+- **DeepSearch.** The DeepSearch environment complements interactive browser control with structured information-access tools. Serper [48] provides ranked search results, while Jina Reader [21] converts selected web pages and documents into model-consumable text. The agent can iteratively reformulate queries, select sources, retrieve full content, and synthesize evidence across pages. This environment therefore targets open-ended, multi-source information seeking in which the principal observations are search results and retrieved documents rather than rendered GUI states.
 
 ### 2.2.2 Real-Device Mobile Environment: From Simulated Sandboxes to Real-World Learning
 
@@ -167,7 +178,7 @@ Sandbox environments provide stable and resettable task states, making them esse
 
 We build a real-device mobile runtime comprising over 100 physical devices and over 150 applications. At this scale, assigning each task a reliable and usable execution device becomes a central systems challenge. As shown in Figure 4, the health-aware scheduler continuously tracks the health and availability of each device, application, account, network connection, and display. When a task enters the queue, it selects an eligible execution target, leases the required resources to the task, and reroutes execution to another target when failures occur. This health-aware orchestration keeps the environment productive despite environment-side failures caused by the inherent instability of real phones, applications, and network connections.
 
-To further scale real-device environment, we leverage the virtual-screen mechanism \[12\] that allows a single phone to host multiple application sessions concurrently on separate displays. The runtime controller binds each virtual display to a corresponding agent session, ensuring that observations are delivered to the correct agent and that its actions are executed on the intended display. This design increases the number of active execution environments without requiring a proportional increase in physical devices. Additionally, real-world tasks often involve either sensitive operations that require explicit user approval or missing information that must be provided by the user. We therefore introduce a dedicated User Agent that can provide missing information, obtain explicit confirmation for data-sensitive or payment-related operations, and hand control to the user when an action requires direct human intervention such as CAPTCHA. After the required input or operation is completed, the task resumes from the updated environment state.
+To further scale real-device environment, we leverage the virtual-screen mechanism [12] that allows a single phone to host multiple application sessions concurrently on separate displays. The runtime controller binds each virtual display to a corresponding agent session, ensuring that observations are delivered to the correct agent and that its actions are executed on the intended display. This design increases the number of active execution environments without requiring a proportional increase in physical devices. Additionally, real-world tasks often involve either sensitive operations that require explicit user approval or missing information that must be provided by the user. We therefore introduce a dedicated User Agent that can provide missing information, obtain explicit confirmation for data-sensitive or payment-related operations, and hand control to the user when an action requires direct human intervention such as CAPTCHA. After the required input or operation is completed, the task resumes from the updated environment state.
 
 A real-device runtime also needs to distinguish model failures from failures of the execution environment itself. Application restrictions, unavailable services, unstable devices, and network errors may interrupt a trajectory even when the model’s decisions are valid. The scheduler maintains a dynamic blacklist over unhealthy devices, removes them from routing, and restores them only after manual inspection. We employ a VLM-based judge to examine the complete trajectory and to distinguish among task success, model failure, and environment failure. Confirmed environment failures update the Scheduler and maintenance queue, while validated trajectories are retained for training.
 
@@ -193,7 +204,7 @@ Continually improving GUI agents requires an iterative, closed-loop process span
 
 #### Overall Procedure.
 
-As illustrated in Figure 5, we organize our agent driven data flywheel into two stages: domain capability bootstrapping and an iterative refinement loop. During bootstrapping, we use strong foundation models to analyze the domain knowledge and capabilities required for the various domain covering mobile, desktop and web. Guided by this analysis, the agents generate an initial pool of tasks and corresponding environment contexts, from which candidate trajectories are collected. Following MAI-UI \[76\], we first perform multiple rounds of rejection sampling and aggregate the accepted trajectories into a unified SFT corpus. This process yields a strong initial policy with broad coverage of the target domain. Building on this policy, our agent-driven failure analysis identifies the model’s remaining weaknesses and maps them to targeted goals for the next cycle. These goals guide the generation of new tasks, environment configurations, and, where applicable, task-specific verifiers. The accepted trajectories are then incorporated into the training corpus to further improve the model, thereby closing the loop and initiating the next iteration. Across both the initial policy construction and iterative improvement stages, strong foundation models generate tasks and environment configurations, synthesize task-specific verifiers, evaluate trajectories, analyze failures, and plan the optimization and execution of subsequent iterations. Human involvement primarily focuses on designing and implementing the overall system, overseeing its operation, and intervening or revising the workflow when necessary. We next describe four design choices that make this agent-driven data flywheel scalable and effective.
+As illustrated in Figure 5, we organize our agent driven data flywheel into two stages: domain capability bootstrapping and an iterative refinement loop. During bootstrapping, we use strong foundation models to analyze the domain knowledge and capabilities required for the various domain covering mobile, desktop and web. Guided by this analysis, the agents generate an initial pool of tasks and corresponding environment contexts, from which candidate trajectories are collected. Following MAI-UI [76], we first perform multiple rounds of rejection sampling and aggregate the accepted trajectories into a unified SFT corpus. This process yields a strong initial policy with broad coverage of the target domain. Building on this policy, our agent-driven failure analysis identifies the model's remaining weaknesses and maps them to targeted goals for the next cycle. These goals guide the generation of new tasks, environment configurations, and, where applicable, task-specific verifiers. The accepted trajectories are then incorporated into the training corpus to further improve the model, thereby closing the loop and initiating the next iteration. Across both the initial policy construction and iterative improvement stages, strong foundation models generate tasks and environment configurations, synthesize task-specific verifiers, evaluate trajectories, analyze failures, and plan the optimization and execution of subsequent iterations. Human involvement primarily focuses on designing and implementing the overall system, overseeing its operation, and intervening or revising the workflow when necessary. We next describe four design choices that make this agent-driven data flywheel scalable and effective.
 
 ![](images/e7d61a1deb185bdfae7239b0edc5a42d6130056aa2618a4b35db3af158cd1355.webp)
 
@@ -205,11 +216,11 @@ Training tasks define the learning signals available to the model and therefore 
 
 #### Agent-Driven Environment and Verifier Synthesis.
 
-Task synthesis determines the capabilities that a training instance should elicit, but interactive training additionally requires a reproducible environment in which the task is feasible and executable. Given a synthesized task, our agents use *Environment State Synthesis*, detailed in Section 2.4.3, to construct the application state, files, records, accounts, and cross-application context needed for execution. For tasks with reliably checkable outcomes, agents further synthesize state-based verifiers that inspect the resulting application, file, database, or system state, yielding executable task–verifier pairs .
+Task synthesis determines the capabilities that a training instance should elicit, but interactive training additionally requires a reproducible environment in which the task is feasible and executable. Given a synthesized task, our agents use *Environment State Synthesis*, detailed in Section 2.4.3, to construct the application state, files, records, accounts, and cross-application context needed for execution. For tasks with reliably checkable outcomes, agents further synthesize state-based verifiers that inspect the resulting application, file, database, or system state, yielding executable task–verifier pairs.
 
 #### Step-Level Judging for Scalable SFT and Executable Verification for Online RL.
 
-Executable verifiers provide high-precision outcome signals, but constructing and validating one is costly. Even with stronger foundation models, we find that synthesizing and validating executable verifiers remains time-consuming, whereas the accuracy of model-based judges improves alongside model development. We therefore extend the step-level trajectory judge used in MAI-UI \[76\] and apply a VLM-based judge to mobile, web, and computer-use trajectories, including hybrid GUI+CLI interactions. Given the instruction, trajectory, and visual or structured observations, the judge extracts three forms of useful supervision: maximal contiguous steps that correctly advance the task, the first step that initiates each reflection or exploration phase, and recovery segments that return execution from an erroneous state to a valid path. Retaining only the first reflection or exploration step captures the useful decision to reconsider without over-keeping a potentially noisy branch. This fine-grained procedure recovers effective training signal from both successful and failed trajectories. Empirically, we find that step-level data filtering yields SFT performance comparable to or better than training on complete trajectories selected by executable verifiers. We therefore use fine-grained VLM judgment to scale process supervision for SFT, while constructing executable verifiers for the high-precision outcome signals required by online RL.
+Executable verifiers provide high-precision outcome signals, but constructing and validating one is costly. Even with stronger foundation models, we find that synthesizing and validating executable verifiers remains time-consuming, whereas the accuracy of model-based judges improves alongside model development. We therefore extend the step-level trajectory judge used in MAI-UI [76] and apply a VLM-based judge to mobile, web, and computer-use trajectories, including hybrid GUI+CLI interactions. Given the instruction, trajectory, and visual or structured observations, the judge extracts three forms of useful supervision: maximal contiguous steps that correctly advance the task, the first step that initiates each reflection or exploration phase, and recovery segments that return execution from an erroneous state to a valid path. Retaining only the first reflection or exploration step captures the useful decision to reconsider without over-keeping a potentially noisy branch. This fine-grained procedure recovers effective training signal from both successful and failed trajectories. Empirically, we find that step-level data filtering yields SFT performance comparable to or better than training on complete trajectories selected by executable verifiers. We therefore use fine-grained VLM judgment to scale process supervision for SFT, while constructing executable verifiers for the high-precision outcome signals required by online RL.
 
 #### Failure Analysis Driven Iteration.
 
@@ -265,19 +276,13 @@ To correct this coverage imbalance, we combine historical-trajectory mining with
 
 #### Action-Aware Reward and Training.
 
-Using this targeted corpus, action RL assigns a structured reward to each predicted action at step $t$: $$\begin{equation}
-r_t =
-F_t
-\left(
-w_{\mathrm{type}}C_t
-+
-w_{\mathrm{arg}}C_tQ_t
--
-\lambda_{\mathrm{sens}}S_t
--
-\lambda_{\mathrm{rep}}L_t
-\right).
-\end{equation}$$ where $F_t\in\{0,1\}$ indicates format validity, $C_t$ measures action-type correctness, and $Q_t$ measures argument quality using pixel distance, lexical similarity, tag matching, or LLM-based judgment. The terms $S_t$ and $L_t$ penalize incorrect sensitive actions and repetitions in the action history, respectively. During training, we observe declining token entropy and progressively shorter reasoning traces. We therefore apply entropy regularization together with lower and upper bounds on reasoning length to prevent policy collapse while avoiding unnecessary verbosity.
+Using this targeted corpus, action RL assigns a structured reward to each predicted action at step $t$:
+
+$$
+r_t = F_t\left(w_{\mathrm{type}}C_t + w_{\mathrm{arg}}C_tQ_t - \lambda_{\mathrm{sens}}S_t - \lambda_{\mathrm{rep}}L_t\right).
+$$
+
+where $F_t\in\{0,1\}$ indicates format validity, $C_t$ measures action-type correctness, and $Q_t$ measures argument quality using pixel distance, lexical similarity, tag matching, or LLM-based judgment. The terms $S_t$ and $L_t$ penalize incorrect sensitive actions and repetitions in the action history, respectively. During training, we observe declining token entropy and progressively shorter reasoning traces. We therefore apply entropy regularization together with lower and upper bounds on reasoning length to prevent policy collapse while avoiding unnecessary verbosity.
 
 ### 2.4.3 Online RL: Learning Long-Horizon Decision Making
 
@@ -301,11 +306,13 @@ This automated synthesis and execution-validation pipeline produces approximatel
 
 #### Online RL with a Model-Adaptive Task Curriculum.
 
-Given the validated task–verifier pairs, we use verifier-guided Online RL to improve long-horizon decision making. Following MAI-UI \[76\], we adopt a tailored variant of Group Relative Policy Optimization (GRPO) for GUI interaction trajectories. For each task, the current policy samples a group of $K$ complete interaction trajectories $\{\tau_i\}_{i=1}^{K}$. The verifier evaluates the final environment state $s_T^{(i)}$ of each trajectory. We compute its binary outcome reward and group-relative advantage as $$\begin{equation}
-r_i = v_x\bigl(s_{\mathrm{final}}^{(i)}\bigr) \in \{0,1\},\quad
-\bar{r}_x = \frac{1}{K}\sum_{j=1}^{K} r_j,\quad
-\hat{A}_i = \frac{r_i - \bar{r}_x}{\operatorname{Std}(r_1,\dots,r_K) + \epsilon}.
-\end{equation}$$ where the mean and standard deviation are computed over the $K$ rollouts sampled for the same task $x$. GRPO updates the policy using these relative advantages. Unlike action RL, which provides localized action-level feedback, this stage optimizes complete trajectories using terminal verifier outcomes, targeting long-horizon planning, state tracking, and intermediate decision making.
+Given the validated task–verifier pairs, we use verifier-guided Online RL to improve long-horizon decision making. Following MAI-UI [76], we adopt a tailored variant of Group Relative Policy Optimization (GRPO) for GUI interaction trajectories. For each task, the current policy samples a group of $K$ complete interaction trajectories $\{\tau_i\}_{i=1}^{K}$. The verifier evaluates the final environment state $s_T^{(i)}$ of each trajectory. We compute its binary outcome reward and group-relative advantage as
+
+$$
+r_i = v_x\bigl(s_{\mathrm{final}}^{(i)}\bigr) \in \{0,1\},\quad \bar{r}_x = \frac{1}{K}\sum_{j=1}^{K} r_j,\quad \hat{A}_i = \frac{r_i - \bar{r}_x}{\operatorname{Std}(r_1,\dots,r_K) + \epsilon}.
+$$
+
+where the mean and standard deviation are computed over the $K$ rollouts sampled for the same task $x$. GRPO updates the policy using these relative advantages. Unlike action RL, which provides localized action-level feedback, this stage optimizes complete trajectories using terminal verifier outcomes, targeting long-horizon planning, state tracking, and intermediate decision making.
 
 The training value of a task is not fixed: a task that is initially too difficult may become learnable as the policy acquires related capabilities from other tasks. Under the group-relative objective, tasks whose rollouts all fail or all succeed produce no reward variation and therefore provide little immediate learning signal. However, permanently removing difficult tasks would miss the point at which they enter the policy’s learning frontier. We therefore treat task difficulty as a dynamic property of the current policy and organize the curriculum into an active training pool and a monitoring pool. Tasks with intermediate empirical success rates enter the active pool and receive the full rollout budget, while currently unsolvable tasks remain in the monitoring pool with a smaller budget. Once a difficult task begins to produce successful rollouts, it is promoted to the active pool for full-scale training. Mastered tasks are also monitored with a small budget and reactivated if their performance declines. This closed-loop curriculum continually identifies newly learnable tasks while concentrating rollout computation where it provides the most informative relative rewards.
 
@@ -317,7 +324,7 @@ Figure 6: Overview of our harness for proactive service initiation and cross-pla
 
 Strong task execution is necessary, but it is not sufficient for GUI agents to move beyond isolated task execution and become effective assistants in users’ everyday digital lives. Existing agents are largely reactive: users must recognize a need, formulate an instruction, and invoke the agent, even when that need is already evident from signals in their digital environment. Workflows may also span devices, with relevant information appearing on a phone while subsequent actions must be completed on a computer. This creates two fundamental gaps: *when* should an agent initiate assistance, and *how* can it carry the resulting workflow across devices without losing context? We address both through a shared harness layer above the underlying GUI agents. The harness connects signals from the user’s digital environment, maintains a unified representation of ongoing activities, and uses this context to initiate and coordinate tasks across mobile and computer environments.
 
-Built on this layer, we develop two capabilities. *Proactive service* addresses the first gap by shifting task initiation from explicit instructions to to actionable events inferred from the user’s digital signals, enabling the agent to identify and prepare useful assistance before the user asks. *Cross-platform task execution* addresses the second by carrying workflows across phones and computers while preserving shared context, dependencies, and task state. Together, these capabilities extend GUI agents along two complementary dimensions: *when* a task can begin and *where* it can be carried forward.
+Built on this layer, we develop two capabilities. *Proactive service* addresses the first gap by shifting task initiation from explicit instructions to actionable events inferred from the user’s digital signals, enabling the agent to identify and prepare useful assistance before the user asks. *Cross-platform task execution* addresses the second by carrying workflows across phones and computers while preserving shared context, dependencies, and task state. Together, these capabilities extend GUI agents along two complementary dimensions: *when* a task can begin and *where* it can be carried forward.
 
 ### 2.5.1 Proactive Service Based on Mobile Notifications
 
@@ -327,7 +334,7 @@ A proactive agent needs signals that are timely, broadly available, and controll
 
 #### From a Notification to a Proactive Workflow.
 
-Consider a late-night notification that the user’s flight the following morning has been canceled. A conventional GUI agent would wait for an explicit instruction before searching for alternatives. We instead envision a proactive workflow that goes beyond a simple search. A flight cancellation is rarely an isolated event: it may jeopardize an important meeting, require changes to a hotel reservation, and force a choice between rebooking and rail travel. The key question is whether an agent can anticipate and prepare these interdependent follow-up actions before the user asks. Our harness does so by reconstructing the broader context before requesting the users attention. It parses the cancellation into a structured event, associates it with the ongoing trip and the relevant meeting deadline, retrieves user preferences from memory, queries feasible alternatives, evaluates them against the user’s underlying objective, and presents a decision-ready proposal. Actions with external consequences, such as rebooking or modifying a reservation, remain subject to user confirmation. Figure 11 and Figure 28 of Appendix A.3 show two representative examples of this behavior: a scheduled morning brief that combines the user’s commitments with live weather and commute conditions, and a proactive travel-recovery plan triggered by a flight-cancellation notification.
+Consider a late-night notification that the user’s flight the following morning has been canceled. A conventional GUI agent would wait for an explicit instruction before searching for alternatives. We instead envision a proactive workflow that goes beyond a simple search. A flight cancellation is rarely an isolated event: it may jeopardize an important meeting, require changes to a hotel reservation, and force a choice between rebooking and rail travel. The key question is whether an agent can anticipate and prepare these interdependent follow-up actions before the user asks. Our harness does so by reconstructing the broader context before requesting the user’s attention. It parses the cancellation into a structured event, associates it with the ongoing trip and the relevant meeting deadline, retrieves user preferences from memory, queries feasible alternatives, evaluates them against the user’s underlying objective, and presents a decision-ready proposal. Actions with external consequences, such as rebooking or modifying a reservation, remain subject to user confirmation. Figure 11 and Figure 28 of Appendix A.3 show two representative examples of this behavior: a scheduled morning brief that combines the user’s commitments with live weather and commute conditions, and a proactive travel-recovery plan triggered by a flight-cancellation notification.
 
 The harness implements this workflow as a stateful pipeline that parses notifications into structured events, associates them with persistent affairs, derives executable tasks, and uses execution outcomes to update memory and future behavior. Its central abstraction is the *affair*, a persistent representation of an ongoing real-world matter. An *event* records what happened at a particular time; an *affair* captures what is still unfolding across events, applications, and days; and a *task* specifies what should be done next. This separation allows the harness to reason about the user’s underlying goals.
 
@@ -347,7 +354,7 @@ Users’ digital activities are distributed primarily across mobile devices and 
 
 - **Global Perception and Device Grounding.** The harness first enumerates available devices, applications, displays, and workspaces. Each observation is tagged with its application, device, and display, and screenshots are assembled into a labeled multi-device view. This allows the planner to inspect mobile and desktop states jointly. The shared state stores the instruction, application–device mappings, recent observations, artifacts, tool outputs, and subtask results. Device-tagged updates change only the corresponding platform state while preserving the remaining context.
 
-- **Dependency-aware Planning and Executor Selection.** We implement an OpenClaw-like planner with a persistent session, workspace, and tool registry \[39\]. The planner decomposes the objective into dependency-aware subtasks and selects an appropriate executor for each. It invokes Qwen-UI-Agent, exposed as a GUI subagent, for visually grounded application interaction. Search, file, CLI, and API tools handle information seeking, deterministic system operations, and synthesis. Each GUI call specifies its instruction and target application and device. Returned results update the session, allowing subsequent steps to be replanned from the latest state.
+- **Dependency-aware Planning and Executor Selection.** We implement an OpenClaw-like planner with a persistent session, workspace, and tool registry [39]. The planner decomposes the objective into dependency-aware subtasks and selects an appropriate executor for each. It invokes Qwen-UI-Agent, exposed as a GUI subagent, for visually grounded application interaction. Search, file, CLI, and API tools handle information seeking, deterministic system operations, and synthesis. Each GUI call specifies its instruction and target application and device. Returned results update the session, allowing subsequent steps to be replanned from the latest state.
 
 - **Parallel Multi-agent Execution.** Independent calls to different applications or environments run concurrently. A unique identifier and observation queue isolate each subtask’s actions and feedback. Its action–observation loop is sequential, while different subtasks progress in parallel. On Android, a display manager assigns application-specific subtasks to separate virtual displays on one physical device. Each display provides independent capture and display-addressed input, enabling multiple Qwen-UI-Agent instances to operate different applications concurrently.
 
@@ -359,25 +366,25 @@ Users’ digital activities are distributed primarily across mobile devices and 
 
 #### Models and implementation details.
 
-We evaluate three variants of Qwen-UI-Agent, including 27B, 35B-A3B, and 4B models. The 27B model serves as our primary variant for end-to-end agent evaluation across mobile, computer-use, browser, DeepSearch, and general agentic benchmarks. The models are initialized from their corresponding base checkpoints and trained using the pipeline described in Section 2.4. Unless otherwise specified, we follow the official interaction budget and evaluation configuration of each benchmark.
+We evaluate three variants of Qwen-UI-Agent, including 27B, 35B-A3B, and 4B models. The 27B model serves as our primary variant for end-to-end agent evaluation across mobile, computer-use, browser, DeepSearch, and general agentic benchmarks. The models are initialized from their corresponding base checkpoints and trained using the pipeline described in Section 2.4. Unless otherwise specified, we follow the official interaction budget and evaluation configuration of each benchmark.
 
 #### Benchmarks.
 
 We evaluate Qwen-UI-Agent across five groups of benchmarks covering real-device mobile use, computer use, browser use, DeepSearch, GUI grounding, and general and agentic capabilities.
 
-- **Real-device mobile use.** We evaluate end-to-end mobile task execution on MobileWorld-Real and AndroidDaily \[50\]. MobileWorld-Real, introduced in Section 3.2, contains complex human-written tasks executed on live Android devices in the Chinese mobile ecosystem. AndroidDaily focuses on high-frequency everyday tasks on real Android devices and provides a complementary evaluation of common mobile-use scenarios. We further evaluate on MobileWorld \[24\], which provides a stable simulated environment for challenging long-horizon, cross-application tasks.
+- **Real-device mobile use.** We evaluate end-to-end mobile task execution on MobileWorld-Real and AndroidDaily [50]. MobileWorld-Real, introduced in Section 3.2, contains complex human-written tasks executed on live Android devices in the Chinese mobile ecosystem. AndroidDaily focuses on high-frequency everyday tasks on real Android devices and provides a complementary evaluation of common mobile-use scenarios. We further evaluate on MobileWorld [24], which provides a stable simulated environment for challenging long-horizon, cross-application tasks.
 
-- **Computer use.** We evaluate desktop task execution on OSWorld-Verified \[63\] and OSWorld-v2 \[72\]. OSWorld-Verified evaluates task progress across a broad collection of desktop applications and operating-system workflows. OSWorld-v2 places greater emphasis on longer-horizon tasks and reports both partial progress and binary task completion. These benchmarks evaluate whether the model can combine visual interaction, command-line operations, and batched actions to complete complex computer-use workflows.
+- **Computer use.** We evaluate desktop task execution on OSWorld-Verified [63] and OSWorld-v2 [72]. OSWorld-Verified evaluates task progress across a broad collection of desktop applications and operating-system workflows. OSWorld-v2 places greater emphasis on longer-horizon tasks and reports both partial progress and binary task completion. These benchmarks evaluate whether the model can combine visual interaction, command-line operations, and batched actions to complete complex computer-use workflows.
 
   ![](images/ba4e13c9a7299edf752205a0b3fa4773e0bf9850117d2b3d822eb795099ae0d2.webp)
 
 Figure 7: **Overview of MobileWorld-Real, a real-device benchmark with human-written tasks that reflect the breadth of everyday mobile use.** Representative examples and aggregate statistics show broad domain coverage and a long-tailed App distribution. Matched-model results further show lower success rates and longer trajectories than on AndroidDaily, highlighting the challenge of real-world mobile interaction.
 
-- **Web navigation and DeepSearch.** We use WebArena \[79\] to evaluate end-to-end browser interaction on functional websites, where tasks require the model to track evolving page states and complete multi-step user objectives. We separately evaluate DeepSearch on BrowseComp \[59\] and BrowseComp-ZH \[78\], which measure persistent information seeking, cross-source evidence verification, and answer synthesis over the English and Chinese web. Together, these benchmarks distinguish direct interaction with web interfaces from research-intensive tasks that require information aggregation and verification.
+- **Web navigation and DeepSearch.** We use WebArena [79] to evaluate end-to-end browser interaction on functional websites, where tasks require the model to track evolving page states and complete multi-step user objectives. We separately evaluate DeepSearch on BrowseComp [59] and BrowseComp-ZH [78], which measure persistent information seeking, cross-source evidence verification, and answer synthesis over the English and Chinese web. Together, these benchmarks distinguish direct interaction with web interfaces from research-intensive tasks that require information aggregation and verification.
 
-- **GUI grounding.** We evaluate element localization on ScreenSpot-Pro \[26\], ScreenSpot-V2 \[60\], MMBench-GUI L2 \[67\], OSWorld-G-Refined \[64\], and UI-Vision \[35\]. These benchmarks cover high-resolution professional software, mobile and web interfaces, desktop applications, text and icon targets, spatial reasoning, functional reasoning, and goal-oriented grounding instructions.
+- **GUI grounding.** We evaluate element localization on ScreenSpot-Pro [26], ScreenSpot-V2 [60], MMBench-GUI L2 [67], OSWorld-G-Refined [64], and UI-Vision [35]. These benchmarks cover high-resolution professional software, mobile and web interfaces, desktop applications, text and icon targets, spatial reasoning, functional reasoning, and goal-oriented grounding instructions.
 
-- **General and agentic capabilities.** We evaluate whether GUI post-training preserves the general capabilities of the base model using MMMU-Pro \[73\], RealWorldQA \[61\], CharXiv-RQ \[58\], MathVision \[55\], AI2D \[22\], MMLU-Pro \[57\], and IFEval \[77\]. We further evaluate broader agentic capabilities on Tau2-Bench \[3\], Terminal-Bench 2.0 \[31\], Claw-Eval \[71\], BFCL-v4 \[40\], SkillsBench \[28\], and QwenClawBench \[44\]. These evaluations measure capabilities such as multimodal reasoning, instruction following, tool use, terminal operation, multi-turn interaction, and autonomous task execution beyond routine GUI navigation.
+- **General and agentic capabilities.** We evaluate whether GUI post-training preserves the general capabilities of the base model using MMMU-Pro [73], RealWorldQA [61], CharXiv-RQ [58], MathVision [55], AI2D [22], MMLU-Pro [57], and IFEval [77]. We further evaluate broader agentic capabilities on Tau2-Bench [3], Terminal-Bench 2.0 [31], Claw-Eval [71], BFCL-v4 [40], SkillsBench [28], and QwenClawBench [44]. These evaluations measure capabilities such as multimodal reasoning, instruction following, tool use, terminal operation, multi-turn interaction, and autonomous task execution beyond routine GUI navigation.
 
 #### Evaluation Protocols.
 
@@ -389,62 +396,62 @@ We compare Qwen-UI-Agent against three groups of systems: frontier proprietary m
 
 ## 3.2 MobileWorld-Real: Real-world Mobile Use Evaluation Benchmark
 
-Most mobile GUI benchmarks run in sandboxes, where app states can be reset and task outcomes can be verified programmatically \[24, 45\]. Such environments support controlled comparison, but they can not fully show whether a GUI agent can handle the changing content, account states, and interruptions found on users’ phones. We introduce MobileWorld-Real, a real-device benchmark for mobile GUI Agents in the Chinese mobile ecosystem. MobileWorld-Real uses everyday tasks written by humans and runs them on live Android devices with real Apps, accounts, content, and networks. It evaluates whether an agent can complete the user’s goal while handling the uncertainty and interruptions that arise during real use.
+Most mobile GUI benchmarks run in sandboxes, where app states can be reset and task outcomes can be verified programmatically [24, 45]. Such environments support controlled comparison, but they can not fully show whether a GUI agent can handle the changing content, account states, and interruptions found on users’ phones. We introduce MobileWorld-Real, a real-device benchmark for mobile GUI Agents in the Chinese mobile ecosystem. MobileWorld-Real uses everyday tasks written by humans and runs them on live Android devices with real Apps, accounts, content, and networks. It evaluates whether an agent can complete the user’s goal while handling the uncertainty and interruptions that arise during real use.
 
 #### Benchmark Design and Task Coverage.
 
-MobileWorld-Real contains 409 end-to-end tasks over 104 apps, each derived from an everyday need identified by a human contributor. These tasks fall into 7 domains of daily mobile use: content consumption, life services, productivity, e-commerce, system settings, financial services, and social communication. Within each domain, the tasks cover multiple user intents. For example, content consumption includes searching for content, browsing feeds, posting, and sharing. To evaluate these tasks under realistic conditions, we execute them on the real-device runtime described in Section 2.2.2, with live account states and dynamically changing online content. This exposes the GUI agent to pop-ups, expired logins, permission requests, CAPTCHAs, and other conditions rarely encountered in sandbox evaluations.
+MobileWorld-Real contains 409 end-to-end tasks over 104 apps, each derived from an everyday need identified by a human contributor. These tasks fall into 7 domains of daily mobile use: content consumption, life services, productivity, e-commerce, system settings, financial services, and social communication. Within each domain, the tasks cover multiple user intents. For example, content consumption includes searching for content, browsing feeds, posting, and sharing. To evaluate these tasks under realistic conditions, we execute them on the real-device runtime described in Section 2.2.2, with live account states and dynamically changing online content. This exposes the GUI agent to pop-ups, expired logins, permission requests, CAPTCHAs, and other conditions rarely encountered in sandbox evaluations.
 
-| **<span class="smallcaps">Model</span>** | **<span class="smallcaps">Access / Size</span>** | **<span class="smallcaps">Success Rate (%)</span>** |
+| **Model** | **Access / Size** | **Success Rate (%)** |
 |:---|:---|:---|
 | *General-purpose VLMs* |  |  |
-| Seed 2.1 Pro \[5\] | Closed-source | <u>73.2</u> |
-| GPT-5.6 Sol \[38\] | Closed-source | 70.1 |
-| Claude Opus 4.8 \[1\] | Closed-source | 67.5 |
-| Seed 2.0 Pro \[4\] | Closed-source | 63.2 |
-| Qwen 3.7 Plus \[42\] | 397B-A17B | 62.3 |
-| Gemini 3.1 Pro \[14\] | Closed-source | 58.1 |
-| Kimi K2.6 \[34\] | 1T-A32B | 55.6 |
+| Seed 2.1 Pro [5] | Closed-source | <u>73.2</u> |
+| GPT-5.6 Sol [38] | Closed-source | 70.1 |
+| Claude Opus 4.8 [1] | Closed-source | 67.5 |
+| Seed 2.0 Pro [4] | Closed-source | 63.2 |
+| Qwen 3.7 Plus [42] | 397B-A17B | 62.3 |
+| Gemini 3.1 Pro [14] | Closed-source | 58.1 |
+| Kimi K2.6 [34] | 1T-A32B | 55.6 |
 | *Specialized GUI Models* |  |  |
-| GUI-Owl-1.5-32B-Instruct \[65\] | 32B | 43.9 |
-| MAI-UI-235B-A22B \[76\] | 235B-A22B | 39.7 |
-| UI-Venus-1.5-30B-A3B \[11\] | 30B-A3B | 17.1 |
+| GUI-Owl-1.5-32B-Instruct [65] | 32B | 43.9 |
+| MAI-UI-235B-A22B [76] | 235B-A22B | 39.7 |
+| UI-Venus-1.5-30B-A3B [11] | 30B-A3B | 17.1 |
 | Ours |  |  |
 | Qwen-UI-Agent | 27B | **82.1** |
 | Qwen-UI-Agent | 35B-A3B | 65.0 |
 
-Table 2: Performance comparison on the GUI-only subset of MobileWorld \[24\], consisting of 117 tasks. We include representative general-purpose VLMs and specialized GUI models. The best result is highlighted in **bold**, and the second-best result is <u>underlined</u>.
+Table 2: Performance comparison on the GUI-only subset of MobileWorld [24], consisting of 117 tasks. We include representative general-purpose VLMs and specialized GUI models. The best result is highlighted in **bold**, and the second-best result is <u>underlined</u>.
 
 Beyond these environmental challenges, many tasks also involve complex, multi-step workflows. Nearly half are labeled as hard, with common challenges including long-horizon execution, comparison and ranking, reasoning over changing information, navigation to deeply nested app functions, pop-up recovery, and cross-app coordination. The benchmark further captures the ambiguity of real user requests, which do not always provide all the information needed for successful execution. In such cases, the agent must identify the missing information, use `ask_user` to obtain the necessary details, or request user takeover for steps requiring user intervention before continuing the task.
 
-We balance MobileWorld-Real’s realism with the need for repeated evaluation. MobileWorld-Real avoids tasks that depend on a particular past order, cart state, bank card, or other conditions that cannot be set or restored reliably. This ensures high stability of the evaluation results. Figure 7 summarizes MobileWorld-Real’s task coverage, challenge profile, and representative examples.
+We balance MobileWorld-Real’s realism with the need for repeated evaluation. MobileWorld-Real avoids tasks that depend on a particular past order, cart state, bank card, or other conditions that cannot be set or restored reliably. This ensures high stability of the evaluation results. Figure 7 summarizes MobileWorld-Real’s task coverage, challenge profile, and representative examples.
 
 #### AutoJudge for Trajectory-level GUI Agent Evaluation.
 
 Evaluating task success on live devices is challenging. Unlike sandbox environments, real apps usually do not expose programmatic verifiers for their internal states. Moreover, an unsuccessful run may result from either agent failure or environmental issues, such as CAPTCHAs, expired login sessions, network failures, unavailable services, or infrastructure errors. The final screen alone is often insufficient to distinguish these cases.
 
-To enable scalable and repeatable evaluation, we develop AutoJudge, a trajectory-level evaluator for real-device interaction. The judge prompt specifies explicit decision criteria for assigning each trajectory to one of three outcomes: `pass`, `failed`, and `env_error`. For each run, AutoJudge receives the task instruction and the complete execution trajectory, with every action aligned with its corresponding screenshot. Five independent VLM judges examine the same trajectory, and each produces an outcome label with a short rationale. The final outcome is determined by majority vote. By reporting environment errors separately and excluding them from the success-rate denominator, AutoJudge reduces evaluation noise caused by changing live-device conditions. Appendix A.1 evaluates AutoJudge against independent expert annotations on 666 trajectories, and its exact-match accuracy reaches 92.8%. Figures 22, 23, and 24 present representative examples of the three outcome types.
+To enable scalable and repeatable evaluation, we develop AutoJudge, a trajectory-level evaluator for real-device interaction. The judge prompt specifies explicit decision criteria for assigning each trajectory to one of three outcomes: `pass`, `failed`, and `env_error`. For each run, AutoJudge receives the task instruction and the complete execution trajectory, with every action aligned with its corresponding screenshot. Five independent VLM judges examine the same trajectory, and each produces an outcome label with a short rationale. The final outcome is determined by majority vote. By reporting environment errors separately and excluding them from the success-rate denominator, AutoJudge reduces evaluation noise caused by changing live-device conditions. Appendix A.1 evaluates AutoJudge against independent expert annotations on 666 trajectories, and its exact-match accuracy reaches 92.8%. Figures 22, 23, and 24 present representative examples of the three outcome types.
 
 MobileWorld-Real is designed to complement rather than replace sandbox benchmarks: it measures whether capabilities learned in controlled environments transfer to live devices. All MobileWorld-Real tasks and collected trajectories are held out from training. Since live Apps and account states change over time, we report environment errors separately and retain the complete execution trajectory for auditing and reproducibility.
 
-| **<span class="smallcaps">Model</span>** | **<span class="smallcaps">Access / Size</span>** | **<span class="smallcaps">MobileWorld-Real</span>** | **<span class="smallcaps">AndroidDaily</span>** |
+| **Model** | **Access / Size** | **MobileWorld-Real** | **AndroidDaily** |
 |:---|:---|:---|:---|
 | *Baselines* |  |  |  |
-| Seed 2.1 Pro \[5\] | Closed-source | <u>88.7</u> | <u>95.2</u> |
-| Gemini 3.1 Pro \[14\] | Closed-source | 86.2 | 93.8 |
-| GPT-5.6 Sol \[38\] | Closed-source | 85.4 | 92.6 |
-| Claude Opus 4.8 \[1\] | Closed-source | 84.7 | 93.0 |
-| Qwen 3.7 Plus \[42\] | Closed-source | 72.7 | 79.8 |
-| Kimi K2.6 \[34\] | 1T-A32B | 62.6 | 67.6 |
-| PhoneBuddy-4B \[51\] | 4B | 53.5 | 69.0 |
-| UI-Venus-1.5-30B-A3B \[11\] | 30B-A3B | 33.0 | 61.7 |
-| GUI-Owl-1.5-32B-Instruct \[65\] | 32B | 32.4 | 60.9 |
-| GELab-Zero-4B-preview \[68\] | 4B | 31.3 | 73.4 |
+| Seed 2.1 Pro [5] | Closed-source | <u>88.7</u> | <u>95.2</u> |
+| Gemini 3.1 Pro [14] | Closed-source | 86.2 | 93.8 |
+| GPT-5.6 Sol [38] | Closed-source | 85.4 | 92.6 |
+| Claude Opus 4.8 [1] | Closed-source | 84.7 | 93.0 |
+| Qwen 3.7 Plus [42] | Closed-source | 72.7 | 79.8 |
+| Kimi K2.6 [34] | 1T-A32B | 62.6 | 67.6 |
+| PhoneBuddy-4B [51] | 4B | 53.5 | 69.0 |
+| UI-Venus-1.5-30B-A3B [11] | 30B-A3B | 33.0 | 61.7 |
+| GUI-Owl-1.5-32B-Instruct [65] | 32B | 32.4 | 60.9 |
+| GELab-Zero-4B-preview [68] | 4B | 31.3 | 73.4 |
 | Ours |  |  |  |
 | Qwen-UI-Agent | 27B | **92.2** | **97.5** |
-| Qwen-UI-Agent | 35B-A3B |  | 93.9 |
+| Qwen-UI-Agent | 35B-A3B | 87.4 | 93.9 |
 
-Table 3: Performance comparison on real-device mobile benchmarks. MobileWorld-Real is our proposed Chinese real-device mobile GUI benchmark (Section 3.2), and AndroidDaily \[50\] covers high-frequency daily scenarios on real Android devices.
+Table 3: Performance comparison on real-device mobile benchmarks. MobileWorld-Real is our proposed Chinese real-device mobile GUI benchmark (Section 3.2), and AndroidDaily [50] covers high-frequency daily scenarios on real Android devices.
 
 ## 3.3 Main Results
 
@@ -454,85 +461,85 @@ Table 3: Performance comparison on real-device mobile benchmarks. MobileWorld-Re
 
 Figure 8: **Demonstration of real-device mobile GUI execution.** The trajectory is rendered as key frames with the executed action annotated beneath each frame. In this cross-app task, the agent looks up the target address on Amap, finds the most popular café nearby on Dianping, and posts a summary of the findings on RedNote.
 
-We evaluate Qwen-UI-Agent on the GUI-only subset of MobileWorld \[24\], a challenging and reproducible mobile-use benchmark featuring long-horizon, cross-application workflows across diverse Android applications. The comparison includes both frontier general-purpose VLMs and specialized mobile GUI models from multiple organizations. As shown in Table 2, under the standard 50-step evaluation budget, Qwen-UI-Agent-27B achieves a success rate of 82.1%, establishing a new state of the art. It outperforms GPT 5.6 Sol, Opus 4.8, and Seed 2.1 Pro by 12.0, 14.6, and 8.9 percentage points, respectively. It surpasses the strongest specialized GUI baseline, GUI-Owl-1.5-32B-Instruct at 43.9%, by 38.2 percentage points. Qwen-UI-Agent-35B-A3B also achieves 65.0%, outperforming all specialized GUI baselines and all general-purpose VLMs except Seed 2.1 Pro and Claude Opus 4.8. When the maximum number of steps is increased to 100, the success rates of Qwen-UI-Agent-27B and Qwen-UI-Agent-35B-A3B further rise to 85.5% and 68.4%, respectively. These results demonstrate our strong long-horizon planning, visual understanding, and reliable execution in complex mobile environments.
+We evaluate Qwen-UI-Agent on the GUI-only subset of MobileWorld [24], a challenging and reproducible mobile-use benchmark featuring long-horizon, cross-application workflows across diverse Android applications. The comparison includes both frontier general-purpose VLMs and specialized mobile GUI models from multiple organizations. As shown in Table 2, under the standard 50-step evaluation budget, Qwen-UI-Agent-27B achieves a success rate of 82.1%, establishing a new state of the art. It outperforms GPT 5.6 Sol, Opus 4.8, and Seed 2.1 Pro by 12.0, 14.6, and 8.9 percentage points, respectively. It surpasses the strongest specialized GUI baseline, GUI-Owl-1.5-32B-Instruct at 43.9%, by 38.2 percentage points. Qwen-UI-Agent-35B-A3B also achieves 65.0%, outperforming all specialized GUI baselines and all general-purpose VLMs except Seed 2.1 Pro and Claude Opus 4.8. When the maximum number of steps is increased to 100, the success rates of Qwen-UI-Agent-27B and Qwen-UI-Agent-35B-A3B further rise to 85.5% and 68.4%, respectively. These results demonstrate our strong long-horizon planning, visual understanding, and reliable execution in complex mobile environments.
 
-We further evaluate Qwen-UI-Agent on two real-device mobile benchmarks: MobileWorld-Real (Section 3.2) and AndroidDaily \[50\]. MobileWorld-Real focuses on complex tasks executed on live Android devices in the Chinese mobile ecosystem, while AndroidDaily covers high-frequency daily scenarios on real Android devices.
+We further evaluate Qwen-UI-Agent on two real-device mobile benchmarks: MobileWorld-Real (Section 3.2) and AndroidDaily [50]. MobileWorld-Real focuses on complex tasks executed on live Android devices in the Chinese mobile ecosystem, while AndroidDaily covers high-frequency daily scenarios on real Android devices.
 
-As shown in Table 3, Qwen-UI-Agent achieves 92.2% on MobileWorld-Real, surpassing all baselines, including the top closed-source models Seed 2.1 Pro at 88.7%, Gemini 3.1 Pro at 86.2%, and GPT 5.6 Sol at 85.4%. This result shows that Qwen-UI-Agent reliably handles long-horizon cross-app execution, deep entry-point navigation within super Apps, and reasoning over changing information on real-world mobile devices. With only 27B parameters, Qwen-UI-Agent offers a favorable balance among task capability, real-device reliability, and deployment efficiency.
+As shown in Table 3, Qwen-UI-Agent achieves 92.2% on MobileWorld-Real, surpassing all baselines, including the top closed-source models Seed 2.1 Pro at 88.7%, Gemini 3.1 Pro at 86.2%, and GPT 5.6 Sol at 85.4%. This result shows that Qwen-UI-Agent reliably handles long-horizon cross-app execution, deep entry-point navigation within super Apps, and reasoning over changing information on real-world mobile devices. With only 27B parameters, Qwen-UI-Agent offers a favorable balance among task capability, real-device reliability, and deployment efficiency.
 
-On AndroidDaily, Qwen-UI-Agent achieves 97.5%, ranking first among all compared models and outperforming Seed 2.1 Pro at 95.2% and Gemini 3.1 Pro at 93.8%, showing reliable task completion on high-frequency everyday mobile scenarios. The 35B-A3B variant attains 87.4% on MobileWorld-Real and 93.9% on AndroidDaily, while activating only 3B parameters per token, offering substantially higher inference efficiency for deployment.
+On AndroidDaily, Qwen-UI-Agent achieves 97.5%, ranking first among all compared models and outperforming Seed 2.1 Pro at 95.2% and Gemini 3.1 Pro at 93.8%, showing reliable task completion on high-frequency everyday mobile scenarios. The 35B-A3B variant attains 87.4% on MobileWorld-Real and 93.9% on AndroidDaily, while activating only 3B parameters per token, offering substantially higher inference efficiency for deployment.
 
-| **<span class="smallcaps">Model</span>** | **<span class="smallcaps">Access / Size</span>** | **<span class="smallcaps">Success Rate (%)</span>** |
+| **Model** | **Access / Size** | **Success Rate (%)** |
 |:---|:---|:---|
 | *Baselines* |  |  |
-| Claude Opus 4.8 \[1\] | Closed-source | **83.4** |
-| Seed 2.1 Pro \[5\] | Closed-source | 78.8 |
-| GPT-5.5 \[37\] | Closed-source | 78.7 |
-| Gemini 3.5 Flash \[15\] | Closed-source | 78.4 |
-| Gemini 3.1 Pro \[14\] | Closed-source | 76.2 |
-| Qwen 3.7 Plus \[42\] | Closed-source | 73.3 |
-| MiniMax M3 \[33\] | 428B-A23B | 75.2 |
-| Kimi K2.6 \[34\] | 1T-A32B | 73.1 |
-| GUI-Owl-1.5-32B-Instruct \[65\] | 32B | 56.5 |
+| Claude Opus 4.8 [1] | Closed-source | **83.4** |
+| Seed 2.1 Pro [5] | Closed-source | 78.8 |
+| GPT-5.5 [37] | Closed-source | 78.7 |
+| Gemini 3.5 Flash [15] | Closed-source | 78.4 |
+| Gemini 3.1 Pro [14] | Closed-source | 76.2 |
+| Qwen 3.7 Plus [42] | Closed-source | 73.3 |
+| MiniMax M3 [33] | 428B-A23B | 75.2 |
+| Kimi K2.6 [34] | 1T-A32B | 73.1 |
+| GUI-Owl-1.5-32B-Instruct [65] | 32B | 56.5 |
 | Ours |  |  |
 | Qwen-UI-Agent | 27B | <u>79.5</u> |
 
-Table 4: Performance comparison on OSWorld-v2 \[72\]. Partial and Binary denote partial task progress and full task completion, respectively. Lower Steps/task is better.
+Table 4: Performance comparison on OSWorld-Verified [63].
 
-| **<span class="smallcaps">Model</span>** | **<span class="smallcaps">Partial (%)</span>** | **<span class="smallcaps">Binary (%)</span>** | **<span class="smallcaps">Steps/task</span>** | **<span class="smallcaps">Action Mode</span>** |
+| **Model** | **Partial (%)** | **Binary (%)** | **Steps/task** | **Action Mode** |
 |:---|:--:|:--:|:--:|:--:|
 | *Baselines* |  |  |  |  |
-| Claude Opus 4.8 \[1\] | **54.8** | **20.6** | 103.0 | Batched |
-| GPT-5.5 \[37\] | <u>49.5</u> | 13.0 | 95.2 | Batched |
-| MiniMax M3 \[33\] | 22.3 | 4.6 | 326.7 | Single |
-| Kimi K2.6 \[34\] | 22.1 | 4.6 | 179.3 | Single |
-| Qwen 3.7 Plus \[42\] | 21.5 | 2.8 | 173.5 | Single |
+| Claude Opus 4.8 [1] | **54.8** | **20.6** | 103.0 | Batched |
+| GPT-5.5 [37] | <u>49.5</u> | 13.0 | 95.2 | Batched |
+| MiniMax M3 [33] | 22.3 | 4.6 | 326.7 | Single |
+| Kimi K2.6 [34] | 22.1 | 4.6 | 179.3 | Single |
+| Qwen 3.7 Plus [42] | 21.5 | 2.8 | 173.5 | Single |
 | Ours |  |  |  |  |
 | Qwen-UI-Agent | 40.0 | <u>13.9</u> | 135.8 | Batched |
 
-Table 4: Performance comparison on OSWorld-v2 \[72\]. Partial and Binary denote partial task progress and full task completion, respectively. Lower Steps/task is better.
+Table 5: Performance comparison on OSWorld-v2 [72]. Partial and Binary denote partial task progress and full task completion, respectively. Lower Steps/task is better.
 
 #### Qualitative Examples.
 
-Figure 8 presents representative real-device execution trajectory of Qwen-UI-Agent, with the executed action annotated beneath each key frame. It highlights autonomous planning in a cross-app scenario: over 27 steps, the agent navigates directly to the deep function entry points of each app, retrieves the address on Amap, identifies the most popular café within 1 km on Dianping, and carries the extracted key information into RedNote as the decision basis for completing the summary.
+Figure 8 presents representative real-device execution trajectory of Qwen-UI-Agent, with the executed action annotated beneath each key frame. It highlights autonomous planning in a cross-app scenario: over 27 steps, the agent navigates directly to the deep function entry points of each app, retrieves the address on Amap, identifies the most popular café within 1 km on Dianping, and carries the extracted key information into RedNote as the decision basis for completing the summary.
 
 ### 3.3.2 Computer-Use Evaluation
 
-We evaluate the computer-use capability of Qwen-UI-Agent on OSWorld-Verified \[63\] and OSWorld-v2 \[72\]. We report the two benchmarks separately. OSWorld-Verified measures partial progress for 361 computer-use tasks, whereas OSWorld-v2 focuses on longer-horizon workflows and reports both partial progress and binary completion.
+We evaluate the computer-use capability of Qwen-UI-Agent on OSWorld-Verified [63] and OSWorld-v2 [72]. We report the two benchmarks separately. OSWorld-Verified measures partial progress for 361 computer-use tasks, whereas OSWorld-v2 focuses on longer-horizon workflows and reports both partial progress and binary completion.
 
-As shown in Table 4, Qwen-UI-Agent achieves a success rate of 79.5% on OSWorld-Verified, ranking second among all compared models and trailing only Claude Opus 4.8. It outperforms other leading closed-source foundation models, including Seed 2.1 Pro, GPT-5.5, Gemini 3.5 Flash, and Gemini 3.1 Pro, as well as all evaluated open-weight foundation models. These results demonstrate that Qwen-UI-Agent is competitive with the strongest closed-source models while establishing a substantial advantage over current open-weight models.
+As shown in Table 4, Qwen-UI-Agent achieves a success rate of 79.5% on OSWorld-Verified, ranking second among all compared models and trailing only Claude Opus 4.8. It outperforms other leading closed-source foundation models, including Seed 2.1 Pro, GPT-5.5, Gemini 3.5 Flash, and Gemini 3.1 Pro, as well as all evaluated open-weight foundation models. These results demonstrate that Qwen-UI-Agent is competitive with the strongest closed-source models while establishing a substantial advantage over current open-weight models.
 
 ![](images/302971ed02b2d58e3b11e6b3c699862fdca5adef7230ebfc57873cbc3f7ea832.webp)
 
 Figure 9: **Demonstration of hybrid GUI+CLI execution in computer-use tasks.** Key frames are shown with the emitted actions, where CLI commands are highlighted in blue, GUI actions in red, and each step carries a short annotation of its intent. In this example, the agent selects the target photo and filters by stitching all candidates into a single montage via CLI for one-shot visual inspection, rather than opening each image individually. It then leverages hybrid execution to combine CLI-based processing with GUI-based verification for the final output.
 
-As shown in Table 4, Qwen-UI-Agent achieves a partial score of 40.0% and a binary completion rate of 13.9% on OSWorld-v2, placing it competitively among frontier closed-source models. In particular, it exceeds GPT-5.5 by 0.9 percentage points in binary completion, while trailing it by 9.5 points in partial score. Qwen-UI-Agent also substantially outperforms all evaluated open-weight models. Compared with the strongest open-weight baseline, MiniMax M3, Qwen-UI-Agent improves partial progress by 17.7 percentage points and binary completion by 9.3 points. The margins increase to 17.9/9.3 points over Kimi K2.6 and 18.5/11.1 points over Qwen 3.7 Plus. Additionally, Qwen-UI-Agent requires an average of only 135.8 steps per task, substantially fewer than MiniMax M3 and Qwen 3.7 Plus. These results indicate that the hybrid GUI+CLI and batched-action design provides both strong task performance and execution efficiency on long-horizon computer-use workflows.
+As shown in Table 5, Qwen-UI-Agent achieves a partial score of 40.0% and a binary completion rate of 13.9% on OSWorld-v2, placing it competitively among frontier closed-source models. In particular, it exceeds GPT-5.5 by 0.9 percentage points in binary completion, while trailing it by 9.5 points in partial score. Qwen-UI-Agent also substantially outperforms all evaluated open-weight models. Compared with the strongest open-weight baseline, MiniMax M3, Qwen-UI-Agent improves partial progress by 17.7 percentage points and binary completion by 9.3 points. The margins increase to 17.9/9.3 points over Kimi K2.6 and 18.5/11.1 points over Qwen 3.7 Plus. Additionally, Qwen-UI-Agent requires an average of only 135.8 steps per task, substantially fewer than MiniMax M3 and Qwen 3.7 Plus. These results indicate that the hybrid GUI+CLI and batched-action design provides both strong task performance and execution efficiency on long-horizon computer-use workflows.
 
-A key feature of Qwen-UI-Agent is its unified GUI+CLI action space with batched execution. Rather than treating CLI as an occasional fallback, the model learns to select and interleave GUI and CLI actions within the same trajectory. On OSWorld-Verified and OSWorld-v2, CLI actions constitute **40.7%** and **55.1%** of all actions, respectively, while the corresponding proportions of actions emitted in batched form are **39.6%** and **41.6%**. We provide a detailed analysis of how Qwen-UI-Agent combines GUI and CLI actions in Section 4.2.
+A key feature of Qwen-UI-Agent is its unified GUI+CLI action space with batched execution. Rather than treating CLI as an occasional fallback, the model learns to select and interleave GUI and CLI actions within the same trajectory. On OSWorld-Verified and OSWorld-v2, CLI actions constitute **40.7%** and **55.1%** of all actions, respectively, while the corresponding proportions of actions emitted in batched form are **39.6%** and **41.6%**. We provide a detailed analysis of how Qwen-UI-Agent combines GUI and CLI actions in Section 4.2.
 
 #### Qualitative Examples.
 
-Figure 9 and Figure 26 of Appendix A.3 further illustrate the hybrid execution behavior of Qwen-UI-Agent in two representative multi-application workflows, where CLI commands (blue) and GUI actions (red) are highlighted beneath each key frame together with a short annotation of the step intent. In Figure 9, the agent must identify the target city photo and usable weather filters among many candidate images; pure GUI execution would require opening and inspecting every image individually, whereas the agent stitches all candidates into a single montage with one CLI script and verifies them at a single glance, before returning to GUI actions for compositing and presentation editing. Such complementary use of the two interfaces makes hybrid execution substantially more efficient than either GUI or CLI alone, and the agent further batches compatible operations, such as multi-key hotkey sequences or a command followed by a wait, into a single model turn.
+Figure 9 and Figure 26 of Appendix A.3 further illustrate the hybrid execution behavior of Qwen-UI-Agent in two representative multi-application workflows, where CLI commands (blue) and GUI actions (red) are highlighted beneath each key frame together with a short annotation of the step intent. In Figure 9, the agent must identify the target city photo and usable weather filters among many candidate images; pure GUI execution would require opening and inspecting every image individually, whereas the agent stitches all candidates into a single montage with one CLI script and verifies them at a single glance, before returning to GUI actions for compositing and presentation editing. Such complementary use of the two interfaces makes hybrid execution substantially more efficient than either GUI or CLI alone, and the agent further batches compatible operations, such as multi-key hotkey sequences or a command followed by a wait, into a single model turn.
 
-| **<span class="smallcaps">Model</span>** | **<span class="smallcaps">Access / Size</span>** | **<span class="smallcaps">Success Rate (%)</span>** |
+| **Model** | **Access / Size** | **Success Rate (%)** |
 |:---|:---|:---|
 | *Baselines* |  |  |
-| Claude Opus 4.8$^*$ \[1\] | Closed-source | <u>71.9</u> |
-| GPT-5.5$^*$ \[37\] | Closed-source |  |
-| Gemini 3.1 Pro$^*$ \[8\] | Closed-source |  |
-| Qwen 3.7 Plus$^*$ \[42\] | Closed-source |  |
-| CUA-GYM-A17B \[53\] | 397B-A17B | 56.0 |
-| Kimi K2.6$^*$ \[34\] | 1T-A32B |  |
-| Qwen3.5-397B-A17B \[43\] | 397B-A17B | 54.0 |
-| GUI-Owl-1.5-32B-Thinking \[65\] | 32B | 48.4 |
-| Qwen3.5-27B \[43\] | 27B | 41.5 |
-| Qwen3.5-35B-A3B \[43\] | 35B-A3B | 40.8 |
+| Claude Opus 4.8<sup>*</sup> [1] | Closed-source | <u>71.9</u> |
+| GPT-5.5<sup>*</sup> [37] | Closed-source | 69.5 |
+| Gemini 3.1 Pro<sup>*</sup> [8] | Closed-source | 65.3 |
+| Qwen 3.7 Plus<sup>*</sup> [42] | Closed-source | 59.0 |
+| CUA-GYM-A17B [53] | 397B-A17B | 56.0 |
+| Kimi K2.6<sup>*</sup> [34] | 1T-A32B | 55.8 |
+| Qwen3.5-397B-A17B [43] | 397B-A17B | 54.0 |
+| GUI-Owl-1.5-32B-Thinking [65] | 32B | 48.4 |
+| Qwen3.5-27B [43] | 27B | 41.5 |
+| Qwen3.5-35B-A3B [43] | 35B-A3B | 40.8 |
 | Ours |  |  |
 | Qwen-UI-Agent | 27B | **73.6** |
 | Qwen-UI-Agent | 35A3B | 69.2 |
-| *Human Performance* \[79\] | – |  |
+| *Human Performance* [79] | – | 78.2 |
 
-Table 5: Performance comparison on WebArena \[79\]. Baseline results marked with $^*$ are obtained from our own evaluation under the same experimental setup.
+Table 6: Performance comparison on WebArena [79]. Baseline results marked with <sup>*</sup> are obtained from our own evaluation under the same experimental setup.
 
 ### 3.3.3 Browser-Use and DeepSearch Evaluation
 
@@ -540,24 +547,24 @@ Beyond mobile and computer-use, we evaluate Qwen-UI-Agent on browser-based web n
 
 #### Browser Use.
 
-We evaluate Qwen-UI-Agent on WebArena \[79\], which consists of stateful, multi-step tasks over functional websites. During an initial evaluation, we identified multiple incorrect reference answers and errors in the official evaluation scripts. We therefore manually verified the reference answers and corrected the affected scripts before reporting the final results. Kimi K2.5 likewise reports its WebArena performance using a corrected evaluation setup \[23\].
+We evaluate Qwen-UI-Agent on WebArena [79], which consists of stateful, multi-step tasks over functional websites. During an initial evaluation, we identified multiple incorrect reference answers and errors in the official evaluation scripts. We therefore manually verified the reference answers and corrected the affected scripts before reporting the final results. Kimi K2.5 likewise reports its WebArena performance using a corrected evaluation setup [23].
 
 As shown in Table 5, the 27B variant of Qwen-UI-Agent achieves a success rate of 73.6%, the highest among all compared models, while the 35A3B variant reaches 69.2%. The 27B variant surpasses the strongest baseline, Claude Opus 4.8 at 71.9%, by 1.7 percentage points, and exceeds GPT-5.5 at 69.5% by 4.1 percentage points. Qwen-UI-Agent also outperforms Gemini 3.1 Pro, Qwen 3.7 Plus, Kimi K2.6, CUA-GYM-A17B, and specialized browser agents such as Claude 3.7 Computer Use and GUI-Owl-1.5-32B-Thinking. Although a 4.6-point gap remains to the reported human performance of 78.2%, the result demonstrates strong end-to-end browser control across heterogeneous web interfaces.
 
 | **<span class="smallcaps">Model</span>** | **<span class="smallcaps">Access / Size</span>** | **<span class="smallcaps">BC (%)</span>** | **<span class="smallcaps">BC-ZH (%)</span>** |
 |:---|:---|:---|:---|
 | *Baselines* |  |  |  |
-| GPT-5.5  \[37\] | Closed-source | <u>90.1</u> | – |
-| Seed 2.1 Pro \[5\] | Closed-source | 86.2 | – |
-| Gemini 3.1 Pro \[14\] | Closed-source | 85.9 | – |
-| Claude Opus 4.8 \[1\] | Closed-source | 84.3 | – |
-| UI-TARS-2 \[54\] | Closed-source | 29.6 |  |
-| Qwen3.5-397B-A17B \[43\] | 397B-A17B | 78.6 | 70.3 |
-| Apodex-1.0-mini \[2\] | 35B-A3B | 71.5 | **80.6** |
-| Qwen3.5-27B \[43\] | 27B | 61.0 |  |
-| GLM-4.7 \[74\] | 358B | 52.0 |  |
-| DeepSeek-V3.2 \[9\] | 685B | 51.4 |  |
-| Tongyi-DR-30B \[52\] | 30B-A3B | 43.4 | 46.7 |
+| GPT-5.5  [37] | Closed-source | <u>90.1</u> | – |
+| Seed 2.1 Pro [5] | Closed-source | 86.2 | – |
+| Gemini 3.1 Pro [14] | Closed-source | 85.9 | – |
+| Claude Opus 4.8 [1] | Closed-source | 84.3 | – |
+| UI-TARS-2 [54] | Closed-source | 29.6 |  |
+| Qwen3.5-397B-A17B [43] | 397B-A17B | 78.6 | 70.3 |
+| Apodex-1.0-mini [2] | 35B-A3B | 71.5 | **80.6** |
+| Qwen3.5-27B [43] | 27B | 61.0 |  |
+| GLM-4.7 [74] | 358B | 52.0 |  |
+| DeepSeek-V3.2 [9] | 685B | 51.4 |  |
+| Tongyi-DR-30B [52] | 30B-A3B | 43.4 | 46.7 |
 | Ours |  |  |  |
 | Qwen-UI-Agent | 27B |  | <u>75.0</u> |
 
@@ -583,34 +590,36 @@ We further present two GUI execution demos illustrating complementary ways in wh
 |:---|:--:|:--:|:--:|:--:|:--:|
 |  | **<span class="smallcaps">SS-Pro(zoom in)</span>** | **<span class="smallcaps">SS-V2</span>** | **<span class="smallcaps">MM-GUI-L2</span>** | **<span class="smallcaps">OSW-G-R</span>** | **<span class="smallcaps">UI-Vision</span>** |
 | *Baselines* |  |  |  |  |  |
-| Qwen 3.7 Plus\* \[42\] |  |  |  |  |  |
-| Seed 2.1 Pro\* \[5\] |  |  |  |  |  |
-| Qwen3.5-4B\* \[43\] |  |  |  |  |  |
-| Qwen3.5-35B-A3B\* \[43\] |  |  |  |  |  |
-| Qwen3.5-27B\* \[43\] |  |  |  |  |  |
-| GUI-Owl-1.5-2B-Instruct \[65\] |  |  |  |  |  |
-| GUI-Owl-1.5-4B-Instruct \[65\] |  |  |  |  |  |
-| GUI-Owl-1.5-8B-Instruct \[65\] |  |  |  |  |  |
-| GUI-Owl-1.5-32B-Instruct \[65\] |  |  |  |  |  |
-| UI-Venus-1.5-2B \[11\] |  |  |  |  |  |
-| UI-Venus-1.5-8B \[11\] |  |  |  |  |  |
-| UI-Venus-1.5-30B-A3B \[11\] |  |  |  |  |  |
-| ZoomOnce-4B \[30\] |  |  |  |  |  |
-| HyMobileAgent-A3B \[49\] |  |  |  |  |  |
-| MAI-UI-2B \[76\] |  |  |  |  |  |
-| MAI-UI-8B \[76\] |  |  |  |  |  |
-| MAI-UI-32B \[76\] |  |  |  |  |  |
-| GTA1-7B \[69\] |  |  |  |  |  |
-| GTA1-32B \[69\] |  |  |  |  |  |
-| UI-Ins-7B \[7\] |  |  |  |  |  |
-| UI-Ins-32B \[7\] |  |  |  |  |  |
-| OpenCUA-7B \[56\] |  |  |  |  |  |
-| OpenCUA-32B \[56\] |  |  |  |  |  |
-| OpenCUA-72B \[56\] |  |  |  |  |  |
+| Qwen 3.7 Plus\* [42] |  |  |  |  |  |
+| Seed 2.1 Pro\* [5] |  |  |  |  |  |
+| Qwen3.5-4B\* [43] |  |  |  |  |  |
+| Qwen3.5-35B-A3B\* [43] |  |  |  |  |  |
+| Qwen3.5-27B\* [43] |  |  |  |  |  |
+| GUI-Owl-1.5-2B-Instruct [65] |  |  |  |  |  |
+| GUI-Owl-1.5-4B-Instruct [65] |  |  |  |  |  |
+| GUI-Owl-1.5-8B-Instruct [65] |  |  |  |  |  |
+| GUI-Owl-1.5-32B-Instruct [65] |  |  |  |  |  |
+| UI-Venus-1.5-2B [11] |  |  |  |  |  |
+| UI-Venus-1.5-8B [11] |  |  |  |  |  |
+| UI-Venus-1.5-30B-A3B [11] |  |  |  |  |  |
+| ZoomOnce-4B [30] |  |  |  |  |  |
+| HyMobileAgent-A3B [49] |  |  |  |  |  |
+| MAI-UI-2B [76] |  |  |  |  |  |
+| MAI-UI-8B [76] |  |  |  |  |  |
+| MAI-UI-32B [76] |  |  |  |  |  |
+| GTA1-7B [69] |  |  |  |  |  |
+| GTA1-32B [69] |  |  |  |  |  |
+| UI-Ins-7B [7] |  |  |  |  |  |
+| UI-Ins-32B [7] |  |  |  |  |  |
+| OpenCUA-7B [56] |  |  |  |  |  |
+| OpenCUA-32B [56] |  |  |  |  |  |
+| OpenCUA-72B [56] |  |  |  |  |  |
 | *Ours* |  |  |  |  |  |
 | Qwen-UI-Agent-4B |  |  |  |  |  |
 | Qwen-UI-Agent-35B-A3B |  |  |  |  |  |
 | Qwen-UI-Agent-27B |  |  |  |  |  |
+
+Table 7: Performance comparison on GUI grounding benchmarks. ScreenSpot-Pro reports no-zoom results, with zoom-in results shown in parentheses when available. Baseline results marked with ∗ are obtained from our own evaluation.
 
 We evaluate the GUI grounding capabilities of Qwen-UI-Agent across five comprehensive benchmarks: ScreenSpot-Pro, ScreenSpot-V2, MMBench-GUI L2, OSWorld-G-Refined, and UI-Vision. These benchmarks cover high-resolution professional software, general cross-platform interfaces, desktop software environments, and instruction-driven grounding.
 
@@ -679,7 +688,7 @@ Figure 6(II) illustrates a cross-platform workflow for team-building restaurant
 
 Aggregate benchmark scores show whether an agent completes a task, but reveal less about how it executes the task, why it fails, and how its behavior changes after RL training. We therefore examine four questions mainly on the execution behavior of Qwen-UI-Agent. **(1)** Why do models optimized for simulated benchmarks struggle on physical devices? **(2)** How does Qwen-UI-Agent combine GUI, CLI, and batched actions during task execution, and what distinctive execution patterns emerge from these choices? **(3)** How does action RL change step-level execution behavior? **(4)** How does online RL reshape trajectory-level behavior in long-horizon tasks? Together, these analyses complement aggregate metrics by revealing how the agent responds to challenging environments, uses its action space, and changes after RL training.
 
-## 4.1 How Does a Model’s Limited Real-Device Experience Affect Its Execution Behavior? 
+## 4.1 How Does a Model’s Limited Real-Device Experience Affect Its Execution Behavior?
 
 #### Behavioral Analysis of Real-device Failures.
 
@@ -687,10 +696,10 @@ Most models have limited direct exposure to physical-device interaction during t
 
 | **Dimension** | **Failure Pattern** | **Prop.** | **Typical Behavior** |
 |:---|:---|---:|:---|
-| Execution Capability , Limitations (40.3%) | Exploration Failure | 19.5% | Fail to locate deep in-app entries |
+| Execution Capability Limitations (40.3%) | Exploration Failure | 19.5% | Fail to locate deep in-app entries |
 |  | Erroneous Action Loops | 14.3% | Repeat ineffective actions |
 |  | Lost Execution State | 6.5% | Forget finished sub-tasks |
-| Real-world Scenario , Challenges (52.0%) | UI Misreading | 24.7% | Misread stateful page semantics |
+| Real-world Scenario Challenges (52.0%) | UI Misreading | 24.7% | Misread stateful page semantics |
 |  | Pop-up Interference | 18.2% | Ads, paywalls, CAPTCHAs, blank pages |
 |  | Physical Widget Control | 9.1% | Overshoot targets, never converge |
 | Others | – | 7.7% | Under-execution, premature stop |
@@ -737,10 +746,10 @@ Qwen-UI-Agent executes computer-use tasks through trajectories that interleave G
 | Batched | Action | 39.6% | 41.6% | +2.0 |
 | Batched | Task | 62.1% | 88.9% | +26.8 |
 | ***(b) Composition of batched outputs*** |  |  |  |  |
-| GUI-only batches | 75.8% | 64.7% | -11.1 |  |
-| CLI-only batches | 13.1% | 15.0% | +1.9 |  |
-| Mixed GUI+CLI batches | 11.0% | 20.3% | +9.3 |  |
-| Mean primitive actions per batch | 3.1 | 3.1 | 0.0 |  |
+| GUI-only batches |  | 75.8% | 64.7% | -11.1 |
+| CLI-only batches |  | 13.1% | 15.0% | +1.9 |
+| Mixed GUI+CLI batches |  | 11.0% | 20.3% | +9.3 |
+| Mean primitive actions per batch |  | 3.1 | 3.1 | 0.0 |
 
 ![](images/68e836f8854a611fd81cbbff5dc6a99d511adf812fffa8beb33d26c632a145a9.webp)
 
@@ -748,8 +757,7 @@ Figure 14: **Representative GUI interaction patterns.** The panels show (a) fill
 
 #### Usage Statistics Across Actions and Tasks.
 
-Table 10 quantifies CLI and batched execution at the action and task levels. GUI interaction and CLI operations both serve as primary execution channels in the computer-use trajectories produced by Qwen-UI-Agent. On OSWorld-Verified, CLI operations constitute 40.7% of all actions and appear in 92.0% of tasks. These proportions increase to 55.1% and 98.2% on OSWorld-v2, respectively. The near-balanced distribution of GUI and CLI actions suggests that Qwen-UI-Agent makes flexible and complementary use of both executions. The higher CLI share on OSWorld-v2 partly reflects its task distribution, which contains more workflows that naturally favor programmatic execution, such as merging files, processing structured data, and performing batch file operations.\
-Batched actions account for 39.6% and 41.6% of all actions on OSWorld-Verified and OSWorld-v2, and appear in 62.1% and 88.9% of tasks, respectively, indicating that batched execution is used extensively across both benchmarks. With an average of 3.1 primitive actions per batch, this corresponds to significantly fewer observation–reasoning–execution cycles than issuing each primitive action in a separate model turn, substantially improving execution efficiency. GUI-only batches remain the dominant form, while CLI-only and mixed GUI+CLI batches show that batched execution also supports programmatic operations and coordination between the two execution channels.
+Table 10 quantifies CLI and batched execution at the action and task levels. GUI interaction and CLI operations both serve as primary execution channels in the computer-use trajectories produced by Qwen-UI-Agent. On OSWorld-Verified, CLI operations constitute 40.7% of all actions and appear in 92.0% of tasks. These proportions increase to 55.1% and 98.2% on OSWorld-v2, respectively. The near-balanced distribution of GUI and CLI actions suggests that Qwen-UI-Agent makes flexible and complementary use of both executions. The higher CLI share on OSWorld-v2 partly reflects its task distribution, which contains more workflows that naturally favor programmatic execution, such as merging files, processing structured data, and performing batch file operations. Batched actions account for 39.6% and 41.6% of all actions on OSWorld-Verified and OSWorld-v2, and appear in 62.1% and 88.9% of tasks, respectively, indicating that batched execution is used extensively across both benchmarks. With an average of 3.1 primitive actions per batch, this corresponds to significantly fewer observation–reasoning–execution cycles than issuing each primitive action in a separate model turn, substantially improving execution efficiency. GUI-only batches remain the dominant form, while CLI-only and mixed GUI+CLI batches show that batched execution also supports programmatic operations and coordination between the two execution channels.
 
 ![](images/997b0420b7b859ba1575c723dd5ef4e0515aef7627d79013ff43a959e867ad54.webp)
 
@@ -802,8 +810,8 @@ Figure 18: **Action RL case study.** The SFT model navigates to the account page
 
 | **Action Group** | **Original Data Proportion** | **Reward before Action RL** | **Reward after Action RL** |
 |:---|:--:|:--:|:--:|
-| Frequent actions | $80.1\%$ | $88.3\%$ | $92.3\%$ |
-| Long-tail actions | $19.9\%$ | $71.5\%$ | $77.9\%$ |
+| Frequent actions | 80.1% | 88.3% | 92.3% |
+| Long-tail actions | 19.9% | 71.5% | 77.9% |
 
 Table 12: Performance comparison between frequent and long-tail actions.
 
@@ -831,7 +839,7 @@ Before online RL, the policy often terminates immediately after its final state-
 
 #### Bash as Hands, GUI as Eyes: Emergent Cross-modal Collaboration.
 
-After online RL, the policy shifts from a Bash-leaning strategy to a more balanced use of Bash and GUI actions: the share of GUI actions increases by 6%, while the fraction of trajectories employing both GUI and Bash increases by 10.6 %. Notably, despite the absence of an explicit objective for modality coordination, a useful pattern of cross-modal collaboration emerges: the policy uses Bash to execute state changes efficiently and the GUI to inspect their effects. Consistent with this pattern, the fraction of trajectories exhibiting an execution–verification transition—a state-changing Bash action followed by a read-only GUI inspection—increases from 40.2% to 52.4%. Figure 20 illustrates a representative example. Before online RL, the policy relies only on Bash to execute the task and, without visual information, fails to distinguish income from expenses, introducing errors into the result. After online RL, the policy executes efficiently with Bash and then opens individual receipts in the GUI for visual inspection, allowing it to distinguish the relevant entries and complete the task correctly. This cross-modal loop combines efficient execution with reliable feedback, with Bash serving as the hands and the GUI as the eyes.
+After online RL, the policy shifts from a Bash-leaning strategy to a more balanced use of Bash and GUI actions: the share of GUI actions increases by 6%, while the fraction of trajectories employing both GUI and Bash increases by 10.6%. Notably, despite the absence of an explicit objective for modality coordination, a useful pattern of cross-modal collaboration emerges: the policy uses Bash to execute state changes efficiently and the GUI to inspect their effects. Consistent with this pattern, the fraction of trajectories exhibiting an execution–verification transition—a state-changing Bash action followed by a read-only GUI inspection—increases from 40.2% to 52.4%. Figure 20 illustrates a representative example. Before online RL, the policy relies only on Bash to execute the task and, without visual information, fails to distinguish income from expenses, introducing errors into the result. After online RL, the policy executes efficiently with Bash and then opens individual receipts in the GUI for visual inspection, allowing it to distinguish the relevant entries and complete the task correctly. This cross-modal loop combines efficient execution with reliable feedback, with Bash serving as the hands and the GUI as the eyes.
 
 #### Maintaining Constraints Over Long Horizons.
 
@@ -839,13 +847,13 @@ Long-horizon tasks often impose additional constraints on the primary goal, incl
 
 # 5 Related Work
 
-Recent work on GUI agents across *mobile-use*, *browser-use*, and *computer-use* increasingly favors native multimodal policies over prompt-only orchestration, with stronger use of self-evolving data engines, online reinforcement learning, and structured memory \[47, 76, 11, 16, 56, 19\]. The field is also moving from benchmark-only optimization toward realistic deployment concerns in terms of real-device execution, privacy, operational reliability, safety, and latency \[6, 41, 76, 19\].
+Recent work on GUI agents across *mobile-use*, *browser-use*, and *computer-use* increasingly favors native multimodal policies over prompt-only orchestration, with stronger use of self-evolving data engines, online reinforcement learning, and structured memory [47, 76, 11, 16, 56, 19]. The field is also moving from benchmark-only optimization toward realistic deployment concerns in terms of real-device execution, privacy, operational reliability, safety, and latency [6, 41, 76, 19].
 
-**Mobile Use.** Recent mobile agent works increasingly move beyond screenshot-grounded action prediction toward more capable systems with memory, reflection, RL, and agentic harness. Mobile-Agent-v3.5 \[65\] and UI-Venus-1.5 \[11\] scale unified GUI models across diverse platforms and tasks. Step-GUI \[68\] and UI-TARS-2 \[54\] investigate data flywheels and multi-turn RL for improving agent capability through iterative interaction. MAI-UI \[76\] explores hybrid GUI-MCP operations and device–cloud collaboration. Xiaomi-GUI-0 \[6\] studies real-device closed-loop training that captures state dynamics. Existing mobile agent evaluations mainly focus on three aspects: grounding capability (e.g., ScreenSpot-Pro \[26\]), interactive task completion in controlled environments (e.g., AndroidWorld \[45\]), and more realistic daily-use scenarios such as MobileWorld \[24\], AndroidDaily \[50\], and RealMobile \[6\].
+**Mobile Use.** Recent mobile agent works increasingly move beyond screenshot-grounded action prediction toward more capable systems with memory, reflection, RL, and agentic harness. Mobile-Agent-v3.5 [65] and UI-Venus-1.5 [11] scale unified GUI models across diverse platforms and tasks. Step-GUI [68] and UI-TARS-2 [54] investigate data flywheels and multi-turn RL for improving agent capability through iterative interaction. MAI-UI [76] explores hybrid GUI-MCP operations and device–cloud collaboration. Xiaomi-GUI-0 [6] studies real-device closed-loop training that captures state dynamics. Existing mobile agent evaluations mainly focus on three aspects: grounding capability (e.g., ScreenSpot-Pro [26]), interactive task completion in controlled environments (e.g., AndroidWorld [45]), and more realistic daily-use scenarios such as MobileWorld [24], AndroidDaily [50], and RealMobile [6].
 
-**Browser Use.** Compared with mobile agents, browser-use agents can additionally leverage structured information such as DOM trees, accessibility trees, and browser APIs. Early research such as WebVoyager \[16\] and SeeAct \[75\] demonstrate the capability of multimodal LLMs to perform end-to-end web navigation by combining visual understanding with browser actions. Recent projects, such as OpenAI Operator \[36\], Google Project Mariner \[13\], and UI-TARS \[47\], further extend web agents toward autonomous interaction with complex websites and diverse digital environments. Some recent studies like WebWorld \[62\] and WebEvolver \[10\] also explore world-model-based approaches for web-agent. Web-agent evaluation has evolved from short-horizon webpage navigation toward realistic long-horizon workflows involving multiple websites and complex objectives \[79, 66, 20\].
+**Browser Use.** Compared with mobile agents, browser-use agents can additionally leverage structured information such as DOM trees, accessibility trees, and browser APIs. Early research such as WebVoyager [16] and SeeAct [75] demonstrate the capability of multimodal LLMs to perform end-to-end web navigation by combining visual understanding with browser actions. Recent projects, such as OpenAI Operator [36], Google Project Mariner [13], and UI-TARS [47], further extend web agents toward autonomous interaction with complex websites and diverse digital environments. Some recent studies like WebWorld [62] and WebEvolver [10] also explore world-model-based approaches for web-agent. Web-agent evaluation has evolved from short-horizon webpage navigation toward realistic long-horizon workflows involving multiple websites and complex objectives [79, 66, 20].
 
-**Computer Use.** Computer-use agents (CUA) aim to enable general interaction with desktop environments, covering diverse software and productivity applications. Compared with mobile and web agents, CUAs face a significantly larger action space, more diverse interaction states, and longer horizon, making reliable grounding and execution verification critical. Recent efforts including UI-TARS \[41\], DART-GUI \[27\], OpenCUA \[56\], UltraCUA \[70\], EvoCUA \[19\] investigate scalable GUI foundation models by leveraging multimodal pretraining, large-scale interaction data, and agentic reasoning. Recent CUA benchmarks increasingly emphasize robustness, scalability, and real-world deployment challenges. OSWorld-Verified improves evaluation reliability through stricter verification protocols and reduced ambiguity in success assessment \[63\]. OSWorld-v2 further scales evaluation toward more complex, long-horizon workflows and diverse real-world computer tasks \[72\].
+**Computer Use.** Computer-use agents (CUA) aim to enable general interaction with desktop environments, covering diverse software and productivity applications. Compared with mobile and web agents, CUAs face a significantly larger action space, more diverse interaction states, and longer horizon, making reliable grounding and execution verification critical. Recent efforts including UI-TARS [41], DART-GUI [27], OpenCUA [56], UltraCUA [70], EvoCUA [19] investigate scalable GUI foundation models by leveraging multimodal pretraining, large-scale interaction data, and agentic reasoning. Recent CUA benchmarks increasingly emphasize robustness, scalability, and real-world deployment challenges. OSWorld-Verified improves evaluation reliability through stricter verification protocols and reduced ambiguity in success assessment [63]. OSWorld-v2 further scales evaluation toward more complex, long-horizon workflows and diverse real-world computer tasks [72].
 
 # 6 Conclusion
 
@@ -865,7 +873,7 @@ We discuss several directions that we believe warrant further investigation as G
 
 - **Harness-Assisted Long-Horizon Workflows.** Our hybrid GUI+CLI action space and support for batched actions improve execution efficiency, while online RL strengthens decision making over long trajectories. A complementary direction is to further exploit the harness as a source of long-horizon support beyond the model itself. Harness-level designs for context compression, task decomposition, memory management, progress tracking, and structured tool use could improve the efficiency and reliability of long-horizon workflows from another perspective.
 
-- **Large-Scale Cross-Domain Online RL.** Long-horizon GUI tasks make online RL costly because rollouts are slow and variable in length, while rewards are often sparse or delayed. Future work should develop more efficient and stable training strategies for these settings, while jointly training across browser-use, mobile-use, and computer-use environments to improve data efficiency and cross-domain generalization \[54, 17\].
+- **Large-Scale Cross-Domain Online RL.** Long-horizon GUI tasks make online RL costly because rollouts are slow and variable in length, while rewards are often sparse or delayed. Future work should develop more efficient and stable training strategies for these settings, while jointly training across browser-use, mobile-use, and computer-use environments to improve data efficiency and cross-domain generalization [54, 17].
 
 - **Scalable Synthesis of High-Fidelity Environments.** Real-device environments provide the most faithful interaction dynamics, but remain expensive to scale, reset, and verify. High-fidelity synthetic environments offer a complementary path by approximating real-world application behavior in a form that can be generated and controlled at scale. Scalable synthesis of such environments is important for narrowing the simulation-to-real gap and expanding real-world-oriented training. We have constructed such environments, unfortunately, their integration into model training was not completed in time for this report. We will open-source the environment synthesis methodology in future work.
 
@@ -875,7 +883,7 @@ We discuss several directions that we believe warrant further investigation as G
 
 ## Core Contributors
 
-Hanzhang Zhou$^{*}$, Panrong Tong$^{*}$, Xu Zhang$^{*}$, Quyu Kong, Chenglin Cai, Tianyu Xia, Gongjie Zhang, Jianan Zhang, Long Li, Long Chen, Lei Wang, Gaole Dai, Pengxiang Li, Liangyu Chen, Yue Wang$^{\dagger}$, Steven Hoi.
+Hanzhang Zhou<sup>*</sup>, Panrong Tong<sup>*</sup>, Xu Zhang<sup>*</sup>, Quyu Kong, Chenglin Cai, Tianyu Xia, Gongjie Zhang, Jianan Zhang, Long Li, Long Chen, Lei Wang, Gaole Dai, Pengxiang Li, Liangyu Chen, Yue Wang<sup>†</sup>, Steven Hoi.
 
 ## Contributors
 
@@ -885,13 +893,13 @@ Hongliang Lu, Miaoyi Zhou, Chen Liu, Yuchen Sun, Yucheng Zhao, Yiran Zhong, Jiah
 
 [1] Anthropic. Introducing Claude Opus 4.8. <https://www.anthropic.com/news/claude-opus-4-8>, May 2026. Accessed: 2026-07-19.
 
-[2] Apodex Team. : A verification-centric agent team for discoverative intelligence. Technical report, Apodex, 2026. URL <https://www.apodex.com/blog/apodex-1.0>.
+[2] Apodex Team. Apodex-1.0: A verification-centric agent team for discoverative intelligence. Technical report, Apodex, 2026. URL <https://www.apodex.com/blog/apodex-1.0>.
 
 [3] Victor Barres, Honghua Dong, Soham Ray, Xujie Si, and Karthik Narasimhan. $\tau^2$-Bench: Evaluating conversational agents in a dual-control environment. *arXiv preprint arXiv:2506.07982*, 2025. URL <https://arxiv.org/abs/2506.07982>.
 
-[4] ByteDance Seed. . <https://seed.bytedance.com/en/seed2>, February 2026. Released: 2026-02-14.
+[4] ByteDance Seed. Seed2.0. <https://seed.bytedance.com/en/seed2>, February 2026. Released: 2026-02-14.
 
-[5] ByteDance Seed. officially released: Advancing AI productivity. <https://seed.bytedance.com/en/blog/seed2-1-officially-released-advancing-ai-productivity>, June 2026. Accessed: 2026-07-19.
+[5] ByteDance Seed. Seed2.1 officially released: Advancing AI productivity. <https://seed.bytedance.com/en/blog/seed2-1-officially-released-advancing-ai-productivity>, June 2026. Accessed: 2026-07-19.
 
 [6] Wanxia Cao, Chengzhen Duan, Pei Fu, Pengzhi Gao, Niu Lian, Fazhan Liu, Hui Liu, Heng Qu, Qinzhuo Wu, Zhehao Yu, et al. Xiaomi-gui-0 technical report. *arXiv preprint arXiv:2606.31410*, 2026.
 
@@ -899,25 +907,25 @@ Hongliang Lu, Miaoyi Zhou, Chen Liu, Yuchen Sun, Yucheng Zhao, Yiran Zhong, Jiah
 
 [8] Google DeepMind. Gemini 3 pro, 2025. URL <https://deepmind.google/models/gemini/pro/>.
 
-[9] DeepSeek-AI. : Pushing the frontier of open large language models. *arXiv preprint arXiv:2512.02556*, 2025. URL <https://arxiv.org/abs/2512.02556>.
+[9] DeepSeek-AI. DeepSeek-V3.2: Pushing the frontier of open large language models. *arXiv preprint arXiv:2512.02556*, 2025. URL <https://arxiv.org/abs/2512.02556>.
 
 [10] Tianqing Fang, Hongming Zhang, Zhisong Zhang, Kaixin Ma, Wenhao Yu, Haitao Mi, and Dong Yu. Webevolver: Enhancing web agent self-improvement with co-evolving world model. In *Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing*, pp. 8970–8986, 2025.
 
-[11] Changlong Gao, Zhangxuan Gu, Yulin Liu, Xinyu Qiu, Shuheng Shen, Yue Wen, Tianyu Xia, Zhenyu Xu, Zhengwen Zeng, Beitong Zhou, Xingran Zhou, Weizhi Chen, Sunhao Dai, Jingya Dou, Yichen Gong, Yuan Guo, Zhenlin Guo, Feng Li, Qian Li, Jinzhen Lin, Yuqi Zhou, Linchao Zhu, Liang Chen, Zhenyu Guo, Changhua Meng, and Weiqiang Wang. . *arXiv preprint arXiv:2602.09082*, 2026. URL <https://arxiv.org/abs/2602.09082>.
+[11] Changlong Gao, Zhangxuan Gu, Yulin Liu, Xinyu Qiu, Shuheng Shen, Yue Wen, Tianyu Xia, Zhenyu Xu, Zhengwen Zeng, Beitong Zhou, Xingran Zhou, Weizhi Chen, Sunhao Dai, Jingya Dou, Yichen Gong, Yuan Guo, Zhenlin Guo, Feng Li, Qian Li, Jinzhen Lin, Yuqi Zhou, Linchao Zhu, Liang Chen, Zhenyu Guo, Changhua Meng, and Weiqiang Wang. UI-Venus-1.5 Technical Report. *arXiv preprint arXiv:2602.09082*, 2026. URL <https://arxiv.org/abs/2602.09082>.
 
 [12] Genymobile. scrcpy: Display and control your Android device. <https://github.com/Genymobile/scrcpy>, 2018. Accessed: 2026-07-28.
 
 [13] Google. Project mariner. <https://labs.google.com/mariner/landing/>, 2025.
 
-[14] Google. . <https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview>, February 2026. Google AI for Developers; accessed: 2026-07-19.
+[14] Google. Gemini 3.1 Pro Preview. <https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview>, February 2026. Google AI for Developers; accessed: 2026-07-19.
 
-[15] Google. . <https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash>, May 2026. Google AI for Developers; accessed: 2026-07-19.
+[15] Google. Gemini 3.5 Flash. <https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash>, May 2026. Google AI for Developers; accessed: 2026-07-19.
 
 [16] Hongliang He, Wenlin Yao, Kaixin Ma, Wenhao Yu, Yong Dai, Hongming Zhang, Zhenzhong Lan, and Dong Yu. Webvoyager: Building an end-to-end web agent with large multimodal models, 2024. URL <https://arxiv.org/abs/2401.13919>.
 
 [17] Zhenyu Hou, Yujiang Li, Jie Tang, and Yuxiao Dong. Single-rollout asynchronous optimization for agentic reinforcement learning. *arXiv preprint arXiv:2607.07508*, 2026.
 
-[18] Xuhao Hu, Xi Zhang, Haiyang Xu, Kyle Qiao, Jingyi Yang, Xuanjing Huang, Jing Shao, Ming Yan, and Jieping Ye. : Towards optimal GUI-tool path orchestration for computer use agents. *arXiv preprint arXiv:2605.12481*, 2026. URL <https://arxiv.org/abs/2605.12481>.
+[18] Xuhao Hu, Xi Zhang, Haiyang Xu, Kyle Qiao, Jingyi Yang, Xuanjing Huang, Jing Shao, Ming Yan, and Jieping Ye. ToolCUA: Towards optimal GUI-tool path orchestration for computer use agents. *arXiv preprint arXiv:2605.12481*, 2026. URL <https://arxiv.org/abs/2605.12481>.
 
 [19] Mianqiu Huang, Taofeng Xue, Chong Peng, Jinrui Ding, Sicheng Fan, Jiale Hong, Yufei Gao, Xiaocheng Zhang, Linsen Guo, Xin Yang, et al. Evocua-1.5: Online reinforcement learning for multi-turn computer-use agents. *arXiv preprint arXiv:2607.09773*, 2026.
 
@@ -927,49 +935,49 @@ Hongliang Lu, Miaoyi Zhou, Chen Liu, Yuchen Sun, Yucheng Zhao, Yiran Zhong, Jiah
 
 [22] Aniruddha Kembhavi, Mike Salvato, Eric Kolve, Minjoon Seo, Hannaneh Hajishirzi, and Ali Farhadi. A diagram is worth a dozen images. In *European Conference on Computer Vision (ECCV)*, pp. 235–251, 2016. URL <https://arxiv.org/abs/1603.07396>.
 
-[23] Kimi Team. : Visual agentic intelligence. <https://www.kimi.com/blog/kimi-k2-5.html>, 2026. Accessed: 2026-07-21.
+[23] Kimi Team. Kimi K2.5: Visual agentic intelligence. <https://www.kimi.com/blog/kimi-k2-5.html>, 2026. Accessed: 2026-07-21.
 
 [24] Quyu Kong, Xu Zhang, Zhenyu Yang, Nolan Gao, Chen Liu, Panrong Tong, Chenglin Cai, Hanzhang Zhou, Jianan Zhang, Liangyu Chen, et al. Mobileworld: Benchmarking autonomous mobile agents in agent-user interactive and mcp-augmented environments. In *Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pp. 6142–6167, 2026.
 
-[25] Chenxin Li, Zhengyao Fang, Zhengyang Tang, Pengyuan Lyu, Xingran Zhou, Xin Lai, Fei Tang, Liang Wu, Yiduo Guo, Weinong Wang, Junyi Li, Yi Zhang, Yang Ding, Huawen Shen, Sunqi Fan, Shangpin Peng, Zheng Ruan, Anran Zhang, Benyou Wang, Chengquan Zhang, and Han Hu. : Harnessing phone-use agents through mixed GUI, CLI, and tool actions. *arXiv preprint arXiv:2606.14832*, 2026. URL <https://arxiv.org/abs/2606.14832>.
+[25] Chenxin Li, Zhengyao Fang, Zhengyang Tang, Pengyuan Lyu, Xingran Zhou, Xin Lai, Fei Tang, Liang Wu, Yiduo Guo, Weinong Wang, Junyi Li, Yi Zhang, Yang Ding, Huawen Shen, Sunqi Fan, Shangpin Peng, Zheng Ruan, Anran Zhang, Benyou Wang, Chengquan Zhang, and Han Hu. PhoneHarness: Harnessing phone-use agents through mixed GUI, CLI, and tool actions. *arXiv preprint arXiv:2606.14832*, 2026. URL <https://arxiv.org/abs/2606.14832>.
 
 [26] Kaixin Li, Meng Ziyang, Hongzhan Lin, Ziyang Luo, Yuchen Tian, Jing Ma, Zhiyong Huang, and Tat-Seng Chua. Screenspot-pro: GUI grounding for professional high-resolution computer use. In *Workshop on Reasoning and Planning for Large Language Models*, 2025. URL <https://openreview.net/forum?id=XaKNDIAHas>.
 
 [27] Pengxiang Li, Zechen Hu, Zirui Shang, Jingrong Wu, Yang Liu, Hui Liu, Zhi Gao, Chenrui Shi, Bofei Zhang, Zihao Zhang, Xiaochuan Shi, Zedong Yu, Yuwei Wu, Xinxiao Wu, Yunde Jia, Liuyu Xiang, Zhaofeng He, and Qing Li. Efficient multi-turn rl for gui agents via decoupled training and adaptive data curation. *arXiv preprint arXiv:2509.23866*, 2025.
 
-[28] Xiangyi Li, Wenbo Chen, Yimin Liu, Shenghan Zheng, Xiaokun Chen, Yifeng He, Yubo Li, Bingran You, Haotian Shen, Jiankai Sun, et al. : Benchmarking how well agent skills work across diverse tasks. *arXiv preprint arXiv:2602.12670*, 2026. URL <https://arxiv.org/abs/2602.12670>.
+[28] Xiangyi Li, Wenbo Chen, Yimin Liu, Shenghan Zheng, Xiaokun Chen, Yifeng He, Yubo Li, Bingran You, Haotian Shen, Jiankai Sun, et al. SkillsBench: Benchmarking how well agent skills work across diverse tasks. *arXiv preprint arXiv:2602.12670*, 2026. URL <https://arxiv.org/abs/2602.12670>.
 
-[29] Niu Lian, Alan Chen, Zhehao Yu, Chengzhen Duan, Fazhan Liu, Hui Liu, Pei Fu, Jian Luan, Yaowei Wang, Shu-Tao Xia, and Jinpeng Wang. : Multi-platform on-policy distillation for continual GUI agent learning. *arXiv preprint arXiv:2607.04425*, 2026. URL <https://arxiv.org/abs/2607.04425>.
+[29] Niu Lian, Alan Chen, Zhehao Yu, Chengzhen Duan, Fazhan Liu, Hui Liu, Pei Fu, Jian Luan, Yaowei Wang, Shu-Tao Xia, and Jinpeng Wang. UI-MOPD: Multi-platform on-policy distillation for continual GUI agent learning. *arXiv preprint arXiv:2607.04425*, 2026. URL <https://arxiv.org/abs/2607.04425>.
 
 [30] Chen Liu, Ling Chen, Hanzhang Zhou, Liangyu Chen, Chenglin Cai, Xin Yu, Steven Hoi, and Yue Wang. One forward beats two: Innerzoom for accurate and efficient gui grounding, 2026. URL <https://arxiv.org/abs/2606.30084>.
 
-[31] Mike A. Merrill, Alexander G. Shaw, Nicholas Carlini, Boxuan Li, Harsh Raj, Ivan Bercovich, Lin Shi, Jeong Yeon Shin, Thomas Walshe, E. Kelly Buchanan, et al. : Benchmarking agents on hard, realistic tasks in command line interfaces. *arXiv preprint arXiv:2601.11868*, 2026. URL <https://arxiv.org/abs/2601.11868>.
+[31] Mike A. Merrill, Alexander G. Shaw, Nicholas Carlini, Boxuan Li, Harsh Raj, Ivan Bercovich, Lin Shi, Jeong Yeon Shin, Thomas Walshe, E. Kelly Buchanan, et al. Terminal-Bench: Benchmarking agents on hard, realistic tasks in command line interfaces. *arXiv preprint arXiv:2601.11868*, 2026. URL <https://arxiv.org/abs/2601.11868>.
 
 [32] Microsoft. Playwright: Fast and reliable end-to-end testing for modern web apps. <https://playwright.dev>, 2020. Accessed: 2026-07-28.
 
-[33] MiniMax. : Frontier coding, 1m context, native multimodality. <https://www.minimax.io/blog/minimax-m3>, June 2026. Accessed: 2026-07-19.
+[33] MiniMax. MiniMax M3: Frontier coding, 1m context, native multimodality. <https://www.minimax.io/blog/minimax-m3>, June 2026. Accessed: 2026-07-19.
 
-[34] Moonshot AI. : Advancing open-source coding. <https://www.kimi.com/blog/kimi-k2-6>, April 2026. Accessed: 2026-07-19.
+[34] Moonshot AI. Kimi K2.6: Advancing open-source coding. <https://www.kimi.com/blog/kimi-k2-6>, April 2026. Accessed: 2026-07-19.
 
 [35] Shravan Nayak, Xiangru Jian, Kevin Qinghong Lin, Juan A. Rodriguez, Montek Kalsi, Rabiul Awal, Nicolas Chapados, M. Tamer Özsu, Aishwarya Agrawal, David Vazquez, Christopher Pal, Perouz Taslakian, Spandana Gella, and Sai Rajeswar. Ui-vision: A desktop-centric gui benchmark for visual perception and interaction, 2025. URL <https://arxiv.org/abs/2503.15661>.
 
 [36] OpenAI. Introducing operator. <https://openai.com/index/introducing-operator/>, 2025.
 
-[37] OpenAI. system card. <https://deploymentsafety.openai.com/gpt-5-5>, April 2026. Accessed: 2026-07-19.
+[37] OpenAI. GPT-5.5 system card. <https://deploymentsafety.openai.com/gpt-5-5>, April 2026. Accessed: 2026-07-19.
 
-[38] OpenAI. : Frontier intelligence that scales with your ambition. <https://openai.com/index/gpt-5-6/>, July 2026. Accessed: 2026-07-20.
+[38] OpenAI. GPT-5.6: Frontier intelligence that scales with your ambition. <https://openai.com/index/gpt-5-6/>, July 2026. Accessed: 2026-07-20.
 
-[39] OpenClaw Contributors. : Personal ai assistant. GitHub repository, 2026. URL <https://github.com/openclaw/openclaw>. Accessed: 2026-07-20.
+[39] OpenClaw Contributors. OpenClaw: Personal ai assistant. GitHub repository, 2026. URL <https://github.com/openclaw/openclaw>. Accessed: 2026-07-20.
 
 [40] Shishir G. Patil, Huanzhi Mao, Fanjia Yan, Charlie Cheng-Jie Ji, Vishnu Suresh, Ion Stoica, and Joseph E. Gonzalez. The Berkeley function calling leaderboard (BFCL): From tool use to agentic evaluation of large language models. In *Proceedings of the 42nd International Conference on Machine Learning (ICML)*, 2025. BFCL-v4 leaderboard: <https://gorilla.cs.berkeley.edu/leaderboard.html>.
 
 [41] Yujia Qin, Yining Ye, Junjie Fang, Haoming Wang, Shihao Liang, Shizuo Tian, Junda Zhang, Jiahao Li, Yunxin Li, Shijue Huang, et al. Ui-tars: Pioneering automated gui interaction with native agents. *arXiv preprint arXiv:2501.12326*, 2025.
 
-[42] Qwen Team. : Multimodal agent intelligence. <https://qwen.ai/blog?id=qwen3.7-plus>, May 2026. Accessed: 2026-07-19.
+[42] Qwen Team. Qwen3.7-Plus: Multimodal agent intelligence. <https://qwen.ai/blog?id=qwen3.7-plus>, May 2026. Accessed: 2026-07-19.
 
-[43] Qwen Team. : Towards native multimodal agents, February 2026. URL <https://qwen.ai/blog?id=qwen3.5>.
+[43] Qwen Team. Qwen3.5: Towards native multimodal agents, February 2026. URL <https://qwen.ai/blog?id=qwen3.5>.
 
-[44] Qwen Team and Data Team, Alibaba Group. : Real-user-distribution benchmark for OpenClaw agents. <https://github.com/SKYLENAGE-AI/QwenClawBench>, April 2026. Accessed: 2026-07-24.
+[44] Qwen Team and Data Team, Alibaba Group. QwenClawBench: Real-user-distribution benchmark for OpenClaw agents. <https://github.com/SKYLENAGE-AI/QwenClawBench>, April 2026. Accessed: 2026-07-24.
 
 [45] Christopher Rawles, Sarah Clinckemaillie, Yifan Chang, Jonathan Waltz, Gabrielle Lau, Marybeth Fair, Alice Li, William Bishop, Wei Li, Folawiyo Campbell-Ajala, Daniel Toyama, Robert Berry, Divya Tyamagundlu, Timothy Lillicrap, and Oriana Riva. Androidworld: A dynamic benchmarking environment for autonomous agents, 2024. URL <https://arxiv.org/abs/2405.14573>.
 
@@ -979,7 +987,7 @@ Hongliang Lu, Miaoyi Zhou, Chen Liu, Yuchen Sun, Yucheng Zhao, Yiran Zhong, Jiah
 
 [48] Serper. Serper: Google search API. <https://serper.dev>, 2023. Accessed: 2026-07-28.
 
-[49] Huawen Shen, Zhengyang Tang, Shangpin Peng, Liang Wu, Anran Zhang, Weinong Wang, Yiduo Guo, Chenxin Li, Zhengyao Fang, Yang Ding, Junyi Li, Fei Tang, Zheng Ruan, Yi Zhang, Xingran Zhou, Dingchen Yang, Sunqi Fan, Zhiyi Wan, Han Hu, Xin Lai, Pengyuan Lyu, and Chengquan Zhang. . *arXiv preprint arXiv:2607.14548*, 2026. URL <https://arxiv.org/abs/2607.14548>.
+[49] Huawen Shen, Zhengyang Tang, Shangpin Peng, Liang Wu, Anran Zhang, Weinong Wang, Yiduo Guo, Chenxin Li, Zhengyao Fang, Yang Ding, Junyi Li, Fei Tang, Zheng Ruan, Yi Zhang, Xingran Zhou, Dingchen Yang, Sunqi Fan, Zhiyi Wan, Han Hu, Xin Lai, Pengyuan Lyu, and Chengquan Zhang. HyMobileAgent: Data-Environment Co-Scaling for Efficient GUI Agents. *arXiv preprint arXiv:2607.14548*, 2026. URL <https://arxiv.org/abs/2607.14548>.
 
 [50] Yifan Sui, Xin Huang, Hongbing Li, Fang Xu, Jiahe Lv, Haolong Yan, Yeqing Shen, Litao Liu, Zhimin Fan, Ziyang Meng, et al. Androiddaily: A verifiable benchmark for mobile gui agents on real-world closed-source applications. *arXiv preprint arXiv:2605.27761*, 2026.
 
@@ -987,7 +995,7 @@ Hongliang Lu, Miaoyi Zhou, Chen Liu, Yuchen Sun, Yucheng Zhao, Yiran Zhong, Jiah
 
 [52] Tongyi DeepResearch. Tongyi DeepResearch technical report. *arXiv preprint arXiv:2510.24701*, 2025. URL <https://arxiv.org/abs/2510.24701>.
 
-[53] Bowen Wang, Dunjie Lu, Junli Wang, Tianyi Bai, Shixuan Liu, Zhipeng Zhang, Haiquan Wang, Hao Hu, Tianbao Xie, Shuai Bai, Dayiheng Liu, Que Shen, Junyang Lin, and Tao Yu. : Scaling verifiable training environments and tasks for computer-use agents. *arXiv preprint arXiv:2605.25624*, 2026. URL <https://arxiv.org/abs/2605.25624>.
+[53] Bowen Wang, Dunjie Lu, Junli Wang, Tianyi Bai, Shixuan Liu, Zhipeng Zhang, Haiquan Wang, Hao Hu, Tianbao Xie, Shuai Bai, Dayiheng Liu, Que Shen, Junyang Lin, and Tao Yu. CUA-GYM: Scaling verifiable training environments and tasks for computer-use agents. *arXiv preprint arXiv:2605.25624*, 2026. URL <https://arxiv.org/abs/2605.25624>.
 
 [54] Haoming Wang, Haoyang Zou, Huatong Song, Jiazhan Feng, Junjie Fang, Junting Lu, Longxiang Liu, Qinyu Luo, Shihao Liang, Shijue Huang, et al. Ui-tars-2 technical report: Advancing gui agent with multi-turn reinforcement learning. *arXiv preprint arXiv:2509.02544*, 2025.
 
@@ -995,11 +1003,11 @@ Hongliang Lu, Miaoyi Zhou, Chen Liu, Yuchen Sun, Yucheng Zhao, Yiran Zhong, Jiah
 
 [56] Xinyuan Wang, Bowen Wang, Dunjie Lu, Junlin Yang, Tianbao Xie, Junli Wang, Jiaqi Deng, Xiaole Guo, Yiheng Xu, Chen Henry Wu, Zhennan Shen, Zhuokai Li, Ryan Li, Xiaochuan Li, Junda Chen, Boyuan Zheng, Peihang Li, Fangyu Lei, Ruisheng Cao, Yeqiao Fu, Dongchan Shin, Martin Shin, Jiarui Hu, Yuyan Wang, Jixuan Chen, Yuxiao Ye, Danyang Zhang, Dikang Du, Hao Hu, Huarong Chen, Zaida Zhou, Haotian Yao, Ziwei Chen, Qizheng Gu, Yipu Wang, Heng Wang, Diyi Yang, Victor Zhong, Flood Sung, Y. Charles, Zhilin Yang, and Tao Yu. Opencua: Open foundations for computer-use agents, 2025. URL <https://arxiv.org/abs/2508.09123>.
 
-[57] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, et al. : A more robust and challenging multi-task language understanding benchmark. *arXiv preprint arXiv:2406.01574*, 2024. URL <https://arxiv.org/abs/2406.01574>.
+[57] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, et al. MMLU-Pro: A more robust and challenging multi-task language understanding benchmark. *arXiv preprint arXiv:2406.01574*, 2024. URL <https://arxiv.org/abs/2406.01574>.
 
-[58] Zirui Wang, Mengzhou Xia, Luxi He, Howard Chen, Yitao Liu, Richard Zhu, Kaiqu Liang, Xindi Wu, Haotian Liu, Sadhika Malladi, Alexis Chevalier, Sanjeev Arora, and Danqi Chen. : Charting gaps in realistic chart understanding in multimodal LLMs. *arXiv preprint arXiv:2406.18521*, 2024. URL <https://arxiv.org/abs/2406.18521>.
+[58] Zirui Wang, Mengzhou Xia, Luxi He, Howard Chen, Yitao Liu, Richard Zhu, Kaiqu Liang, Xindi Wu, Haotian Liu, Sadhika Malladi, Alexis Chevalier, Sanjeev Arora, and Danqi Chen. CharXiv: Charting gaps in realistic chart understanding in multimodal LLMs. *arXiv preprint arXiv:2406.18521*, 2024. URL <https://arxiv.org/abs/2406.18521>.
 
-[59] Jason Wei, Zhiqing Sun, Spencer Papay, Scott McKinney, Jeffrey Han, Isa Fulford, Hyung Won Chung, Alex Tachard Passos, William Fedus, and Amelia Glaese. : A simple yet challenging benchmark for browsing agents. *arXiv preprint arXiv:2504.12516*, 2025. URL <https://arxiv.org/abs/2504.12516>.
+[59] Jason Wei, Zhiqing Sun, Spencer Papay, Scott McKinney, Jeffrey Han, Isa Fulford, Hyung Won Chung, Alex Tachard Passos, William Fedus, and Amelia Glaese. BrowseComp: A simple yet challenging benchmark for browsing agents. *arXiv preprint arXiv:2504.12516*, 2025. URL <https://arxiv.org/abs/2504.12516>.
 
 [60] Zhiyong Wu, Zhenyu Wu, Fangzhi Xu, Yian Wang, Qiushi Sun, Chengyou Jia, Kanzhi Cheng, Zichen Ding, Liheng Chen, Paul Pu Liang, and Yu Qiao. Os-atlas: A foundation action model for generalist gui agents, 2024. URL <https://arxiv.org/abs/2410.23218>.
 
@@ -1023,21 +1031,21 @@ Hongliang Lu, Miaoyi Zhou, Chen Liu, Yuchen Sun, Yucheng Zhao, Yiran Zhong, Jiah
 
 [70] Yuhao Yang, Zhen Yang, Zi-Yi Dou, Anh Nguyen, Keen You, Omar Attia, Andrew Szot, Michael Feng, Ram Ramrakhya, Alexander Toshev, et al. Ultracua: A foundation model for computer use agents with hybrid action. *arXiv preprint arXiv:2510.17790*, 2025.
 
-[71] Bowen Ye, Rang Li, Qibin Yang, Yuanxin Liu, Linli Yao, Hanglong Lv, Zhihui Xie, Chenxin An, Lei Li, Lingpeng Kong, Qi Liu, Zhifang Sui, and Tong Yang. : Towards trustworthy evaluation of autonomous agents. *arXiv preprint arXiv:2604.06132*, 2026. URL <https://arxiv.org/abs/2604.06132>.
+[71] Bowen Ye, Rang Li, Qibin Yang, Yuanxin Liu, Linli Yao, Hanglong Lv, Zhihui Xie, Chenxin An, Lei Li, Lingpeng Kong, Qi Liu, Zhifang Sui, and Tong Yang. Claw-Eval: Towards trustworthy evaluation of autonomous agents. *arXiv preprint arXiv:2604.06132*, 2026. URL <https://arxiv.org/abs/2604.06132>.
 
 [72] Mengqi Yuan, Zilong Zhou, Xinzhuang Xiong, Weiming Wu, Jiayang Sun, Jiamin Song, Kaiqian Cui, Bowen Wang, Haoyuan Wu, Yitong Li, Dunjie Lu, Haikong Lu, Qi Zhen, Xinyuan Wang, Jiaqi Deng, Yuhao Yang, Cheng Chen, Boyuan Zheng, Alex Su, Xiao Yu, Hao Zou, Saaket Agashe, Xing Han Lu, Manpreet Kaur, Zhengyang Qi, Vincent Sunn Chen, Frederic Sala, Dayiheng Liu, Junyang Lin, Zhou Yu, Yu Su, Siva Reddy, Xin Eric Wang, Peng Qi, Tianbao Xie, and Tao Yu. Osworld 2.0: Benchmarking computer use agents on long-horizon real-world tasks. *arXiv preprint arXiv:2606.29537*, 2026.
 
-[73] Xiang Yue, Tianyu Zheng, Yuansheng Ni, Yubo Wang, Kai Zhang, Shengbang Tong, Yuxuan Sun, Botao Yu, Ge Zhang, Huan Sun, Yu Su, Wenhu Chen, and Graham Neubig. : A more robust multi-discipline multimodal understanding benchmark. In *Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pp. 15134–15186, 2025. URL <https://arxiv.org/abs/2409.02813>.
+[73] Xiang Yue, Tianyu Zheng, Yuansheng Ni, Yubo Wang, Kai Zhang, Shengbang Tong, Yuxuan Sun, Botao Yu, Ge Zhang, Huan Sun, Yu Su, Wenhu Chen, and Graham Neubig. MMMU-Pro: A more robust multi-discipline multimodal understanding benchmark. In *Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pp. 15134-15186, 2025. URL <https://arxiv.org/abs/2409.02813>.
 
-[74] Z.ai. : Advancing the coding capability. Z.ai Technical Blog, December 2025. URL <https://z.ai/blog/glm-4.7>. Released: 2025-12-22; accessed: 2026-07-28.
+[74] Z.ai. GLM-4.7: Advancing the coding capability. Z.ai Technical Blog, December 2025. URL <https://z.ai/blog/glm-4.7>. Released: 2025-12-22; accessed: 2026-07-28.
 
 [75] Boyuan Zheng, Boyu Gou, Jihyung Kil, Huan Sun, and Yu Su. Gpt-4v (ision) is a generalist web agent, if grounded. *arXiv preprint arXiv:2401.01614*, 2024.
 
-[76] Hanzhang Zhou, Xu Zhang, Panrong Tong, Jianan Zhang, Liangyu Chen, Quyu Kong, Chenglin Cai, Chen Liu, Yue Wang, Jingren Zhou, and Steven Hoi. . *arXiv preprint arXiv:2512.22047*, 2025. URL <https://arxiv.org/abs/2512.22047>.
+[76] Hanzhang Zhou, Xu Zhang, Panrong Tong, Jianan Zhang, Liangyu Chen, Quyu Kong, Chenglin Cai, Chen Liu, Yue Wang, Jingren Zhou, and Steven Hoi. MAI-UI Technical Report: Real-World Centric Foundation GUI Agents. *arXiv preprint arXiv:2512.22047*, 2025. URL <https://arxiv.org/abs/2512.22047>.
 
 [77] Jeffrey Zhou, Tianjian Lu, Swaroop Mishra, Siddhartha Brahma, Sujoy Basu, Yi Luan, Denny Zhou, and Le Hou. Instruction-following evaluation for large language models. *arXiv preprint arXiv:2311.07911*, 2023. URL <https://arxiv.org/abs/2311.07911>.
 
-[78] Peilin Zhou, Bruce Leon, Xiang Ying, Can Zhang, Yifan Shao, Qichen Ye, Dading Chong, Zhiling Jin, Chenxuan Xie, Meng Cao, Yuxin Gu, Sixin Hong, Jing Ren, Jian Chen, Chao Liu, and Yining Hua. : Benchmarking web browsing ability of large language models in Chinese. *arXiv preprint arXiv:2504.19314*, 2025. URL <https://arxiv.org/abs/2504.19314>.
+[78] Peilin Zhou, Bruce Leon, Xiang Ying, Can Zhang, Yifan Shao, Qichen Ye, Dading Chong, Zhiling Jin, Chenxuan Xie, Meng Cao, Yuxin Gu, Sixin Hong, Jing Ren, Jian Chen, Chao Liu, and Yining Hua. BrowseComp-ZH: Benchmarking web browsing ability of large language models in Chinese. *arXiv preprint arXiv:2504.19314*, 2025. URL <https://arxiv.org/abs/2504.19314>.
 
 [79] Shuyan Zhou, Frank F. Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar, Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel Fried, Uri Alon, and Graham Neubig. Webarena: A realistic web environment for building autonomous agents. In *The Twelfth International Conference on Learning Representations*, 2024. URL <https://arxiv.org/abs/2307.13854>.
 
@@ -1081,7 +1089,7 @@ Figure 24: **Representative AutoJudge environment-error decisions.** The traject
 
 ![](images/ad5ccf7b419925eb057491fd6e2ee4c57cc29558601ba2ea80041c1160f798e4.webp)
 
-Figure 25: **Demonstration of long-horizon real-device GUI execution.** The trajectory is rendered as key frames with the executed action annotated beneath each frame. In this 23-step shopping task, the agent decomposes the instruction into sequential sub-goals: it first empties the Taobao shopping cart, then selects a smart speaker, a smart plug, and a smart bulb from the Xiaomi flagship store within a 1<span>,</span>000-yuan budget, maintaining the budget constraint and the item checklist throughout.
+Figure 25: **Demonstration of long-horizon real-device GUI execution.** The trajectory is rendered as key frames with the executed action annotated beneath each frame. In this 23-step shopping task, the agent decomposes the instruction into sequential sub-goals: it first empties the Taobao shopping cart, then selects a smart speaker, a smart plug, and a smart bulb from the Xiaomi flagship store within a 1,000-yuan budget, maintaining the budget constraint and the item checklist throughout.
 
 ![](images/d2975c1132112e18efec6b17588db226bad7ace1f9353f0d1613e25a0fd73814.webp)
 

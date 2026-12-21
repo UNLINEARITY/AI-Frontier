@@ -16,6 +16,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-16 | π1: Action-native pre-training for long-horizon reasoning and dexterous control (Pending) | [Technical Report](../../reports/technical-reports.md) | [Source](https://www.pi.website/blog/pi1) |
 | 2026-11-04 | [Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement](https://arxiv.org/abs/2611.06905) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.06905) |
 | 2026-04-16 | [π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities](https://arxiv.org/abs/2604.15483) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2604.15483) |
 | 2026-03-19 | [RL Token: Bootstrapping Online RL with Vision-Language-Action Models](https://www.pi.website/research/rlt) | [Technical Report](../../reports/technical-reports.md) | [Source](https://www.pi.website/research/rlt) |

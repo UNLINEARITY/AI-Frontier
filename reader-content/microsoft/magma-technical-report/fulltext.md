@@ -10,27 +10,29 @@ arxiv_main_tex: arXiv.tex
 ---
 # Magma: A Foundation Model for Multimodal AI Agents
 
-Jianwei Yang<sup>1\*$\dagger$</sup>    Reuben Tan<sup>1$\dagger$</sup>    Qianhui Wu<sup>1$\dagger$</sup>    Ruijie Zheng<sup>2$\ddagger$</sup>    Baolin Peng<sup>2$\ddagger$</sup>    Yongyuan Liang<sup>2$\ddagger$</sup>\
-Yu Gu<sup>1</sup>    Mu Cai<sup>3</sup>    Seonghyeon Ye<sup>4</sup>    Joel Jang<sup>5</sup>    Yuquan Deng<sup>5</sup>    Lars Liden<sup>1</sup>    Jianfeng Gao<sup>1$\bigtriangledown$</sup>\
-$^{1}$, $^{2}$University of Maryland, $^{3}$University of Wisconsin-Madison\
-$^{4}$, $^{5}$University of Washington\
-<https://microsoft.github.io/Magma>\
+Jianwei Yang<sup>1*†</sup>    Reuben Tan<sup>1†</sup>    Qianhui Wu<sup>1†</sup>    Ruijie Zheng<sup>2‡</sup>    Baolin Peng<sup>2‡</sup>    Yongyuan Liang<sup>2‡</sup>\
+Yu Gu<sup>1</sup>    Mu Cai<sup>3</sup>    Seonghyeon Ye<sup>4</sup>    Joel Jang<sup>5</sup>    Yuquan Deng<sup>5</sup>    Lars Liden<sup>1</sup>    Jianfeng Gao<sup>1▽</sup>\
+<sup>1</sup>Microsoft Research, <sup>2</sup>University of Maryland, <sup>3</sup>University of Wisconsin-Madison\
+<sup>4</sup>KAIST, <sup>5</sup>University of Washington\
+<https://microsoft.github.io/Magma>
+
+<sup>†</sup> First Authors; <sup>‡</sup> Second Authors; <sup>*</sup> Project Lead; <sup>▽</sup> Leadership
 
 **Abstract**
 
-We present `Magma`, a foundation model that serves multimodal AI agentic tasks in both the digital and physical worlds. `Magma` is a significant extension of vision-language (VL) models in that it not only retains the VL understanding ability (verbal intelligence) of the latter, but is also equipped with the ability to plan and act in the visual-spatial world (spatial-temporal intelligence) and complete agentic tasks ranging from UI navigation to robot manipulation. To endow the agentic capabilities, Magma is pretrained on large amounts of heterogeneous datasets spanning from images, videos to robotics data, where the actionable visual objects (e.g., clickable buttons in GUI) in images are labeled by Set-of-Mark (SoM) for action grounding, and the object movements (e.g., the trace of human hands or robotic arms) in videos are labeled by Trace-of-Mark (ToM) for action planning. Extensive experiments show that SoM and ToM reach great synergy and facilitate the acquisition of spatial-temporal intelligence for our `Magma` model, which is fundamental to a wide range of tasks as shown in Fig. 1. In particular, `Magma` creates new state-of-the-art results on UI navigation and robotic manipulation tasks, outperforming previous models that are specifically tailored to these tasks. On image and video-related multimodal tasks, Magma also compares favorably to popular large multimodal models that are trained on much larger datasets. We make our model and code public for reproducibility[^1].
+We present `Magma`, a foundation model that serves multimodal AI agentic tasks in both the digital and physical worlds. `Magma` is a significant extension of vision-language (VL) models in that it not only retains the VL understanding ability (verbal intelligence) of the latter, but is also equipped with the ability to plan and act in the visual-spatial world (spatial-temporal intelligence) and complete agentic tasks ranging from UI navigation to robot manipulation. To endow the agentic capabilities, Magma is pretrained on large amounts of heterogeneous datasets spanning from images, videos to robotics data, where the actionable visual objects (e.g., clickable buttons in GUI) in images are labeled by Set-of-Mark (SoM) for action grounding, and the object movements (e.g., the trace of human hands or robotic arms) in videos are labeled by Trace-of-Mark (ToM) for action planning. Extensive experiments show that SoM and ToM reach great synergy and facilitate the acquisition of spatial-temporal intelligence for our `Magma` model, which is fundamental to a wide range of tasks as shown in Fig. 1. In particular, `Magma` creates new state-of-the-art results on UI navigation and robotic manipulation tasks, outperforming previous models that are specifically tailored to these tasks. On image and video-related multimodal tasks, Magma also compares favorably to popular large multimodal models that are trained on much larger datasets. We make our model and code public for reproducibility<sup>1</sup>.
+
+<sup>1</sup> https://microsoft.github.io/Magma
 
 ![](images/b33b53be09da08f3e824d00a47e90f44421468603773bf0e21f1fdf2761c0b93.webp)
 
 Figure 1: We introduce `Magma`, the *first* foundation model that is capable of interpreting and grounding multimodal inputs within its environment. Given a described goal, `Magma` is able to formulate plans and execute actions to achieve it. By effectively transferring knowledge from freely available visual and language data, `Magma` bridges verbal and spatial intelligence to navigate complex tasks.
 
-[^2]
-
 # 1 Introduction
 
 A long-standing research topic of AI is to develop autonomous agents that can perceive visual stimuli, language inputs, and other environmentally-grounded data and produce meaningful embodied actions in physical and digital environments to complete specific tasks.
 
-Recently, there has been a growing interest in developing AI agents based on Vision-Language-Action (VLA) models \[54, 29, 5, 6, 42, 19\]. These models are typically pretrained on large amounts of vision-language datasets and then action trajectories to attain ability to take actions given VL inputs. However, due to the inherent difference between various environments (e.g. , 2D digital world and 3D physical ones), VLA models are typically trained separately for simplicity and then used for different tasks. Exemplary models in the digital world include Pix2ACT \[108\], WebGUM \[34\], and Ferret-UI \[131\] for UI navitation. VLA models in the 3D physical world include RT-2 \[5\] and OpenVLA \[54\] for robotics manipulation. Although claimed as generalist, most of these models prioritize learning a task-specific action policy at the cost of a significant decline in generic multimodal understanding capabilities, rendering limited genralizability across tasks and domains.
+Recently, there has been a growing interest in developing AI agents based on Vision-Language-Action (VLA) models [54, 29, 5, 6, 42, 19]. These models are typically pretrained on large amounts of vision-language datasets and then action trajectories to attain ability to take actions given VL inputs. However, due to the inherent difference between various environments (e.g., 2D digital world and 3D physical ones), VLA models are typically trained separately for simplicity and then used for different tasks. Exemplary models in the digital world include Pix2ACT [108], WebGUM [34], and Ferret-UI [131] for UI navitation. VLA models in the 3D physical world include RT-2 [5] and OpenVLA [54] for robotics manipulation. Although claimed as generalist, most of these models prioritize learning a task-specific action policy at the cost of a significant decline in generic multimodal understanding capabilities, rendering limited genralizability across tasks and domains.
 
 In this research, we strive to develop a foundation model for multimodal AI agents and argue that it requires simultaneously possessing the following capabilities:
 
@@ -40,9 +42,9 @@ In this research, we strive to develop a foundation model for multimodal AI agen
 
 Such an agent system should be driven by external goals specified by human commands as shown in Fig. 2.
 
-To endow the broad capabilities, we effectively leverage large amounts of heterogeneous vision-language and action datasets, including UI datasets such as SeekClick \[19\], robotic manipulation dataset OXE \[23\], human instructional videos like Ego-4d \[40\] and image-text pairs used in LMMs \[71, 13\]. Instead of sequentially training on one domain and adapting to another, we train a *single* foundation model which can be applied in a zero-shot manner to different downstream tasks in various settings.
+To endow the broad capabilities, we effectively leverage large amounts of heterogeneous vision-language and action datasets, including UI datasets such as SeekClick [19], robotic manipulation dataset OXE [23], human instructional videos like Ego-4d [40] and image-text pairs used in LMMs [71, 13]. Instead of sequentially training on one domain and adapting to another, we train a *single* foundation model which can be applied in a zero-shot manner to different downstream tasks in various settings.
 
-Simply combining those datasets, however, does not bring benefits to the foundation model, due to the significant gap between multimodal understanding which is mostly verbal (i.e. , textual descriptions for images and videos) and the action-taking tasks which are mostly spatial (i.e. , 2D coordinates for UI or 7-DoF for robot arm). To bridge the gap, we propose two surrogate tasks for model training, action grounding and action planning, by asking the model to predict the proximal action outputs given the visual-spatial observations, represented as images or video frames. Specifically, in each image, we label the visual objects that are actionable by **Set-of-Mark (SoM)** (e.g., clickable buttons in Fig. 1 bottom-middle) and labeled in each video the object movements, which are the results of actions, with **Trace-of-Mark (ToM)** (e.g., the trace of human hand or robotic arm in Fig. 1 top-middle). In this way, the image and video datasets, which are not labeled with actions, are transformed into “vision-language-action” data to morph the gap among different types of tasks. We show through extensive empirical studies that SoM and ToM achieve are environment-agnostic and easy to generalize to new agentic tasks, offering an effective and efficient approach to scaling up our `Magma` model pretraining using large amounts of unlabeled videos, such as raw instructional videos.
+Simply combining those datasets, however, does not bring benefits to the foundation model, due to the significant gap between multimodal understanding which is mostly verbal (i.e., textual descriptions for images and videos) and the action-taking tasks which are mostly spatial (i.e., 2D coordinates for UI or 7-DoF for robot arm). To bridge the gap, we propose two surrogate tasks for model training, action grounding and action planning, by asking the model to predict the proximal action outputs given the visual-spatial observations, represented as images or video frames. Specifically, in each image, we label the visual objects that are actionable by **Set-of-Mark (SoM)** (e.g., clickable buttons in Fig. 1 bottom-middle) and labeled in each video the object movements, which are the results of actions, with **Trace-of-Mark (ToM)** (e.g., the trace of human hand or robotic arm in Fig. 1 top-middle). In this way, the image and video datasets, which are not labeled with actions, are transformed into “vision-language-action” data to morph the gap among different types of tasks. We show through extensive empirical studies that SoM and ToM achieve are environment-agnostic and easy to generalize to new agentic tasks, offering an effective and efficient approach to scaling up our `Magma` model pretraining using large amounts of unlabeled videos, such as raw instructional videos.
 
 To the best of our knowledge, `Magma` is the first foundation model for multimodal AI agents that can understand multimodal inputs (see Fig. 1 left), perform action grounding and planning for the future (see Fig. 1 middle), and finally adapt to downstream (unseen) agentic tasks in both the digital and physical environments(see Fig. 1 right). We evaluated Magma on three task categories: UI navigation (e.g., Mind2Web, AITW), where it has to reason and act in evolving digital environments; vision-language understanding (e.g., GQA, VideoMME), where it grounds language in visual objects and events; and finally robotic manipulation (e.g., Bridge, LIBERO), which tests its 3D spatial intelligence for physical interaction. `Magma` achieves new SOTA results on UI navigation and robotic manipulation tasks, outperforming even domain-specific models while maintaining strong performance on VL tasks which are comparable to SOTA LMMs.
 
@@ -64,27 +66,31 @@ In summary, the main contributions of this work are:
 
 # 2 Related Work
 
-**Large Multimodal Models (LMMs).** Large Language Models (LLMs) like ChatGPT \[97\], GPT-4 \[98\], and Llama \[115\] have demonstrated impressive reasoning and generalization capabilities for text. The introduction of models that integrate visual data has brought about a significant shift in the landscape of LLMs, such as GPT-4V(ision)\[96\]. Building upon open-source LLMs \[115, 21\], a wide range of multimodal models have achieved remarkable progress, led by pioneering models such as LLaVA \[71, 73\] and MiniGPT-4 \[145\], which combine LLMs’ capabilities with a CLIP \[101\] based image encoder. Recently, a growing number of LMMs have been developed to handle a wider range of tasks and modalities, such as region-level LMMs \[7, 137, 12, 100, 134\], and video LMMs \[69, 135, 139, 112\]. In parallel, more sophisticated benchmarks are proposed to assess these capabilities \[32, 33, 8\].
+**Large Multimodal Models (LMMs).** Large Language Models (LLMs) like ChatGPT [97], GPT-4 [98], and Llama [115] have demonstrated impressive reasoning and generalization capabilities for text. The introduction of models that integrate visual data has brought about a significant shift in the landscape of LLMs, such as GPT-4V(ision) [96]. Building upon open-source LLMs [115, 21], a wide range of multimodal models have achieved remarkable progress, led by pioneering models such as LLaVA [71, 73] and MiniGPT-4 [145], which combine LLMs’ capabilities with a CLIP [101] based image encoder. Recently, a growing number of LMMs have been developed to handle a wider range of tasks and modalities, such as region-level LMMs [7, 137, 12, 100, 134], and video LMMs [69, 135, 139, 112]. In parallel, more sophisticated benchmarks are proposed to assess these capabilities [32, 33, 8].
 
-**UI Agent in Digital World.** Recently there has been a lot of work on designing autonomous GUI agents to perform tasks in place of human users. One line of work is to train an end-to-end model to directly predict the next action, representative works include Pixel2Act \[107\] and WebGUM\[35\] in web domain, Ferret \[132\], CogAgent \[43\], and Fuyu \[4\] in Mobile domain. Another line of work involves leveraging existing multimodal models such as GPT-4V to perform user tasks. Representative works include MindAct \[27\], SeeAct \[141\] in web domain and others  \[122, 117, 103\] for mobile domain. These works often leverage the DOM information in web browsers, or the view hierarchies in mobile apps to get the ground truth position of interactable elements of the screen, and use Set-of-Mark \[125\] or more advanced localization model \[83\] to overlay the bounding boxes on top of the screenshot that feed into the vision-language models.
+**UI Agent in Digital World.** Recently there has been a lot of work on designing autonomous GUI agents to perform tasks in place of human users. One line of work is to train an end-to-end model to directly predict the next action, representative works include Pixel2Act [107] and WebGUM [35] in web domain, Ferret [132], CogAgent [43], and Fuyu [4] in Mobile domain. Another line of work involves leveraging existing multimodal models such as GPT-4V to perform user tasks. Representative works include MindAct [27], SeeAct [141] in web domain and others [122, 117, 103] for mobile domain. These works often leverage the DOM information in web browsers, or the view hierarchies in mobile apps to get the ground truth position of interactable elements of the screen, and use Set-of-Mark [125] or more advanced localization model [83] to overlay the bounding boxes on top of the screenshot that feed into the vision-language models.
 
-**Vision-Language-Action for Robotics.** Several studies have investigated the application of LMMs in robotics \[6, 95, 146, 66, 54, 142, 130\]. Among these, RT-2 \[6\] finetuned LMMs on robotic trajectory data, enabling the output of discretized robot action tokens. OpenVLA \[54\] is the first open-source VLA foundation that is fine-tuned an open-source Prismatic VLM backbone \[49\]. LLARVA \[95\] generated 2D visual traces for robot arms along with textual representations of actions, using visual trace prediction as an auxiliary task, while TraceVLA \[142\] used visual trace prompting to improve spatial-temporal awareness of robot policy. Most recently, learning from videos by predicting the latent VQVAE tokens is explored in \[11, 129\]. In this work, we follow a similar approach as OpenVLA to represent the action but leverage rich multimodal data far beyond robotics datasets. Also, instead of asking model to predict latent tokens, we propose SoM and ToM techniques to significantly enhance the spatial-temporal intelligence, demonstrating significantly stronger performance and generalization capability for agentic tasks.
+**Vision-Language-Action for Robotics.** Several studies have investigated the application of LMMs in robotics [6, 95, 146, 66, 54, 142, 130]. Among these, RT-2 [6] finetuned LMMs on robotic trajectory data, enabling the output of discretized robot action tokens. OpenVLA [54] is the first open-source VLA foundation that is fine-tuned an open-source Prismatic VLM backbone [49]. LLARVA [95] generated 2D visual traces for robot arms along with textual representations of actions, using visual trace prediction as an auxiliary task, while TraceVLA [142] used visual trace prompting to improve spatial-temporal awareness of robot policy. Most recently, learning from videos by predicting the latent VQVAE tokens is explored in [11, 129]. In this work, we follow a similar approach as OpenVLA to represent the action but leverage rich multimodal data far beyond robotics datasets. Also, instead of asking model to predict latent tokens, we propose SoM and ToM techniques to significantly enhance the spatial-temporal intelligence, demonstrating significantly stronger performance and generalization capability for agentic tasks.
 
 # 3 Multimodal Agentic Modeling
 
 ## 3.1 Problem Definition
 
-A generalist multimodal AI agent should be performant for both multimodal understanding and action-taking. We define a multimodal AI agent ${\pi}$, which takes past visual observations $\mathcal{I} = \{I_1,...,I_k\}$ and a task description $\texttt{task}$ in text as input and outputs a set of $T\geq 1$ tokens $\mathcal{O}$ as: $$\begin{equation}
-    \mathcal{O} = \mathcal{\pi}(\mathcal{I}, \texttt{task}, \texttt{ctx}) = \{o^{l}_{1},\cdot\cdot\cdot,o^{l}_{T}\}
-\end{equation}$$ where $\texttt{ctx}$ denotes the context, $l \in \{\texttt{verbal}, \texttt{spatial}\}$ indicates if the $i$-th token $o_i$ is a verbal or spatial token. This formula generalizes across different tasks:
+A generalist multimodal AI agent should be performant for both multimodal understanding and action-taking. We define a multimodal AI agent $\pi$, which takes past visual observations $\mathcal{I} = \{I_1,...,I_k\}$ and a task description $\texttt{task}$ in text as input and outputs a set of $T\geq 1$ tokens $\mathcal{O}$ as:
 
-- **UI navigation in 2D screenshots**. The task could be “book a hotel” and output should include both language tokens denoting the semantic type of action (e.g. , “type”, “click”, etc. ) and the location $(x,y)$ or box $(x,y,w,h)$ to which actions are applied.
+$$
+\mathcal{O} = \pi(\mathcal{I}, \texttt{task}, \texttt{ctx}) = \{o^{l}_{1},\cdot\cdot\cdot,o^{l}_{T}\}
+$$
+
+where $\texttt{ctx}$ denotes the context, $l \in \{\texttt{verbal}, \texttt{spatial}\}$ indicates if the $i$-th token $o_i$ is a verbal or spatial token. This formula generalizes across different tasks:
+
+- **UI navigation in 2D screenshots**. The task could be “book a hotel” and output should include both language tokens denoting the semantic type of action (e.g., “type”, “click”, etc.) and the location $(x,y)$ or box $(x,y,w,h)$ to which actions are applied.
 
 - **Robotic manipulation in the 3D world**. For a task like “close the drawer”, the output consists of 6-DoF displacements $(x,y,z,yaw,pitch,roll)$ of the end effector and, in some cases, one additional dimension to indicate whether the gripper is open or not.
 
-- **Multimodal understanding tasks**. When the task is purely about $\mathcal{I}$, e.g. , a VQA task, the problem is reduced to a multimodal understanding task that generates a textual description and/or location of objects for input images/videos.
+- **Multimodal understanding tasks**. When the task is purely about $\mathcal{I}$, e.g., a VQA task, the problem is reduced to a multimodal understanding task that generates a textual description and/or location of objects for input images/videos.
 
-For these seemingly different output modalities, we follow a common practice to transform all output into textual tokens to facilitate model learning. Specifically, we convert 2D actions into a textual dictionary as in \[19\], and represent robot actions with the last 256 discrete language tokens that is barely used in LLMs, following \[54\]. Despite such unification into language space, we notice considerable conflicts among tasks, as we will show in our experiments. In what follows, we will discuss how to mitigate such challenges to train agentic foundation on a wide range of datasets.
+For these seemingly different output modalities, we follow a common practice to transform all output into textual tokens to facilitate model learning. Specifically, we convert 2D actions into a textual dictionary as in [19], and represent robot actions with the last 256 discrete language tokens that is barely used in LLMs, following [54]. Despite such unification into language space, we notice considerable conflicts among tasks, as we will show in our experiments. In what follows, we will discuss how to mitigate such challenges to train agentic foundation on a wide range of datasets.
 
 ## 3.2 Method
 
@@ -92,25 +98,29 @@ We approach two key challenges while building a highly capable foundation for th
 
 **Pretraining objectives**: How to build a unified pretraining interface to facilitate joint training? A straightforward way would be to predict the *2D* coordinates for the navigation of the UI, *3D* positions for the end effectors, and regular textual outputs for VL tasks. However, in our experiments, we observed that these tasks have inherent domain gaps in both input and output. The former results in a huge search space at the pixel level, and the latter directly predicts the output of proprioceptive action, which is not grounded on the observations of the image. *Can we come up with a surrogate task that can bridge the gap among all tasks?*
 
-**Data scaling-up**: Existing vision-language-action data have limited amount and diversity, unlike language or image-text corpus for LLMs and LMMs, respectively. For example, the largest open source robotic dataset OXE \[23\] consists of around 1M trajectories taken from 22 environments. On the other hand, large-scale image-text datasets like LAION \[104\] barely contain useful supervisions for action pretraining as they are all static without the notion of action. Videos, however, depict numerous human actions and human-object interactions. *Can we largely take advantage of these video data for our agentic pretraining?*
+**Data scaling-up**: Existing vision-language-action data have limited amount and diversity, unlike language or image-text corpus for LLMs and LMMs, respectively. For example, the largest open source robotic dataset OXE [23] consists of around 1M trajectories taken from 22 environments. On the other hand, large-scale image-text datasets like LAION [104] barely contain useful supervisions for action pretraining as they are all static without the notion of action. Videos, however, depict numerous human actions and human-object interactions. *Can we largely take advantage of these video data for our agentic pretraining?*
 
-In this work, we propose a simple yet effective method to address the aforementioned challenges. Inspired by the generality of Set-of-Mark (SoM) rompting \[126\], we employ it to enable the action grounding onto images for both UI and robotic tasks in that model faces much less difficulties to predict the numeric marks for both clickable buttons or robot arms in the image space. We further extend it along the temporal axis and ask the model to predict Trace-of-Mark (ToM), which forces the model to learn a longer horizon by predicting distant future “actions”, and more importantly provides an effective way to leverage unlabeled video data. The combination of SoM and ToM enables a seamless synergy across agentic tasks in digital and physical domains, as well as a scalable way to curate “action” supervisions from raw videos. We describe them in detail below in Sec. 3.2.1 and 3.2.2, respectively.
+In this work, we propose a simple yet effective method to address the aforementioned challenges. Inspired by the generality of Set-of-Mark (SoM) rompting [126], we employ it to enable the action grounding onto images for both UI and robotic tasks in that model faces much less difficulties to predict the numeric marks for both clickable buttons or robot arms in the image space. We further extend it along the temporal axis and ask the model to predict Trace-of-Mark (ToM), which forces the model to learn a longer horizon by predicting distant future “actions”, and more importantly provides an effective way to leverage unlabeled video data. The combination of SoM and ToM enables a seamless synergy across agentic tasks in digital and physical domains, as well as a scalable way to curate “action” supervisions from raw videos. We describe them in detail below in Sec. 3.2.1 and 3.2.2, respectively.
 
 ### 3.2.1 Set-of-Mark for Action Grounding
 
-SoM prompting \[126\] was first proposed to enhance the grounding capability of GPT-4V and has then been widely adopted for various agentic tasks \[70, 94, 123, 44, 18\]. Unlike previous works that exploited it for prompting off-the-shelf LMMs to enhance visual-language grounding, here we propose *to train* an agentic model for action grounding, i.e. , locating actionable points / regions for a specific task and further predict atomic actions if needed.
+SoM prompting [126] was first proposed to enhance the grounding capability of GPT-4V and has then been widely adopted for various agentic tasks [70, 94, 123, 44, 18]. Unlike previous works that exploited it for prompting off-the-shelf LMMs to enhance visual-language grounding, here we propose *to train* an agentic model for action grounding, i.e., locating actionable points / regions for a specific task and further predict atomic actions if needed.
 
 ![](images/185d63bb81ec2d067b1585a278008cc93dcfec11516211a9f7d836ff1b1d615f.webp)
 
 Figure 3: Set-of-Mark supervisions for action grounding on UI screenshot (left), robot manipulation (middle) and human video (right). All coordinates are normalized by image size (height, width) and then quantized into 256 bins. Images better viewed by zooming in.
 
-Given an image observation $I_t\in \mathcal{R}^{H \times W \times 3}$ at timestep $t$, a task $\texttt{task}$ and context $\texttt{ctx}$, we first extract a set of $K$ candidate regions or points that are actionable $\mathcal{P} = \{p_1,...,p_K\}$, where $p_k$ could be a four-dimensional box coordinate or two-dimensional point coordinates. Subsequently, we overlay the marks and boxes (if any) to the corresponding location of the image with numerical labels, i.e. , $\mathcal{M} = \{1:p_1,2:p_2,...,K:p_K\}$ giving us a new marked image $I_t^{M}$.
+Given an image observation $I_t\in \mathcal{R}^{H \times W \times 3}$ at timestep $t$, a task $\texttt{task}$ and context $\texttt{ctx}$, we first extract a set of $K$ candidate regions or points that are actionable $\mathcal{P} = \{p_1,...,p_K\}$, where $p_k$ could be a four-dimensional box coordinate or two-dimensional point coordinates. Subsequently, we overlay the marks and boxes (if any) to the corresponding location of the image with numerical labels, i.e., $\mathcal{M} = \{1:p_1,2:p_2,...,K:p_K\}$ giving us a new marked image $I_t^{M}$.
 
-Given the prompted image $I_t^{M}$ in an atomic action step, the model needs to select the candidate marks along with the original coordinates, significantly easing the action grounding for the agentic model. In this way, Eq. (1) can be reformulated as: $$\begin{equation}
-    {o}_t^{mark} = \texttt{action}_t:\texttt{mark}_t = \bm{\pi}(\mathcal{I}_t^{M}, \texttt{task}, \texttt{ctx})
-\end{equation}$$ where ${o}_t^{mark}$ is a subset of marks $\mathcal{M}$.
+Given the prompted image $I_t^{M}$ in an atomic action step, the model needs to select the candidate marks along with the original coordinates, significantly easing the action grounding for the agentic model. In this way, Eq. (1) can be reformulated as:
 
-In Fig. 3, we show a few instances to demonstrate the SoM-based action grounding in Fig 1. To obtain candidate regions to mark, we can leverage different proposal networks such as image segmentation models \[147, 56\], object detection models \[80, 64\], or domain-specific models \[83\]. Readers refer to Supp. for more details.
+$$
+{o}_t^{mark} = \texttt{action}_t:\texttt{mark}_t = \pi(\mathcal{I}_t^{M}, \texttt{task}, \texttt{ctx})
+$$
+
+where ${o}_t^{mark}$ is a subset of marks $\mathcal{M}$.
+
+In Fig. 3, we show a few instances to demonstrate the SoM-based action grounding in Fig 1. To obtain candidate regions to mark, we can leverage different proposal networks such as image segmentation models [147, 56], object detection models [80, 64], or domain-specific models [83]. Readers refer to Supp. for more details.
 
 ### 3.2.2 Trace-of-Mark for Action Planning
 
@@ -118,22 +128,28 @@ In Fig. 3, we show a few instances to demonstrate the SoM-based action groundin
 
 Figure 4: Trace-of-Mark supervisions for robot manipulation (left) and human action (right). Same coordinate normalization and quantization is used as SoM. Images show the future traces to predict.
 
-Video data contains a lot of information about human actions and activities, which can essentially be leveraged to boost the capability of agentic models. However, due to the absence of action labels, previous methods rarely explore this direction, apart from a few works focused on world model learning \[91, 76\]. We extend the strategy of “overlaying marks” from static images to dynamic videos by proposing Trace-of-Mark (ToM) to allow the agentic model to effectively learn to plan and act from videos.
+Video data contains a lot of information about human actions and activities, which can essentially be leveraged to boost the capability of agentic models. However, due to the absence of action labels, previous methods rarely explore this direction, apart from a few works focused on world model learning [91, 76]. We extend the strategy of “overlaying marks” from static images to dynamic videos by proposing Trace-of-Mark (ToM) to allow the agentic model to effectively learn to plan and act from videos.
 
-Given the sequence of visual observations from a video $\mathcal{I} = \{I_1,...,I_t\}$, we extend along the time axis to the future $l$ frames, $\mathcal{I}_{future} = \{I_{t+1}, ..., I_{t+l}\}$. Given the $K$ marks at $t$-th frame $I_t$, we extract the corresponding positions of the overlay marks in the next $l$ frames, denoted traces $\mathcal{T} = \{\mathcal{M}_{t+1}, ..., \mathcal{M}_{t+l}\}$. Following the prediction of action type and valid marks as in Eq. (2), we further ask the model to predict the future trajectories for the valid marks: $$\begin{equation}
+Given the sequence of visual observations from a video $\mathcal{I} = \{I_1,...,I_t\}$, we extend along the time axis to the future $l$ frames, $\mathcal{I}_{future} = \{I_{t+1}, ..., I_{t+l}\}$. Given the $K$ marks at $t$-th frame $I_t$, we extract the corresponding positions of the overlay marks in the next $l$ frames, denoted traces $\mathcal{T} = \{\mathcal{M}_{t+1}, ..., \mathcal{M}_{t+l}\}$. Following the prediction of action type and valid marks as in Eq. (2), we further ask the model to predict the future trajectories for the valid marks:
+
+$$
 \begin{aligned}
-  {o}_t^{mark} & = \texttt{action}_t:\texttt{mark}_t:\texttt{trace}_{t+1:t+l} \\
-& = \pi(\{\mathcal{I}_1,...,\mathcal{I}_{t-1},\mathcal{I}_t^{M}\}, \texttt{task}, \texttt{ctx})    
+{o}_t^{mark} &= \texttt{action}_t:\texttt{mark}_t:\texttt{trace}_{t+1:t+l} \\
+&= \pi(\{\mathcal{I}_1,...,\mathcal{I}_{t-1},\mathcal{I}_t^{M}\}, \texttt{task}, \texttt{ctx})
 \end{aligned}
-\end{equation}$$ where $\texttt{trace}_{t+1:t+l}$ is a subset of the trace sequences for valid marks in $\texttt{mark}_t$ in $\mathcal{T}$. Our proposed ToM predicting is a simple yet effective way of leveraging video data and brings two unique modeling benefits: $(i)$ It forces the model to understand the temporal dynamics in the video observations and to “look ahead of time” before taking the next actions; $(ii)$ Unlike predicting next frames as used in \[77\], predicting traces uses much fewer tokens to capture much longer temporal horizon and action-related object dynamics, while disregarding ambient contents.
+$$
 
-To extract ToM, we employ point tracking models CoTracker \[48\], though any performant model can be used. In particular, given a sequence of frames $\{I_t,I_{t+1},...,I_{t+l}\} \in \mathcal{R}^{(l+1) \times H\times W \times 3}$, we apply a dense tracking for $s^2$ grid points to extract $s^2$ traces of length $(l+1)$. Given these $s^2$ traces, we drop those traces whose average motion magnitudes between two adjacent timesteps are smaller than a certain value $\epsilon$ (Please see more details in the supplementary material). The remaining ones are regarded as foreground motions driven by a given task.
+where $\texttt{trace}_{t+1:t+l}$ is a subset of the trace sequences for valid marks in $\texttt{mark}_t$ in $\mathcal{T}$. Our proposed ToM predicting is a simple yet effective way of leveraging video data and brings two unique modeling benefits: (i) It forces the model to understand the temporal dynamics in the video observations and to “look ahead of time” before taking the next actions; (ii) Unlike predicting next frames as used in [77], predicting traces uses much fewer tokens to capture much longer temporal horizon and action-related object dynamics, while disregarding ambient contents.
+
+To extract ToM, we employ point tracking models CoTracker [48], though any performant model can be used. In particular, given a sequence of frames $\{I_t,I_{t+1},...,I_{t+l}\} \in \mathcal{R}^{(l+1) \times H\times W \times 3}$, we apply a dense tracking for $s^2$ grid points to extract $s^2$ traces of length $(l+1)$. Given these $s^2$ traces, we drop those traces whose average motion magnitudes between two adjacent timesteps are smaller than a certain value $\epsilon$ (Please see more details in the supplementary material). The remaining ones are regarded as foreground motions driven by a given task.
 
 ## 3.3 Modeling
 
-To retain the multimodal understanding capability required for `Magma`, we adopt the common practice used in current VLMs (e.g. , LLaVA \[71\] and Phi-3-Vision \[1\]). Given the visual observations $\mathcal{I}$, we use a vision encoder $\mathcal{V}$ to encode each frame into a number of tokens and then concatenate all tokens into a sequence and feed them to a decoder-only LLM along with the language tokens that encode task descriptions. Due to the task diversity, a vision encoder that can seamlessly encode images and videos of various resolutions is needed. In light of this, we propose to use convolutional networks ConvNeXt \[81\] as the vision backbone, considering that it supports arbitrary image resolutions by default. To handle the high-resolution images (e.g. , up to 2000 for UI screenshots), we simply perform global encoding without the bells and whistles used in previous work and find that it can encode the global context as well as combining global and local crops \[75, 1\]. To that end, we formulate the agentic modeling as an autoregressive decoding procedure: $$\begin{equation}
-    o^{l,*}_{t+1} \sim p(o_{t+1}^l | \{o_1^l,...,o_t^l\};  \mathcal{V}(\mathcal{I}), \texttt{task}, \texttt{ctx}).
-\end{equation}$$
+To retain the multimodal understanding capability required for `Magma`, we adopt the common practice used in current VLMs (e.g., LLaVA [71] and Phi-3-Vision [1]). Given the visual observations $\mathcal{I}$, we use a vision encoder $\mathcal{V}$ to encode each frame into a number of tokens and then concatenate all tokens into a sequence and feed them to a decoder-only LLM along with the language tokens that encode task descriptions. Due to the task diversity, a vision encoder that can seamlessly encode images and videos of various resolutions is needed. In light of this, we propose to use convolutional networks ConvNeXt [81] as the vision backbone, considering that it supports arbitrary image resolutions by default. To handle the high-resolution images (e.g., up to 2000 for UI screenshots), we simply perform global encoding without the bells and whistles used in previous work and find that it can encode the global context as well as combining global and local crops [75, 1]. To that end, we formulate the agentic modeling as an autoregressive decoding procedure:
+
+$$
+o^{l,*}_{t+1} \sim p(o_{t+1}^l | \{o_1^l,...,o_t^l\}; \mathcal{V}(\mathcal{I}), \texttt{task}, \texttt{ctx}).
+$$
 
 # 4 Multimodal Agentic Pretraining
 
@@ -143,21 +159,21 @@ To develop a foundation model with both verbal and spatial intelligence that is 
 
 | Data Type            | Set-of-Mark | Trace-of-Mark |
 |:---------------------|:-----------:|:-------------:|
-| UI Screenshots       |             |               |
-| Robotics Images      |             |               |
-| Instructional Videos |             |               |
+| UI Screenshots       |      ✓      |       ✗       |
+| Robotics Images      |      ✓      |       ✓       |
+| Instructional Videos |      ✓      |       ✓       |
 
 Table 1: SoM and ToM applied to various data types. ToM is not applied to UI data as they are a sequence of discrete screenshots.
 
-- **Robotics manipulation data**. For robotics task, we follow OpenVLA \[54\] and use the robotics dataset of Open-X-Embodiment \[22\].
+- **Robotics manipulation data**. For robotics task, we follow OpenVLA [54] and use the robotics dataset of Open-X-Embodiment [22].
 
-- **UI navigation Data**. We exploit two pretraining datasets, SeeClick \[19\] and Vision2UI \[41\].
+- **UI navigation Data**. We exploit two pretraining datasets, SeeClick [19] and Vision2UI [41].
 
-- **Instructional videos**. We compile Epic-Kitchen \[24, 25\], Ego4d \[40\], Somethingv2 \[37\] and other related considering the coarse but rich goal-driven human actions.
+- **Instructional videos**. We compile Epic-Kitchen [24, 25], Ego4d [40], Somethingv2 [37] and other related considering the coarse but rich goal-driven human actions.
 
-- **Multimodal understanding**. Lastly, we include ShareGPT4V \[14\], instruction tuning data in LLaVA-1.5 \[75\], and a few other OCR-related datasets \[86, 90\] to attain image understanding capability.
+- **Multimodal understanding**. Lastly, we include ShareGPT4V [14], instruction tuning data in LLaVA-1.5 [75], and a few other OCR-related datasets [86, 90] to attain image understanding capability.
 
-We noticed that many more related datasets could be used for our model pretraining, such as large-scale instruction tuning data \[114, 60\], more diverse video data \[16\]. In this study, we focus on the demonstration of our pretraining methodology and leave the further scaling up for future. In the next, we elaborate on how we extract the surrogate action supervisions through Set-of-Mark (SoM) and Trace-of-Mark (ToM).
+We noticed that many more related datasets could be used for our model pretraining, such as large-scale instruction tuning data [114, 60], more diverse video data [16]. In this study, we focus on the demonstration of our pretraining methodology and leave the further scaling up for future. In the next, we elaborate on how we extract the surrogate action supervisions through Set-of-Mark (SoM) and Trace-of-Mark (ToM).
 
 ## 4.2 SoM and ToM Generation
 
@@ -165,19 +181,44 @@ As shown in Table 1, we apply SoM and ToM for different data types, where SoM i
 
 ### 4.2.1 SoM for UI Navigation
 
-For UI screenshots in our pretraining data, we mainly rely on the original annotations extracted based on DoM Tree. In addition to the bounding boxes extracted from HTML code \[19, 41\], we further annotate the mobile screenshots in SeeClick data with bounding boxes derived from Android view hierarchies \[111\]. Given the extracted candidate bounding boxes for an image, we apply Alg. 1 to assign a textual label (line 3) and draw the boxes around the objects. To minimize overlapping box placements, we determine the optimal position for a label using previously drawn boxes (line 5) before computing the textbox size and assigning its coordinates (line 7). During the evaluation, we follow the common practice by applying OmniParser \[83\] for the zero-shot evaluation on ScreenSpot \[19\], and using the candidate boxes provided by \[27\] for downstream training and evaluation on Mind2Web.
+For UI screenshots in our pretraining data, we mainly rely on the original annotations extracted based on DoM Tree. In addition to the bounding boxes extracted from HTML code [19, 41], we further annotate the mobile screenshots in SeeClick data with bounding boxes derived from Android view hierarchies [111]. Given the extracted candidate bounding boxes for an image, we apply Alg. 1 to assign a textual label (line 3) and draw the boxes around the objects. To minimize overlapping box placements, we determine the optimal position for a label using previously drawn boxes (line 5) before computing the textbox size and assigning its coordinates (line 7). During the evaluation, we follow the common practice by applying OmniParser [83] for the zero-shot evaluation on ScreenSpot [19], and using the candidate boxes provided by [27] for downstream training and evaluation on Mind2Web.
 
-image $I$, bounding boxes $B$, image height and width $(i_h, i_w)$ $B^* \gets []$ $text \gets \texttt{str}(idx+1)$ $I \gets \texttt{DrawRectangle}(I, b)$ $(c_y, c_x) \gets \texttt{FindOptimalCorner}(b, B^*, (i_h, i_w))$ <span style="color: commentcolor"></span> $(m_h, m_w) \gets \texttt{GetMarkSize}(text, H, W)$ $text\_box \gets (c_y, c_x, c_y \pm m_h, c_x \pm m_w)$ $I \gets \texttt{DrawRectangle}(I, text\_box)$ $I \gets \texttt{DrawText}(I, (c_x, c_y), text, color=white)$
+**Algorithm 1: SoM generation for UI images**
 
-$B^* \gets B^* + [b]$ <span style="color: commentcolor"></span>
-
-**Return** $I$
+```text
+Require: image I, bounding boxes B, image height and width (i_h, i_w)
+ 1: B* ← []
+ 2: for (idx, b) ∈ enumerate(B) do
+ 3:     text ← str(idx+1)
+ 4:     I ← DrawRectangle(I, b)
+ 5:     (c_y, c_x) ← FindOptimalCorner(b, B*, (i_h, i_w))    ▷ Find corner that is far away from all boxes in B*
+ 6:     (m_h, m_w) ← GetMarkSize(text, H, W)
+ 7:     text_box ← (c_y, c_x, c_y ± m_h, c_x ± m_w)
+ 8:     I ← DrawRectangle(I, text_box)
+ 9:     I ← DrawText(I, (c_x, c_y), text, color=white)
+10:     B* ← B* + [b]    ▷ Add current drawn box to B*
+11: end for
+12: Return I
+```
 
 ### 4.2.2 SoM and ToM for Videos and Robotic Data
 
-We use marks and traces as surrogate action supervisions to pretrain our `Magma` model for action grounding and planning. To extract reliable traces, we use the state-of-the-art point tracking model CoTracker \[48\] to track the keypoints in each video segment. Unlike object detection and tracking systems used in previous works \[102, 95, 68\], point tracking provides the finest grained moving trajectories for both end effectors (robot arms or human hands) and objects, and more importantly can be feasibly applied to any videos as it does not require object recognition.
+We use marks and traces as surrogate action supervisions to pretrain our `Magma` model for action grounding and planning. To extract reliable traces, we use the state-of-the-art point tracking model CoTracker [48] to track the keypoints in each video segment. Unlike object detection and tracking systems used in previous works [102, 95, 68], point tracking provides the finest grained moving trajectories for both end effectors (robot arms or human hands) and objects, and more importantly can be feasibly applied to any videos as it does not require object recognition.
 
-image sequence $\mathcal{I} = \{I_t,...I_{l}\}$; grid size $s$; global motion threshold $\eta$; foreground threshold $\epsilon$ $\mathcal{M} = \{M_t,...,M_{l}\} \gets \texttt{CoTracker}(\mathcal{I}, s)$ $\mathcal{M} \gets \mathcal{H}(\mathcal{M})$ <span style="color: commentcolor"></span> $\mathcal{M}^f, \mathcal{M}^b = \texttt{ClassifyTraces}(\mathcal{M}, \epsilon)$<span style="color: commentcolor"></span> $k \gets \texttt{Random}(1, \min(5, |\mathcal{M}^f|))$ $\mathcal{M}^f,\mathcal{M}^b = \texttt{KMeans}(\mathcal{M}^f, k), \texttt{KMeans}(\mathcal{M}^b, 2k)$ <span style="color: commentcolor"></span> $I_t \gets SoM(I_t, \{M^f_t, M^b_t\})$ <span style="color: commentcolor"></span> **Return** $\mathcal{I}, \mathcal{M}_f^*$
+**Algorithm 2: SoM and ToM generation for instructional videos and robotic data**
+
+```text
+Require: image sequence I = {I_t,...I_l}; grid size s; global motion threshold η; foreground threshold ε
+ 1: M = {M_t,...,M_l} ← CoTracker(I, s)
+ 2: if HasGlobalMotion(M, η) then
+ 3:     M ← H(M)    ▷ Apply homography transformation
+ 4: end if
+ 5: M^f, M^b = ClassifyTraces(M, ε)    ▷ Classify traces into foreground and background ones
+ 6: k ← Random(1, min(5, |M^f|))
+ 7: M^f, M^b = KMeans(M^f, k), KMeans(M^b, 2k)    ▷ Cluster foreground and background traces separately
+ 8: I_t ← SoM(I_t, {M^f_t, M^b_t})    ▷ Apply SoM on 1st frame
+ 9: Return I, M_f^*
+```
 
 ![](images/c8abdde1f6a58fffa3065c7e05173d21ae1b269f25330aa20faf0bfb72786d2c.webp)
 
@@ -185,17 +226,21 @@ Figure 5: An illustration of Alg. 2 to handle videos with camera motions for So
 
 ![](images/279c49a4a6222a18fd131ce3f03055a4bc5444a5decd98ea010689e3bf70b3d3.webp)
 
-Figure 6: **Overview of Pretraining Data Sources.** A diverse collection of datasets including instructional videos (<span style="color: 242,150,75">orange</span>), robotics manipulation (<span style="color: 102,188,156">green</span>), UI navigation (<span style="color: 235,150,170">pink</span>), and multimodal understanding (<span style="color: 70,130,180">blue</span>). Note that we count the size of each dataset by the number of image samples. For video and robotics data, we extract the images from the short clips and trajectories, respectively.
+Figure 6: **Overview of Pretraining Data Sources.** A diverse collection of datasets including instructional videos (orange), robotics manipulation (green), UI navigation (pink), and multimodal understanding (blue). Note that we count the size of each dataset by the number of image samples. For video and robotics data, we extract the images from the short clips and trajectories, respectively.
 
-**Reliability of CoTracker**. To determine the generalizability of such traces, we examine the reliability of CoTracker before running the algorithm on all our pretraining data. We note that CoTracker was already well validated on multiple video datasets such as TAP-Vid \[28\] and PointOdyssey \[143\] in the original paper. In this work, we proposed comprehensive strategies to handle scene transition and camera motions in videos (Alg. 2), which effectively scale to datasets like Ego4D and other instructional videos (Fig 13). To further validate the reliability of ToM, we quantitatively evaluated the traces on a subset of YouCook2-BB \[144\] with box annotations by humans. We extract the traces from each annotated box and count the number of future traces still falling into the box 1 second forward. On 1320 clips, we got a precision of **0.89**, indicating that the traces reliably capture temporal motions.
+**Reliability of CoTracker**. To determine the generalizability of such traces, we examine the reliability of CoTracker before running the algorithm on all our pretraining data. We note that CoTracker was already well validated on multiple video datasets such as TAP-Vid [28] and PointOdyssey [143] in the original paper. In this work, we proposed comprehensive strategies to handle scene transition and camera motions in videos (Alg. 2), which effectively scale to datasets like Ego4D and other instructional videos (Fig 13). To further validate the reliability of ToM, we quantitatively evaluated the traces on a subset of YouCook2-BB [144] with box annotations by humans. We extract the traces from each annotated box and count the number of future traces still falling into the box 1 second forward. On 1320 clips, we got a precision of **0.89**, indicating that the traces reliably capture temporal motions.
 
-**Segment and CLIP-score filtering** As the point tracking system works in a short time window, we begin by using the annotations provided, curated or otherwise, to split each video into segments, and then run PySceneDetect \[10\] to further break each segment into short video clips with consistent shots. However, the detected video clips may not always be relevant to their associated text annotations. Thus, we use the pretrained CLIP \[101\] visual and text encoders to compute the cosine similarity score between each clip and text pair, and filter out clips with $<0.25$ scores.
+**Segment and CLIP-score filtering** As the point tracking system works in a short time window, we begin by using the annotations provided, curated or otherwise, to split each video into segments, and then run PySceneDetect [10] to further break each segment into short video clips with consistent shots. However, the detected video clips may not always be relevant to their associated text annotations. Thus, we use the pretrained CLIP [101] visual and text encoders to compute the cosine similarity score between each clip and text pair, and filter out clips with $<0.25$ scores.
 
 Once we have the fine-grained video clips in hand, we apply Alg. 2 to generate SoM and ToM. Given a video clip with $l$ frames $\{I_1,I_{2},...,I_{l}\} \in \mathcal{R}^{(l) \times H\times W \times 3}$, we start from the time step $t$ and put a grid of equally spaced $s^2$ points on $I_t$. Then, we use CoTracker to extract $s^2$ future traces of length $(l-t)$ each. The output also contains predicted occlusion labels for each trace, which indicate if any points on the trace are obstructed at some time steps.
 
-**Removal of global motions**. Many instructional videos, particularly the ego-centric ones \[40\], contain significant camera movements. Consequently, the extracted traces may reflect external movements instead of relevant actions to accomplish a given task. We mitigate this issue by performing the homography transformation \[31\]. Specifically, we compute the $3\times 3$ transformation matrix $h_i$ with the future mark positions and current ones: $$\begin{equation}
-    h_i = \mathcal{H}({M}_t, {M}_{t+i}) \in \mathcal{R}^{3\times 3}
-\end{equation}$$ Given $h_i$, we apply the homography transformation to $M_{t+i}$ to obtain $M^*_{t+i}$ which shares the same coordinate system as $M_{t}$. Valid traces of marks to predict in Eq. (3) are then extracted from $\{M_{t}, M^*_{t+1}, M^*_{t+l}\}$. It turns out that the proposed method is effective to remove global camera motions for both ego-centric videos and exo-centric ones, as ilustrated in Fig. 5.
+**Removal of global motions**. Many instructional videos, particularly the ego-centric ones [40], contain significant camera movements. Consequently, the extracted traces may reflect external movements instead of relevant actions to accomplish a given task. We mitigate this issue by performing the homography transformation [31]. Specifically, we compute the $3\times 3$ transformation matrix $h_i$ with the future mark positions and current ones:
+
+$$
+h_i = \mathcal{H}({M}_t, {M}_{t+i}) \in \mathcal{R}^{3\times 3}
+$$
+
+Given $h_i$, we apply the homography transformation to $M_{t+i}$ to obtain $M^*_{t+i}$ which shares the same coordinate system as $M_{t}$. Valid traces of marks to predict in Eq. (3) are then extracted from $\{M_{t}, M^*_{t+1}, M^*_{t+l}\}$. It turns out that the proposed method is effective to remove global camera motions for both ego-centric videos and exo-centric ones, as ilustrated in Fig. 5.
 
 After extracting the traces and applying the homography transformation if needed (lines 2-4), we classify them into two categories, foreground and background traces based on the average motion magnitude between two adjacent time steps, where traces with average motion magnitude of at least $\epsilon$ (line 5) are counted as foreground. Finally, we select the number of clusters (line 6) and perform a K-Means clustering for the foreground and background traces separately (line 7) before randomly selecting one or more points from each cluster as the final traces. In practice, we set $s$, $\eta$ and $\epsilon$ to be 15, 2 and 2, respectively.
 
@@ -205,9 +250,9 @@ After extracting the traces and applying the homography transformation if needed
 
 Figure 7: Magma pretraining pipeline. For all training data, texts are tokenized into tokens, while images and videos from different domains are encoded by a shared vision encoder. The resulted discrete and continuous tokens are then fed into a LLM to generate the outputs in verbal, spatial and action types. Our proposed method reconcile the multimodal understanding and action prediction tasks.
 
-The above data and annotation curation results in a comprehensive pretraining suite which covers $(i)$ different digital and physical environments; $(ii)$ both verbal and spatial annotations and $(iii)$ various multimodal understanding and agentic tasks. As seen in Fig. 6 (left), we include close to 2.7M UI navigation screenshots from SeeClick \[19\] and Vision2UI \[41\]. We follow OpenVLA \[54\] to incorporate 970K trajectories in Open-X-Embodiment \[23\], which consists of 9.4M image- language-action triplets. Another majority of the pretraining data are videos which comprise over 25M samples sourced from around 4M shot-consistent video clips. Finally, we include 1.2M image and text pairs from ShareGPT4V \[13\], and LLaVa-1.5 \[74\] and a few other OCR-related datasets \[86, 90\], which we denote by *Magma-SFT* (820K).
+The above data and annotation curation results in a comprehensive pretraining suite which covers $(i)$ different digital and physical environments; $(ii)$ both verbal and spatial annotations and $(iii)$ various multimodal understanding and agentic tasks. As seen in Fig. 6 (left), we include close to 2.7M UI navigation screenshots from SeeClick [19] and Vision2UI [41]. We follow OpenVLA [54] to incorporate 970K trajectories in Open-X-Embodiment [23], which consists of 9.4M image-language-action triplets. Another majority of the pretraining data are videos which comprise over 25M samples sourced from around 4M shot-consistent video clips. Finally, we include 1.2M image and text pairs from ShareGPT4V [13], and LLaVa-1.5 [74] and a few other OCR-related datasets [86, 90], which we denote by *Magma-SFT* (820K).
 
-By default, we use LLaMA-3-8B \[30\] as the language backbone and ConvNext-XXlarge \[81\] as the vision backbone. We show the pretraining architecture in Fig. 7. Our proposed SoM and ToM play as the bridge to connect verbal and action supervisions for all four types of data, and significantly enhance model’s spatial intelligence as we observe during our experiments.
+By default, we use LLaMA-3-8B [30] as the language backbone and ConvNext-XXlarge [81] as the vision backbone. We show the pretraining architecture in Fig. 7. Our proposed SoM and ToM play as the bridge to connect verbal and action supervisions for all four types of data, and significantly enhance model’s spatial intelligence as we observe during our experiments.
 
 For comparisons, we run a few variants for the ablation studies in our experiments:
 
@@ -226,17 +271,17 @@ Unless noted otherwise, all pretrainng includes the *Magma-SFT* (820K). We pret
 |  |  | **Multimodal Understanding** | **UI Action Grounding and Navigation** | **Robot Manipulation** |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Model | Size | VQAv2 | TextVQA | POPE | *SS*-Mobile | *SS*-Desktop | SS-Web | VWB-Ele-G | VWB-Act-G | SE-Google Robot | SE-Bridge |  |  |  |  |  |
-| GPT-4V \[99\] | n/a | 77.2 | **78.0** | n/a | 22.6/24.5 | 20.2/11.8 | 9.2/8.8 | <u>67.5</u> | **75.7** | \- | \- |  |  |  |  |  |
-| GPT-4V-OmniParser \[83\] | n/a | n/a | n/a | n/a | **92.7**/49.4 | 64.9/26.3 | **77.3**/39.7 | \- | \- | \- | \- |  |  |  |  |  |
-| LLaVA-1.5 \[71\] | 7.4B | 78.5 | 58.2 | 85.9 | \- | \- | \- | 12.1 | 13.6 | \- | \- |  |  |  |  |  |
-| LLaVA-Next \[75\] | 7.4B | **81.8** | 64.9 | <u>86.5</u> | \- | \- | \- | 15.0 | 8.7 | \- | \- |  |  |  |  |  |
-| Qwen-VL \[3\] | 9.6B | 78.8 | 63.8 | n/a | 7.5/4.8 | 5.7/5.0 | 3.5/2.4 | 14.0 | 10.7 | \- | \- |  |  |  |  |  |
-| Qwen-VL-Chat \[3\] | 9.6B | 78.2 | 61.5 | n/a | \- | \- | \- | \- | \- | \- | \- |  |  |  |  |  |
-| Fuyu \[4\] | 8B | 74.2 | n/a | n/a | 41.0/1.3 | 33.0/3.6 | 33.9/4.4 | 19.4 | 15.5 | \- | \- |  |  |  |  |  |
-| SeeClick \[19\] | 9.6B | \- | \- | \- | <u>78.0</u>/<u>52.0</u> | 72.2/<u>30.0</u> | 55.7/32.5 | 9.9 | 1.9 | \- | \- |  |  |  |  |  |
-| Octo \[113\] | 93M | \- | \- | \- | \- | \- | \- | \- | \- | 6.0 | <u>15.9</u> |  |  |  |  |  |
-| RT-1-X \[23\] | 35M | \- | \- | \- | \- | \- | \- | \- | \- | <u>34.2</u> | 1.1 |  |  |  |  |  |
-| OpenVLA \[54\] | 8B | \- | \- | \- | \- | \- | \- | \- | \- | 31.7 | 14.5 |  |  |  |  |  |
+| GPT-4V [99] | n/a | 77.2 | **78.0** | n/a | 22.6/24.5 | 20.2/11.8 | 9.2/8.8 | <u>67.5</u> | **75.7** | \- | \- |  |  |  |  |  |
+| GPT-4V-OmniParser [83] | n/a | n/a | n/a | n/a | **92.7**/49.4 | 64.9/26.3 | **77.3**/39.7 | \- | \- | \- | \- |  |  |  |  |  |
+| LLaVA-1.5 [71] | 7.4B | 78.5 | 58.2 | 85.9 | \- | \- | \- | 12.1 | 13.6 | \- | \- |  |  |  |  |  |
+| LLaVA-Next [75] | 7.4B | **81.8** | 64.9 | <u>86.5</u> | \- | \- | \- | 15.0 | 8.7 | \- | \- |  |  |  |  |  |
+| Qwen-VL [3] | 9.6B | 78.8 | 63.8 | n/a | 7.5/4.8 | 5.7/5.0 | 3.5/2.4 | 14.0 | 10.7 | \- | \- |  |  |  |  |  |
+| Qwen-VL-Chat [3] | 9.6B | 78.2 | 61.5 | n/a | \- | \- | \- | \- | \- | \- | \- |  |  |  |  |  |
+| Fuyu [4] | 8B | 74.2 | n/a | n/a | 41.0/1.3 | 33.0/3.6 | 33.9/4.4 | 19.4 | 15.5 | \- | \- |  |  |  |  |  |
+| SeeClick [19] | 9.6B | \- | \- | \- | <u>78.0</u>/<u>52.0</u> | 72.2/<u>30.0</u> | 55.7/32.5 | 9.9 | 1.9 | \- | \- |  |  |  |  |  |
+| Octo [113] | 93M | \- | \- | \- | \- | \- | \- | \- | \- | 6.0 | <u>15.9</u> |  |  |  |  |  |
+| RT-1-X [23] | 35M | \- | \- | \- | \- | \- | \- | \- | \- | <u>34.2</u> | 1.1 |  |  |  |  |  |
+| OpenVLA [54] | 8B | \- | \- | \- | \- | \- | \- | \- | \- | 31.7 | 14.5 |  |  |  |  |  |
 | `Magma`-8B (Ours) | 8.6B | <u>80.0</u> | <u>66.5</u> | **87.4** | 60.4/**58.5** | **75.3/52.9** | 69.1/**52.0** | **96.3** | <u>71.8</u> | **52.3** | **35.4** |  |  |  |  |  |
 
 ![](images/a0a1e5daf011f162fa920cc3d330868af8db36990b2e89845a076991de7a530e.webp)
@@ -249,17 +294,17 @@ We examine the effectiveness of `Magma` as the foundation model for multmodal ag
 
 ### 5.1.1 Zero-Shot Evaluation
 
-To evaluate the zero-shot transferability of `Magma`, we employ ScreenSpot \[19\] and VisualWebBench \[79\] for evaluating UI action grounding and navigation, and SimplerEnv \[65\] for robotic manipulation. In addition to these evaluations, we also validate our model on generic \[39\] and text-rich \[110\] VQA tasks as well as hallucination benchmark POPE \[67\]. As shown in Table 2, `Magma` consistently outperforms all other general-domain LMMs (e.g. , LLaVA, Qwen-VL) and domain-specific agentic models such as SeeClick \[19\] for UI navigation and OpenVLA \[54\] for robotic manipulation. Notably, the zero-shot performance of `Magma` on UI is much better than the state-of-the-art vision-based method that uses GPT-4V and Omniparser \[84\]. We report the results on two commonly used simulator embodiments in SimplerEnv \[65\], Bridge and Google Robot including 8 tasks with 172 visual matching and variant aggregation scenarios. Since OpenVLA uses real robot trajectories for pre-training, the model is susceptible to the domain gap for real-to-sim adaptation. In contrast, our `Magma` model, trained for multimodal understanding and action prediction on a wide range of heterogeneous datasets, is significantly more resilient to the gap and achieves significantly better success rates.
+To evaluate the zero-shot transferability of `Magma`, we employ ScreenSpot [19] and VisualWebBench [79] for evaluating UI action grounding and navigation, and SimplerEnv [65] for robotic manipulation. In addition to these evaluations, we also validate our model on generic [39] and text-rich [110] VQA tasks as well as hallucination benchmark POPE [67]. As shown in Table 2, `Magma` consistently outperforms all other general-domain LMMs (e.g., LLaVA, Qwen-VL) and domain-specific agentic models such as SeeClick [19] for UI navigation and OpenVLA [54] for robotic manipulation. Notably, the zero-shot performance of `Magma` on UI is much better than the state-of-the-art vision-based method that uses GPT-4V and Omniparser [84]. We report the results on two commonly used simulator embodiments in SimplerEnv [65], Bridge and Google Robot including 8 tasks with 172 visual matching and variant aggregation scenarios. Since OpenVLA uses real robot trajectories for pre-training, the model is susceptible to the domain gap for real-to-sim adaptation. In contrast, our `Magma` model, trained for multimodal understanding and action prediction on a wide range of heterogeneous datasets, is significantly more resilient to the gap and achieves significantly better success rates.
 
 Fig. 8 shows detailed comparisons between our pretrained `Magma` model and other representative models. Remarkably, `Magma` surpasses the second-place OpenVLA by **19.6**%, nearly doubling the average success rate. On those challenging tasks such as “Put Object in Drawer” and “Put Carrot on Plate”, `Magma` achieves a remarkable success rate while most baselines fail entirely. Notably, `Magma` tuned on our pretrained model showcases substantially better results than the version trained solely on robotic datasets, highlighting the value of spatial intelligence learned from diverse datasets for physical robotic manipulation tasks.
 
 | Model             | SoM+ToM | SS-Overal | VWB-Ele-G | VWB-Act-G | SE-Bridge | SE-Google |
 |:------------------|:-------:|:---------:|:---------:|:---------:|:---------:|:---------:|
-| `Magma`-8B (UI)   |         |   57.7    |   68.5    |   58.3    |    \-     |    \-     |
-| `Magma`-8B (OXE)  |         |    \-     |    \-     |    \-     |   22.2    |   35.7    |
-| `Magma`-8B (ACT)  |         |   56.2    |   89.1    |   21.4    |   17.5    |   31.5    |
-| `Magma`-8B (Full) |         |   57.4    |   90.1    |   25.2    |   17.7    |   37.5    |
-| `Magma`-8B (Full) |         | **61.4**  | **96.3**  | **71.8**  | **35.4**  | **52.3**  |
+| `Magma`-8B (UI)   |    ✗    |   57.7    |   68.5    |   58.3    |    \-     |    \-     |
+| `Magma`-8B (OXE)  |    ✗    |    \-     |    \-     |    \-     |   22.2    |   35.7    |
+| `Magma`-8B (ACT)  |    ✗    |   56.2    |   89.1    |   21.4    |   17.5    |   31.5    |
+| `Magma`-8B (Full) |    ✗    |   57.4    |   90.1    |   25.2    |   17.7    |   37.5    |
+| `Magma`-8B (Full) |    ✓    | **61.4**  | **96.3**  | **71.8**  | **35.4**  | **52.3**  |
 
 Table 3: Ablation study on the effect of data mixtures and pretraining techniques. w/o SoM+Tom means using original action supervisions (2D coordinates for UI and 7DoF for robots.)
 
@@ -271,39 +316,43 @@ Table 3: Ablation study on the effect of data mixtures and pretraining technique
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Method | Backbone | Input Source | Cross-Website | Cross-Task | Cross-Domain |  |  |  |  |  |  |  |  |  |  |  |  |
 |  |  | DoM Tree | Image | Ele. Acc | Op. F1 | Step SR | Ele. Acc | Op. F1 | Step SR | Ele. Acc | Op. F1 | Step SR |  |  |  |  |  |
-| GPT-4-MindAct \[27\] | GPT-4 \[98\] |  |  | 35.8 | 51.1 | 30.1 | 41.6 | 60.6 | 36.2 | 37.1 | 46.5 | 26.4 |  |  |  |  |  |
-| GPT-4V-OmniParser \[83\] | GPT-4V \[99\] |  |  | 41.0 | **84.8** | 36.5 | 42.4 | **87.6** | 39.4 | 45.5 | **85.7** | 42.0 |  |  |  |  |  |
-| SeeAct \[141\] | GPT-4V \[99\] |  |  |  |  | 13.9 | \- | \- | 20.3 | \- | \- | 23.7 |  |  |  |  |  |
-|  | Gemini-Pro \[36\] |  |  | 21.5 | 67.7 | 19.6 | 21.5 | 67.7 | 19.6 | 20.7 | 64.3 | 18.0 |  |  |  |  |  |
-|  | GPT-4V \[99\] |  |  | 38.0 | 67.8 | 32.4 | 46.4 | 73.4 | 40.2 | 42.4 | 69.3 | 36.8 |  |  |  |  |  |
-| Fuyu-8B$^{\ddag}$ | Fuyu-8B \[4\] |  |  | 4.8 | 81.3 | 4.0 | 8.3 | 83.9 | 6.6 | 3.6 | 83.0 | 3.0 |  |  |  |  |  |
-| Fuyu-8B-GUI \[17\] | Fuyu-8B \[4\] |  |  | 13.9 | 80.7 | 12.2 | 19.1 | 86.1 | 15.6 | 14.2 | 83.1 | 11.7 |  |  |  |  |  |
-| MiniCPM-V$^{\ddag}$ | MiniCPM-V \[128\] |  |  | 8.2 | 78.2 | 6.0 | 11.0 | 85.6 | 8.5 | 6.5 | 81.4 | 5.2 |  |  |  |  |  |
-| MiniCPM-V-GUI \[17\] | MiniCPM-V \[128\] |  |  | 20.3 | 81.7 | 17.3 | 23.8 | 86.8 | 20.8 | 17.9 | 74.5 | 17.6 |  |  |  |  |  |
-| Qwen-VL$^{\natural}$ | Qwen-VL \[3\] |  |  | 13.2 | 83.5 | 9.2 | 15.9 | 86.7 | 13.3 | 14.1 | 84.3 | 12.0 |  |  |  |  |  |
-| SeeClick \[19\] | Qwen-VL \[3\] |  |  | 21.4 | 80.6 | 16.4 | 28.3 | 87.0 | 25.5 | 23.2 | 84.8 | 20.8 |  |  |  |  |  |
-| CogAgent$^{\dag}$ \[43\] | CogVLM \[118\] |  |  | 27.3 | \- | 23.4 | 30.2 | \- | 26.9 | 33.1 | \- | 28.5 |  |  |  |  |  |
-| Qwen2-UIX \[78\] | Qwen2 \[124\] |  |  | 39.2 | \- | 31.0 | 43.4 | \- | 38.2 | 40.4 | \- | 34.9 |  |  |  |  |  |
-| `Magma`-8B (Ours) | LLaMA3 \[92\] |  |  | **57.2** | 76.9 | **45.4** | **54.8** | 79.7 | **43.4** | **55.7** | 80.6 | **47.3** |  |  |  |  |  |
+| GPT-4-MindAct [27] | GPT-4 [98] |  |  | 35.8 | 51.1 | 30.1 | 41.6 | 60.6 | 36.2 | 37.1 | 46.5 | 26.4 |  |  |  |  |  |
+| GPT-4V-OmniParser [83] | GPT-4V [99] |  |  | 41.0 | **84.8** | 36.5 | 42.4 | **87.6** | 39.4 | 45.5 | **85.7** | 42.0 |  |  |  |  |  |
+| SeeAct [141] | GPT-4V [99] |  |  |  |  | 13.9 | \- | \- | 20.3 | \- | \- | 23.7 |  |  |  |  |  |
+|  | Gemini-Pro [36] |  |  | 21.5 | 67.7 | 19.6 | 21.5 | 67.7 | 19.6 | 20.7 | 64.3 | 18.0 |  |  |  |  |  |
+|  | GPT-4V [99] |  |  | 38.0 | 67.8 | 32.4 | 46.4 | 73.4 | 40.2 | 42.4 | 69.3 | 36.8 |  |  |  |  |  |
+| Fuyu-8B$^{\ddag}$ | Fuyu-8B [4] |  |  | 4.8 | 81.3 | 4.0 | 8.3 | 83.9 | 6.6 | 3.6 | 83.0 | 3.0 |  |  |  |  |  |
+| Fuyu-8B-GUI [17] | Fuyu-8B [4] |  |  | 13.9 | 80.7 | 12.2 | 19.1 | 86.1 | 15.6 | 14.2 | 83.1 | 11.7 |  |  |  |  |  |
+| MiniCPM-V$^{\ddag}$ | MiniCPM-V [128] |  |  | 8.2 | 78.2 | 6.0 | 11.0 | 85.6 | 8.5 | 6.5 | 81.4 | 5.2 |  |  |  |  |  |
+| MiniCPM-V-GUI [17] | MiniCPM-V [128] |  |  | 20.3 | 81.7 | 17.3 | 23.8 | 86.8 | 20.8 | 17.9 | 74.5 | 17.6 |  |  |  |  |  |
+| Qwen-VL$^{\natural}$ | Qwen-VL [3] |  |  | 13.2 | 83.5 | 9.2 | 15.9 | 86.7 | 13.3 | 14.1 | 84.3 | 12.0 |  |  |  |  |  |
+| SeeClick [19] | Qwen-VL [3] |  |  | 21.4 | 80.6 | 16.4 | 28.3 | 87.0 | 25.5 | 23.2 | 84.8 | 20.8 |  |  |  |  |  |
+| CogAgent$^{\dag}$ [43] | CogVLM [118] |  |  | 27.3 | \- | 23.4 | 30.2 | \- | 26.9 | 33.1 | \- | 28.5 |  |  |  |  |  |
+| Qwen2-UIX [78] | Qwen2 [124] |  |  | 39.2 | \- | 31.0 | 43.4 | \- | 38.2 | 40.4 | \- | 34.9 |  |  |  |  |  |
+| `Magma`-8B (Ours) | LLaMA3 [92] |  |  | **57.2** | 76.9 | **45.4** | **54.8** | 79.7 | **43.4** | **55.7** | 80.6 | **47.3** |  |  |  |  |  |
+
+Table 4: **Efficient finetuning on Mind2Web for web UI navigation.** “Ele. Acc” denotes element selection accuracy. “Op. F1” denotes the token-wise F1 score between predicted ground-truth operation. “Step SR” denotes the step-wise success rate. ‡ Numbers reported in Chen et al. [17]. ♮ Numbers reported in Cheng et al. [19]. † Numbers reported in Liu et al. [78].
 
 | Method | Backbone | DoM Tree | Image | General | Install | GoogleApps | Single | WebShopping | Overall |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| GPT-4V-SeeAct$^{\dag}$ \[141\] | GPT-4V \[99\] |  |  | 34.1 | 39.4 | 40.0 | 46.2 | 38.2 | 39.6 |  |  |  |  |  |  |
-| GPT-4V-ReAct$^{\dag}$ \[127\] | GPT-4V \[99\] |  |  | 36.2 | 42.5 | 46.6 | 49.1 | 39.2 | 42.7 |  |  |  |  |  |  |
-| GPT-4V-OmniParser \[83\] | GPT-4V \[99\] |  |  | 48.3 | 57.8 | 51.6 | 77.4 | 52.9 | 57.7 |  |  |  |  |  |  |
-| Fuyu-8B$^{\ddag}$ | Fuyu-8B \[4\] |  |  | \- | 45.9 | 40.0 | 47.2 | 40.8 | \- |  |  |  |  |  |  |
-| Fuyu-8B-GUI \[17\] | Fuyu-8B \[4\] |  |  | \- | 50.9 | 41.6 | 45.7 | 43.8 | \- |  |  |  |  |  |  |
-| MiniCPM-V$^{\ddag}$ | MiniCPM-V \[128\] |  |  | \- | 50.2 | 45.1 | 56.2 | 44.0 | \- |  |  |  |  |  |  |
-| MiniCPM-V-GUI \[17\] | MiniCPM-V \[128\] |  |  | \- | 62.3 | 46.5 | 67.3 | 57.5 | \- |  |  |  |  |  |  |
-| Qwen-VL$^{\natural}$ | Qwen-VL \[3\] |  |  | 49.5 | 59.9 | 46.9 | 64.7 | 50.7 | 54.3 |  |  |  |  |  |  |
-| SeeClick \[19\] | Qwen-VL \[3\] |  |  | 54.0 | 66.4 | 54.9 | 63.5 | 57.6 | 59.3 |  |  |  |  |  |  |
-| `Magma`-8B (Ours) | LLaMA3 \[92\] |  |  | **61.5** | **73.2** | **62.7** | **77.5** | **61.7** | **67.3** |  |  |  |  |  |  |
+| GPT-4V-SeeAct$^{\dag}$ [141] | GPT-4V [99] |  |  | 34.1 | 39.4 | 40.0 | 46.2 | 38.2 | 39.6 |  |  |  |  |  |  |
+| GPT-4V-ReAct$^{\dag}$ [127] | GPT-4V [99] |  |  | 36.2 | 42.5 | 46.6 | 49.1 | 39.2 | 42.7 |  |  |  |  |  |  |
+| GPT-4V-OmniParser [83] | GPT-4V [99] |  |  | 48.3 | 57.8 | 51.6 | 77.4 | 52.9 | 57.7 |  |  |  |  |  |  |
+| Fuyu-8B$^{\ddag}$ | Fuyu-8B [4] |  |  | \- | 45.9 | 40.0 | 47.2 | 40.8 | \- |  |  |  |  |  |  |
+| Fuyu-8B-GUI [17] | Fuyu-8B [4] |  |  | \- | 50.9 | 41.6 | 45.7 | 43.8 | \- |  |  |  |  |  |  |
+| MiniCPM-V$^{\ddag}$ | MiniCPM-V [128] |  |  | \- | 50.2 | 45.1 | 56.2 | 44.0 | \- |  |  |  |  |  |  |
+| MiniCPM-V-GUI [17] | MiniCPM-V [128] |  |  | \- | 62.3 | 46.5 | 67.3 | 57.5 | \- |  |  |  |  |  |  |
+| Qwen-VL$^{\natural}$ | Qwen-VL [3] |  |  | 49.5 | 59.9 | 46.9 | 64.7 | 50.7 | 54.3 |  |  |  |  |  |  |
+| SeeClick [19] | Qwen-VL [3] |  |  | 54.0 | 66.4 | 54.9 | 63.5 | 57.6 | 59.3 |  |  |  |  |  |  |
+| `Magma`-8B (Ours) | LLaMA3 [92] |  |  | **61.5** | **73.2** | **62.7** | **77.5** | **61.7** | **67.3** |  |  |  |  |  |  |
+
+Table 5: **Efficient finetuning on AITW for mobile UI navigation.** We compared models either using DoM tree or image screenshot. We finetune our `Magma` jointly and then report the results on individual tasks. † Numbers reported in Zhang et al. [138]. ‡ Numbers reported in Chen et al. [17]. ♮ Numbers reported in Cheng et al. [19].
 
 With moderate finetuning, the pretrained `Magma` model can be easily transferred to various downstream agentic tasks.
 
-**UI Navigation**. Following the prior works \[19, 43\], we finetune `Magma` on Mind2Web and AITW, to examine the web and mobile UI navigation capabilities, respectively. For Mind2Web, we first apply the SoM prompting to the training samples according to the top candidates selected by \[140\], and then finetune `Magma` on the same samples as in SeeClick \[19\]. Table 4 shows the results in three subtasks, and clearly indicates `Magma`’s superiority to both general-domain and specific-domain LMMs. Similarly, on AITW `Magma` outperforms the state-of-the-art methods based on open-source or prosperity models. Considering that we use a similar size of LLM and a moderate amount of UI-related pretraining data, this decent performance is largely due to the proposed SoM and ToM modeling techniques, which significantly facilitate action grounding for UI navigation.
+**UI Navigation**. Following the prior works [19, 43], we finetune `Magma` on Mind2Web and AITW, to examine the web and mobile UI navigation capabilities, respectively. For Mind2Web, we first apply the SoM prompting to the training samples according to the top candidates selected by [140], and then finetune `Magma` on the same samples as in SeeClick [19]. Table 4 shows the results in three subtasks, and clearly indicates `Magma`’s superiority to both general-domain and specific-domain LMMs. Similarly, on AITW `Magma` outperforms the state-of-the-art methods based on open-source or prosperity models. Considering that we use a similar size of LLM and a moderate amount of UI-related pretraining data, this decent performance is largely due to the proposed SoM and ToM modeling techniques, which significantly facilitate action grounding for UI navigation.
 
-**Robotics Manipulation**. Table 2 shows that the `Magma` model without domain-specific finetuning already outperforms the recently proposed OpenVLA model pretrained for 27 epochs on the same amount of OXE data. Below, we testify the effectiveness of the finetuned `Magma` model by comparing it with OpenVLA in three settings:
+**Robotics Manipulation**. Table 2 shows that the `Magma` model without domain-specific finetuning already outperforms the recently proposed OpenVLA model pretrained for 27 epochs on the same amount of OXE data. Below, we testify the effectiveness of the finetuned `Magma` model by comparing it with OpenVLA in three settings:
 
 - Finetune on real robot data to evaluate on out-of-distribution manipulation tasks;
 
@@ -319,9 +368,9 @@ Figure 9: **Few-shot finetuning and generalization performance on real robot.** 
 
 Figure 10: **Few-shot finetuning results on the LIBERO** simulation benchmark, using 10 trajectories per task for fine-tuning.
 
-We collect four manipulation tasks each of which has roughly 50 trajectories (See details in our supplementary material), and finetune both OpenVLA and `Magma` jointly on these tasks. For evaluation, we perform 10 trials per task, ensuring the same initial states (positions and orientations of end-effector and objects) across models. As shown in Fig. 9, the results clearly demonstrate `Magma`’s superior performance. For those challenging tasks that involve everyday objects like “Pick Place Hotdog Sausage”, “Put Mushroom in Pot”, and “Push Cloth Right to Left”, OpenVLA can hardly accomplish the tasks, mainly because of the imprecise arm movement and object localization per our observation. In contrast, `Magma` performs well on these sophisticated tasks, largely owing to its strong spatial understanding and grounding capability obtained from pertaining. Additionally, we evaluate models’ performance on an unseen task “Push Cloth Left to Right” which are not included in our finetuning dataset. `Magma` substantially outperforms the baseline, indicating a stronger ability to preserve pretrained knowledge and generalize to new tasks.
+We collect four manipulation tasks each of which has roughly 50 trajectories (See details in our supplementary material), and finetune both OpenVLA and `Magma` jointly on these tasks. For evaluation, we perform 10 trials per task, ensuring the same initial states (positions and orientations of end-effector and objects) across models. As shown in Fig. 9, the results clearly demonstrate `Magma`’s superior performance. For those challenging tasks that involve everyday objects like “Pick Place Hotdog Sausage”, “Put Mushroom in Pot”, and “Push Cloth Right to Left”, OpenVLA can hardly accomplish the tasks, mainly because of the imprecise arm movement and object localization per our observation. In contrast, `Magma` performs well on these sophisticated tasks, largely owing to its strong spatial understanding and grounding capability obtained from pertaining. Additionally, we evaluate models’ performance on an unseen task “Push Cloth Left to Right” which are not included in our finetuning dataset. `Magma` substantially outperforms the baseline, indicating a stronger ability to preserve pretrained knowledge and generalize to new tasks.
 
-The efficient adaptation (via finetuning) capability of `Magma` is further validated through few-shot finetuning evaluations on the LIBERO benchmark. For each task suite in the benchmark, we sample only 10 trajectories for finetuning. During the evaluation, we perform 100 trials per task suite. The results, shown in Fig. 10, indicate that `Magma` achieves a significantly higher average success rate in all task suites. Additionally, removing SoM and ToM during pretraining has a negative impact on model performance, underscoring the effectiveness of our pretraining method.
+The efficient adaptation (via finetuning) capability of `Magma` is further validated through few-shot finetuning evaluations on the LIBERO benchmark. For each task suite in the benchmark, we sample only 10 trajectories for finetuning. During the evaluation, we perform 100 trials per task suite. The results, shown in Fig. 10, indicate that `Magma` achieves a significantly higher average success rate in all task suites. Additionally, removing SoM and ToM during pretraining has a negative impact on model performance, underscoring the effectiveness of our pretraining method.
 
 |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -330,13 +379,15 @@ The efficient adaptation (via finetuning) capability of `Magma` is further valid
 | GPT-4o | 74.8 | 60.0 | \- | \- | \- |  |  |  |
 | Gemini | \- | 61.4 | \- | \- | \- |  |  |  |
 | LLaVA-1.5-7B | 57.1\* | 37.1 | 28.4 | 28.8 | 41.6 |  |  |  |
-| LLaVA-1.6-7B \[75\] | 52.2\* | \- | 28.0 | 34.8 | 32.2 |  |  |  |
-| Qwen-VL-9.6B \[3\] | \- | 40.3 | 28.7 | 31.8 | 25.7 |  |  |  |
+| LLaVA-1.6-7B [75] | 52.2\* | \- | 28.0 | 34.8 | 32.2 |  |  |  |
+| Qwen-VL-9.6B [3] | \- | 40.3 | 28.7 | 31.8 | 25.7 |  |  |  |
 | `Magma`-8B (Act<sup>w/o</sup>) | 62.8 | 30.1 | 36.9 | **44.8** | 37.5 |  |  |  |
 | `Magma`-8B (Full<sup>w/o</sup>) | 58.1 | 38.3 | 27.5 | 33.5 | 47.3 |  |  |  |
 | `Magma`-8B (Full) | **65.1** | **41.0** | **43.4** | 36.5 | **64.5** |  |  |  |
 
-Table 6: **Spatial reasoning evaluations.** We use \* to denote results that are obtained by us evaluating the provided model weights. Superscript ‘w/o’ means models pretrained without SoM/ToM.
+Table 6: **Spatial reasoning evaluations.** We use * to denote results that are obtained by us evaluating the provided model weights. Superscript ‘w/o’ means models pretrained without SoM/ToM.
+
+<sup>2</sup> We evaluate our model using the standard option matching before the official evaluation pipeline was released and will update in the next version.
 
 ![](images/d578d5ae2cce962d605447289cb85e6dba16b64c8469a2cab663c0601bb6aff0.webp)
 
@@ -344,45 +395,47 @@ Figure 11: **Spatial evaluation predictions.** Spatial reasoning questions are c
 
 ## 5.2 Evaluating Spatial Reasoning
 
-We attribute the much improved performance of our `Magma` model on the tasks of UI navigation and robotic manipulation, as shown above, to its improved ability to perform spatial reasoning. To verify this hypothesis, we evaluate the effectiveness of the spatial intelligence that is learned in our pretrained model on the challenging Visual Spatial Reasoning (VSR) \[72\], BLINK \[33\] and SpatialEval \[116\] benchmarks under the zero-shot setting. The results are summarized in Table 6. We see that `Magma` outperforms existing approaches by significant margins on VSR and SpatialEval, and that `Magma` performs on par with CogVLM, despite only using $\sim$29M images for pretraining as compared to $\sim$1.5B images in the latter. In addition, our ablation study demonstrates the effectiveness of the SoM and ToM pretraining tasks in helping `Magma` improve its spatial reasoning capabilities. Last but not least, we also note the benefits of using video data during pretraining by showing that removing vidoes from training data leads to $\sim$8% performance drop on BLINK. Finally, we also provide some example predictions of our `Magma` model in Figure 11. We observe that spatial reasoning questions are also challenging for SOTA proprietary models such as GPT-4o. Despite the lack of pretraining on data with mazes, we see that `Magma` is still able to answer spatial reasoning questions about them.
+We attribute the much improved performance of our `Magma` model on the tasks of UI navigation and robotic manipulation, as shown above, to its improved ability to perform spatial reasoning. To verify this hypothesis, we evaluate the effectiveness of the spatial intelligence that is learned in our pretrained model on the challenging Visual Spatial Reasoning (VSR) [72], BLINK [33] and SpatialEval [116] benchmarks under the zero-shot setting. The results are summarized in Table 6. We see that `Magma` outperforms existing approaches by significant margins on VSR and SpatialEval, and that `Magma` performs on par with CogVLM, despite only using ~29M images for pretraining as compared to ~1.5B images in the latter. In addition, our ablation study demonstrates the effectiveness of the SoM and ToM pretraining tasks in helping `Magma` improve its spatial reasoning capabilities. Last but not least, we also note the benefits of using video data during pretraining by showing that removing vidoes from training data leads to ~8% performance drop on BLINK. Finally, we also provide some example predictions of our `Magma` model in Figure 11. We observe that spatial reasoning questions are also challenging for SOTA proprietary models such as GPT-4o. Despite the lack of pretraining on data with mazes, we see that `Magma` is still able to answer spatial reasoning questions about them.
 
 | Model | VQAv2 | GQA | MME | POPE | TextVQA | ChartQA | DocVQA |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| LLaVA-1.5-7B \[61\] | 76.6 | 62.6 | 1510.8 | 85.9 | 46.1 | 18.2 | 28.1 |  |
-| LLaVA-Next-7B \[75\] | 80.1 | **64.2** | 1519.3 | **86.4** | 64.9 | 54.8 | 74.4 |  |
+| LLaVA-1.5-7B [61] | 76.6 | 62.6 | 1510.8 | 85.9 | 46.1 | 18.2 | 28.1 |  |
+| LLaVA-Next-7B [75] | 80.1 | **64.2** | 1519.3 | **86.4** | 64.9 | 54.8 | 74.4 |  |
 | `Magma`-8B (SFT) | 79.5 | 61.5 | 1510.1 | 86.2 | 67.7 | 73.0 | 80.4 |  |
 | `Magma`-8B (Act<sup>w/o</sup>) | 81.3 | 63.5 | 1559.5 | 86.1 | 69.8 | 71.0 | 84.1 |  |
 | `Magma`-8B (Full<sup>w/o</sup>) | 81.3 | 62.9 | 1576.0 | 86.3 | 69.6 | 71.7 | 83.8 |  |
 | `Magma`-8B (Full) | **81.4** | 64.0 | **1588.7** | 86.3 | **70.2** | **76.2** | **84.8** |  |
 
-Table 7: **Finetuned performance on multimodal image understanding tasks**. Pretraining on full set with SoM and ToM (last row) attains the overall best performance compared with our own baselines and counterparts of the same model class.
-
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-|:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| Method | Backbone | IntentQA | Next-QA | VideoMME (w/o subs) | MVBench |  |  |  |  |  |  |  |  |  |  |
-|  |  | Overall | Overall | Short | Medium | Long | Action Prediction | Action Sequence | Action localization | Overall |  |  |  |  |  |
-| Gemini-1.5 \[36\] | \- | \- | \- | 81.7 | 74.3 | 67.4 | \- | \- | \- | 37.7 |  |  |  |  |  |
-| GPT-4V \[2\] | GPT-4 | \- | \- | 70.5 | 55.8 | 53.5 | \- | \- | \- | 43.7 |  |  |  |  |  |
-| LLaVA-OV \[60\] | Qwen2-7B | \- | <u>79.4</u> | <u>68.1</u> | <u>54.9</u> | **47.8** | 46.0 | 74.5 | 48.0 | 56.7 |  |  |  |  |  |
-| Long-Llava 9B \[119\] | Long-Llava 9B | \- | \- | 52.4 | 42.2 | 36.4 | \- | \- | \- | 49.1 |  |  |  |  |  |
-| LongVA \[136\] | Qwen2-7B | \- | 69.3 | 61.1 | 50.4 | <u>46.2</u> | 49.0 | 53.0 | 42.5 | 51.3 |  |  |  |  |  |
-| ShareGPT4Video \[15\] | LLaMA3-8B | \- | \- | 48.3 | 36.3 | 35.0 | 40.0 | 49.5 | 41.5 | 51.2 |  |  |  |  |  |
-| Video-Llama2 \[20\] | Llama2-7B | \- | \- | 55.9 | 45.4 | 42.1 | \- | \- | \- | 34.1 |  |  |  |  |  |
-| Video-Chat2 \[63\] | Mistral 7B | \- | 43.3 | 48.3 | 37.0 | 33.2 | 47.5 | <u>75.0</u> | <u>50.5</u> | **60.4** |  |  |  |  |  |
-| Video-Llava \[69\] | Vicuna-7B | \- | 51.4 | 45.3 | 38.0 | 36.2 | <u>50.0</u> | 38.5 | 30.5 | 43.0 |  |  |  |  |  |
-| IG-VLM \[55\] | Vicuna-7B | <u>60.3</u> | \- | \- | \- | \- | \- | \- | \- | \- |  |  |  |  |  |
-| SF-LLaVA \[121\] | Vicuna-7B | 60.1 | \- | \- | \- | \- | \- | \- | \- | \- |  |  |  |  |  |
-| Magma-8B (Ours) | LLaMA3-8B | **88.6** | **80.9** | **72.9** | **55.8** | 44.3 | **65.0** | **79.0** | **55.5** | <u>59.4</u> |  |  |  |  |  |
+Table 7: **Finetuned performance on multimodal image understanding tasks**. Pretraining on full set with SoM and ToM (last row) attains the overall best performance compared with our own baselines and counterparts of the same model class.
 
 ## 5.3 Evaluating Multimodal Understanding
 
 #### Image instruction tuning.
 
-To further assess `Magma`’s multimodal understanding capability, we conduct continuous finetuning on our Magma-SFT-820K data. Then, we compare the finetuned `Magma` model with existing VLMs on a suite of commonly used image reasoning benchmarks, e.g. MME and GQA. As shown in Table 7, `Magma` outperforms recently-proposed VLMs on most of the tasks, with notable gains of $\sim$5% and $\sim$22% on TextVQA and ChartQA, respectively. Similarly to our observations in Table 6, our ablation study highlights the effectiveness of using SoM and ToM for pre-training, which leads to $\sim$ 5% improvement in ChartQA.
+To further assess `Magma`’s multimodal understanding capability, we conduct continuous finetuning on our Magma-SFT-820K data. Then, we compare the finetuned `Magma` model with existing VLMs on a suite of commonly used image reasoning benchmarks, e.g. MME and GQA. As shown in Table 7, `Magma` outperforms recently-proposed VLMs on most of the tasks, with notable gains of ~5% and ~22% on TextVQA and ChartQA, respectively. Similarly to our observations in Table 6, our ablation study highlights the effectiveness of using SoM and ToM for pre-training, which leads to ~5% improvement in ChartQA.
 
 #### Video Instruction Tuning
 
-In Table 8, we report the performance of our `Magma` model on multiple challenging video question answering (QA) benchmarks including IntentQA \[62\], NextQA \[120\], VideoMME \[32\] and MVBench \[63\]. We use the LMMs-Eval framework \[59\] for the latter three benchmarks to ensure reproducibility of our evaluation results.
+In Table 8, we report the performance of our `Magma` model on multiple challenging video question answering (QA) benchmarks including IntentQA [62], NextQA [120], VideoMME [32] and MVBench [63]. We use the LMMs-Eval framework [59] for the latter three benchmarks to ensure reproducibility of our evaluation results.
+
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Method | Backbone | IntentQA | Next-QA | VideoMME (w/o subs) | MVBench |  |  |  |  |  |  |  |  |  |  |
+|  |  | Overall | Overall | Short | Medium | Long | Action Prediction | Action Sequence | Action localization | Overall |  |  |  |  |  |
+| Gemini-1.5 [36] | \- | \- | \- | 81.7 | 74.3 | 67.4 | \- | \- | \- | 37.7 |  |  |  |  |  |
+| GPT-4V [2] | GPT-4 | \- | \- | 70.5 | 55.8 | 53.5 | \- | \- | \- | 43.7 |  |  |  |  |  |
+| LLaVA-OV [60] | Qwen2-7B | \- | <u>79.4</u> | <u>68.1</u> | <u>54.9</u> | **47.8** | 46.0 | 74.5 | 48.0 | 56.7 |  |  |  |  |  |
+| Long-Llava 9B [119] | Long-Llava 9B | \- | \- | 52.4 | 42.2 | 36.4 | \- | \- | \- | 49.1 |  |  |  |  |  |
+| LongVA [136] | Qwen2-7B | \- | 69.3 | 61.1 | 50.4 | <u>46.2</u> | 49.0 | 53.0 | 42.5 | 51.3 |  |  |  |  |  |
+| ShareGPT4Video [15] | LLaMA3-8B | \- | \- | 48.3 | 36.3 | 35.0 | 40.0 | 49.5 | 41.5 | 51.2 |  |  |  |  |  |
+| Video-Llama2 [20] | Llama2-7B | \- | \- | 55.9 | 45.4 | 42.1 | \- | \- | \- | 34.1 |  |  |  |  |  |
+| Video-Chat2 [63] | Mistral 7B | \- | 43.3 | 48.3 | 37.0 | 33.2 | 47.5 | <u>75.0</u> | <u>50.5</u> | **60.4** |  |  |  |  |  |
+| Video-Llava [69] | Vicuna-7B | \- | 51.4 | 45.3 | 38.0 | 36.2 | <u>50.0</u> | 38.5 | 30.5 | 43.0 |  |  |  |  |  |
+| IG-VLM [55] | Vicuna-7B | <u>60.3</u> | \- | \- | \- | \- | \- | \- | \- | \- |  |  |  |  |  |
+| SF-LLaVA [121] | Vicuna-7B | 60.1 | \- | \- | \- | \- | \- | \- | \- | \- |  |  |  |  |  |
+| Magma-8B (Ours) | LLaMA3-8B | **88.6** | **80.9** | **72.9** | **55.8** | 44.3 | **65.0** | **79.0** | **55.5** | <u>59.4</u> |  |  |  |  |  |
+
+Table 8: **Zero-shot Video QA benchmarks.** We compare our `Magma` model to other state-of-the-art approaches with comparable numbers of parameters. Our `Magma` model performs competitively and even outperforms some state-of-the-art approaches such as Video-Llama2 and ShareGPT4Video on most benchmarks, despite using much fewer video instruction tuning data.
 
 The results demonstrate the effectiveness of our pretraining approach, where we outperform most state-of-the-art models with comparable number of parameters consistently across the different benchmarks. For instance, our `Magma` model achieves a performance gain over the IG-VLM and SF-LLaVA models by approximately 28%. The IntentQA benchmark evaluates a model’s capability to discern the intentions behind observed actions in videos. Thus, the significant improvement on this dataset achieved by `Magma` can possibly be attributed to the effectiveness of our ToM pretraining task, where it encourages the model to reason about temporal dynamics in future video frames. This is also corroborated by the notable improvement on the subtask of action prediction in MVBench that `Magma` obtains over state-of-the-art models such as VideoChat2 and LLaVA-OV.
 
@@ -408,7 +461,7 @@ The data markup of the robotics and UI navigation data is fairly standardized fo
 
 We note that the distribution of identities and activities in the instructional videos are not representative of the global human population and the diversity in society. We are cognizant of the unintended societal, gender, racial and other biases in training with these data, so we will ensure required disclaimers are in place when publishing the models. The training dataset, task list and descriptions focus on the next action to perform only – not describe, act on, or perform any analysis on the subject itself. While there can be unintended outputs from the model based on adverse task descriptions, we will ensure to highlight the use cases the model was trained for and it’s intended use.
 
-#### **Responsible AI**.
+#### Responsible AI.
 
 It is important to note that the model is specifically designed for UI navigation in a controlled Web UI and Android simulator, and robotic manipulation tasks and should not be broadly applied to other tasks. The recommended usage is within the settings they were trained on, namely, an enclosure equipped with a robotic arm and everyday objects for robotic manipulation and an android simulator running on a computer for UI manipulation. For UI navigation task, researchers should make sure that a human is in the loop and in control for every action the agentic system generates. Since the model cannot act by itself, the sub-module a researcher uses to actually perform the UI navigation action should ensure that no unintended consequences can occur as a result of performing the UI action proposed by the model.
 
@@ -476,7 +529,7 @@ We would also like to thank Professor Yong Jae Lee for thoughtful discussions, X
 
 [28] Carl Doersch, Ankush Gupta, Larisa Markeeva, Adria Recasens, Lucas Smaira, Yusuf Aytar, Joao Carreira, Andrew Zisserman, and Yi Yang. Tap-vid: A benchmark for tracking any point in a video. *Advances in Neural Information Processing Systems*, 35: 13610–13626, 2022.
 
-[29] Danny Driess, Fei Xia, Mehdi SM Sajjadi, Corey Lynch, Aakanksha Chowdhery, Brian Ichter, Ayzaan Wahid, Jonathan Tompson, Quan Vuong, Tianhe Yu, et al. : An embodied multimodal language model. *arXiv preprint arXiv:2303.03378*, 2023.
+[29] Danny Driess, Fei Xia, Mehdi SM Sajjadi, Corey Lynch, Aakanksha Chowdhery, Brian Ichter, Ayzaan Wahid, Jonathan Tompson, Quan Vuong, Tianhe Yu, et al. PaLM-E: An embodied multimodal language model. *arXiv preprint arXiv:2303.03378*, 2023.
 
 [30] Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, Anirudh Goyal, Anthony Hartshorn, Aobo Yang, Archi Mitra, Archie Sravankumar, Artem Korenev, Arthur Hinsvark, Arun Rao, Aston Zhang, Aurelien Rodriguez, Austen Gregerson, Ava Spataru, Baptiste Roziere, Bethany Biron, Binh Tang, Bobbie Chern, Charlotte Caucheteux, Chaya Nayak, Chloe Bi, Chris Marra, Chris McConnell, Christian Keller, Christophe Touret, Chunyang Wu, Corinne Wong, Cristian Canton Ferrer, Cyrus Nikolaidis, Damien Allonsius, Daniel Song, Danielle Pintz, Danny Livshits, David Esiobu, Dhruv Choudhary, Dhruv Mahajan, Diego Garcia-Olano, Diego Perino, Dieuwke Hupkes, Egor Lakomkin, Ehab AlBadawy, Elina Lobanova, Emily Dinan, Eric Michael Smith, Filip Radenovic, Frank Zhang, Gabriel Synnaeve, Gabrielle Lee, Georgia Lewis Anderson, Graeme Nail, Gregoire Mialon, Guan Pang, Guillem Cucurell, Hailey Nguyen, Hannah Korevaar, Hu Xu, Hugo Touvron, Iliyan Zarov, Imanol Arrieta Ibarra, Isabel Kloumann, Ishan Misra, Ivan Evtimov, Jade Copet, Jaewon Lee, Jan Geffert, Jana Vranes, Jason Park, Jay Mahadeokar, Jeet Shah, Jelmer van der Linde, Jennifer Billock, Jenny Hong, Jenya Lee, Jeremy Fu, Jianfeng Chi, Jianyu Huang, Jiawen Liu, Jie Wang, Jiecao Yu, Joanna Bitton, Joe Spisak, Jongsoo Park, Joseph Rocca, Joshua Johnstun, Joshua Saxe, Junteng Jia, Kalyan Vasuden Alwala, Kartikeya Upasani, Kate Plawiak, Ke Li, Kenneth Heafield, Kevin Stone, Khalid El-Arini, Krithika Iyer, Kshitiz Malik, Kuenley Chiu, Kunal Bhalla, Lauren Rantala-Yeary, Laurens van der Maaten, Lawrence Chen, Liang Tan, Liz Jenkins, Louis Martin, Lovish Madaan, Lubo Malo, Lukas Blecher, Lukas Landzaat, Luke de Oliveira, Madeline Muzzi, Mahesh Pasupuleti, Mannat Singh, Manohar Paluri, Marcin Kardas, Mathew Oldham, Mathieu Rita, Maya Pavlova, Melanie Kambadur, Mike Lewis, Min Si, Mitesh Kumar Singh, Mona Hassan, Naman Goyal, Narjes Torabi, Nikolay Bashlykov, Nikolay Bogoychev, Niladri Chatterji, Olivier Duchenne, Onur Çelebi, Patrick Alrassy, Pengchuan Zhang, Pengwei Li, Petar Vasic, Peter Weng, Prajjwal Bhargava, Pratik Dubal, Praveen Krishnan, Punit Singh Koura, Puxin Xu, Qing He, Qingxiao Dong, Ragavan Srinivasan, Raj Ganapathy, Ramon Calderer, Ricardo Silveira Cabral, Robert Stojnic, Roberta Raileanu, Rohit Girdhar, Rohit Patel, Romain Sauvestre, Ronnie Polidoro, Roshan Sumbaly, Ross Taylor, Ruan Silva, Rui Hou, Rui Wang, Saghar Hosseini, Sahana Chennabasappa, Sanjay Singh, Sean Bell, Seohyun Sonia Kim, Sergey Edunov, Shaoliang Nie, Sharan Narang, Sharath Raparthy, Sheng Shen, Shengye Wan, Shruti Bhosale, Shun Zhang, Simon Vandenhende, Soumya Batra, Spencer Whitman, Sten Sootla, Stephane Collot, Suchin Gururangan, Sydney Borodinsky, Tamar Herman, Tara Fowler, Tarek Sheasha, Thomas Georgiou, Thomas Scialom, Tobias Speckbacher, Todor Mihaylov, Tong Xiao, Ujjwal Karn, Vedanuj Goswami, Vibhor Gupta, Vignesh Ramanathan, Viktor Kerkez, Vincent Gonguet, Virginie Do, Vish Vogeti, Vladan Petrovic, Weiwei Chu, Wenhan Xiong, Wenyin Fu, Whitney Meers, Xavier Martinet, Xiaodong Wang, Xiaoqing Ellen Tan, Xinfeng Xie, Xuchao Jia, Xuewei Wang, Yaelle Goldschlag, Yashesh Gaur, Yasmine Babaei, Yi Wen, Yiwen Song, Yuchen Zhang, Yue Li, Yuning Mao, Zacharie Delpierre Coudert, Zheng Yan, Zhengxing Chen, Zoe Papakipos, Aaditya Singh, Aaron Grattafiori, Abha Jain, Adam Kelsey, Adam Shajnfeld, Adithya Gangidi, Adolfo Victoria, Ahuva Goldstand, Ajay Menon, Ajay Sharma, Alex Boesenberg, Alex Vaughan, Alexei Baevski, Allie Feinstein, Amanda Kallet, Amit Sangani, Anam Yunus, Andrei Lupu, Andres Alvarado, Andrew Caples, Andrew Gu, Andrew Ho, Andrew Poulton, Andrew Ryan, Ankit Ramchandani, Annie Franco, Aparajita Saraf, Arkabandhu Chowdhury, Ashley Gabriel, Ashwin Bharambe, Assaf Eisenman, Azadeh Yazdan, Beau James, Ben Maurer, Benjamin Leonhardi, Bernie Huang, Beth Loyd, Beto De Paola, Bhargavi Paranjape, Bing Liu, Bo Wu, Boyu Ni, Braden Hancock, Bram Wasti, Brandon Spence, Brani Stojkovic, Brian Gamido, Britt Montalvo, Carl Parker, Carly Burton, Catalina Mejia, Changhan Wang, Changkyu Kim, Chao Zhou, Chester Hu, Ching-Hsiang Chu, Chris Cai, Chris Tindal, Christoph Feichtenhofer, Damon Civin, Dana Beaty, Daniel Kreymer, Daniel Li, Danny Wyatt, David Adkins, David Xu, Davide Testuggine, Delia David, Devi Parikh, Diana Liskovich, Didem Foss, Dingkang Wang, Duc Le, Dustin Holland, Edward Dowling, Eissa Jamil, Elaine Montgomery, Eleonora Presani, Emily Hahn, Emily Wood, Erik Brinkman, Esteban Arcaute, Evan Dunbar, Evan Smothers, Fei Sun, Felix Kreuk, Feng Tian, Firat Ozgenel, Francesco Caggioni, Francisco Guzmán, Frank Kanayet, Frank Seide, Gabriela Medina Florez, Gabriella Schwarz, Gada Badeer, Georgia Swee, Gil Halpern, Govind Thattai, Grant Herman, Grigory Sizov, Guangyi, Zhang, Guna Lakshminarayanan, Hamid Shojanazeri, Han Zou, Hannah Wang, Hanwen Zha, Haroun Habeeb, Harrison Rudolph, Helen Suk, Henry Aspegren, Hunter Goldman, Ibrahim Damlaj, Igor Molybog, Igor Tufanov, Irina-Elena Veliche, Itai Gat, Jake Weissman, James Geboski, James Kohli, Japhet Asher, Jean-Baptiste Gaya, Jeff Marcus, Jeff Tang, Jennifer Chan, Jenny Zhen, Jeremy Reizenstein, Jeremy Teboul, Jessica Zhong, Jian Jin, Jingyi Yang, Joe Cummings, Jon Carvill, Jon Shepard, Jonathan McPhie, Jonathan Torres, Josh Ginsburg, Junjie Wang, Kai Wu, Kam Hou U, Karan Saxena, Karthik Prasad, Kartikay Khandelwal, Katayoun Zand, Kathy Matosich, Kaushik Veeraraghavan, Kelly Michelena, Keqian Li, Kun Huang, Kunal Chawla, Kushal Lakhotia, Kyle Huang, Lailin Chen, Lakshya Garg, Lavender A, Leandro Silva, Lee Bell, Lei Zhang, Liangpeng Guo, Licheng Yu, Liron Moshkovich, Luca Wehrstedt, Madian Khabsa, Manav Avalani, Manish Bhatt, Maria Tsimpoukelli, Martynas Mankus, Matan Hasson, Matthew Lennie, Matthias Reso, Maxim Groshev, Maxim Naumov, Maya Lathi, Meghan Keneally, Michael L. Seltzer, Michal Valko, Michelle Restrepo, Mihir Patel, Mik Vyatskov, Mikayel Samvelyan, Mike Clark, Mike Macey, Mike Wang, Miquel Jubert Hermoso, Mo Metanat, Mohammad Rastegari, Munish Bansal, Nandhini Santhanam, Natascha Parks, Natasha White, Navyata Bawa, Nayan Singhal, Nick Egebo, Nicolas Usunier, Nikolay Pavlovich Laptev, Ning Dong, Ning Zhang, Norman Cheng, Oleg Chernoguz, Olivia Hart, Omkar Salpekar, Ozlem Kalinli, Parkin Kent, Parth Parekh, Paul Saab, Pavan Balaji, Pedro Rittner, Philip Bontrager, Pierre Roux, Piotr Dollar, Polina Zvyagina, Prashant Ratanchandani, Pritish Yuvraj, Qian Liang, Rachad Alao, Rachel Rodriguez, Rafi Ayub, Raghotham Murthy, Raghu Nayani, Rahul Mitra, Raymond Li, Rebekkah Hogan, Robin Battey, Rocky Wang, Rohan Maheswari, Russ Howes, Ruty Rinott, Sai Jayesh Bondu, Samyak Datta, Sara Chugh, Sara Hunt, Sargun Dhillon, Sasha Sidorov, Satadru Pan, Saurabh Verma, Seiji Yamamoto, Sharadh Ramaswamy, Shaun Lindsay, Shaun Lindsay, Sheng Feng, Shenghao Lin, Shengxin Cindy Zha, Shiva Shankar, Shuqiang Zhang, Shuqiang Zhang, Sinong Wang, Sneha Agarwal, Soji Sajuyigbe, Soumith Chintala, Stephanie Max, Stephen Chen, Steve Kehoe, Steve Satterfield, Sudarshan Govindaprasad, Sumit Gupta, Sungmin Cho, Sunny Virk, Suraj Subramanian, Sy Choudhury, Sydney Goldman, Tal Remez, Tamar Glaser, Tamara Best, Thilo Kohler, Thomas Robinson, Tianhe Li, Tianjun Zhang, Tim Matthews, Timothy Chou, Tzook Shaked, Varun Vontimitta, Victoria Ajayi, Victoria Montanez, Vijai Mohan, Vinay Satish Kumar, Vishal Mangla, Vítor Albiero, Vlad Ionescu, Vlad Poenaru, Vlad Tiberiu Mihailescu, Vladimir Ivanov, Wei Li, Wenchen Wang, Wenwen Jiang, Wes Bouaziz, Will Constable, Xiaocheng Tang, Xiaofang Wang, Xiaojian Wu, Xiaolan Wang, Xide Xia, Xilun Wu, Xinbo Gao, Yanjun Chen, Ye Hu, Ye Jia, Ye Qi, Yenda Li, Yilin Zhang, Ying Zhang, Yossi Adi, Youngjin Nam, Yu, Wang, Yuchen Hao, Yundi Qian, Yuzi He, Zach Rait, Zachary DeVito, Zef Rosnbrick, Zhaoduo Wen, Zhenyu Yang, and Zhiwei Zhao. The llama 3 herd of models, 2024.
 
@@ -590,7 +643,7 @@ We would also like to thank Professor Yong Jae Lee for thoughtful discussions, X
 
 [85] Kenneth Marino, Mohammad Rastegari, Ali Farhadi, and Roozbeh Mottaghi. Ok-vqa: A visual question answering benchmark requiring external knowledge. In *Proceedings of the IEEE/cvf conference on computer vision and pattern recognition*, pages 3195–3204, 2019.
 
-[86] Ahmed Masry, Do Long, Jia Qing Tan, Shafiq Joty, and Enamul Hoque. hartQA: A benchmark for question answering about charts with visual and logical reasoning. In *Findings of the Association for Computational Linguistics: ACL 2022*, pages 2263–2279, Dublin, Ireland, 2022. Association for Computational Linguistics.
+[86] Ahmed Masry, Do Long, Jia Qing Tan, Shafiq Joty, and Enamul Hoque. ChartQA: A benchmark for question answering about charts with visual and logical reasoning. In *Findings of the Association for Computational Linguistics: ACL 2022*, pages 2263-2279, Dublin, Ireland, 2022. Association for Computational Linguistics.
 
 [87] Ahmed Masry, Do Xuan Long, Jia Qing Tan, Shafiq Joty, and Enamul Hoque. Chartqa: A benchmark for question answering about charts with visual and logical reasoning, 2022.
 
@@ -697,7 +750,6 @@ We would also like to thank Professor Yong Jae Lee for thoughtful discussions, X
 [138] Shaoqing Zhang, Zhuosheng Zhang, Kehai Chen, Xinbei Ma, Muyun Yang, Tiejun Zhao, and Min Zhang. Dynamic planning for LLM-based graphical user interface automation. In *Findings of the Association for Computational Linguistics: EMNLP 2024*, Miami, Florida, USA, 2024. Association for Computational Linguistics.
 
 [139] Yuanhan Zhang, Bo Li, haotian Liu, Yong jae Lee, Liangke Gui, Di Fu, Jiashi Feng, Ziwei Liu, and Chunyuan Li. Llava-next: A strong zero-shot video understanding model, 2024.
-
 [140] Boyuan Zheng, Boyu Gou, Jihyung Kil, Huan Sun, and Yu Su. Gpt-4v(ision) is a generalist web agent, if grounded. *arXiv preprint arXiv:2401.01614*, 2024.
 
 [141] Boyuan Zheng, Boyu Gou, Jihyung Kil, Huan Sun, and Yu Su. Gpt-4v(ision) is a generalist web agent, if grounded, 2024.
@@ -766,13 +818,13 @@ Figure 12: **Training samples in our Magma-PT-UI.** It covers a wide range of ac
 
 ### B.1.1 UI Navigation
 
-Our pretraining data related to UI agent are sourced from two datasets, SeeClick \[19\] and Vision2UI \[41\]. We further process these source data by adding marks on screenshots to provide grounded supervisions.
+Our pretraining data related to UI agent are sourced from two datasets, SeeClick [19] and Vision2UI [41]. We further process these source data by adding marks on screenshots to provide grounded supervisions.
 
-**SeeClick**. We generally follow the original procedure and make the following modifications to associate with the Set of Mark \[126\] strategy. For each webpage screenshot, multiple (text, bounding_box) pairs are available. Therefore, we directly overlay all the bounding boxes with corresponding marks on the screenshot. For each mobile screenshot, only a single (text, bounding_box) pair is available in the SeeClick data. To enrich the pairs, we incorporate additional pairs from the RICO dataset \[26\], and employ an OCR tool to obtain text boxes. Finally, we display the enriched bounding boxes along with their corresponding marks on the mobile screenshot.
+**SeeClick**. We generally follow the original procedure and make the following modifications to associate with the Set of Mark [126] strategy. For each webpage screenshot, multiple (text, bounding_box) pairs are available. Therefore, we directly overlay all the bounding boxes with corresponding marks on the screenshot. For each mobile screenshot, only a single (text, bounding_box) pair is available in the SeeClick data. To enrich the pairs, we incorporate additional pairs from the RICO dataset [26], and employ an OCR tool to obtain text boxes. Finally, we display the enriched bounding boxes along with their corresponding marks on the mobile screenshot.
 
-**Vision2UI**. We consider all bounding boxes whose “content” property is not null. To prevent the marks from overwhelming the main content of the webpage, we sample bounding boxes with varying probabilities based on their "type" property. Specifically, we assign a sampling weight of 0.5 to boxes of type `h1`, `h2`, `a`, `button`, `option`, and `nav` with 0.5, while other types are weighted at 0.1. Given the high importance of input areas for interaction, we include boxes of type `input` directly without sampling for mark plotting. After obtaining the elements of high interest, we apply similar tasks as SeeClick \[19\] to produce the instruction data, including (a) grounding task, which involves two forms: predicting center point coordinates (text_2_point) and predicting bounding box (text_2_bbox); (b) generating text for elements, categorized into predicting text based on the coordinates of center points (point_2_text) or bounding boxes (bbox_2_text); and further introduce the task of (C) locating input fields, including predicting center point coordinates (input_2_point) and bounding box coordinates (input_2_bbox) of the input fields.
+**Vision2UI**. We consider all bounding boxes whose “content” property is not null. To prevent the marks from overwhelming the main content of the webpage, we sample bounding boxes with varying probabilities based on their "type" property. Specifically, we assign a sampling weight of 0.5 to boxes of type `h1`, `h2`, `a`, `button`, `option`, and `nav` with 0.5, while other types are weighted at 0.1. Given the high importance of input areas for interaction, we include boxes of type `input` directly without sampling for mark plotting. After obtaining the elements of high interest, we apply similar tasks as SeeClick [19] to produce the instruction data, including (a) grounding task, which involves two forms: predicting center point coordinates (text_2_point) and predicting bounding box (text_2_bbox); (b) generating text for elements, categorized into predicting text based on the coordinates of center points (point_2_text) or bounding boxes (bbox_2_text); and further introduce the task of (C) locating input fields, including predicting center point coordinates (input_2_point) and bounding box coordinates (input_2_bbox) of the input fields.
 
-Given a webpage, since the first two categories of tasks are grounding or generating texts for the same group of web elements, we further weight the four subtasks, *i.e.*, (text_2_point), (text_2_bbox), (point_2_text), and (bbox_2_text) with \[0.4, 0.4, 0.1, 0.1\], and sample only one of them to construct the pretraining data. Similarly, we sample one subtask from (input_2_point) and (input_2_bbox) with equal probabilities. We merge the sampled subtasks from the same webpage into one example to improve training efficiency. We denote the full pretraining data related to UI by Magma-PT-UI, and list the sizes of individual subsets in Table 10.
+Given a webpage, since the first two categories of tasks are grounding or generating texts for the same group of web elements, we further weight the four subtasks, *i.e.*, (text_2_point), (text_2_bbox), (point_2_text), and (bbox_2_text) with [0.4, 0.4, 0.1, 0.1], and sample only one of them to construct the pretraining data. Similarly, we sample one subtask from (input_2_point) and (input_2_bbox) with equal probabilities. We merge the sampled subtasks from the same webpage into one example to improve training efficiency. We denote the full pretraining data related to UI by Magma-PT-UI, and list the sizes of individual subsets in Table 10.
 
 ![](images/4ff358c9af324222dbef000980ed5549bedb237039d66c5bdc00df71cb9e13c1.webp)
 
@@ -780,13 +832,13 @@ Figure 13: **Action distributions in three types of action-oriented pretraining 
 
 ### B.1.2 Instructional Videos
 
-As mentioned in the main submission, we curate the supervisions from human instructional videos to learn the agentic capability for our model. To cover different scenarios, we considered both 3rd point view videos and egocentric videos. In particular, we start with Epic-Kitchen \[24\] video data sets considering that their text annotations are relatively high quality. Afterwards, we expand to Something-Soomething v2 \[88\] to include more human-object interactions, and Ego4D \[40\] and other related instructional videos for scaling up.
+As mentioned in the main submission, we curate the supervisions from human instructional videos to learn the agentic capability for our model. To cover different scenarios, we considered both 3rd point view videos and egocentric videos. In particular, we start with Epic-Kitchen [24] video data sets considering that their text annotations are relatively high quality. Afterwards, we expand to Something-Soomething v2 [88] to include more human-object interactions, and Ego4D [40] and other related instructional videos for scaling up.
 
-**Epic-Kitchen** \[24\]. Epic-Kitchen contains 495 egocentric videos recorded by 32 participants in kitchen rooms. Each video contains a number of segments labeled with narrations, start and end frame ids. However, the original video narrations (e.g. , “open door”) are too coarse to depict the human actions in a certain time frame.
+**Epic-Kitchen** [24]. Epic-Kitchen contains 495 egocentric videos recorded by 32 participants in kitchen rooms. Each video contains a number of segments labeled with narrations, start and end frame ids. However, the original video narrations (e.g., “open door”) are too coarse to depict the human actions in a certain time frame.
 
 For the videos in Epic-Kitchen, we apply the video preprocessing method as discussed in Sec 4.2 of our main submission. Concretely, for each of the original video segments in the dataset, we run PySceneDetect to detect the temporal boundaries and split them into sub-segments. During our model pretraining, the textual annotations are used in two ways. Our model is asked to predict the detailed description in the first frame. In addition, they are used as the task description as input to the model for predicting the traces of marks.
 
-**Sth-Sth-v2** \[88\], **Ego4D** \[40\]. The Sth-Sth v2 dataset is a comprehensive collection of labeled video clips featuring humans performing predefined actions with everyday objects. The list of action classes spans a wide variety of atomic actions, including but not limited to “pushing something from right to left”, “throwing something” and “covering something with something”. In total, the dataset contains 220,847 seconds-long video clips. To create our pretraining data, we only leverage the videos in the train and validation splits. This amounts to around 160K video clips. We note that we do not use PySceneDetect for Sth-Sth v2 since the original video clips have been highly curated.
+**Sth-Sth-v2** [88], **Ego4D** [40]. The Sth-Sth v2 dataset is a comprehensive collection of labeled video clips featuring humans performing predefined actions with everyday objects. The list of action classes spans a wide variety of atomic actions, including but not limited to “pushing something from right to left”, “throwing something” and “covering something with something”. In total, the dataset contains 220,847 seconds-long video clips. To create our pretraining data, we only leverage the videos in the train and validation splits. This amounts to around 160K video clips. We note that we do not use PySceneDetect for Sth-Sth v2 since the original video clips have been highly curated.
 
 The Ego4D dataset is a large-scale egocentric dataset that contains approximately 3,025 hours of videos. It comprises over 3,670 hours of video footage captured from wearable cameras across a diverse environments and activities. The dataset spans a wide range of real-world scenarios, including daily activities and social interactions. Given the duration of these videos can span over 30 minutes, we leverage the original dense caption annotations that are provided to split each videos into seconds-long segments with consistent views.
 
@@ -796,11 +848,11 @@ The Ego4D dataset is a large-scale egocentric dataset that contains approximatel
 
 Figure 14: **Real robot setup.** Magma is deployed on a WidowX 250 robot arm to perform a sequence of kitchen manipulation tasks including object pick-place and soft manipulation.
 
-We follow the training recipe in OpenVLA \[54\] to prepare our pretraining data for robotics manipulation. Specifically, we take the data mixture “siglip-224px+mx-oxe-magic-soup” as in OpenVLA, which gives us 9.4M image-language-action triplets, extracted from 326K trajectories, from 23 separate datasets.
+We follow the training recipe in OpenVLA [54] to prepare our pretraining data for robotics manipulation. Specifically, we take the data mixture “siglip-224px+mx-oxe-magic-soup” as in OpenVLA, which gives us 9.4M image-language-action triplets, extracted from 326K trajectories, from 23 separate datasets.
 
 ### B.1.4 Multimodal Image Understanding
 
-We simply include the 1.2M synthetic image-text pairs in ShareGPT4V \[13\] and 665K image instruction tuning data collected by LLaVA-1.5 \[75\] as our multimodal image pretraining data. The former helps our pretrained model to have a global understanding of visual contents, while the latter helps to get the model familiar with various types of human instructions. We denote this dataset by Magma-PT-Image.
+We simply include the 1.2M synthetic image-text pairs in ShareGPT4V [13] and 665K image instruction tuning data collected by LLaVA-1.5 [75] as our multimodal image pretraining data. The former helps our pretrained model to have a global understanding of visual contents, while the latter helps to get the model familiar with various types of human instructions. We denote this dataset by Magma-PT-Image.
 
 ### B.1.5 Data Statistics
 
@@ -810,17 +862,17 @@ Given our goal of training a general vision-language-action foundation model, we
 
 ### B.2.1 UI Agent Navigation
 
-We evaluated the UI grounding and navigation capability mainly on three datasets, ScreenSpot \[19\], Mind2Web \[27\] and AITW \[103\].
+We evaluated the UI grounding and navigation capability mainly on three datasets, ScreenSpot [19], Mind2Web [27] and AITW [103].
 
-**ScreenSpot** is a benchmark used to evaluate the UI action grounding proposed in \[19\]. It consists of 600 screenshots images associated with 1.2K instructions spanning iOS, Android, macOS, Windows, and web pages. The evalaution covers both text based elements and a variety of widgets and icons. To evaluate the zero-shot action grounding performance for our model, we use OmniParser \[83\] to help parse the screenshot and propose actionable regions/icons/buttons. We used the sample code and default settings provided in the official repo. For these candidate regions, we overlay numeric marks and ask our model to pick one.
+**ScreenSpot** is a benchmark used to evaluate the UI action grounding proposed in [19]. It consists of 600 screenshots images associated with 1.2K instructions spanning iOS, Android, macOS, Windows, and web pages. The evalaution covers both text based elements and a variety of widgets and icons. To evaluate the zero-shot action grounding performance for our model, we use OmniParser [83] to help parse the screenshot and propose actionable regions/icons/buttons. We used the sample code and default settings provided in the official repo. For these candidate regions, we overlay numeric marks and ask our model to pick one.
 
-**Mind2Web** is first proposed in \[27\] for text-based web agent. For fair comparison among vision-based web agent, we follow the protocol proposed in SeeClick \[19\]. Given a webpage, we convert it into a screenshot associated with ground-truth bounding boxes to which the actions should be applied. As the original screenshot of the full website is usually out of the scope of display. We follow a similar way as in \[19\] to crop the region of interests centering around the ground truth boxes, which gives us a local screenshot as wide as original webpage but with maximal height 1344. To propose the candidate marks for our model, we directly exploit the candidate ranks provided in Mind2Web, and use the top 30 candidates for evaluation.
+**Mind2Web** is first proposed in [27] for text-based web agent. For fair comparison among vision-based web agent, we follow the protocol proposed in SeeClick [19]. Given a webpage, we convert it into a screenshot associated with ground-truth bounding boxes to which the actions should be applied. As the original screenshot of the full website is usually out of the scope of display. We follow a similar way as in [19] to crop the region of interests centering around the ground truth boxes, which gives us a local screenshot as wide as original webpage but with maximal height 1344. To propose the candidate marks for our model, we directly exploit the candidate ranks provided in Mind2Web, and use the top 30 candidates for evaluation.
 
-**AITW** is a dataset originally collected in \[103\] for navigation of the android UI. The original dataset contains up to 715K trajectories, resulting in 5.7M screenshots. In our experiments, to examine the efficient finetuning performance, we alteratively follow the same protocol in SeeClick \[19\] and include a much smaller number of training samples. Specifically, there are 545, 688, 306, 700, 700 instructions from General/Install/GoogleApps/Single/WebShopping, respectively. $80\%$ of each split is used for training and the remainder is used for evaluation. Instead of finetuning our model for each category, we jointly finetune our pretrained `Magma` on the combined data and evaluate across all categories using a single model.
+**AITW** is a dataset originally collected in [103] for navigation of the android UI. The original dataset contains up to 715K trajectories, resulting in 5.7M screenshots. In our experiments, to examine the efficient finetuning performance, we alteratively follow the same protocol in SeeClick [19] and include a much smaller number of training samples. Specifically, there are 545, 688, 306, 700, 700 instructions from General/Install/GoogleApps/Single/WebShopping, respectively. 80% of each split is used for training and the remainder is used for evaluation. Instead of finetuning our model for each category, we jointly finetune our pretrained `Magma` on the combined data and evaluate across all categories using a single model.
 
 ### B.2.2 Robot Manipulation
 
-**Simulator**. We employ SimplerEnv \[65\] as the main testbed for our learned robot policy. As we do not need to tune our model on the simulated trajectories, we simply report the numbers following the protocol proposed in the original work.
+**Simulator**. We employ SimplerEnv [65] as the main testbed for our learned robot policy. As we do not need to tune our model on the simulated trajectories, we simply report the numbers following the protocol proposed in the original work.
 
 **Real-world Setting**. We design four tabletop manipulation tasks for our physical WidowX-250 robot setup as shown in 14. As with BridgeData-v2, the RGB image observations from the robot are captured using a stationary third-person camera, maintaining a resolution of $256 \times 256$. For finetuning our pretrained `Magma` model, we collect approximately 50 robot demonstration trajectories for each task as our finetuning dataset. Our experimental design includes classic soft object manipulation and pick-and-place operations tasks. Detailed language instructions for the designed tasks are presented below. For each trial, we randomize the initial location of the target object and include 2-3 random distracting objects (e.g., corn, eggplant) in the scene. For reproducibility, we release the collected robot trajectories.
 
@@ -838,36 +890,36 @@ Unseen task for evaluating generalization:
 
 ### B.2.3 Image Instruction Tuning
 
-We show a breakdown of our 820k Magma image instruction tuning data in Table 11. As the 760k image instruction tuning data used in LLaVA-1.6 \[75\] is not released, we follow their guidance to curate 748k public available data including ShareGPT \[106\], LLaVA-Instruct \[71\], ShareGPT4V \[13\], LAION-GPT4V \[58\], VQAv2 \[38\], GQA \[45\], OKVQA \[85\], OCRVQA \[93\], ChartQA \[87\], DVQA \[46\], DocVQA \[89\], AI2D \[51\], SynthDog-EN \[53\], A-OKVQA \[105\], RefCOCO \[50\] and VG \[57\]. To complement the claimed “improved reasoning, OCR and world knowledge”, we resort to a few other open-sourced datasets including InfoGraphicsVQA \[90\], augmented ChartQA \[87\], FigureQA \[47\], TQA \[52\] and ScienceQA \[82\]. We denote the full set by Magma-SFT-Image.
+We show a breakdown of our 820k Magma image instruction tuning data in Table 11. As the 760k image instruction tuning data used in LLaVA-1.6 [75] is not released, we follow their guidance to curate 748k public available data including ShareGPT [106], LLaVA-Instruct [71], ShareGPT4V [13], LAION-GPT4V [58], VQAv2 [38], GQA [45], OKVQA [85], OCRVQA [93], ChartQA [87], DVQA [46], DocVQA [89], AI2D [51], SynthDog-EN [53], A-OKVQA [105], RefCOCO [50] and VG [57]. To complement the claimed “improved reasoning, OCR and world knowledge”, we resort to a few other open-sourced datasets including InfoGraphicsVQA [90], augmented ChartQA [87], FigureQA [47], TQA [52] and ScienceQA [82]. We denote the full set by Magma-SFT-Image.
 
 ### B.2.4 Video Instruction Tuning
 
-For comparisons with state-of-the-art video LMMs, we adopt the LLava-Video-178K dataset \[139\] for instruction tuning. It consists of approximately 1.6M video and text instruction samples from 178K videos. The dataset is compiled from multiple video sources ranging from Charades \[109\], Sth-SthV2 \[88\] to Kinetics-700 \[9\]. We refer interested readers to the original papers for more details.
+For comparisons with state-of-the-art video LMMs, we adopt the LLava-Video-178K dataset [139] for instruction tuning. It consists of approximately 1.6M video and text instruction samples from 178K videos. The dataset is compiled from multiple video sources ranging from Charades [109], Sth-SthV2 [88] to Kinetics-700 [9]. We refer interested readers to the original papers for more details.
 
-| Dataset                | Size |         Domain         |
-|:-----------------------|:----:|:----------------------:|
-| ShareGPT \[106\]       | 40K  |          Text          |
-| ShareGPT4V \[13\]      | 39K  |        General         |
-| LLaVA-Instruct \[71\]  | 158K |        General         |
-| LAION-GPT4V \[58\]     | 11K  |        General         |
-| VQAv2 \[39\]           | 83K  |      General VQA       |
-| GQA \[45\]             | 72K  |      General VQA       |
-| OKVQA \[105\]          |  9K  |     Knowledge VQA      |
-| OCRVQA \[93\]          | 80K  |        OCR VQA         |
-| ChartQA \[87\]         |  7K  |       Chart VQA        |
-| DVQA \[46\]            | 16K  |       Chart VQA        |
-| DocVQA \[89\]          | 10K  |      Document VQA      |
-| AI2D \[51\]            |  2K  |    Infographic VQA     |
-| SynthDog-EN \[53\]     | 20K  | Document Understanding |
-| A-OKVQA                | 66K  |     Knowledge VQA      |
-| RefCOCO \[133\]        | 48K  |    Grounding Desc.     |
-| VG \[57\]              | 86K  |     Referring Exp.     |
-| InfographicsVQA \[90\] | 24k  |    Infographic VQA     |
-| ChartQA (Aug) \[87\]   | 20k  |       Chart VQA        |
-| FigureQA \[47\]        | 20k  |    Chart/Figure VQA    |
-| TQA \[52\]             | 1.5k |      Textbook VQA      |
-| ScienceQA \[82\]       |  5k  |      Textbook VQA      |
-| Magma-SFT-Image (Ours) | 820k |         Mixed          |
+| Dataset                  |  Size  |          Domain          |
+| :------------------------- | :-------: | :-------------------------: |
+| ShareGPT [106]           |  40K   |           Text           |
+| ShareGPT4V [13]          |  39K   |         General          |
+| LLaVA-Instruct [71]      |  158K  |         General          |
+| LAION-GPT4V [58]         |  11K   |         General          |
+| VQAv2 [39]               |  83K   |       General VQA        |
+| GQA [45]                 |  72K   |       General VQA        |
+| OKVQA [105]              |   9K   |      Knowledge VQA       |
+| OCRVQA [93]              |  80K   |         OCR VQA          |
+| ChartQA [87]             |   7K   |        Chart VQA         |
+| DVQA [46]                |  16K   |        Chart VQA         |
+| DocVQA [89]              |  10K   |       Document VQA       |
+| AI2D [51]                |   2K   |     Infographic VQA      |
+| SynthDog-EN [53]         |  20K   |  Document Understanding  |
+| A-OKVQA                  |  66K   |      Knowledge VQA       |
+| RefCOCO [133]            |  48K   |     Grounding Desc.      |
+| VG [57]                  |  86K   |      Referring Exp.      |
+| InfographicsVQA [90]     |  24k   |     Infographic VQA      |
+| ChartQA (Aug) [87]       |  20k   |        Chart VQA         |
+| FigureQA [47]            |  20k   |     Chart/Figure VQA     |
+| TQA [52]                 |  1.5k  |       Textbook VQA       |
+| ScienceQA [82]           |   5k   |       Textbook VQA       |
+| Magma-SFT-Image (Ours)   |  820k  |          Mixed           |
 
 Table 11: A detailed breakdown of our 820k Magma image instruction tuning data used in our multimodal image understanding experiments shown in Table 5 in our main submission.
 
@@ -875,21 +927,21 @@ Table 11: A detailed breakdown of our 820k Magma image instruction tuning data u
 
 we exploit three ways to extract the candidate bounding boxes for the SoM prompt:
 
-- **DoM Tree**. In addition to the bounding boxes extracted from HTML code \[19, 41\], we further annotate the mobile screenshots in SeeClick data with bounding boxes derived from Android view hierarchies \[111\]. These annotations are used during our model pretraining.
+- **DoM Tree**. In addition to the bounding boxes extracted from HTML code [19, 41], we further annotate the mobile screenshots in SeeClick data with bounding boxes derived from Android view hierarchies [111]. These annotations are used during our model pretraining.
 
-- **Vision model**. For zero-shot evaluation on Screenspot \[19\], we exploit the OmniParser model \[83\] to make a fair comparison with the state-of-the-art methods \[83, 19\]. Note that we only use the bounding boxes without local semantics. The original bounding boxes in AITW \[103\] are identified using an OCR model and IconNet \[111\].
+- **Vision model**. For zero-shot evaluation on Screenspot [19], we exploit the OmniParser model [83] to make a fair comparison with the state-of-the-art methods [83, 19]. Note that we only use the bounding boxes without local semantics. The original bounding boxes in AITW [103] are identified using an OCR model and IconNet [111].
 
-- **Language model**. For evaluation on As discussed earlier, we directly apply the predictions provided by Mind2Web \[27\] using a pretrained language model DeBERTa-v3-base. This model gives approximately $85\%$ recall@50.
+- **Language model**. For evaluation on As discussed earlier, we directly apply the predictions provided by Mind2Web [27] using a pretrained language model DeBERTa-v3-base. This model gives approximately 85% recall@50.
 
 # C Qualitative Analysis
 
 ## C.1 UI Navigation
 
-Given the performant UI navigation performance across different tasks, we show some Mobile UI navigation samples in Fig. 15. We prompt the model to complete two daily tasks starting from the home page: “What’s the weather like in Tokyo" and “Install app ‘Instagram’". Despite that our model is never trained with the full trajectory, it can handle the tasks in the wild pretty well.
+Given the performant UI navigation performance across different tasks, we show some Mobile UI navigation samples in Fig. 15. We prompt the model to complete two daily tasks starting from the home page: “What’s the weather like in Tokyo” and “Install app ‘Instagram’”. Despite that our model is never trained with the full trajectory, it can handle the tasks in the wild pretty well.
 
 ![](images/e4ed8441ef86520d19fc961f47dfaec5eb164c762c055a7a9aac8b21cc4f0868.webp)
 
-Figure 15: **Examples for mobile UI navigation sample**. We prompt the model with two tasks: “What’s the weather like in Tokyo" and “Install app ‘Instagram’". The model take actions sequentially given the new observation and history action information.
+Figure 15: **Examples for mobile UI navigation sample**. We prompt the model with two tasks: “What’s the weather like in Tokyo” and “Install app ‘Instagram’”. The model take actions sequentially given the new observation and history action information.
 
 ## C.2 Robotics Manipulation
 
@@ -915,6 +967,6 @@ We further show the real robot manipulation rollout for OpenVLA and Magma model.
 
 [^1]: <https://microsoft.github.io/Magma>
 
-[^2]: $^{\dagger}$ First Authors; $^{\ddagger}$ Second Authors; $^*$ Project Lead; $^{\bigtriangledown}$ Leadership
+[^2]: <sup>†</sup> First Authors; <sup>‡</sup> Second Authors; <sup>*</sup> Project Lead; <sup>▽</sup> Leadership
 
 [^3]: We evaluate our model using the standard option matching before the official evaluation pipeline was released and will update in the next version.

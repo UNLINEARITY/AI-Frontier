@@ -22,9 +22,9 @@ We introduce Qwen3-VL, the most capable vision–language model in the Qwen seri
 
 Vision–language models (VLMs) have achieved substantive progress in recent years, evolving from foundational visual perception to advanced multimodal reasoning across images and video. The rapid advancement of VLMs has given rise to a rapidly expanding landscape of downstream applications—such as long-context understanding, STEM reasoning, GUI comprehension and interaction, and agentic workflows. Crucially, these advances must not erode the underlying large language model’s (LLM’s) linguistic proficiency; multimodal models are expected to match or surpass their text-only counterparts on language benchmarks.
 
-In this report, we present Qwen3-VL and its advances in both general-purpose and advanced applications. Built on the Qwen3 series \[73\], we instantiate four dense models (2B/4B/8B/32B) and two mixture-of-experts (MoE) models (30B-A3B / 235B-A22B), each trained with a context window of up to 256K tokens to enable long-context understanding. By optimizing the training corpus and training strategy, we preserve the underlying LLM’s language proficiency during vision–language (VL) training, thereby substantially improving overall capability. We release both non-thinking and thinking variants; the latter demonstrates significantly stronger multimodal reasoning capabilities, achieving superior performance on complex reasoning tasks.
+In this report, we present Qwen3-VL and its advances in both general-purpose and advanced applications. Built on the Qwen3 series [73], we instantiate four dense models (2B/4B/8B/32B) and two mixture-of-experts (MoE) models (30B-A3B / 235B-A22B), each trained with a context window of up to 256K tokens to enable long-context understanding. By optimizing the training corpus and training strategy, we preserve the underlying LLM’s language proficiency during vision–language (VL) training, thereby substantially improving overall capability. We release both non-thinking and thinking variants; the latter demonstrates significantly stronger multimodal reasoning capabilities, achieving superior performance on complex reasoning tasks.
 
-We first introduce the architectural improvements, which span three components: 1) Enhanced positional encoding. In Qwen2.5-VL, we used MRoPE as a unified positional encoding scheme for text and vision. We observed that chunking the embedding dimensions into temporal (t), horizontal (h), and vertical (w) groups induces an imbalanced frequency spectrum and hampers long-video understanding. We therefore adopt an interleaved MRoPE that distributes t, h, and w uniformly across low- and high-frequency bands, yielding more faithful positional representations. 2) DeepStack for cross-layer fusion. To strengthen vision–language alignment, we incorporate the pioneering DeepStack \[62\] mechanism. Visual tokens from different layers of the vision encoder are routed to corresponding LLM layers via lightweight residual connections, enhancing multi-level fusion without introducing extra context length. 3) Explicit video timestamps. We replace the absolute-time alignment via positional encoding used in Qwen2.5-VL with explicit timestamp tokens to mark frame groups, providing a simpler and more direct temporal representation. In addition, on the optimization side, we move from a per-sample loss to a square-root-normalized per-token loss, which better balances the contributions of text and multimodal data during training.
+We first introduce the architectural improvements, which span three components: 1) Enhanced positional encoding. In Qwen2.5-VL, we used MRoPE as a unified positional encoding scheme for text and vision. We observed that chunking the embedding dimensions into temporal (t), horizontal (h), and vertical (w) groups induces an imbalanced frequency spectrum and hampers long-video understanding. We therefore adopt an interleaved MRoPE that distributes t, h, and w uniformly across low- and high-frequency bands, yielding more faithful positional representations. 2) DeepStack for cross-layer fusion. To strengthen vision–language alignment, we incorporate the pioneering DeepStack [62] mechanism. Visual tokens from different layers of the vision encoder are routed to corresponding LLM layers via lightweight residual connections, enhancing multi-level fusion without introducing extra context length. 3) Explicit video timestamps. We replace the absolute-time alignment via positional encoding used in Qwen2.5-VL with explicit timestamp tokens to mark frame groups, providing a simpler and more direct temporal representation. In addition, on the optimization side, we move from a per-sample loss to a square-root-normalized per-token loss, which better balances the contributions of text and multimodal data during training.
 
 To build a more capable and robust vision–language foundation model, we overhauled our training data in terms of quality, diversity, and structure. Key upgrades include enhanced caption supervision, expanded omni-recognition and OCR coverage, normalized grounding with 3D/spatial reasoning, and new corpora for code, long documents, and temporally grounded video. We further infused chain-of-thought reasoning and high-quality, diverse GUI-agent interaction data to bridge perception, reasoning, and action. Together, these innovations enable stronger multimodal understanding, precise grounding, and tool-augmented intelligence.
 
@@ -38,21 +38,21 @@ Figure 1: The Qwen3-VL framework integrates a vision encoder and a language mode
 
 # 2 Model Architecture
 
-Following Qwen2.5-VL \[72\], Qwen3-VL adopts a three-module architecture comprising a vision encoder, an MLP-based vision–language merger, and a large language model (LLM). Figure 1 depicts the detailed model structure.
+Following Qwen2.5-VL [72], Qwen3-VL adopts a three-module architecture comprising a vision encoder, an MLP-based vision–language merger, and a large language model (LLM). Figure 1 depicts the detailed model structure.
 
 **Large Language Model**: Qwen3-VL is instantiated in three dense variants (Qwen3-VL-2B/4B/8B/32B) and two MoE variants (Qwen3-VL-30B-A3B, Qwen3-VL-235B-A22B), all built upon Qwen3 backbones. The flagship model, Qwen3-VL-235B-A22B, has 235B total parameters with 22B activated per token. It outperforms most VLMs across a broad set of multimodal tasks and surpasses its text-only counterpart on the majority of language benchmarks.
 
-**Vision Encoder**: We utilize the SigLIP-2 architecture \[89\] as our vision encoder and continue training it with dynamic input resolutions, initialized from official pretrained checkpoints. To accommodate dynamic resolutions effectively, we employ 2D-RoPE and interpolate absolute position embeddings based on input size, following the methodology of CoMP \[25\]. Specifically, we default to the SigLIP2-SO-400M variant and use SigLIP2-Large (300M) for small-scale LLMs (2B and 4B).
+**Vision Encoder**: We utilize the SigLIP-2 architecture [89] as our vision encoder and continue training it with dynamic input resolutions, initialized from official pretrained checkpoints. To accommodate dynamic resolutions effectively, we employ 2D-RoPE and interpolate absolute position embeddings based on input size, following the methodology of CoMP [25]. Specifically, we default to the SigLIP2-SO-400M variant and use SigLIP2-Large (300M) for small-scale LLMs (2B and 4B).
 
-**MLP-based Vision-Language Merger**: As in Qwen2.5-VL, we use a two-layer MLP to compress $2\times2$ visual features from the vision encoder into a single visual token, aligned with the LLM’s hidden dimension. Additionally, we deploy specialized mergers to support the DeepStack mechanism \[62\], the details of which are fully described in Sec. 2.2.
+**MLP-based Vision-Language Merger**: As in Qwen2.5-VL, we use a two-layer MLP to compress $2\times2$ visual features from the vision encoder into a single visual token, aligned with the LLM’s hidden dimension. Additionally, we deploy specialized mergers to support the DeepStack mechanism [62], the details of which are fully described in Sec. 2.2.
 
 ## 2.1 Interleaved MRoPE
 
-Qwen2-VL \[18\] introduced MRoPE to model positional information for multimodal inputs. In its original formulation, the embedding dimensions are partitioned into temporal (t), horizontal (h), and vertical (w) subspaces, each assigned distinct rotary frequencies. This results in an imbalanced frequency spectrum, which subsequent studies have shown to degrade performance on long-video understanding benchmarks. To address this, we redesign the frequency allocation by interleaving the t, h, and w components across the embedding dimensions \[45\]. This ensures that each spatial–temporal axis is uniformly represented across both low- and high-frequency bands. The resulting balanced spectrum mitigates the original spectral bias and significantly improves long-range positional modeling for video.
+Qwen2-VL [18] introduced MRoPE to model positional information for multimodal inputs. In its original formulation, the embedding dimensions are partitioned into temporal (t), horizontal (h), and vertical (w) subspaces, each assigned distinct rotary frequencies. This results in an imbalanced frequency spectrum, which subsequent studies have shown to degrade performance on long-video understanding benchmarks. To address this, we redesign the frequency allocation by interleaving the t, h, and w components across the embedding dimensions [45]. This ensures that each spatial–temporal axis is uniformly represented across both low- and high-frequency bands. The resulting balanced spectrum mitigates the original spectral bias and significantly improves long-range positional modeling for video.
 
 ## 2.2 DeepStack
 
-We draw inspiration from DeepStack \[62\] and inject visual tokens into multiple layers of the LLM. Unlike the original DeepStack approach, which stacks tokens from multi-scale visual inputs, we extend DeepStack to extract visual tokens from intermediate layers of the Vision Transformer (ViT). This design preserves rich visual information, ranging from low- to high-level representations.
+We draw inspiration from DeepStack [62] and inject visual tokens into multiple layers of the LLM. Unlike the original DeepStack approach, which stacks tokens from multi-scale visual inputs, we extend DeepStack to extract visual tokens from intermediate layers of the Vision Transformer (ViT). This design preserves rich visual information, ranging from low- to high-level representations.
 
 Specifically, as illustrated in Fig. 1, we select features from three distinct levels of the vision encoder. Subsequently, dedicated vision–language merger modules project these multi-level features into visual tokens, which are then added directly to the corresponding hidden states of the first three LLM layers.
 
@@ -60,7 +60,7 @@ Specifically, as illustrated in Fig. 1, we select features from three distinct 
 
 In Qwen2.5-VL, a time-synchronized variant of MRoPE is employed to endow the model with temporal awareness. However, we identify two key limitations of this approach: (1) By tying temporal position IDs directly to absolute time, the method produces excessively large and sparse temporal position ids for long videos, degrading the model’s ability to understand long temporal contexts. (2) Effective learning under this scheme requires extensive and uniformly distributed sampling across various frame rates (fps), significantly increasing the cost of training data construction.
 
-To address these issues, we adopt a textual token–based time encoding strategy \[23\], wherein each video temporal patch is prefixed with a timestamp expressed as a formatted text string—e.g., `<3.0 seconds>`. Furthermore, during training, we generate timestamps in both seconds and HMS (hours:minutes:seconds) formats to ensure the model learns to interpret diverse timecode representations. Although this approach incurs a modest increase in context length, it enables the model to perceive temporal information more effectively and precisely, thereby facilitating time-aware video tasks such as video grounding and dense captioning.
+To address these issues, we adopt a textual token–based time encoding strategy [23], wherein each video temporal patch is prefixed with a timestamp expressed as a formatted text string—e.g., `<3.0 seconds>`. Furthermore, during training, we generate timestamps in both seconds and HMS (hours:minutes:seconds) formats to ensure the model learns to interpret diverse timecode representations. Although this approach incurs a modest increase in context length, it enables the model to perceive temporal information more effectively and precisely, thereby facilitating time-aware video tasks such as video grounding and dense captioning.
 
 # 3 Pre-Training
 
@@ -93,9 +93,9 @@ To build a robust foundation model for general-purpose vision–language underst
 
 **Image Caption Data**: We curate a large-scale corpus of contemporary, predominantly Chinese–English multilingual image–text pairs from web sources and apply a multi-stage refinement pipeline centered on a specialized Qwen2.5-VL-32B model fine-tuned for recaptioning. This model leverages the original raw text associated with each image to generate more comprehensive, fluent, and fine-grained captions—enriching descriptions of visual elements (e.g., object attributes, spatial layouts, and contextual semantics) while simultaneously improving the linguistic quality and informativeness of the textual component.
 
-Deduplication is performed exclusively on the recaptioned text using semantic similarity metrics, ensuring removal of redundant samples without sacrificing visual diversity. To further enhance coverage of underrepresented concepts, we apply clustering \[47, 32, 30\] over visual embeddings to identify sparse regions in the data distribution and perform targeted augmentation. The result is a high-fidelity caption dataset that balances scale, diversity, and descriptive granularity.
+Deduplication is performed exclusively on the recaptioned text using semantic similarity metrics, ensuring removal of redundant samples without sacrificing visual diversity. To further enhance coverage of underrepresented concepts, we apply clustering [47, 32, 30] over visual embeddings to identify sparse regions in the data distribution and perform targeted augmentation. The result is a high-fidelity caption dataset that balances scale, diversity, and descriptive granularity.
 
-**Interleaved Text-Image Data**: We collect diverse real-world multimodal documents sourced from recent Chinese and English websites \[50, 112, 54\]. All documents undergo domain classification \[95\] using a lightweight Qwen-based scorer fine-tuned for fine-grained domain identification. Based on validation experiments across domains, we systematically exclude harmful or low-value categories—such as advertisements, promotional content, and clickbait—using the same efficient scorer to filter out undesirable samples.
+**Interleaved Text-Image Data**: We collect diverse real-world multimodal documents sourced from recent Chinese and English websites [50, 112, 54]. All documents undergo domain classification [95] using a lightweight Qwen-based scorer fine-tuned for fine-grained domain identification. Based on validation experiments across domains, we systematically exclude harmful or low-value categories—such as advertisements, promotional content, and clickbait—using the same efficient scorer to filter out undesirable samples.
 
 For book-scale interleaved data, we employ a fine-tuned Qwen2.5-VL-7B model to perform high-accuracy multimodal parsing, precisely extracting and aligning text with embedded figures, diagrams, and photographs. To enable ultra-long context modeling, we construct a specialized subset by merging consecutive pages into sequences of up to 256K tokens, preserving natural page order and multimodal coherence. During preprocessing, we enforce strict quality controls: (i) pure-text or low-alignment segments are removed; (ii) for ultra-long book sequences, we require a minimum page count and a minimum image-to-text ratio to ensure meaningful visual–textual interaction throughout the context. This yields a clean, diverse, and layout-aware interleaved corpus optimized for both grounded understanding and long-range multimodal reasoning.
 
@@ -129,9 +129,9 @@ We construct a large-scale synthetic HTML corpus with precise annotations and sy
 
 Visual grounding is a fundamental capability for multimodal models, enabling them to accurately identify, interpret, and localize a wide spectrum of visual targets from specific objects to arbitrary image regions. In Qwen3-VL, we systematically enhance grounding proficiency and support two grounding modalities: bounding boxes and points. These representations allow for precise and flexible interpretation of image content across diverse scenarios and downstream tasks. In addition, we extend the grounding capacity of the model to support counting, enabling quantitative reasoning about visual entities. In the following, we briefly describe the data construction pipelines for grounding and counting.
 
-**Box-based Grounding**: We begin by aggregating widely used open-source datasets, including COCO \[57\], Objects365 \[83\], OpenImages \[48\], and RefCOCO/+/g  \[77, 78\]. To further enrich data diversity, we developed an automated synthesis pipeline that generates high-quality object annotations across a broad range of scenarios. This pipeline operates in three stages: (i) object candidates are extracted from unlabeled images using Qwen2.5-VL; (ii) these candidates are localized and annotated using both open-vocabulary detectors (specifically, Grounding DINO \[40\]) and Qwen2.5-VL; and (iii) the resulting annotations undergo quality assessment, with low-confidence or inaccurate ones systematically filtered out. Through this approach, we constructed a large-scale, highly diverse box-based grounding dataset spanning a wide variety of visual contexts and object categories.
+**Box-based Grounding**: We begin by aggregating widely used open-source datasets, including COCO [57], Objects365 [83], OpenImages [48], and RefCOCO/+/g [77, 78]. To further enrich data diversity, we developed an automated synthesis pipeline that generates high-quality object annotations across a broad range of scenarios. This pipeline operates in three stages: (i) object candidates are extracted from unlabeled images using Qwen2.5-VL; (ii) these candidates are localized and annotated using both open-vocabulary detectors (specifically, Grounding DINO [40]) and Qwen2.5-VL; and (iii) the resulting annotations undergo quality assessment, with low-confidence or inaccurate ones systematically filtered out. Through this approach, we constructed a large-scale, highly diverse box-based grounding dataset spanning a wide variety of visual contexts and object categories.
 
-**Point-based Grounding**: To ensure robust point-based grounding, we curated a comprehensive dataset combining publicly available and synthetically generated pointing annotations. It integrates three sources: (i) public pointing and counting annotations from PixMo \[29\]; (ii) object grounding data derived from public object detection and instance segmentation benchmarks; and (iii) high-precision pointing annotations generated by a dedicated synthesis pipeline designed to target fine-grained image details.
+**Point-based Grounding**: To ensure robust point-based grounding, we curated a comprehensive dataset combining publicly available and synthetically generated pointing annotations. It integrates three sources: (i) public pointing and counting annotations from PixMo [29]; (ii) object grounding data derived from public object detection and instance segmentation benchmarks; and (iii) high-precision pointing annotations generated by a dedicated synthesis pipeline designed to target fine-grained image details.
 
 **Counting**: Building upon the grounding data, we curated a high-quality subset to form the basis of our counting dataset, which includes three distinct task formulations: direct counting, box-based counting, and point-based counting. Collectively, these three task types constitute a comprehensive counting dataset.
 
@@ -143,7 +143,7 @@ To facilitate sophisticated interaction with the physical world, Qwen3-VL is des
 
 **Spatial Understanding**. Beyond localizing objects, Qwen3-VL is trained to reason about spatial relationships, object affordances, and feasible actions in 2D scenes—capabilities essential for embodied AI and interactive applications. To this end, we construct a specialized dataset that goes beyond standard grounding by incorporating: (i) relational annotations (e.g., “the cup to the left of the laptop”), (ii) affordance labels (e.g., “graspable”, “pressable”, “sittable”), and (iii) action-conditioned queries that require planning (e.g., “What should I move first to reach the book behind the monitor?”). These samples are derived from both curated real-world scenes and synthetically generated layouts, with natural language queries automatically generated via templated and LLM-based methods to ensure diversity and complexity. Critically, all spatial references are expressed relative to other objects or scene frames, rather than absolute coordinates, encouraging robust relational reasoning. This training enables Qwen3-VL to not only answer “where” questions but also “how” and “what can be done” — forming a foundation for agentic interaction with visual environments.
 
-**3D Grounding**. To further enhance the model’s ability to understand the physical world from images, we constructed a specialized pretraining dataset for 3D visual grounding. We sourced data from public collections of diverse indoor and outdoor scenes and reformulated it into a visual question-answering format. Each sample consists of: 1) a single-view camera image, 2) a natural language referring expression, and 3) the corresponding 9-DoF 3D bounding box annotations in a structured JSON format, specifying the object’s spatial position and semantic label. As the 3D bounding boxes are derived from multiple sensors and data sources, they exhibit varying camera intrinsic parameters and inherent noise. To this end, we filter out heavily occluded and inaccurate labels and follow Omni3D \[22\] to unify all data into a virtual camera coordinate system. We also synthesized a large corpus of descriptive captions to create rich textual queries for 3D grounding. These descriptions go beyond naming the object’s category to include detailed attributes, layout arrangements, spatial location, visual affordances, and interactions with surrounding objects—yielding more fine-grained and grounded referring expressions.
+**3D Grounding**. To further enhance the model’s ability to understand the physical world from images, we constructed a specialized pretraining dataset for 3D visual grounding. We sourced data from public collections of diverse indoor and outdoor scenes and reformulated it into a visual question-answering format. Each sample consists of: 1) a single-view camera image, 2) a natural language referring expression, and 3) the corresponding 9-DoF 3D bounding box annotations in a structured JSON format, specifying the object’s spatial position and semantic label. As the 3D bounding boxes are derived from multiple sensors and data sources, they exhibit varying camera intrinsic parameters and inherent noise. To this end, we filter out heavily occluded and inaccurate labels and follow Omni3D [22] to unify all data into a virtual camera coordinate system. We also synthesized a large corpus of descriptive captions to create rich textual queries for 3D grounding. These descriptions go beyond naming the object’s category to include detailed attributes, layout arrangements, spatial location, visual affordances, and interactions with surrounding objects—yielding more fine-grained and grounded referring expressions.
 
 ### 3.2.6 Code
 
@@ -155,7 +155,7 @@ We reuse the extensive code corpus from the Qwen3 and Qwen3-Coder series. This l
 
 #### Multimodal Coding.
 
-To address tasks requiring both visual understanding and code generation, we curate data for a diverse suite of multimodal coding tasks. This dataset, sourced from both open-source datasets and internal synthesis pipelines, teaches the model to jointly understand visual inputs and generate functional code. The data covers several key tasks, including: converting UI screenshots into responsive HTML/CSS; generating editable SVG codes from images \[56\]; solving visual programming challenges \[52\]; answering multimodal coding questions (e.g., StackOverflow posts with images); and transcribing visual representations (such as flowcharts, diagrams, and LaTeX equations) into their respective code or markup. This novel data mixture enables Qwen3-VL to act as a bridge between visual perception and executable logic.
+To address tasks requiring both visual understanding and code generation, we curate data for a diverse suite of multimodal coding tasks. This dataset, sourced from both open-source datasets and internal synthesis pipelines, teaches the model to jointly understand visual inputs and generate functional code. The data covers several key tasks, including: converting UI screenshots into responsive HTML/CSS; generating editable SVG codes from images [56]; solving visual programming challenges [52]; answering multimodal coding questions (e.g., StackOverflow posts with images); and transcribing visual representations (such as flowcharts, diagrams, and LaTeX equations) into their respective code or markup. This novel data mixture enables Qwen3-VL to act as a bridge between visual perception and executable logic.
 
 ### 3.2.7 Video
 
@@ -177,7 +177,7 @@ Multimodal reasoning lies at the heart of Qwen3-VL, with STEM reasoning constitu
 
 ### 3.2.9 Agent
 
-**GUI:** To endow Qwen3-VL with agentic capability for autonomous interaction with graphical user interfaces (GUIs), we curate and synthesize large-scale, cross-platform data spanning desktop, mobile, and web environments \[104, 94, 59\]. For GUI interface perception, we leverage metadata, parsing tools, and human annotations to construct tasks such as element description, dense captioning, and dense grounding, enabling robust understanding of diverse user interfaces. For agentic capability, we assemble multi-step task trajectories via a self-evolving trajectory-production framework, complemented by targeted human audits; we also carefully design and augment Chain-of-Thought rationales to strengthen planning, decision-making, and reflective self-correction during real-world execution.
+**GUI:** To endow Qwen3-VL with agentic capability for autonomous interaction with graphical user interfaces (GUIs), we curate and synthesize large-scale, cross-platform data spanning desktop, mobile, and web environments [104, 94, 59]. For GUI interface perception, we leverage metadata, parsing tools, and human annotations to construct tasks such as element description, dense captioning, and dense grounding, enabling robust understanding of diverse user interfaces. For agentic capability, we assemble multi-step task trajectories via a self-evolving trajectory-production framework, complemented by targeted human audits; we also carefully design and augment Chain-of-Thought rationales to strengthen planning, decision-making, and reflective self-correction during real-world execution.
 
 **Function Calling:** For general function calling capabilities with multimodal contexts, we build a multimodal function calling trajectory synthesis pipeline. We first instruct capable models with images to generate user queries and their corresponding function definitions. We then sample model function calls with rationales and synthesize the function responses. This process is repeated until the user’s query is judged to be solved. Between each step, trajectories can be filtered out due to formatting errors. Such a pipeline enables us to construct large-scale multimodal function-calling trajectories from vast images, without the need to implement executable functions.
 
@@ -257,7 +257,7 @@ We implement a unified reward framework that delivers precise feedback across al
 
 #### RL Algorithm
 
-We employ SAPO \[81\], a smooth and adaptive policy-gradient method, for RL training. SAPO delivers consistent improvements across diverse text and multimodal tasks and across different model sizes and architectures.
+We employ SAPO [81], a smooth and adaptive policy-gradient method, for RL training. SAPO delivers consistent improvements across diverse text and multimodal tasks and across different model sizes and architectures.
 
 ### 4.4.2 General Reinforcement Learning
 
@@ -279,7 +279,7 @@ Feedback for the RL process is delivered via a hybrid reward system that combine
 
 ## 4.5 Thinking with Images
 
-Inspired by the great prior works on "thinking with images"  \[96, 46, 109, 49\], we endow Qwen3-VL with similar agentic capabilities through a two-stage training paradigm.
+Inspired by the great prior works on "thinking with images" [96, 46, 109, 49], we endow Qwen3-VL with similar agentic capabilities through a two-stage training paradigm.
 
 In the first stage, we synthesize a cold-start agentic dataset comprising approximately 10k grounding examples—primarily simple two-turn visual question answering tasks such as attribute detection. We then perform supervised fine-tuning (SFT) on Qwen2.5-VL-32B to emulate the behavior of a visual agent: *think* → *act* → *analyze feedback* → *answer*. To further enhance its reasoning abilities, we apply multi-turn, tool-integrated reinforcement learning (RL).
 
@@ -307,9 +307,9 @@ For local deployment and performance evaluation, we adopt deployment strategies 
 
 ## 5.1 General Visual Question Answering
 
-To comprehensively assess the general visual question answering (VQA) capabilities of the Qwen3-VL series, we conduct extensive evaluations on a diverse set of benchmarks, including MMBench-V1.1 \[16\], RealWorldQA \[76\], MMStar \[24\], and SimpleVQA \[27\]. As detailed in Table 5, Table 6 and Table 7, the Qwen3-VL family demonstrates robust and highly competitive performance across a wide spectrum of model sizes, from 2B to 235B parameters.
+To comprehensively assess the general visual question answering (VQA) capabilities of the Qwen3-VL series, we conduct extensive evaluations on a diverse set of benchmarks, including MMBench-V1.1 [16], RealWorldQA [76], MMStar [24], and SimpleVQA [27]. As detailed in Table 5, Table 6 and Table 7, the Qwen3-VL family demonstrates robust and highly competitive performance across a wide spectrum of model sizes, from 2B to 235B parameters.
 
-In the comparison of thinking mode, Qwen3-VL-235B-A22B-Thinking achieves the highest score of 78.7 on MMStar. Gemini-2.5-Pro’s \[28\] Thinking mode delivers the best overall performance, but Qwen3-VL-235B-A22B-Thinking is not far behind. In the non-reasoning mode comparison, Qwen3-VL-235B-A22B-Instruct obtains the highest scores on MMBench and RealWorldQA, with 89.3/88.9 and 79.2, respectively.
+In the comparison of thinking mode, Qwen3-VL-235B-A22B-Thinking achieves the highest score of 78.7 on MMStar. Gemini-2.5-Pro’s [28] Thinking mode delivers the best overall performance, but Qwen3-VL-235B-A22B-Thinking is not far behind. In the non-reasoning mode comparison, Qwen3-VL-235B-A22B-Instruct obtains the highest scores on MMBench and RealWorldQA, with 89.3/88.9 and 79.2, respectively.
 
 In the experiments with medium-sized models, Qwen3-VL-32B-Thinking achieves the highest scores on MMBench and RealWorldQA, with 89.5/89.5 and 79.4, respectively. Notably, Qwen3-VL-32B-Instruct even outperforms the Thinking variant on RealWorldQA, scoring 79.0.
 
@@ -317,27 +317,27 @@ The scalability of the Qwen3-VL series is evident in the strong performance of o
 
 ## 5.2 Multimodal Reasoning
 
-We evaluate the Qwen3-VL series on a wide range of multimodal reasoning benchmarks, primarily focusing on STEM-related tasks and visual puzzles, including MMMU \[105\], MMMU-Pro \[106\], MathVision \[92\], MathVision-Wild<sub>photo</sub> (hereafter MathVision<sub>WP</sub>) , MathVista \[58\], We-Math \[71\], MathVerse \[107\], DynaMath \[113\], Math-VR \[34\], LogicVista \[97\], VisualPuzzles \[87\], VLM are Blind \[74\], ZeroBench (Main/Subtasks) \[80\], and VisuLogic \[100\]. As shown in Table 5, the flagship Qwen3-VL model demonstrates outstanding performance across both “non-thinking” and “thinking” models. Notably, Qwen3-VL-235B-A22B-Instruct achieves the best reported results among non-thinking or low-thinking-budget models on multiple benchmarks, including MathVista<sub>mini</sub>, MathVision, MathVerse<sub>mini</sub>, DynaMath, ZeroBench, VLMsAreBlind, VisuLogic, and VisualPuzzles<sub>Direct</sub>. While, Qwen3-VL-235B-A22B-Thinking achieves state-of-the-art results on MathVista<sub>mini</sub>, MathVision, MathVerse<sub>mini</sub>, ZeroBench, LogicVista, and VisuLogic.
+We evaluate the Qwen3-VL series on a wide range of multimodal reasoning benchmarks, primarily focusing on STEM-related tasks and visual puzzles, including MMMU [105], MMMU-Pro [106], MathVision [92], MathVision-Wild<sub>photo</sub> (hereafter MathVision<sub>WP</sub>) , MathVista [58], We-Math [71], MathVerse [107], DynaMath [113], Math-VR [34], LogicVista [97], VisualPuzzles [87], VLM are Blind [74], ZeroBench (Main/Subtasks) [80], and VisuLogic [100]. As shown in Table 5, the flagship Qwen3-VL model demonstrates outstanding performance across both “non-thinking” and “thinking” models. Notably, Qwen3-VL-235B-A22B-Instruct achieves the best reported results among non-thinking or low-thinking-budget models on multiple benchmarks, including MathVista<sub>mini</sub>, MathVision, MathVerse<sub>mini</sub>, DynaMath, ZeroBench, VLMsAreBlind, VisuLogic, and VisualPuzzles<sub>Direct</sub>. While, Qwen3-VL-235B-A22B-Thinking achieves state-of-the-art results on MathVista<sub>mini</sub>, MathVision, MathVerse<sub>mini</sub>, ZeroBench, LogicVista, and VisuLogic.
 
-Among medium-sized models, as shown in Table 6, Qwen3-VL-32B demonstrates significant advantages, consistently outperforming Gemini-2.5-Flash and GPT-5-mini. Compared to the previous-generation Qwen2.5-VL-72B model, the medium-sized Qwen3-VL model has already surpassed it on reasoning tasks. This highlights significant progress in VLMs. Additionally, our newly introduced Qwen3-VL-30B-A3B MoE model also delivers competitive results.
+Among medium-sized models, as shown in Table 6, Qwen3-VL-32B demonstrates significant advantages, consistently outperforming Gemini-2.5-Flash and GPT-5-mini. Compared to the previous-generation Qwen2.5-VL-72B model, the medium-sized Qwen3-VL model has already surpassed it on reasoning tasks. This highlights significant progress in VLMs. Additionally, our newly introduced Qwen3-VL-30B-A3B MoE model also delivers competitive results.
 
-Among small-sized models, we compare Qwen3-VL-2B/4B/8B against GPT-5-Nano, with results presented in Table 7. The 8B variant maintains a clear advantage overall, while the 4B model achieves the highest scores on DynaMath and VisuLogic. Notably, even the smallest 2B model exhibits strong reasoning capabilities.
+Among small-sized models, we compare Qwen3-VL-2B/4B/8B against GPT-5-Nano, with results presented in Table 7. The 8B variant maintains a clear advantage overall, while the 4B model achieves the highest scores on DynaMath and VisuLogic. Notably, even the smallest 2B model exhibits strong reasoning capabilities.
 
 ## 5.3 Alignment and Subjective Tasks
 
-The ability to follow complex user instructions and reduce potential image-level hallucinations is indispensable for current large vision language models (VLMs). We assess our models on three representative benchmarks: MM-MT-Bench \[64\], HallusionBench \[41\] and MIA-Bench \[63\]. MM-MT-Bench is a multi-turn LLM-as-a-judge evaluation benchmark for testing multimodal instruction-tuned models. HallusionBench aims at diagnosing image-context reasoning and poses great challenges for current VLMs. MIA-Bench is a more comprehensive benchmark to evaluate models’ reactions to users’ complex instructions (e.g., creative writing with character limit and compositional instructions).
+The ability to follow complex user instructions and reduce potential image-level hallucinations is indispensable for current large vision language models (VLMs). We assess our models on three representative benchmarks: MM-MT-Bench [64], HallusionBench [41] and MIA-Bench [63]. MM-MT-Bench is a multi-turn LLM-as-a-judge evaluation benchmark for testing multimodal instruction-tuned models. HallusionBench aims at diagnosing image-context reasoning and poses great challenges for current VLMs. MIA-Bench is a more comprehensive benchmark to evaluate models’ reactions to users’ complex instructions (e.g., creative writing with character limit and compositional instructions).
 
-As shown in Table 5, our flagship Qwen3-VL-235B-A22B model consistently outperforms other closed-source models. On HallusionBench, our thinking version surpasses Gemini-2.5-pro \[28\], GPT-5 \[39\] and Claude opus 4.1 \[66\] by 3.0, 1.0, and 6.3 points, respectively. On MIA-Bench, Qwen3-VL-235B-A22B-Thinking achieves the overall best score across all the other models, showing our superior multimodal instruction following ability. We also investigate detailed subtask results of MIA-Bench: our model overtakes GPT-5-high-thinking version by 10.0 and 5.0 points in *math* and *textual* subtasks of MIA-Bench, respectively. The same trend can be observed on our smaller-sized models like Qwen3-VL-30B-A3B, and Qwen3-VL-32B, where they overtake other models with comparable sizes. Our 2B/4B/8B series also performs well and shows a negligible drop, especially on MIA-Bench.
+As shown in Table 5, our flagship Qwen3-VL-235B-A22B model consistently outperforms other closed-source models. On HallusionBench, our thinking version surpasses Gemini-2.5-pro [28], GPT-5 [39] and Claude opus 4.1 [66] by 3.0, 1.0, and 6.3 points, respectively. On MIA-Bench, Qwen3-VL-235B-A22B-Thinking achieves the overall best score across all the other models, showing our superior multimodal instruction following ability. We also investigate detailed subtask results of MIA-Bench: our model overtakes GPT-5-high-thinking version by 10.0 and 5.0 points in *math* and *textual* subtasks of MIA-Bench, respectively. The same trend can be observed on our smaller-sized models like Qwen3-VL-30B-A3B, and Qwen3-VL-32B, where they overtake other models with comparable sizes. Our 2B/4B/8B series also performs well and shows a negligible drop, especially on MIA-Bench.
 
 ## 5.4 Text Recognition and Document Understanding
 
 We compare the Qwen3-VL series with other models of comparable size on document-related benchmarks, including OCR, document parsing, document question answering (QA), and document reasoning.
 
-We evaluate our flagship model, Qwen3-VL-235B-A22B, against state-of-the-art VLMs on the benchmarks listed in Table 5. On OCR-focused parsing benchmarks — including CC-OCR \[101\] and OmniDocBench \[68\] — as well as comprehensive OCR benchmarks such as OCRBench \[15\] and OCRBench_v2 \[36\], the Qwen3-VL-235B-A22B-Instruct model establishes a new state of the art, marginally outperforming its “thinking” counterpart, Qwen3-VL-235B-A22B-Thinking. On OCR-related visual question answering (VQA) benchmarks that require both OCR capability and keyword search — such as DocVQA \[31\], InfoVQA \[17\], AI2D \[14\], ChartQA \[61\], and the CharXiv \[90\] description subset — both the Instruct and Thinking variants achieve comparable performance, demonstrating consistently strong results across these tasks. Notably, on the reasoning subset of CharXiv — which demands deep chart comprehension and multi-step reasoning — the Thinking variant surpasses the Instruct version and ranks second only to GPT5-thinking and Gemini-2.5-Pro-Thinking.
+We evaluate our flagship model, Qwen3-VL-235B-A22B, against state-of-the-art VLMs on the benchmarks listed in Table 5. On OCR-focused parsing benchmarks — including CC-OCR [101] and OmniDocBench [68] — as well as comprehensive OCR benchmarks such as OCRBench [15] and OCRBench_v2 [36], the Qwen3-VL-235B-A22B-Instruct model establishes a new state of the art, marginally outperforming its “thinking” counterpart, Qwen3-VL-235B-A22B-Thinking. On OCR-related visual question answering (VQA) benchmarks that require both OCR capability and keyword search — such as DocVQA [31], InfoVQA [17], AI2D [14], ChartQA [61], and the CharXiv [90] description subset — both the Instruct and Thinking variants achieve comparable performance, demonstrating consistently strong results across these tasks. Notably, on the reasoning subset of CharXiv — which demands deep chart comprehension and multi-step reasoning — the Thinking variant surpasses the Instruct version and ranks second only to GPT5-thinking and Gemini-2.5-Pro-Thinking.
 
-Furthermore, among the smaller-sized variants in the Qwen3-VL series, both Qwen3-VL-30BA3B models and Qwen3-VL-32B models consistently outperform Gemini-2.5-Flash and GPT-5-mini across most evaluation metrics, as shown in Table 6. Even the compact dense models — Qwen3-VL-8B, Qwen3-VL-4B, and Qwen3-VL-2B — demonstrate remarkably competitive performance on OCR parsing, visual question answering (VQA), and comprehensive benchmark suites, as detailed in Table 7. This highlights the exceptional efficiency and strong scalability of the Qwen3-VL architecture across model sizes.
+Furthermore, among the smaller-sized variants in the Qwen3-VL series, both Qwen3-VL-30BA3B models and Qwen3-VL-32B models consistently outperform Gemini-2.5-Flash and GPT-5-mini across most evaluation metrics, as shown in Table 6. Even the compact dense models — Qwen3-VL-8B, Qwen3-VL-4B, and Qwen3-VL-2B — demonstrate remarkably competitive performance on OCR parsing, visual question answering (VQA), and comprehensive benchmark suites, as detailed in Table 7. This highlights the exceptional efficiency and strong scalability of the Qwen3-VL architecture across model sizes.
 
-In this version of the Qwen3-VL, we have placed particular emphasis on enhancing its ability to understand long documents. As reported in Table 5, in the comparison within the flagship models on the MMLongBench-Doc benchmark \[60\], our Qwen3-VL-235B-A22B achieves overall accuracy of 57.0%/56.2% under the instruct/thinking settings, showcasing the SOTA performance on the long document understanding task.
+In this version of the Qwen3-VL, we have placed particular emphasis on enhancing its ability to understand long documents. As reported in Table 5, in the comparison within the flagship models on the MMLongBench-Doc benchmark [60], our Qwen3-VL-235B-A22B achieves overall accuracy of 57.0%/56.2% under the instruct/thinking settings, showcasing the SOTA performance on the long document understanding task.
 
 Beyond its strong performance on established benchmarks, we have also made substantial strides in multilingual support. This represents a major expansion from the 10 non-English/Chinese languages supported by Qwen2.5-VL to 39 languages in Qwen3-VL. We assess this expanded capability on a newly constructed, in-house dataset. As illustrated in Fig. 2, the model’s accuracy surpasses 70%—a threshold we consider practical for real-world usability—on 32 out of the 39 languages tested. This demonstrates that the strong OCR capabilities of Qwen3-VL are not confined to a handful of languages but extend across a broad and diverse linguistic spectrum.
 
@@ -349,37 +349,37 @@ Figure 2: Multilingual OCR performance of our model on a self-built test set. Th
 
 In this section, we conduct a comprehensive evaluation of the Qwen3-VL series on both 2D and 3D grounding-related benchmarks and compare the models with state-of-the-art models that possess similar capabilities.
 
-We evaluate Qwen3-VL’s 2D grounding capabilities on the referring expression comprehension benchmarks RefCOCO/+/g \[77, 78\], the open-vocabulary object detection benchmark ODinW-13 \[51\], and the counting benchmark CountBench \[69\]. For ODinW-13, we adopt mean Average Precision (mAP) as the evaluation metric by setting confidence scores to 1.0. To ensure comparability with conventional open-set object detection specialist models, we provide all dataset categories simultaneously within the prompt during evaluation. As shown in Table 5, our flagship model, Qwen3-VL-235B-A22B, demonstrates outstanding performance and achieves state-of-the-art (SOTA) results across 2D grounding and counting benchmarks. Notably, it achieves 48.6 mAP on ODinW-13, demonstrating strong performance in multi-target open-vocabulary object grounding. Detailed results for our smaller-scale variants, which also exhibit competitive performance in 2D visual grounding, are presented in Tables 6 and 7, respectively.
+We evaluate Qwen3-VL’s 2D grounding capabilities on the referring expression comprehension benchmarks RefCOCO/+/g [77, 78], the open-vocabulary object detection benchmark ODinW-13 [51], and the counting benchmark CountBench [69]. For ODinW-13, we adopt mean Average Precision (mAP) as the evaluation metric by setting confidence scores to 1.0. To ensure comparability with conventional open-set object detection specialist models, we provide all dataset categories simultaneously within the prompt during evaluation. As shown in Table 5, our flagship model, Qwen3-VL-235B-A22B, demonstrates outstanding performance and achieves state-of-the-art (SOTA) results across 2D grounding and counting benchmarks. Notably, it achieves 48.6 mAP on ODinW-13, demonstrating strong performance in multi-target open-vocabulary object grounding. Detailed results for our smaller-scale variants, which also exhibit competitive performance in 2D visual grounding, are presented in Tables 6 and 7, respectively.
 
-Moreover, in this version of Qwen3-VL, we enhance its spatial perception capabilities for 3D object localization. We evaluate the Qwen3-VL series against other models of comparable scale on Omni3D \[22\], a comprehensive benchmark comprising datasets such as ARKitScenes \[21\], Hypersim \[79\], and SUN RGB-D \[85\]. We employ mean Average Precision (mAP) as our evaluation metric. Each input is an image-text pair consisting of the image and a textual prompt specifying the object category. To ensure a fair comparison with existing VLMs, we set the IoU threshold to 0.15 and report mAP@0.15 on the Omni3D test set, with detection confidence fixed at 1.0. As shown in Table 5, our flagship Qwen3-VL-235B-A22B model consistently outperforms other closed-source models across multiple datasets. Specifically, on the SUN RGB-D dataset \[85\], the Qwen3-VL-235B-A22B-Thinking variants surpass the performance of Gemini-2.5-Pro by 5.2 points. Our smaller-scale variants (e.g., Qwen3-VL-30BA3B, -32B, -8B, -4B, -2B) also exhibit remarkably competitive performance in 3D object grounding, with detailed results provided in Tables 6 and 7, respectively.
+Moreover, in this version of Qwen3-VL, we enhance its spatial perception capabilities for 3D object localization. We evaluate the Qwen3-VL series against other models of comparable scale on Omni3D [22], a comprehensive benchmark comprising datasets such as ARKitScenes [21], Hypersim [79], and SUN RGB-D [85]. We employ mean Average Precision (mAP) as our evaluation metric. Each input is an image-text pair consisting of the image and a textual prompt specifying the object category. To ensure a fair comparison with existing VLMs, we set the IoU threshold to 0.15 and report mAP@0.15 on the Omni3D test set, with detection confidence fixed at 1.0. As shown in Table 5, our flagship Qwen3-VL-235B-A22B model consistently outperforms other closed-source models across multiple datasets. Specifically, on the SUN RGB-D dataset [85], the Qwen3-VL-235B-A22B-Thinking variants surpass the performance of Gemini-2.5-Pro by 5.2 points. Our smaller-scale variants (e.g., Qwen3-VL-30BA3B, -32B, -8B, -4B, -2B) also exhibit remarkably competitive performance in 3D object grounding, with detailed results provided in Tables 6 and 7, respectively.
 
 ## 5.6 Fine-grained Perception
 
-We measure the models’ fine-grained perception capabilities on three popular benchmarks. The Qwen3-VL series demonstrates a substantial leap in fine-grained visual understanding compared to its predecessor, Qwen2.5-VL-72B. Notably, Qwen3-VL-235B-A22B achieves the state-of-the-art performance across all three benchmarks when augmented with tools—reaching **93.7** on V\* \[19\], <u>85.3</u> on HRBench-4k \[43\], and <u>82.3</u> on HRBench-8k  \[43\]. This consistent outperformance highlights the effectiveness of architectural refinements and training strategies introduced in Qwen3-VL, particularly in handling high-resolution inputs and subtle visual distinctions critical for fine-grained perception tasks. Second, and perhaps more surprisingly, the performance gains from integrating external tools consistently outweigh those from simply increasing model size. For example, within the Qwen3-VL family, the absolute improvement by adding tools is consistently $\sim$ 5 points across V\*. These findings reinforce our conviction that scaling tool-integrated agentic learning in multimodality is a highly promising path forward.
+We measure the models’ fine-grained perception capabilities on three popular benchmarks. The Qwen3-VL series demonstrates a substantial leap in fine-grained visual understanding compared to its predecessor, Qwen2.5-VL-72B. Notably, Qwen3-VL-235B-A22B achieves the state-of-the-art performance across all three benchmarks when augmented with tools—reaching **93.7** on V* [19], 85.3 on HRBench-4k [43], and 82.3 on HRBench-8k [43]. This consistent outperformance highlights the effectiveness of architectural refinements and training strategies introduced in Qwen3-VL, particularly in handling high-resolution inputs and subtle visual distinctions critical for fine-grained perception tasks. Second, and perhaps more surprisingly, the performance gains from integrating external tools consistently outweigh those from simply increasing model size. For example, within the Qwen3-VL family, the absolute improvement by adding tools is consistently $\sim$ 5 points across V*. These findings reinforce our conviction that scaling tool-integrated agentic learning in multimodality is a highly promising path forward.
 
 ## 5.7 Multi-Image Understanding
 
-Beyond single-image grounded dialogue evaluation, advancing VLMs to handle multi-image understanding is of significant value. This task requires higher-level contextual analysis across diverse visual patterns, enabling more advanced recognition and reasoning capabilities. To this end, we nourish Qwen3-VL with comprehensive cross-image pattern learning techniques, including multi-image referring grounding, visual correspondence, and multi-hop reasoning. We evaluated Qwen3-VL on two prominent multi-image benchmarks: BLINK \[35\] and MuirBench \[93\]. As shown in Table 5, Qwen3-VL demonstrates overall superiority in multi-image understanding compared to other leading LVLMs. Specifically, Qwen3-VL-235B-A22B-Instruct achieves performance comparable to state-of-the-art models such as Gemini-2.5-pro, while Qwen3-VL-235B-A22B-Thinking attains a remarkable leading score of 80.1 on MuirBench, surpassing all other models.
+Beyond single-image grounded dialogue evaluation, advancing VLMs to handle multi-image understanding is of significant value. This task requires higher-level contextual analysis across diverse visual patterns, enabling more advanced recognition and reasoning capabilities. To this end, we nourish Qwen3-VL with comprehensive cross-image pattern learning techniques, including multi-image referring grounding, visual correspondence, and multi-hop reasoning. We evaluated Qwen3-VL on two prominent multi-image benchmarks: BLINK [35] and MuirBench [93]. As shown in Table 5, Qwen3-VL demonstrates overall superiority in multi-image understanding compared to other leading LVLMs. Specifically, Qwen3-VL-235B-A22B-Instruct achieves performance comparable to state-of-the-art models such as Gemini-2.5-pro, while Qwen3-VL-235B-A22B-Thinking attains a remarkable leading score of 80.1 on MuirBench, surpassing all other models.
 
 ## 5.8 Embodied and Spatial Understanding
 
-For embodied and spatial understanding, Qwen3-VL’s performance is rigorously benchmarked against leading SOTA models using a challenging suite of benchmarks: ERQA \[88\], VSIBench \[103\], EmbSpatial \[33\], RefSpatial \[111\], and RoboSpatialHome \[86\]. Across these benchmarks, the model showcases exceptional capabilities, rivaling the performance of top-tier models like Gemini-2.5-Pro, GPT-5, and Claude-Opus-4.1. This success is largely driven by the model’s profound spatial understanding, which stems from its training on high-resolution visual data with fine-grained pointing, relative-position annotations, and QA pairs. This capability is clearly validated by its strong results on EmbSpatial, RefSpatial, and RoboSpatialHome, where Qwen3-VL-235B-A22 achieves scores of 84.3, 69.9, and 73.9, respectively. Moreover, its embodied intelligence is significantly enhanced through the integration of pointing, grounding, and spatio-temporal perception data during training, leading to top-tier scores of 52.5 on ERQA \[88\] and 60.0 on VSIBench \[103\] for Qwen3-VL-235B-A22B.
+For embodied and spatial understanding, Qwen3-VL’s performance is rigorously benchmarked against leading SOTA models using a challenging suite of benchmarks: ERQA [88], VSIBench [103], EmbSpatial [33], RefSpatial [111], and RoboSpatialHome [86]. Across these benchmarks, the model showcases exceptional capabilities, rivaling the performance of top-tier models like Gemini-2.5-Pro, GPT-5, and Claude-Opus-4.1. This success is largely driven by the model’s profound spatial understanding, which stems from its training on high-resolution visual data with fine-grained pointing, relative-position annotations, and QA pairs. This capability is clearly validated by its strong results on EmbSpatial, RefSpatial, and RoboSpatialHome, where Qwen3-VL-235B-A22 achieves scores of 84.3, 69.9, and 73.9, respectively. Moreover, its embodied intelligence is significantly enhanced through the integration of pointing, grounding, and spatio-temporal perception data during training, leading to top-tier scores of 52.5 on ERQA [88] and 60.0 on VSIBench [103] for Qwen3-VL-235B-A22B.
 
 ## 5.9 Video Understanding
 
 Benefiting from the scaling of training data and key architectural enhancements, Qwen3-VL demonstrates substantially improved video understanding capabilities. In particular, the integration of interleaved MRoPE, the insertion of textual timestamps, and scaling temporally dense video captions collectively enable the Qwen3-VL 8B variant to achieve performance competitive with the significantly larger Qwen2.5-VL 72B model.
 
-We conduct a comprehensive evaluation across a diverse set of video understanding tasks, encompassing general video understanding (VideoMME \[37\], MVBench \[53\]), temporal video grounding (Charades-STA \[38\]), video reasoning (VideoMMMU \[44\], MMVU \[108\]), and long-form video understanding (LVBench \[91\], MLVU \[110\]). In comparison with state-of-the-art proprietary models — including Gemini 2.5 Pro, GPT-5, and Claude Opus 4.1, Qwen3-VL demonstrates competitive and, in several cases, superior performance. In particular, our flagship model, Qwen3-VL-235B-A22B-Instruct, achieves performance on par with leading models such as Gemini 2.5 Pro (with a thinking budget of 128) and GPT-5 minimal on standard video understanding benchmarks. By extending the context window to 256K tokens, it further attains or even surpasses Gemini-2.5-Pro on long-video evaluation tasks, most notably on MLVU.
+We conduct a comprehensive evaluation across a diverse set of video understanding tasks, encompassing general video understanding (VideoMME [37], MVBench [53]), temporal video grounding (Charades-STA [38]), video reasoning (VideoMMMU [44], MMVU [108]), and long-form video understanding (LVBench [91], MLVU [110]). In comparison with state-of-the-art proprietary models — including Gemini 2.5 Pro, GPT-5, and Claude Opus 4.1, Qwen3-VL demonstrates competitive and, in several cases, superior performance. In particular, our flagship model, Qwen3-VL-235B-A22B-Instruct, achieves performance on par with leading models such as Gemini 2.5 Pro (with a thinking budget of 128) and GPT-5 minimal on standard video understanding benchmarks. By extending the context window to 256K tokens, it further attains or even surpasses Gemini-2.5-Pro on long-video evaluation tasks, most notably on MLVU.
 
 Regarding evaluation details, we imposed a cap of 2,048 frames per video for all benchmarks, ensuring that the total number of video tokens did not exceed 224K. The maximum number of tokens per frame was set to 768 for VideoMMMU and MMVU, and to 640 for all other benchmarks. Additionally, videos from Charades-STA were sampled at 4 frames per second (fps), while a rate of 2 fps was used for all other benchmarks. For VideoMMMU, we employed a model-based judge for evaluation, as rule-based scoring proved insufficiently accurate. It is worth noting that our comparison cannot guarantee full fairness due to resource and API limitations, which constrained the number of input frames used during evaluation: 512 for Gemini 2.5 Pro, 256 for GPT-5, and 100 for Claude Opus 4.1.
 
 ## 5.10 Agent
 
-We evaluate UI perception with GUI-grounding tasks (ScreenSpot \[26\], ScreenSpot Pro \[82\], OSWorldG\[99\]) and assess decision-making abilities through online environment evaluations (AndroidWorld \[75\], OSWorld \[98, 67\]). For GUI grounding, Qwen3-VL-235B-A22B achieves state-of-the-art performance across multiple tasks, covering interactive interfaces on desktop, mobile, and PC, and demonstrating exceptionally strong UI perception capabilities. For online evaluations, Qwen3-VL 32B scores 41 on OSWorld and 63.7 on AndroidWorld, which surpasses the current foundation VLMs. Qwen3-VL demonstrates exceptionally strong planning, decision-making, and reflection abilities as a GUI agent. Furthermore, smaller Qwen3-VL models have demonstrated highly competitive performance on these benchmarks.
+We evaluate UI perception with GUI-grounding tasks (ScreenSpot [26], ScreenSpot Pro [82], OSWorldG [99]) and assess decision-making abilities through online environment evaluations (AndroidWorld [75], OSWorld [98, 67]). For GUI grounding, Qwen3-VL-235B-A22B achieves state-of-the-art performance across multiple tasks, covering interactive interfaces on desktop, mobile, and PC, and demonstrating exceptionally strong UI perception capabilities. For online evaluations, Qwen3-VL 32B scores 41 on OSWorld and 63.7 on AndroidWorld, which surpasses the current foundation VLMs. Qwen3-VL demonstrates exceptionally strong planning, decision-making, and reflection abilities as a GUI agent. Furthermore, smaller Qwen3-VL models have demonstrated highly competitive performance on these benchmarks.
 
 ## 5.11 Text-Centric Tasks
 
-To comprehensively evaluate the text-centric performance of Qwen3-VL, we adopt automatic benchmarks to assess model performance on both instruct and thinking models. These benchmarks can be categorized into the following key types: (1) **Knowledge:** MMLU-Pro \[65\], MMLU-Redux \[6\], GPQA \[3\], SuperGPQA \[10\], (2) **Reasoning:** AIME-25 \[20\], HMMT-25 \[42\], LiveBench (2024-11-25) \[8\], (3) **Code:** LiveCodeBench v6 \[5\], CFEval, OJBench \[13\], (4) **Alignment Tasks:** IFEval \[2\], Arena-Hard v2 \[7\] [^1], Creative Writing v3 \[4\] [^2], WritingBench \[11\], (5) **Agent:** BFCL-v3 \[70\], TAU2-Retail, TAU2-Airline, TAU2-Telecom, (6) **Multilingual:** MultiIF \[9\], MMLU-ProX, INCLUDE \[1\], PolyMATH \[12\].
+To comprehensively evaluate the text-centric performance of Qwen3-VL, we adopt automatic benchmarks to assess model performance on both instruct and thinking models. These benchmarks can be categorized into the following key types: (1) **Knowledge:** MMLU-Pro [65], MMLU-Redux [6], GPQA [3], SuperGPQA [10], (2) **Reasoning:** AIME-25 [20], HMMT-25 [42], LiveBench (2024-11-25) [8], (3) **Code:** LiveCodeBench v6 [5], CFEval, OJBench [13], (4) **Alignment Tasks:** IFEval [2], Arena-Hard v2 [7] [^1], Creative Writing v3 [4] [^2], WritingBench [11], (5) **Agent:** BFCL-v3 [70], TAU2-Retail, TAU2-Airline, TAU2-Telecom, (6) **Multilingual:** MultiIF [9], MMLU-ProX, INCLUDE [1], PolyMATH [12].
 
 #### Evaluation Settings
 
@@ -403,62 +403,10 @@ We compare our flagship model Qwen3-VL-235B-A22B with the leading instruct and t
 <tr>
 <th style="text-align: left;"></th>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: left;"><table>
-<caption>Table 14: <strong>Comparison among Qwen3-VL-235B-A22B (Instruct) and other baselines. The highest and second-best scores are shown in bold and <u>underlined</u> respectively.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-VL</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>235B-A22B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 14: <strong>Comparison among Qwen3-VL-235B-A22B (Instruct) and other baselines. The highest and second-best scores are shown in bold and <u>underlined</u> respectively.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>235B-A22B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct-2507</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 14: <strong>Comparison among Qwen3-VL-235B-A22B (Instruct) and other baselines. The highest and second-best scores are shown in bold and <u>underlined</u> respectively.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Deepseek V3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>0324</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 14: <strong>Comparison among Qwen3-VL-235B-A22B (Instruct) and other baselines. The highest and second-best scores are shown in bold and <u>underlined</u> respectively.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Claude-Opus-4</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>(Without thinking)</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Qwen3-VL</strong><br><strong>235B-A22B</strong><br><span>Instruct</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>235B-A22B</strong><br><span>Instruct-2507</span></th>
+<th style="text-align: left;"><strong>Deepseek V3</strong><br><strong>0324</strong><br></th>
+<th style="text-align: left;"><strong>Claude-Opus-4</strong><br><strong>(Without thinking)</strong><br></th>
 <th style="text-align: left;"></th>
 </tr>
 </thead>
@@ -527,17 +475,7 @@ We compare our flagship model Qwen3-VL-235B-A22B with the leading instruct and t
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 14: <strong>Comparison among Qwen3-VL-235B-A22B (Instruct) and other baselines. The highest and second-best scores are shown in bold and <u>underlined</u> respectively.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Alignment</td>
-</tr>
-<tr>
-<td style="text-align: left;">Tasks</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Alignment<br>Tasks</td>
 <td style="text-align: left;">IFEval</td>
 <td style="text-align: left;"><u>87.8</u></td>
 <td style="text-align: left;"><strong>88.7</strong></td>
@@ -635,62 +573,10 @@ We compare our flagship model Qwen3-VL-235B-A22B with the leading instruct and t
 <tr>
 <th style="text-align: left;"></th>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: left;"><table>
-<caption>Table 15: <strong>Comparison among Qwen3-VL-235B-A22B (Thinking) and other reasoning baselines. The highest and second-best scores are shown in bold and <u>underlined</u> respectively.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-VL</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>235B-A22B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 15: <strong>Comparison among Qwen3-VL-235B-A22B (Thinking) and other reasoning baselines. The highest and second-best scores are shown in bold and <u>underlined</u> respectively.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>235B-A22B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking-2507</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 15: <strong>Comparison among Qwen3-VL-235B-A22B (Thinking) and other reasoning baselines. The highest and second-best scores are shown in bold and <u>underlined</u> respectively.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>OpenAI o3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>(medium)</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 15: <strong>Comparison among Qwen3-VL-235B-A22B (Thinking) and other reasoning baselines. The highest and second-best scores are shown in bold and <u>underlined</u> respectively.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Claude-Opus-4</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>(With thinking)</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Qwen3-VL</strong><br><strong>235B-A22B</strong><br><span>Thinking</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>235B-A22B</strong><br><span>Thinking-2507</span></th>
+<th style="text-align: left;"><strong>OpenAI o3</strong><br><strong>(medium)</strong><br></th>
+<th style="text-align: left;"><strong>Claude-Opus-4</strong><br><strong>(With thinking)</strong><br></th>
 <th style="text-align: left;"></th>
 </tr>
 </thead>
@@ -786,17 +672,7 @@ We compare our flagship model Qwen3-VL-235B-A22B with the leading instruct and t
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 15: <strong>Comparison among Qwen3-VL-235B-A22B (Thinking) and other reasoning baselines. The highest and second-best scores are shown in bold and <u>underlined</u> respectively.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Alignment</td>
-</tr>
-<tr>
-<td style="text-align: left;">Tasks</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Alignment<br>Tasks</td>
 <td style="text-align: left;">IFEval</td>
 <td style="text-align: left;">88.2</td>
 <td style="text-align: left;">87.8</td>
@@ -920,76 +796,11 @@ We compare our Qwen3-VL-32B and Qwen3-VL-30B-A3B models with their corresponding
 <tr>
 <th style="text-align: left;"></th>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: left;"><table>
-<caption>Table 16: <strong>Comparison among Qwen3-VL-32B-Instruct, Qwen3-VL-30B-A3B-Instruct, and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-VL</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>32B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 16: <strong>Comparison among Qwen3-VL-32B-Instruct, Qwen3-VL-30B-A3B-Instruct, and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>32B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 16: <strong>Comparison among Qwen3-VL-32B-Instruct, Qwen3-VL-30B-A3B-Instruct, and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-VL</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 16: <strong>Comparison among Qwen3-VL-32B-Instruct, Qwen3-VL-30B-A3B-Instruct, and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 16: <strong>Comparison among Qwen3-VL-32B-Instruct, Qwen3-VL-30B-A3B-Instruct, and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct-2507</span></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Qwen3-VL</strong><br><strong>32B</strong><br><span>Instruct</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>32B</strong><br><span>Instruct</span></th>
+<th style="text-align: left;"><strong>Qwen3-VL</strong><br><strong>30B-A3B</strong><br><span>Instruct</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>30B-A3B</strong><br><span>Instruct</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>30B-A3B</strong><br><span>Instruct-2507</span></th>
 </tr>
 </thead>
 <tbody>
@@ -1057,17 +868,7 @@ We compare our Qwen3-VL-32B and Qwen3-VL-30B-A3B models with their corresponding
 <td style="text-align: left;">69.0</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 16: <strong>Comparison among Qwen3-VL-32B-Instruct, Qwen3-VL-30B-A3B-Instruct, and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Alignment</td>
-</tr>
-<tr>
-<td style="text-align: left;">Tasks</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Alignment<br>Tasks</td>
 <td style="text-align: left;">IFEval</td>
 <td style="text-align: left;">84.7</td>
 <td style="text-align: left;">83.2</td>
@@ -1103,14 +904,7 @@ We compare our Qwen3-VL-32B and Qwen3-VL-30B-A3B models with their corresponding
 <td style="text-align: left;">85.5</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 16: <strong>Comparison among Qwen3-VL-32B-Instruct, Qwen3-VL-30B-A3B-Instruct, and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
 <td style="text-align: left;">Coding &amp; Agent</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: left;">LiveCodeBench v6</td>
 <td style="text-align: left;">43.8</td>
 <td style="text-align: left;">29.1</td>
@@ -1172,76 +966,11 @@ We compare our Qwen3-VL-32B and Qwen3-VL-30B-A3B models with their corresponding
 <tr>
 <th style="text-align: left;"></th>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: left;"><table>
-<caption>Table 17: <strong>Comparison among Qwen3-VL-32B (Thinking), Qwen3-VL-30B-A3B (Thinking), and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-VL</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>32B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 17: <strong>Comparison among Qwen3-VL-32B (Thinking), Qwen3-VL-30B-A3B (Thinking), and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>32B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 17: <strong>Comparison among Qwen3-VL-32B (Thinking), Qwen3-VL-30B-A3B (Thinking), and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-VL</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 17: <strong>Comparison among Qwen3-VL-32B (Thinking), Qwen3-VL-30B-A3B (Thinking), and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 17: <strong>Comparison among Qwen3-VL-32B (Thinking), Qwen3-VL-30B-A3B (Thinking), and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking-2507</span></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Qwen3-VL</strong><br><strong>32B</strong><br><span>Thinking</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>32B</strong><br><span>Thinking</span></th>
+<th style="text-align: left;"><strong>Qwen3-VL</strong><br><strong>30B-A3B</strong><br><span>Thinking</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>30B-A3B</strong><br><span>Thinking</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>30B-A3B</strong><br><span>Thinking-2507</span></th>
 </tr>
 </thead>
 <tbody>
@@ -1336,17 +1065,7 @@ We compare our Qwen3-VL-32B and Qwen3-VL-30B-A3B models with their corresponding
 <td style="text-align: left;">25.1</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 17: <strong>Comparison among Qwen3-VL-32B (Thinking), Qwen3-VL-30B-A3B (Thinking), and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Alignment</td>
-</tr>
-<tr>
-<td style="text-align: left;">Tasks</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Alignment<br>Tasks</td>
 <td style="text-align: left;">IFEval</td>
 <td style="text-align: left;">87.8</td>
 <td style="text-align: left;">85.0</td>
@@ -1466,104 +1185,13 @@ We present the evaluation results of Qwen3-VL-2B, Qwen3-VL-4B, and Qwen3-VL-8B i
 <tr>
 <th style="text-align: left;"></th>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: left;"><table>
-<caption>Table 18: <strong>Comparison among Qwen3-VL-2B (Instruct), Qwen3-VL-4B (Instruct), Qwen3-VL-8B (Instruct) and corresponding baselines.</strong> </caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-VL</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>2B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 18: <strong>Comparison among Qwen3-VL-2B (Instruct), Qwen3-VL-4B (Instruct), Qwen3-VL-8B (Instruct) and corresponding baselines.</strong> </caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-VL</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>4B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 18: <strong>Comparison among Qwen3-VL-2B (Instruct), Qwen3-VL-4B (Instruct), Qwen3-VL-8B (Instruct) and corresponding baselines.</strong> </caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-VL</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>8B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 18: <strong>Comparison among Qwen3-VL-2B (Instruct), Qwen3-VL-4B (Instruct), Qwen3-VL-8B (Instruct) and corresponding baselines.</strong> </caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>1.7B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 18: <strong>Comparison among Qwen3-VL-2B (Instruct), Qwen3-VL-4B (Instruct), Qwen3-VL-8B (Instruct) and corresponding baselines.</strong> </caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>4B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 18: <strong>Comparison among Qwen3-VL-2B (Instruct), Qwen3-VL-4B (Instruct), Qwen3-VL-8B (Instruct) and corresponding baselines.</strong> </caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>8B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 18: <strong>Comparison among Qwen3-VL-2B (Instruct), Qwen3-VL-4B (Instruct), Qwen3-VL-8B (Instruct) and corresponding baselines.</strong> </caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>4B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Instruct-2507</span></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Qwen3-VL</strong><br><strong>2B</strong><br><span>Instruct</span></th>
+<th style="text-align: left;"><strong>Qwen3-VL</strong><br><strong>4B</strong><br><span>Instruct</span></th>
+<th style="text-align: left;"><strong>Qwen3-VL</strong><br><strong>8B</strong><br><span>Instruct</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>1.7B</strong><br><span>Instruct</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>4B</strong><br><span>Instruct</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>8B</strong><br><span>Instruct</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>4B</strong><br><span>Instruct-2507</span></th>
 </tr>
 </thead>
 <tbody>
@@ -1645,17 +1273,7 @@ We present the evaluation results of Qwen3-VL-2B, Qwen3-VL-4B, and Qwen3-VL-8B i
 <td style="text-align: left;">63.0</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 18: <strong>Comparison among Qwen3-VL-2B (Instruct), Qwen3-VL-4B (Instruct), Qwen3-VL-8B (Instruct) and corresponding baselines.</strong> </caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Alignment</td>
-</tr>
-<tr>
-<td style="text-align: left;">Tasks</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Alignment<br>Tasks</td>
 <td style="text-align: left;">IFEval</td>
 <td style="text-align: left;">68.2</td>
 <td style="text-align: left;">82.3</td>
@@ -1767,110 +1385,31 @@ We present the evaluation results of Qwen3-VL-2B, Qwen3-VL-4B, and Qwen3-VL-8B i
 </tbody>
 </table>
 
+## 5.12 Ablation Study
+
+### 5.12.1 Vision Encoder
+
+We conduct comparative experiments against the original SigLIP-2. As shown in Table 20, in zero-shot evaluation at the CLIP pretraining stage, Qwen3-ViT maintains competitive performance on standard benchmarks while achieving substantial gains on OmniBench, our in-house holistic evaluation suite designed to assess world knowledge integration under diverse and challenging conditions. Furthermore, when integrated with the same 1.7B Qwen3 language model and trained for 1.5T tokens, Qwen3-ViT consistently outperforms the SigLIP-2-based baseline across multiple key tasks and remains significantly ahead on OmniBench, demonstrating its superiority and effectiveness as a stronger visual backbone.
+
+Table 20: **Ablation on Qwen3-ViT.** We compare the performance metrics of Qwen3-ViT and SigLIP-2 during the CLIP pre-training stage, and further evaluate their downstream performance in the vision-language modeling (VLM) stage when paired with the same 1.7B Qwen3 language model.
+
+### 5.12.2 DeepStack
+
+We conduct an ablation study to verify the effectiveness of the DeepStack mechanism. As demonstrated in Table 21, the model equipped with DeepStack achieved an overall performance gain across various benchmarks, strongly affirming its effectiveness. This gain is attributed to DeepStack’s ability to integrate rich visual information, which effectively boosts the capability in fine-grained visual understanding, such as on the InfoVQA and DocVQA benchmarks.
+
 <table>
 <caption>Table 19: <strong>Comparison among Qwen3-VL-2B (Thinking), Qwen3-VL-4B (Thinking), Qwen3-VL-8B (Thinking) and corresponding baselines.</strong></caption>
 <thead>
 <tr>
 <th style="text-align: left;"></th>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: left;"><table>
-<caption>Table 19: <strong>Comparison among Qwen3-VL-2B (Thinking), Qwen3-VL-4B (Thinking), Qwen3-VL-8B (Thinking) and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-VL</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>2B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 19: <strong>Comparison among Qwen3-VL-2B (Thinking), Qwen3-VL-4B (Thinking), Qwen3-VL-8B (Thinking) and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-VL</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>4B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 19: <strong>Comparison among Qwen3-VL-2B (Thinking), Qwen3-VL-4B (Thinking), Qwen3-VL-8B (Thinking) and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-VL</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>8B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 19: <strong>Comparison among Qwen3-VL-2B (Thinking), Qwen3-VL-4B (Thinking), Qwen3-VL-8B (Thinking) and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>1.7B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 19: <strong>Comparison among Qwen3-VL-2B (Thinking), Qwen3-VL-4B (Thinking), Qwen3-VL-8B (Thinking) and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>4B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 19: <strong>Comparison among Qwen3-VL-2B (Thinking), Qwen3-VL-4B (Thinking), Qwen3-VL-8B (Thinking) and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>8B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking</span></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 19: <strong>Comparison among Qwen3-VL-2B (Thinking), Qwen3-VL-4B (Thinking), Qwen3-VL-8B (Thinking) and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Qwen3</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>4B</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Thinking-2507</span></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Qwen3-VL</strong><br><strong>2B</strong><br><span>Thinking</span></th>
+<th style="text-align: left;"><strong>Qwen3-VL</strong><br><strong>4B</strong><br><span>Thinking</span></th>
+<th style="text-align: left;"><strong>Qwen3-VL</strong><br><strong>8B</strong><br><span>Thinking</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>1.7B</strong><br><span>Thinking</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>4B</strong><br><span>Thinking</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>8B</strong><br><span>Thinking</span></th>
+<th style="text-align: left;"><strong>Qwen3</strong><br><strong>4B</strong><br><span>Thinking-2507</span></th>
 </tr>
 </thead>
 <tbody>
@@ -1952,17 +1491,7 @@ We present the evaluation results of Qwen3-VL-2B, Qwen3-VL-4B, and Qwen3-VL-8B i
 <td style="text-align: left;">71.8</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 19: <strong>Comparison among Qwen3-VL-2B (Thinking), Qwen3-VL-4B (Thinking), Qwen3-VL-8B (Thinking) and corresponding baselines.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Alignment</td>
-</tr>
-<tr>
-<td style="text-align: left;">Tasks</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Alignment<br>Tasks</td>
 <td style="text-align: left;">IFEval</td>
 <td style="text-align: left;">75.1</td>
 <td style="text-align: left;">82.6</td>
@@ -2074,20 +1603,33 @@ We present the evaluation results of Qwen3-VL-2B, Qwen3-VL-4B, and Qwen3-VL-8B i
 </tbody>
 </table>
 
-## 5.12 Ablation Study
-
-### 5.12.1 Vision Encoder
-
-We conduct comparative experiments against the original SigLIP-2. As shown in Table 20, in zero-shot evaluation at the CLIP pretraining stage, Qwen3-ViT maintains competitive performance on standard benchmarks while achieving substantial gains on OmniBench, our in-house holistic evaluation suite designed to assess world knowledge integration under diverse and challenging conditions. Furthermore, when integrated with the same 1.7B Qwen3 language model and trained for 1.5T tokens, Qwen3-ViT consistently outperforms the SigLIP-2-based baseline across multiple key tasks and remains significantly ahead on OmniBench, demonstrating its superiority and effectiveness as a stronger visual backbone.
-
-l\|ccccccc\|ccccc ViT & Clip Bench & VLM Bench\
-& ImageNet-1K & ImageNet-V2 & ImageNet-A & ImageNet-R & ImageNet-S & ObjectNet & Omni & OCRB & AI2D & RLWDQA & InfoVQA & Omni\
-SigLIP-2 & 84.2 & 78.6 & 87.0 & 96.1 & 76.2 & 79.9 & 36.9 & 77.2 & 74.1 & 58.7 & 65.3 & 50.1\
-Qwen3-ViT & 84.6 & 78.8 & 87.1 & 95.7 & 74.5 & 81.0 & 45.5 & 78.7 & 76.2 & 66.1 & 67.0 & 53.0\
-
-### 5.12.2 DeepStack
-
-We conduct an ablation study to verify the effectiveness of the DeepStack mechanism. As demonstrated in Table 21, the model equipped with DeepStack achieved an overall performance gain across various benchmarks, strongly affirming its effectiveness. This gain is attributed to DeepStack’s ability to integrate rich visual information, which effectively boosts the capability in fine-grained visual understanding, such as on the InfoVQA and DocVQA benchmarks.
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2">ViT</th>
+      <th colspan="7">Clip Bench</th>
+      <th colspan="5">VLM Bench</th>
+    </tr>
+    <tr>
+      <th>ImageNet-1K</th>
+      <th>ImageNet-V2</th>
+      <th>ImageNet-A</th>
+      <th>ImageNet-R</th>
+      <th>ImageNet-S</th>
+      <th>ObjectNet</th>
+      <th>Omni</th>
+      <th>OCRB</th>
+      <th>AI2D</th>
+      <th>RLWDQA</th>
+      <th>InfoVQA</th>
+      <th>Omni</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>SigLIP-2</td><td>84.2</td><td>78.6</td><td>87.0</td><td>96.1</td><td>76.2</td><td>79.9</td><td>36.9</td><td>77.2</td><td>74.1</td><td>58.7</td><td>65.3</td><td>50.1</td></tr>
+    <tr><td>Qwen3-ViT</td><td>84.6</td><td>78.8</td><td>87.1</td><td>95.7</td><td>74.5</td><td>81.0</td><td>45.5</td><td>78.7</td><td>76.2</td><td>66.1</td><td>67.0</td><td>53.0</td></tr>
+  </tbody>
+</table>
 
 | **Method** | AVG | AI2D | OCRB | TVQA | InfoVQA | ChartQA | DocVQA | MMMU | MMStar | RLWDQA | MMB$_{EN}$ | MMB$_{CN}$ |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -2154,13 +1696,13 @@ All contributors of Qwen3-VL are listed in alphabetical order by their last name
 
 [15] Yuliang Liu, Zhang Li, Mingxin Huang, Biao Yang, Wenwen Yu, Chunyuan Li, Xu-Cheng Yin, Cheng-Lin Liu, Lianwen Jin, and Xiang Bai. Ocrbench: on the hidden mystery of ocr in large multimodal models. , 67(12), December 2024.
 
-[16] Yuan Liu, Haodong Duan, Bo Li Yuanhan Zhang, Songyang Zhang, Wangbo Zhao, Yike Yuan, Jiaqi Wang, Conghui He, Ziwei Liu, Kai Chen, and Dahua Lin. Mmbench: Is your multi-modal model an all-around player? , 2023.
+[16] Yuan Liu, Haodong Duan, Bo Li, Yuanhan Zhang, Songyang Zhang, Wangbo Zhao, Yike Yuan, Jiaqi Wang, Conghui He, Ziwei Liu, Kai Chen, and Dahua Lin. Mmbench: Is your multi-modal model an all-around player? , 2023.
 
 [17] Minesh Mathew, Viraj Bagal, Rubèn Pérez Tito, Dimosthenis Karatzas, Ernest Valveny, and C.V. Jawahar. Infographicvqa. , pages 2582–2591, 2021.
 
 [18] Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Yang Fan, Kai Dang, Mengfei Du, Xuancheng Ren, Rui Men, Dayiheng Liu, Chang Zhou, Jingren Zhou, and Junyang Lin. Qwen2-vl: Enhancing vision-language model’s perception of the world at any resolution. , 2024.
 
-[19] Penghao Wu and Saining Xie. V\*: Guided visual search as a core mechanism in multimodal llms. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 13084–13094, June 2024.
+[19] Penghao Wu and Saining Xie. V*: Guided visual search as a core mechanism in multimodal llms. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 13084–13094, June 2024.
 
 [20] AIME. Aime problems and solutions, 2025.
 
@@ -2186,7 +1728,7 @@ All contributors of Qwen3-VL are listed in alphabetical order by their last name
 
 [31] Minesh Mathew, Dimosthenis Karatzas, and CV Jawahar. Docvqa: A dataset for vqa on document images. In *WACV*, 2021.
 
-[32] Matthijs Douze, Alexandr Guzhva, Chengqi Deng, Jeff Johnson, Gergely Szilvasy, Pierre-Emmanuel Mazaré, Maria Lomeli, Lucas Hosseini, and Hervé Jégou. The faiss library. .
+[32] Matthijs Douze, Alexandr Guzhva, Chengqi Deng, Jeff Johnson, Gergely Szilvasy, Pierre-Emmanuel Mazaré, Maria Lomeli, Lucas Hosseini, and Hervé Jégou. The faiss library.
 
 [33] Mengfei Du, Binhao Wu, Zejun Li, Xuanjing Huang, and Zhongyu Wei. Embspatial-bench: Benchmarking spatial understanding for embodied tasks with large vision-language models. , 2024.
 
@@ -2252,7 +1794,7 @@ All contributors of Qwen3-VL are listed in alphabetical order by their last name
 
 [64] Pravesh Agrawal, Szymon Antoniak, Emma Bou Hanna, Baptiste Bout, Devendra Chaplot, Jessica Chudnovsky, Diogo Costa, Baudouin De Monicault, Saurabh Garg, Theophile Gervet, et al. Pixtral 12b. , 2024.
 
-[65] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, Tianle Li, et al. : A more robust and challenging multi-task language understanding benchmark. , abs/2406.01574, 2024.
+[65] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, Tianle Li, et al. Mmlu-pro: A more robust and challenging multi-task language understanding benchmark. , abs/2406.01574, 2024.
 
 [66] Anthropic. Claude opus 4.1, 2025.
 
@@ -2340,7 +1882,7 @@ All contributors of Qwen3-VL are listed in alphabetical order by their last name
 
 [108] Yilun Zhao, Lujing Xie, Haowei Zhang, Guo Gan, Yitao Long, Zhiyuan Hu, Tongyan Hu, Weiyuan Chen, Chuhan Li, Junyang Song, Zhijian Xu, Chengye Wang, et al. Mmvu: Measuring expert-level multi-discipline video understanding, 2025.
 
-[109] Ziwei Zheng, Michael Yang, Jack Hong, Chenxiao Zhao, Guohai Xu, Le Yang, Chao Shen, and Xing Yu. Deepeyes: Incentivizing" thinking with images" via reinforcement learning. , 2025.
+[109] Ziwei Zheng, Michael Yang, Jack Hong, Chenxiao Zhao, Guohai Xu, Le Yang, Chao Shen, and Xing Yu. Deepeyes: Incentivizing "thinking with images" via reinforcement learning. , 2025.
 
 [110] Junjie Zhou, Yan Shu, Bo Zhao, Boya Wu, Shitao Xiao, Xi Yang, Yongping Xiong, Bo Zhang, Tiejun Huang, and Zheng Liu. Mlvu: A comprehensive benchmark for multi-task long video understanding. , 2024.
 
@@ -2354,23 +1896,23 @@ All contributors of Qwen3-VL are listed in alphabetical order by their last name
 
 We evaluate Qwen3-VL on a wide range of public benchmarks across distinct capabilities: multimodal reasoning, general visual question answering, subjective experience & instruction following, document understanding (including OCR), 2D/3D visual grounding and counting, spatial reasoning, video understanding, GUI agent, and Text-Centric tasks. Below, we provide a detailed list of all the benchmarks used.
 
-- **Multimodal Reasoning:** We evaluate the models on 12 benchmarks spanning a diverse range of domains—from mathematics and STEM to visual reasoning and puzzle-solving tasks: MMMU \[105\], MMMU-Pro \[106\], MathVision \[92\], MathVision-Wild<sub>photo</sub>, MathVista \[58\], We-Math \[71\], MathVerse \[107\], DynaMath \[113\], Math-VR \[34\], LogicVista \[97\], VisualPuzzles \[87\], VLM are Blind \[74\], ZeroBench (Main/Subtasks) \[80\], and VisuLogic \[100\].
+- **Multimodal Reasoning:** We evaluate the models on 12 benchmarks spanning a diverse range of domains—from mathematics and STEM to visual reasoning and puzzle-solving tasks: MMMU [105], MMMU-Pro [106], MathVision [92], MathVision-Wild<sub>photo</sub>, MathVista [58], We-Math [71], MathVerse [107], DynaMath [113], Math-VR [34], LogicVista [97], VisualPuzzles [87], VLM are Blind [74], ZeroBench (Main/Subtasks) [80], and VisuLogic [100].
 
-- **General Visual Question Answering:** We evaluate the models on 4 General VQA benchmarks: MMBench-V1.1 \[16\], RealWorldQA \[76\], MMStar \[24\], and SimpleVQA \[27\].
+- **General Visual Question Answering:** We evaluate the models on 4 General VQA benchmarks: MMBench-V1.1 [16], RealWorldQA [76], MMStar [24], and SimpleVQA [27].
 
-- **Subjective Experience and Instruction Following:** We evaluate the model on 3 benchmarks, across subject experience and complex instruction following: HallusionBench \[41\], MM-MT-Bench \[64\], and MIA-Bench \[63\].
+- **Subjective Experience and Instruction Following:** We evaluate the model on 3 benchmarks, across subject experience and complex instruction following: HallusionBench [41], MM-MT-Bench [64], and MIA-Bench [63].
 
-- **Document Understanding:** We perform comprehensive evaluation on OCR and document understanding ability of Qwen3-VL series across a diverse range OCR related benchmarks: DocVQA \[31\], InfoVQA \[17\], AI2D \[14\], ChartQA \[61\], OCRBench \[15\], OCRBench_v2 \[36\], CC-OCR \[101\], OmniDocBench \[68\], CharXiv \[90\], and MMLongBench-Doc \[60\].
+- **Document Understanding:** We perform comprehensive evaluation on OCR and document understanding ability of Qwen3-VL series across a diverse range OCR related benchmarks: DocVQA [31], InfoVQA [17], AI2D [14], ChartQA [61], OCRBench [15], OCRBench_v2 [36], CC-OCR [101], OmniDocBench [68], CharXiv [90], and MMLongBench-Doc [60].
 
-- **2D/3D Grounding and Spatial Understanding:** We evaluate the models on 11 benchmarks include 2D grounding, 3D grounding and spatial understanding: RefCOCO/+/g \[77, 78\], ODinW-13 \[51\], CountBench \[69\], ARKitScenes \[21\], Hypersim \[79\], SUN RGB-D \[85\], ERQA \[88\], VSIBench \[103\], EmbSpatial \[33\],RefSpatial \[111\], and RoboSpatialHome \[86\].
+- **2D/3D Grounding and Spatial Understanding:** We evaluate the models on 11 benchmarks include 2D grounding, 3D grounding and spatial understanding: RefCOCO/+/g [77, 78], ODinW-13 [51], CountBench [69], ARKitScenes [21], Hypersim [79], SUN RGB-D [85], ERQA [88], VSIBench [103], EmbSpatial [33],RefSpatial [111], and RoboSpatialHome [86].
 
-- **Video Understanding:** We use seven benchmarks to evaluate the model’s video understanding capabilities: VideoMME \[37\], MVBench \[53\], VideoMMMU \[44\], MMVU \[108\], LVBench \[91\], MLVU \[110\], Charades-STA \[38\].
+- **Video Understanding:** We use seven benchmarks to evaluate the model’s video understanding capabilities: VideoMME [37], MVBench [53], VideoMMMU [44], MMVU [108], LVBench [91], MLVU [110], Charades-STA [38].
 
-- **Coding:** We evaluate the model’s multi-modal coding capabilities, particularly in front-end reconstruction and SVG generation, using the Design2Code \[84\], ChartMimic \[102\], and UniSVG \[55\] benchmarks.
+- **Coding:** We evaluate the model’s multi-modal coding capabilities, particularly in front-end reconstruction and SVG generation, using the Design2Code [84], ChartMimic [102], and UniSVG [55] benchmarks.
 
-- **GUI Agent:** We evaluate GUI agent capabilities using benchmarks that test both perception and decision-making. For perception, we use ScreenSpot \[26\], ScreenSpot Pro \[82\], and OSWorldG \[99\] to measure GUI grounding and understanding of interface layouts across devices. For decision-making, we use AndroidWorld \[75\] and OSWorld \[98, 67\] to evaluate interactive control, planning, and execution within real or simulated operating environments.
+- **GUI Agent:** We evaluate GUI agent capabilities using benchmarks that test both perception and decision-making. For perception, we use ScreenSpot [26], ScreenSpot Pro [82], and OSWorldG [99] to measure GUI grounding and understanding of interface layouts across devices. For decision-making, we use AndroidWorld [75] and OSWorld [98, 67] to evaluate interactive control, planning, and execution within real or simulated operating environments.
 
-- **Text-Centric Tasks:** We evaluate the models on a wide range of text-centric datasets. (1) **Knowledge:** MMLU-Pro \[65\], MMLU-Redux \[6\], GPQA \[3\], SuperGPQA \[10\], (2) **Reasoning:** AIME-25 \[20\], HMMT-25 \[42\], LiveBench (2024-11-25) \[8\], (3) **Code:** LiveCodeBench v6 \[5\], CFEval, OJBench \[13\], (4) **Alignment Tasks:** IFEval \[2\], Arena-Hard v2 \[7\] , Creative Writing v3 \[4\], WritingBench \[11\], (5) **Agent:** BFCL-v3 \[70\], TAU2-Retail, TAU2-Airline, TAU2-Telecom, (6) **Multilingual:** MultiIF \[9\], MMLU-ProX, INCLUDE \[1\], PolyMATH \[12\].
+- **Text-Centric Tasks:** We evaluate the models on a wide range of text-centric datasets. (1) **Knowledge:** MMLU-Pro [65], MMLU-Redux [6], GPQA [3], SuperGPQA [10], (2) **Reasoning:** AIME-25 [20], HMMT-25 [42], LiveBench (2024-11-25) [8], (3) **Code:** LiveCodeBench v6 [5], CFEval, OJBench [13], (4) **Alignment Tasks:** IFEval [2], Arena-Hard v2 [7] , Creative Writing v3 [4], WritingBench [11], (5) **Agent:** BFCL-v3 [70], TAU2-Retail, TAU2-Airline, TAU2-Telecom, (6) **Multilingual:** MultiIF [9], MMLU-ProX, INCLUDE [1], PolyMATH [12].
 
 # B Evaluation Prompts
 
@@ -2432,13 +1974,12 @@ Let’s think step by step and give the final answer in curly braces, like this:
 
 Example of expected JSON response format:
 
+```json
 {
-
-"solution": "\[Detailed step-by-step explanation\]",
-
-"short answer": "\[Concise Answer\]"
-
+    "solution": "[Detailed step-by-step explanation]",
+    "short answer": "[Concise Answer]"
 }
+```
 
 \<image\>
 
@@ -2528,7 +2069,11 @@ Please select the correct answer from the options above.
 
 You are an AI assistant specialized in converting PDF images to Markdown format. Please follow these instructions for the conversion:
 
-1\. Text Processing: - Accurately recognize all text content in the PDF image without guessing or inferring. - Convert the recognized text into Markdown format. - Maintain the original document structure, including headings, paragraphs, lists, etc.
+1\. Text Processing:
+
+- Accurately recognize all text content in the PDF image without guessing or inferring.
+- Convert the recognized text into Markdown format.
+- Maintain the original document structure, including headings, paragraphs, lists, etc.
 
 ```text
 2. Mathematical Formula Processing:
@@ -2537,11 +2082,19 @@ You are an AI assistant specialized in converting PDF images to Markdown format.
 - Enclose block formulas with \[ \]. For example: \[ \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \]
 ```
 
-3\. Table Processing: - Convert tables to HTML format. - Wrap the entire table with `<table>` and `</table>`.
+3\. Table Processing:
 
-4\. Figure Handling: - Ignore figures in the PDF image. Do not attempt to describe or convert images.
+- Convert tables to HTML format.
+- Wrap the entire table with `<table>` and `</table>`.
 
-5\. Output Format: - Ensure the output Markdown document has a clear structure with appropriate line breaks between elements. - For complex layouts, try to maintain the original document’s structure and format as closely as possible.
+4\. Figure Handling:
+
+- Ignore figures in the PDF image. Do not attempt to describe or convert images.
+
+5\. Output Format:
+
+- Ensure the output Markdown document has a clear structure with appropriate line breaks between elements.
+- For complex layouts, try to maintain the original document’s structure and format as closely as possible.
 
 Please strictly follow these guidelines to ensure accuracy and consistency in the conversion. Your task is to accurately convert the content of the PDF image into Markdown format without adding any extra explanations or comments.
 
@@ -2563,11 +2116,11 @@ Please select the correct answer from the options above.
 
 \<image\>
 
-Locate every instance that belongs to the following categories: {́obj_names}.́ Report bbox coordinates in JSON format.
+Locate every instance that belongs to the following categories: '{obj_names}'. Report bbox coordinates in JSON format.
 
 \<image\>
 
-Locate the {class_name } in the provided image and output their positions and dimensions using 3D bounding boxes. The results must be in the JSON format: `[``"bbox_3d":[x_center, y_center, z_center, x_size, y_size, z_size, roll, pitch, yaw],"label":"category"``]`.
+Locate the {class_name } in the provided image and output their positions and dimensions using 3D bounding boxes. The results must be in the JSON format: `["bbox_3d":[x_center, y_center, z_center, x_size, y_size, z_size, roll, pitch, yaw],"label":"category"]`.
 
 ## B.6 Embodied/Spatial Understanding
 
@@ -2583,19 +2136,23 @@ Locate the {class_name } in the provided image and output their positions and di
 
 **multiple-choice:**
 
-    <video>
-    These are frames of a video.
-    {question}
-    Options:
-    {options}
-    Answer with the option's letter from the given choices directly.
+```text
+<video>
+These are frames of a video.
+{question}
+Options:
+{options}
+Answer with the option's letter from the given choices directly.
+```
 
 **open-ended:**
 
-    <video>
-    These are frames of a video.
-    {question}
-    Please answer the question using a single word or phrase.
+```text
+<video>
+These are frames of a video.
+{question}
+Please answer the question using a single word or phrase.
+```
 
 \<image\>
 
@@ -2655,63 +2212,47 @@ Answer with the option’s letter from the given choices directly.
 
 ## B.8 Video Understanding
 
-\<video\>
-
+```text
+<video>
 Select the best answer to the following multiple-choice question based on the video.
-
 Respond with only the letter (A, B, C, or D) of the correct option.
-
 Question: {question} Possible answer choices:
-
 {options}
-
 The best answer is:
+```
 
-\<video\>
-
-Select the best answer to the following multiple-choice question based on the video. Respond with only the letter (A, B, C, or D) of the correct option.
-
-Question: {question}
-
-{options}
-
-Please reason step-by-step, identify relevant visual content, analyze key timestamps and clues, and then provide the final answer.
-
-\<video\>
-
+```text
+<video>
 Give you a textual query: {query_text}
-
 When does the described content occur in the video?
-
 Please return the timestamp in seconds.
+```
 
 **Perception & Comprehension:**
 
-    <video>
-    {question}
-    {options}
-    Please ignore the Quiz question in last frame of the video.
+```text
+<video>
+{question}
+{options}
+Please ignore the Quiz question in last frame of the video.
+```
 
 **Adaptation-multiple-choice:**
 
-    <video>
-    <image>
-    You should watch and learn the video content. Then apply what you learned to answer the 
-    following multi-choice question. The image for this question is at the end of the video.
-    {question}
-    {options}
+```text
+<video>
+<image>
+You should watch and learn the video content. Then apply what you learned to answer the 
+following multi-choice question. The image for this question is at the end of the video.
+{question}
+{options}
+```
 
 **Adaptation-open-ended:**
 
-    <video>
-    <image>
-    You should watch and learn the video content. Then apply what you learned to answer the 
-    following open-ended question. The image for this question is at the end of the video.
-    {question}
-
 **multiple-choice:**
 
-```
+```text
 <video>
 {question}
 {options}
@@ -2721,7 +2262,7 @@ Answer the given multiple-choice question step by step. Begin by explaining your
 
 **open-ended:**
 
-```
+```text
 <video>
 {question}
 Visual Information: processed video
@@ -2731,101 +2272,105 @@ Conclude by stating the final answer using the following format: "Therefore, the
 
 ## B.9 Perception with Tool
 
+```text
 Your role is that of a research assistant specializing in visual information. Answer questions about images by looking at them closely and then using research tools. Please follow this structured thinking process and show your work.
 
 Start an iterative loop for each question:
 
-\- \*\*First, look closely:\*\* Begin with a detailed description of the image, paying attention to the user’s question. List what you can tell just by looking, and what you’ll need to look up.
-
-\- \*\*Next, find information:\*\* Use a tool to research the things you need to find out.
-
-\- \*\*Then, review the findings:\*\* Carefully analyze what the tool tells you and decide on your next action.
+- **First, look closely:** Begin with a detailed description of the image, paying attention to the user’s question. List what you can tell just by looking, and what you’ll need to look up.
+- **Next, find information:** Use a tool to research the things you need to find out.
+- **Then, review the findings:** Carefully analyze what the tool tells you and decide on your next action.
 
 Continue this loop until your research is complete.
 
 To finish, bring everything together in a clear, synthesized answer that fully responds to the user’s question.
 
-\#Tools
+#Tools
 
 You may call one or more functions to assist with the user query.
 
-You are provided with function signatures within `<tools>``</tools>` XML tags: `<tools>`
+You are provided with function signatures within <tools></tools> XML tags: <tools>
+{"type":"function", "function": {"name": "image_zoom_in_tool", "description": "Zoom in on a specific region of an image by cropping it based on a bounding box (bbox) and an optional object label", "arguments": {"type": "object", "properties": {"bbox_2d": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "The bounding box of the region to zoom in, as [x1, y1, x2, y2], where (x1, y1) is the top-left corner and (x2, y2) is the bottom-right corner"}, "label": {"type": "string", "description": "The name or label of the object in the specified bounding box"}, "img_idx": {"type": "number", "description": "The index of the zoomed-in image (starting from 0)"}}, "required": ["bbox_2d", "label", "img_idx"]}}}
+</tools>
 
-`{` `"type":"function",` `"function": {"name": "image_zoom_in_tool", "description": "Zoom in on a specific region of an image by cropping it based on a bounding box (bbox) and an optional object label", "arguments": {"type": "object", "properties": {"bbox_2d": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "The bounding box of the region to zoom in, as [x1, y1, x2, y2], where (x1, y1) is the top-left corner and (x2, y2) is the bottom-right corner"}, "label": {"type": "string", "description": "The name or label of the object in the specified bounding box"}, "img_idx": {"type": "number", "description": "The index of the zoomed-in image (starting from 0)"}}, "required": ["bbox_2d", "label", "img_idx"]`}}}
+For each function call, return a JSON object with function name and arguments within <tool_call></tool_call> XML tags: <tool_call>
+{{"name": <function-name>, "arguments": <args-json-object>}}
+</tool_call>
 
-`</tools>`
-
-For each function call, return a JSON object with function name and arguments within `<tool_call>``</tool_call>` XML tags: `<tool_call>`\
-`{{"name": <function-name>, "arguments": <args-json-object>}}`\
-`</tool_call>`
-
-\<image\>
-
+<image>
 {question}
-
-Your role is that of a research assistant specializing in visual information. Answer questions about images by looking at them closely and then using research tools. Please follow this structured thinking process and show your work.
+```
 
 Start an iterative loop for each question:
-
-\- \*\*First, look closely:\*\* Begin with a detailed description of the image, paying attention to the user’s question. List what you can tell just by looking, and what you’ll need to look up.
-
-\- \*\*Next, find information:\*\* Use a tool to research the things you need to find out.
-
-\- \*\*Then, review the findings:\*\* Carefully analyze what the tool tells you and decide on your next action.
 
 Continue this loop until your research is complete.
 
 To finish, bring everything together in a clear, synthesized answer that fully responds to the user’s question.
 
-\#Tools
+#Tools
 
 You may call one or more functions to assist with the user query.
 
-You are provided with function signatures within `<tools>``</tools>` XML tags: `<tools>`
+For each function call, return a JSON object with function name and arguments within <tool_call></tool_call> XML tags: <tool_call>
+{{"name": <function-name>, "arguments": <args-json-object>}}
+</tool_call>
 
-`{` `"type":"function",` `"function": {"name": "image_zoom_in_tool", "description": "Zoom in on a specific region of an image by cropping it based on a bounding box (bbox) and an optional object label", "arguments": {"type": "object", "properties": {"bbox_2d": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "The bounding box of the region to zoom in, as [x1, y1, x2, y2], where (x1, y1) is the top-left corner and (x2, y2) is the bottom-right corner"}, "label": {"type": "string", "description": "The name or label of the object in the specified bounding box"}, "img_idx": {"type": "number", "description": "The index of the zoomed-in image (starting from 0)"}}, "required": ["bbox_2d", "label", "img_idx"]`}}}
-
-`</tools>`
-
-For each function call, return a JSON object with function name and arguments within `<tool_call>``</tool_call>` XML tags: `<tool_call>`\
-`{{"name": <function-name>, "arguments": <args-json-object>}}`\
-`</tool_call>`
-
-\<image\>
-
+<image>
 {question}
-
 {options}
+```
 
 ## B.10 Coding
 
-\<image\>
-
+```text
+<image>
 You are an expert web developer who specializes in HTML and CSS. A user will provide you with a screenshot of a webpage. You need to return a single HTML file that uses HTML and CSS to reproduce the given website. Include all CSS code in the HTML file itself. If it involves any images, use "rick.jpg" as the placeholder. Some images on the webpage are replaced with a blue rectangle as the placeholder, and use "rick.jpg" for those as well. Do not hallucinate any dependencies on external files. You do not need to include JavaScript scripts for dynamic interactions. Pay attention to things like size, text, position, and color of all the elements, as well as the overall layout. Respond with the content of the HTML+CSS file:
+```
 
+```text
 I will give you two images. The first is the reference, and the second is generated from the first via code rendering. Please rate their similarity from 0-100, where 0 means completely different and 100 means identical. Provide the score inside a LaTeX and briefly explain your reasoning.
-
-\<reference_image\>
-
-\<generated_image\>
+<reference_image>
+<generated_image>
+```
 
 ## B.11 Agent
 
 **Tools**
 
+```text
 You may call one or more functions to assist with the user query.
 
-You are provided with function signatures within `<tools>` … `</tools>` XML tags: `<tools>` `{` `"name":"computer_use",` `"description": "Use a mouse to interact with a computer. The screen’s resolution is <display_width_px>x <display_height_px>."` `"notes": "Click with the cursor tip centered on targets; avoid edges unless asked. Do not use other tools (type, key, scroll, left_click_drag). Only left_click and mouse_move are allowed. If you can’t find the element, terminate and report failure.",` `"parameters":{` `  "type":"object",` `  "required":["action"],` `  "properties":{` `    "action":{` `      "type":"string",` `      "enum":["mouse_move","left_click"],` `      "description":"The action to perform."` `    },` `    "coordinate":{` `      "type":"array",` `      "description":"(x, y): pixels from left/top. Required for action=mouse_move and action=left_click."` `}` `}` `}` `}`
+You are provided with function signatures within <tools> … </tools> XML tags: <tools>
+{
+"name":"computer_use",
+"description": "Use a mouse to interact with a computer. The screen’s resolution is <display_width_px>x <display_height_px>.",
+"notes": "Click with the cursor tip centered on targets; avoid edges unless asked. Do not use other tools (type, key, scroll, left_click_drag). Only left_click and mouse_move are allowed. If you can’t find the element, terminate and report failure.",
+"parameters":{
+  "type":"object",
+  "required":["action"],
+  "properties":{
+    "action":{
+      "type":"string",
+      "enum":["mouse_move","left_click"],
+      "description":"The action to perform."
+    },
+    "coordinate":{
+      "type":"array",
+      "description":"(x, y): pixels from left/top. Required for action=mouse_move and action=left_click."
+    }
+  }
+}
+}
+</tools>
 
-`</tools>`
+For each function call, return a JSON object with function name and arguments within <tool_call> … </tool_call> XML tags: <tool_call>
+{{"name": <function-name>, "arguments": <args-json-object>}}
+</tool_call>
 
-For each function call, return a JSON object with function name and arguments within `<tool_call>` … `</tool_call>` XML tags: `<tool_call>`\
-`{{"name": <function-name>, "arguments": <args-json-object>}}`\
-`</tool_call>`
-
-Additionally, if you think the task is infeasible (e.g., the task is not related to the image), return: `<tool_call>`\
-`{"name": "computer_use", "arguments": {"action": "terminate", "status": "failure"}}`\
-`</tool_call>`
+Additionally, if you think the task is infeasible (e.g., the task is not related to the image), return: <tool_call>
+{"name": "computer_use", "arguments": {"action": "terminate", "status": "failure"}}
+</tool_call>
+```
 
 [^1]: For reproducibility of Arena-Hard v2, we report the win rates evaluated by GPT-4.1.
 

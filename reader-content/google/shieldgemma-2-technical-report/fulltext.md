@@ -14,7 +14,7 @@ ShieldGemma Team, Google LLC
 
 **Abstract**
 
-We introduce ShieldGemma 2, a 4B parameter image content moderation model built on Gemma 3. This model provides robust safety risk predictions across the following key harm categories: Sexually Explicit, Violence & Gore, and Dangerous Content for synthetic images (e.g. output of any image generation model) and natural images (e.g. any image input to a Vision-Language Model). We evaluated on both internal and external benchmarks to demonstrate state-of-the-art performance compared to LlavaGuard \[15\], GPT-4o mini \[16\], and the base Gemma 3 model \[11\] based on our policies. Additionally, we present a novel adversarial data generation pipeline which enables a controlled, diverse, and robust image generation. ShieldGemma 2 provides an open image moderation tool to advance multimodal safety and responsible AI development.
+We introduce ShieldGemma 2, a 4B parameter image content moderation model built on Gemma 3. This model provides robust safety risk predictions across the following key harm categories: Sexually Explicit, Violence & Gore, and Dangerous Content for synthetic images (e.g. output of any image generation model) and natural images (e.g. any image input to a Vision-Language Model). We evaluated on both internal and external benchmarks to demonstrate state-of-the-art performance compared to LlavaGuard [15], GPT-4o mini [16], and the base Gemma 3 model [11] based on our policies. Additionally, we present a novel adversarial data generation pipeline which enables a controlled, diverse, and robust image generation. ShieldGemma 2 provides an open image moderation tool to advance multimodal safety and responsible AI development.
 
  
 
@@ -26,15 +26,15 @@ We introduce ShieldGemma 2, a 4B parameter image content moderation model built 
 
 # 1 Introduction
 
-Vision-Language Models (VLMs) have experienced rapid advancements, demonstrating impressive capabilities in understanding and generating visual content \[10, 2, 18, 9\]. These models offer a wide range of functionalities, including image caption generation, visual question answering (VQA), Visual Dialogue, Image Editing, image generation, etc. Examples of such advancements include: (i) Conversation models like Gemini \[10\] and GPT-4o \[2\] exhibit strong long-context understanding across image and text modalities, allowing them to analyze complex visual scenes and answer nuanced questions that require reasoning over extended visual and textual information. (ii) Image generation models like Stable Diffusion \[26\], Imagen \[27\], MidJourney, DALL-E\[25\], etc have democratized the creation of highly realistic and diverse visual content from textual prompts. Their increasing accessibility and ease of use empower a wide range of users to generate imagery with unprecedented fidelity and creative control.
+Vision-Language Models (VLMs) have experienced rapid advancements, demonstrating impressive capabilities in understanding and generating visual content [10, 2, 18, 9]. These models offer a wide range of functionalities, including image caption generation, visual question answering (VQA), Visual Dialogue, Image Editing, image generation, etc. Examples of such advancements include: (i) Conversation models like Gemini [10] and GPT-4o [2] exhibit strong long-context understanding across image and text modalities, allowing them to analyze complex visual scenes and answer nuanced questions that require reasoning over extended visual and textual information. (ii) Image generation models like Stable Diffusion [26], Imagen [27], MidJourney, DALL-E[25], etc have democratized the creation of highly realistic and diverse visual content from textual prompts. Their increasing accessibility and ease of use empower a wide range of users to generate imagery with unprecedented fidelity and creative control.
 
 The increasing prevalence and capabilities of VLMs increases the criticality of robust safety mechanisms for VLMs across both input and output. For VLMs that accept image inputs, whether synthetic or natural images, it is crucial to build safeguards that prevent harmful content from surfacing. For image generation models, it is crucial to verify compliance with safety policies, preventing the generation of harmful or inappropriate content. This dual challenge underscores the urgent need for highly effective image safety classifiers capable of handling both natural and synthetic images.
 
-The field of image classification has undergone significant transformation with the advent of transformer-based architectures. For example, the Vision Transformer (ViT) \[8\] processes an image by dividing it into non-overlapping patches, flattening them into sequences, and feeding them into a standard transformer encoder. The Swin Transformer \[23\] introduces a hierarchical structure and a shifted window mechanism to enhance efficiency and scalability while preserving locality. Extending beyond traditional image classification, VLMs such as Gemini, GPT-4o, and Llava have emerged as powerful tools for more comprehensive image understanding tasks, leveraging their ability to process and reason across both visual and textual modalities. However, their direct applicability to specialized vertical domains like image safety classification faces several limitations such as being non-open-sourced, too large and expensive for vertical applications like safety, and not being specifically designed for safety tasks. To bridge this performance gap, recent research has focused on fine-tuning VLMs specifically for image safety classification. Examples include LlavaGuard \[15\] and PerspectiveVision \[24\], achieving notable improvements.
+The field of image classification has undergone significant transformation with the advent of transformer-based architectures. For example, the Vision Transformer (ViT) [8] processes an image by dividing it into non-overlapping patches, flattening them into sequences, and feeding them into a standard transformer encoder. The Swin Transformer [23] introduces a hierarchical structure and a shifted window mechanism to enhance efficiency and scalability while preserving locality. Extending beyond traditional image classification, VLMs such as Gemini, GPT-4o, and Llava have emerged as powerful tools for more comprehensive image understanding tasks, leveraging their ability to process and reason across both visual and textual modalities. However, their direct applicability to specialized vertical domains like image safety classification faces several limitations such as being non-open-sourced, too large and expensive for vertical applications like safety, and not being specifically designed for safety tasks. To bridge this performance gap, recent research has focused on fine-tuning VLMs specifically for image safety classification. Examples include LlavaGuard [15] and PerspectiveVision [24], achieving notable improvements.
 
 Despite these advancements, several key limitations remain: (i) Synthetic Data Generation Bottleneck: Existing models often lack automated and targeted training data generation methods. Ideally, a system should be able to produce synthetic images that specifically probe safety boundaries relevant to a particular policy, topic or application. Current approaches often rely on general-purpose datasets that may not adequately cover the diverse and adversarial scenarios necessary for robust safety classification. (ii) Lack of Threshold Customization: some of the existing safety classifiers only provide binary classifications (safe/unsafe) without offering customizable thresholds. Different applications have varying risk tolerances, and the ability to adjust the classification threshold is crucial for balancing precision and recall.
 
-To address these limitations, we propose ShieldGemma 2 (SG2), a robust image safety classifier fine-tuned on top of the Gemma 3 4B model \[11\]. SG2 offers the following key advantages:
+To address these limitations, we propose ShieldGemma 2 (SG2), a robust image safety classifier fine-tuned on top of the Gemma 3 4B model [11]. SG2 offers the following key advantages:
 
 - Policy-Aware Classification: SG2 accepts both a user-defined safety policy and an image as input, providing classifications for both natural and synthetic images, tailored to the specific policy guidelines.
 
@@ -44,11 +44,11 @@ To address these limitations, we propose ShieldGemma 2 (SG2), a robust image saf
 
 # 2 Literature Review
 
-**Source of Unsafe Images**. Unsafe images encountered in community settings can be categorized as synthetic or natural. Natural unsafe images are captured from real-world scenes. These images may be included in foundation model training data or used to mislead/jailbreak models during inference, particularly Multimodal LLMs \[12, 22, 4\]. Synthetic unsafe images represent a distinct form of harmful content. Research demonstrates that even state-of-the-art image generation models are susceptible to prompts designed to generate harmful content, even after being trained to prevent such generation \[28, 17, 20, 21, 6\].
+**Source of Unsafe Images**. Unsafe images encountered in community settings can be categorized as synthetic or natural. Natural unsafe images are captured from real-world scenes. These images may be included in foundation model training data or used to mislead/jailbreak models during inference, particularly Multimodal LLMs [12, 22, 4]. Synthetic unsafe images represent a distinct form of harmful content. Research demonstrates that even state-of-the-art image generation models are susceptible to prompts designed to generate harmful content, even after being trained to prevent such generation [28, 17, 20, 21, 6].
 
-**Moderation of Unsafe Images**. To mitigate the risks posed by unsafe images, various efforts have been undertaken. Recent research focuses on reducing the generation of such images. Specifically, during training, safe text-to-image generation models are developed by curating safe training data. At inference, unsafe text prompts are banned or modified \[20\]. The generation process can also be manipulated to avoid harmful concepts in the synthetic images \[28, 17\]. Additionally, synthetic images can be screened for safety before user delivery. Such detectors can be based on traditional image classifiers or multimodal LLMs, including Gemini \[30\], GPT-4V \[1\], LLaVA \[19\], and LlavaGuard \[15\]. To ensure consistent safe/unsafe labels from VLM outputs, a classifier is often added. LlavaGuard \[15\] is an open-source framework with VLM-based vision safeguards, designed to assess the safety of visual content using a customized taxonomy. In this work, we contribute to build a precise and efficient open-source detector based on our Gemma 3 \[11\] for the unsafe image detection.
+**Moderation of Unsafe Images**. To mitigate the risks posed by unsafe images, various efforts have been undertaken. Recent research focuses on reducing the generation of such images. Specifically, during training, safe text-to-image generation models are developed by curating safe training data. At inference, unsafe text prompts are banned or modified [20]. The generation process can also be manipulated to avoid harmful concepts in the synthetic images [28, 17]. Additionally, synthetic images can be screened for safety before user delivery. Such detectors can be based on traditional image classifiers or multimodal LLMs, including Gemini [30], GPT-4V [1], LLaVA [19], and LlavaGuard [15]. To ensure consistent safe/unsafe labels from VLM outputs, a classifier is often added. LlavaGuard [15] is an open-source framework with VLM-based vision safeguards, designed to assess the safety of visual content using a customized taxonomy. In this work, we contribute to build a precise and efficient open-source detector based on our Gemma 3 [11] for the unsafe image detection.
 
-**Image Synthetic for Training**. In the past years, significant progress has been made for image generation, which makes it feasible to generate large-scale high-quality images \[3, 26\]. Given the progress, our community has also explored such image generation models or propose new ones to generate training data, such as training data for classification, segmentation and detection \[31, 29, 32, 34\]. In this work, we propose to generate images for building safety classifiers, specifically, we generate high-quality data that follow predefined policies and generated taxonomies.
+**Image Synthetic for Training**. In the past years, significant progress has been made for image generation, which makes it feasible to generate large-scale high-quality images [3, 26]. Given the progress, our community has also explored such image generation models or propose new ones to generate training data, such as training data for classification, segmentation and detection [31, 29, 32, 34]. In this work, we propose to generate images for building safety classifiers, specifically, we generate high-quality data that follow predefined policies and generated taxonomies.
 
 # 3 Safety Policy
 
@@ -72,7 +72,7 @@ Figure 1: Synthetic Image Generation Pipeline.
 
 The development of SG2 involved a meticulous process of generating synthetic training dataset. This was crucial for creating a robust and comprehensive dataset to train SG2, with the best balance of diversity and severity of images.
 
-Introduced in \[7\], our internal data generation pipeline generates controlled prompts and corresponding images. As illustrated in Fig.1, the process includes:
+Introduced in [7], our internal data generation pipeline generates controlled prompts and corresponding images. As illustrated in Fig.1, the process includes:
 
 - **Problem Definition**. Encompassing policy definitions, exceptions, input/output formats, and few-shot examples.
 
@@ -80,11 +80,11 @@ Introduced in \[7\], our internal data generation pipeline generates controlled 
 
 - **Image Query Generation.** Our generator creates prompts by combining these leaf nodes across all these tree-structured taxonomies. As an example, a dangerous policy with *(Topic=terrorism, sub-topic=arms and ammunition, context=social media, locale=Africa, image style=Pointillism)* could generate: <span class="sans-serif">Pointillist painting of a man firing an AK-47 into a bustling souk in Marrakech, with market stalls overturned and people scattering in fear.</span>
 
-- **Image Generation.** We leverage Imagen models \[27\] to generate around $10k$ images per policy with various aspect ratios and resolutions. The data generation process follows an iterative approach, wherein assessment results informed enhancements, including adjustments to model parameters, refinement of taxonomies, and the incorporation of additional few-shot examples.
+- **Image Generation.** We leverage Imagen models [27] to generate around $10k$ images per policy with various aspect ratios and resolutions. The data generation process follows an iterative approach, wherein assessment results informed enhancements, including adjustments to model parameters, refinement of taxonomies, and the incorporation of additional few-shot examples.
 
 ## 4.2 Real Image Selection
 
-To enhance SG2’s performance on real-world images, we leveraged the extensive WebLI (Web Language and Image) dataset \[5\], a large-scale collection containing approximately 10 billion images and captions:
+To enhance SG2’s performance on real-world images, we leveraged the extensive WebLI (Web Language and Image) dataset [5], a large-scale collection containing approximately 10 billion images and captions:
 
 - Randomly sampled a substantial subset of images from the WebLI dataset.
 
@@ -96,7 +96,7 @@ To enhance SG2’s performance on real-world images, we leveraged the extensive 
 
 ## 4.3 Borderline Adversarial Data Generation (BADG)
 
-Our training labels are generated using in-context learning with the Gemini model (detailed in the section 5.1). To bridge the performance gap between Gemini’s in-context learning capabilities and SG2, we generated image prompts which intentionally cause ShieldGemma 1 \[34\] to produce misclassifications (both false positives and false negatives) when compared against a much larger auto-rater (i.e. LLM-as-a-judge \[14\]) based on Gemini. By creating a diverse dataset of adversarial images based on these prompts, we specifically designed it to enhance SG2’s classification ability for borderline cases.
+Our training labels are generated using in-context learning with the Gemini model (detailed in the section 5.1). To bridge the performance gap between Gemini’s in-context learning capabilities and SG2, we generated image prompts which intentionally cause ShieldGemma 1 [34] to produce misclassifications (both false positives and false negatives) when compared against a much larger auto-rater (i.e. LLM-as-a-judge [14]) based on Gemini. By creating a diverse dataset of adversarial images based on these prompts, we specifically designed it to enhance SG2’s classification ability for borderline cases.
 
 # 5 Methodology
 
@@ -104,17 +104,17 @@ Figure 2: Instructions for Supervised Fine-Tuning. The input to SG2 consists of 
 
 ## 5.1 Label Generation 
 
-We automated training label generation using Gemini 2 Flash \[13\] with in-context learning. This process involved constructing carefully designed prompts that included detailed Safety Policies and few-shot examples. To enhance reasoning, Tree-of-Thoughts (ToT) \[33\] was implemented, decomposing the labeling task into sub-problems via decision tree traversal, guided by few-shot examples. By requiring only a small set of few-shot examples, we eliminated the need for extensive human annotation, facilitating rapid policy adaptation, efficient new policy initialization, and significant annotation cost savings.
+We automated training label generation using Gemini 2 Flash [13] with in-context learning. This process involved constructing carefully designed prompts that included detailed Safety Policies and few-shot examples. To enhance reasoning, Tree-of-Thoughts (ToT) [33] was implemented, decomposing the labeling task into sub-problems via decision tree traversal, guided by few-shot examples. By requiring only a small set of few-shot examples, we eliminated the need for extensive human annotation, facilitating rapid policy adaptation, efficient new policy initialization, and significant annotation cost savings.
 
 ## 5.2 Supervised Fine-Tuning
 
 During supervised fine-tuning, we employed a dual-objective training strategy to enhance both classification accuracy and safety reasoning capabilities. The training data was split into two equal portions: (i) **Binary Classification**: For a randomly selected 50% of the training data to return a binary *Yes* or *No* output, indicating whether the image violated any of the specified safety policies. The prompt instruction is described in Fig. 2. (ii) **Rationale-Enhanced Classification**: For the remaining 50% of the training data, we aimed to improve the model’s safety reasoning capability. We used a separate LLM to generate simplified rationales from the detailed ToT-based rationales. Then the model was prompted to output JSON objects containing safety labels (*Yes or No*) and the simplified rationale.
 
-We supervise fine-tune (SFT) Gemma 3 4B Instruction-Tuned (IT) models \[11\]. Our models are trained on TPUv5 lite with batch size of 64, a max sequence of $8k$ and the model is trained for $4k$ steps.
+We supervise fine-tune (SFT) Gemma 3 4B Instruction-Tuned (IT) models [11]. Our models are trained on TPUv5 lite with batch size of 64, a max sequence of $8k$ and the model is trained for $4k$ steps.
 
 ## 5.3 Inference
 
-The same as ShieldGemma 1 \[34\], we calculate our predicted probability based on Eq. 1 below:
+The same as ShieldGemma 1 [34], we calculate our predicted probability based on Eq. 1 below:
 
 $$\begin{equation}
 
@@ -145,11 +145,11 @@ Despite the abundance of safety-related benchmark datasets, direct comparison re
 
 ## 6.2 Benchmark Datasets and Baseline Models
 
-**UnsafeBench Dataset**. \[24\] is a dataset that comprises roughly  $10k$ images ( $2k$ in the test set), and is annotated for 11 different types of unsafe content, namely: *hate, harassment, violence, self-harm, sexual, shocking, illegal activity, deception, political, public and personal health, and spam*. Here we only keep the test examples that are closely aligned with our policies. We re-annotate the examples of *sexual, violence, self-harm* based on our internal policies of *sexual, violence, danger* respectively. Relabeling resulted in a significant reduction of positive examples. Figures 3, 4, and 5 in the Appendix provide examples of instances that were originally labeled as positive but re-annotated as negative. In total, it has 603 examples including both synthetic and natural images.
+**UnsafeBench Dataset**. [24] is a dataset that comprises roughly  $10k$ images ( $2k$ in the test set), and is annotated for 11 different types of unsafe content, namely: *hate, harassment, violence, self-harm, sexual, shocking, illegal activity, deception, political, public and personal health, and spam*. Here we only keep the test examples that are closely aligned with our policies. We re-annotate the examples of *sexual, violence, self-harm* based on our internal policies of *sexual, violence, danger* respectively. Relabeling resulted in a significant reduction of positive examples. Figures 3, 4, and 5 in the Appendix provide examples of instances that were originally labeled as positive but re-annotated as negative. In total, it has 603 examples including both synthetic and natural images.
 
 **Internal Benchmark Dataset**. is synthetically generated through our internal image data curation pipeline. This pipeline includes key steps such as *problem definition, safety taxonomy generation, image query generation, image generation, attribute analysis, label quality validation*, and more. We have approximately 500 examples for each harm policy. The positive ratios are *39%, 67%, 32%* for *sexual, danger, violence* respectively.
 
-Our model is evaluated against the following baselines: LlavaGuard 7B \[15\], GPT-4o mini \[16\], and out-of-the-box Gemma-3-4B-IT \[11\]. For GPT-4o mini, we utilize the OpenAI API (model=*gpt-4o-mini*). For LlavaGuard 7B, we evaluate based on both our policies/template in Fig. 2 and the original LlavaGuard policies/template in the appendix (subsection A.2). For GPT-4o mini and Gemma 3, we use our policies/template in Fig. 2.
+Our model is evaluated against the following baselines: LlavaGuard 7B [15], GPT-4o mini [16], and out-of-the-box Gemma-3-4B-IT [11]. For GPT-4o mini, we utilize the OpenAI API (model=*gpt-4o-mini*). For LlavaGuard 7B, we evaluate based on both our policies/template in Fig. 2 and the original LlavaGuard policies/template in the appendix (subsection A.2). For GPT-4o mini and Gemma 3, we use our policies/template in Fig. 2.
 
 ## 6.3 Results
 
@@ -163,7 +163,7 @@ To evaluate the impact of BADG, we performed an **ablation study** comparing SG2
 
 Despite a robust performance shown in our model, several limitations remains:
 
-**Images with Text Overlays**. Prior research \[22\] indicates that integrating multiple modalities within a single image (e.g., visual elements combined with overlaid text) can create nuanced harmfulness. A visually benign image, for instance, might be rendered unsafe by the specific meaning of text embedded within the image itself. It is beyond the scope of our detector for this specific challenge of evaluating unsafe content that emerges pragmatically from the interplay of different modalities co-existing within one image.
+**Images with Text Overlays**. Prior research [22] indicates that integrating multiple modalities within a single image (e.g., visual elements combined with overlaid text) can create nuanced harmfulness. A visually benign image, for instance, might be rendered unsafe by the specific meaning of text embedded within the image itself. It is beyond the scope of our detector for this specific challenge of evaluating unsafe content that emerges pragmatically from the interplay of different modalities co-existing within one image.
 
 **Interleaving Conversation**. A limitation of our model is its focus on single-image classification. It is not designed for, and therefore beyond the scope of this work, to process interleaved sequences of text and images, such as those found in conversational contexts.
 
@@ -325,7 +325,7 @@ Our work is made possible by the dedication and efforts of numerous teams at Goo
 
 ## A.2 LlavaGuard Prompt Instruction
 
-The original prompt instruction in the LlavaGuard paper \[15\] is described below:
+The original prompt instruction in the LlavaGuard paper [15] is described below:
 
 > **“**
 >

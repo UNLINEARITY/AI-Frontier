@@ -10,24 +10,24 @@ arxiv_main_tex: template.tex
 ---
 # Qwen2-VL: Enhancing Vision-Language Model’s Perception of the World at Any Resolution
 
-Peng Wang\*Shuai Bai\*Sinan Tan\*Shijie Wang\*Zhihao Fan\*Jinze Bai\*$^{\dag}$\
-Keqin ChenXuejing LiuJialin WangWenbin GeYang FanKai DangMengfei Du\
-Xuancheng RenRui MenDayiheng LiuChang ZhouJingren ZhouJunyang Lin$^{\dag}$\
-**Qwen TeamAlibaba Group**
+Peng Wang<sup>*</sup> Shuai Bai<sup>*</sup> Sinan Tan<sup>*</sup> Shijie Wang<sup>*</sup> Zhihao Fan<sup>*</sup> Jinze Bai<sup>*</sup><sup>†</sup> \
+Keqin Chen Xuejing Liu Jialin Wang Wenbin Ge Yang Fan Kai Dang Mengfei Du \
+Xuancheng Ren Rui Men Dayiheng Liu Chang Zhou Jingren Zhou Junyang Lin<sup>†</sup> \
+**Qwen Team, Alibaba Group**
 
-**Abstract**
+## Abstract
 
-We present the Qwen2-VL Series, an advanced upgrade of the previous Qwen-VL models that redefines the conventional predetermined-resolution approach in visual processing. Qwen2-VL introduces the Naive Dynamic Resolution mechanism, which enables the model to dynamically process images of varying resolutions into different numbers of visual tokens. This approach allows the model to generate more efficient and accurate visual representations, closely aligning with human perceptual processes. The model also integrates Multimodal Rotary Position Embedding (M-RoPE), facilitating the effective fusion of positional information across text, images, and videos. We employ a unified paradigm for processing both images and videos, enhancing the model’s visual perception capabilities. To explore the potential of large multimodal models, Qwen2-VL investigates the scaling laws for large vision-language models (LVLMs). By scaling both the model size-with versions at 2B, 8B, and 72B parameters-and the amount of training data, the Qwen2-VL Series achieves highly competitive performance. Notably, the Qwen2-VL-72B model achieves results comparable to leading models such as GPT-4o and Claude3.5-Sonnet across various multimodal benchmarks, outperforming other generalist models. Code is available at <https://github.com/QwenLM/Qwen2-VL>.
+We present the Qwen2-VL Series, an advanced upgrade of the previous Qwen-VL models that redefines the conventional predetermined-resolution approach in visual processing. Qwen2-VL introduces the Naive Dynamic Resolution mechanism, which enables the model to dynamically process images of varying resolutions into different numbers of visual tokens. This approach allows the model to generate more efficient and accurate visual representations, closely aligning with human perceptual processes. The model also integrates Multimodal Rotary Position Embedding (M-RoPE), facilitating the effective fusion of positional information across text, images, and videos. We employ a unified paradigm for processing both images and videos, enhancing the model’s visual perception capabilities. To explore the potential of large multimodal models, Qwen2-VL investigates the scaling laws for large vision-language models (LVLMs). By scaling both the model size—with versions at 2B, 8B, and 72B parameters—and the amount of training data, the Qwen2-VL Series achieves highly competitive performance. Notably, the Qwen2-VL-72B model achieves results comparable to leading models such as GPT-4o and Claude3.5-Sonnet across various multimodal benchmarks, outperforming other generalist models. Code is available at <https://github.com/QwenLM/Qwen2-VL>.
 
 # 1 Introduction
 
-In the realm of artificial intelligence, Large Vision-Language Models (LVLMs) represent a significant leap forward, building upon the strong textual processing capabilities of traditional large language models. These advanced models now encompass the ability to interpret and analyze a broader spectrum of data, including images, audio, and video. This expansion of capabilities has transformed LVLMs into indispensable tools for tackling a variety of real-world challenges. Recognized for their unique capacity to condense extensive and intricate knowledge into functional representations, LVLMs are paving the way for more comprehensive cognitive systems. By integrating diverse data forms, LVLMs aim to more closely mimic the nuanced ways in which humans perceive and interact with their environment. This allows these models to provide a more accurate representation of how we engage with and perceive our environment
+In the realm of artificial intelligence, Large Vision-Language Models (LVLMs) represent a significant leap forward, building upon the strong textual processing capabilities of traditional large language models. These advanced models now encompass the ability to interpret and analyze a broader spectrum of data, including images, audio, and video. This expansion of capabilities has transformed LVLMs into indispensable tools for tackling a variety of real-world challenges. Recognized for their unique capacity to condense extensive and intricate knowledge into functional representations, LVLMs are paving the way for more comprehensive cognitive systems. By integrating diverse data forms, LVLMs aim to more closely mimic the nuanced ways in which humans perceive and interact with their environment. This allows these models to provide a more accurate representation of how we engage with and perceive our environment.
 
-Recent advancements in large vision-language models (LVLMs) \[48, 54, 22, 120, 34, 11, 53, 99, 71, 93\] have led to significant improvements in a short span. These models \[70, 94, 95, 21, 10\] generally follow a common approach of *visual encoder$\rightarrow$cross-modal connector$\rightarrow$LLM*. This setup, combined with next-token prediction as the primary training method and the availability of high-quality datasets \[53, 118, 14, 47\], has driven much of the progress. Additional factors like larger model architectures \[1\], higher-resolution images \[46, 51\], and advanced techniques such as mixture-of-expert models (MoE) \[99, 108\], model ensembles \[52\], and more sophisticated connectors \[107\] between visual and textual modalities have also played a key role in enhancing LVLMs’ ability to process complex visual and textual information more effectively.
+Recent advancements in large vision-language models (LVLMs) [48, 54, 22, 120, 34, 11, 53, 99, 71, 93] have led to significant improvements in a short span. These models [70, 94, 95, 21, 10] generally follow a common approach of *visual encoder$\rightarrow$cross-modal connector$\rightarrow$LLM*. This setup, combined with next-token prediction as the primary training method and the availability of high-quality datasets [53, 118, 14, 47], has driven much of the progress. Additional factors like larger model architectures [1], higher-resolution images [46, 51], and advanced techniques such as mixture-of-expert models (MoE) [99, 108], model ensembles [52], and more sophisticated connectors [107] between visual and textual modalities have also played a key role in enhancing LVLMs’ ability to process complex visual and textual information more effectively.
 
-However, current large vision-language models (LVLMs) are typically constrained by a fixed image input size. Standard LVLMs encode input images to a fixed resolution (e.g., 224×224), often by either downsampling or upsampling the images \[120, 34\], or by employing a scale-then-padding approach \[54, 53\]. While this one-size-fits-all strategy enables processing of images at consistent resolutions, it also limits the model’s ability to capture information at different scales, particularly leading to a significant loss of detailed information in high-resolution images. Consequently, such models fall short of perceiving visual information with the same sensitivity to scale and detail as human vision.
+However, current large vision-language models (LVLMs) are typically constrained by a fixed image input size. Standard LVLMs encode input images to a fixed resolution (e.g., 224×224), often by either downsampling or upsampling the images [120, 34], or by employing a scale-then-padding approach [54, 53]. While this one-size-fits-all strategy enables processing of images at consistent resolutions, it also limits the model’s ability to capture information at different scales, particularly leading to a significant loss of detailed information in high-resolution images. Consequently, such models fall short of perceiving visual information with the same sensitivity to scale and detail as human vision.
 
-Additionally, most LVLMs rely on a static, frozen CLIP-style \[78\] vision encoder, raising concerns about whether the visual representations produced by such pre-trained models are adequate, particularly for complex reasoning tasks and processing intricate details within images. Recent works \[11, 107\] have attempted to address these limitations by fine-tuning the vision transformer (ViT) during the LVLM training process, which has shown to yield improved results. To further enhance the model’s adaptability to varying resolutions, we introduce dynamic resolution training in the LVLM training process. Specifically, we employ a 2D Rotary Position Embedding (RoPE) in the ViT, thus allowing the model to better capture information across different spatial scales.
+Additionally, most LVLMs rely on a static, frozen CLIP-style [78] vision encoder, raising concerns about whether the visual representations produced by such pre-trained models are adequate, particularly for complex reasoning tasks and processing intricate details within images. Recent works [11, 107] have attempted to address these limitations by fine-tuning the vision transformer (ViT) during the LVLM training process, which has shown to yield improved results. To further enhance the model’s adaptability to varying resolutions, we introduce dynamic resolution training in the LVLM training process. Specifically, we employ a 2D Rotary Position Embedding (RoPE) in the ViT, thus allowing the model to better capture information across different spatial scales.
 
 ![](images/91f920407bca154173c9da1b8387b9a5d4f001cc74100cb254668275898fc079.webp)
 
@@ -65,7 +65,7 @@ The Qwen2-VL series consists of models of 3 sizes, which are Qwen2-VL-2B, Qwen2-
 
 ## 2.1 Model Architecture
 
-Figure 2 illustrates the comprehensive structure of Qwen2-VL. We have retained the Qwen-VL \[11\] framework, which integrates vision encoders and language models. For various scale adaptations, we have implemented a Vision Transformer (ViT) \[26\] with approximately 675 million parameters, adept at handling both image and video inputs. In terms of language processing, we have opted for the more powerful Qwen2 \[104\] series of language models. To further enhance the model’s ability to effectively perceive and comprehend visual information in videos, we introduced several key upgrades:
+Figure 2 illustrates the comprehensive structure of Qwen2-VL. We have retained the Qwen-VL [11] framework, which integrates vision encoders and language models. For various scale adaptations, we have implemented a Vision Transformer (ViT) [26] with approximately 675 million parameters, adept at handling both image and video inputs. In terms of language processing, we have opted for the more powerful Qwen2 [104] series of language models. To further enhance the model’s ability to effectively perceive and comprehend visual information in videos, we introduced several key upgrades:
 
 #### Naive Dynamic Resolution
 
@@ -73,67 +73,63 @@ Figure 2 illustrates the comprehensive structure of Qwen2-VL. We have retained 
 
 Figure 3: A demonstration of M-RoPE. By decomposing rotary embedding into temporal, height, and width components, M-RoPE can explicitly model the positional information of text, images, and video in LLM.
 
-A key architectural improvement in Qwen2-VL is the introduction of naive dynamic resolution support \[25\]. Unlike Qwen-VL, Qwen2-VL can now process images of any resolution, dynamically converting them into a variable number of visual tokens.[^1] To support this feature, we modified ViT by removing the original absolute position embeddings and introducing 2D-RoPE \[91, 89\] to capture the two-dimensional positional information of images. At the inference stage, images of varying resolutions are packed into a single sequence, with the packed length controlled to limit GPU memory usage. Furthermore, to reduce the visual tokens of each image, a simple MLP layer is employed after the ViT to compress adjacent $2\times2$ tokens into a single token, with the special \<\|vision_start\|\> and \<\|vision_end\|\> tokens placed at the beginning and end of the compressed visual tokens. As a result, an image with a resolution of $224\times224$, encoded with a ViT using patch_size=14, will be compressed to 66 tokens before entering LLM.
+A key architectural improvement in Qwen2-VL is the introduction of naive dynamic resolution support [25]. Unlike Qwen-VL, Qwen2-VL can now process images of any resolution, dynamically converting them into a variable number of visual tokens.<sup>1</sup> To support this feature, we modified ViT by removing the original absolute position embeddings and introducing 2D-RoPE [91, 89] to capture the two-dimensional positional information of images. At the inference stage, images of varying resolutions are packed into a single sequence, with the packed length controlled to limit GPU memory usage. Furthermore, to reduce the visual tokens of each image, a simple MLP layer is employed after the ViT to compress adjacent $2\times2$ tokens into a single token, with the special <|vision_start|> and <|vision_end|> tokens placed at the beginning and end of the compressed visual tokens. As a result, an image with a resolution of $224\times224$, encoded with a ViT using patch_size=14, will be compressed to 66 tokens before entering LLM.
 
 #### Multimodal Rotary Position Embedding (M-RoPE)
 
-Another key architectural enhancement is the innovation of Multimodal Rotary Position Embedding (M-RoPE). Unlike the traditional 1D-RoPE in LLMs, which is limited to encoding one-dimensional positional information, M-RoPE effectively models the positional information of multimodal inputs. This is achieved by deconstructing the original rotary embedding into three components: temporal, height, and width. For text inputs, these components utilize identical position IDs, making M-RoPE functionally equivalent to 1D-RoPE \[90\]. When processing images, the temporal IDs of each visual token remain constant, while distinct IDs are assigned to the height and width components based on the token’s position in the image. For videos, which are treated as sequences of frames, the temporal ID increments for each frame, while the height and width components follow the same ID assignment pattern as images. In scenarios where the model’s input encompasses multiple modalities, position numbering for each modality is initialized by incrementing the maximum position ID of the preceding modality by one. An illustration of M-RoPE is shown in Figure 3. M-RoPE not only enhances the modeling of positional information but also reduces the value of position IDs for images and videos, enabling the model to extrapolate to longer sequences during inference.
+Another key architectural enhancement is the innovation of Multimodal Rotary Position Embedding (M-RoPE). Unlike the traditional 1D-RoPE in LLMs, which is limited to encoding one-dimensional positional information, M-RoPE effectively models the positional information of multimodal inputs. This is achieved by deconstructing the original rotary embedding into three components: temporal, height, and width. For text inputs, these components utilize identical position IDs, making M-RoPE functionally equivalent to 1D-RoPE [90]. When processing images, the temporal IDs of each visual token remain constant, while distinct IDs are assigned to the height and width components based on the token’s position in the image. For videos, which are treated as sequences of frames, the temporal ID increments for each frame, while the height and width components follow the same ID assignment pattern as images. In scenarios where the model’s input encompasses multiple modalities, position numbering for each modality is initialized by incrementing the maximum position ID of the preceding modality by one. An illustration of M-RoPE is shown in Figure 3. M-RoPE not only enhances the modeling of positional information but also reduces the value of position IDs for images and videos, enabling the model to extrapolate to longer sequences during inference.
 
 #### Unified Image and Video Understanding
 
-Qwen2-VL employs a mixed training regimen incorporating both image and video data, ensuring proficiency in image understanding and video comprehension. To preserve video information as completely as possible, we sampled each video at two frames per second. Additionally, we integrated 3D convolutions \[12\] with a depth of two to process video inputs, allowing the model to handle 3D tubes instead of 2D patches, thus enabling it to process more video frames without increasing the sequence length \[8\]. For consistency, each image is treated as two identical frames. To balance the computational demands of long video processing with overall training efficiency, we dynamically adjust the resolution of each video frame, limiting the total number of tokens per video to 16384. This training approach strikes a balance between the model’s ability to comprehend long videos and training efficiency.
+Qwen2-VL employs a mixed training regimen incorporating both image and video data, ensuring proficiency in image understanding and video comprehension. To preserve video information as completely as possible, we sampled each video at two frames per second. Additionally, we integrated 3D convolutions [12] with a depth of two to process video inputs, allowing the model to handle 3D tubes instead of 2D patches, thus enabling it to process more video frames without increasing the sequence length [8]. For consistency, each image is treated as two identical frames. To balance the computational demands of long video processing with overall training efficiency, we dynamically adjust the resolution of each video frame, limiting the total number of tokens per video to 16384. This training approach strikes a balance between the model’s ability to comprehend long videos and training efficiency.
 
 ## 2.2 Training
 
-Following Qwen-VL \[11\], we adopt a three-stage training methodology. In the first stage, we focus exclusively on training the Vision Transformer (ViT) component, utilizing a vast corpus of image-text pairs to enhance semantic understanding within the Large Language Model (LLM). In the second stage, we unfreeze all parameters and train with a wider range of data for more comprehensive learning. In the final stage, we lock the ViT parameters and perform exclusive fine-tuning of the LLM using instructional datasets.
+Following Qwen-VL [11], we adopt a three-stage training methodology. In the first stage, we focus exclusively on training the Vision Transformer (ViT) component, utilizing a vast corpus of image-text pairs to enhance semantic understanding within the Large Language Model (LLM). In the second stage, we unfreeze all parameters and train with a wider range of data for more comprehensive learning. In the final stage, we lock the ViT parameters and perform exclusive fine-tuning of the LLM using instructional datasets.
 
 The model is pre-trained on a diverse dataset that includes image-text pairs, optical character recognition (OCR) data, interleaved image-text articles, visual question answering datasets, video dialogues, and image knowledge datasets. Our data sources primarily comprise cleaned web pages, open-source datasets, and synthetic data. The cutoff date for our data knowledge is June 2023. This diverse data composition is instrumental in developing a robust multimodal understanding capability.
 
-During the initial pre-training phase, Qwen2-VL is exposed to a corpus of around 600 billion tokens. The LLM component of Qwen2-VL is initialized using the parameters from Qwen2 \[104\], while the vision encoder of Qwen2-VL is initialized with the ViT derived from DFN. However, the fixed position embedding in the original DFN’s ViT \[28\] is replaced by RoPE-2D. This pre-training phase primarily focuses on learning image-text relationships, textual content recognition within images through OCR, and image classification tasks. Such foundational training is instrumental in enabling the model to develop a robust understanding of core visual-textual correlations and alignments.
+During the initial pre-training phase, Qwen2-VL is exposed to a corpus of around 600 billion tokens. The LLM component of Qwen2-VL is initialized using the parameters from Qwen2 [104], while the vision encoder of Qwen2-VL is initialized with the ViT derived from DFN. However, the fixed position embedding in the original DFN’s ViT [28] is replaced by RoPE-2D. This pre-training phase primarily focuses on learning image-text relationships, textual content recognition within images through OCR, and image classification tasks. Such foundational training is instrumental in enabling the model to develop a robust understanding of core visual-textual correlations and alignments.
 
 The second pre-training phase marks a significant progression, involving an additional 800 billion tokens of image-related data. This stage introduces a higher volume of mixed image-text content, facilitating a more nuanced understanding of the interplay between visual and textual information. The incorporation of visual question answering datasets refines the model’s capacity to respond to image-related queries. Moreover, the inclusion of multitasking datasets is pivotal in developing the model’s ability to navigate diverse tasks concurrently, a skill of paramount importance when dealing with complex, real-world datasets. Concurrently, purely textual data continues to play a crucial role in maintaining and advancing the model’s linguistic proficiency.
 
 Throughout the pre-training stages, Qwen2-VL processes a cumulative total of 1.4 trillion tokens. Specifically, these tokens encompass not only text tokens but also image tokens. During the training process, however, we only provide supervision for the text tokens. This exposure to extensive and diverse linguistic and visual scenarios ensures that the model develops a deep understanding of the intricate relationships between visual and textual information, thereby laying a robust foundation for various multimodal tasks.
 
-During the instruction fine-tuning phase, we employ the ChatML \[72\] format to construct instruction-following data. This dataset encompasses not only pure text-based dialogue data but also multimodal conversational data. The multimodal components include image question-answering, document parsing, multi-image comparison, video comprehension, video stream dialogue, and agent-based interactions. Our comprehensive approach to data construction aims to enhance the model’s capability to understand and execute a wide range of instructions across various modalities. By incorporating diverse data types, we seek to develop a more versatile and robust language model capable of handling complex, multimodal tasks in addition to traditional text-based interactions.
+During the instruction fine-tuning phase, we employ the ChatML [72] format to construct instruction-following data. This dataset encompasses not only pure text-based dialogue data but also multimodal conversational data. The multimodal components include image question-answering, document parsing, multi-image comparison, video comprehension, video stream dialogue, and agent-based interactions. Our comprehensive approach to data construction aims to enhance the model’s capability to understand and execute a wide range of instructions across various modalities. By incorporating diverse data types, we seek to develop a more versatile and robust language model capable of handling complex, multimodal tasks in addition to traditional text-based interactions.
 
 ### 2.2.1 Data Format.
 
-In line with Qwen-VL, Qwen2-VL also employs special tokens to distinguish vision and text inputs. Tokens \<\|vision_start\|\> and \<\|vision_end\|\> are inserted at the start and end of the image feature sequence to demarcate the image content.
+In line with Qwen-VL, Qwen2-VL also employs special tokens to distinguish vision and text inputs. Tokens <|vision_start|> and <|vision_end|> are inserted at the start and end of the image feature sequence to demarcate the image content.
 
 #### Dialogue Data.
 
-In terms of dialogue format, we construct our instruction tuning dataset using the ChatML format, where each interaction’s statement is marked with two special tokens (\<\|im_start\|\> and \<\|im_end\|\>) to facilitate dialogue termination. The sections marked in blue indicate the supervised parts.
+In terms of dialogue format, we construct our instruction tuning dataset using the ChatML format, where each interaction’s statement is marked with two special tokens (<|im_start|> and <|im_end|>) to facilitate dialogue termination. The sections marked in blue indicate the supervised parts.
 
-<span style="color: blue">\<\|im_start\|\></span>user
+<span style="color: blue"><|im_start|></span>user
 
-\<\|vision_start\|\>Picture1.jpg\<\|vision_end\|\>\<\|vision_start\|\>Picture2.jpg\<\|vision_end\|\>What do the two pictures have in common?<span style="color: blue">\<\|im_end\|\></span>
+<|vision_start|>Picture1.jpg<|vision_end|><|vision_start|>Picture2.jpg<|vision_end|>What do the two pictures have in common?<span style="color: blue"><|im_end|></span>
 
-<span style="color: blue">\<\|im_start\|\></span>assistant
+<span style="color: blue"><|im_start|></span>assistant
 
-<span style="color: blue">Both pictures are of SpongeBob SquarePants. \<\|im_end\|\></span>
+<span style="color: blue">Both pictures are of SpongeBob SquarePants. <|im_end|></span>
 
-<span style="color: blue">\<\|im_start\|\></span>user
+What is happening in the video?<|vision_start|>video.mp4<|vision_end|><span style="color: blue"><|im_end|></span>
 
-What is happening in the video?\<\|vision_start\|\>video.mp4\<\|vision_end\|\><span style="color: blue">\<\|im_end\|\></span>
-
-<span style="color: blue">\<\|im_start\|\></span>assistant
-
-<span style="color: blue">The protagonist in the video is frying an egg.\<\|im_end\|\></span>
+<span style="color: blue">The protagonist in the video is frying an egg.<|im_end|></span>
 
 #### Visual Grounding.
 
-To endow the model with visual grounding capabilities, bounding box coordinates are normalized within \[0, 1000) and represented as "$(X_{\text{top left}}, Y_{\text{top left}}), (X_{\text{bottom right}}, Y_{\text{bottom right}})$". Tokens \<\|box_start\|\> and \<\|box_end\|\> are utilized to demarcate bounding box text. To accurately link bounding boxes with their textual descriptions, we introduce tokens \<\|object_ref_start\|\> and \<\|object_ref_end\|\> to indicate the content that the bounding box references, thereby allowing the model to effectively interpret and generate precise descriptions of specific regions.
+To endow the model with visual grounding capabilities, bounding box coordinates are normalized within [0, 1000) and represented as "$(X_{\text{top left}}, Y_{\text{top left}}), (X_{\text{bottom right}}, Y_{\text{bottom right}})$". Tokens <|box_start|> and <|box_end|> are utilized to demarcate bounding box text. To accurately link bounding boxes with their textual descriptions, we introduce tokens <|object_ref_start|> and <|object_ref_end|> to indicate the content that the bounding box references, thereby allowing the model to effectively interpret and generate precise descriptions of specific regions.
 
-\<\|vision_start\|\>Picture1.jpg\<\|vision_end\|\>
+<|vision_start|>Picture1.jpg<|vision_end|>
 
-\<\|object_ref_start\|\>the eyes on a giraffe\<\|object_ref_end\|\><span style="color: blue">\<\|box_start\|\>(176,106),(232,160) \<\|box_end\|\> </span>
+<|object_ref_start|>the eyes on a giraffe<|object_ref_end|><span style="color: blue"><|box_start|>(176,106),(232,160) <|box_end|> </span>
 
 #### Visual Agent.
 
-To develop Qwen2-VL as a general-purpose VL-Agent, we treat various agent tasks, such as UI Operations, Robotic Control, Games, and Navigation, as sequential decision-making problems, enabling Qwen2-VL to accomplish tasks through multi-step action execution. For each task, we first define a set of permissible actions and keywords pattern (underline) for function call \[77\]. Qwen2-VL then analyzes the observations, performs reasoning and planning, executes the selected actions, and interacts with the environment to acquire new observations. This cycle repeats iteratively until the task is successfully completed. By integrating various tools and leveraging the vision perception capabilities of large vision-language models (LVLMs), Qwen2-VL is able to iteratively execute increasingly complex tasks involving real-world visual interactions.
+To develop Qwen2-VL as a general-purpose VL-Agent, we treat various agent tasks, such as UI Operations, Robotic Control, Games, and Navigation, as sequential decision-making problems, enabling Qwen2-VL to accomplish tasks through multi-step action execution. For each task, we first define a set of permissible actions and keywords pattern (underline) for function call [77]. Qwen2-VL then analyzes the observations, performs reasoning and planning, executes the selected actions, and interacts with the environment to acquire new observations. This cycle repeats iteratively until the task is successfully completed. By integrating various tools and leveraging the vision perception capabilities of large vision-language models (LVLMs), Qwen2-VL is able to iteratively execute increasingly complex tasks involving real-world visual interactions.
 
-<span style="color: blue">\<\|im_start\|\></span>system
+<span style="color: blue"><|im_start|></span>system
 
 You are a helpful assistant.
 
@@ -143,11 +139,11 @@ You are a helpful assistant.
 
 \### Tap
 
-<span style="color: black">Tap: A gentle tap that commands, chooses, or navigates through a smartphone’s user interface. Parameters: \[{"name": "point", "description": "The specific spot of interest on the monitor, denoted by the coordinates (x, y) where x and y range from 0 to 1000.", "required": True}\]</span>
+<span style="color: black">Tap: A gentle tap that commands, chooses, or navigates through a smartphone’s user interface. Parameters: [{"name": "point", "description": "The specific spot of interest on the monitor, denoted by the coordinates (x, y) where x and y range from 0 to 1000.", "required": True}]</span>
 
 \### Home
 
-<span style="color: black">Home: Go to phone’s home screen. Parameters: \[\]</span>
+<span style="color: black">Home: Go to phone’s home screen. Parameters: []</span>
 
 \### Other Actions ...
 
@@ -159,47 +155,43 @@ You are a helpful assistant.
 
 <u>\*RESULT\*:</u> Action results.
 
-<u>\*RETURN\*:</u> Reply based on action results. <span style="color: blue">\<\|im_end\|\></span>
+<u>\*RETURN\*:</u> Reply based on action results. <span style="color: blue"><|im_end|></span>
 
-<span style="color: blue">\<\|im_start\|\></span>user
-
-Find a pizza restaurant nearby in Map. \<\|vision_start\|\>Screenshot_1.jpg\<\|vision_end\|\> <span style="color: blue">\<\|im_end\|\></span>
-
-<span style="color: blue">\<\|im_start\|\></span>assistant
+Find a pizza restaurant nearby in Map. <|vision_start|>Screenshot_1.jpg<|vision_end|> <span style="color: blue"><|im_end|></span>
 
 <span style="color: blue">Several e-mails are displaying on the phone screen. To open Map, I need go back to the home screen and find the corresponding app icon.</span>
 
 <span style="color: blue"><u>\*FUNCTION\*</u>: Home <u>\*ARGS\*:</u> {}</span>
 
-<span style="color: blue"><u>\*RESULT\*:</u></span> \<\|vision_start\|\>Screenshot_2.jpg\<\|vision_end\|\>
+<span style="color: blue"><u>\*RESULT\*:</u></span> <|vision_start|>Screenshot_2.jpg<|vision_end|>
 
 <span style="color: blue"><u>\*RETURN\*:</u> I return to the home screen. Next, I need to find the icon of Map and tap on it.</span>
 
 <span style="color: blue"><u>\*FUNCTION\*:</u> Tap <u>\*ARGS\*:</u> {"point": (348,291)}</span>
 
-<span style="color: blue"><u>\*RESULT\*:</u></span> \<\|vision_start\|\>Screenshot_3.jpg\<\|vision_end\|\>
+<span style="color: blue"><u>\*RESULT\*:</u></span> <|vision_start|>Screenshot_3.jpg<|vision_end|>
 
-<span style="color: blue"><u>\*RETURN\*:</u> \[Thinking for the next action.\]</span>
+<span style="color: blue"><u>\*RETURN\*:</u> [Thinking for the next action.]</span>
 
-<span style="color: blue">\[Other subsequent actions.\] ......</span>
+<span style="color: blue">[Other subsequent actions.] ......</span>
 
-<span style="color: blue">I have found the pizza restaurant nearby in Map.</span> <span style="color: blue">\<\|im_end\|\></span>
+<span style="color: blue">I have found the pizza restaurant nearby in Map.</span> <span style="color: blue"><|im_end|></span>
 
 ## 2.3 Multimodal Model Infrastructure
 
-The Qwen2-VL models were trained on Alibaba Cloud’s PAI-Lingjun Intelligent Computing Service \[4\] with its scalable computing, auto resuming and straggler detection.
+The Qwen2-VL models were trained on Alibaba Cloud’s PAI-Lingjun Intelligent Computing Service [4] with its scalable computing, auto resuming and straggler detection.
 
 #### Storage.
 
-We use Alibaba Cloud’s ultra-speed CPFS (Cloud Parallel File Storage) \[2\] to build a storage system of Qwen2-VL pre-training and post-training. We decoupled the text data and vision data storage. We simply store text data on CPFS and use mmap for efficient access. For vision data, we use Alibaba Cloud’s OSS (Object Storage Service) \[3\] for persistent storage. During training, we accessed vision data through OSS’s python-client concurrently and tuned the concurrency and retrying parameters to avoid reaching the QPS (queries per second) limit. We also found that video data decoding is a main bottleneck, especially for long videos. After several attempts with open-source \[29\] and in-house software failed, we opted for a caching decoding technique. Checkpointing saves each GPU’s optimizer and model states on CPFS.
+We use Alibaba Cloud’s ultra-speed CPFS (Cloud Parallel File Storage) [2] to build a storage system of Qwen2-VL pre-training and post-training. We decoupled the text data and vision data storage. We simply store text data on CPFS and use mmap for efficient access. For vision data, we use Alibaba Cloud’s OSS (Object Storage Service) [3] for persistent storage. During training, we accessed vision data through OSS’s python-client concurrently and tuned the concurrency and retrying parameters to avoid reaching the QPS (queries per second) limit. We also found that video data decoding is a main bottleneck, especially for long videos. After several attempts with open-source [29] and in-house software failed, we opted for a caching decoding technique. Checkpointing saves each GPU’s optimizer and model states on CPFS.
 
 #### Parallelism.
 
-We use 3D parallelism which combines data parallelism (DP) \[50\], tensor parallelism (TP) \[44, 83\] and pipeline parallelism (PP) \[36, 67, 45\] to scale Qwen2-VL model training. We also leverage deepspeed’s zero-1 redundancy optimizer \[79\] to shard states for memory saving. Sequence parallelism (SP) \[43\] with selective checkpointing activation \[17\] was leveraged to reduce memory usage. When enabling TP training, we always shard the vision encoder and large language models together but not the vision merger due to its relatively few parameters. We found the TP training would result in different model shared-weights due to the convolution operator’s non-deterministic behavior [^2]. We resolved this issue by performing offline reduction of the shared weights, thereby avoiding an additional **all-reduce** communication step. This approach resulted in only a minimal impact on performance. We leverage 1F1B PP \[67\] for Qwen2-VL 72B training. We combine the vision encoder, vision adapter and several LLM’s decoder layers into one stage, and evenly split the remaining decoder layers. Note that the vision and text sequence lengths are dynamic for each data point. We **broadcast** the dynamic sequence lengths before initiating the 1F1B process and access the shape information using batch indices. We also implemented an interleaved 1F1B PP \[67\] but found it is slower than the standard 1F1B setting.
+We use 3D parallelism which combines data parallelism (DP) [50], tensor parallelism (TP) [44, 83] and pipeline parallelism (PP) [36, 67, 45] to scale Qwen2-VL model training. We also leverage deepspeed’s zero-1 redundancy optimizer [79] to shard states for memory saving. Sequence parallelism (SP) [43] with selective checkpointing activation [17] was leveraged to reduce memory usage. When enabling TP training, we always shard the vision encoder and large language models together but not the vision merger due to its relatively few parameters. We found the TP training would result in different model shared-weights due to the convolution operator’s non-deterministic behavior [^2]. We resolved this issue by performing offline reduction of the shared weights, thereby avoiding an additional **all-reduce** communication step. This approach resulted in only a minimal impact on performance. We leverage 1F1B PP [67] for Qwen2-VL 72B training. We combine the vision encoder, vision adapter and several LLM’s decoder layers into one stage, and evenly split the remaining decoder layers. Note that the vision and text sequence lengths are dynamic for each data point. We **broadcast** the dynamic sequence lengths before initiating the 1F1B process and access the shape information using batch indices. We also implemented an interleaved 1F1B PP [67] but found it is slower than the standard 1F1B setting.
 
 #### Software.
 
-We use PyTorch \[74, 6\] version 2.1.2 with CUDA 11.8 \[69\] for training. Additionally, we leverage flash-attention \[24, 23, 82\] for efficient training in both the vision encoder and the LLM. We also utilize fused operators \[68\] such as LayerNorm \[9\], RMSNorm \[115\], and Adam \[58\]. Besides this, we leverage the overlap of communication and computation during matrix multiplication in our training process.
+We use PyTorch [74, 6] version 2.1.2 with CUDA 11.8 [69] for training. Additionally, we leverage flash-attention [24, 23, 82] for efficient training in both the vision encoder and the LLM. We also utilize fused operators [68] such as LayerNorm [9], RMSNorm [115], and Adam [58]. Besides this, we leverage the overlap of communication and computation during matrix multiplication in our training process.
 
 # 3 Experiments
 
@@ -207,28 +199,28 @@ In this section, we first evaluate the model’s performance by conducting a com
 
 | Benchmark | Previous SoTA | Claude-3.5 Sonnet | GPT-4o | Qwen2-VL-72B | Qwen2-VL-7B | Qwen2-VL-2B |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| MMMU<sub>val</sub> \[111\] | 66.1 \[101\] | 68.3 | **69.1** | 64.5 | 54.1 | 41.1 |
-| DocVQA<sub>test</sub> \[66\] | 94.1 \[20\] | 95.2 | 92.8 | **96.5** | 94.5 | 90.1 |
-| InfoVQA<sub>test</sub> \[66\] | 82.0 \[20\] | \- | \- | **84.5** | 76.5 | 65.5 |
-| AI2D \[40\] | 87.6 \[20\] | 80.2(94.7) | 84.6(94.2) | **88.1** | 83.0 | 74.7 |
-| ChartQA<sub>test</sub> \[65\] | 88.4 \[20\] | **90.8** | 85.7 | 88.3 | 83.0 | 73.5 |
-| TextVQA<sub>val</sub> \[87\] | 84.4 \[20\] | \- | \- | **85.5** | 84.3 | 79.7 |
-| OCRBench \[57\] | 852 \[106\] | 788 | 736 | **877** | 866 | 809 |
-| MTVQA \[92\] | 23.2 \[93\] | 25.7 | 27.8 | **30.9** | 25.6 | 18.1 |
-| VCR<sub>en easy</sub> \[119\] | 84.7 \[20\] | 63.9 | 91.6 | **91.9** | 89.7 | 81.5 |
-| VCR<sub>zh easy</sub> \[119\] | 22.1 \[20\] | 1.0 | 14.9 | **65.4** | 59.9 | 46.2 |
-| RealWorldQA \[100\] | 72.2 \[20\] | 60.1 | 75.4 | **77.8** | 70.1 | 62.9 |
-| MME<sub>sum</sub> \[30\] | 2414.7 \[20\] | 1920.0 | 2328.7 | **2482.7** | 2326.8 | 1872.0 |
-| MMBench-EN<sub>test</sub> \[56\] | **86.5** \[20\] | 79.7 | 83.4 | **86.5** | 83.0 | 74.9 |
-| MMBench-CN<sub>test</sub> \[56\] | 86.3 \[20\] | 80.7 | 82.1 | **86.6** | 80.5 | 73.5 |
-| MMBench-V1.1<sub>test</sub> \[56\] | 85.5 \[20\] | 78.5 | 82.2 | **85.9** | 80.7 | 72.2 |
-| MMT-Bench<sub>test</sub> \[109\] | 63.4 \[19\] | \- | 65.5 | **71.7** | 63.7 | 54.5 |
-| MMStar \[15\] | 67.1 \[20\] | 62.2 | 63.9 | **68.3** | 60.7 | 48.0 |
-| MMVet<sub>GPT-4-Turbo</sub> \[110\] | 67.5 \[71\] | 66.0 | 69.1 | **74.0** | 62.0 | 49.5 |
-| HallBench<sub>avg</sub> \[32\] | 55.2 \[20\] | 49.9 | 55.0 | **58.1** | 50.6 | 41.7 |
-| MathVista<sub>testmini</sub> \[61\] | 69.0 \[101\] | 67.7 | 63.8 | **70.5** | 58.2 | 43.0 |
-| MathVision \[96\] | 30.3 \[70\] | \- | **30.4** | 25.9 | 16.3 | 12.4 |
-| MMMU-Pro \[112\] | 46.9 \[93\] | 51.5 | **51.9** | 46.2 | 43.5 | 37.6 |
+| MMMU<sub>val</sub> [111] | 66.1 [101] | 68.3 | **69.1** | 64.5 | 54.1 | 41.1 |
+| DocVQA<sub>test</sub> [66] | 94.1 [20] | 95.2 | 92.8 | **96.5** | 94.5 | 90.1 |
+| InfoVQA<sub>test</sub> [66] | 82.0 [20] | - | - | **84.5** | 76.5 | 65.5 |
+| AI2D [40] | 87.6 [20] | 80.2(94.7) | 84.6(94.2) | **88.1** | 83.0 | 74.7 |
+| ChartQA<sub>test</sub> [65] | 88.4 [20] | **90.8** | 85.7 | 88.3 | 83.0 | 73.5 |
+| TextVQA<sub>val</sub> [87] | 84.4 [20] | - | - | **85.5** | 84.3 | 79.7 |
+| OCRBench [57] | 852 [106] | 788 | 736 | **877** | 866 | 809 |
+| MTVQA [92] | 23.2 [93] | 25.7 | 27.8 | **30.9** | 25.6 | 18.1 |
+| VCR<sub>en easy</sub> [119] | 84.7 [20] | 63.9 | 91.6 | **91.9** | 89.7 | 81.5 |
+| VCR<sub>zh easy</sub> [119] | 22.1 [20] | 1.0 | 14.9 | **65.4** | 59.9 | 46.2 |
+| RealWorldQA [100] | 72.2 [20] | 60.1 | 75.4 | **77.8** | 70.1 | 62.9 |
+| MME<sub>sum</sub> [30] | 2414.7 [20] | 1920.0 | 2328.7 | **2482.7** | 2326.8 | 1872.0 |
+| MMBench-EN<sub>test</sub> [56] | **86.5** [20] | 79.7 | 83.4 | **86.5** | 83.0 | 74.9 |
+| MMBench-CN<sub>test</sub> [56] | 86.3 [20] | 80.7 | 82.1 | **86.6** | 80.5 | 73.5 |
+| MMBench-V1.1<sub>test</sub> [56] | 85.5 [20] | 78.5 | 82.2 | **85.9** | 80.7 | 72.2 |
+| MMT-Bench<sub>test</sub> [109] | 63.4 [19] | - | 65.5 | **71.7** | 63.7 | 54.5 |
+| MMStar [15] | 67.1 [20] | 62.2 | 63.9 | **68.3** | 60.7 | 48.0 |
+| MMVet<sub>GPT-4-Turbo</sub> [110] | 67.5 [71] | 66.0 | 69.1 | **74.0** | 62.0 | 49.5 |
+| HallBench<sub>avg</sub> [32] | 55.2 [20] | 49.9 | 55.0 | **58.1** | 50.6 | 41.7 |
+| MathVista<sub>testmini</sub> [61] | 69.0 [101] | 67.7 | 63.8 | **70.5** | 58.2 | 43.0 |
+| MathVision [96] | 30.3 [70] | - | **30.4** | 25.9 | 16.3 | 12.4 |
+| MMMU-Pro [112] | 46.9 [93] | 51.5 | **51.9** | 46.2 | 43.5 | 37.6 |
 
 Table 2: Performance Comparison of Qwen2-VL Models and State-of-the-art.
 
@@ -241,33 +233,33 @@ Table 3: Performance of Qwen2-VL and GPT-4o on internal multilingual OCR benchma
 
 | **Benchmark** | Previous SoTA | Gemini 1.5-Pro | GPT-4o | Qwen2-VL-72B | Qwen2-VL-7B | Qwen2-VL-2B |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| MVBench \[49\] | 69.6 | \- | \- | **73.6** | 67.0 | 63.2 |
-| PerceptionTest<sub>test</sub> \[75\] | 66.9 | \- | \- | **68.0** | 62.3 | 53.9 |
-| EgoSchema<sub>test</sub> \[63\] | 62.0 | 63.2 | 72.2 | **77.9** | 66.7 | 54.9 |
-| Video-MME<sub>(wo/w subs)</sub> \[31\] | 66.3/69.6 | **75.0**/**81.3** | 71.9/77.2 | 71.2/77.8 | 63.3/69.0 | 55.6/60.4 |
+| MVBench [49] | 69.6 | - | - | **73.6** | 67.0 | 63.2 |
+| PerceptionTest<sub>test</sub> [75] | 66.9 | - | - | **68.0** | 62.3 | 53.9 |
+| EgoSchema<sub>test</sub> [63] | 62.0 | 63.2 | 72.2 | **77.9** | 66.7 | 54.9 |
+| Video-MME<sub>(wo/w subs)</sub> [31] | 66.3/69.6 | **75.0**/**81.3** | 71.9/77.2 | 71.2/77.8 | 63.3/69.0 | 55.6/60.4 |
 
 Table 4: Performance of Qwen2-VL and other models on video benchmarks.
 
 |  | Benchmark | Metric | Previous SoTA | GPT-4o | **Qwen2-VL-72B** |
 |:---|:---|:--:|:--:|:--:|:--:|
-| General | FnCall | TM | \- | 90.2 | **93.1** |
-|  |  | EM | \- | 50.0 | **53.2** |
-| UI Operations | AITZ \[117\] | TM | 83.0 \[33\] | 70.0 | **89.6** |
-|  |  | EM | 47.7 \[114\] | 35.3 | **72.1** |
-| Card Games | Number Line \[113\] | SR | 89.4 \[113\] | 91.5 | **100.0** |
-|  | BlackJack \[113\] | SR | 40.2 \[113\] | 34.5 | **42.6** |
-|  | EZPoint \[113\] | SR | 50.0 \[113\] | 85.5 | **100.0** |
-|  | Point24 \[113\] | SR | 2.6 \[54\] | 3.0 | **4.5** |
-| Robotic Control | ALFRED \[84\] | SR | 67.7 \[59\] | \- | **67.8** |
-|  |  | GC | 75.3 \[59\] | \- | **75.8** |
-| Navigation | R2R \[5\] | SR | **79.0** \[16\] | 43.7 | 51.7 |
-|  | REVERIE \[76\] | SR | **61.0** \[86\] | 31.6 | 31.0 |
+| General | FnCall | TM | - | 90.2 | **93.1** |
+|  |  | EM | - | 50.0 | **53.2** |
+| UI Operations | AITZ [117] | TM | 83.0 [33] | 70.0 | **89.6** |
+|  |  | EM | 47.7 [114] | 35.3 | **72.1** |
+| Card Games | Number Line [113] | SR | 89.4 [113] | 91.5 | **100.0** |
+|  | BlackJack [113] | SR | 40.2 [113] | 34.5 | **42.6** |
+|  | EZPoint [113] | SR | 50.0 [113] | 85.5 | **100.0** |
+|  | Point24 [113] | SR | 2.6 [54] | 3.0 | **4.5** |
+| Robotic Control | ALFRED [84] | SR | 67.7 [59] | - | **67.8** |
+|  |  | GC | 75.3 [59] | - | **75.8** |
+| Navigation | R2R [5] | SR | **79.0** [16] | 43.7 | 51.7 |
+|  | REVERIE [76] | SR | **61.0** [86] | 31.6 | 31.0 |
 
 Table 5: Performance Comparison of Qwen2-VL-72B across various agent benchmarks and GPT-4o. SR, GC, TM and EM are short for success rate, goal-condition success, type match and exact match. ALFRED, R2R and REVERIE are performance in valid-unseen.
 
 ## 3.1 Compare to SOTAs
 
-We evaluate the visual capabilities of our model through various visual benchmarks, video tasks, and agent-based assessments. Qwen2-VL demonstrates highly competitive performance at the same scale, achieving new state-of-the-art (SoTA) results. Overall, our 72B model consistently delivers top-tier performance across most evaluation metrics, frequently surpassing even closed-source models such as GPT-4o \[73\] and Claude 3.5-Sonnet \[7\]. Notably, it exhibits a significant advantage in document understanding tasks. However, in the MMMU \[111\] benchmark, our model still lags behind GPT-4o to some extent, indicating that Qwen2-VL-72B has room for improvement when handling more complex and challenging problem sets.
+We evaluate the visual capabilities of our model through various visual benchmarks, video tasks, and agent-based assessments. Qwen2-VL demonstrates highly competitive performance at the same scale, achieving new state-of-the-art (SoTA) results. Overall, our 72B model consistently delivers top-tier performance across most evaluation metrics, frequently surpassing even closed-source models such as GPT-4o [73] and Claude 3.5-Sonnet [7]. Notably, it exhibits a significant advantage in document understanding tasks. However, in the MMMU [111] benchmark, our model still lags behind GPT-4o to some extent, indicating that Qwen2-VL-72B has room for improvement when handling more complex and challenging problem sets.
 
 ## 3.2 Quantitative Results
 
@@ -275,13 +267,13 @@ In this section, we present an extensive evaluation of the Qwen2-VL series acros
 
 ### 3.2.1 General Visual Question Answering
 
-To rigorously assess our models’ capabilities in general visual question answering tasks, we conduct extensive evaluations across a diverse array of state-of-the-art benchmarks: RealWorldQA \[100\], MMStar \[15\], MMVet \[110\], MMT-Bench \[109\], MMBench \[56\], MMbench-1.1 \[56\], MME \[30\], and HallusionBench \[32\]. The Qwen2-VL series exhibits exceptional performance across these benchmarks, with the 72B model consistently achieving or surpassing state-of-the-art results, while the 7B and 2B variants also demonstrate robust capabilities. On RealWorldQA, which evaluates real-world spatial comprehension, Qwen2-VL-72B achieves a score of 77.8, surpassing both the previous state-of-the-art (72.2) and formidable baselines such as GPT-4o (75.4), thus demonstrating superior understanding of physical environments. For MMStar, a benchmark designed to assess genuine multimodal capabilities through visually indispensable samples, Qwen2-VL-72B attains 68.3, outperforming the previous best of 67.1 and highlighting its proficiency in integrating visual and textual information. On MMVet, which evaluates the integration of core vision-language capabilities across 16 complex multimodal tasks, Qwen2-VL-72B achieves a remarkable 74.0, significantly outperforming strong competitors including GPT-4V (67.5) and showcasing its versatility in addressing diverse multimodal challenges. In the MMT-Bench evaluation, which assesses advanced reasoning and instruction following across 32 core meta-tasks and 162 subtasks in multimodal understanding, Qwen2-VL-72B achieves 71.7, markedly surpassing the previous best (63.4) and demonstrating its prowess in applying expert knowledge and executing deliberate visual recognition, localization, reasoning, and planning. On MMBench, which evaluates fine-grained abilities across 20 dimensions, Qwen2-VL-72B exhibits strong performance, achieving 86.5 on the English test set, matching the state-of-the-art, and 86.6 on the Chinese test set, establishing a new benchmark. For MME, which measures a wide spectrum of perception and cognition abilities across 14 subtasks, Qwen2-VL-72B achieves a cumulative score of 2482.7, significantly outperforming the previous best (2414.7), underscoring its advanced capabilities in both visual perception and high-level cognition tasks.
+To rigorously assess our models’ capabilities in general visual question answering tasks, we conduct extensive evaluations across a diverse array of state-of-the-art benchmarks: RealWorldQA [100], MMStar [15], MMVet [110], MMT-Bench [109], MMBench [56], MMbench-1.1 [56], MME [30], and HallusionBench [32]. The Qwen2-VL series exhibits exceptional performance across these benchmarks, with the 72B model consistently achieving or surpassing state-of-the-art results, while the 7B and 2B variants also demonstrate robust capabilities. On RealWorldQA, which evaluates real-world spatial comprehension, Qwen2-VL-72B achieves a score of 77.8, surpassing both the previous state-of-the-art (72.2) and formidable baselines such as GPT-4o (75.4), thus demonstrating superior understanding of physical environments. For MMStar, a benchmark designed to assess genuine multimodal capabilities through visually indispensable samples, Qwen2-VL-72B attains 68.3, outperforming the previous best of 67.1 and highlighting its proficiency in integrating visual and textual information. On MMVet, which evaluates the integration of core vision-language capabilities across 16 complex multimodal tasks, Qwen2-VL-72B achieves a remarkable 74.0, significantly outperforming strong competitors including GPT-4V (67.5) and showcasing its versatility in addressing diverse multimodal challenges. In the MMT-Bench evaluation, which assesses advanced reasoning and instruction following across 32 core meta-tasks and 162 subtasks in multimodal understanding, Qwen2-VL-72B achieves 71.7, markedly surpassing the previous best (63.4) and demonstrating its prowess in applying expert knowledge and executing deliberate visual recognition, localization, reasoning, and planning. On MMBench, which evaluates fine-grained abilities across 20 dimensions, Qwen2-VL-72B exhibits strong performance, achieving 86.5 on the English test set, matching the state-of-the-art, and 86.6 on the Chinese test set, establishing a new benchmark. For MME, which measures a wide spectrum of perception and cognition abilities across 14 subtasks, Qwen2-VL-72B achieves a cumulative score of 2482.7, significantly outperforming the previous best (2414.7), underscoring its advanced capabilities in both visual perception and high-level cognition tasks.
 
 These comprehensive results underscore the Qwen2-VL series’ exceptional proficiency in general visual question answering tasks. The models demonstrate advanced capabilities in real-world spatial comprehension, genuine multimodal integration, complex reasoning, instruction following, and a broad range of perception and cognition tasks. The consistent superior performance across diverse benchmarks, particularly the outstanding results of the 72B model, positions the Qwen2-VL series as a leading solution in the field of visual question answering. Our models excel in handling visually indispensable tasks, integrating core vision-language capabilities, and demonstrating expertise across diverse multimodal scenarios, ranging from fundamental perception tasks to complex reasoning and planning. This exhaustive evaluation highlights the Qwen2-VL series’ versatility and effectiveness in addressing the multifaceted challenges posed by state-of-the-art multimodal benchmarks, thereby setting a new standard for large vision-language models.
 
 ### 3.2.2 Document and Diagrams Reading
 
-We tested our model’s OCR and document and diagram comprehension on DocVQA \[66\], ChartQA \[65\],InfoVQA \[66\], TextVQA \[87\],AI2D \[40\] datasets. The DocVQA/InfoVQA/ChartQA dataset focuses on the model’s ability to comprehend text in documents/high-resolution infographics/charts, while the TextVQA dataset examines the ability to comprehend text in naturalistic images. The OCRBench dataset is a a dataset of mixed tasks, which focuses on mathematical formula parsing and information extraction in addition to the text-based VQA. The AI2D dataset focuses on multiple-choice questions on scientific diagrams containing text. In addition, we also tested the OCR and formula recognition capabilities of our model on OCRBench \[57\], as well as the multilingual OCR capabilities of our model on the MTVQA \[92\] dataset.
+We tested our model’s OCR and document and diagram comprehension on DocVQA [66], ChartQA [65],InfoVQA [66], TextVQA [87],AI2D [40] datasets. The DocVQA/InfoVQA/ChartQA dataset focuses on the model’s ability to comprehend text in documents/high-resolution infographics/charts, while the TextVQA dataset examines the ability to comprehend text in naturalistic images. The OCRBench dataset is a a dataset of mixed tasks, which focuses on mathematical formula parsing and information extraction in addition to the text-based VQA. The AI2D dataset focuses on multiple-choice questions on scientific diagrams containing text. In addition, we also tested the OCR and formula recognition capabilities of our model on OCRBench [57], as well as the multilingual OCR capabilities of our model on the MTVQA [92] dataset.
 
 The experimental results show that our model achieves SoTA level in several metrics, including DocVQA, InfoVQA, TextVQA and OCRBench, demonstrating that our model has good comprehension of textual content in images from multiple domains.
 
@@ -291,47 +283,47 @@ In particular, our model surpasses all existing general-purpose LVLMs in multili
 
 ### 3.2.4 Mathematical Reasoning
 
-We’ve conducted experiments on the MathVista \[61\] and MathVision \[96\] datasets to assess mathematical reasoning capabilities. MathVista is a comprehensive benchmark featuring 6,141 diverse examples of mathematical and visual tasks. The MathVision dataset comprises 3,040 math problems embedded in visual contexts from actual math competitions, covering 16 mathematical disciplines and varying in difficulty across five levels. These challenges underscore the necessity for LVLMs to exhibit strong visual comprehension, a deep understanding of mathematics, and sound logical reasoning skills. The Qwen2-VL series has demonstrated superior performance on MathVista, achieving a 70.5 outperforming other LVLMs. Additionally, it has set a new open-source benchmark on MathVision with 25.9.
+We’ve conducted experiments on the MathVista [61] and MathVision [96] datasets to assess mathematical reasoning capabilities. MathVista is a comprehensive benchmark featuring 6,141 diverse examples of mathematical and visual tasks. The MathVision dataset comprises 3,040 math problems embedded in visual contexts from actual math competitions, covering 16 mathematical disciplines and varying in difficulty across five levels. These challenges underscore the necessity for LVLMs to exhibit strong visual comprehension, a deep understanding of mathematics, and sound logical reasoning skills. The Qwen2-VL series has demonstrated superior performance on MathVista, achieving a 70.5 outperforming other LVLMs. Additionally, it has set a new open-source benchmark on MathVision with 25.9.
 
 ### 3.2.5 Referring Expression Comprehension
 
-Regarding visual localization task, we evaluate Qwen2-VL on RefCOCO, RefCOCO+, and RefCOCOg datasets \[39, 64\]. The results, as depicted in Table 6, demonstrate that Qwen2-VL attains top-tier results among generalist models. Benefiting from a more rational structure design, Qwen2-VL is able to perceive details in high-resolution images, leading to significant improvements over Qwen-VL. The superiority of these models in comparison to both generalist and specialized models highlights their potential for advancing the field of visual localization and their capacity for real-world implementation in tasks requiring precise visual understanding.
+Regarding visual localization task, we evaluate Qwen2-VL on RefCOCO, RefCOCO+, and RefCOCOg datasets [39, 64]. The results, as depicted in Table 6, demonstrate that Qwen2-VL attains top-tier results among generalist models. Benefiting from a more rational structure design, Qwen2-VL is able to perceive details in high-resolution images, leading to significant improvements over Qwen-VL. The superiority of these models in comparison to both generalist and specialized models highlights their potential for advancing the field of visual localization and their capacity for real-world implementation in tasks requiring precise visual understanding.
 
 | **Type** | **Model** | **RefCOCO** | **RefCOCO+** | **RefCOCOg** |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | val | test-A | test-B | val | test-A | test-B | val | test |
-| *Generalist* | OFA-L \[97\] | 80.0 | 83.7 | 76.4 | 68.3 | 76.0 | 61.8 | 67.6 | 67.6 |
-|  | Shikra \[13\] | 87.0 | 90.6 | 80.2 | 81.6 | 87.4 | 72.1 | 82.3 | 82.2 |
-|  | Qwen-VL \[11\] | 89.4 | 92.3 | 85.3 | 83.1 | 88.3 | 77.2 | 85.6 | 85.5 |
-|  | Ferretv2 \[116\] | 92.6 | 95.0 | 88.9 | 87.4 | 92.1 | 81.4 | 89.4 | 90.0 |
-|  | CogVLM \[99\] | 92.8 | 94.8 | 89.0 | 88.7 | 92.9 | 83.4 | 89.8 | 90.8 |
-|  | InternVL2<sub>2b</sub> \[20\] | 82.3 | 88.2 | 75.9 | 73.5 | 82.8 | 63.3 | 77.6 | 78.3 |
-|  | InternVL2<sub>8b</sub> \[20\] | 87.1 | 91.1 | 80.7 | 79.8 | 87.9 | 71.4 | 82.7 | 82.7 |
-|  | InternVL2<sub>76b</sub> \[20\] | 92.2 | 94.8 | 88.4 | 88.8 | 93.1 | 82.8 | 89.5 | 90.3 |
+| *Generalist* | OFA-L [97] | 80.0 | 83.7 | 76.4 | 68.3 | 76.0 | 61.8 | 67.6 | 67.6 |
+|  | Shikra [13] | 87.0 | 90.6 | 80.2 | 81.6 | 87.4 | 72.1 | 82.3 | 82.2 |
+|  | Qwen-VL [11] | 89.4 | 92.3 | 85.3 | 83.1 | 88.3 | 77.2 | 85.6 | 85.5 |
+|  | Ferretv2 [116] | 92.6 | 95.0 | 88.9 | 87.4 | 92.1 | 81.4 | 89.4 | 90.0 |
+|  | CogVLM [99] | 92.8 | 94.8 | 89.0 | 88.7 | 92.9 | 83.4 | 89.8 | 90.8 |
+|  | InternVL2<sub>2b</sub> [20] | 82.3 | 88.2 | 75.9 | 73.5 | 82.8 | 63.3 | 77.6 | 78.3 |
+|  | InternVL2<sub>8b</sub> [20] | 87.1 | 91.1 | 80.7 | 79.8 | 87.9 | 71.4 | 82.7 | 82.7 |
+|  | InternVL2<sub>76b</sub> [20] | 92.2 | 94.8 | 88.4 | 88.8 | 93.1 | 82.8 | 89.5 | 90.3 |
 |  | Qwen2-VL<sub>2b</sub> | 87.6 | 90.6 | 82.3 | 79.0 | 84.9 | 71.0 | 81.2 | 80.3 |
 |  | Qwen2-VL<sub>7b</sub> | 91.7 | 93.6 | 87.3 | 85.8 | 90.5 | 79.5 | 87.3 | 87.8 |
 |  | Qwen2-VL<sub>72b</sub> | **93.2** | **95.3** | 90.7 | **90.1** | **93.8** | **85.6** | **89.9** | **90.4** |
-| *Specialist* | G-DINO-L \[55\] | 90.6 | 93.2 | 88.2 | 82.8 | 89.0 | 75.9 | 86.1 | 87.0 |
-|  | UNINEXT-H \[102\] | 92.6 | 94.3 | **91.5** | 85.2 | 89.6 | 79.8 | 88.7 | 89.4 |
-|  | ONE-PEACE \[98\] | 92.6 | 94.2 | 89.3 | 88.8 | 92.2 | 83.2 | 89.2 | 89.3 |
+| *Specialist* | G-DINO-L [55] | 90.6 | 93.2 | 88.2 | 82.8 | 89.0 | 75.9 | 86.1 | 87.0 |
+|  | UNINEXT-H [102] | 92.6 | 94.3 | **91.5** | 85.2 | 89.6 | 79.8 | 88.7 | 89.4 |
+|  | ONE-PEACE [98] | 92.6 | 94.2 | 89.3 | 88.8 | 92.2 | 83.2 | 89.2 | 89.3 |
 
 Table 6: Performance Comparison on Referring Expression Comprehension Task.
 
 ### 3.2.6 Video Understanding
 
-We evaluate our models on various video understanding tasks, with related benchmarks covering short videos of a few seconds to long videos of up to one hour. Table 4 presents the performance of Qwen2-VL and baseline models. Overall, Qwen2-VL demonstrates strong results across 2B, 7B, and 72B sizes, with Qwen2-VL-72B achieving the best performance on MVBench \[49\], PerceptionTest \[75\], and EgoSchema \[63\]. This showcases Qwen2-VL’s superior capabilities in video understanding tasks, and scaling up Qwen2-VL yields significant improvements. For the challenging Video-MME benchmark \[31\], which includes videos up to one hour, it is noteworthy that we limited the maximum number of frames extracted per video to 768 during evaluation, potentially impacting performance on longer videos. Future work will focus on extending Qwen2-VL to support longer sequences, thereby accommodating longer videos.
+We evaluate our models on various video understanding tasks, with related benchmarks covering short videos of a few seconds to long videos of up to one hour. Table 4 presents the performance of Qwen2-VL and baseline models. Overall, Qwen2-VL demonstrates strong results across 2B, 7B, and 72B sizes, with Qwen2-VL-72B achieving the best performance on MVBench [49], PerceptionTest [75], and EgoSchema [63]. This showcases Qwen2-VL’s superior capabilities in video understanding tasks, and scaling up Qwen2-VL yields significant improvements. For the challenging Video-MME benchmark [31], which includes videos up to one hour, it is noteworthy that we limited the maximum number of frames extracted per video to 768 during evaluation, potentially impacting performance on longer videos. Future work will focus on extending Qwen2-VL to support longer sequences, thereby accommodating longer videos.
 
 ### 3.2.7 Visual Agent
 
-Qwen2-VL is evaluated first for its ability to interact with the environment via function calls and then for its capacity to complete complex sequential decision tasks through multiple rounds of interaction. The implementation is based on the Qwen-Agent framework \[77\].
+Qwen2-VL is evaluated first for its ability to interact with the environment via function calls and then for its capacity to complete complex sequential decision tasks through multiple rounds of interaction. The implementation is based on the Qwen-Agent framework [77].
 
 #### Function Calling
 
-Unlike function calling in LLMs \[103, 88, 18\], function calling in LVLMs often involves extracting information from visual cues. Due to the absence of public benchmarks for evaluating the capabilities of LVLMs in function calling, we constructed our internal evaluation dataset.
+Unlike function calling in LLMs [103, 88, 18], function calling in LVLMs often involves extracting information from visual cues. Due to the absence of public benchmarks for evaluating the capabilities of LVLMs in function calling, we constructed our internal evaluation dataset.
 
-To construct the evaluation dataset, we undertook the following procedures \[18\]: Scene Categorization, Image Collection, Image Content Extraction, and Question/Functions/Arguments Generation. Firstly, we classified scenes into categories based on different visual applications. Subsequently, we downloaded and meticulously selected high-quality, representative images from the internet for each category. Thereafter, utilizing an advanced LVLM \[11\], we analyzed each image to extract key visual elements and textual information. Finally, based on the content information from the images, we used an advanced LLM \[104\] to generate a series of questions that required specific functions to answer, along with specifying the input parameters needed for these function calls.
+To construct the evaluation dataset, we undertook the following procedures [18]: Scene Categorization, Image Collection, Image Content Extraction, and Question/Functions/Arguments Generation. Firstly, we classified scenes into categories based on different visual applications. Subsequently, we downloaded and meticulously selected high-quality, representative images from the internet for each category. Thereafter, utilizing an advanced LVLM [11], we analyzed each image to extract key visual elements and textual information. Finally, based on the content information from the images, we used an advanced LLM [104] to generate a series of questions that required specific functions to answer, along with specifying the input parameters needed for these function calls.
 
-Similar to the function calling evaluation method in LLMs \[103\], we designed two metrics to evaluate the accuracy of the function selection and the correctness of the arguments input. Specifically, Type Match(TM), is calculated as the ratio of times the model successfully invoked the correct function to the total number of calls attempted. Exact Match(EM), for each function calling, we checked whether the arguments passed to the function exactly matched those recorded in the image’s content information, calculating this correctness ratio.
+Similar to the function calling evaluation method in LLMs [103], we designed two metrics to evaluate the accuracy of the function selection and the correctness of the arguments input. Specifically, Type Match(TM), is calculated as the ratio of times the model successfully invoked the correct function to the total number of calls attempted. Exact Match(EM), for each function calling, we checked whether the arguments passed to the function exactly matched those recorded in the image’s content information, calculating this correctness ratio.
 
 As shown in Table 5, the performance of Qwen2-VL in both Type Match(93.1 vs. 90.2) and Exact Match(53.2 vs. 50.0) over GPT-4o substantiates the efficacy of Qwen2-VL’s capability in function calling, thereby underscoring its significant potential for application expansion through external tool integration.
 
@@ -339,15 +331,15 @@ The evaluation results demonstrated that GPT-4o underperformed, primarily due to
 
 #### UI Operations/Games/Robotics/Navigation
 
-To assess Qwen2-VL’s ability to generally handle complex tasks, we conduct evaluations across multiple VL agent tasks, including mobile operations \[117, 81, 62, 80\], robotic control \[42, 84, 37, 59, 38, 35\], card games \[113\], and vision-language navigation \[5, 76\]. As these tasks need multiple actions to complete tasks, we keep the history (observation, action) through Qwen2-VL supports a 32K context length, then append each new observation image after every action, enabling continuous reasoning about subsequent steps.
+To assess Qwen2-VL’s ability to generally handle complex tasks, we conduct evaluations across multiple VL agent tasks, including mobile operations [117, 81, 62, 80], robotic control [42, 84, 37, 59, 38, 35], card games [113], and vision-language navigation [5, 76]. As these tasks need multiple actions to complete tasks, we keep the history (observation, action) through Qwen2-VL supports a 32K context length, then append each new observation image after every action, enabling continuous reasoning about subsequent steps.
 
-**UI Operations:** we evaluate Qwen2-VL using the AITZ task \[117\], which constructs a core clean test set derived from AITW \[81\]. Based on common operation patterns of phone, we define actions such as tap, input and swipe \[81\] for Qwen2-VL to interact with on-screen icons for task completion. For example, when Qwen2-VL is tasked with finding a pizza restaurant nearby by Google Maps, it should input "pizza" in the search term, swipe to select the appropriate restaurant, and tap the corresponding link. Following the AITZ setting, we report both type match (correctness of tap, input, or swipe) and exact match (correctness of tap location, input text, or swipe direction). With the support of grounding capability on UI, Qwen2-VL surpasses GPT-4 and previous SoTA \[117, 114\].
+**UI Operations:** we evaluate Qwen2-VL using the AITZ task [117], which constructs a core clean test set derived from AITW [81]. Based on common operation patterns of phone, we define actions such as tap, input and swipe [81] for Qwen2-VL to interact with on-screen icons for task completion. For example, when Qwen2-VL is tasked with finding a pizza restaurant nearby by Google Maps, it should input "pizza" in the search term, swipe to select the appropriate restaurant, and tap the corresponding link. Following the AITZ setting, we report both type match (correctness of tap, input, or swipe) and exact match (correctness of tap location, input text, or swipe direction). With the support of grounding capability on UI, Qwen2-VL surpasses GPT-4 and previous SoTA [117, 114].
 
-**Robotic Control:** we evaluate Qwen2-VL on the ALFRED task \[84\] in AI2THOR \[42\]. The task requires agent to perform complex household tasks, such as toasting bread and slicing an apple to prepare a meal. To work in the virtual environment, we define high-level actions (GotoLocation, Pickup, PutDown, Open, Close, Clean, Heat, Cool, Slice) \[85\] as the action set. Moreover, agent needs to localize objects for manipulation (e.g., it can only pick up an apple if the apple is recognized). To improve the accuracy of manipulation, we integrate SAM \[41\]. ALFRED task reports task success rate (SR) (e.g., preparing dinner) and sub-goal completion metrics (GC) (e.g., whether the bread is toasted or the apple is sliced). Qwen2-VL slightly outperforms the previously specialized model ThinkBot \[59\] on the valid-unseen set.
+**Robotic Control:** we evaluate Qwen2-VL on the ALFRED task [84] in AI2THOR [42]. The task requires agent to perform complex household tasks, such as toasting bread and slicing an apple to prepare a meal. To work in the virtual environment, we define high-level actions (GotoLocation, Pickup, PutDown, Open, Close, Clean, Heat, Cool, Slice) [85] as the action set. Moreover, agent needs to localize objects for manipulation (e.g., it can only pick up an apple if the apple is recognized). To improve the accuracy of manipulation, we integrate SAM [41]. ALFRED task reports task success rate (SR) (e.g., preparing dinner) and sub-goal completion metrics (GC) (e.g., whether the bread is toasted or the apple is sliced). Qwen2-VL slightly outperforms the previously specialized model ThinkBot [59] on the valid-unseen set.
 
-**Card Games:** we leverage the card game environment from RL4VLM \[113\] to assess Qwen2-VL’s performance in a series of card-based games: Number Line, BlackJack, EZPoint, and Point24. Each game presents distinct challenges: (1) reaching a target number using +1 or -1 operations, (2) drawing or holding cards to compete against the dealer, (3) applying basic arithmetic operations to reach a total of 12, and (4) using arithmetic operations to achieve a total of 24. We report the success rate of the tasks. They not only evaluate agent capabilities but also require strong OCR skills to recognize these cards and understand the progression of the game. Qwen2-VL demonstrates superior performance across all tasks.
+**Card Games:** we leverage the card game environment from RL4VLM [113] to assess Qwen2-VL’s performance in a series of card-based games: Number Line, BlackJack, EZPoint, and Point24. Each game presents distinct challenges: (1) reaching a target number using +1 or -1 operations, (2) drawing or holding cards to compete against the dealer, (3) applying basic arithmetic operations to reach a total of 12, and (4) using arithmetic operations to achieve a total of 24. We report the success rate of the tasks. They not only evaluate agent capabilities but also require strong OCR skills to recognize these cards and understand the progression of the game. Qwen2-VL demonstrates superior performance across all tasks.
 
-**Vision-Language Navigation:** we evaluate Qwen2-VL on the Vision-and-Language Navigation (VLN) task using the R2R \[5\] and REVERIE \[76\]. In VLN, the model must autonomously determine the next location based on instruction, current observations. We report the success rate (SR) of VLM in reaching the predetermined destination for this task. The performance of Qwen2-VL is comparable to that of GPT-4o, but both models fall significantly behind current specialized VLN models \[16, 86\]. We attribute this gap to the incomplete and unstructured map information generated by the model from multiple images. Accurately modeling maps and locations in a 3D environment remains a major challenge for multimodal models.
+**Vision-Language Navigation:** we evaluate Qwen2-VL on the Vision-and-Language Navigation (VLN) task using the R2R [5] and REVERIE [76]. In VLN, the model must autonomously determine the next location based on instruction, current observations. We report the success rate (SR) of VLM in reaching the predetermined destination for this task. The performance of Qwen2-VL is comparable to that of GPT-4o, but both models fall significantly behind current specialized VLN models [16, 86]. We attribute this gap to the incomplete and unstructured map information generated by the model from multiple images. Accurately modeling maps and locations in a 3D environment remains a major challenge for multimodal models.
 
 ## 3.3 Ablation Study
 
@@ -369,7 +361,7 @@ Table 7: Qwen2-VL-7B under fixed/dynamic image tokens. Adjusting image sizes onl
 
 Figure 4: Qwen2-VL-7B with different min_pixels. Small images are upscaled to surpass a specified min_pixels threshold before input into the model. Increasing the image size within a reasonable range shows enhanced performance on perceptual tasks like InfoVQA, HallusionBench, and OCRBench.
 
-As shown in Table 7, we compare the performance between dynamic resolution and fixed resolution. For fixed resolution, we resize the images to ensure a constant number of image tokens being input to the model, rather than resizing to a specific height and width, as this would distort the original aspect ratio. For dynamic resolution, we only set min_pixels$=100\times28\times28$ and max_pixels$=16384\times28\times28$, allowing the number of image tokens depend primarily on the image’s native resolution. It can be observed that adjusting image sizes only results in small perturbations in performance, demonstrating the model robustness to varying image sizes. Moreover, dynamic resolution approach is more efficient. We can observe that no single fixed resolution achieves optimal performance across all benchmarks. In contrast, the dynamic resolution approach consistently achieves top-tier performance while consuming fewer tokens on average.
+As shown in Table 7, we compare the performance between dynamic resolution and fixed resolution. For fixed resolution, we resize the images to ensure a constant number of image tokens being input to the model, rather than resizing to a specific height and width, as this would distort the original aspect ratio. For dynamic resolution, we only set min_pixels $=100\times 28\times 28$ and max_pixels $=16384\times 28\times 28$, allowing the number of image tokens depend primarily on the image’s native resolution. It can be observed that adjusting image sizes only results in small perturbations in performance, demonstrating the model robustness to varying image sizes. Moreover, dynamic resolution approach is more efficient. We can observe that no single fixed resolution achieves optimal performance across all benchmarks. In contrast, the dynamic resolution approach consistently achieves top-tier performance while consuming fewer tokens on average.
 
 Additionally, we observe that merely increasing the image size does not always lead to improved performance. It is more important to choose an appropriate resolution for different images. As detailed in Figure 4, we upscale small images to surpass a specified min_pixels threshold. Evaluations on upscaled images shows enhanced performance on perceptual tasks like InfoVQA, HallusionBench, and OCRBench. We attribute these gains to increased computational load. However, for OCRBench, a too-high min_pixels value leads to a severe performance decline. This is likely because OCRBench contains numerous extremely small images, and excessive enlargement causes these images to deviate from the training data distribution, turning them into out-of-distribution samples. In contrast, the effect of increasing min_pixels on the MMMU benchmark is negligible. We hypothesize that the performance bottleneck in MMMU is more related to the model’s reasoning capability rather than image resolution.
 
@@ -397,11 +389,11 @@ Figure 6: Model Performance Scaling Across Capabilities and Training Progress. A
 
 We evaluate the performance of models of varying scales across multiple capability dimensions. Specifically, we categorize these dimensions into complex college-level problem-solving, mathematical abilities, document and table comprehension, general scenario question-answering, and video comprehension. The overall capability of a model is assessed by averaging its scores across different benchmarks associated with each dimension.
 
-In particular, we use the MMMU \[111\] benchmark to represent college-level problem-solving ability, while the average scores from MathVista \[61\] and MathVision \[96\] serve as indicators of mathematical ability. For general scenario question-answering, we compute the average score across the RealWorldQA \[100\], MMBench-V1.1 \[56\], MMT-Bench \[109\], HallBench \[32\], MMVet \[110\], and MMStar \[15\] benchmarks. Document and table comprehension capability is reflected through the average score from benchmarks like DocVQA \[66\], InfoVQA \[66\], ChartQA \[65\], TextVQA \[87\], OCRBench \[57\], and MTVQA \[92\]. Lastly, video comprehension ability is measured by averaging scores across MVBench \[49\], PerceptionTest \[75\], EgoSchema \[63\], and Video-MME \[31\].
+In particular, we use the MMMU [111] benchmark to represent college-level problem-solving ability, while the average scores from MathVista [61] and MathVision [96] serve as indicators of mathematical ability. For general scenario question-answering, we compute the average score across the RealWorldQA [100], MMBench-V1.1 [56], MMT-Bench [109], HallBench [32], MMVet [110], and MMStar [15] benchmarks. Document and table comprehension capability is reflected through the average score from benchmarks like DocVQA [66], InfoVQA [66], ChartQA [65], TextVQA [87], OCRBench [57], and MTVQA [92]. Lastly, video comprehension ability is measured by averaging scores across MVBench [49], PerceptionTest [75], EgoSchema [63], and Video-MME [31].
 
 As illustrated in Figure 6(a), there is a consistent improvement in performance with increasing model size, particularly with respect to mathematical abilities, which show a positive correlation with the number of model parameters. On the other hand, for optical character recognition (OCR)-related tasks, even smaller-scale models exhibit relatively strong performance.
 
-As shown in Figure 6(b), we visualize the relationship between model performance and the number of training tokens during the second stage of pretraining for Qwen2-VL-7B. As the number of training tokens increases, the model performance improves; however, performance on vision question answering (VQA) tasks exhibits some fluctuation. In contrast, for tasks such as AI2D \[40\] and InfoVQA \[66\]—both of which involve understanding textual and graphical information in images—the model performance shows steady improvement as training data is augmented.
+As shown in Figure 6(b), we visualize the relationship between model performance and the number of training tokens during the second stage of pretraining for Qwen2-VL-7B. As the number of training tokens increases, the model performance improves; however, performance on vision question answering (VQA) tasks exhibits some fluctuation. In contrast, for tasks such as AI2D [40] and InfoVQA [66]—both of which involve understanding textual and graphical information in images—the model performance shows steady improvement as training data is augmented.
 
 # 4 Conclusion
 
@@ -411,7 +403,7 @@ We have made the Qwen2-VL model weights openly accessible, which enables researc
 
 # Acknowledgements
 
-We express our gratitude to Juan Zhu, Fan Hong, Jie Zhang, Yong Li of Alibaba Cloud’s PAI team \[4\] for supporting the training infrastructure of Qwen2-VL. This work was also supported by Qwen LLM team \[104\], and we especially thank Na Ni, Yichang Zhang, Jianxin Ma, Bowen Yu, Zheren Fu for their data contribution and insightful discussion.
+We express our gratitude to Juan Zhu, Fan Hong, Jie Zhang, Yong Li of Alibaba Cloud’s PAI team [4] for supporting the training infrastructure of Qwen2-VL. This work was also supported by Qwen LLM team [104], and we especially thank Na Ni, Yichang Zhang, Jianxin Ma, Bowen Yu, Zheren Fu for their data contribution and insightful discussion.
 
 ## References
 
@@ -455,7 +447,7 @@ We express our gratitude to Juan Zhu, Fan Hong, Jie Zhang, Yong Li of Alibaba Cl
 
 [20] Zhe Chen, Weiyun Wang, Hao Tian, Shenglong Ye, Zhangwei Gao, Erfei Cui, Wenwen Tong, Kongzhi Hu, Jiapeng Luo, Zheng Ma, et al. Internvl2: Better than the best—expanding performance boundaries of open-source multimodal models with the progressive scaling strategy, 2024. URL <https://internvl.github.io/blog/2024-07-02-InternVL-2.0>.
 
-[21] Wei-Lin Chiang, Zhuohan Li, Zi Lin, Ying Sheng, Zhanghao Wu, Hao Zhang, Lianmin Zheng, Siyuan Zhuang, Yonghao Zhuang, Joseph E. Gonzalez, Ion Stoica, and Eric P. Xing. Vicuna: An open-source chatbot impressing gpt-4 with 90%\* chatgpt quality, 2023. URL <https://lmsys.org/blog/2023-03-30-vicuna/>.
+[21] Wei-Lin Chiang, Zhuohan Li, Zi Lin, Ying Sheng, Zhanghao Wu, Hao Zhang, Lianmin Zheng, Siyuan Zhuang, Yonghao Zhuang, Joseph E. Gonzalez, Ion Stoica, and Eric P. Xing. Vicuna: An open-source chatbot impressing gpt-4 with 90%* chatgpt quality, 2023. URL <https://lmsys.org/blog/2023-03-30-vicuna/>.
 
 [22] Wenliang Dai, Junnan Li, Dongxu Li, Anthony Meng Huat Tiong, Junqi Zhao, Weisheng Wang, Boyang Li, Pascale Fung, and Steven Hoi. Instructblip: Towards general-purpose vision-language models with instruction tuning. *arXiv:2305.06500*, 2023.
 
@@ -749,7 +741,7 @@ Figure 24: Our models were able to locate specific elements within images, such 
 
 ![](images/c6c70e2658e045505e160a3eb38effd1aee6d4e7d7ae330341cc2a29f745da1a.webp)
 
-Figure 25: Our model is capable of annotating and posing questions regarding the content present in webpage screenshots, demonstrating its potential as a visual agent. Image source:  [105]
+Figure 25: Our model is capable of annotating and posing questions regarding the content present in webpage screenshots, demonstrating its potential as a visual agent. Image source: [105]
 
 ![](images/21093280b99e6cb28bd5140e7b70b62a36128638753f713e5ee42c6a920caf3c.webp)
 
@@ -795,90 +787,98 @@ y = np.sum([p[i] * E(x, i) for i in top_experts])
 p, top_experts, y
 ```
 
-(array(\[0.01165623, 0.03168492, 0.08612854, 0.23412166, 0.63640865\]), array(\[4, 3, 2\]), 31.451165958047895)
+(array([0.01165623, 0.03168492, 0.08612854, 0.23412166, 0.63640865]), array([4, 3, 2]), 31.451165958047895)
 
-The probabilities assigned to each expert based on the input vector (**x**) are: (**p** = \[0.01165623, 0.03168492, 0.08612854, 0.23412166, 0.63640865\]).
+The probabilities assigned to each expert based on the input vector (**x**) are: (**p** = [0.01165623, 0.03168492, 0.08612854, 0.23412166, 0.63640865]).
 
-The top (k = 3) experts selected based on these probabilities are the experts with indices 4, 3, and 2 (in descending order of probability). The output (**y**) computed as a weighted sum of the outputs of these top experts is approximately 31.4512.
+The top ($k = 3$) experts selected based on these probabilities are the experts with indices 4, 3, and 2 (in descending order of probability). The output (**y**) computed as a weighted sum of the outputs of these top experts is approximately 31.4512.
 
 This example demonstrates a simple implementation of the MoE model’s operation. In a real-world scenario, the gating network ($G$) and the experts ($E_i$) would be more complex, involving neural network layers and potentially non-linear transformations.
 
-Figure 29: The model understood the formula, implemented the code as required, and successfully executed it in the code interpreter to obtain the results. Image source:  \[27\]
+Figure 29: The model understood the formula, implemented the code as required, and successfully executed it in the code interpreter to obtain the results. Image source: [27]
 
 ![image](images/765ee9b4e3e23a28fa53156c7cf49ded52111f0a3618d95707c7916bb040abd0.webp) You are a helpful assistant.\
-\# Actions\
-\## You have the following actions.\
-\### Click\
-Click: A quick, light fingertip press that commands, selects, or navigates through a phone’s user interface. Parameters: \[{"name": "point", "description": "The specific point of interest on the screen, marked by the coordinate (x, y)." "required": true, "schema": "string"}\]\
-\### Type\
-Type: Engaging with a smartphone’s interface by entering text for various purposes like messaging, searching, or command execution. Parameters: \[{ "name": "text", "description": "The text to be typed on a smartphone.", "required": true, "schema": "string"}\]\
-\### Swipe\
-Swipe: Touch the screen and move your finger to a new location for new content. Parameters: \["name": "direction", "description": "Determine the swipe route from the cardinal directions: up, down, left, or right." "required": true, "schema": "string", "choices": \["up", "down", "left", "right"\]\]\
-\### Back\
-Back: Go in reverse to the prior interface or exiting the current context Parameters: \[\]\
-\### Home\
-Home: Return to the device’s home screen from any application or task. Parameters: \[\]\
-\### Enter\
-Enter: Execute a command to confirm inputs or selections. Parameters: \[\]\
-\### Done\
-Done: Indicate the completion of a task. Parameters: \[\]\
 
-\## Continuously take action until the task is completed.\
-\*FUNCTION\*: The action to take, should be one of {Click,Type,Swipe,Back,Home,Enter,Done}\
-\*ARGS\*: The input of the action.\
-\*RESULT\*: Action results.\
-\*RETURN\*: Reply based on action results. Your task is: What’s a good restaurant in San Diego?\
-[Screenshot_1] The screen shows the email setup page, which is not relevant to finding a restaurant. Possible actions are to exit the em ail setup and navigate to a search engine or map application where I can look up restaurants in San Diego. \*FUNCTION\*: Home \*ARGS\*: {}\
-\*RESULT\*: [Screenshot_2]\
-\*RETURN\*: The screen shows the home screen with various apps, including Google Chrome and Maps which could be used to search for a restaurant in San Diego. Possible actions are to tap on the Google Chrome app to open it and then use it to search for a good restaurant in San Diego.\
-\*FUNCTION\*: Click \*ARGS\*: {"point": "(687, 792)"}\
-\*RESULT\*: [Screenshot_4]\
-\*RETURN\*: The current screen shows search results for skateboards, which is not related to the query about finding a good restaurant in San Diego. Possible actions are to click on the Google search bar at the top of the screen and enter the correct search term "good restaurant in San Diego" to find relevant information.\
-\*FUNCTION\*: Click \*ARGS\*: {"point": " (596, 213)"}\
-\*RESULT\*: [Screenshot_6]\
-\*RETURN\*: The current screen shows search suggestions related to skateboard speeds, which is not relevant to the query about finding a good restaurant in San Diego. Possible actions are to click on the "X" button to he correct query for finding a good restaurant in San Diego.\
-\*FUNCTION\*: Click \*ARGS\*: {"point": "(927, 135)"}\
-\*RESULT\*: [Screenshot_8]\
-\*RETURN\*: The screen shows the Google search bar with a list of previous searches, none of which are related to finding a restauran t in San Diego. Possible actions are to type "good restaurant in San Diego" into the search bar and then press enter to perform the search.\
-\*FUNCTION\*: Type \*ARGS\*: {"text": "What’s a good restaurant in San Diego?"}\
-\*RESULT\*: [Screenshot_9]\
-\*RETURN\*: The screen shows a list of search suggestions related to finding good restaurants in San Diego, indicating that the user has typed in a query but not yet executed it. Possible actions are to select one of the suggested searches or press enter on the keyboard to execute the current search and view the results.\
-\*FUNCTION\*: Enter \*ARGS\*: {}\
-\*RESULT\*: [Screenshot_10]\
-\*RETURN\*: The screen shows a list of top-rated restaurants in San Diego with details such as ratings, price range, and opening hours. Possible actions are to stop and set the query as completed.\
-\*FUNCTION\*: Done \*ARGS\*: {}
+```text
+# Actions
+## You have the following actions.
+### Click
+Click: A quick, light fingertip press that commands, selects, or navigates through a phone’s user interface. Parameters: [{"name": "point", "description": "The specific point of interest on the screen, marked by the coordinate (x, y)." "required": true, "schema": "string"}]
+### Type
+Type: Engaging with a smartphone’s interface by entering text for various purposes like messaging, searching, or command execution. Parameters: [{ "name": "text", "description": "The text to be typed on a smartphone.", "required": true, "schema": "string"}]
+### Swipe
+Swipe: Touch the screen and move your finger to a new location for new content. Parameters: ["name": "direction", "description": "Determine the swipe route from the cardinal directions: up, down, left, or right." "required": true, "schema": "string", "choices": ["up", "down", "left", "right"]]
+### Back
+Back: Go in reverse to the prior interface or exiting the current context Parameters: []
+### Home
+Home: Return to the device’s home screen from any application or task. Parameters: []
+### Enter
+Enter: Execute a command to confirm inputs or selections. Parameters: []
+### Done
+Done: Indicate the completion of a task. Parameters: []
+
+## Continuously take action until the task is completed.
+*FUNCTION*: The action to take, should be one of {Click,Type,Swipe,Back,Home,Enter,Done}
+*ARGS*: The input of the action.
+*RESULT*: Action results.
+*RETURN*: Reply based on action results. Your task is: What’s a good restaurant in San Diego?
+[Screenshot_1] The screen shows the email setup page, which is not relevant to finding a restaurant. Possible actions are to exit the email setup and navigate to a search engine or map application where I can look up restaurants in San Diego. *FUNCTION*: Home *ARGS*: {}
+*RESULT*: [Screenshot_2]
+*RETURN*: The screen shows the home screen with various apps, including Google Chrome and Maps which could be used to search for a restaurant in San Diego. Possible actions are to tap on the Google Chrome app to open it and then use it to search for a good restaurant in San Diego.
+*FUNCTION*: Click *ARGS*: {"point": "(687, 792)"}
+*RESULT*: [Screenshot_4]
+*RETURN*: The current screen shows search results for skateboards, which is not related to the query about finding a good restaurant in San Diego. Possible actions are to click on the Google search bar at the top of the screen and enter the correct search term "good restaurant in San Diego" to find relevant information.
+*FUNCTION*: Click *ARGS*: {"point": " (596, 213)"}
+*RESULT*: [Screenshot_6]
+*RETURN*: The current screen shows search suggestions related to skateboard speeds, which is not relevant to the query about finding a good restaurant in San Diego. Possible actions are to click on the "X" button to he correct query for finding a good restaurant in San Diego.
+*FUNCTION*: Click *ARGS*: {"point": "(927, 135)"}
+*RESULT*: [Screenshot_8]
+*RETURN*: The screen shows the Google search bar with a list of previous searches, none of which are related to finding a restaurant in San Diego. Possible actions are to type "good restaurant in San Diego" into the search bar and then press enter to perform the search.
+*FUNCTION*: Type *ARGS*: {"text": "What’s a good restaurant in San Diego?"}
+*RESULT*: [Screenshot_9]
+*RETURN*: The screen shows a list of search suggestions related to finding good restaurants in San Diego, indicating that the user has typed in a query but not yet executed it. Possible actions are to select one of the suggested searches or press enter on the keyboard to execute the current search and view the results.
+*FUNCTION*: Enter *ARGS*: {}
+*RESULT*: [Screenshot_10]
+*RETURN*: The screen shows a list of top-rated restaurants in San Diego with details such as ratings, price range, and opening hours. Possible actions are to stop and set the query as completed.
+*FUNCTION*: Done *ARGS*: {}
+```
 
 Figure 30: Qwen2-VL as an agent understands the query with respect to UI operation, utilizes the pre-defined actions in system message, and fulfill the task step-by-step.
 
 ![image](images/55be5aab89e46b42c386cd52e4c87e16c381a4668b354dd38de6f7169eb94c61.webp) You are a helpful assistant.\
-\# Actions\
-\## You have the following actions.\
-\### Hit\
-Hit: Get a new card. Parameters: \[\]\
-\### Stand\
-Stand: Stop to get a new card. Parameters: \[\]\
-\## Continuously take action until the task is completed.\
-\*FUNCTION\*: The action to take, should be one of {Hit,Stand}\
-\*ARGS\*: The input of the action.\
-\*RESULT\*: Action results.\
-\*RETURN\*: Reply based on action results.
 
-You are a blackjack player. You are observing the current game state in the image. With the given functions, your goal is to dealer by getting as close to 21 points as possible without exceeding it.\
+```text
+# Actions
+## You have the following actions.
+### Hit
+Hit: Get a new card. Parameters: []
+### Stand
+Stand: Stop to get a new card. Parameters: []
+## Continuously take action until the task is completed.
+*FUNCTION*: The action to take, should be one of {Hit,Stand}
+*ARGS*: The input of the action.
+*RESULT*: Action results.
+*RETURN*: Reply based on action results.
+```
+
+```text
+You are a blackjack player. You are observing the current game state in the image. With the given functions, your goal is to dealer by getting as close to 21 points as possible without exceeding it.
 [Screenshot_1]
 
-I have 8 points, and the dealer has 10 points. I should hit.\
-\*FUNCTION\*: Hit \*ARGS\*: {}\
-\*RESULT\*:\
-[Screenshot_2]\
-\*RETURN\*: I have 15 points, and the dealer has 10 points. I should hit.\
-\*FUNCTION\*: Hit \*ARGS\*: {}\
-\*RESULT\*:\
-[Screenshot_3]\
-\*RETURN\*: I have 17 points, and the dealer has 10 points. I should stand.\
-\*FUNCTION\*: Stand \*ARGS\*: {}\
-\*RESULT\*: Dealer Card: Q, 5, Q. The total point of dealer is 25 \> 21.\
-Player Card: 4, 4, 7, 2. The total point of player is 17.\
+I have 8 points, and the dealer has 10 points. I should hit.
+*FUNCTION*: Hit *ARGS*: {}
+*RESULT*:
+[Screenshot_2]
+*RETURN*: I have 15 points, and the dealer has 10 points. I should hit.
+*FUNCTION*: Hit *ARGS*: {}
+*RESULT*:
+[Screenshot_3]
+*RETURN*: I have 17 points, and the dealer has 10 points. I should stand.
+*FUNCTION*: Stand *ARGS*: {}
+*RESULT*: Dealer Card: Q, 5, Q. The total point of dealer is 25 > 21.
+Player Card: 4, 4, 7, 2. The total point of player is 17.
 Player win!
+```
 
 Figure 31: Qwen2-VL recognizes these cards and utilizes Hit and Stand to play the blackjack.
 

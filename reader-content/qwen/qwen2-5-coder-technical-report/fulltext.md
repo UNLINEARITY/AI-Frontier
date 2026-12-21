@@ -10,29 +10,28 @@ arxiv_main_tex: main.tex
 ---
 # Qwen2.5-Coder Technical Report
 
-Binyuan Hui\*Jian Yang\*Zeyu Cui\*Jiaxi Yang\*\
-Dayiheng LiuLei ZhangTianyu LiuJiajun ZhangBowen YuKeming Lu\
-Kai DangYang FanYichang ZhangAn YangRui MenFei Huang\
-Bo ZhengYibo MiaoShanghaoran QuanYunlong Feng\
-Xingzhang RenXuancheng RenJingren ZhouJunyang Lin$^{\dag}$\
-**Qwen TeamAlibaba Group**
+Binyuan Hui<sup>\*</sup> Jian Yang<sup>\*</sup> Zeyu Cui<sup>\*</sup> Jiaxi Yang<sup>\*</sup>\
+Dayiheng Liu Lei Zhang Tianyu Liu Jiajun Zhang Bowen Yu Keming Lu\
+Kai Dang Yang Fan Yichang Zhang An Yang Rui Men Fei Huang\
+Bo Zheng Yibo Miao Shanghaoran Quan Yunlong Feng\
+Xingzhang Ren Xuancheng Ren Jingren Zhou Junyang Lin<sup>†</sup>\
+**Qwen Team**\
+**Alibaba Group**
+
+<sup>\*</sup>Equal core contribution, <sup>†</sup>Corresponding author
 
 **Abstract**
 
 In this report, we introduce the Qwen2.5-Coder series, a significant upgrade from its predecessor, CodeQwen1.5. This series includes six models: Qwen2.5-Coder-(0.5B/1.5B/3B/7B/14B/32B). As a code-specific model, Qwen2.5-Coder is built upon the Qwen2.5 architecture and continues pretrained on a vast corpus of over 5.5 trillion tokens. Through meticulous data cleaning, scalable synthetic data generation, and balanced data mixing, Qwen2.5-Coder demonstrates impressive code generation capabilities while retaining general and math skills. These models have been evaluated on a wide range of code-related tasks, achieving state-of-the-art (SOTA) performance across more than 10 benchmarks, including code generation, completion, reasoning, and repair, consistently outperforming larger models of the same model size. We believe that the release of the Qwen2.5-Coder series will advance research in code intelligence and, with its permissive licensing, support wider adoption by developers in real-world applications.
 
-|     |                                                 |
-|----:|:------------------------------------------------|
-|     | <https://hf.co/Qwen/Qwen2.5-Coder-32B-Instruct> |
-|     | <https://github.com/QwenLM/Qwen2.5-Coder>       |
+- <https://hf.co/Qwen/Qwen2.5-Coder-32B-Instruct>
+- <https://github.com/QwenLM/Qwen2.5-Coder>
 
 ![](images/4b688b1f3019c38d0e57c030bc477a8ac63a074b2515886c991ac9cec2cf42aa.webp)
 
-0.1
-
 # 1 Introduction
 
-With the rapid development of large language models (LLMs) \[7, 1, 45, 17, 27, 5, 49, 3, 38\], code-specific language models have garnered significant attention in the community. Built upon pre-trained LLMs, code LLMs such as the StarCoder series \[29, 35\], CodeLlama series \[42\], DeepSeek-Coder series \[22\], CodeQwen1.5 \[40\], and CodeStral \[37\], have demonstrated superior performance in coding evaluations \[11, 4, 8, 26, 33, 30, 23, 48\]. However, in comparison with the recently state-of-the-art proprietary LLMs, Claude-3.5-Sonnet \[3\] and GPT-4o \[38\], the code LLMs are still falling behind, either open-source or proprietary models.
+With the rapid development of large language models (LLMs) [7, 1, 45, 17, 27, 5, 49, 3, 38], code-specific language models have garnered significant attention in the community. Built upon pre-trained LLMs, code LLMs such as the StarCoder series [29, 35], CodeLlama series [42], DeepSeek-Coder series [22], CodeQwen1.5 [40], and CodeStral [37], have demonstrated superior performance in coding evaluations [11, 4, 8, 26, 33, 30, 23, 48]. However, in comparison with the recently state-of-the-art proprietary LLMs, Claude-3.5-Sonnet [3] and GPT-4o [38], the code LLMs are still falling behind, either open-source or proprietary models.
 
 Building upon our previous work, CodeQwen1.5, we are excited to introduce **Qwen2.5-Coder**, a new series of language models designed to achieve top-tier performance in coding tasks at various model sizes. Qwen2.5-Coder models are derived from the Qwen2.5 LLMs, inheriting their advanced architecture and tokenizer. These models are trained on extensive datasets and further fine-tuned on carefully curated instruction datasets specifically designed for coding tasks. We are committed to fostering research and innovation in the field of code LLMs, coding agents, and coding assistant applications. Therefore, we release the ***Powerful***, ***Diverse***, and ***Practical*** Qwen2.5-Coder series, dedicated to continuously promoting the development of Open CodeLLMs. (1) ***Powerful***: Qwen2.5-Coder-32B-Instruct has become the current SOTA open-source code model, matching the coding capabilities of GPT-4o. While demonstrating strong and comprehensive coding abilities, it also possesses good general and mathematical skills. (2) ***Diverse***: Qwen2.5-Coder series brings six model sizes, including 0.5B/1.5B/3B/7B/14B/32B. Qwen2.5-Coder has covered six mainstream model sizes to meet the needs of different developers. (3) ***Practical***: We explore the practicality of Qwen2.5-Coder in two scenarios, including code assistants and Artifacts, with some examples showcasing the potential applications of Qwen2.5-Coder in real-world scenarios
 
@@ -48,19 +47,19 @@ The architecture of Qwen2.5-Coder is derived directly from Qwen2.5. Table 1 out
 
 #### Tokenization
 
-Qwen2.5-Coder inherits the vocabulary from Qwen2.5 but introduces several special tokens to help the model better understand code. Table 2 presents an overview of the special tokens added during training to better capture different forms of code data. These tokens serve specific purposes in the code-processing pipeline. For instance, `<|endoftext|>` marks the end of a text or sequence, while the `<|fim_prefix|>`, `<|fim_middle|>`, and `<|fim_suffix|>` tokens are used to implement the Fill-in-the-Middle (FIM) \[6\] technique, where a model predicts the missing parts of a code block. Additionally, `<|fim_pad|>` is used for padding during FIM operations. Other tokens include `<|repo_name|>`, which identifies repository names, and `<|file_sep|>`, used as a file separator to better manage repository-level information. These tokens are essential in helping the model learn from diverse code structures and enable it to handle longer and more complex contexts during both file-level and repo-level pretraining.
+Qwen2.5-Coder inherits the vocabulary from Qwen2.5 but introduces several special tokens to help the model better understand code. Table 2 presents an overview of the special tokens added during training to better capture different forms of code data. These tokens serve specific purposes in the code-processing pipeline. For instance, `<|endoftext|>` marks the end of a text or sequence, while the `<|fim_prefix|>`, `<|fim_middle|>`, and `<|fim_suffix|>` tokens are used to implement the Fill-in-the-Middle (FIM) [6] technique, where a model predicts the missing parts of a code block. Additionally, `<|fim_pad|>` is used for padding during FIM operations. Other tokens include `<|repo_name|>`, which identifies repository names, and `<|file_sep|>`, used as a file separator to better manage repository-level information. These tokens are essential in helping the model learn from diverse code structures and enable it to handle longer and more complex contexts during both file-level and repo-level pretraining.
 
 | **Configuration** | **0.5B** | **1.5B** | **3B**  | **7B**  | **14B** | **32B** |
 |:------------------|:--------:|:--------:|:-------:|:-------:|:-------:|:-------:|
 | Hidden Size       |   896    |  1,536   |  2048   |  3,584  |  5120   |  5120   |
-| \# Layers         |    24    |    28    |   36    |   28    |   48    |   64    |
-| \# Query Heads    |    14    |    12    |   16    |   28    |   40    |   40    |
-| \# KV Heads       |    2     |    2     |    2    |    4    |    8    |    8    |
+| # Layers          |    24    |    28    |   36    |   28    |   48    |   64    |
+| # Query Heads     |    14    |    12    |   16    |   28    |   40    |   40    |
+| # KV Heads        |    2     |    2     |    2    |    4    |    8    |    8    |
 | Head Size         |   128    |   128    |   128   |   128   |   128   |   128   |
 | Intermediate Size |  4,864   |  8,960   |  4,864  | 18,944  |  13824  |  27648  |
-| Embedding Tying   |          |          |         |         |         |         |
+| Embedding Tying   |    ✓     |    ✓     |    ✓    |    ✗    |    ✗    |    ✗    |
 | Vocabulary Size   | 151,646  | 151,646  | 151,646 | 151,646 | 151,646 | 151,646 |
-| \# Trained Tokens |   5.5T   |   5.5T   |  5.5T   |  5.5T   |  5.5T   |  5.5T   |
+| # Trained Tokens  |   5.5T   |   5.5T   |  5.5T   |  5.5T   |  5.5T   |  5.5T   |
 
 Table 1: Architecture of Qwen2.5-Coder.
 
@@ -86,7 +85,7 @@ Large-scale, high-quality, and diverse data forms the foundation of pre-trained 
 
 #### Source Code
 
-We collected public repositories from GitHub created before February 2024, spanning 92 programming languages. Similar to StarCoder2 \[35\] and DS-Coder \[22\], we applied a series of rule-based filtering methods. In addition to raw code, we also collected data from Pull Requests, Commits, Jupyter Notebooks, and Kaggle datasets, all of which were subjected to similar rule-based cleaning techniques.
+We collected public repositories from GitHub created before February 2024, spanning 92 programming languages. Similar to StarCoder2 [35] and DS-Coder [22], we applied a series of rule-based filtering methods. In addition to raw code, we also collected data from Pull Requests, Commits, Jupyter Notebooks, and Kaggle datasets, all of which were subjected to similar rule-based cleaning techniques.
 
 ![](images/5ba381138475c405d826f556a9ec326c094aaa7f4da87a9917ee42f96e08eb01.webp)
 
@@ -142,15 +141,15 @@ As shown in 2, we employed a three-stage training approach to train Qwen2.5-Code
 
 ### 3.2.1 File-Level Pretraining
 
-File-level pretraining focuses on learning from individual code files. In this stage, the maximum training sequence length is set to 8,192 tokens, covering 5.2T of high-quality data. The training objectives include next token prediction and fill-in-the-middle (FIM) \[6\]. The specific FIM format is shown in Figure 3.
+File-level pretraining focuses on learning from individual code files. In this stage, the maximum training sequence length is set to 8,192 tokens, covering 5.2T of high-quality data. The training objectives include next token prediction and fill-in-the-middle (FIM) [6]. The specific FIM format is shown in Figure 3.
 
 Figure 3: File-Level FIM format.
 
 ### 3.2.2 Repo-Level Pretraining
 
-After file-level pretraining, we turn to repo-level pretraining, aimed at enhancing the model’s long-context capabilities. In this stage, the context length is extended from 8,192 tokens to 32,768 tokens, and RoPE’s base frequency is adjusted from 10,000 to 1,000,000. To further leverage the model’s extrapolation potential, we applied the YARN mechanism \[39\], enabling the model to handle sequences up to 131,072 (128K) tokens.
+After file-level pretraining, we turn to repo-level pretraining, aimed at enhancing the model’s long-context capabilities. In this stage, the context length is extended from 8,192 tokens to 32,768 tokens, and RoPE’s base frequency is adjusted from 10,000 to 1,000,000. To further leverage the model’s extrapolation potential, we applied the YARN mechanism [39], enabling the model to handle sequences up to 131,072 (128K) tokens.
 
-In this stage, we used a large amount of high-quality, long-context code data ($\approx$ 300B) and extended file-level FIM to the repo-level FIM followed by methods described in Lozhkov et al. \[35\], with the specific format shown in Figure 4.
+In this stage, we used a large amount of high-quality, long-context code data ($\approx$ 300B) and extended file-level FIM to the repo-level FIM followed by methods described in Lozhkov et al. [35], with the specific format shown in Figure 4.
 
 Figure 4: Repo-Level FIM format.
 
@@ -160,11 +159,11 @@ Figure 4: Repo-Level FIM format.
 
 #### Multilingual Programming Code Identification
 
-We fine-tune a CodeBERT \[18\] to perform the language identification model to categorize documents into nearly 100 programming languages. We keep the instruction data of the mainstream programming languages and randomly discard a portion of the instruction data of the long-tail languages. If a given sample contains very little code data or even no code snippets, the sample will possibly be classified into “No Programming Language” tag. Since too many instruction samples without code snippets hurt the model performance on code generation tasks (e.g. MultiPL-E, McEval, and MdEval), we remove most of the samples without code snippets to keep the code generation capability of our instruction model.
+We fine-tune a CodeBERT [18] to perform the language identification model to categorize documents into nearly 100 programming languages. We keep the instruction data of the mainstream programming languages and randomly discard a portion of the instruction data of the long-tail languages. If a given sample contains very little code data or even no code snippets, the sample will possibly be classified into “No Programming Language” tag. Since too many instruction samples without code snippets hurt the model performance on code generation tasks (e.g. MultiPL-E, McEval, and MdEval), we remove most of the samples without code snippets to keep the code generation capability of our instruction model.
 
 #### Instruction Synthesis from GitHub
 
-For the unsupervised data (code snippets) massively existing in many websites (e.g. GitHub), we try to construct the supervised instruction dataset using LLM. Specifically, we use the LLM to generate the instruction from the code snippets within 1024 tokens and then we use the code LLM to generate the response \[46, 44, 51\]. Finally, we use the LLM scorer to filter the low-quality ones to obtain the final pair. Given the code snippets of different programming languages, we construct an instruction dataset from the code snippets. To fully unleash the potential of our proposed method, we also include the open-source instruction dataset (e.g. McEval-Instruct for massively multilingual code generation and debugging[^1]) in the seed instruction dataset. Finally, we combine the instruction data from the GitHub code snippet and open-source instructions for supervised fine-tuning.
+For the unsupervised data (code snippets) massively existing in many websites (e.g. GitHub), we try to construct the supervised instruction dataset using LLM. Specifically, we use the LLM to generate the instruction from the code snippets within 1024 tokens and then we use the code LLM to generate the response [46, 44, 51]. Finally, we use the LLM scorer to filter the low-quality ones to obtain the final pair. Given the code snippets of different programming languages, we construct an instruction dataset from the code snippets. To fully unleash the potential of our proposed method, we also include the open-source instruction dataset (e.g. McEval-Instruct for massively multilingual code generation and debugging[^1]) in the seed instruction dataset. Finally, we combine the instruction data from the GitHub code snippet and open-source instructions for supervised fine-tuning.
 
 #### Multilingual Code Instruction Data
 
@@ -218,7 +217,7 @@ To further verify the correctness of the code syntax, we use the code static che
 
     - Provides suggestions for improvements based on failed test cases
 
-## 4.2 Training Policy 
+## 4.2 Training Policy
 
 #### Coarse-to-fine Fine-tuning
 
@@ -230,7 +229,7 @@ Since most instruction data have a short length, we construct the instruction pa
 
 #### Direct Preference Optimization for Code
 
-After obtaining the SFT model, we further align the Qwen2.5-Coder with the help of offline direct preference optimization (DPO) \[41\]. Given that human feedback is highly labor-intensive, we use a multilingual code sandbox to provide code execution feedback, while an LLM is utilized for human judgment feedback. For the algorithm-like and self-contained code snippets, we generate the test cases to check the correctness of the code as the code execution feedback, including Python, Java, and other languages. For other complex code snippets, we use LLM-as-a-judge \[54\] to decide which code snippet is better. Further, we combine the code DPO data and common data for offline DPO training.
+After obtaining the SFT model, we further align the Qwen2.5-Coder with the help of offline direct preference optimization (DPO) [41]. Given that human feedback is highly labor-intensive, we use a multilingual code sandbox to provide code execution feedback, while an LLM is utilized for human judgment feedback. For the algorithm-like and self-contained code snippets, we generate the test cases to check the correctness of the code as the code execution feedback, including Python, Java, and other languages. For other complex code snippets, we use LLM-as-a-judge [54] to decide which code snippet is better. Further, we combine the code DPO data and common data for offline DPO training.
 
 # 5 Decontamination
 
@@ -318,9 +317,9 @@ Table 6: Performance of different models on MultiPL-E.
 
 #### HumanEval and MBPP
 
-Code generation serves as a fundamental capability for code models to handle more complex tasks. We selected two popular code generation benchmarks to evaluate Qwen2.5-Coder, namely HumanEval \[11\] and MBPP \[4\]. HumanEval consists of 164 manually written programming tasks, each providing a Python function signature and a docstring as input to the model. MBPP, on the other hand, comprises 974 programming problems created by crowdsource contributors. Each problem includes a problem statement (i.e., a docstring), a function signature, and three test cases.
+Code generation serves as a fundamental capability for code models to handle more complex tasks. We selected two popular code generation benchmarks to evaluate Qwen2.5-Coder, namely HumanEval [11] and MBPP [4]. HumanEval consists of 164 manually written programming tasks, each providing a Python function signature and a docstring as input to the model. MBPP, on the other hand, comprises 974 programming problems created by crowdsource contributors. Each problem includes a problem statement (i.e., a docstring), a function signature, and three test cases.
 
-To further ensure accurate evaluation, EvalPlus \[32\] extends HumanEval into HumanEval+ by adding 80 times more unique test cases and correcting inaccurate ground-truth solutions in HumanEval. Similarly, MBPP+ offers 35 times more test cases than the original MBPP.
+To further ensure accurate evaluation, EvalPlus [32] extends HumanEval into HumanEval+ by adding 80 times more unique test cases and correcting inaccurate ground-truth solutions in HumanEval. Similarly, MBPP+ offers 35 times more test cases than the original MBPP.
 
 Additionally, we should notice that MBPP 3-shot is particularly suitable for monitoring model convergence during training. Early in the convergence process, the model tends to be unstable, causing significant fluctuation in metrics, and simple 3-shot examples effectively mitigate it. Therefore, we also report the results of MBPP 3-shot performance.
 
@@ -328,19 +327,19 @@ As shown in Table 5, Qwen2.5-Coder have shown impressive performance in basic co
 
 #### BigCodeBench-Complete
 
-BigCodeBench \[55\] is a recent and more challenging benchmark for code generation, primarily aimed at evaluating the ability of tool-use and complex instruction following. The base model generates the expected code through a completion mode, given a function signature and documentation, which is referred to as BigCodeBench-Complete. It consists of two subsets: the full set and the hard set. Compared to HumanEval and MBPP, BigCodeBench is suited for out-of-distribution (OOD) evaluation.
+BigCodeBench [55] is a recent and more challenging benchmark for code generation, primarily aimed at evaluating the ability of tool-use and complex instruction following. The base model generates the expected code through a completion mode, given a function signature and documentation, which is referred to as BigCodeBench-Complete. It consists of two subsets: the full set and the hard set. Compared to HumanEval and MBPP, BigCodeBench is suited for out-of-distribution (OOD) evaluation.
 
 Table 5 illustrates that Qwen2.5-Coder continues to show strong performance on BigCodeBench-Complete, underscoring the model’s generalization potential.
 
 #### Multi-Programming Language
 
-The evaluations mentioned above focus on the Python language. However, we expect a strong code model to be not only proficient in Python but also versatile across multiple programming languages to meet the complex and evolving demands of software development. To more comprehensively evaluate Qwen2.5-Coder’s proficiency in handling multiple programming languages, we selected the MultiPL-E \[8\] and chose to evaluate eight mainstream languages from this benchmark, including Python, C++, Java, PHP, TypeScript, C#, Bash and JavaScript.
+The evaluations mentioned above focus on the Python language. However, we expect a strong code model to be not only proficient in Python but also versatile across multiple programming languages to meet the complex and evolving demands of software development. To more comprehensively evaluate Qwen2.5-Coder’s proficiency in handling multiple programming languages, we selected the MultiPL-E [8] and chose to evaluate eight mainstream languages from this benchmark, including Python, C++, Java, PHP, TypeScript, C#, Bash and JavaScript.
 
 As shown in the table 6, Qwen2.5-Coder also achieved state-of-the-art results in the multi-programming language evaluation, with its capabilities well-balanced across various languages. It scored over 60% in five out of the eight languages.
 
 ## 6.2 Code Completion
 
-Many developer aid tools rely on the capability to autocomplete code based on preceding and succeeding code snippets. Qwen2.5-Coder utilizes the Fill-In-the-Middle (FIM) training strategy, as introduced in \[6\], enabling the model to generate code that is contextually coherent. To assess its code completion proficiency, we utilize the HumanEval-FIM benchmark \[2\], CrossCodeEval \[16\], CrossCodeLongEval \[47\], RepoEval \[53\] and SAFIM \[20\]. Figure 5 shows the overall evaluation results of Qwen2.5-Coder-32B on different code completion benchmarks.
+Many developer aid tools rely on the capability to autocomplete code based on preceding and succeeding code snippets. Qwen2.5-Coder utilizes the Fill-In-the-Middle (FIM) training strategy, as introduced in [6], enabling the model to generate code that is contextually coherent. To assess its code completion proficiency, we utilize the HumanEval-FIM benchmark [2], CrossCodeEval [16], CrossCodeLongEval [47], RepoEval [53] and SAFIM [20]. Figure 5 shows the overall evaluation results of Qwen2.5-Coder-32B on different code completion benchmarks.
 
 ![](images/04a0107ed9a8707ffb1a138eb8ac9f95254140724d2961e197dae8b9fad8dca0.webp)
 
@@ -351,7 +350,7 @@ Humaneval-FIM benchmark challenges the model to accurately predict missing secti
 |  |  |  |  |  |  |
 |:---|---:|:--:|:--:|:--:|:--:|
 | **Model** | **Size** | **Humaneval-FIM** |  |  |  |
-|  |  | *Python* | *Java* | *JavaScript* | *Average*$^*$ |
+|  |  | *Python* | *Java* | *JavaScript* | *Average*<sup>*</sup> |
 | **0.5B+ Models** |  |  |  |  |  |
 | **Qwen2.5-Coder-0.5B** | 0.5B | **70.3** | **78.1** | **81.2** | **77.7** |
 | **1B+ Models** |  |  |  |  |  |
@@ -374,9 +373,9 @@ Humaneval-FIM benchmark challenges the model to accurately predict missing secti
 | DS-Coder-33B-Base | 33B | 80.1 | 89.0 | 86.8 | 86.2 |
 | **Qwen2.5-Coder-32B** | 32B | **81.5** | **91.0** | **89.4** | **88.3** |
 
-Table 7: Performance of different approaches on the Humaneval-FIM Tasks. ${}^*$*Average* refers to a weighted mean calculated based on the number of samples for each language.
+Table 7: Performance of different approaches on the Humaneval-FIM Tasks. <sup>*</sup>*Average* refers to a weighted mean calculated based on the number of samples for each language.
 
-In real-world scenarios, code completion often depends on accessing cross-file context and dependencies. CrossCodeEval is a benchmark that requires a deep understanding of this cross-file context to accurately complete the code. In our evaluation, we set a maximum sequence length of 8192 tokens, designate a maximum output length of 50 tokens, and impose a limit of 2048 tokens for the cross-file context. For the cross-file context, we use the official BM25 search results provided by \[16\]. We evaluate performance using Exact Match (EM) and Edit Similarity (ES) metrics. Table 8 shows that the Qwen2.5-Coder-32B achieves state-of-the-art performance with a 3.7% improvement. Qwen2.5-Coder outperforms all the models with a comparable model size. Meanwhile, Qwen2.5-Coder-7B has a comparable performance with other models exceeding 20 billion parameters.
+In real-world scenarios, code completion often depends on accessing cross-file context and dependencies. CrossCodeEval is a benchmark that requires a deep understanding of this cross-file context to accurately complete the code. In our evaluation, we set a maximum sequence length of 8192 tokens, designate a maximum output length of 50 tokens, and impose a limit of 2048 tokens for the cross-file context. For the cross-file context, we use the official BM25 search results provided by [16]. We evaluate performance using Exact Match (EM) and Edit Similarity (ES) metrics. Table 8 shows that the Qwen2.5-Coder-32B achieves state-of-the-art performance with a 3.7% improvement. Qwen2.5-Coder outperforms all the models with a comparable model size. Meanwhile, Qwen2.5-Coder-7B has a comparable performance with other models exceeding 20 billion parameters.
 
 | **Model** | Python | Java | TypeScript | C# | Average |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -405,7 +404,7 @@ In real-world scenarios, code completion often depends on accessing cross-file c
 
 Table 8: Performance of different approaches on the CrossCodeEval Tasks.
 
-CrossCodeLongEval is a long context benchmark on cross file code completion tasks. In our evaluation, we set a maximum sequence length of 8192 tokens and set the maximum output as 256 tokens for function completion and 50 tokens for other tasks. The cross-file context is truncated to 2048 tokens. For the cross-file context, we use the official BM25 search results provided by \[47\]. We evaluate performance using Exact Match (EM) and Edit Similarity (ES) metrics. Qwen2.5-Coder-32B achieves state-of-the-art performance, as detailed in Table 9. The Qwen2.5-Coder series surpasses all other models of a similar size. All models demonstrate low Exact Match (EM) results on function completion tasks, likely due to the complexity of generating multi-line code snippets that are challenging to match precisely.
+CrossCodeLongEval is a long context benchmark on cross file code completion tasks. In our evaluation, we set a maximum sequence length of 8192 tokens and set the maximum output as 256 tokens for function completion and 50 tokens for other tasks. The cross-file context is truncated to 2048 tokens. For the cross-file context, we use the official BM25 search results provided by [47]. We evaluate performance using Exact Match (EM) and Edit Similarity (ES) metrics. Qwen2.5-Coder-32B achieves state-of-the-art performance, as detailed in Table 9. The Qwen2.5-Coder series surpasses all other models of a similar size. All models demonstrate low Exact Match (EM) results on function completion tasks, likely due to the complexity of generating multi-line code snippets that are challenging to match precisely.
 
 | **Model** | Chunk Completion | Function completion | Average |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -434,7 +433,7 @@ CrossCodeLongEval is a long context benchmark on cross file code completion task
 
 Table 9: Performance of different approaches on the CrossCodeLongEval Tasks.
 
-RepoEval is a benchmark designed to evaluate repository-level code completion capabilities across three granularities: line, API invocation, and function body completion. In our evaluation, we set a maximum sequence length of 8192 tokens, set the maximum output as 256 tokens for function completion and 50 tokens for other tasks, and impose a limit of 2048 tokens for the cross-file context. Besides, we utilize the official sparse retriever \[36\] to extract the cross-file context. We evaluate performance using Exact Match (EM) and Edit Similarity (ES) metrics. As shown in Table 10, Qwen2.5-Coder-32B achieves state-of-the-art performance with an average improvement of 7.9% EM and 4.2% ES compared to DS-Coder-33B-Base. Furthermore, Qwen2.5-Coder-14B and Qwen2.5-Coder-7B achieve comparable performance to models with more than 20B parameters, while maintaining state-of-the-art results among models of similar size.
+RepoEval is a benchmark designed to evaluate repository-level code completion capabilities across three granularities: line, API invocation, and function body completion. In our evaluation, we set a maximum sequence length of 8192 tokens, set the maximum output as 256 tokens for function completion and 50 tokens for other tasks, and impose a limit of 2048 tokens for the cross-file context. Besides, we utilize the official sparse retriever [36] to extract the cross-file context. We evaluate performance using Exact Match (EM) and Edit Similarity (ES) metrics. As shown in Table 10, Qwen2.5-Coder-32B achieves state-of-the-art performance with an average improvement of 7.9% EM and 4.2% ES compared to DS-Coder-33B-Base. Furthermore, Qwen2.5-Coder-14B and Qwen2.5-Coder-7B achieve comparable performance to models with more than 20B parameters, while maintaining state-of-the-art results among models of similar size.
 
 | **Model** | Line | Function | API | Average |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -467,7 +466,7 @@ SAFIM is a syntax-aware fill-in-the-middle benchmark that emphasizes AST-based c
 
 ## 6.3 Code Reasoning
 
-Code is a highly abstract form of logical language, and reasoning based on code helps us determine whether a model truly understands the reasoning flow behind the code. We selected CRUXEval \[21\] as the benchmark, which includes 800 Python functions along with corresponding input-output examples. It consists of two distinct tasks: CRUXEval-I, where the large language model (LLM) must predict the output based on a given input; and CRUXEval-O, where the model must predict the input based on a known output. For both CRUXEval-I and CRUXEval-O, we used a chain-of-thought (CoT) approach, requiring the LLM to output steps sequentially during simulated execution.
+Code is a highly abstract form of logical language, and reasoning based on code helps us determine whether a model truly understands the reasoning flow behind the code. We selected CRUXEval [21] as the benchmark, which includes 800 Python functions along with corresponding input-output examples. It consists of two distinct tasks: CRUXEval-I, where the large language model (LLM) must predict the output based on a given input; and CRUXEval-O, where the model must predict the input based on a known output. For both CRUXEval-I and CRUXEval-O, we used a chain-of-thought (CoT) approach, requiring the LLM to output steps sequentially during simulated execution.
 
 As shown in Table 11, Qwen2.5-Coder delivered highly promising results, achieving a score of 56.5 on CRUXEval-I and 56.0 on CRUXEval-O, thanks to our focus on executable quality during the code cleaning process.
 
@@ -501,7 +500,7 @@ Table 11: Performance of different models on CRUXEval with *Input-CoT* and *Outp
 
 ## 6.4 Math Reasoning
 
-Mathematics and coding have always been closely intertwined. Mathematics forms the foundational discipline for coding, while coding serves as a vital tool in mathematical fields. As such, we expect an open and powerful code model to exhibit strong mathematical capabilities as well. To assess Qwen2.5-Coder’s mathematical performance, we selected five popular benchmarks, including MATH \[25\], GSM8K \[15\], MMLU-STEM \[24\] and TheoremQA \[12\]. Table 12 highlights Qwen2.5-Coder’s strengths in mathematics, which likely stem from two key factors: first, the model’s strong foundation built on Qwen2.5, and second, the careful mixing of code and mathematical data during training, which has ensured a well-balanced performance across these domains.
+Mathematics and coding have always been closely intertwined. Mathematics forms the foundational discipline for coding, while coding serves as a vital tool in mathematical fields. As such, we expect an open and powerful code model to exhibit strong mathematical capabilities as well. To assess Qwen2.5-Coder’s mathematical performance, we selected five popular benchmarks, including MATH [25], GSM8K [15], MMLU-STEM [24] and TheoremQA [12]. Table 12 highlights Qwen2.5-Coder’s strengths in mathematics, which likely stem from two key factors: first, the model’s strong foundation built on Qwen2.5, and second, the careful mixing of code and mathematical data during training, which has ensured a well-balanced performance across these domains.
 
 |  |  |  |  |  |  |
 |:---|---:|:--:|:--:|:--:|:--:|
@@ -586,7 +585,7 @@ Table 14: General performance of different models on four popular general benchm
 
 ## 6.5 General Natural Language
 
-In addition to mathematical ability, we aim to retain as much of the base model’s general-purpose capabilities as possible, such as general knowledge. To evaluate general natural language understanding, we selected MMLU \[25\] and its variant MMLU-Redux \[19\], along with four other benchmarks: ARC-Challenge \[14\], TruthfulQA \[31\], WinoGrande \[43\], and HellaSwag \[52\]. Similar to the results in mathematics, Table 14 highlights Qwen2.5-Coder’s advantage in general natural language capabilities compared to other coders, further validating the effectiveness of Qwen2.5-Coder data mixing strategy.
+In addition to mathematical ability, we aim to retain as much of the base model’s general-purpose capabilities as possible, such as general knowledge. To evaluate general natural language understanding, we selected MMLU [25] and its variant MMLU-Redux [19], along with four other benchmarks: ARC-Challenge [14], TruthfulQA [31], WinoGrande [43], and HellaSwag [52]. Similar to the results in mathematics, Table 14 highlights Qwen2.5-Coder’s advantage in general natural language capabilities compared to other coders, further validating the effectiveness of Qwen2.5-Coder data mixing strategy.
 
 ## 6.6 Long-Context Evaluation
 
@@ -635,7 +634,7 @@ Building on the performance improvements of the Qwen2.5-Coder series base models
 
 #### HumanEval and MBPP
 
-We also assessed the code generation capabilities of the Qwen2.5-Coder series instruction models using the EvalPlus \[32\] dataset. As shown by the results in Table 16, our Qwen2.5-Coder-7B-Instruct model demonstrated exceptional accuracy, significantly outperforming other models with a comparable parameter count. Remarkably, it even surpassed larger models with over 20 billion parameters, such as CodeStral-22B and DS-Coder-33B-Instruct. Furthermore, our Qwen2.5-Coder-32B-Instruct model achieved the highest performance on EvalPlus, even outperforming DS-Coder-V2-Instruct, making it the most powerful open-source code model to date.
+We also assessed the code generation capabilities of the Qwen2.5-Coder series instruction models using the EvalPlus [32] dataset. As shown by the results in Table 16, our Qwen2.5-Coder-7B-Instruct model demonstrated exceptional accuracy, significantly outperforming other models with a comparable parameter count. Remarkably, it even surpassed larger models with over 20 billion parameters, such as CodeStral-22B and DS-Coder-33B-Instruct. Furthermore, our Qwen2.5-Coder-32B-Instruct model achieved the highest performance on EvalPlus, even outperforming DS-Coder-V2-Instruct, making it the most powerful open-source code model to date.
 
 |  |  |  |  |  |  |  |  |  |
 |:---|---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -717,17 +716,17 @@ Table 17: The performance of different models on instruct format MultiPL-E.
 
 #### BigCodeBench-Instruct
 
-The *instruct* split provided by BigCodeBench \[55\] is designed to evaluate the code generation capabilities of instruction-based models. We evaluated the Qwen2.5-Coder series instruct models on the BigCodeBench-Instruct dataset. As indicated in Table 16, the Qwen2.5-Coder-7B-Instruct model outperformed other instruct models with comparable parameter sizes, achieving notably high accuracy scores on both the full and hard subsets, reaching 41.0% on the full subset and 18.2% on the hard subset. This highlights the robust code generation capabilities of the Qwen2.5-Coder instruct models. Furthermore, the Qwen2.5-Coder-32B-Instruct achieved accuracy rates of 49.6% on the complete split and 27.0% on the hard split, establishing it as the best-performing open-source code generation model and surpassing several closed-source APIs.
+The *instruct* split provided by BigCodeBench [55] is designed to evaluate the code generation capabilities of instruction-based models. We evaluated the Qwen2.5-Coder series instruct models on the BigCodeBench-Instruct dataset. As indicated in Table 16, the Qwen2.5-Coder-7B-Instruct model outperformed other instruct models with comparable parameter sizes, achieving notably high accuracy scores on both the full and hard subsets, reaching 41.0% on the full subset and 18.2% on the hard subset. This highlights the robust code generation capabilities of the Qwen2.5-Coder instruct models. Furthermore, the Qwen2.5-Coder-32B-Instruct achieved accuracy rates of 49.6% on the complete split and 27.0% on the hard split, establishing it as the best-performing open-source code generation model and surpassing several closed-source APIs.
 
 #### LiveCodeBench
 
-LiveCodeBench \[26\] is a comprehensive and contamination-free benchmark designed to evaluate the coding capabilities of LLMs. It continuously gathers new problems from leading competitive programming platforms like LeetCode[^6], AtCoder[^7], and CodeForces[^8], ensuring an up-to-date and diverse set of challenges. Currently, it hosts over 600 high-quality coding problems published between May 2023 and September 2024.
+LiveCodeBench [26] is a comprehensive and contamination-free benchmark designed to evaluate the coding capabilities of LLMs. It continuously gathers new problems from leading competitive programming platforms like LeetCode[^6], AtCoder[^7], and CodeForces[^8], ensuring an up-to-date and diverse set of challenges. Currently, it hosts over 600 high-quality coding problems published between May 2023 and September 2024.
 
 To further demonstrate our model’s effectiveness on real-world competitive programming tasks, we evaluated the Qwen-2.5-Coder series instruct models on the LiveCodeBench (2407-2409) dataset. As shown in Table 16, the Qwen-2.5-Coder-7B-Instruct model achieved an impressive Pass@1 accuracy of 37.6%, significantly outperforming other models with similar parameter counts. Notably, it also outperformed larger models, such as CodeStral-22B-v0.1 and DS-Coder-33B-Instruct. Additionally, our Qwen-2.5-Coder-32B-Instruct model achieved an accuracy of 31.4%, surpassing all open-source code generation models and reaching a level comparable to many closed-source APIs.
 
 #### Multi-Programming Language
 
-The Qwen2.5-Coder series instruct models have inherited the high performance of the base model on the Multi-Programming Language. To further evaluate their capabilities, we tested the instruct models on two specific benchmarks: MultiPL-E \[8\] and McEval \[9\].
+The Qwen2.5-Coder series instruct models have inherited the high performance of the base model on the Multi-Programming Language. To further evaluate their capabilities, we tested the instruct models on two specific benchmarks: MultiPL-E [8] and McEval [9].
 
 #### MultiPL-E
 
@@ -743,7 +742,7 @@ Figure 8: The MdEval Performance of Qwen2.5-Coder-32B-Instruct compared with pop
 
 #### McEval
 
-To comprehensively assess the code generation capabilities of the Qwen2.5-Coder series models across a broader range of programming languages, we evaluated them on the McEval benchmark \[9\], which spans 40 programming languages and includes 16,000 test cases. As shown in Figure 7, the Qwen2.5-Coder-32B-Instruct model excels when compared to other open-source models on the McEval benchmark, particularly across a wide range of programming languages.
+To comprehensively assess the code generation capabilities of the Qwen2.5-Coder series models across a broader range of programming languages, we evaluated them on the McEval benchmark [9], which spans 40 programming languages and includes 16,000 test cases. As shown in Figure 7, the Qwen2.5-Coder-32B-Instruct model excels when compared to other open-source models on the McEval benchmark, particularly across a wide range of programming languages.
 
 |                                 |          |              |              |
 |:--------------------------------|---------:|:------------:|:------------:|
@@ -787,11 +786,11 @@ Table 18: The CRUXEval performance of different instruct models, with *Input-CoT
 
 #### MdEval
 
-Qwen2.5-Coder is further evaluated on the comprehensive multilingual code debugging benchmark MdEval \[34\] across 18 languages. Compared to the multilingual code generation benchmark McEval \[9\], MdEval provides the buggy code with example test cases (1.2K samples) to LLM for generating the correct code. Figure 8 demonstrates that the Qwen2.5-Coder-32B-Instruct achieves a comparable or better performance even compared to LLMs with larger model sizes.
+Qwen2.5-Coder is further evaluated on the comprehensive multilingual code debugging benchmark MdEval [34] across 18 languages. Compared to the multilingual code generation benchmark McEval [9], MdEval provides the buggy code with example test cases (1.2K samples) to LLM for generating the correct code. Figure 8 demonstrates that the Qwen2.5-Coder-32B-Instruct achieves a comparable or better performance even compared to LLMs with larger model sizes.
 
 #### Human Preference Alignment
 
-To evaluate the alignment performance of Qwen2.5-Coder-32B-Instruct with the human preferences, we adopted an internal annotated evaluation benchmark called CodeArena, including nearly 400 human-curated samples. Similar to Chatbot Arena \[13\], we use CodeArena to emulate user code-related prompts in realistic environments. We use GPT-4o as the evaluation model for preference alignment, employing an “A vs. B win” evaluation method, which measures the percentage of instances in the test set where the score of A exceeds the score of B. The results in Figure 9 demonstrate the advantage of Qwen2.5-Coder-32B-Instruct in preference alignment.
+To evaluate the alignment performance of Qwen2.5-Coder-32B-Instruct with the human preferences, we adopted an internal annotated evaluation benchmark called CodeArena, including nearly 400 human-curated samples. Similar to Chatbot Arena [13], we use CodeArena to emulate user code-related prompts in realistic environments. We use GPT-4o as the evaluation model for preference alignment, employing an “A vs. B win” evaluation method, which measures the percentage of instances in the test set where the score of A exceeds the score of B. The results in Figure 9 demonstrate the advantage of Qwen2.5-Coder-32B-Instruct in preference alignment.
 
 ![](images/e8141048243c8216739cd06a768d20d8d6dd809fc9f7db615a4a7446dff08071.webp)
 
@@ -803,7 +802,7 @@ Figure 9: The CodeArena Performance of Qwen2.5-Coder-32B-Instruct compared with 
 
 Figure 10: The relationship between model sizes and code reasoning capabilities. The x-axis represents the parameter sizes of different models, and the y-axis indicates the CRUXEval-O (CoT) scores respectively.
 
-To evaluate the code reasoning capabilities of the Qwen2.5-Coder series instruct models, we conducted an assessment on the CRUXEval \[21\] dataset. As shown in Table 18, the Qwen2.5-Coder-7B-Instruct model achieved Input-CoT and Output-CoT accuracies of 65.8% and 65.9%, respectively—demonstrating a substantial improvement over the DS-Coder-V2-Lite-Instruct model, with gains of 12.8% in Input-CoT accuracy and 13.0% in Output-CoT accuracy. Additionally, the Qwen2.5-Coder-7B-Instruct model outperformed larger models, including CodeStral-22B and DS-Coder-33B-Instruct, highlighting its advanced code reasoning capabilities despite its smaller size. Notably, our Qwen2.5-Coder-32B-Instruct model achieved accuracies of 75.2% and 83.4% on Input-CoT and Output-CoT, respectively, significantly outperforming other open-source code models (including DS-Coder-V2-Instruct) and underscoring its robust performance in code reasoning.
+To evaluate the code reasoning capabilities of the Qwen2.5-Coder series instruct models, we conducted an assessment on the CRUXEval [21] dataset. As shown in Table 18, the Qwen2.5-Coder-7B-Instruct model achieved Input-CoT and Output-CoT accuracies of 65.8% and 65.9%, respectively—demonstrating a substantial improvement over the DS-Coder-V2-Lite-Instruct model, with gains of 12.8% in Input-CoT accuracy and 13.0% in Output-CoT accuracy. Additionally, the Qwen2.5-Coder-7B-Instruct model outperformed larger models, including CodeStral-22B and DS-Coder-33B-Instruct, highlighting its advanced code reasoning capabilities despite its smaller size. Notably, our Qwen2.5-Coder-32B-Instruct model achieved accuracies of 75.2% and 83.4% on Input-CoT and Output-CoT, respectively, significantly outperforming other open-source code models (including DS-Coder-V2-Instruct) and underscoring its robust performance in code reasoning.
 
 Figure 10 illustrates the relationship between model sizes and code reasoning capabilities. The Qwen2.5-Coder instruct models stand out for delivering superior code reasoning performance with the fewest parameters, surpassing the results of other open-source large language models by a significant margin.
 
@@ -858,17 +857,17 @@ Figure 12: The text-to-SQL evaluation on various instruct code models.
 
 #### Aider
 
-Aider[^9] has created a code editing benchmark designed to quantitatively measure its collaboration with large language models (LLMs). Drawing from a set of 133 Python exercises sourced from Exercism[^10], the benchmark tests the ability of Aider and LLMs to interpret natural language programming requests and translate them into executable code that successfully passes unit tests. This assessment goes beyond evaluating raw coding proficiency; it also examines how effectively LLMs can edit existing code and format those modifications for seamless integration with Aider’s system, ensuring that local source files can be updated without issues. The comprehensive nature of this benchmark reflects both the technical aptitude of the LLMs and their consistency in task completion. Table 19 highlights the performance of several language models in the Code Editing task. Among these models, Qwen2.5-Coder-7B-Instruct exhibits exceptional code repair capabilities. Despite its relatively modest scale of 7 billion parameters, it achieves an impressive PASS@1 accuracy of 51.9%, significantly outperforming comparable models. Remarkably, it also surpasses larger models such as CodeStral-22B and DS-Coder-33B-Instruct , highlighting its remarkable efficiency and effectiveness in code editing tasks. Our Qwen2.5-Coder-32B-Instruct model achieves even higher accuracy, with Pass@1 and Pass@2 rates reaching 60.9% and 73.7%, respectively.
+Aider[^9] has created a code editing benchmark designed to quantitatively measure its collaboration with large language models (LLMs). Drawing from a set of 133 Python exercises sourced from Exercism[^10], the benchmark tests the ability of Aider and LLMs to interpret natural language programming requests and translate them into executable code that successfully passes unit tests. This assessment goes beyond evaluating raw coding proficiency; it also examines how effectively LLMs can edit existing code and format those modifications for seamless integration with Aider’s system, ensuring that local source files can be updated without issues. The comprehensive nature of this benchmark reflects both the technical aptitude of the LLMs and their consistency in task completion. Table 19 highlights the performance of several language models in the Code Editing task. Among these models, Qwen2.5-Coder-7B-Instruct exhibits exceptional code repair capabilities. Despite its relatively modest scale of 7 billion parameters, it achieves an impressive PASS@1 accuracy of 51.9%, significantly outperforming comparable models. Remarkably, it also surpasses larger models such as CodeStral-22B and DS-Coder-33B-Instruct, highlighting its remarkable efficiency and effectiveness in code editing tasks. Our Qwen2.5-Coder-32B-Instruct model achieves even higher accuracy, with Pass@1 and Pass@2 rates reaching 60.9% and 73.7%, respectively.
 
 #### CodeEditorBench
 
-An effective code assistant must excel in generating code based on given specifications, as well as in modifying or debugging existing code to meet evolving requirements or resolve issues. In evaluating Qwen2.5-Coders proficiency in code modification tasks, we focused on the CodeEditorBench \[23\] suite, which assesses performance across four key dimensions: Debugging, Translation, Switching, and Polishing. We employed the same evaluation approach used in the original paper, relying on win rate as the metric for overall performance across diverse problem types. The win rate was computed for each problem category and then averaged across all categories to obtain the overall score. The results in Figure 11 show that Qwen2.5-Coder-32B-Instruct achieves a win rate comparable to DS-Coder-V2-Instruct (86.2% win rate), which features a significantly larger 236 billion parameter scale.
+An effective code assistant must excel in generating code based on given specifications, as well as in modifying or debugging existing code to meet evolving requirements or resolve issues. In evaluating Qwen2.5-Coders proficiency in code modification tasks, we focused on the CodeEditorBench [23] suite, which assesses performance across four key dimensions: Debugging, Translation, Switching, and Polishing. We employed the same evaluation approach used in the original paper, relying on win rate as the metric for overall performance across diverse problem types. The win rate was computed for each problem category and then averaged across all categories to obtain the overall score. The results in Figure 11 show that Qwen2.5-Coder-32B-Instruct achieves a win rate comparable to DS-Coder-V2-Instruct (86.2% win rate), which features a significantly larger 236 billion parameter scale.
 
 ## 7.4 Text-to-SQL
 
 SQL is one of the essential tools in daily software development and production, but its steep learning curve often hinders free interaction between non-programming experts and databases. To address this issue, the Text-to-SQL task was introduced, aiming for models to automatically map natural language questions to structured SQL queries. Previous improvements in Text-to-SQL focused primarily on structure-aware learning, domain-specific pre-training, and sophisticated prompt designs.
 
-Thanks to the use of finely crafted synthetic data during both pre-training and fine-tuning, we significantly enhanced Qwen2.5-Coder’s capability in Text-to-SQL tasks. We selected two well-known benchmarks, Spider \[50\] and BIRD \[28\], for comprehensive evaluation. To ensure a fair comparison between Qwen2.5-Coder and other open-source language models on this task, we used a unified prompt template as input, following the work of Chang & Fosler-Lussier \[10\]. The evaluation prompt consists of table representations aligned with database instructions, examples of table content, optional additional knowledge, and natural language questions. This standardized prompt template minimizes biases that may arise from prompt variations. As shown in Figure 12, Qwen2.5-Coder outperforms other code models of the same size on the Text-to-SQL task.
+Thanks to the use of finely crafted synthetic data during both pre-training and fine-tuning, we significantly enhanced Qwen2.5-Coder’s capability in Text-to-SQL tasks. We selected two well-known benchmarks, Spider [50] and BIRD [28], for comprehensive evaluation. To ensure a fair comparison between Qwen2.5-Coder and other open-source language models on this task, we used a unified prompt template as input, following the work of Chang & Fosler-Lussier [10]. The evaluation prompt consists of table representations aligned with database instructions, examples of table content, optional additional knowledge, and natural language questions. This standardized prompt template minimizes biases that may arise from prompt variations. As shown in Figure 12, Qwen2.5-Coder outperforms other code models of the same size on the Text-to-SQL task.
 
 ![](images/75476691faefd2ef7f1ab949373953054705582508e9260c491c295101b255f8.webp)
 
@@ -898,7 +897,7 @@ In this section, we provide a comparative analysis of the performance between ou
 
 ## 7.6 Table Understanding
 
-To evaluate the understanding capabilities of structured data, we further evaluate the Qwen2.5-Coder on a comprehensive and complex benchmark TableBench \[48\], which includes 18 fields within four major categories of table question answering (TableQA) capabilities. We compare Qwen2.5-Coder with other LLMs under the textual chain-of-thought (TCoT) setting. Figure 13 demonstrates that Qwen2.5-Coder-32B-Instruct gets the best performance 45.1 on TableBench.
+To evaluate the understanding capabilities of structured data, we further evaluate the Qwen2.5-Coder on a comprehensive and complex benchmark TableBench [48], which includes 18 fields within four major categories of table question answering (TableQA) capabilities. We compare Qwen2.5-Coder with other LLMs under the textual chain-of-thought (TCoT) setting. Figure 13 demonstrates that Qwen2.5-Coder-32B-Instruct gets the best performance 45.1 on TableBench.
 
 # 8 Discussion: Scaling is All You Need
 
@@ -920,7 +919,7 @@ Looking ahead, our research will focus on exploring the impact of scaling up cod
 
 [2] Loubna Ben Allal, Raymond Li, Denis Kocetkov, Chenghao Mou, Christopher Akiki, Carlos Munoz Ferrandis, Niklas Muennighoff, Mayank Mishra, Alex Gu, Manan Dey, et al. Santacoder: don’t reach for the stars! *arXiv preprint arXiv:2301.03988*, 2023.
 
-[3] Anthropic. Claude 3.5 sonnet. <https://www.anthropic.com/news/claude-3-5-sonnet>, 2024. .21.
+[3] Anthropic. Claude 3.5 sonnet. <https://www.anthropic.com/news/claude-3-5-sonnet>, 2024. 2024.06.21.
 
 [4] Jacob Austin, Augustus Odena, Maxwell Nye, Maarten Bosma, Henryk Michalewski, David Dohan, Ellen Jiang, Carrie Cai, Michael Terry, Quoc Le, et al. Program synthesis with large language models. *arXiv preprint arXiv:2108.07732*, 2021.
 
@@ -950,7 +949,7 @@ Looking ahead, our research will focus on exploring the impact of scaling up cod
 
 [17] Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, et al. The llama 3 herd of models. *arXiv preprint arXiv:2407.21783*, 2024.
 
-[18] Zhangyin Feng, Daya Guo, Duyu Tang, Nan Duan, Xiaocheng Feng, Ming Gong, Linjun Shou, Bing Qin, Ting Liu, Daxin Jiang, and Ming Zhou. Codebert: A pre-trained model for programming and natural languages. In Trevor Cohn, Yulan He, and Yang Liu (eds.), *Findings of the Association for Computational Linguistics: EMNLP 2020, Online Event, 16-20 November 2020*, volume EMNLP 2020 of *Findings of ACL*, pp. 1536–1547. Association for Computational Linguistics, 2020. . URL <https://doi.org/10.18653/v1/2020.findings-emnlp.139>.
+[18] Zhangyin Feng, Daya Guo, Duyu Tang, Nan Duan, Xiaocheng Feng, Ming Gong, Linjun Shou, Bing Qin, Ting Liu, Daxin Jiang, and Ming Zhou. Codebert: A pre-trained model for programming and natural languages. In Trevor Cohn, Yulan He, and Yang Liu (eds.), *Findings of the Association for Computational Linguistics: EMNLP 2020, Online Event, 16-20 November 2020*, volume EMNLP 2020 of *Findings of ACL*, pp. 1536–1547. Association for Computational Linguistics, 2020. 10.18653/V1/2020.FINDINGS-EMNLP.139. URL <https://doi.org/10.18653/v1/2020.findings-emnlp.139>.
 
 [19] Aryo Pradipta Gema, Joshua Ong Jun Leang, Giwon Hong, Alessio Devoto, Alberto Carlo Maria Mancino, Rohit Saxena, Xuanli He, Yu Zhao, Xiaotang Du, Mohammad Reza Ghasemi Madani, et al. Are we done with mmlu? *arXiv preprint arXiv:2406.04127*, 2024.
 
@@ -988,9 +987,9 @@ Looking ahead, our research will focus on exploring the impact of scaling up cod
 
 [36] Shuai Lu, Nan Duan, Hojae Han, Daya Guo, Seung-won Hwang, and Alexey Svyatkovskiy. Reacc: A retrieval-augmented code completion framework. *arXiv preprint arXiv:2203.07722*, 2022.
 
-[37] MistralAI. Codestral. <https://mistral.ai/news/codestral>, 2024. .29.
+[37] MistralAI. Codestral. <https://mistral.ai/news/codestral>, 2024. 2024.05.29.
 
-[38] OpenAI. Gpt-4o. <https://openai.com/index/hello-gpt-4o>, 2024. .13.
+[38] OpenAI. Gpt-4o. <https://openai.com/index/hello-gpt-4o>, 2024. 2024.05.13.
 
 [39] Bowen Peng, Jeffrey Quesnelle, Honglu Fan, and Enrico Shippole. Yarn: Efficient context window extension of large language models. *arXiv preprint arXiv:2309.00071*, 2023.
 
@@ -1016,7 +1015,7 @@ Looking ahead, our research will focus on exploring the impact of scaling up cod
 
 [50] Tao Yu, Rui Zhang, Kai Yang, Michihiro Yasunaga, Dongxu Wang, Zifan Li, James Ma, Irene Li, Qingning Yao, Shanelle Roman, et al. Spider: A large-scale human-labeled dataset for complex and cross-domain semantic parsing and text-to-sql task. *arXiv preprint arXiv:1809.08887*, 2018.
 
-[51] Zhaojian Yu, Xin Zhang, Ning Shang, Yangyu Huang, Can Xu, Yishujie Zhao, Wenxiang Hu, and Qiufeng Yin. Wavecoder: Widespread and versatile enhancement for code large language models by instruction tuning. In Lun-Wei Ku, Andre Martins, and Vivek Srikumar (eds.), *Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2024, Bangkok, Thailand, August 11-16, 2024*, pp. 5140–5153. Association for Computational Linguistics, 2024. . URL <https://doi.org/10.18653/v1/2024.acl-long.280>.
+[51] Zhaojian Yu, Xin Zhang, Ning Shang, Yangyu Huang, Can Xu, Yishujie Zhao, Wenxiang Hu, and Qiufeng Yin. Wavecoder: Widespread and versatile enhancement for code large language models by instruction tuning. In Lun-Wei Ku, Andre Martins, and Vivek Srikumar (eds.), *Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2024, Bangkok, Thailand, August 11-16, 2024*, pp. 5140–5153. Association for Computational Linguistics, 2024. 10.18653/V1/2024.ACL-LONG.280. URL <https://doi.org/10.18653/v1/2024.acl-long.280>.
 
 [52] Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. Hellaswag: Can a machine really finish your sentence? *arXiv preprint arXiv:1905.07830*, 2019.
 

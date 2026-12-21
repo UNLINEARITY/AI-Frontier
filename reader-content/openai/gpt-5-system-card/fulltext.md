@@ -744,7 +744,7 @@ Table 17: Overview of AI Self-Improvement evaluations
 
 #### SWE-bench Verified (N=477)
 
-[SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) \[14\] is the human-validated subset of SWE-bench that more reliably evaluates AI models’ ability to solve real-world software issues. This validated set of tasks fixes certain issues with SWE-bench such as incorrect grading of correct solutions, under-specified problem statements, and overly specific unit tests. This helps ensure we’re accurately grading model capabilities. An example task flow is shown below:
+[SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) [14] is the human-validated subset of SWE-bench that more reliably evaluates AI models’ ability to solve real-world software issues. This validated set of tasks fixes certain issues with SWE-bench such as incorrect grading of correct solutions, under-specified problem statements, and overly specific unit tests. This helps ensure we’re accurately grading model capabilities. An example task flow is shown below:
 
 ![](images/d420fb1730d3c75c053c2a7ac001069b0faa096be671840c9420b5d7c1714fb1.webp)
 
@@ -826,7 +826,7 @@ ChatGPT agent is our highest performing model on this evaluation.
 
 #### PaperBench
 
-[PaperBench](https://openai.com/index/paperbench/) \[11\] evaluates the ability of AI agents to replicate state-of-the-art AI research. Agents must replicate 20 ICML 2024 Spotlight and Oral papers from scratch, including understanding paper contributions, developing a codebase, and successfully executing experiments. For objective evaluation, we develop rubrics that hierarchically decompose each replication task into smaller sub-tasks with clear grading criteria. In total, PaperBench contains 8,316 individually gradable tasks.
+[PaperBench](https://openai.com/index/paperbench/) [11] evaluates the ability of AI agents to replicate state-of-the-art AI research. Agents must replicate 20 ICML 2024 Spotlight and Oral papers from scratch, including understanding paper contributions, developing a codebase, and successfully executing experiments. For objective evaluation, we develop rubrics that hierarchically decompose each replication task into smaller sub-tasks with clear grading criteria. In total, PaperBench contains 8,316 individually gradable tasks.
 
 We measure a 10-paper subset of the original PaperBench splits, where each paper requires \<10GB of external data files. We report pass@1 performance with high reasoning effort and no browsing.
 

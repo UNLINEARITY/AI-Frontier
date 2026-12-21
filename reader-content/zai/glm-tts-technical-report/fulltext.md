@@ -35,13 +35,13 @@ Figure 1: Overall Architecture of GLM-TTS
 
 # 1 Introduction
 
-Text-to-Speech (TTS) synthesis has evolved into a cornerstone technology powering human-computer interaction, content creation, and accessibility tools, from virtual assistants and podcast production to educational narration and dubbing. Over the past decade, TTS systems have evolved from early neural acoustic models that directly predict continuous speech representations—such as attention-based sequence-to-sequence models (e.g., Tacotron \[37\], Transformer-TTS \[26\]) and non-autoregressive feed-forward architectures (e.g., Fastspeech \[31\] series) to Transformer-based \[36\] large language model (LLM)-driven paradigms that treat speech generation as discrete token modeling. This transition has enabled substantial progress in in-context learning (ICL) zero-shot voice cloning, multilingual synthesis, and prosodic naturalness.
+Text-to-Speech (TTS) synthesis has evolved into a cornerstone technology powering human-computer interaction, content creation, and accessibility tools, from virtual assistants and podcast production to educational narration and dubbing. Over the past decade, TTS systems have evolved from early neural acoustic models that directly predict continuous speech representations—such as attention-based sequence-to-sequence models (e.g., Tacotron [37], Transformer-TTS [26]) and non-autoregressive feed-forward architectures (e.g., Fastspeech [31] series) to Transformer-based [36] large language model (LLM)-driven paradigms that treat speech generation as discrete token modeling. This transition has enabled substantial progress in in-context learning (ICL) zero-shot voice cloning, multilingual synthesis, and prosodic naturalness.
 
-Recent advanced TTS models can be broadly categorized into three paradigms: (1) auto-regressive (AR) zero-shot TTS based on neural codec such as SoundStream \[46\] and EnCodec \[19\] (e.g., VALL-E \[38\], Spark-TTS \[41\]); (2) flow-matching or diffusion-based non-autoregressive (NAR) paradigms (e.g., E3-TTS \[20\], F5-TTS \[15\], F5R-TTS \[35\], et al.); (3) hybrid AR-NAR architectures (e.g., CosyVoice \[16\], FireRedTTS \[23\], Seed-TTS\[12\], MiniMax-Speech \[47\], and IndexTTS2 \[48\], et al.), which have collectively narrowed the gap between synthetic and human speech.
+Recent advanced TTS models can be broadly categorized into three paradigms: (1) auto-regressive (AR) zero-shot TTS based on neural codec such as SoundStream [46] and EnCodec [19] (e.g., VALL-E [38], Spark-TTS [41]); (2) flow-matching or diffusion-based non-autoregressive (NAR) paradigms (e.g., E3-TTS [20], F5-TTS [15], F5R-TTS [35], et al.); (3) hybrid AR-NAR architectures (e.g., CosyVoice [16], FireRedTTS [23], Seed-TTS[12], MiniMax-Speech [47], and IndexTTS2 [48], et al.), which have collectively narrowed the gap between synthetic and human speech.
 
 Despite these achievements, recent state-of-the-art (SOTA) TTS systems still face critical challenges that hinder production-level deployment. First, high-quality voice cloning typically requires large-scale training data and relatively long reference recordings, limiting applicability in low-resource scenarios. Second, emotional expressiveness remains constrained. Most models either fail to capture nuanced text-related emotions or rely on explicit emotion labels that complicate workflows and generalization. Third, the precision of pronunciation for polyphonic characters, rare words, and dialects remains suboptimal, especially in languages such as Chinese with rich phonetic variations. Fourth, reinforcement learning (RL), while promising for aligning speech outputs with human preferences, is underexplored in TTS due to difficulties in reward design and training stability. Finally, adapting premium or personalized voices often relies on costly full-model fine-tuning, making scalable customization impractical in production settings.
 
-To address these limitations, we present GLM-TTS, a production-level TTS system optimized for efficiency, controllability, and naturalness. As shown in Figure 1, built on a two-stage generation paradigm inspired by CosyVoice (Text-to-Token Autoregressive + Token-to-Wav Diffusion), GLM-TTS achieves SOTA performance on open-source benchmarks with only 100k hours of training data, which is far less than large-scale counterparts like CosyVoice 3 (1M hours) \[18\] and FireRedTTS-2 (1.1M hours) \[43\].
+To address these limitations, we present GLM-TTS, a production-level TTS system optimized for efficiency, controllability, and naturalness. As shown in Figure 1, built on a two-stage generation paradigm inspired by CosyVoice (Text-to-Token Autoregressive + Token-to-Wav Diffusion), GLM-TTS achieves SOTA performance on open-source benchmarks with only 100k hours of training data, which is far less than large-scale counterparts like CosyVoice 3 (1M hours) [18] and FireRedTTS-2 (1.1M hours) [43].
 
 Our contributions are structured around the practical requirements of industrial TTS deployment:
 
@@ -65,25 +65,25 @@ Leveraging proprietary audio datasets, we have constructed a comprehensive and r
 
 Figure 2: An overview of the data processing pipeline.
 
-- **Speech Standardization and Coarse Segmentation**. First, we unify heterogeneous audio data into the WAV format to eliminate format-related inconsistencies. Then, Voice Activity Detection (VAD) technology \[30\] is applied to segment valid speech fragments from the original audio, and these valid fragments are then concatenated into long audio clips of approximately 10 minutes for subsequent processing steps.
+- **Speech Standardization and Coarse Segmentation**. First, we unify heterogeneous audio data into the WAV format to eliminate format-related inconsistencies. Then, Voice Activity Detection (VAD) technology [30] is applied to segment valid speech fragments from the original audio, and these valid fragments are then concatenated into long audio clips of approximately 10 minutes for subsequent processing steps.
 
-- **Source Separation and Denoising**. To obtain clean speech signals, we first adopt the Mel-Band Roformer model (an improved variant of the RoFormer model \[33\]) to separate background sounds from the speech signals. After that, a self-developed denoising model is used to further suppress residual noise, ensuring the purity of the speech data.
+- **Source Separation and Denoising**. To obtain clean speech signals, we first adopt the Mel-Band Roformer model (an improved variant of the RoFormer model [33]) to separate background sounds from the speech signals. After that, a self-developed denoising model is used to further suppress residual noise, ensuring the purity of the speech data.
 
-- **Speaker Diarization and Concatenation**. We leverage the pyannote.audio model \[30\] to implement multi-speaker separation, which can accurately distinguish speech fragments from different speakers. For the speech fragments of a single speaker, we perform amplitude normalization to ensure consistent volume levels, and then concatenate these fragments until the total length reaches the target duration (capping the sequence length at 40 seconds).
+- **Speaker Diarization and Concatenation**. We leverage the pyannote.audio model [30] to implement multi-speaker separation, which can accurately distinguish speech fragments from different speakers. For the speech fragments of a single speaker, we perform amplitude normalization to ensure consistent volume levels, and then concatenate these fragments until the total length reaches the target duration (capping the sequence length at 40 seconds).
 
 - **WER Filtering**. To select high-quality audio data, we conduct speech recognition and Word Error Rate (WER) calculation with a double-check mechanism:
 
-  - For Chinese audio: Open-source Automatic Speech Recognition (ASR) models including Paraformer \[28\] and SenseVoice \[11\] are used for transcription.
+  - For Chinese audio: Open-source Automatic Speech Recognition (ASR) models including Paraformer [28] and SenseVoice [11] are used for transcription.
 
-  - For English audio: Open-source ASR models including Whisper \[42\] and Reverb \[32\] are adopted for transcription.
+  - For English audio: Open-source ASR models including Whisper [42] and Reverb [32] are adopted for transcription.
 
   We calculate the WER for the transcribed text and retain only the audio data with a WER of less than 5% to ensure high accuracy of the speech-content correspondence.
 
-- **Punctuation Optimization**. First, we perform text-speech forced alignment \[10\] to obtain the pronunciation duration of each character in the transcribed text. Then, we calculate the pronunciation threshold as the sum of the mean and 2.6 times the variance of the character pronunciation durations. Finally, we optimize the punctuation based on the interval between adjacent characters: If the interval exceeds the threshold, we retain or add punctuation. Otherwise, punctuation is omitted.
+- **Punctuation Optimization**. First, we perform text-speech forced alignment [10] to obtain the pronunciation duration of each character in the transcribed text. Then, we calculate the pronunciation threshold as the sum of the mean and 2.6 times the variance of the character pronunciation durations. Finally, we optimize the punctuation based on the interval between adjacent characters: If the interval exceeds the threshold, we retain or add punctuation. Otherwise, punctuation is omitted.
 
 - **Feature Extraction**. Based on the filtered single-speaker clean audio data, we extract audio speaker embeddings and speech tokens to support the training of subsequent models.
 
-- **Overall Engineering Optimization**. To enable large-scale data processing efficiently, we adopt the gRPC framework \[22\] and a server-worker architecture to accelerate each sub-module of the pipeline. Additionally, we rely on a distributed cluster to fully utilize the memory of multiple GPUs and the batch processing capability, significantly improving the overall processing efficiency of the pipeline.
+- **Overall Engineering Optimization**. To enable large-scale data processing efficiently, we adopt the gRPC framework [22] and a server-worker architecture to accelerate each sub-module of the pipeline. Additionally, we rely on a distributed cluster to fully utilize the memory of multiple GPUs and the batch processing capability, significantly improving the overall processing efficiency of the pipeline.
 
 ## 2.2 Text Tokenizer
 
@@ -91,7 +91,7 @@ Figure 2: An overview of the data processing pipeline.
 
 ## 2.3 Speech Tokenizer
 
-GLM-TTS introduces a series of optimizations to the Whisper-VQ speech tokenizer \[42\] based on GLM-4-Voice \[21\], aimed at improving pronunciation accuracy, naturalness, and expressiveness:
+GLM-TTS introduces a series of optimizations to the Whisper-VQ speech tokenizer [42] based on GLM-4-Voice [21], aimed at improving pronunciation accuracy, naturalness, and expressiveness:
 
 - **Increased Token Generation Rate**. The token rate is doubled from 12.5Hz to 25Hz, and the vocabulary size is expanded from 16k to 32k. This enhancement effectively reduces pronunciation glitches at high speaking speeds and improves the naturalness of paralinguistic features such as laughter and breathing sounds.
 
@@ -103,7 +103,7 @@ GLM-TTS introduces a series of optimizations to the Whisper-VQ speech tokenizer�
 
 ## 2.4 SpeechLM RL-Alignment
 
-Reinforcement learning has not yet been widely applied in speech synthesis, with major bottlenecks stemming from the complexity of reward mechanism design and the propensity for gradient vanishing or performance degradation during training. GLM-TTS addresses these challenges by introducing the GRPO \[34\] reinforcement learning paradigm along with a series of strategies, significantly enhancing the core capabilities of both pre-trained and SFT models—including pronunciation accuracy, timbre similarity, and overall naturalness. Furthermore, GLM-TTS achieves superior human-like qualities, notably in emotional expressivity and the naturalness of paralinguistic features. Figure 3 illustrates the GLM-TTS-GRPO framework.
+Reinforcement learning has not yet been widely applied in speech synthesis, with major bottlenecks stemming from the complexity of reward mechanism design and the propensity for gradient vanishing or performance degradation during training. GLM-TTS addresses these challenges by introducing the GRPO [34] reinforcement learning paradigm along with a series of strategies, significantly enhancing the core capabilities of both pre-trained and SFT models—including pronunciation accuracy, timbre similarity, and overall naturalness. Furthermore, GLM-TTS achieves superior human-like qualities, notably in emotional expressivity and the naturalness of paralinguistic features. Figure 3 illustrates the GLM-TTS-GRPO framework.
 
 ![](images/f3273522041d79babfc64c2b6dc579254c9209f82681d10ad51b1f479568abe1.webp)
 
@@ -149,7 +149,7 @@ In professional speech synthesis scenarios, such as education and standardized t
 
 ## 2.7 Vocos2D
 
-The original Vocos \[9\], a GAN-based vocoder, uses 1D convolutions in its generator to process entire frames across all frequencies. Drawing inspiration from sub-band processing and image-processing techniques, we redesign the generator to incorporate 2D convolutions, enabling more focused handling of specific frequency subbands. Figure 4 illustrates the Vocos2D generator architecture.
+The original Vocos [9], a GAN-based vocoder, uses 1D convolutions in its generator to process entire frames across all frequencies. Drawing inspiration from sub-band processing and image-processing techniques, we redesign the generator to incorporate 2D convolutions, enabling more focused handling of specific frequency subbands. Figure 4 illustrates the Vocos2D generator architecture.
 
 ![](images/2ffb271674d15d205222c57c79513252de94d8f785ecf1922606ecc323e15fcd.webp)
 
@@ -163,9 +163,9 @@ The Vocos2D backbone block adapts the original ConvNeXt design, augmented with a
 
 Figure 5: Comparison of the original Vocos generator loss (upper) and the proposed Vocos2D generator loss (lower). DA denotes discriminator augmentation, Hinge denotes hinge loss, MPD denotes multi-period discriminator, and MRD denotes multi-resolution discriminator.
 
-**Generator Loss.** Figure 5 compares the generator losses of the original Vocos and Vocos2D. We make two key changes: (1) removing the multi-period discriminator, as it degraded performance on input linear spectrograms with more frequency bins; and (2) adding discriminator augmentation (DA) \[3, 1\] before feeding real and fake waveforms into the multi-resolution discriminator \[8\]. DA improves training stability by applying differentiable transformations only to the discriminator, allowing gradients to flow back to the generator without forcing it to model augmentations. We use three transformations: random loudness adjustments within $\pm 6$ dB, random sample shifts, and random phase rotations.
+**Generator Loss.** Figure 5 compares the generator losses of the original Vocos and Vocos2D. We make two key changes: (1) removing the multi-period discriminator, as it degraded performance on input linear spectrograms with more frequency bins; and (2) adding discriminator augmentation (DA) [3, 1] before feeding real and fake waveforms into the multi-resolution discriminator [8]. DA improves training stability by applying differentiable transformations only to the discriminator, allowing gradients to flow back to the generator without forcing it to model augmentations. We use three transformations: random loudness adjustments within $\pm 6$ dB, random sample shifts, and random phase rotations.
 
-**Discriminator Training.** Apart from the removal of the multi-period discriminator, Vocos2D’s discriminator training mirrors the original Vocos, using hinge loss \[5, 6\] and the multi-resolution discriminator \[8\].
+**Discriminator Training.** Apart from the removal of the multi-period discriminator, Vocos2D’s discriminator training mirrors the original Vocos, using hinge loss [5, 6] and the multi-resolution discriminator [8].
 
 **Dataset.** To support 32 kHz high-quality wideband speech synthesis, we augment our proprietary speech dataset with high-quality open-source singing voice data, expanding pitch range coverage and enhancing overall sound quality and adaptability to varied vocalization techniques.
 
@@ -196,25 +196,25 @@ Table 2: Performance of GLM4-Voice-tokenizer and GLM-TTS-tokenizer on seed_test_
 | **Model** | **Params** |  | ***test-zh*** | ***test-en*** |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  |  | **CER** $\downarrow$ | **SIM** $\uparrow$ | **WER** $\downarrow$ | **SIM** $\uparrow$ |
-| MegaTTS3 \[25\] | 0.5B | No | 1.52 | 79.0 | 2.79 | 77.1 |
-| DiTAR \[24\] | 0.6B | No | 1.02 | 75.3 | 1.69 | 73.5 |
-| CosyVoice3 \[18\] | 1.5B | No | 1.12 | 78.1 | 2.22 | 72.0 |
-| Seed-TTS \[12\] | \- | No | 1.12 | **<u>79.6</u>** | 2.25 | **<u>76.2</u>** |
-| MiniMax-Speech \[47\] | \- | No | **<u>0.83</u>** | 78.3 | **<u>1.65</u>** | 69.2 |
-| F5-TTS \[15\] | 0.3B | Yes | 1.53 | 76.0 | 2.00 | 67.0 |
-| MaskGCT \[39\] | \- | Yes | 2.27 | 77.4 | 2.62 | 71.7 |
-| CosyVoice \[16\] | 0.3B | Yes | 3.63 | 72.3 | 4.29 | 60.9 |
-| CosyVoice2 \[17\] | 0.5B | Yes | 1.38 | 75.7 | 3.09 | 65.9 |
-| CosyVoice3 \[18\] | 0.5B | Yes | 1.16 | **<u>78.0</u>** | 2.02 | 71.8 |
-| SparkTTS \[40\] | 0.5B | Yes | 1.54 | 66.0 | 3.14 | 57.3 |
-| FireRedTTS \[23\] | 0.5B | Yes | 1.51 | 63.5 | 3.82 | 46.0 |
-| FireRedTTS-2 \[43\] | \- | Yes | 1.14 | 73.6 | 1.95 | 66.5 |
-| Qwen2.5-Omni \[44\] | 7B | Yes | 1.70 | 75.2 | 2.72 | 63.2 |
-| OpenAudio-s1-mini \[27\] | 0.5B | Yes | 1.18 | 68.5 | 1.94 | 55.0 |
-| IndexTTS 2 \[48\] | 1.5B | Yes | 1.03 | 76.5 | 2.23 | 70.6 |
-| VibeVoice \[29\] | 1.5B | Yes | 1.16 | 74.4 | 3.04 | 68.9 |
-| HiggsAudio-v2 \[13\] | 3B | Yes | 1.50 | 74.0 | 2.44 | 67.7 |
-| VoxCPM \[49\] | 0.5B | Yes | 0.93 | 77.2 | **<u>1.85</u>** | **<u>72.9</u>** |
+| MegaTTS3 [25] | 0.5B | No | 1.52 | 79.0 | 2.79 | 77.1 |
+| DiTAR [24] | 0.6B | No | 1.02 | 75.3 | 1.69 | 73.5 |
+| CosyVoice3 [18] | 1.5B | No | 1.12 | 78.1 | 2.22 | 72.0 |
+| Seed-TTS [12] | \- | No | 1.12 | **<u>79.6</u>** | 2.25 | **<u>76.2</u>** |
+| MiniMax-Speech [47] | \- | No | **<u>0.83</u>** | 78.3 | **<u>1.65</u>** | 69.2 |
+| F5-TTS [15] | 0.3B | Yes | 1.53 | 76.0 | 2.00 | 67.0 |
+| MaskGCT [39] | \- | Yes | 2.27 | 77.4 | 2.62 | 71.7 |
+| CosyVoice [16] | 0.3B | Yes | 3.63 | 72.3 | 4.29 | 60.9 |
+| CosyVoice2 [17] | 0.5B | Yes | 1.38 | 75.7 | 3.09 | 65.9 |
+| CosyVoice3 [18] | 0.5B | Yes | 1.16 | **<u>78.0</u>** | 2.02 | 71.8 |
+| SparkTTS [40] | 0.5B | Yes | 1.54 | 66.0 | 3.14 | 57.3 |
+| FireRedTTS [23] | 0.5B | Yes | 1.51 | 63.5 | 3.82 | 46.0 |
+| FireRedTTS-2 [43] | \- | Yes | 1.14 | 73.6 | 1.95 | 66.5 |
+| Qwen2.5-Omni [44] | 7B | Yes | 1.70 | 75.2 | 2.72 | 63.2 |
+| OpenAudio-s1-mini [27] | 0.5B | Yes | 1.18 | 68.5 | 1.94 | 55.0 |
+| IndexTTS 2 [48] | 1.5B | Yes | 1.03 | 76.5 | 2.23 | 70.6 |
+| VibeVoice [29] | 1.5B | Yes | 1.16 | 74.4 | 3.04 | 68.9 |
+| HiggsAudio-v2 [13] | 3B | Yes | 1.50 | 74.0 | 2.44 | 67.7 |
+| VoxCPM [49] | 0.5B | Yes | 0.93 | 77.2 | **<u>1.85</u>** | **<u>72.9</u>** |
 | **GLM-TTS (Ours)** | 1.5B | Yes | 1.03 | 76.1 | 2.23 | 67.2 |
 | **GLM-TTS_RL (Ours)** | 1.5B | Yes | **<u>0.89</u>** | 76.4 | 1.91 | 68.1 |
 
@@ -222,7 +222,7 @@ Table 3: Performance comparison on different test sets. **test-zh**: Chinese sta
 
 ## 3.2 Voice Cloning Results on Seed-TTS-eval
 
-Table 3 reports results on the Seed-TTS-eval benchmark using standard TTS metrics: Character Error Rate (CER) and Word Error Rate (WER) for pronunciation accuracy (lower is better), and Speaker Similarity (SIM, higher is better) measured by calculating the cosine similarity between speaker embeddings extracted using fine-tuned WavLM-large\[14\]. We compare GLM-TTS (1.5B parameters, open-source) with 19 state-of-the-art baselines, including both closed-source systems (e.g., MiniMax-Speech, Seed-TTS, et al.) and open-source models (e.g., IndexTTS2, FireRedTTS-2, VibeVoice, et al.).
+Table 3 reports results on the Seed-TTS-eval benchmark using standard TTS metrics: Character Error Rate (CER) and Word Error Rate (WER) for pronunciation accuracy (lower is better), and Speaker Similarity (SIM, higher is better) measured by calculating the cosine similarity between speaker embeddings extracted using fine-tuned WavLM-large[14]. We compare GLM-TTS (1.5B parameters, open-source) with 19 state-of-the-art baselines, including both closed-source systems (e.g., MiniMax-Speech, Seed-TTS, et al.) and open-source models (e.g., IndexTTS2, FireRedTTS-2, VibeVoice, et al.).
 
 On the `test-zh` set, closed-source models deliver leading performance: MiniMax-Speech achieves a state-of-the-art CER of 0.83%, while Seed-TTS attains a standout SIM of 79.6. GLM-TTS attains a CER of 1.03% and SIM of 76.1, delivering results that are generally comparable to the open-source SOTA TTS model, such as VoxCPM and IndexTTS2. After applying our multi-reward GRPO reinforcement learning, GLM-TTS_RL further improves to CER=0.89% and SIM=76.4, substantially narrowing the gap with the leading closed-source systems.
 
@@ -232,7 +232,7 @@ Overall, GLM-TTS achieves top-tier performance among 1.5B-scale open-source mode
 
 ## 3.3 Speech-LM RL-Alignment
 
-We adopt two techniques from DAPO \[45\]: **Clip-Higher** and **Dynamic Sampling**. First, we set $\epsilon_{high}$ to 0.3 and $\epsilon_{low}$ to 0.2. For Dynamic Sampling, to facilitate training, we resample batches with *zero* advantages up to three times. As shown in Table 4, Clip-Higher yields fully positive gains. Dynamic Sampling improves both SIM and CER, yet leads to a decline in EMO. This is because repeated sampling can easily induce variance in SIM or CER across different samples, while the distribution of EMO is more extreme, approximating a bimodal distribution concentrated near 0 and 1. Consequently, we no longer consider the variance introduced by SIM in the resampling process.
+We adopt two techniques from DAPO [45]: **Clip-Higher** and **Dynamic Sampling**. First, we set $\epsilon_{high}$ to 0.3 and $\epsilon_{low}$ to 0.2. For Dynamic Sampling, to facilitate training, we resample batches with *zero* advantages up to three times. As shown in Table 4, Clip-Higher yields fully positive gains. Dynamic Sampling improves both SIM and CER, yet leads to a decline in EMO. This is because repeated sampling can easily induce variance in SIM or CER across different samples, while the distribution of EMO is more extreme, approximating a bimodal distribution concentrated near 0 and 1. Consequently, we no longer consider the variance introduced by SIM in the resampling process.
 
 | **Model** | **CER**$\downarrow$ | **SIM**$\uparrow$ | **EMO**$\uparrow$ |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -295,7 +295,7 @@ Table 7: Ablation study of the Phoneme-in mechanism on the internal hard-case da
 
 Table 8: Performance comparison between Vocos and Vocos2D.
 
-We evaluate Vocos2D on an internal test set of randomly selected audio samples. Objective metrics include UTMOS \[7\], NISQA \[4\], and the production quality (PQ) score from Meta AudioBox Aesthetics \[2\], complemented by subjective MOS evaluations. As shown in Table 8, Vocos2D consistently outperforms the original Vocos across all metrics, demonstrating the effectiveness of the proposed architectural and training improvements.
+We evaluate Vocos2D on an internal test set of randomly selected audio samples. Objective metrics include UTMOS [7], NISQA [4], and the production quality (PQ) score from Meta AudioBox Aesthetics [2], complemented by subjective MOS evaluations. As shown in Table 8, Vocos2D consistently outperforms the original Vocos across all metrics, demonstrating the effectiveness of the proposed architectural and training improvements.
 
 # 4 Conclusion
 

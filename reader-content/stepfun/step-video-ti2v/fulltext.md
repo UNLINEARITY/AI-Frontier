@@ -19,9 +19,9 @@ We present **Step-Video-TI2V**, a state-of-the-art text-driven image-to-video ge
 
 # 1 Introduction
 
-Text-driven image-to-video (TI2V) models are favored by video content creators because they offer greater control compared to text-to-video (T2V) models. Existing commercial video generation engines like Gen-3 \[1\], Kling \[2\] and Hailuo \[3\] offer this capability to users. Recently, open-source TI2V models like HunyuanVideo-I2V \[4\] and Wan2.1 \[5\] have also been released.
+Text-driven image-to-video (TI2V) models are favored by video content creators because they offer greater control compared to text-to-video (T2V) models. Existing commercial video generation engines like Gen-3 [1], Kling [2] and Hailuo [3] offer this capability to users. Recently, open-source TI2V models like HunyuanVideo-I2V [4] and Wan2.1 [5] have also been released.
 
-In this report, we introduce Step-Video-TI2V, a new state-of-the-art TI2V model. Instead of training it from scratch, we continue the pre-training of the recently released Step-Video-T2V \[6\], adapting it for the image-to-video generation task. To evaluate the performance of different TI2V models, we build Step-Video-TI2V-Eval as a new benchmark dataset for the TI2V task. We compare Step-Video-TI2V with open-source and commercial TI2V engines on the benchmark, demonstrating its state-of-the-art performance in image-to-video generation.
+In this report, we introduce Step-Video-TI2V, a new state-of-the-art TI2V model. Instead of training it from scratch, we continue the pre-training of the recently released Step-Video-T2V [6], adapting it for the image-to-video generation task. To evaluate the performance of different TI2V models, we build Step-Video-TI2V-Eval as a new benchmark dataset for the TI2V task. We compare Step-Video-TI2V with open-source and commercial TI2V engines on the benchmark, demonstrating its state-of-the-art performance in image-to-video generation.
 
 Our contributions are four-fold. First, Step-Video-TI2V is a powerful open-source TI2V model with the largest model size to date. Second, it enables explicit control over the motion dynamics of generated videos, providing users with greater flexibility. Third, it excels in the anime-style TI2V task due to the training data composition. Fourth, we introduce a new benchmark dataset specifically designed for the TI2V task, fostering future research and evaluation in this domain.
 
@@ -33,11 +33,11 @@ Figure 1: Overview of Step-Video-TI2V. Based on the pre-trained T2V model, we in
 
 ## 2.1 TI2V Framework
 
-Rather than pre-training from scratch, we train Step-Video-TI2V based on Step-Video-T2V \[6\], a 30B-parameter open-source text-to-video model. To incorporate the image condition as the first frame of the generated video, we encode it into latent representations using Step-Video-T2V’s Video-VAE and concatenate them along the channel dimension of the video latent (§2.2). Additionally, we introduce a motion score condition, enabling users to control the dynamic level of the video generated from the image condition (§2.3). Figure 1 shows an overview of our framework, highlighting these two modifications to the pre-trained T2V model. The details of Image Conditioning and Motion Conditioning are elaborated in §2.2 and §2.3, respectively.
+Rather than pre-training from scratch, we train Step-Video-TI2V based on Step-Video-T2V [6], a 30B-parameter open-source text-to-video model. To incorporate the image condition as the first frame of the generated video, we encode it into latent representations using Step-Video-T2V’s Video-VAE and concatenate them along the channel dimension of the video latent (§2.2). Additionally, we introduce a motion score condition, enabling users to control the dynamic level of the video generated from the image condition (§2.3). Figure 1 shows an overview of our framework, highlighting these two modifications to the pre-trained T2V model. The details of Image Conditioning and Motion Conditioning are elaborated in §2.2 and §2.3, respectively.
 
 ## 2.2 Image Conditioning
 
-Given an image condition of shape $[1, 3, h, w]$ (representing the number of frames, channels, height, and width), we first add random Gaussian noise to obtain a noise-augmented conditional image  \[7, 8\] and project it into latent space representation $\mathbf{Z}_{c}\in \mathbb{R}^{1\times c\times h'\times w'}$ using the Video-VAE in Step-Video-T2V.
+Given an image condition of shape $[1, 3, h, w]$ (representing the number of frames, channels, height, and width), we first add random Gaussian noise to obtain a noise-augmented conditional image  [7, 8] and project it into latent space representation $\mathbf{Z}_{c}\in \mathbb{R}^{1\times c\times h'\times w'}$ using the Video-VAE in Step-Video-T2V.
 
 We then concatenate $\mathbf{Z}_{c}$ along the channel dimension of the video latent $\mathbf{Z}_{v} \in \mathbb{R}^{f'\times c\times h'\times w'}$. To ensure compatibility with the video latent frames, we apply zero padding of shape $[f'-1, c, h', w']$ to $\mathbf{Z}_{c}$. The final latent input of DiT is ${\mathbf{Z}_{t}=[\mathbf{Z}_{v};\mathbf{Z}_{c}]\in \mathbb{R}^{f'\times 2c\times h'\times w'}}$. Thus, the channel of the corresponding patch embedding module in DiT is extended to $2c$.
 
@@ -45,7 +45,7 @@ We then concatenate $\mathbf{Z}_{c}$ along the channel dimension of the video la
 
 Existing open-source TI2V models generate videos directly from input text and images. However, most video generation models encounter stability issues—some generated videos exhibit high motion dynamics but contain artifacts, while others are more stable but have low motion dynamics. To balance motion dynamics and stability while providing users with control, we introduce motion embedding, enabling explicit control over the motion dynamics of the generated videos.
 
-To incorporate motion scores into training, we use OpenCV \[9\] to compute optical flow between video frames. Frames are sampled at 12-frame intervals, converted to grayscale, and their flow magnitudes are extracted. The highest values are selected, and the mean magnitude of the selected values is used to generate motion embeddings. In the adaptive layer normalization (AdaLN-Single) process, an additional conditional MLP block embeds the motion score, which is then combined with the embedded timestep. During inference, the motion score is set by the user as a hyperparameter, allowing direct control over the level of motion dynamics.
+To incorporate motion scores into training, we use OpenCV [9] to compute optical flow between video frames. Frames are sampled at 12-frame intervals, converted to grayscale, and their flow magnitudes are extracted. The highest values are selected, and the mean magnitude of the selected values is used to generate motion embeddings. In the adaptive layer normalization (AdaLN-Single) process, an additional conditional MLP block embeds the motion score, which is then combined with the embedded timestep. During inference, the motion score is set by the user as a hyperparameter, allowing direct control over the level of motion dynamics.
 
 # 3 Benchmark
 
@@ -66,7 +66,7 @@ Table 1: Category and Statistics of Step-Video-TI2V-Eval. The corresponding numb
 
 We build Step-Video-TI2V-Eval, a new benchmark designed for the text-driven image-to-video generation task. The dataset comprises 178 real-world and 120 anime-style prompt-image pairs, ensuring broad coverage of diverse user scenarios. To achieve comprehensive representation, we developed a fine-grained schema for data collection in both categories.
 
-Expanding on prior work \[10\], which categorized **I2V Subject**, **I2V Background**, **Action** and **Camera Motion**, we further structured the dataset based on category-specific attributes. For real-world scenes, we incorporated **Dynamic and Artistic Elements** (e.g., surreal imagery and musical performances). For anime-style scenes, we categorized samples by **Anime Style** (e.g., 3D anime, children’s illustrations) and **Color Aesthetic** (e.g., ink-based designs, high saturation). A detailed dataset distribution is provided in Table 1.
+Expanding on prior work [10], which categorized **I2V Subject**, **I2V Background**, **Action** and **Camera Motion**, we further structured the dataset based on category-specific attributes. For real-world scenes, we incorporated **Dynamic and Artistic Elements** (e.g., surreal imagery and musical performances). For anime-style scenes, we categorized samples by **Anime Style** (e.g., 3D anime, children’s illustrations) and **Color Aesthetic** (e.g., ink-based designs, high saturation). A detailed dataset distribution is provided in Table 1.
 
 To ensure high-quality prompts, human annotators crafted test descriptions for each image, specifying **object motion** and **camera movements** expected in the generated videos.
 
@@ -112,7 +112,7 @@ Specially, Step-Video-TI2V performs worse in the Instruction Adherence dimension
 
 ### 4.2.2 Evaluation on VBench-I2V
 
-VBench \[10\] is a comprehensive benchmark suite that deconstructs “video generation quality” into specific, hierarchical, and disentangled dimensions, each with tailored prompts and evaluation methods. We utilize the VBench-I2V benchmark to assess the performance of Step-Video-TI2V alongside other TI2V models.
+VBench [10] is a comprehensive benchmark suite that deconstructs “video generation quality” into specific, hierarchical, and disentangled dimensions, each with tailored prompts and evaluation methods. We utilize the VBench-I2V benchmark to assess the performance of Step-Video-TI2V alongside other TI2V models.
 
 Evaluation results are listed in Table 3, which show that Step-Video-TI2V achieves state-of-the-art results on VBench-I2V, comparing to the two latest released TI2V models. Due to the simpler motion complexity of VBench-I2V compared to Step-Video-TI2V, the issue of instruction adherence is less pronounced in this benchmark. We also presented two results of Step-Video-TI2V, with the motion set to 5 and 10, respectively. As expected, this mechanism effectively balances the motion dynamics and stability (or consistency) of the generated videos.
 

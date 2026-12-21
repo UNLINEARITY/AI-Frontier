@@ -2,13 +2,16 @@
 
 [All reports](../README.md) · [Document types](../README.md#choose-the-right-document) · [Chinese](technical-reports_CN.md)
 
-**405 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
+**407 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Publisher | Report | Status | Official source |
 | --- | --- | --- | --- | --- |
+| 2026-12-16 | [Physical Intelligence](../pdfs/physical_intelligence/README.md) | π1: Action-native pre-training for long-horizon reasoning and dexterous control | failed | [Source](https://www.pi.website/blog/pi1) |
+| 2026-12-11 | [UBTech / Thinker](../pdfs/ubtech/README.md) | [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) | archived | [Source](https://arxiv.org/abs/2612.18668) |
 | 2026-12-11 | [Alibaba / Qwen / Wan](../pdfs/qwen/README.md) | [Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model](https://arxiv.org/abs/2612.18943) | archived | [Source](https://arxiv.org/abs/2612.18943) |
 | 2026-12-09 | [Meta](../pdfs/meta/README.md) | [Universal Brain Model: A unified architecture to scale with human brain activity](https://github.com/facebookresearch/universal-brain) | archived | [Source](https://github.com/facebookresearch/universal-brain) |
 | 2026-12-09 | [Skild AI](../pdfs/skild/README.md) | Self-Improvement in the Physical World | missing_pdf | [Source](https://skild.ai/blogs/self-improvement-physical-world) |
+| 2026-12-09 | [Alibaba / Qwen / Wan](../pdfs/qwen/README.md) | [Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation](https://arxiv.org/abs/2612.15631) | archived | [Source](https://arxiv.org/abs/2612.15631) |
 | 2026-12-08 | [OpenAI](../pdfs/openai/README.md) | [textGrain: Entropy-Calibrated Watermarking for Language Model Text (with 'Our approach to EU text provenance rules')](https://openai.com/index/eu-text-provenance/) | archived | [Source](https://openai.com/index/eu-text-provenance/) |
 | 2026-12-08 | [MiniMax](../pdfs/minimax/README.md) | [MiniMax Code: Harness Engineering for Agent Efficiency](https://arxiv.org/abs/2612.13801) | archived | [Source](https://arxiv.org/abs/2612.13801) |
 | 2026-12-08 | [Tencent / Hunyuan](../pdfs/tencent/README.md) | [Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations](https://arxiv.org/abs/2612.13810) | archived | [Source](https://arxiv.org/abs/2612.13810) |

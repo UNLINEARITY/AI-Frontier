@@ -16,7 +16,10 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-17 | Hy Image3.5（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://hy.tencent.com/research/hy-image35) |
+| 2026-12-09 | Hy3D PolyGen 3.0 (3D topology model)（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://cloud.tencent.com/act/pro/hy3d) |
 | 2026-12-08 | [Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations](https://arxiv.org/abs/2612.13810) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2612.13810) |
+| 2026-11-27 | Hy3D 3.6 (Pro / flash)（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://cloud.tencent.com/act/pro/hy3d-3.6) |
 | 2026-11-20 | Hy4 System Card（待补齐） | [系统卡](../../reports/system-cards_CN.md) | [来源](https://github.com/Tencent-Hunyuan/Hy4) |
 | 2026-11-20 | [Hy-MT3: More Accurate, Robust and Practical Multilingual Translation Models in the Wild](https://arxiv.org/abs/2611.27673) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.27673) |
 | 2026-11-09 | [HyInv Technical Report](https://arxiv.org/abs/2611.11997) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.11997) |

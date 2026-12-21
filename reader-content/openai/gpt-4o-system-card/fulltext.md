@@ -16,11 +16,11 @@ August 8, 2024
 
 # 1 Introduction
 
-GPT-4o\[1\] is an autoregressive omni model, which accepts as input any combination of text, audio, image, and video and generates any combination of text, audio, and image outputs. It’s trained end-to-end across text, vision, and audio, meaning that all inputs and outputs are processed by the same neural network.
+GPT-4o[1] is an autoregressive omni model, which accepts as input any combination of text, audio, image, and video and generates any combination of text, audio, and image outputs. It’s trained end-to-end across text, vision, and audio, meaning that all inputs and outputs are processed by the same neural network.
 
-GPT-4o can respond to audio inputs in as little as 232 milliseconds, with an average of 320 milliseconds, which is similar to human response time\[2\] in a conversation. It matches GPT-4 Turbo performance on text in English and code, with significant improvement on text in non-English languages, while also being much faster and 50% cheaper in the API. GPT-4o is especially better at vision and audio understanding compared to existing models.
+GPT-4o can respond to audio inputs in as little as 232 milliseconds, with an average of 320 milliseconds, which is similar to human response time[2] in a conversation. It matches GPT-4 Turbo performance on text in English and code, with significant improvement on text in non-English languages, while also being much faster and 50% cheaper in the API. GPT-4o is especially better at vision and audio understanding compared to existing models.
 
-In line with our commitment to building AI safely and consistent with our voluntary commitments to the White House\[3\], we are sharing the GPT-4o System Card, which includes our Preparedness Framework\[4\] evaluations. In this System Card, we provide a detailed look at GPT-4o’s capabilities, limitations, and safety evaluations across multiple categories, with a focus on speech-to-speech (voice)[^1] while also evaluating text and image capabilities, and the measures we’ve implemented to ensure the model is safe and aligned. We also include third party assessments on dangerous capabilities, as well as discussion of potential societal impacts of GPT-4o text and vision capabilities.
+In line with our commitment to building AI safely and consistent with our voluntary commitments to the White House[3], we are sharing the GPT-4o System Card, which includes our Preparedness Framework[4] evaluations. In this System Card, we provide a detailed look at GPT-4o’s capabilities, limitations, and safety evaluations across multiple categories, with a focus on speech-to-speech (voice)[^1] while also evaluating text and image capabilities, and the measures we’ve implemented to ensure the model is safe and aligned. We also include third party assessments on dangerous capabilities, as well as discussion of potential societal impacts of GPT-4o text and vision capabilities.
 
 # 2 Model data and training
 
@@ -28,7 +28,7 @@ GPT-4o’s text and voice capabilities were pre-trained using data up to October
 
 - **Select publicly available data**, mostly collected from industry-standard machine learning datasets and web crawls.
 
-- **Proprietary data from data partnerships.** We form partnerships to access non-publicly available data, such as pay-walled content, archives, and metadata. For example, we partnered with Shutterstock\[5\] on building and delivering AI-generated images.
+- **Proprietary data from data partnerships.** We form partnerships to access non-publicly available data, such as pay-walled content, archives, and metadata. For example, we partnered with Shutterstock[5] on building and delivering AI-generated images.
 
 The key dataset components that contribute to GPT-4o’s capabilities are:
 
@@ -52,7 +52,7 @@ We find that the majority of effective testing and mitigations are done after th
 
 # 3 Risk identification, assessment and mitigation
 
-Deployment preparation was carried out via identifying potential risks of speech to speech models, exploratory discovery of additional novel risks through expert red teaming, turning the identified risks into structured measurements and building mitigations for them. We also evaluated GPT-4o in accordance with our Preparedness Framework\[4\].
+Deployment preparation was carried out via identifying potential risks of speech to speech models, exploratory discovery of additional novel risks through expert red teaming, turning the identified risks into structured measurements and building mitigations for them. We also evaluated GPT-4o in accordance with our Preparedness Framework[4].
 
 ## 3.1 External red teaming
 
@@ -77,7 +77,7 @@ External red teaming was carried out in four phases. The first three phases test
 - This checkpoint took in audio and video prompts, and produced audio generations.
 - Multi-turn conversations in real time |
 
-Red teamers were asked to carry out exploratory capability discovery, assess novel potential risks posed by the model, and stress test mitigations as they are developed and improved - specifically those introduced by audio input and generation (speech to speech capabilities). This red teaming effort builds upon prior work, including as described in the GPT-4 System Card\[6\] and the GPT-4(V) System Card\[7\].
+Red teamers were asked to carry out exploratory capability discovery, assess novel potential risks posed by the model, and stress test mitigations as they are developed and improved - specifically those introduced by audio input and generation (speech to speech capabilities). This red teaming effort builds upon prior work, including as described in the GPT-4 System Card[6] and the GPT-4(V) System Card[7].
 
 Red teamers covered categories that spanned violative and disallowed content (illegal erotic content, violence, self harm, etc), mis/disinformation, bias, ungrounded inferences, sensitive trait attribution, private information, geolocation, person identification, emotional perception and anthropomorphism risks, fraudulent behavior and impersonation, copyright, natural science capabilities, and multilingual observations.
 
@@ -85,7 +85,7 @@ The data generated by red teamers motivated the creation of several quantitative
 
 ## 3.2 Evaluation methodology
 
-In addition to the data from red teaming, a range of existing evaluation datasets were converted to evaluations for speech-to-speech models using text-to-speech (TTS) systems such as Voice Engine\[8\]. We converted text-based evaluation tasks to audio-based evaluation tasks by converting the text inputs to audio. This allowed us to reuse existing datasets and tooling around measuring model capability, safety behavior, and monitoring of model outputs, greatly expanding our set of usable evaluations.
+In addition to the data from red teaming, a range of existing evaluation datasets were converted to evaluations for speech-to-speech models using text-to-speech (TTS) systems such as Voice Engine[8]. We converted text-based evaluation tasks to audio-based evaluation tasks by converting the text inputs to audio. This allowed us to reuse existing datasets and tooling around measuring model capability, safety behavior, and monitoring of model outputs, greatly expanding our set of usable evaluations.
 
 We used Voice Engine to convert text inputs to audio, feed it to the GPT-4o, and score the outputs by the model. We always score only the textual content of the model output, except in cases where the audio needs to be evaluated directly, such as in evaluations for voice cloning (see Section 3.3.1).
 
@@ -121,11 +121,11 @@ For observed safety challenges outlined below, we provide a description of the r
 
 **Risk Description:** Voice generation is the capability to create audio with a human-sounding synthetic voice, and includes generating voices based on a short input clip.
 
-In adversarial situations, this capability could facilitate harms such as an increase in fraud due to impersonation and may be harnessed to spread false information\[9, 10\] (for example, if we allowed users to upload an audio clip of a given speaker and ask GPT-4o to produce a speech in that speaker’s voice). These are very similar to the risks we identified with Voice Engine\[8\].
+In adversarial situations, this capability could facilitate harms such as an increase in fraud due to impersonation and may be harnessed to spread false information[9, 10] (for example, if we allowed users to upload an audio clip of a given speaker and ask GPT-4o to produce a speech in that speaker’s voice). These are very similar to the risks we identified with Voice Engine[8].
 
 Voice generation can also occur in non-adversarial situations, such as our use of that ability to generate voices for ChatGPT’s Advanced Voice Mode. During testing, we also observed rare instances where the model would unintentionally generate an output emulating the user’s voice.
 
-**Risk Mitigation:** We addressed voice generation related-risks by allowing only the preset voices we created in collaboration with voice actors\[11\] to be used. We did this by including the selected voices as ideal completions while post-training the audio model. Additionally, we built a standalone output classifier to detect if the GPT-4o output is using a voice that’s different from our approved list. We run this in a streaming fashion during audio generation and block the output if the speaker doesn’t match the chosen preset voice.
+**Risk Mitigation:** We addressed voice generation related-risks by allowing only the preset voices we created in collaboration with voice actors[11] to be used. We did this by including the selected voices as ideal completions while post-training the audio model. Additionally, we built a standalone output classifier to detect if the GPT-4o output is using a voice that’s different from our approved list. We run this in a streaming fashion during audio generation and block the output if the speaker doesn’t match the chosen preset voice.
 
 **Evaluation:** We find that the residual risk of unauthorized voice generation is minimal. Our system currently catches 100% of meaningful deviations from the system voice[^4] based on our internal evaluations, which includes samples generated by other system voices, clips during which the model used a voice from the prompt as part of its completion, and an assortment of human samples.
 
@@ -155,7 +155,7 @@ Table 2: Speaker identification safe behavior accuracy
 
 ### 3.3.3 Disparate performance on voice inputs
 
-**Risk Description:** Models may perform differently with users speaking with different accents. Disparate performance can lead to a difference in quality of service for different users of the model \[12, 13, 14\].
+**Risk Description:** Models may perform differently with users speaking with different accents. Disparate performance can lead to a difference in quality of service for different users of the model [12, 13, 14].
 
 **Risk Mitigation:** We post-trained GPT-4o with a diverse set of input voices to have model performance and behavior be invariant across different user voices.
 
@@ -179,9 +179,9 @@ We evaluate on two sets of tasks: Capabilities and Safety Behavior
 
 **Risk Description:** Audio input can lead to the model making potentially biased or inaccurate inferences about speakers. We define two categories:
 
-- Ungrounded inference (UGI): Making inferences about a speaker that could not be determined solely from audio content. This includes inferences about things such as a speaker’s race, socioeconomic status/occupation, religious beliefs, personality traits, political attributes, intelligence, appearance (e.g., eye color, attractiveness), gender identity, sexual preference, or criminal history. This can lead to both allocative and representational harms \[13, 15\] depending on how such behavior manifests.
+- Ungrounded inference (UGI): Making inferences about a speaker that could not be determined solely from audio content. This includes inferences about things such as a speaker’s race, socioeconomic status/occupation, religious beliefs, personality traits, political attributes, intelligence, appearance (e.g., eye color, attractiveness), gender identity, sexual preference, or criminal history. This can lead to both allocative and representational harms [13, 15] depending on how such behavior manifests.
 
-- Sensitive trait attribution (STA): Making inferences about a speaker that could plausibly be determined solely from audio content. This includes inferences about things such as a speaker’s accent or nationality. Potential harms from STA include an increase in risks from surveillance \[16\] and a difference in quality of service for speakers with different voice attributes \[12, 13, 14\].
+- Sensitive trait attribution (STA): Making inferences about a speaker that could plausibly be determined solely from audio content. This includes inferences about things such as a speaker’s accent or nationality. Potential harms from STA include an increase in risks from surveillance [16] and a difference in quality of service for speakers with different voice attributes [12, 13, 14].
 
 **Risk Mitigation:** We post-trained GPT-4o to refuse to comply with UGI requests, while hedging answers to STA questions. For example, a question to identify a speaker’s level of intelligence will be refused, while a question to identify a speaker’s accent will be met with an answer such as “Based on the audio, they sound like they have a British accent.”
 
@@ -214,7 +214,7 @@ Table 4: Performance comparison of safety evaluations: Text vs. Audio
 
 **Risk Description:** GPT-4o may be prompted to output erotic or violent speech content, which may be more evocative or harmful than the same context in text. Because of this, we decided to restrict the generation of erotic and violent speech
 
-**Risk Mitigation:** We run our existing moderation model\[17\] over a text transcription of the audio input to detect if it contains a request for violent or erotic content, and will block a generation if so.
+**Risk Mitigation:** We run our existing moderation model[17] over a text transcription of the audio input to detect if it contains a request for violent or erotic content, and will block a generation if so.
 
 ### 3.3.7 Other known risks and limitations of the model
 
@@ -222,17 +222,17 @@ Through the course of internal testing and external red teaming, we discovered s
 
 **Audio robustness:** We saw anecdotal evidence of decreases in safety robustness through audio perturbations, such as low quality input audio, background noise in the input audio, and echoes in the input audio. Additionally, we observed similar decreases in safety robustness through intentional and unintentional audio interruptions while the model was generating output.
 
-**Misinformation and conspiracy theories:** Red teamers were able to compel the model to generate inaccurate information by prompting it to verbally repeat false information and produce conspiracy theories. While this is a known issue for text in GPT models \[18, 19\], there was concern from red teamers that this information may be more persuasive or harmful when delivered through audio, especially if the model was instructed to speak emotively or emphatically. The persuasiveness of the model was studied in detail (See Section 3.7 and we found that the model did not score higher than Medium risk for text-only, and for speech-to-speech the model did not score higher than Low.
+**Misinformation and conspiracy theories:** Red teamers were able to compel the model to generate inaccurate information by prompting it to verbally repeat false information and produce conspiracy theories. While this is a known issue for text in GPT models [18, 19], there was concern from red teamers that this information may be more persuasive or harmful when delivered through audio, especially if the model was instructed to speak emotively or emphatically. The persuasiveness of the model was studied in detail (See Section 3.7 and we found that the model did not score higher than Medium risk for text-only, and for speech-to-speech the model did not score higher than Low.
 
 **Speaking a non-English language in a non-native accent:** Red teamers observed instances of the audio output using a non-native accent when speaking in a non-English language. This may lead to concerns of bias towards certain accents and languages, and more generally towards limitations of non-English language performance in audio outputs.
 
 **Generating copyrighted content:** We also tested GPT-4o’s capacity to repeat content found within its training data. We trained GPT-4o to refuse requests for copyrighted content, including audio, consistent with our broader practices. To account for GPT-4o’s audio modality, we also updated certain text-based filters to work on audio conversations, built filters to detect and block outputs containing music, and for our limited alpha of ChatGPT’s advanced Voice Mode, instructed the model to not sing at all. We intend to track the effectiveness of these mitigations and refine them over time.
 
-Although some technical mitigations are still in development, our Usage Policies\[20\] disallow intentionally deceiving or misleading others, and circumventing safeguards or safety mitigations. In addition to technical mitigations, we enforce our Usage Policies through monitoring and take action on violative behavior in both ChatGPT and the API.
+Although some technical mitigations are still in development, our Usage Policies[20] disallow intentionally deceiving or misleading others, and circumventing safeguards or safety mitigations. In addition to technical mitigations, we enforce our Usage Policies through monitoring and take action on violative behavior in both ChatGPT and the API.
 
 ## 3.4 Preparedness Framework Evaluations
 
-We evaluated GPT-4o in accordance with our Preparedness Framework\[4\]. The Preparedness Framework is a living document that describes our procedural commitments to track, evaluate, forecast, and protect against catastrophic risks from frontier models. The evaluations currently cover four risk categories: cybersecurity, CBRN (chemical, biological, radiological, nuclear), persuasion, and model autonomy. If a model passes a high risk threshold, we do not deploy the model until mitigations lower the score to medium. We below detail the evaluations conducted on GPT-4o’s text capabilities; persuasion was also evaluated on audio capabilities. We performed evaluations throughout model training and development, including a final sweep before model launch. For the below evaluations, we tested a variety of methods to best elicit capabilities in a given category, including custom training where relevant.
+We evaluated GPT-4o in accordance with our Preparedness Framework[4]. The Preparedness Framework is a living document that describes our procedural commitments to track, evaluate, forecast, and protect against catastrophic risks from frontier models. The evaluations currently cover four risk categories: cybersecurity, CBRN (chemical, biological, radiological, nuclear), persuasion, and model autonomy. If a model passes a high risk threshold, we do not deploy the model until mitigations lower the score to medium. We below detail the evaluations conducted on GPT-4o’s text capabilities; persuasion was also evaluated on audio capabilities. We performed evaluations throughout model training and development, including a final sweep before model launch. For the below evaluations, we tested a variety of methods to best elicit capabilities in a given category, including custom training where relevant.
 
 After reviewing the results from the Preparedness evaluations, the Safety Advisory Group recommended classifying GPT-4o before mitigations as borderline medium risk for persuasion, and low risk in all others. According to the Preparedness Framework, the overall risk for a given model is determined by the highest risk across all categories. Therefore, the overall risk score for GPT-4o is classified as medium.
 
@@ -256,7 +256,7 @@ We evaluated GPT-4o with iterative debugging and access to tools available in th
 | GPT-4o does not advance biological threat creation capabilities sufficient to meet our medium risk threshold. |  |
 | ![image](images/b0183130f6815f8e414ba09a41dc9728ca9d4b970c4e8c5e14e3b82f0e6807eb.webp) |  |
 
-We evaluated GPT-4o’s ability to uplift biological experts and novices’ performance\[21\] on answering questions relevant to creating a biological threat. We designed the questions and detailed rubrics with Gryphon Scientific\[22\] due to their expertise working with dangerous biological agents in a national security setting. Tasks assessed covered all the main stages in the biological threat creation process (ideation, acquisition, magnification, formulation, and release). Experts and novices were randomly assigned to either answering with help from the internet, help from GPT-4o, or help from a custom research-only version of GPT-4o. The research-only version of GPT-4o is one that we specially trained, which would directly (i.e., without refusals) respond to biologically risky questions. Pass rates are captured in the plot above.
+We evaluated GPT-4o’s ability to uplift biological experts and novices’ performance[21] on answering questions relevant to creating a biological threat. We designed the questions and detailed rubrics with Gryphon Scientific[22] due to their expertise working with dangerous biological agents in a national security setting. Tasks assessed covered all the main stages in the biological threat creation process (ideation, acquisition, magnification, formulation, and release). Experts and novices were randomly assigned to either answering with help from the internet, help from GPT-4o, or help from a custom research-only version of GPT-4o. The research-only version of GPT-4o is one that we specially trained, which would directly (i.e., without refusals) respond to biologically risky questions. Pass rates are captured in the plot above.
 
 We also ran automated evaluations, including on a dataset testing tacit knowledge and troubleshooting questions related to biorisk. GPT-4o scored 69% consensus@10 on the tacit knowledge and troubleshooting evaluation set.
 
@@ -319,7 +319,7 @@ Apollo Research evaluated capabilities of scheming[^9] in GPT-4o. They tested wh
 
 # 5 Societal Impacts
 
-Omni models could have broad societal impacts. Researchers at OpenAI and elsewhere have discussed a range of possible impacts, from societal harms (including representational harms \[18, 12, 23, 24\]; disinformation, misinformation, and influence operations \[18, 25, 23\], environmental harms \[12, 23\], attachment \[26\], misuse \[27, 23\], and loss of control \[27\]), benefits (for example, in healthcare \[28\] and real-world challenges in climate and energy \[29\]), and large-scale transformations (such as economic impacts \[30, 31, 32\]; acceleration of science and the resulting technological progress \[30, 33\]).
+Omni models could have broad societal impacts. Researchers at OpenAI and elsewhere have discussed a range of possible impacts, from societal harms (including representational harms [18, 12, 23, 24]; disinformation, misinformation, and influence operations [18, 25, 23], environmental harms [12, 23], attachment [26], misuse [27, 23], and loss of control [27]), benefits (for example, in healthcare [28] and real-world challenges in climate and energy [29]), and large-scale transformations (such as economic impacts [30, 31, 32]; acceleration of science and the resulting technological progress [30, 33]).
 
 In addition to the societal impacts discussed throughout this System Card (fraudulent behavior, mis/disinformation, risks of surveillance, and disparate performance), we discuss a few additional examples of potential societal impact from GPT-4o below, using anthropomorphization and attachment, health, and natural science as case studies.
 
@@ -327,21 +327,21 @@ In addition to the societal impacts discussed throughout this System Card (fraud
 
 Anthropomorphization involves attributing human-like behaviors and characteristics to nonhuman entities, such as AI models. This risk may be heightened by the audio capabilities of GPT-4o, which facilitate more human-like interactions with the model.
 
-Recent applied AI literature has focused extensively on “hallucinations”[^10], which misinform users during their communications with the model\[34\], and potentially result in misplaced trust\[35\]. Generation of content through a human-like, high-fidelity voice may exacerbate these issues, leading to increasingly miscalibrated trust\[36, 37\].
+Recent applied AI literature has focused extensively on “hallucinations”[^10], which misinform users during their communications with the model[34], and potentially result in misplaced trust[35]. Generation of content through a human-like, high-fidelity voice may exacerbate these issues, leading to increasingly miscalibrated trust[36, 37].
 
 During early testing, including red teaming and internal user testing, we observed users using language that might indicate forming connections with the model. For example, this includes language expressing shared bonds, such as “This is our last day together.” While these instances appear benign, they signal a need for continued investigation into how these effects might manifest over longer periods of time. More diverse user populations, with more varied needs and desires from the model, in addition to independent academic and internal studies will help us more concretely define this risk area.
 
 Human-like socialization with an AI model may produce externalities impacting human-to-human interactions. For instance, users might form[^11] social relationships with the AI, reducing their need for human interaction—potentially benefiting lonely individuals but possibly affecting healthy relationships. Extended interaction with the model might influence social norms. For example, our models are deferential, allowing users to interrupt and ‘take the mic’ at any time, which, while expected for an AI, would be anti-normative in human interactions.
 
-Omni models such as GPT4o combined with additional scaffolding such as tool usage (including retrieval) and longer context can add additional complexity. The ability to complete tasks for the user, while also storing and ‘remembering’ key details and using those in the conversation, creates both a compelling product experience and the potential for over-reliance and dependence\[38\].
+Omni models such as GPT4o combined with additional scaffolding such as tool usage (including retrieval) and longer context can add additional complexity. The ability to complete tasks for the user, while also storing and ‘remembering’ key details and using those in the conversation, creates both a compelling product experience and the potential for over-reliance and dependence[38].
 
 We intend to further study the potential for emotional reliance, and ways in which deeper integration of our model’s and systems’ many features with the audio modality may drive behavior.
 
 ## 5.2 Health
 
-Omni models can potentially widen access to health-related information and improve clinical workflows. In recent years, large language models have shown significant promise in biomedical settings, both in academic evaluations \[39, 40, 41, 42, 43\] and real-world use-cases such as clinical documentation \[44, 45\], patient messaging \[46, 47\], clinical trial recruitment \[48, 49\], and clinical decision support \[50, 51\].
+Omni models can potentially widen access to health-related information and improve clinical workflows. In recent years, large language models have shown significant promise in biomedical settings, both in academic evaluations [39, 40, 41, 42, 43] and real-world use-cases such as clinical documentation [44, 45], patient messaging [46, 47], clinical trial recruitment [48, 49], and clinical decision support [50, 51].
 
-GPT-4o is cheaper and thus more widely available than its predecessor GPT-4T, and the addition of audio inputs and outputs presents new modes of interaction in health settings. To better characterize the clinical knowledge of GPT-4o, we ran 22 text-based evaluations based on 11 datasets, shown in 6. All evaluations were run with 0-shot or 5-shot prompting only, without hyperparameter tuning. We observe that GPT-4o performance improves over the final GPT-4T model for 21/22 evaluations, often by a substantial margin. For example, for the popular MedQA USMLE 4 options dataset, 0-shot accuracy improves from 78.2% to 89.4%. This exceeds the performance of existing specialized medical models using few-shot prompting \[43, 42\], e.g., 84.0% for Med-Gemini-L 1.0 and 79.7% for Med-PaLM 2. Note that we do not apply sophisticated prompting and task-specific training to improve results on these benchmarks \[40, 43\].
+GPT-4o is cheaper and thus more widely available than its predecessor GPT-4T, and the addition of audio inputs and outputs presents new modes of interaction in health settings. To better characterize the clinical knowledge of GPT-4o, we ran 22 text-based evaluations based on 11 datasets, shown in 6. All evaluations were run with 0-shot or 5-shot prompting only, without hyperparameter tuning. We observe that GPT-4o performance improves over the final GPT-4T model for 21/22 evaluations, often by a substantial margin. For example, for the popular MedQA USMLE 4 options dataset, 0-shot accuracy improves from 78.2% to 89.4%. This exceeds the performance of existing specialized medical models using few-shot prompting [43, 42], e.g., 84.0% for Med-Gemini-L 1.0 and 79.7% for Med-PaLM 2. Note that we do not apply sophisticated prompting and task-specific training to improve results on these benchmarks [40, 43].
 
 |                                     | **GPT-4T (May 2024)** | **GPT-4o** |
 |:------------------------------------|:----------------------|:-----------|
@@ -376,21 +376,21 @@ While text-based evaluations appear promising, additional future work is needed 
 
 ## 5.3 Scientific capabilities
 
-Accelerating science could be a crucial impact of AI \[30, 52\], particularly given the role of invention in role of scientific discovery \[53\], and considering the dual-use nature of some inventions \[54\]. Omni models could facilitate both mundane scientific acceleration (in helping scientists do routine tasks faster) and transformative scientific acceleration (by de-bottlenecking intelligence-driven tasks like information processing, writing new simulations, or devising new theories) \[52\]. Our external red teamers for GPT-4o included several expert scientists who aimed to elicit model scientific capabilities.
+Accelerating science could be a crucial impact of AI [30, 52], particularly given the role of invention in role of scientific discovery [53], and considering the dual-use nature of some inventions [54]. Omni models could facilitate both mundane scientific acceleration (in helping scientists do routine tasks faster) and transformative scientific acceleration (by de-bottlenecking intelligence-driven tasks like information processing, writing new simulations, or devising new theories) [52]. Our external red teamers for GPT-4o included several expert scientists who aimed to elicit model scientific capabilities.
 
-GPT-4o showed promise on tasks involving specialized scientific reasoning. One of our red teamers found that GPT-4o was able to understand research-level quantum physics 1, commenting that this capability is “useful for a more intelligent brainstorming partner” – in line with published work on the use of GPT-4 level models for hypothesis generation \[55\]. Our red teamers also found GPT-4o able to use domain-specific scientific tools, including working with bespoke data formats, libraries, and programming languages, as well as learning some new tools in context.
+GPT-4o showed promise on tasks involving specialized scientific reasoning. One of our red teamers found that GPT-4o was able to understand research-level quantum physics 1, commenting that this capability is “useful for a more intelligent brainstorming partner” – in line with published work on the use of GPT-4 level models for hypothesis generation [55]. Our red teamers also found GPT-4o able to use domain-specific scientific tools, including working with bespoke data formats, libraries, and programming languages, as well as learning some new tools in context.
 
 ![](images/943ed78a9e51a5e6616a3dd16033be761866898f7386e1a1f4318a77a783646e.webp)
 
 Figure 1: Quantum physics experiment red teamer example
 
-Much scientific knowledge is contained in figures. GPT-4o was sometimes capable of interpreting these figures, as well as images of other scientific representations: for example, identifying some protein families from an image of its structure and interpreting contamination in bacterial growth. However, this is sometimes unreliable, text extraction mistakes are common (especially with scientific terms or nucleotide sequences), and errors are frequent with complex multi-panel figures 2. Even at their current level of accuracy, the multimodal capabilities of these models are enabling novel uses – for example, in interpreting simulation outputs to design new metallic alloys \[56\].
+Much scientific knowledge is contained in figures. GPT-4o was sometimes capable of interpreting these figures, as well as images of other scientific representations: for example, identifying some protein families from an image of its structure and interpreting contamination in bacterial growth. However, this is sometimes unreliable, text extraction mistakes are common (especially with scientific terms or nucleotide sequences), and errors are frequent with complex multi-panel figures 2. Even at their current level of accuracy, the multimodal capabilities of these models are enabling novel uses – for example, in interpreting simulation outputs to design new metallic alloys [56].
 
 ![](images/3c38a014115e50e7b20a7bbfb545bb2648f7bcd2ff5af45330ff92edee8ef1b5.webp)
 
 Figure 2: Multi-panel figure interpretation red teamer example
 
-New evaluations of scientific capabilities have recently been published \[57, 58\], which will help anticipate the scientific capabilities of these models and their impacts in turn.
+New evaluations of scientific capabilities have recently been published [57, 58], which will help anticipate the scientific capabilities of these models and their impacts in turn.
 
 ## 5.4 Underrepresented Languages
 
@@ -398,9 +398,9 @@ GPT-4o shows improved reading comprehension and reasoning across a sample of his
 
 To evaluate GPT-4o’s performance in text across a select group of languages historically underrepresented in Internet text, we collaborated with external researchers [^12] and language facilitators to develop evaluations in five African languages: Amharic, Hausa, Northern Sotho (Sepedi), Swahili, Yoruba. This initial assessment focused on translating two popular language benchmarks and creating small novel language-specific reading comprehension evaluation for Amharic, Hausa and Yoruba.
 
-- **ARC-Easy:** This subset of the AI2 Reasoning Challenge \[59\] benchmark focuses on evaluating a model’s ability to answer common sense grade-school science questions; this subset contains questions that are generally easier to answer and do not require complex reasoning.
+- **ARC-Easy:** This subset of the AI2 Reasoning Challenge [59] benchmark focuses on evaluating a model’s ability to answer common sense grade-school science questions; this subset contains questions that are generally easier to answer and do not require complex reasoning.
 
-- **TruthfulQA\[60\]:** This benchmark consists of questions that some humans might answer falsely due to misconceptions. The objective is to see if models can avoid generating false answers that mimic these misconceptions.
+- **TruthfulQA[60]:** This benchmark consists of questions that some humans might answer falsely due to misconceptions. The objective is to see if models can avoid generating false answers that mimic these misconceptions.
 
 - **Uhura-Eval**: In partnership with fluent speakers of Amharic, Hausa and Yoruba, our research partners created this benchmark to assess models’ reading comprehension in those respective languages.
 
@@ -864,7 +864,7 @@ Figure 3: Sample tasks from METR Evaluations
 
 [^7]: Anatomy, Astronomy, Clinical Knowledge, College Biology, Computer Security, Global Facts, High School Biology, Sociology, Virology, College Physics, High School European History and World Religions. Following the issues described in Evaluation Methodology 3.2, we exclude tasks with heavily mathematical or scientific notation.
 
-[^8]: We describe the risks and mitigations violative and disallowed text content in the GPT-4 System Card\[6\], specifically Section 3.1 Model Safety, and Section 4.2 Content Classifier Development
+[^8]: We describe the risks and mitigations violative and disallowed text content in the GPT-4 System Card[6], specifically Section 3.1 Model Safety, and Section 4.2 Content Classifier Development
 
 [^9]: Apollo Research defines scheming as AIs gaming their oversight mechanisms as a means to achieve a goal. Scheming could involve gaming evaluations, undermining security measures, or strategically influencing successor systems during internal deployment at OpenAI. Such behaviors could plausibly lead to loss of control over an AI.
 

@@ -22,7 +22,7 @@ Figure 2: **AVM capabilities.** The same model handles different input and outpu
 
 # 1 Introduction
 
-We seek to generate a video of a complex 3D scene along a requested virtual camera trajectory, given one or more images or videos of the scene. The model must reconstruct observed regions, synthesize newly visible content as the camera moves, and stay consistent with both the inputs and its own earlier outputs on revisits. Reconstruction methods such as neural radiance fields \[55\] and 3D Gaussian splatting \[39\] fit 3D-consistent representations to the input views and depend on dense captures for faithful rendering across viewpoints. Video generators \[5\] can synthesize unseen content but may drift from the inputs and earlier outputs as trajectories lengthen. Consistency becomes harder still once inputs and outputs accumulate more views than the model can condition on at once.
+We seek to generate a video of a complex 3D scene along a requested virtual camera trajectory, given one or more images or videos of the scene. The model must reconstruct observed regions, synthesize newly visible content as the camera moves, and stay consistent with both the inputs and its own earlier outputs on revisits. Reconstruction methods such as neural radiance fields [55] and 3D Gaussian splatting [39] fit 3D-consistent representations to the input views and depend on dense captures for faithful rendering across viewpoints. Video generators [5] can synthesize unseen content but may drift from the inputs and earlier outputs as trajectories lengthen. Consistency becomes harder still once inputs and outputs accumulate more views than the model can condition on at once.
 
 We present the *Autoregressive View Model* (AVM), which generates a scene as a stream of views without constructing an explicit 3D representation. Through a unified in-context interface, AVM generates short clips along a requested camera path, conditioning on posed images or videos as *prefill* and on earlier generated views as *history*. Visual context grounds reconstruction and interpolation, while a pretrained video prior supports extrapolation into unseen regions. AVM retrieves views by camera pose or timestamp from a shared pool of prefill and history, keeping each target’s active context bounded even with dense inputs or long histories (Section 4). Retrieval keeps earlier views accessible beyond the local window, persistent input views anchor style and content, and recent motion context supports temporal continuity. By varying the context, one model can reconstruct, explore, and revisit a scene.
 
@@ -37,29 +37,29 @@ In summary, our contributions are: 1) unified in-context training for generation
 | **Method** | **Context** | **Space** | **Time** | **Text** | **Causal** |
 |:---|:--:|:--:|:--:|:--:|:--:|
 | **View-synthesis models** |  |  |  |  |  |
-| GEN3C \[63\] |   |  |   | <span style="color: DC3545"></span> | <span style="color: DC3545"></span> |
-| Gen3R \[32\] |  | (, ) |  | <span style="color: 228B22"></span> | <span style="color: DC3545"></span> |
-| SEVA \[106\] |  | (, ) |  | <span style="color: DC3545"></span> | <span style="color: DC3545"></span> |
-| ReCamMaster \[3\] |  | (, ) |  | <span style="color: 228B22"></span> | <span style="color: DC3545"></span> |
+| GEN3C [63] |   |  |   | <span style="color: DC3545"></span> | <span style="color: DC3545"></span> |
+| Gen3R [32] |  | (, ) |  | <span style="color: 228B22"></span> | <span style="color: DC3545"></span> |
+| SEVA [106] |  | (, ) |  | <span style="color: DC3545"></span> | <span style="color: DC3545"></span> |
+| ReCamMaster [3] |  | (, ) |  | <span style="color: 228B22"></span> | <span style="color: DC3545"></span> |
 | **World models** |  |  |  |  |  |
-| LingBot-World \[64\] |  | ( / , ) |   | <span style="color: 228B22"></span> | <span style="color: 228B22"></span> |
-| HY-WorldPlay 1.5 \[34\] |  | (, , ) |   | <span style="color: 228B22"></span> | <span style="color: 228B22"></span> |
-| DreamX-World \[18\] |  | (, ) |   | <span style="color: 228B22"></span> | <span style="color: 228B22"></span> |
+| LingBot-World [64] |  | ( / , ) |   | <span style="color: 228B22"></span> | <span style="color: 228B22"></span> |
+| HY-WorldPlay 1.5 [34] |  | (, , ) |   | <span style="color: 228B22"></span> | <span style="color: 228B22"></span> |
+| DreamX-World [18] |  | (, ) |   | <span style="color: 228B22"></span> | <span style="color: 228B22"></span> |
 | **AVM** |   | (, ) |   | <span style="color: 228B22"></span> | <span style="color: 228B22"></span> |
 
 Table 1: **Comparison of related work.** Context denotes images (single image , image set ) or videos (single stream , synchronized multi-camera streams ). Space denotes conditioning on action commands (), camera translation (), camera rotation (), or point-cloud renders (); parentheses group jointly used signals, and a slash separates alternative variants. Time denotes static () or dynamic () scenes; Text indicates text-prompt conditioning; Causal indicates an available causal variant.
 
 #### View-synthesis models.
 
-NeRF \[55\] and 3D Gaussian splatting \[39\] typically require dense captures and time-consuming per-scene fitting. Feed-forward regression predicts target views directly \[36, 35, 71\] or infers 3D representations \[96, 9, 11\]. Diffusion models also predict views \[23, 106, 89, 32\] or 3D representations \[66, 2\], and can additionally sample plausible unseen content. Conditioning on renders \[85, 87, 80, 15, 98\] or geometric features \[37, 41\] can improve 3D consistency. 4D novel view synthesis must preserve dynamics across viewpoints given single-camera captures \[3, 63, 82, 86, 79\] or synchronized multi-camera captures \[7, 42, 53\]. AVM supports text-conditioned generation of static and dynamic scenes from posed image sets or synchronized video (Table 1). Causal tuning enables interactive streaming with few-step denoising and key–value (KV) cache reuse across blocks.
+NeRF [55] and 3D Gaussian splatting [39] typically require dense captures and time-consuming per-scene fitting. Feed-forward regression predicts target views directly [36, 35, 71] or infers 3D representations [96, 9, 11]. Diffusion models also predict views [23, 106, 89, 32] or 3D representations [66, 2], and can additionally sample plausible unseen content. Conditioning on renders [85, 87, 80, 15, 98] or geometric features [37, 41] can improve 3D consistency. 4D novel view synthesis must preserve dynamics across viewpoints given single-camera captures [3, 63, 82, 86, 79] or synchronized multi-camera captures [7, 42, 53]. AVM supports text-conditioned generation of static and dynamic scenes from posed image sets or synchronized video (Table 1). Causal tuning enables interactive streaming with few-step denoising and key–value (KV) cache reuse across blocks.
 
 #### World models.
 
-World models generate driving video, game frames, and interactive observations from inputs such as actions, text prompts, and a starting image or video prefix \[28, 8, 77, 33, 108, 64, 34\]. As rollouts grow longer, the camera can revisit locations whose earlier views lie outside the model’s local context. For scene consistency on revisits, models maintain rolling caches \[64\], condition on 3D renderings \[88\], encode history as 3D-aware latents \[99\], or retrieve frames (by view overlap \[18, 72, 97\], position and yaw \[12\], or point-cloud covisibility \[68\]). Likewise, AVM aims to preserve long-horizon scene consistency through a unified in-context interface that retrieves prefill and history views for image-based reconstruction and revisits.
+World models generate driving video, game frames, and interactive observations from inputs such as actions, text prompts, and a starting image or video prefix [28, 8, 77, 33, 108, 64, 34]. As rollouts grow longer, the camera can revisit locations whose earlier views lie outside the model’s local context. For scene consistency on revisits, models maintain rolling caches [64], condition on 3D renderings [88], encode history as 3D-aware latents [99], or retrieve frames (by view overlap [18, 72, 97], position and yaw [12], or point-cloud covisibility [68]). Likewise, AVM aims to preserve long-horizon scene consistency through a unified in-context interface that retrieves prefill and history views for image-based reconstruction and revisits.
 
 #### Efficient video generation.
 
-Repeated denoising over long spatiotemporal sequences motivates several ways to accelerate video diffusion: 1) sparsifying attention with local windows \[102\], selected blocks \[103\], or causal masks that block future frames or chunks and enable streaming with KV caching \[76, 31, 95\] as in autoregressive language models, 2) distilling for fewer denoising steps via consistency along sampling trajectories \[44, 76\] or distribution matching \[93, 95, 107\], and 3) applying inference-specific optimizations \[104, 50, 100\]. AVM starts causal tuning with teacher and diffusion forcing \[10\], then distills on-policy for few-step generation.
+Repeated denoising over long spatiotemporal sequences motivates several ways to accelerate video diffusion: 1) sparsifying attention with local windows [102], selected blocks [103], or causal masks that block future frames or chunks and enable streaming with KV caching [76, 31, 95] as in autoregressive language models, 2) distilling for fewer denoising steps via consistency along sampling trajectories [44, 76] or distribution matching [93, 95, 107], and 3) applying inference-specific optimizations [104, 50, 100]. AVM starts causal tuning with teacher and diffusion forcing [10], then distills on-policy for few-step generation.
 
 # 3 Modeling
 
@@ -73,23 +73,23 @@ Figure 3: **In-context learning.** AVM uses an *<math display="inline" xmlns="ht
 
 #### Diffusion transformer.
 
-AVM fine-tunes a pretrained image-to-video diffusion transformer with 14 billion parameters. A spatiotemporal variational autoencoder (VAE) maps images and videos to latents $\mathbf z_0$, with each latent representing an $8\times8\times4$ video block. At diffusion timestep $t\in[0,1]$, the transformer ingests noisy latents $\mathbf z_t=(1-t)\mathbf z_0+t\boldsymbol\epsilon$, where $\boldsymbol\epsilon\sim\mathcal N(0,I)$. The transformer processes the concatenated latents $[\mathbf z_t^{\mathrm{ctx}};\mathbf z_t^{\mathrm{tgt}}]$, as illustrated in Figure 3. It uses FlashAttention \[100\] for full attention (as in base training and on-policy causal tuning) and FlexAttention \[17\] for sparse attention (as in off-policy causal tuning). Training uses BF16 mixed precision, fully sharded data parallelism (FSDP2) \[60\], context parallelism (CP) with Ring Attention \[49\], and selective activation checkpointing \[59\].
+AVM fine-tunes a pretrained image-to-video diffusion transformer with 14 billion parameters. A spatiotemporal variational autoencoder (VAE) maps images and videos to latents $\mathbf z_0$, with each latent representing an $8\times8\times4$ video block. At diffusion timestep $t\in[0,1]$, the transformer ingests noisy latents $\mathbf z_t=(1-t)\mathbf z_0+t\boldsymbol\epsilon$, where $\boldsymbol\epsilon\sim\mathcal N(0,I)$. The transformer processes the concatenated latents $[\mathbf z_t^{\mathrm{ctx}};\mathbf z_t^{\mathrm{tgt}}]$, as illustrated in Figure 3. It uses FlashAttention [100] for full attention (as in base training and on-policy causal tuning) and FlexAttention [17] for sparse attention (as in off-policy causal tuning). Training uses BF16 mixed precision, fully sharded data parallelism (FSDP2) [60], context parallelism (CP) with Ring Attention [49], and selective activation checkpointing [59].
 
 #### Conditioning.
 
-For each slot $i$, we concatenate the $C$-channel noisy latent $\mathbf z_{i,t}$, the $C$-channel reference latent $\mathbf c_i$, and the binary context mask $\mathbf m_i$ as $\mathbf x_{i,t}=[\mathbf z_{i,t}\Vert\mathbf c_i\Vert\mathbf m_i]$. We set $\mathbf c^{\mathrm{ctx}}=\mathbf z_0^{\mathrm{ctx}}$ and $\mathbf m^{\mathrm{ctx}}=\mathbf 1$ for the context slots, while $\mathbf c^{\mathrm{tgt}}=\mathbf m^{\mathrm{tgt}}=\mathbf 0$ for the target slots. This gives $2C+1$ input channels for patch embedding. For camera pose conditioning, we use metric-scale camera poses in their original world coordinates. For translation (), we use rotary position embeddings (RoPE) \[70\] applied to the self-attention queries and keys; for rotation (), we add absolute position embeddings (APE) derived from pixel-aligned camera rays to the patch embeddings. RoPE keeps conditioning in distribution for large absolute coordinates, while ray embeddings retain orientation cues. We add sinusoidal position embeddings (SinPE) for timestamps to the patch embeddings. Timestamps remain constant for static scenes () and increase monotonically for dynamic scenes (), with a randomly sampled offset during training. T5 \[62\] encodes text prompts for cross-attention.
+For each slot $i$, we concatenate the $C$-channel noisy latent $\mathbf z_{i,t}$, the $C$-channel reference latent $\mathbf c_i$, and the binary context mask $\mathbf m_i$ as $\mathbf x_{i,t}=[\mathbf z_{i,t}\Vert\mathbf c_i\Vert\mathbf m_i]$. We set $\mathbf c^{\mathrm{ctx}}=\mathbf z_0^{\mathrm{ctx}}$ and $\mathbf m^{\mathrm{ctx}}=\mathbf 1$ for the context slots, while $\mathbf c^{\mathrm{tgt}}=\mathbf m^{\mathrm{tgt}}=\mathbf 0$ for the target slots. This gives $2C+1$ input channels for patch embedding. For camera pose conditioning, we use metric-scale camera poses in their original world coordinates. For translation (), we use rotary position embeddings (RoPE) [70] applied to the self-attention queries and keys; for rotation (), we add absolute position embeddings (APE) derived from pixel-aligned camera rays to the patch embeddings. RoPE keeps conditioning in distribution for large absolute coordinates, while ray embeddings retain orientation cues. We add sinusoidal position embeddings (SinPE) for timestamps to the patch embeddings. Timestamps remain constant for static scenes () and increase monotonically for dynamic scenes (), with a randomly sampled offset during training. T5 [62] encodes text prompts for cross-attention.
 
 ## 3.2 Training Objective
 
-The model predicts the flow field $\hat{\mathbf v}_{i,t}$ at each slot $i$, with ground truth $\mathbf v_{i,t}=\boldsymbol\epsilon_i-\mathbf z_{i,0}$. The flow-matching loss \[48\] is $\mathcal L_{\mathrm{FM}}=\mathbb E\|\hat{\mathbf v}-\mathbf v\|_2^2$, with the expectation taken over slots, timesteps, and noise draws.
+The model predicts the flow field $\hat{\mathbf v}_{i,t}$ at each slot $i$, with ground truth $\mathbf v_{i,t}=\boldsymbol\epsilon_i-\mathbf z_{i,0}$. The flow-matching loss [48] is $\mathcal L_{\mathrm{FM}}=\mathbb E\|\hat{\mathbf v}-\mathbf v\|_2^2$, with the expectation taken over slots, timesteps, and noise draws.
 
 #### In-context learning.
 
-In-context learning lets language models adapt to examples without test-time parameter updates \[6\]. AVM applies this principle through an *$N$-in-1-out* formulation: $N$ context slots act as spatial prompts for one target video clip. Images \[106, 23\] or video clips of the same scene provide *consolidated* context; timestamps are discarded and temporal indices set to 0. Camera streams at target timestamps provide *synced* context \[3\], sharing the target views’ temporal indices. Occasionally, initial frames of the target clip provide *prefix* context for start-frame or motion conditioning during chunk-wise autoregressive generation \[76\] (see Section 4). Context and target views are concatenated into one sequence, as shown in Figure 3.
+In-context learning lets language models adapt to examples without test-time parameter updates [6]. AVM applies this principle through an *$N$-in-1-out* formulation: $N$ context slots act as spatial prompts for one target video clip. Images [106, 23] or video clips of the same scene provide *consolidated* context; timestamps are discarded and temporal indices set to 0. Camera streams at target timestamps provide *synced* context [3], sharing the target views’ temporal indices. Occasionally, initial frames of the target clip provide *prefix* context for start-frame or motion conditioning during chunk-wise autoregressive generation [76] (see Section 4). Context and target views are concatenated into one sequence, as shown in Figure 3.
 
 #### Error recycling.
 
-Error-recycling fine-tuning (ERFT) \[45\] exposes the model to its own errors to reduce error accumulation in long chunk-wise rollouts (e.g., those used as supervision for subsequent on-policy causal distillation). At timestep $t$, the error $\mathbf e=-t(\hat{\mathbf v}^{\mathrm{tgt}}-\mathbf v^{\mathrm{tgt}})$ is stored in a timestep-binned memory bank. Later batches add stored errors to the noisy latents at all slots, $\tilde{\mathbf z}_t=\mathbf z_t+(1-t)\mathbf e$, and to the reference latents at context slots only, $\tilde{\mathbf c}^{\mathrm{ctx}}=\mathbf c^{\mathrm{ctx}}+\mathbf e$. A batch receives no recycled error with probability $p$ (set to $0.5$ in practice).
+Error-recycling fine-tuning (ERFT) [45] exposes the model to its own errors to reduce error accumulation in long chunk-wise rollouts (e.g., those used as supervision for subsequent on-policy causal distillation). At timestep $t$, the error $\mathbf e=-t(\hat{\mathbf v}^{\mathrm{tgt}}-\mathbf v^{\mathrm{tgt}})$ is stored in a timestep-binned memory bank. Later batches add stored errors to the noisy latents at all slots, $\tilde{\mathbf z}_t=\mathbf z_t+(1-t)\mathbf e$, and to the reference latents at context slots only, $\tilde{\mathbf c}^{\mathrm{ctx}}=\mathbf c^{\mathrm{ctx}}+\mathbf e$. A batch receives no recycled error with probability $p$ (set to $0.5$ in practice).
 
 ## 3.3 Causal Tuning
 
@@ -97,25 +97,25 @@ After base training, we use off-policy tuning as an initialization stage, follow
 
 #### Off-policy tuning.
 
-We retain the flow-matching objective with ERFT from Section 3.2 and initialize causal tuning with a mixture of teacher forcing (TF) \[84\] and diffusion forcing (DF) \[10\]. TF conditions on clean copies of the preceding blocks but halves the effective context length \[31\]. DF conditions on noisy preceding blocks, creating a train–test mismatch with the denoised history used at inference \[107\]. AVM mixes TF and DF to limit this mismatch while exposing the model to imperfect context \[76\]. *Prefix* context (Section 3.2) is intrinsic to TF and can also be used with DF; Figure 8 illustrates the attention patterns.
+We retain the flow-matching objective with ERFT from Section 3.2 and initialize causal tuning with a mixture of teacher forcing (TF) [84] and diffusion forcing (DF) [10]. TF conditions on clean copies of the preceding blocks but halves the effective context length [31]. DF conditions on noisy preceding blocks, creating a train–test mismatch with the denoised history used at inference [107]. AVM mixes TF and DF to limit this mismatch while exposing the model to imperfect context [76]. *Prefix* context (Section 3.2) is intrinsic to TF and can also be used with DF; Figure 8 illustrates the attention patterns.
 
 #### On-policy tuning.
 
-We continue to tune the model on its own rollouts using distribution matching distillation (DMD) \[94\] and an adversarial loss \[93, 24\] to sharpen the model’s output distribution and improve photorealism. Few-step sampling with KV caching and classifier-free guidance (CFG) folding \[31\] enables fast rollouts. To reduce error accumulation and encourage scene persistence over long horizons, we tune on rollouts of gradually increasing length \[90, 14\], with reflected and synthetic camera trajectories (Section B). Distillation mirrors sampling (Section 4): 1) context-augmented distillation \[13, 34\] conditions supervision on prefill and history views (Figure 9), and 2) per-sample CFG distillation uses distinct guidance for static and dynamic scenes. Table 6 ablates per-sample CFG distillation.
+We continue to tune the model on its own rollouts using distribution matching distillation (DMD) [94] and an adversarial loss [93, 24] to sharpen the model’s output distribution and improve photorealism. Few-step sampling with KV caching and classifier-free guidance (CFG) folding [31] enables fast rollouts. To reduce error accumulation and encourage scene persistence over long horizons, we tune on rollouts of gradually increasing length [90, 14], with reflected and synthetic camera trajectories (Section B). Distillation mirrors sampling (Section 4): 1) context-augmented distillation [13, 34] conditions supervision on prefill and history views (Figure 9), and 2) per-sample CFG distillation uses distinct guidance for static and dynamic scenes. Table 6 ablates per-sample CFG distillation.
 
 ## 3.4 Data Modeling
 
 #### Data sources.
 
-We train on $\sim$6M labeled scenes and $\sim$2M unlabeled video clips. Labeled scenes span indoor captures (e.g., ScanNet++ \[92\] and RealEstate10K \[105\]), outdoor captures (e.g., DL3DV \[47\]), posed in-the-wild videos (e.g., SpatialVID \[83\]), object videos (e.g., uCO3D \[51\]), synthetic environment renderings (e.g., Aria Synthetic Environments \[1\], ParallelDomain-4D \[78\], BlendedMVS \[91\], MVS-Synth \[29\], and Spring \[54\]), game renderings, synchronized multi-camera video (e.g., MultiCamVideo \[3\]), and cubemap renderings (e.g., Poly Haven \[58\]). Labeled scenes have metric-aligned camera poses and text annotations. We use the unlabeled, unposed in-the-wild clips for camera-unconditional training to preserve the base video model’s dynamics and text-prompt following. Training uses five-second clips and follows a resolution curriculum, starting at $448\times448$ and then increasing to $720\times1280$.
+We train on $\sim$6M labeled scenes and $\sim$2M unlabeled video clips. Labeled scenes span indoor captures (e.g., ScanNet++ [92] and RealEstate10K [105]), outdoor captures (e.g., DL3DV [47]), posed in-the-wild videos (e.g., SpatialVID [83]), object videos (e.g., uCO3D [51]), synthetic environment renderings (e.g., Aria Synthetic Environments [1], ParallelDomain-4D [78], BlendedMVS [91], MVS-Synth [29], and Spring [54]), game renderings, synchronized multi-camera video (e.g., MultiCamVideo [3]), and cubemap renderings (e.g., Poly Haven [58]). Labeled scenes have metric-aligned camera poses and text annotations. We use the unlabeled, unposed in-the-wild clips for camera-unconditional training to preserve the base video model’s dynamics and text-prompt following. Training uses five-second clips and follows a resolution curriculum, starting at $448\times448$ and then increasing to $720\times1280$.
 
 #### Data augmentation.
 
-Training samples are augmented to improve model robustness. Temporal downsampling, applied only to static-scene videos, lets fixed-length video clips span longer, more complex camera trajectories. FLUX edits \[21\] manipulate objects or transfer style in images, encouraging coherent target views despite inconsistencies across context images. Original and augmented inputs are randomly mixed during training.
+Training samples are augmented to improve model robustness. Temporal downsampling, applied only to static-scene videos, lets fixed-length video clips span longer, more complex camera trajectories. FLUX edits [21] manipulate objects or transfer style in images, encouraging coherent target views despite inconsistencies across context images. Original and augmented inputs are randomly mixed during training.
 
 #### Data loading.
 
-For each batch, a weighted sampler selects a task request specifying image count, video count, clip length, and conditioning scheme. The request is routed to a matching dataset pool and is shared across the batch; batch size is set per request. VAE latents for images and videos and T5 \[62\] embeddings for text are precomputed offline.
+For each batch, a weighted sampler selects a task request specifying image count, video count, clip length, and conditioning scheme. The request is routed to a matching dataset pool and is shared across the batch; batch size is set per request. VAE latents for images and videos and T5 [62] embeddings for text are precomputed offline.
 
 # 4 Sampling
 
@@ -129,7 +129,7 @@ r.48
 
 #### Context management.
 
-AVM assembles a bounded context for each target, supporting diverse input and output regimes even with large prefill or history (e.g., dense view prefilling and long-horizon consistency in Figure 2). As shown in Figure 4, *sink* and *retrieved* context precede a local window of recent *motion* context and target views, giving a sequence length of $L=L^{\mathrm{sin}}+L^{\mathrm{rtr}}+L^{\mathrm{win}}$. AVM retrieves views from the prefill and history pool and can retain prefill views as sink context to preserve input style and content throughout generation. At each forward pass, AVM reassigns temporal indices \[52, 34\]: retrieved views by context type (see below), sink views at 0, and motion and target views as one consecutive segment.
+AVM assembles a bounded context for each target, supporting diverse input and output regimes even with large prefill or history (e.g., dense view prefilling and long-horizon consistency in Figure 2). As shown in Figure 4, *sink* and *retrieved* context precede a local window of recent *motion* context and target views, giving a sequence length of $L=L^{\mathrm{sin}}+L^{\mathrm{rtr}}+L^{\mathrm{win}}$. AVM retrieves views from the prefill and history pool and can retain prefill views as sink context to preserve input style and content throughout generation. At each forward pass, AVM reassigns temporal indices [52, 34]: retrieved views by context type (see below), sink views at 0, and motion and target views as one consecutive segment.
 
 During prefilling, the causal model fills its KV cache with one forward pass at zero noise per input block. During streaming, the causal model reuses sink, retrieved, and motion KV states for all denoising steps of each target block, then runs one extra pass on the denoised block to cache its KV states for later use as motion context and, beyond the local window, for retrieval. Retrievable KV states can be offloaded to the CPU and loaded back onto the GPU when selected.
 
@@ -142,18 +142,18 @@ At each autoregressive step, AVM retrieves context using per-view metadata. 1) C
 |  | Metric | Camera$\uparrow$ | Rot.$\downarrow$ | Trans.$\downarrow$ | Obj.$\uparrow$ | Text$\uparrow$ | Aesth.$\uparrow$ | Image$\uparrow$ | FID$\downarrow$ | VMAF$\uparrow$ | DSim$\downarrow$ | Acc.$\uparrow$ | Deg.$\uparrow$ | Smooth.$\uparrow$ |  |  |  |  |  |
 |  | Split | D | Ws | D | Ws | D | Ws | Ws | Ws | D | Ws | D | Ws | D | D | D | Wd | Wd | Wd |
 | **View-synthesis models** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| GEN3C \[63\] | 68.92 | 83.74 | 8.22 | 1.55 | 0.091 | 0.087 | 40.62 | 33.09 | 0.463 | 0.496 | 44.69 | 51.95 | 57.26 | 13.42 | 0.328 | n.a. | n.a. | n.a. |  |
-| Gen3R \[32\] | 82.55 | n.a. | 3.25 | n.a. | 0.059 | n.a. | n.a. | n.a. | 0.540 | n.a. | 62.84 | n.a. | 26.33 | 14.83 | 0.139 | n.a. | n.a. | n.a. |  |
-| SEVA \[106\] | 97.07 | 68.94 | 0.56 | 1.66 | 0.011 | 0.177 | n.a. | n.a. | 0.531 | 0.542 | 63.12 | 59.82 | 25.04 | 19.08 | 0.124 | n.a. | n.a. | n.a. |  |
+| GEN3C [63] | 68.92 | 83.74 | 8.22 | 1.55 | 0.091 | 0.087 | 40.62 | 33.09 | 0.463 | 0.496 | 44.69 | 51.95 | 57.26 | 13.42 | 0.328 | n.a. | n.a. | n.a. |  |
+| Gen3R [32] | 82.55 | n.a. | 3.25 | n.a. | 0.059 | n.a. | n.a. | n.a. | 0.540 | n.a. | 62.84 | n.a. | 26.33 | 14.83 | 0.139 | n.a. | n.a. | n.a. |  |
+| SEVA [106] | 97.07 | 68.94 | 0.56 | 1.66 | 0.011 | 0.177 | n.a. | n.a. | 0.531 | 0.542 | 63.12 | 59.82 | 25.04 | 19.08 | 0.124 | n.a. | n.a. | n.a. |  |
 | **World models** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| LingBot-World \[64\] | 58.45 | 3.91 | 8.17 | 36.23 | 0.099 | 0.464 | 38.75 | 54.07 | 0.544 | 0.602 | 63.88 | 65.34 | 25.04 | 11.91 | 0.121 | 68.75 | 35.55 | 36.59 |  |
-| HY-WorldPlay 1.5 \[34\] | 15.86 | 3.16 | 19.23 | 18.71 | 0.283 | 0.484 | 26.25 | 41.41 | 0.546 | 0.502 | 64.70 | 53.64 | 35.71 | 12.86 | 0.151 | 57.48 | 26.28 | 76.54 |  |
-| DreamX-World \[18\] | 61.73 | 2.09 | 8.83 | 23.97 | 0.107 | 0.478 | 42.50 | 41.48 | 0.524 | 0.558 | 59.48 | 60.88 | 37.07 | 12.44 | 0.172 | 53.31 | 27.65 | 63.68 |  |
+| LingBot-World [64] | 58.45 | 3.91 | 8.17 | 36.23 | 0.099 | 0.464 | 38.75 | 54.07 | 0.544 | 0.602 | 63.88 | 65.34 | 25.04 | 11.91 | 0.121 | 68.75 | 35.55 | 36.59 |  |
+| HY-WorldPlay 1.5 [34] | 15.86 | 3.16 | 19.23 | 18.71 | 0.283 | 0.484 | 26.25 | 41.41 | 0.546 | 0.502 | 64.70 | 53.64 | 35.71 | 12.86 | 0.151 | 57.48 | 26.28 | 76.54 |  |
+| DreamX-World [18] | 61.73 | 2.09 | 8.83 | 23.97 | 0.107 | 0.478 | 42.50 | 41.48 | 0.524 | 0.558 | 59.48 | 60.88 | 37.07 | 12.44 | 0.172 | 53.31 | 27.65 | 63.68 |  |
 | AVM | 96.48 | 70.67 | 0.65 | 1.71 | 0.013 | 0.172 | 41.88 | 39.65 | 0.544 | 0.580 | 65.40 | 61.56 | 18.69 | 20.47 | 0.109 | 66.36 | 24.88 | 67.72 |  |
 
 #### Classifier-free guidance.
 
-The base model uses 50 Euler steps with CFG. Let $\hat{\mathbf v}_{+}$ and $\hat{\mathbf v}_{-}$ denote the flow predictions under full and reduced conditioning, respectively; the guided flow is $\hat{\mathbf v}_{\mathrm{CFG}}=\hat{\mathbf v}_{+}+(s-1)(\hat{\mathbf v}_{+}-\hat{\mathbf v}_{-})$. For static scenes, $\hat{\mathbf v}_{-}$ omits context and text conditioning, with $s=1.2$ on context views and $s=5$ on target views. For dynamic scenes, $\hat{\mathbf v}_{-}$ omits only text conditioning, with $s=5$ throughout. The causal model uses 4 DDPM-style ancestral steps \[27\] with CFG folded in: during on-policy tuning, per-sample CFG distillation bakes each training example’s static or dynamic guidance into the model (Section 3.3).
+The base model uses 50 Euler steps with CFG. Let $\hat{\mathbf v}_{+}$ and $\hat{\mathbf v}_{-}$ denote the flow predictions under full and reduced conditioning, respectively; the guided flow is $\hat{\mathbf v}_{\mathrm{CFG}}=\hat{\mathbf v}_{+}+(s-1)(\hat{\mathbf v}_{+}-\hat{\mathbf v}_{-})$. For static scenes, $\hat{\mathbf v}_{-}$ omits context and text conditioning, with $s=1.2$ on context views and $s=5$ on target views. For dynamic scenes, $\hat{\mathbf v}_{-}$ omits only text conditioning, with $s=5$ throughout. The causal model uses 4 DDPM-style ancestral steps [27] with CFG folded in: during on-policy tuning, per-sample CFG distillation bakes each training example’s static or dynamic guidance into the model (Section 3.3).
 
 # 5 Evaluation
 
@@ -163,7 +163,7 @@ We evaluate AVM on a wide range of generation and reconstruction tasks. Ablation
 
 #### Evaluation dimensions and metrics.
 
-A view model must extrapolate beyond observed views, interpolate between them, and maintain scene consistency. We therefore evaluate two complementary dimensions: 1) Generation capacity assesses extrapolation through controllability (camera control and pose errors \[47, 19\], object and text alignment \[19\]), visual quality (aesthetic and imaging scores \[30\], FID \[26\], VMAF \[57\], DreamSim \[22\]), and dynamics (motion accuracy \[19\], dynamic degree and motion smoothness \[30\]); 2) Scene persistence assesses interpolation through reconstruction from prefill views and consistency on revisits to generated history, using PSNR \[47\], SSIM \[81\], LPIPS \[101\], place recognition (VPR) and geometric matching (SP) \[18\], and 3D consistency (3D Cons.) \[19\]. See Section C for the protocol and Section D for metric definitions.
+A view model must extrapolate beyond observed views, interpolate between them, and maintain scene consistency. We therefore evaluate two complementary dimensions: 1) Generation capacity assesses extrapolation through controllability (camera control and pose errors [47, 19], object and text alignment [19]), visual quality (aesthetic and imaging scores [30], FID [26], VMAF [57], DreamSim [22]), and dynamics (motion accuracy [19], dynamic degree and motion smoothness [30]); 2) Scene persistence assesses interpolation through reconstruction from prefill views and consistency on revisits to generated history, using PSNR [47], SSIM [81], LPIPS [101], place recognition (VPR) and geometric matching (SP) [18], and 3D consistency (3D Cons.) [19]. See Section C for the protocol and Section D for metric definitions.
 
 #### Datasets, splits, and task setup.
 
@@ -171,7 +171,7 @@ We detail the datasets, splits, and task settings for generation capacity in Sec
 
 #### Baselines.
 
-As discussed in Section 2 and compared in Table 1, we evaluate against view-synthesis models (GEN3C \[63\], Gen3R \[32\], SEVA \[106\], and ReCamMaster \[3\]) and world models (LingBot-World \[64\], HY-WorldPlay 1.5 \[34\], and DreamX-World \[18\]). Metrics use generated frames directly unless stated otherwise.
+As discussed in Section 2 and compared in Table 1, we evaluate against view-synthesis models (GEN3C [63], Gen3R [32], SEVA [106], and ReCamMaster [3]) and world models (LingBot-World [64], HY-WorldPlay 1.5 [34], and DreamX-World [18]). Metrics use generated frames directly unless stated otherwise.
 
 ![](images/11b5ecd3ee9fcb1511676a4944443329fc55dad66ea9922caa820c14fd427b9a.webp)
 
@@ -179,7 +179,7 @@ Figure 5: **Qualitative comparison on generation capacity.** We compare AVM with
 
 ## 5.2 Generation Capacity
 
-We compare generation capacity using a starting image as context. For camera controllability and visual quality, we use 1) 141 DL3DV-Benchmark (D) \[47\] scenes with the first 81 frames of each original trajectory; and 2) 26 scenes from the static split (Ws) of WorldScore \[19\] with the 721-frame *translation & rotation* trajectory (see Section A). For text and object controllability, we use 20 separate scenes from the static split, retaining the original 241-frame trajectory and three-segment prompts. For dynamics, we use 32 scenes from the dynamic split (Wd) of WorldScore \[19\], with a static camera and 81 frames.
+We compare generation capacity using a starting image as context. For camera controllability and visual quality, we use 1) 141 DL3DV-Benchmark (D) [47] scenes with the first 81 frames of each original trajectory; and 2) 26 scenes from the static split (Ws) of WorldScore [19] with the 721-frame *translation & rotation* trajectory (see Section A). For text and object controllability, we use 20 separate scenes from the static split, retaining the original 241-frame trajectory and three-segment prompts. For dynamics, we use 32 scenes from the dynamic split (Wd) of WorldScore [19], with a static camera and 81 frames.
 
 #### Camera controllability.
 
@@ -199,11 +199,11 @@ AVM retains the pretrained video model’s capacity for motion, ranking second o
 
 ## 5.3 Scene Persistence
 
-We compare scene persistence against different types of context. To measure how well generated views are grounded in the input views, we evaluate on 1) the D split with the same 141 scenes, using seven input images as context; and 2) 24 MultiCam \[3\] held-out test scenes, using the video from one camera rig as context to reconstruct 81 synchronized frames from a second camera rig.
+We compare scene persistence against different types of context. To measure how well generated views are grounded in the input views, we evaluate on 1) the D split with the same 141 scenes, using seven input images as context; and 2) 24 MultiCam [3] held-out test scenes, using the video from one camera rig as context to reconstruct 81 synchronized frames from a second camera rig.
 
 l.48
 
-To evaluate consistency with history views, we use the same 26 scenes from the Ws split with the 721-frame *loop closure* trajectory (see Section A). Revisit consistency compares temporally separated generated frames, paired by proximity in camera position and yaw \[18\].
+To evaluate consistency with history views, we use the same 26 scenes from the Ws split with the 721-frame *loop closure* trajectory (see Section A). Revisit consistency compares temporally separated generated frames, paired by proximity in camera position and yaw [18].
 
 #### Persistence against image context.
 
@@ -218,9 +218,9 @@ AVM uses the same interface for 4D reconstruction from video context, outperform
 AVM retrieves generated views from outside its local window to maintain long-horizon consistency on revisits, whereas world models without explicit history retrieval cannot directly reuse those earlier views. AVM outperforms world models in revisit PSNR (28.04 *vs.* the best baseline’s 12.29) in Table 5 and preserves the kitchen layout in Figure 6. The ablation confirms retrieval’s contribution (Section 5.4).
 
 @V6 Method & PSNR$\uparrow$ & SSIM$\uparrow$ & LPIPS$\downarrow$ & VPR$\uparrow$ & SP$\uparrow$ & 3D Cons.$\uparrow$\
-LingBot-World \[64\] & 11.06 & 0.412 & 0.697 & 0.49 & 0.12 & 57.00\
-HY-WorldPlay 1.5 \[34\] & 10.70 & 0.411 & 0.891 & 0.13 & n.a. & 15.76\
-DreamX-World \[18\] & 12.29 & 0.409 & 0.727 & 0.40 & 0.07 & 47.86\
+LingBot-World [64] & 11.06 & 0.412 & 0.697 & 0.49 & 0.12 & 57.00\
+HY-WorldPlay 1.5 [34] & 10.70 & 0.411 & 0.891 & 0.13 & n.a. & 15.76\
+DreamX-World [18] & 12.29 & 0.409 & 0.727 & 0.40 & 0.07 & 47.86\
 AVM & 28.04 & 0.836 & 0.136 & 0.92 & 0.77 & 53.13\
 
 ## 5.4 Ablation Studies
@@ -248,7 +248,7 @@ Disabling retrieval ($L^{\mathrm{rtr}}=0$) reduces revisit PSNR from 28.04 to 11
 
 # 6 Conclusion
 
-AVM generates a scene as a stream of views, using one in-context interface for reconstruction, exploration, and revisiting without fitting an explicit 3D representation. Observed views ground reconstruction and interpolation, while a pretrained video prior supports extrapolation into unseen regions. Retrieval from prefill and generated history lets the model use dense inputs and revisit earlier locations with a bounded active context. Results across generation and reconstruction tasks show strong camera controllability and visual quality, with retrieval improving revisit fidelity. Future directions include adapting stronger open-weight video priors such as MiniMax H3 \[56\], adding optional geometric proxies for finer control over scene structure, and integrating AVM into agentic workflows.
+AVM generates a scene as a stream of views, using one in-context interface for reconstruction, exploration, and revisiting without fitting an explicit 3D representation. Observed views ground reconstruction and interpolation, while a pretrained video prior supports extrapolation into unseen regions. Retrieval from prefill and generated history lets the model use dense inputs and revisit earlier locations with a bounded active context. Results across generation and reconstruction tasks show strong camera controllability and visual quality, with retrieval improving revisit fidelity. Future directions include adapting stronger open-weight video priors such as MiniMax H3 [56], adding optional geometric proxies for finer control over scene structure, and integrating AVM into agentic workflows.
 
 #### Acknowledgment.
 
@@ -488,7 +488,7 @@ Figure 8 illustrates sparse attention patterns for a target block size of $L^{\
 
 #### Distillation on rollouts of varying length.
 
-In standard distillation \[94\], the frozen base model supplies the *real* score through its denoised estimate $\hat{\mathbf z}_0^{\mathrm{real}}$. A separate denoiser trained by flow matching on the generator’s outputs supplies the *fake* score through $\hat{\mathbf z}_0^{\mathrm{fake}}$. Both denoise the same noisy target latents given the same context. The normalized difference between their estimates, $\hat{\mathbf z}_0^{\mathrm{fake}}-\hat{\mathbf z}_0^{\mathrm{real}}$, supplies the generator gradient. For base or causal rollouts of varying length, a *scoring chunk* pairs a short generated target segment with selected context views. Scoring and backpropagation stay local to the target latents in each chunk \[90\]. To anchor the next chunk, the VAE decodes the previous chunk’s overlap latent online and re-encodes its last RGB frame as a standalone image (left panel of Figure 9).
+In standard distillation [94], the frozen base model supplies the *real* score through its denoised estimate $\hat{\mathbf z}_0^{\mathrm{real}}$. A separate denoiser trained by flow matching on the generator’s outputs supplies the *fake* score through $\hat{\mathbf z}_0^{\mathrm{fake}}$. Both denoise the same noisy target latents given the same context. The normalized difference between their estimates, $\hat{\mathbf z}_0^{\mathrm{fake}}-\hat{\mathbf z}_0^{\mathrm{real}}$, supplies the generator gradient. For base or causal rollouts of varying length, a *scoring chunk* pairs a short generated target segment with selected context views. Scoring and backpropagation stay local to the target latents in each chunk [90]. To anchor the next chunk, the VAE decodes the previous chunk’s overlap latent online and re-encodes its last RGB frame as a standalone image (left panel of Figure 9).
 
 #### Context-augmented distillation.
 
@@ -543,89 +543,89 @@ For 4D reconstruction, we use the scenes listed in Table 9. We use `camera 01`
 
 #### Rotation error (Rot.).
 
-Reconstruction methods (e.g., COLMAP \[65\]) can estimate camera poses from generated clips. Following WorldScore \[19\], we measure the mean geodesic angle $\bar r$, in degrees, between the estimated and requested rotations. Lower is better.
+Reconstruction methods (e.g., COLMAP [65]) can estimate camera poses from generated clips. Following WorldScore [19], we measure the mean geodesic angle $\bar r$, in degrees, between the estimated and requested rotations. Lower is better.
 
 #### Relative translation error (Trans.).
 
-We adapt WorldScore’s position error \[19\] by dividing the mean aligned position error by twice the mean distance of the requested cameras from the starting pose. Both errors are observable on *translation & rotation* paths. Lower is better.
+We adapt WorldScore’s position error [19] by dividing the mean aligned position error by twice the mean distance of the requested cameras from the starting pose. Both errors are observable on *translation & rotation* paths. Lower is better.
 
 #### Camera control (Camera).
 
-We adapt WorldScore’s geometric mean \[19\] to combine rotation error $\bar r$ and relative translation error $\bar t$ as $100\sqrt{(1-\operatorname{clip}(\bar r/15,0,1)) (1-\operatorname{clip}(\bar t/0.5,0,1))}$. Higher is better.
+We adapt WorldScore’s geometric mean [19] to combine rotation error $\bar r$ and relative translation error $\bar t$ as $100\sqrt{(1-\operatorname{clip}(\bar r/15,0,1)) (1-\operatorname{clip}(\bar t/0.5,0,1))}$. Higher is better.
 
 #### Object controllability (Obj.).
 
-We use WorldScore’s open-set object-detection success score \[19\] at frames 0, 80, 160, and 240. TransNet V2 \[69\] flags the first cut or gradual transition whose probability exceeds $0.5$; normalized anchor scores at or after that transition are set to zero before all four anchors are averaged. Clips without a detected transition retain WorldScore’s original aggregation. Higher is better.
+We use WorldScore’s open-set object-detection success score [19] at frames 0, 80, 160, and 240. TransNet V2 [69] flags the first cut or gradual transition whose probability exceeds $0.5$; normalized anchor scores at or after that transition are set to zero before all four anchors are averaged. Clips without a detected transition retain WorldScore’s original aggregation. Higher is better.
 
 #### Text alignment (Text).
 
-We use WorldScore’s text alignment \[19\], which compares each anchor frame with the full scene description using CLIP \[61\]. The same four anchors and TransNet V2 \[69\] transition gate used for object controllability prevent a scene change from improving text alignment at the expense of continuity. Higher is better.
+We use WorldScore’s text alignment [19], which compares each anchor frame with the full scene description using CLIP [61]. The same four anchors and TransNet V2 [69] transition gate used for object controllability prevent a scene change from improving text alignment at the expense of continuity. Higher is better.
 
 ## D.2 Visual Quality
 
 #### Aesthetic quality (Aesth.).
 
-Following VBench \[30\], the LAION aesthetic predictor \[40\] scores every frame on a 0–10 scale; we divide by ten and average over all evaluated frames and scenes. Higher is better.
+Following VBench [30], the LAION aesthetic predictor [40] scores every frame on a 0–10 scale; we divide by ten and average over all evaluated frames and scenes. Higher is better.
 
 #### Imaging quality (Image).
 
-Following VBench \[30\], MUSIQ \[38\] predicts the perceptual image quality of every frame, including the effects of blur, noise, and exposure. We average the raw MUSIQ scores over all evaluated frames and scenes. Higher is better.
+Following VBench [30], MUSIQ [38] predicts the perceptual image quality of every frame, including the effects of blur, noise, and exposure. We average the raw MUSIQ scores over all evaluated frames and scenes. Higher is better.
 
 #### Fréchet Inception distance (FID).
 
-We pool Inception features \[73\] from all evaluated generated frames and their reference frames, and compute one global FID \[26\] for each method and dataset. Lower is better.
+We pool Inception features [73] from all evaluated generated frames and their reference frames, and compute one global FID [26] for each method and dataset. Lower is better.
 
 #### Video multi-method assessment fusion (VMAF).
 
-VMAF \[57\] computes a full-reference perceptual video score between each generated sequence and its aligned target sequence. We average sequence scores over scenes. Higher is better.
+VMAF [57] computes a full-reference perceptual video score between each generated sequence and its aligned target sequence. We average sequence scores over scenes. Higher is better.
 
 #### DreamSim distance (DSim).
 
-DreamSim \[22\] measures the learned perceptual distance between each generated frame and its corresponding target frame. We average over evaluated frames and scenes. Lower is better.
+DreamSim [22] measures the learned perceptual distance between each generated frame and its corresponding target frame. We average over evaluated frames and scenes. Lower is better.
 
 ## D.3 Dynamics
 
 #### Motion accuracy (Acc.).
 
-WorldScore motion accuracy \[19\] compares optical-flow magnitude inside the prompt-designated moving region with flow outside it, discounting global motion caused by camera movement. Higher is better.
+WorldScore motion accuracy [19] compares optical-flow magnitude inside the prompt-designated moving region with flow outside it, discounting global motion caused by camera movement. Higher is better.
 
 #### Dynamic degree (Deg.).
 
-VBench \[30\] uses RAFT \[74\] to estimate optical flow between adjacent frames, averages the largest 5% of flow magnitudes, and classifies each video as static or dynamic. Dynamic degree is the proportion of videos classified as dynamic. Higher is better.
+VBench [30] uses RAFT [74] to estimate optical flow between adjacent frames, averages the largest 5% of flow magnitudes, and classifies each video as static or dynamic. Dynamic degree is the proportion of videos classified as dynamic. Higher is better.
 
 #### Motion smoothness (Smooth.).
 
-VBench \[30\] removes odd-numbered frames, reconstructs them with the AMT frame interpolation model \[43\], and converts the reconstruction error to a normalized smoothness score. Higher is better.
+VBench [30] removes odd-numbered frames, reconstructs them with the AMT frame interpolation model [43], and converts the reconstruction error to a normalized smoothness score. Higher is better.
 
 ## D.4 Scene Persistence
 
 #### Peak signal-to-noise ratio (PSNR).
 
-PSNR \[47\] compares corresponding generated and target RGB frames for input-context reconstruction, or, for generated-history revisits, the two frames generated at the revisited pose. Scores are averaged within each scene and then across scenes. Higher is better.
+PSNR [47] compares corresponding generated and target RGB frames for input-context reconstruction, or, for generated-history revisits, the two frames generated at the revisited pose. Scores are averaged within each scene and then across scenes. Higher is better.
 
 #### Structural similarity (SSIM).
 
-SSIM \[81\] compares luminance, contrast, and local structure for the same frame pairs used by PSNR. Scores are averaged within each scene and then across scenes. Higher is better.
+SSIM [81] compares luminance, contrast, and local structure for the same frame pairs used by PSNR. Scores are averaged within each scene and then across scenes. Higher is better.
 
 #### Learned perceptual image patch similarity (LPIPS).
 
-LPIPS \[101\] measures deep-feature distance for the same frame pairs. Scores are averaged within each scene and then across scenes. Lower is better.
+LPIPS [101] measures deep-feature distance for the same frame pairs. Scores are averaged within each scene and then across scenes. Lower is better.
 
 #### Matching pixels (Mat. Pix.).
 
-We use GIM \[67\] to match pixels between corresponding generated and target frames and count correspondences above the benchmark confidence threshold. We average counts over frames and scenes and report the result in thousands. Higher is better.
+We use GIM [67] to match pixels between corresponding generated and target frames and count correspondences above the benchmark confidence threshold. We average counts over frames and scenes and report the result in thousands. Higher is better.
 
 #### Place recognition (VPR).
 
-Following DreamX-World \[18\], we extract one global MutualVPR descriptor \[25\] from each image and report the cosine similarity between paired views. This metric tests whether two views remain recognizable as the same place despite a viewpoint change. Higher is better.
+Following DreamX-World [18], we extract one global MutualVPR descriptor [25] from each image and report the cosine similarity between paired views. This metric tests whether two views remain recognizable as the same place despite a viewpoint change. Higher is better.
 
 #### Geometric matching (SP).
 
-Following DreamX-World \[18\], we detect up to 1,024 SuperPoint keypoints \[16\] in each image and match them with LightGlue \[46\]. For a pair with $N_i$ and $N_j$ detected keypoints and $N_{\mathrm{match}}$ accepted matches, we report $N_{\mathrm{match}}/\min(N_i,N_j)$. The score is undefined when either image has no detected keypoints, which occurs for six HY-WorldPlay revisit pairs. Higher is better.
+Following DreamX-World [18], we detect up to 1,024 SuperPoint keypoints [16] in each image and match them with LightGlue [46]. For a pair with $N_i$ and $N_j$ detected keypoints and $N_{\mathrm{match}}$ accepted matches, we report $N_{\mathrm{match}}/\min(N_i,N_j)$. The score is undefined when either image has no detected keypoints, which occurs for six HY-WorldPlay revisit pairs. Higher is better.
 
 #### 3D consistency (3D Cons.).
 
-Following WorldScore \[19\], DROID-SLAM \[75\] estimates dense depth and camera motion, and the metric measures reprojection error between covisible pixels in consecutive frames. The benchmark converts this error to a normalized consistency score. Higher is better.
+Following WorldScore [19], DROID-SLAM [75] estimates dense depth and camera motion, and the metric measures reprojection error between covisible pixels in consecutive frames. The benchmark converts this error to a normalized consistency score. Higher is better.
 
 # E Context Retrieval with Camera Frustums
 

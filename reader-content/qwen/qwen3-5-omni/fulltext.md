@@ -14,7 +14,7 @@ arxiv_main_tex: colm2024_conference.tex
 
 **Abstract**
 
-In this work, we present Qwen3.5-Omni, the latest advancement in the Qwen-Omni model family. Representing a significant evolution over its predecessor, Qwen3.5-Omni scales to hundreds of billions of parameters and supports a 256k context length. By leveraging a massive dataset comprising heterogeneous text-vision pairs and over 100 million hours of audio-visual content, the model demonstrates robust omni-modality capabilities. Qwen3.5-Omni-Plus achieves SOTA results across 215 audio and audio-visual understanding, reasoning, and interaction subtasks and benchmarks, surpassing Gemini-3.1 Pro in key audio tasks and matching it in comprehensive audio-visual understanding. Architecturally, Qwen3.5-Omni employs a Hybrid Attention Mixture-of-Experts (MoE) framework for both Thinker and Talker, enabling efficient long-sequence inference. The model facilitates sophisticated interaction, supporting over 10 hours of audio understanding and 400 seconds of 720P video (at 1 FPS). To address the inherent instability and unnaturalness in streaming speech synthesis—often caused by encoding efficiency discrepancies between text and speech tokenizers—we introduce ARIA (**A**daptive **R**ate **I**nterleave **A**lignment). ARIA dynamically aligns text and speech units, significantly enhancing the stability and prosody of conversational speech with minimal latency impact. Furthermore, Qwen3.5-Omni expands linguistic boundaries, supporting multilingual understanding and speech generation across 10 languages with human-like emotional nuance. Beyond preset voices, the model enables zero-shot voice customization via user-provided samples. Finally, Qwen3.5-Omni exhibits superior audio-visual grounding capabilities, generating script-level structured captions with precise temporal synchronization and automated scene segmentation. Remarkably, we observed the emergence of a new capability in omnimodal models: directly performing coding based on audio-visual instructions, which we call Audio-Visual Vibe Coding. Qwen3.5-Omni is publicly accessible via API[^1].
+In this work, we present Qwen3.5-Omni, the latest advancement in the Qwen-Omni model family. Representing a significant evolution over its predecessor, Qwen3.5-Omni scales to hundreds of billions of parameters and supports a 256k context length. By leveraging a massive dataset comprising heterogeneous text-vision pairs and over 100 million hours of audio-visual content, the model demonstrates robust omni-modality capabilities. Qwen3.5-Omni-Plus achieves SOTA results across 215 audio and audio-visual understanding, reasoning, and interaction subtasks and benchmarks, surpassing Gemini-3.1 Pro in key audio tasks and matching it in comprehensive audio-visual understanding. Architecturally, Qwen3.5-Omni employs a Hybrid Attention Mixture-of-Experts (MoE) framework for both Thinker and Talker, enabling efficient long-sequence inference. The model facilitates sophisticated interaction, supporting over 10 hours of audio understanding and 400 seconds of 720P video (at 1 FPS). To address the inherent instability and unnaturalness in streaming speech synthesis-often caused by encoding efficiency discrepancies between text and speech tokenizers-we introduce ARIA (**A**daptive **R**ate **I**nterleave **A**lignment). ARIA dynamically aligns text and speech units, significantly enhancing the stability and prosody of conversational speech with minimal latency impact. Furthermore, Qwen3.5-Omni expands linguistic boundaries, supporting multilingual understanding and speech generation across 10 languages with human-like emotional nuance. Beyond preset voices, the model enables zero-shot voice customization via user-provided samples. Finally, Qwen3.5-Omni exhibits superior audio-visual grounding capabilities, generating script-level structured captions with precise temporal synchronization and automated scene segmentation. Remarkably, we observed the emergence of a new capability in omnimodal models: directly performing coding based on audio-visual instructions, which we call Audio-Visual Vibe Coding. Qwen3.5-Omni is publicly accessible via API<sup>1</sup>.
 
 ![](images/f48276e0aaa11083ffdc0ad43e1554b5c71ca9262e8668b384952ea86c6889fc.webp)
 
@@ -22,11 +22,11 @@ Figure 1: Qwen3.5-Omni is a unified end-to-end model capable of processing mult
 
 # 1 Introduction
 
-Human interaction with the world is inherently omnimodal and agentic, involving the integration of visual, auditory, and linguistic information, and the production of responses through text, speech, and goal-directed tool-mediated actions, facilitating information exchange with other organisms and demonstrating intelligence. Building on the rapid advances in the understanding and reasoning capabilities of large models across text \[36, 37, 33, 20, 21, 22, 76, 77, 81, 50, 51\], vision \[14, 52, 60, 85, 80\], and audio \[84, 78\], natively omnimodal systems that jointly process and generate across all modalities have drawn substantial attention \[38, 34, 79, 83\]. However, existing models predominantly operate within passive perception-response paradigms and exhibit limited capacity for scalable agentic behavior, real-time interaction, autonomous tool utilization, and cross-modal reasoning, which are essential prerequisites for practical deployment.
+Human interaction with the world is inherently omnimodal and agentic, involving the integration of visual, auditory, and linguistic information, and the production of responses through text, speech, and goal-directed tool-mediated actions, facilitating information exchange with other organisms and demonstrating intelligence. Building on the rapid advances in the understanding and reasoning capabilities of large models across text [36, 37, 33, 20, 21, 22, 76, 77, 81, 50, 51], vision [14, 52, 60, 85, 80], and audio [84, 78], natively omnimodal systems that jointly process and generate across all modalities have drawn substantial attention [38, 34, 79, 83]. However, existing models predominantly operate within passive perception-response paradigms and exhibit limited capacity for scalable agentic behavior, real-time interaction, autonomous tool utilization, and cross-modal reasoning, which are essential prerequisites for practical deployment.
 
 In this report, we present Qwen3.5-Omni, Qwen’s latest generation of fully omnimodal LLM, supporting the understanding of text, images, audio, and audio-visual content. Natively pretrained in an omnimodal manner on massive amounts of text, visual data, and more than 100 million hours of audio-visual data, Qwen3.5-Omni is designed as a native omni agent model: it not only perceives and reasons across all modalities, but also acts, autonomously invoking WebSearch, executing complex FunctionCall, generating speech outputs, and engaging in real-time streaming interaction. The model series includes Plus and Flash variants, all of which are instruct models with 256k-token long-context input.
 
-Qwen3.5-Omni builds on the Thinker–Talker architecture introduced in Qwen2.5-Omni \[79\] and introduces **five key technical upgrades** over Qwen3-Omni \[83\]: (1) both the Thinker and Talker adopt Hybrid-Attention Mixture-of-Experts (MoE) designs, enabling highly efficient inference; (2) supporting long-context modeling up to 256k tokens, supporting more than 10 hours of audio and over 400 seconds of 720P audio-visual content at 1 FPS; (3) on the speech generation side, a multi-codebook codec representation enables single-frame, immediate synthesis; (4) the Talker introduces **ARIA**, a technique that dynamically aligns text and speech units during streaming decoding, significantly improving naturalness and robustness; and (5) multilingual training is substantially expanded, covering 113 languages and dialects for speech recognition and 36 for speech synthesis.
+Qwen3.5-Omni builds on the Thinker-Talker architecture introduced in Qwen2.5-Omni [79] and introduces **five key technical upgrades** over Qwen3-Omni [83]: (1) both the Thinker and Talker adopt Hybrid-Attention Mixture-of-Experts (MoE) designs, enabling highly efficient inference; (2) supporting long-context modeling up to 256k tokens, supporting more than 10 hours of audio and over 400 seconds of 720P audio-visual content at 1 FPS; (3) on the speech generation side, a multi-codebook codec representation enables single-frame, immediate synthesis; (4) the Talker introduces **ARIA**, a technique that dynamically aligns text and speech units during streaming decoding, significantly improving naturalness and robustness; and (5) multilingual training is substantially expanded, covering 113 languages and dialects for speech recognition and 36 for speech synthesis.
 
 Enabled by these technical advances, Qwen3.5-Omni delivers **three major new capabilities** over Qwen3-Omni: (1) controllable audio-visual captioning, capable of generating controllable, detailed, and structured captions as well as screenplay-level fine-grained descriptions, including automatic segmentation, timestamp annotation, and detailed descriptions of characters and their relationship to audio; (2) comprehensive real-time interaction, encompassing semantic interruption through native turn-taking intent recognition, end-to-end voice control over volume, speed, and emotion, and voice cloning from user-provided samples; and (3) native omnimodal agentic behavior, including autonomous WebSearch, complex FunctionCall invocation, and Audio-Visual Vibe Coding, an emergent capability wherein the model directly generates executable code from audio-visual instructions, enabling the model to respond to real-time queries without external orchestration.
 
@@ -40,17 +40,17 @@ Figure 2: The overview of Qwen3.5-Omni. Qwen3.5-Omni adopts the Thinker-Talker a
 
 ## 2.1 Overview
 
-As shown in Figure 2, Qwen3.5-Omni continues to adopt the Thinker-Talker architecture \[79\]. Compared with Qwen3-Omni \[83\], Qwen3.5-Omni introduces several key improvements in scalability, alignment, and real-time interaction:
+As shown in Figure 2, Qwen3.5-Omni continues to adopt the Thinker-Talker architecture [79]. Compared with Qwen3-Omni [83], Qwen3.5-Omni introduces several key improvements in scalability, alignment, and real-time interaction:
 
 - The overall backbone adopts a Hybrid Mixture-of-Experts (MoE) design, improving scalability while better balancing capacity and efficiency across multimodal understanding and generation.
 
 - The Thinker receives visual and audio signals through the Vision Encoder and AuT, respectively. Audio and video inputs are interleaved for unified multimodal modeling, with explicit timestamps inserted to improve temporal perception, especially for long video or audio-video contexts. This design enables the Thinker to handle extended inputs, supporting up to 256k tokens, 10 hours of audio, or 400 seconds of 720P video at 1 FPS.
 
-- The Talker is responsible for contextual speech generation by conditioning on multimodal inputs together with the textual outputs from the Thinker. Qwen3.5-Omni adopts the RVQ-based speech representation introduced in Qwen3-Omni \[83\], which substantially improves inference efficiency.
+- The Talker is responsible for contextual speech generation by conditioning on multimodal inputs together with the textual outputs from the Thinker. Qwen3.5-Omni adopts the RVQ-based speech representation introduced in Qwen3-Omni [83], which substantially improves inference efficiency.
 
 - To support real-time interaction, Qwen3.5-Omni adopts both chunk-wise streaming input processing in the Thinker and a streaming Talker design, enabling low-latency end-to-end multimodal conversation.
 
-- Different from the dual-track Talker input design in Qwen3-Omni \[83\], the Talker in Qwen3.5-Omni adopts ARIA to dynamically align text and speech units before interleaving them. This design mitigates the instability caused by mismatched tokenization rates between text and speech, thereby reducing issues such as skipped words, incorrect pronunciations, and ambiguous rendering of numbers.
+- Different from the dual-track Talker input design in Qwen3-Omni [83], the Talker in Qwen3.5-Omni adopts ARIA to dynamically align text and speech units before interleaving them. This design mitigates the instability caused by mismatched tokenization rates between text and speech, thereby reducing issues such as skipped words, incorrect pronunciations, and ambiguous rendering of numbers.
 
 In the following sections, we first introduce with the AuT encoder, including its training methodology. Then, describe how Thinker processes various inputs. We then detail Talker’s multi-codebook streaming speech generation. Finally, we highlight a series of improvements on both the understanding and generation modules aimed at achieving ultra–low-latency, end-to-end streaming audio inference.
 
@@ -66,11 +66,11 @@ We use transformer based audio encoder trained from scratch in attention-encoder
 
 #### Text, Audio, Image and Video (w/o Audio).
 
-The Thinker converts text, audio, image, and silent video inputs into a unified sequence of representations. For text, we use the Qwen3.5 tokenizer \[82\], which adopts byte-level byte-pair encoding with a vocabulary size of 250k (up from 150k), improving encoding and decoding efficiency by 10–60% across most languages. For audio inputs, including audio extracted from video, we resample the waveform to 16 kHz and convert it into a 128-channel mel-spectrogram using a 25 ms window and a 10 ms hop size. We use AuT as the audio encoder, trained from scratch on 40 million hours of audio data, where each output frame corresponds to approximately 160 ms of the original signal. For visual inputs, we adopt the vision encoder from Qwen3.5 \[82\] to process both images and videos. Trained on a mixture of image and video data, this encoder provides strong capabilities in both image understanding and video comprehension. To preserve video information as much as possible while maintaining alignment with the audio stream, we sample video frames at a dynamic frame rate.
+The Thinker converts text, audio, image, and silent video inputs into a unified sequence of representations. For text, we use the Qwen3.5 tokenizer [82], which adopts byte-level byte-pair encoding with a vocabulary size of 250k (up from 150k), improving encoding and decoding efficiency by 10-60% across most languages. For audio inputs, including audio extracted from video, we resample the waveform to 16 kHz and convert it into a 128-channel mel-spectrogram using a 25 ms window and a 10 ms hop size. We use AuT as the audio encoder, trained from scratch on 40 million hours of audio data, where each output frame corresponds to approximately 160 ms of the original signal. For visual inputs, we adopt the vision encoder from Qwen3.5 [82] to process both images and videos. Trained on a mixture of image and video data, this encoder provides strong capabilities in both image understanding and video comprehension. To preserve video information as much as possible while maintaining alignment with the audio stream, we sample video frames at a dynamic frame rate.
 
 #### Audio-visual Timestamp.
 
-Following Qwen3-Omni \[83\], we apply TM-RoPE to endow the model with temporal awareness for audio-video synchronization. However, we find that directly encoding absolute time through temporal position IDs can lead to excessively sparse indices for visual patches from long video with audio inputs, which weakens long-range temporal modeling. In addition, such a design often requires large-scale and uniformly distributed training samples across different frame rates, increasing data construction cost. To address these issues, we prepend each video or audio-video temporal patch with an explicit timestamp represented as a formatted text string in seconds, allowing the model to learn timecode representations more naturally. For audio sequences, we further insert timestamps at random intervals to improve temporal alignment across modalities. Although this strategy slightly increases the context length, it enables more precise and robust temporal perception, especially when extrapolating long-context multimodal inputs.
+Following Qwen3-Omni [83], we apply TM-RoPE to endow the model with temporal awareness for audio-video synchronization. However, we find that directly encoding absolute time through temporal position IDs can lead to excessively sparse indices for visual patches from long video with audio inputs, which weakens long-range temporal modeling. In addition, such a design often requires large-scale and uniformly distributed training samples across different frame rates, increasing data construction cost. To address these issues, we prepend each video or audio-video temporal patch with an explicit timestamp represented as a formatted text string in seconds, allowing the model to learn timecode representations more naturally. For audio sequences, we further insert timestamps at random intervals to improve temporal alignment across modalities. Although this strategy slightly increases the context length, it enables more precise and robust temporal perception, especially when extrapolating long-context multimodal inputs.
 
 In the context of multimodal audio-visual streams, the audio component is encoded with a temporal ID for every 160 ms. The video is treated as a sequence of frames with monotonically increasing temporal IDs that are dynamically adjusted based on their actual timestamps to ensure a consistent temporal resolution of 160 ms per ID. The height and width IDs for video frames are assigned in the same manner as for still images. To prevent positional conflicts when processing multiple modalities, the position numbering is made contiguous, with each subsequent modality commencing from one plus the maximum position ID of the preceding modality. This refined approach to positional encoding enables the model to effectively integrate and jointly model information from diverse modalities. Qwen3.5-Omni aligns these representations using their temporal IDs, which are explicitly anchored to absolute time. This design choice affords the model the flexibility to support streaming inputs of arbitrary duration.
 
@@ -80,7 +80,7 @@ Talker operates directly on the RVQ tokens produced by *Qwen3.5-Omni-Audio-Token
 
 In multi-turn spoken dialogue, Talker is conditioned on the rich contextual information provided by the Thinker component, including historical text tokens, multimodal representations, and the streamed text of the current turn. Such conditioning allows Talker to dynamically modulate acoustic attributes—such as prosody, loudness, and emotion—in accordance with the evolving conversational context.
 
-Architecturally, our approach differs from Qwen3-Omni \[83\] in two key respects. First, we introduce a dedicated system prompt for Talker that specifies target voice characteristics, thereby enabling both zero-shot voice cloning and controllable speech generation. Compared with conventional speaker embeddings, this prompt can encode richer multimodal cues, including textual descriptions and codec sequences, providing substantially finer-grained control over acoustic realization. Second, we propose **ARIA** (**A**daptive **R**ate **I**nterleave **A**lignment), which unifies the conventional dual-channel generation paradigm into a single-channel formulation. Rather than relying on MFA-derived alignments or fixed interleaving rates, ARIA enforces an adaptive rate constraint: for any prefix of the generated sequence, the cumulative speech-to-text token ratio must not exceed the corresponding item-level global ratio. Despite its simplicity, this design affords flexible text-speech alignment across languages, including those with relatively low encoding efficiency, and naturally supports arbitrary text-token prefixes followed by coherent speech-token continuation.
+Architecturally, our approach differs from Qwen3-Omni [83] in two key respects. First, we introduce a dedicated system prompt for Talker that specifies target voice characteristics, thereby enabling both zero-shot voice cloning and controllable speech generation. Compared with conventional speaker embeddings, this prompt can encode richer multimodal cues, including textual descriptions and codec sequences, providing substantially finer-grained control over acoustic realization. Second, we propose **ARIA** (**A**daptive **R**ate **I**nterleave **A**lignment), which unifies the conventional dual-channel generation paradigm into a single-channel formulation. Rather than relying on MFA-derived alignments or fixed interleaving rates, ARIA enforces an adaptive rate constraint: for any prefix of the generated sequence, the cumulative speech-to-text token ratio must not exceed the corresponding item-level global ratio. Despite its simplicity, this design affords flexible text-speech alignment across languages, including those with relatively low encoding efficiency, and naturally supports arbitrary text-token prefixes followed by coherent speech-token continuation.
 
 ## 2.5 Designs for Streaming and Concurrency
 
@@ -156,15 +156,15 @@ Table 2: **Theoretical first-packet latency of Qwen3.5-Omni under different conc
 </tbody>
 </table>
 
-Qwen3.5-Omni is pre-trained on a diverse dataset that encompasses multiple languages and dialects as shown in Table 3 and modalities, including image-text, video-text, audio-text, video-audio, video-audio-text, and pure text corpora. Following Qwen3-Omni \[83\], we employ a wider range of natural language prompts to enhance both the generalization ability and instruction-following capabilities. To achieve robust performance across all modalities, our training strategy incorporates both unimodal and cross-modal data from the early pretraining stage.
+Qwen3.5-Omni is pre-trained on a diverse dataset that encompasses multiple languages and dialects as shown in Table 3 and modalities, including image-text, video-text, audio-text, video-audio, video-audio-text, and pure text corpora. Following Qwen3-Omni [83], we employ a wider range of natural language prompts to enhance both the generalization ability and instruction-following capabilities. To achieve robust performance across all modalities, our training strategy incorporates both unimodal and cross-modal data from the early pretraining stage.
 
-In Qwen3-Omni \[83\], we employ TMRoPE to endow the model with temporal awareness. However, we identify two key limitations of this approach: (1) By directly tying temporal position IDs to absolute time, it produces excessively large and sparse temporal position IDs for long audio-video or video inputs, which undermines the model’s ability to capture long-range temporal contexts. (2) Effective learning under this scheme typically requires large-scale and uniformly distributed sampling across different frame rates (fps), significantly increasing the cost of training data construction. To address these issues, we prepend each video or audio-video temporal patch with a timestamp represented as a formatted text string in seconds, enabling the model to better learn and interpret timecode representations. In addition, for audio sequences, we insert timestamps at random intervals to better align training across different modalities. Although this approach introduces a modest increase in context length, it allows the model to perceive temporal information more effectively and precisely.
+In Qwen3-Omni [83], we employ TMRoPE to endow the model with temporal awareness. However, we identify two key limitations of this approach: (1) By directly tying temporal position IDs to absolute time, it produces excessively large and sparse temporal position IDs for long audio-video or video inputs, which undermines the model’s ability to capture long-range temporal contexts. (2) Effective learning under this scheme typically requires large-scale and uniformly distributed sampling across different frame rates (fps), significantly increasing the cost of training data construction. To address these issues, we prepend each video or audio-video temporal patch with a timestamp represented as a formatted text string in seconds, enabling the model to better learn and interpret timecode representations. In addition, for audio sequences, we insert timestamps at random intervals to better align training across different modalities. Although this approach introduces a modest increase in context length, it allows the model to perceive temporal information more effectively and precisely.
 
 The pre-training of Qwen3.5-Omni is structured into three distinct stages. In the first stage, we lock the LLM parameters and focus on training the vision and audio encoders, utilizing a vast corpus of audio-text and image-text pairs to enhance semantic understanding within the LLM. In the second stage, we unfreeze all parameters and train with a wider range of multimodal data for more comprehensive learning with a sequence length of 32,768. In the final stage, we use data with a sequence length of 262,144 to enhance the model’s ability to understand complex long-sequence data:
 
 1.  **Encoder Alignment Stage (S1)**: During the initial pretraining phase, the LLM component of Qwen3.5-Omni is initialized with parameters from Qwen3.5, while the vision encoder is adopted from Qwen3.5, and the audio encoder is initialized with AuT. The two encoders are trained separately on the fixed LLM, with both initially focusing on training their respective adapters before training the encoders.
 
-2.  **General Stage (S2)**: The second phase of pretraining utilizes a large-scale dataset containing approximately 4 trillion tokens, with the following distribution across modalities: text (0.92 trillion), audio (1.99 trillion), image (0.95 trillion), video (0.14 trillion), and video-audio 0.29 trillion). During this stage, the introduction of more diverse multimodal data and tasks enhances the model’s understanding and interaction capabilities in auditory, visual, textual, and audio-visual information.
+2.  **General Stage (S2)**: The second phase of pretraining utilizes a large-scale dataset containing approximately 4 trillion tokens, with the following distribution across modalities: text (0.92 trillion), audio (1.99 trillion), image (0.95 trillion), video (0.14 trillion), and video-audio (0.29 trillion). During this stage, the introduction of more diverse multimodal data and tasks enhances the model's understanding and interaction capabilities in auditory, visual, textual, and audio-visual information.
 
 3.  **Long Context Stage (S3)**: In the final pre-training phase, we increased the maximum token length from 32,768 to 262,144 and also raised the proportion of long audio and long video in the training data. Experimental results indicate that these adjustments lead to significant improvements in the model’s ability to understand long sequence data.
 
@@ -172,7 +172,7 @@ The pre-training of Qwen3.5-Omni is structured into three distinct stages. In th
 
 ## 4.1 Thinker
 
-The post-training phase employs a three-stage strategy for the Thinker, designed to preserve the model’s capabilities across all modalities without degradation, ensure high response quality under audio queries, and optimize the overall interaction experience. The training corpus, structured in the ChatML \[17\] format, encompasses pure text, visual, audio, and mixed-modality conversational data. Specifically, the process consists of the following stages:
+The post-training phase employs a three-stage strategy for the Thinker, designed to preserve the model’s capabilities across all modalities without degradation, ensure high response quality under audio queries, and optimize the overall interaction experience. The training corpus, structured in the ChatML [17] format, encompasses pure text, visual, audio, and mixed-modality conversational data. Specifically, the process consists of the following stages:
 
 - **Stage 1: Specialist Distillation** To establish a strong foundation for omnimodal capabilities, we first train a suite of domain-specialized teacher models via independent Supervised Fine-Tuning (SFT) and reinforcement learning (RL). All teacher models are fine-tuned from the pre-trained Qwen-3.5 base checkpoint. Beyond text-related tasks, including agentic, coding, and foundational reasoning tasks, we also train specialized teacher models for vision and audio. These teacher models are used to generate domain-specific data, enabling the specialized capabilities learned in each domain to be distilled into a single unified model.
 
@@ -188,35 +188,35 @@ We employ a four-stage training pipeline for Talker, enabling Qwen3.5-Omni to ge
 
 2.  **Long-Context Stage**: We perform data quality stratification through a dedicated curation pipeline and conduct continual pre-training (CPT) on high-quality subsets. Augmented by Qwen3-Omni-Captioner, this stage mitigates hallucinations introduced by noisy data in the initial pre-training phase and substantially improves the naturalness and quality of generated speech. Meanwhile, we extend the maximum context length to 64k tokens, allowing the model to better handle long and complex user inputs and to produce more contextually grounded speech responses.
 
-3.  **Reinforcement Learning Stage**: We further align model behavior with human preferences through Direct Preference Optimization (DPO) \[86\]. Concretely, we construct multilingual preference pairs based on human annotations and optimize the model with DPO. In addition, we incorporate rule-based rewards and adopt GSPO \[39\] to further improve overall capability and training stability across diverse tasks.
+3.  **Reinforcement Learning Stage**: We further align model behavior with human preferences through Direct Preference Optimization (DPO) [86]. Concretely, we construct multilingual preference pairs based on human annotations and optimize the model with DPO. In addition, we incorporate rule-based rewards and adopt GSPO [39] to further improve overall capability and training stability across diverse tasks.
 
 4.  **Speaker Fine-tuning Stage**: Finally, we perform lightweight speaker fine-tuning on top of the base model, enabling Qwen3.5-Omni to faithfully capture target speaker characteristics while further improving the naturalness, expressiveness, and controllability of its speech outputs.
 
 # 5 Evaluation
 
-A comprehensive evaluation was performed on two variants of models, including Qwen3.5-Omni-Flash and Qwen3.5-Omni-Plus. The evaluation results are divided into two main categories: understanding (X$\to$Text) and speech generation (X$\to$Speech).
+A comprehensive evaluation was performed on two variants of models, including Qwen3.5-Omni-Flash and Qwen3.5-Omni-Plus. The evaluation results are divided into two main categories: understanding (X→Text) and speech generation (X→Speech).
 
-## 5.1 Evaluation of X$\to$Text
+## 5.1 Evaluation of X→Text
 
 In this section, we evaluate Qwen3.5-Omni’s ability to comprehend various multimodal inputs (text, audio, vision, and audio-visual video) and generate textual responses.
 
-#### Text$\to$Text
+#### Text→Text
 
-Our evaluation of Qwen3.5-Omni on text $\to$ text primarily focuses on general knowledge tasks, instruction following, long context tasks, STEM tasks, reasoning tasks and general agent ability. Specifically, we utilize MMLU-Pro \[66\], MMLU-Redux \[67\], SuperGPQA \[93\] and C-Eval \[16\] for general knowledge tasks, IFEval \[44\] and IFBench \[43\] for instruction following, AA-LCR \[9\] and LongBench v2 \[53\] for long context tasks, GPQA \[35\] for STEM tasks, LiveCodeBench v6 \[49\], HMMT Nov 25 \[42\] and IMOAnswerBench \[45\] for reasoning tasks, BFCL-V4 \[13\] and TAU2Bench \[12\] for general agent ability.
+Our evaluation of Qwen3.5-Omni on text → text primarily focuses on general knowledge tasks, instruction following, long context tasks, STEM tasks, reasoning tasks and general agent ability. Specifically, we utilize MMLU-Pro [66], MMLU-Redux [67], SuperGPQA [93] and C-Eval [16] for general knowledge tasks, IFEval [44] and IFBench [43] for instruction following, AA-LCR [9] and LongBench v2 [53] for long context tasks, GPQA [35] for STEM tasks, LiveCodeBench v6 [49], HMMT Nov 25 [42] and IMOAnswerBench [45] for reasoning tasks, BFCL-V4 [13] and TAU2Bench [12] for general agent ability.
 
-#### Audio$\to$Text
+#### Audio→Text
 
-To evaluate audio-to-text capabilities, we employ benchmarks across four domains: audio understanding, end-to-end speech dialogue, speech-to-text translation (S2TT), and automatic speech recognition (ASR). For audio understanding, we utilize MMAU \[88\], MMAR \[63\], MMSU \[69\], RUL-MuchoMusic \[100\], and SongFormBench \[41\] to assess comprehension of sound effects, speech, and music. Dialogue performance is evaluated via VoiceBench \[18\], URO-Bench-pro \[98\], SpeechRole \[46\], and WildSpeech-Bench \[102\]. For S2TT, we focus on the translation of the top 59 languages in Fleurs \[1\] into English and Chinese. Finally, ASR performance is measured using Fleurs \[1\], Common Voice \[4\], LibriSpeech \[7\], WenetSpeech \[2\], KeSpeech \[5\], Opencpop-test \[3\], and MIR-1K (vocal) \[6\], covering multilingual speech, Chinese dialects, and singing voice transcription.
+To evaluate audio-to-text capabilities, we employ benchmarks across four domains: audio understanding, end-to-end speech dialogue, speech-to-text translation (S2TT), and automatic speech recognition (ASR). For audio understanding, we utilize MMAU [88], MMAR [63], MMSU [69], RUL-MuchoMusic [100], and SongFormBench [41] to assess comprehension of sound effects, speech, and music. Dialogue performance is evaluated via VoiceBench [18], URO-Bench-pro [98], SpeechRole [46], and WildSpeech-Bench [102]. For S2TT, we focus on the translation of the top 59 languages in Fleurs [1] into English and Chinese. Finally, ASR performance is measured using Fleurs [1], Common Voice [4], LibriSpeech [7], WenetSpeech [2], KeSpeech [5], Opencpop-test [3], and MIR-1K (vocal) [6], covering multilingual speech, Chinese dialects, and singing voice transcription.
 
-#### Vision$\to$Text
+#### Vision→Text
 
-The evaluation of the model’s vision-to-text capabilities encompasses a suite of benchmarks targeting diverse and challenging tasks. To assess performance in specialized domain of mathematical and STEM reasoning, we utilize MMMU \[99\], MMMU-Pro \[68\], MathVista \[57\], MathVision \[56\], DynaMath \[27\], ZEROBench \[101\]. For the general visual question answering, the model is evaluated on RealWorldQA \[64\], MMStar \[19\], HallusionBench \[40\], and SimpleVQA \[90\]. The model’s proficiency in document understanding is measured using the CharXiv \[96\], CC-OCR \[15\], AI2D \[47\], MMLongBench-Doc \[65\], and OCRBench \[8\]. Furthermore, the model’s spatial intelligence is specifically tested on ERQA \[30\], CountBench \[25\], RefCOCO \[87\], ODInW13 \[71\], and EmbSpatialBench \[29\]. To evaluate performance on dynamic visual data, we report results on six video understanding benchmarks: Video-MME \[32\], MLVU \[62\], MVBench \[48\], LVBench \[54\], MMVU \[70\] and MME-VideoOCR \[95\]. Specifically, we evaluate the model’s performance on medical VQA across three established benchmarks: SLAKE \[91\], PMC-VQA \[74\], and MedXpertQA-MM \[58\]. This assessment is designed to demonstrate the model’s comprehensive clinical reasoning capabilities and its potential utility as a reliable healthcare AI assistant.
+The evaluation of the model’s vision-to-text capabilities encompasses a suite of benchmarks targeting diverse and challenging tasks. To assess performance in specialized domain of mathematical and STEM reasoning, we utilize MMMU [99], MMMU-Pro [68], MathVista [57], MathVision [56], DynaMath [27], ZEROBench [101]. For the general visual question answering, the model is evaluated on RealWorldQA [64], MMStar [19], HallusionBench [40], and SimpleVQA [90]. The model’s proficiency in document understanding is measured using the CharXiv [96], CC-OCR [15], AI2D [47], MMLongBench-Doc [65], and OCRBench [8]. Furthermore, the model’s spatial intelligence is specifically tested on ERQA [30], CountBench [25], RefCOCO [87], ODInW13 [71], and EmbSpatialBench [29]. To evaluate performance on dynamic visual data, we report results on six video understanding benchmarks: Video-MME [32], MLVU [62], MVBench [48], LVBench [54], MMVU [70] and MME-VideoOCR [95]. Specifically, we evaluate the model’s performance on medical VQA across three established benchmarks: SLAKE [91], PMC-VQA [74], and MedXpertQA-MM [58]. This assessment is designed to demonstrate the model’s comprehensive clinical reasoning capabilities and its potential utility as a reliable healthcare AI assistant.
 
-#### Audio-Visual Video$\to$Text
+#### Audio-Visual Video→Text
 
-We evaluate our model’s audio-visual understanding capabilities from multiple perspectives. For text-query evaluation, we use DailyOmni \[26\], WorldSense \[97\], AVUT \[11\], AV-SpeakerBench \[10\], and VideoMME \[94\]. To assess the model’s ability in real-world audio-visual interactive scenarios, we use Qualcomm IVD \[75\] as the benchmark for audio-query-based evaluation. Beyond understanding, we also evaluate the model’s captioning capability on OmniCloze \[72\] and its tool-use ability on OmniGAIA \[73\].
+We evaluate our model’s audio-visual understanding capabilities from multiple perspectives. For text-query evaluation, we use DailyOmni [26], WorldSense [97], AVUT [11], AV-SpeakerBench [10], and VideoMME [94]. To assess the model’s ability in real-world audio-visual interactive scenarios, we use Qualcomm IVD [75] as the benchmark for audio-query-based evaluation. Beyond understanding, we also evaluate the model’s captioning capability on OmniCloze [72] and its tool-use ability on OmniGAIA [73].
 
-### 5.1.1 Performance of Text$\to$Text
+### 5.1.1 Performance of Text→Text
 
 We compare Qwen3.5-Omni-Plus and Qwen3.5-Omni-Flash with Qwen3.5-Plus-Instruct. As shown in Table 4, Qwen3.5-Omni-Plus demonstrates text capabilities that are on par with its text-only counterpart across multiple dimensions, including knowledge, instruction following, long-context understanding, STEM, reasoning, and general agent tasks, highlighting its strong language ability. In particular, Qwen3.5-Omni’s instruction-following performance is slightly better than the baseline. We believe that OPD and interaction-aligned RL have a positive effect on improving the instruction-following capabilities of an omni-model LLM.
 
@@ -243,9 +243,9 @@ We compare Qwen3.5-Omni-Plus and Qwen3.5-Omni-Flash with Qwen3.5-Plus-Instruct. 
 | BFCL-V4 | **66.1** | 55.3 | 63.3 |
 | TAU2Bench | **82.7** | 78.0 | 81.0 |
 
-Table 4: **Text $\to$ Text performance of Qwen3.5-Omni and Qwen3.5-Plus-Instruct. The highest scores are shown in bold.**
+Table 4: **Text → Text performance of Qwen3.5-Omni and Qwen3.5-Plus-Instruct. The highest scores are shown in bold.**
 
-### 5.1.2 Performance of Audio$\to$Text
+### 5.1.2 Performance of Audio→Text
 
 | **Datasets** | **Gemini-3.1 Pro** | **Qwen3.5-Omni-Flash** | **Qwen3.5-Omni-Plus** |
 |:---|:--:|:--:|:--:|
@@ -294,30 +294,9 @@ To comprehensively evaluate vision-to-text capabilities, we compare Qwen3.5-Omni
 <thead>
 <tr>
 <th style="text-align: left;"><strong>Datasets</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Vision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3.5-Omni and Qwen3.5-Plus-Instruct. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-Plus-Instruct</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Vision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3.5-Omni and Qwen3.5-Plus-Instruct. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-Omni-Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Vision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3.5-Omni and Qwen3.5-Plus-Instruct. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-Omni-Plus</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Qwen3.5-Plus-Instruct</strong></th>
+<th style="text-align: center;"><strong>Qwen3.5-Omni-Flash</strong></th>
+<th style="text-align: center;"><strong>Qwen3.5-Omni-Plus</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -542,37 +521,16 @@ To comprehensively evaluate vision-to-text capabilities, we compare Qwen3.5-Omni
 
 ### 5.1.4 Performance of Audio-Visual Video$\to$Text
 
-We compare Qwen3.5-Omni and Gemini-3.1 Pro across a diverse range of audio-visual tasks, as shown in Table 7. For general understanding, Qwen3.5-Omni achieves state-of-the-art performance on DailyOmni and obtains comparable results on AVUT. Our model also surpasses Gemini-3.1-Pro by a substantial margin on Qualcomm IVD, demonstrating its effectiveness in real-world audio-visual interactive scenarios. Moreover, our model shows strong performance on captioning tasks. It can provide detailed audio, visual, and audio-visual captions. In this version, we also enhance the model’s tool-use capability, achieving 57.2% on OmniGAIA.
+We compare Qwen3.5-Omni and Gemini-3.1 Pro across a diverse range of audio-visual tasks, as shown in Table 7. For general understanding, Qwen3.5-Omni achieves state-of-the-art performance on DailyOmni and obtains comparable results on AVUT. Our model also surpasses Gemini-3.1-Pro by a substantial margin on Qualcomm IVD, demonstrating its effectiveness in real-world audio-visual interactive scenarios. Moreover, our model shows strong performance on captioning tasks. It can provide detailed audio, visual, and audio-visual captions. In this version, we also enhance the model’s tool-use capability, achieving 57.2% on OmniGAIA.
 
 <table>
 <caption>Table 7: <strong>Audio-Visual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3.5-Omni and Gemini-3.1-Pro. The highest scores are shown in bold.</strong></caption>
 <thead>
 <tr>
 <th style="text-align: left;"><strong>Datasets</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Audio-Visual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3.5-Omni and Gemini-3.1-Pro. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-3.1 Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Audio-Visual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3.5-Omni and Gemini-3.1-Pro. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-Omni-Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Audio-Visual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3.5-Omni and Gemini-3.1-Pro. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-Omni-Plus</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Gemini-3.1 Pro</strong></th>
+<th style="text-align: center;"><strong>Qwen3.5-Omni-Flash</strong></th>
+<th style="text-align: center;"><strong>Qwen3.5-Omni-Plus</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -659,17 +617,17 @@ OmniGAIA is evaluated without a thinking prompt and without `<answer>` formattin
 
 In this section, we evaluate the speech generation capability of Qwen3.5-Omni. Our evaluation mainly focuses on speech generation conditioned on text and prompt speech, following a zero-shot text-to-speech (TTS) setting. We study the model from four perspectives:
 
-- **Zero-Shot Speech Generation**: We evaluate content consistency, measured by WER, on SEED \[89\].
+- **Zero-Shot Speech Generation**: We evaluate content consistency, measured by WER, on SEED [89].
 
-- **Multilingual Speech Generation**: We evaluate both content consistency and speaker similarity in zero-shot multilingual speech generation on the TTS multilingual test set \[61\] and an internal multilingual test set built on FLEURS \[1\].
+- **Multilingual Speech Generation**: We evaluate both content consistency and speaker similarity in zero-shot multilingual speech generation on the TTS multilingual test set [61] and an internal multilingual test set built on FLEURS [1].
 
-- **Cross-Lingual Speech Generation**: We evaluate content consistency in zero-shot cross-lingual speech generation on CV3-Eval \[24\].
+- **Cross-Lingual Speech Generation**: We evaluate content consistency in zero-shot cross-lingual speech generation on CV3-Eval [24].
 
-- **Custom-Voice Speech Generation**: We evaluate the stability of our speaker fine-tuned model on the TTS multilingual test set \[61\] and our internal multilingual test set.
+- **Custom-Voice Speech Generation**: We evaluate the stability of our speaker fine-tuned model on the TTS multilingual test set [61] and our internal multilingual test set.
 
 ### 5.2.1 Evaluation of Zero-Shot Speech Generation
 
-We compare Qwen3.5-Omni with state-of-the-art zero-shot TTS systems. As shown in Table 8, Qwen3.5-Omni achieves highly competitive performance on the SEED-TTS benchmark, demonstrating strong content fidelity in zero-shot speech generation. These results reflect the effectiveness of our pretraining and continual pretraining pipeline in building robust speech generation and context modeling capabilities. Moreover, after RLHF optimization, Qwen3.5-Omni further improves generation stability and naturalness, achieving the best performance on the *test-en* split with a WER of 1.26.
+We compare Qwen3.5-Omni with state-of-the-art zero-shot TTS systems. As shown in Table 8, Qwen3.5-Omni achieves highly competitive performance on the SEED-TTS benchmark, demonstrating strong content fidelity in zero-shot speech generation. These results reflect the effectiveness of our pretraining and continual pretraining pipeline in building robust speech generation and context modeling capabilities. Moreover, after RLHF optimization, Qwen3.5-Omni further improves generation stability and naturalness, achieving the best performance on the *test-en* split with a WER of 1.26.
 
 <table>
 <caption>Table 8: <strong>Zero-shot speech generation on the SEED-TTS test set.</strong> Performance is measured by Word Error Rate (WER, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math>), where lower is better. The best results are highlighted in bold.</caption>
@@ -687,17 +645,7 @@ We compare Qwen3.5-Omni with state-of-the-art zero-shot TTS systems. As shown in
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 8: <strong>Zero-shot speech generation on the SEED-TTS test set.</strong> Performance is measured by Word Error Rate (WER, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math>), where lower is better. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>SEED</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>test-zh</em> | <em>test-en</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><strong>SEED</strong><br><em>test-zh</em> | <em>test-en</em></td>
 <td style="text-align: left;">Seed-TTS<sub>ICL</sub> [89]</td>
 <td style="text-align: left;">1.11 | 2.24</td>
 </tr>
@@ -788,24 +736,10 @@ Furthermore, in Table 10, we report results on our internal multilingual test s
 <tbody>
 <tr>
 <td style="text-align: left;"><span>2-7</span></td>
-<td style="text-align: center;"><table>
-<caption>Table 9: <strong>Multilingual speech generation on the TTS multilingual test set.</strong> Performance is measured by Word Error Rate (WER, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math>) for content consistency and cosine similarity (SIM, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↑</mo><annotation encoding="application/x-tex">\uparrow</annotation></semantics></math>) for speaker similarity. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
 <td style="text-align: center;"><strong>Qwen3.5-Omni-Plus</strong></td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;"><strong>MiniMax</strong></td>
 <td style="text-align: center;"><strong>ElevenLabs</strong></td>
-<td style="text-align: center;"><table>
-<caption>Table 9: <strong>Multilingual speech generation on the TTS multilingual test set.</strong> Performance is measured by Word Error Rate (WER, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math>) for content consistency and cosine similarity (SIM, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↑</mo><annotation encoding="application/x-tex">\uparrow</annotation></semantics></math>) for speaker similarity. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
 <td style="text-align: center;"><strong>Qwen3.5-Omni-Plus</strong></td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;"><strong>MiniMax</strong></td>
 <td style="text-align: center;"><strong>ElevenLabs</strong></td>
 </tr>
@@ -1006,23 +940,9 @@ Furthermore, in Table 10, we report results on our internal multilingual test s
 <tbody>
 <tr>
 <td style="text-align: left;"><span>2-5</span></td>
-<td style="text-align: center;"><table>
-<caption>Table 10: <strong>Multilingual speech generation on the internal multilingual test set.</strong> Performance is measured by Word Error Rate (WER, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math>) for content consistency and cosine similarity (SIM, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↑</mo><annotation encoding="application/x-tex">\uparrow</annotation></semantics></math>) for speaker similarity. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
 <td style="text-align: center;"><strong>Qwen3.5-Omni-Plus</strong></td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;"><strong>Ground Truth</strong></td>
-<td style="text-align: center;"><table>
-<caption>Table 10: <strong>Multilingual speech generation on the internal multilingual test set.</strong> Performance is measured by Word Error Rate (WER, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math>) for content consistency and cosine similarity (SIM, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↑</mo><annotation encoding="application/x-tex">\uparrow</annotation></semantics></math>) for speaker similarity. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
 <td style="text-align: center;"><strong>Qwen3.5-Omni-Plus</strong></td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;"><strong>Ground Truth</strong></td>
 </tr>
 <tr>
@@ -1190,9 +1110,9 @@ In this work, we present Qwen3.5-Omni, a fully omnimodal large language model th
 
 [15] Zhibo Yang, Jun Tang, Zhaohai Li, Pengfei Wang, Jianqiang Wan, Humen Zhong, Xuejing Liu, Mingkun Yang, Peng Wang, Shuai Bai, LianWen Jin, and Junyang Lin. A comprehensive and challenging OCR benchmark for evaluating large multimodal models in literacy. , abs/2412.02210, 2024.
 
-[16] Yuzhen Huang, Yuzhuo Bai, Zhihao Zhu, Junlei Zhang, Jinghan Zhang, Tangjun Su, Junteng Liu, Chuancheng Lv, Yikai Zhang, Jiayi Lei, Yao Fu, Maosong Sun, and Junxian He. : A multi-level multi-discipline chinese evaluation suite for foundation models. In *NeurIPS*, 2023.
+[16] Yuzhen Huang, Yuzhuo Bai, Zhihao Zhu, Junlei Zhang, Jinghan Zhang, Tangjun Su, Junteng Liu, Chuancheng Lv, Yikai Zhang, Jiayi Lei, Yao Fu, Maosong Sun, and Junxian He. C-eval: A multi-level multi-discipline chinese evaluation suite for foundation models. In *NeurIPS*, 2023.
 
-[17] OpenAI. , 2022.
+[17] OpenAI. Chatml, 2022.
 
 [18] Yiming Chen, Xianghu Yue, Chen Zhang, Xiaoxue Gao, Robby T Tan, and Haizhou Li. Voicebench: Benchmarking llm-based voice assistants. , 2024.
 
@@ -1228,11 +1148,11 @@ In this work, we present Qwen3.5-Omni, a fully omnimodal large language model th
 
 [34] Gheorghe Comanici, Eric Bieber, Mike Schaekermann, Ice Pasupat, Noveen Sachdeva, Inderjit Dhillon, Marcel Blistein, Ori Ram, Dan Zhang, Evan Rosen, et al. Gemini 2.5: Pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities. , 2025.
 
-[35] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. : A graduate-level Google-proof Q&A benchmark. , abs/2311.12022, 2023.
+[35] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. Gpqa: A graduate-level Google-proof Q&A benchmark. , abs/2311.12022, 2023.
 
 [36] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et al. Language models are few-shot learners. In *NeurIPS*, 2020.
 
-[37] OpenAI. technical report. , abs/2303.08774, 2023.
+[37] OpenAI. Gpt-4 technical report. , abs/2303.08774, 2023.
 
 [38] OpenAI. Hello GPT-4o, 2024.
 
@@ -1256,7 +1176,7 @@ In this work, we present Qwen3.5-Omni, a fully omnimodal large language model th
 
 [48] Kunchang Li, Yali Wang, Yinan He, Yizhuo Li, Yi Wang, Yi Liu, Zun Wang, Jilan Xu, Guo Chen, Ping Luo, et al. Mvbench: A comprehensive multi-modal video understanding benchmark. In *CVPR*, 2024.
 
-[49] Naman Jain, King Han, Alex Gu, Wen-Ding Li, Fanjia Yan, Tianjun Zhang, Sida Wang, Armando Solar-Lezama, Koushik Sen, and Ion Stoica. : Holistic and contamination free evaluation of large language models for code. , abs/2403.07974, 2024.
+[49] Naman Jain, King Han, Alex Gu, Wen-Ding Li, Fanjia Yan, Tianjun Zhang, Sida Wang, Armando Solar-Lezama, Koushik Sen, and Ion Stoica. Livecodebench: Holistic and contamination free evaluation of large language models for code. , abs/2403.07974, 2024.
 
 [50] Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, et al. Llama 2: Open foundation and fine-tuned chat models. , 2023.
 
@@ -1282,15 +1202,15 @@ In this work, we present Qwen3.5-Omni, a fully omnimodal large language model th
 
 [61] Bowen Zhang, Congchao Guo, Geng Yang, Hang Yu, Haozhe Zhang, Heidi Lei, Jialong Mai, Junjie Yan, Kaiyue Yang, Mingqi Yang, Peikai Huang, Ruiyang Jin, Sitan Jiang, Weihua Cheng, Yawei Li, Yichen Xiao, Yiying Zhou, Yongmao Zhang, Yuan Lu, and Yucen He. Minimax-speech: Intrinsic zero-shot text-to-speech with a learnable speaker encoder. , abs/2505.07916, 2025.
 
-[62] Junjie Zhou, Yan Shu, Bo Zhao, Boya Wu, Zhengyang Liang, Shitao Xiao, Minghao Qin, Xi Yang, Yongping Xiong, Bo Zhang, Tiejun Huang, and Zheng Liu. benchmarking multi-task long video understanding. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2025, Nashville, TN, USA, June 11-15, 2025*, pages 13691–13701. Computer Vision Foundation / IEEE, 2025.
+[62] Junjie Zhou, Yan Shu, Bo Zhao, Boya Wu, Zhengyang Liang, Shitao Xiao, Minghao Qin, Xi Yang, Yongping Xiong, Bo Zhang, Tiejun Huang, and Zheng Liu. Mlvu: benchmarking multi-task long video understanding. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2025, Nashville, TN, USA, June 11-15, 2025*, pages 13691–13701. Computer Vision Foundation / IEEE, 2025.
 
 [63] Ziyang Ma, Yinghao Ma, Yanqiao Zhu, Chen Yang, Yi-Wen Chao, Ruiyang Xu, Wenxi Chen, Yuanzhe Chen, Zhuo Chen, Jian Cong, Kai Li, Keliang Li, Siyou Li, Xinfeng Li, Xiquan Li, Zheng Lian, Yuzhe Liang, Minghao Liu, Zhikang Niu, Tianrui Wang, Yuping Wang, Yuxuan Wang, Yihao Wu, Guanrou Yang, Jianwei Yu, Ruibin Yuan, Zhisheng Zheng, Ziya Zhou, Haina Zhu, Wei Xue, Emmanouil Benetos, Kai Yu, Chng Eng Siong, and Xie Chen. A challenging benchmark for deep reasoning in speech, audio, music, and their mix. , abs/2505.13032, 2025.
 
 [64] Yi-Fan Zhang, Huanyu Zhang, Haochen Tian, Chaoyou Fu, Shuangqing Zhang, Junfei Wu, Feng Li, Kun Wang, Qingsong Wen, Zhang Zhang, et al. Mme-realworld: Could your multimodal llm challenge high-resolution real-world scenarios that are difficult for humans? , 2024.
 
-[65] Yubo Ma, Yuhang Zang, Liangyu Chen, Meiqi Chen, Yizhu Jiao, Xinze Li, Xinyuan Lu, Ziyu Liu, Yan Ma, Xiaoyi Dong, Pan Zhang, Liangming Pan, Yu-Gang Jiang, Jiaqi Wang, Yixin Cao, and Aixin Sun. benchmarking long-context document understanding with visualizations. In Amir Globersons, Lester Mackey, Danielle Belgrave, Angela Fan, Ulrich Paquet, Jakub M. Tomczak, and Cheng Zhang, editors, *Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024*, 2024.
+[65] Yubo Ma, Yuhang Zang, Liangyu Chen, Meiqi Chen, Yizhu Jiao, Xinze Li, Xinyuan Lu, Ziyu Liu, Yan Ma, Xiaoyi Dong, Pan Zhang, Liangming Pan, Yu-Gang Jiang, Jiaqi Wang, Yixin Cao, and Aixin Sun. Mmlongbench-doc: benchmarking long-context document understanding with visualizations. In Amir Globersons, Lester Mackey, Danielle Belgrave, Angela Fan, Ulrich Paquet, Jakub M. Tomczak, and Cheng Zhang, editors, *Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024*, 2024.
 
-[66] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, Tianle Li, Max Ku, Kai Wang, Alex Zhuang, Rongqi Fan, Xiang Yue, and Wenhu Chen. : A more robust and challenging multi-task language understanding benchmark. , abs/2406.01574, 2024.
+[66] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, Tianle Li, Max Ku, Kai Wang, Alex Zhuang, Rongqi Fan, Xiang Yue, and Wenhu Chen. Mmlu-pro: A more robust and challenging multi-task language understanding benchmark. , abs/2406.01574, 2024.
 
 [67] Aryo Pradipta Gema, Joshua Ong Jun Leang, Giwon Hong, Alessio Devoto, Alberto Carlo Maria Mancino, Rohit Saxena, Xuanli He, Yu Zhao, Xiaotang Du, Mohammad Reza Ghasemi Madani, et al. Are we done with mmlu? , abs/2406.04127, 2024.
 
@@ -1298,7 +1218,7 @@ In this work, we present Qwen3.5-Omni, a fully omnimodal large language model th
 
 [69] Dingdong Wang, Jincenzi Wu, Junan Li, Dongchao Yang, Xueyuan Chen, Tianhua Zhang, and Helen Meng. A massive multi-task spoken language understanding and reasoning benchmark. , abs/2506.04779, 2025.
 
-[70] Yilun Zhao, Haowei Zhang, Lujing Xie, Tongyan Hu, Guo Gan, Yitao Long, Zhiyuan Hu, Weiyuan Chen, Chuhan Li, Zhijian Xu, Chengye Wang, Ziyao Shangguan, Zhenwen Liang, Yixin Liu, Chen Zhao, and Arman Cohan. measuring expert-level multi-discipline video understanding. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2025, Nashville, TN, USA, June 11-15, 2025*, pages 8475–8489. Computer Vision Foundation / IEEE, 2025.
+[70] Yilun Zhao, Haowei Zhang, Lujing Xie, Tongyan Hu, Guo Gan, Yitao Long, Zhiyuan Hu, Weiyuan Chen, Chuhan Li, Zhijian Xu, Chengye Wang, Ziyao Shangguan, Zhenwen Liang, Yixin Liu, Chen Zhao, and Arman Cohan. Mmvu: measuring expert-level multi-discipline video understanding. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2025, Nashville, TN, USA, June 11-15, 2025*, pages 8475–8489. Computer Vision Foundation / IEEE, 2025.
 
 [71] Liunian Harold Li, Pengchuan Zhang, Haotian Zhang, Jianwei Yang, Chunyuan Li, Yiwu Zhong, Lijuan Wang, Lu Yuan, Lei Zhang, Jenq-Neng Hwang, Kai-Wei Chang, and Jianfeng Gao. Grounded language-image pre-training. In *CVPR*, pages 10955–10965. IEEE, 2022.
 
@@ -1306,7 +1226,7 @@ In this work, we present Qwen3.5-Omni, a fully omnimodal large language model th
 
 [73] Xiaoxi Li, Wenxiang Jiao, Jiarui Jin, Shijian Wang, Guanting Dong, Jiajie Jin, Hao Wang, Yinuo Wang, Ji-Rong Wen, Yuan Lu, et al. Omnigaia: Towards native omni-modal ai agents. , 2026.
 
-[74] Xiaoman Zhang, Chaoyi Wu, Ziheng Zhao, Weixiong Lin, Ya Zhang, Yanfeng Wang, and Weidi Xie. visual instruction tuning for medical visual question answering. , abs/2305.10415, 2023.
+[74] Xiaoman Zhang, Chaoyi Wu, Ziheng Zhao, Weixiong Lin, Ya Zhang, Yanfeng Wang, and Weidi Xie. Pmc-vqa: visual instruction tuning for medical visual question answering. , abs/2305.10415, 2023.
 
 [75] Reza Pourreza, Rishit Dagli, Apratim Bhattacharyya, Sunny Panchal, Guillaume Berger, and Roland Memisevic. Can vision-language models answer face to face questions in the real-world? , 2025.
 
@@ -1316,9 +1236,9 @@ In this work, we present Qwen3.5-Omni, a fully omnimodal large language model th
 
 [78] Yunfei Chu, Jin Xu, Qian Yang, Haojie Wei, Xipin Wei, Zhifang Guo, Yichong Leng, Yuanjun Lv, Jinzheng He, Junyang Lin, et al. Qwen2-audio technical report. , 2024.
 
-[79] Jin Xu, Zhifang Guo, Jinzheng He, Hangrui Hu, Ting He, Shuai Bai, Keqin Chen, Jialin Wang, Yang Fan, Kai Dang, et al. Qwen2. 5-omni technical report. , 2025.
+[79] Jin Xu, Zhifang Guo, Jinzheng He, Hangrui Hu, Ting He, Shuai Bai, Keqin Chen, Jialin Wang, Yang Fan, Kai Dang, et al. Qwen2.5-omni technical report. , 2025.
 
-[80] Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, et al. Qwen2. 5-vl technical report. , 2025.
+[80] Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, et al. Qwen2.5-vl technical report. , 2025.
 
 [81] An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et al. Qwen3 technical report. , 2025.
 
@@ -1326,9 +1246,9 @@ In this work, we present Qwen3.5-Omni, a fully omnimodal large language model th
 
 [83] Jin Xu, Zhifang Guo, Hangrui Hu, Yunfei Chu, Xiong Wang, Jinzheng He, Yuxuan Wang, Xianzhong Shi, Ting He, Xinfa Zhu, Yuanjun Lv, Yongqi Wang, Dake Guo, He Wang, Linhan Ma, Pei Zhang, Xinyu Zhang, Hongkun Hao, Zishan Guo, Baosong Yang, Bin Zhang, Ziyang Ma, Xipin Wei, Shuai Bai, Ke Chen, Xue Lian Liu, Peng Wang, Ming Yang, Dayiheng Liu, Xingzhang Ren, Bo Zheng, Rui Men, Fan Zhou, Bowen Yu, Jianxin Yang, Le Yu, Jing-Jun Zhou, and Junyang Lin. Qwen3-omni technical report. , abs/2509.17765, 2025.
 
-[84] Yunfei Chu, Jin Xu, Xiaohuan Zhou, Qian Yang, Shiliang Zhang, Zhijie Yan, Chang Zhou, and Jingren Zhou. : Advancing universal audio understanding via unified large-scale audio-language models. , abs/2311.07919, 2023.
+[84] Yunfei Chu, Jin Xu, Xiaohuan Zhou, Qian Yang, Shiliang Zhang, Zhijie Yan, Chang Zhou, and Jingren Zhou. Qwen-audio: Advancing universal audio understanding via unified large-scale audio-language models. , abs/2311.07919, 2023.
 
-[85] Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan Tan, Peng Wang, Junyang Lin, Chang Zhou, and Jingren Zhou. : A frontier large vision-language model with versatile abilities. , abs/2308.12966, 2023.
+[85] Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan Tan, Peng Wang, Junyang Lin, Chang Zhou, and Jingren Zhou. Qwen-vl: A frontier large vision-language model with versatile abilities. , abs/2308.12966, 2023.
 
 [86] Rafael Rafailov, Archit Sharma, Eric Mitchell, Christopher D. Manning, Stefano Ermon, and Chelsea Finn. Direct preference optimization: Your language model is secretly a reward model. In *NeurIPS*, 2023.
 
@@ -1366,7 +1286,7 @@ In this work, we present Qwen3.5-Omni, a fully omnimodal large language model th
 
 # 7 Authors
 
-**Core Contributors[^2]**
+**Core Contributors<sup>2</sup>**
 
 Bing Han\
 Baosong Yang\
@@ -1376,7 +1296,7 @@ Dayiheng Liu\
 Fan Zhou\
 Hongkun Hao\
 Hangrui Hu\
-Jin Xu$^*$\
+Jin Xu<sup>*</sup>\
 Jianxin Yang\
 Jingren Zhou\
 Keqin Chen\
@@ -1576,61 +1496,11 @@ As shown in Tables 14 and 15, the Qwen3.5-Omni series demonstrates distinct ad
 <thead>
 <tr>
 <th style="text-align: left;"><strong>Language</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 13: Multilingual ASR performance on the FLEURS test set. Results are reported using Word Error Rate (WER, ↓), where lower values indicate better performance. For italicized languages, Character Error Rate (CER, ↓) is reported instead. Compared with competing models, Qwen3.5-Omni-Plus achieves the best results on the majority of languages. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Omni-Plus</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 13: Multilingual ASR performance on the FLEURS test set. Results are reported using Word Error Rate (WER, ↓), where lower values indicate better performance. For italicized languages, Character Error Rate (CER, ↓) is reported instead. Compared with competing models, Qwen3.5-Omni-Plus achieves the best results on the majority of languages. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Omni-Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 13: Multilingual ASR performance on the FLEURS test set. Results are reported using Word Error Rate (WER, ↓), where lower values indicate better performance. For italicized languages, Character Error Rate (CER, ↓) is reported instead. Compared with competing models, Qwen3.5-Omni-Plus achieves the best results on the majority of languages. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemin-3.1-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 13: Multilingual ASR performance on the FLEURS test set. Results are reported using Word Error Rate (WER, ↓), where lower values indicate better performance. For italicized languages, Character Error Rate (CER, ↓) is reported instead. Compared with competing models, Qwen3.5-Omni-Plus achieves the best results on the majority of languages. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-4o-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Transcribe</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 13: Multilingual ASR performance on the FLEURS test set. Results are reported using Word Error Rate (WER, ↓), where lower values indicate better performance. For italicized languages, Character Error Rate (CER, ↓) is reported instead. Compared with competing models, Qwen3.5-Omni-Plus achieves the best results on the majority of languages. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-3-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Qwen3.5-</strong><br><strong>Omni-Plus</strong></th>
+<th style="text-align: center;"><strong>Qwen3.5-</strong><br><strong>Omni-Flash</strong></th>
+<th style="text-align: center;"><strong>Gemin-3.1-</strong><br><strong>Pro</strong></th>
+<th style="text-align: center;"><strong>GPT-4o-</strong><br><strong>Transcribe</strong></th>
+<th style="text-align: center;"><strong>Gemini-3-</strong><br><strong>Flash</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -2143,94 +2013,14 @@ As shown in Tables 14 and 15, the Qwen3.5-Omni series demonstrates distinct ad
 <tbody>
 <tr>
 <td style="text-align: left;"><span>2-5</span> (lr)<span>6-9</span> <strong>Language</strong></td>
-<td style="text-align: center;"><table>
-<caption>Table 14: Multilingual translation performance on the FLEURS en2xx and zh2xx test sets. Results are reported using BLEU (↑). Compared with competing models, Qwen3.5-Omni-Plus outperforms them on the majority of language pairs. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Omni-Plus</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 14: Multilingual translation performance on the FLEURS en2xx and zh2xx test sets. Results are reported using BLEU (↑). Compared with competing models, Qwen3.5-Omni-Plus outperforms them on the majority of language pairs. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Omni-Flash</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 14: Multilingual translation performance on the FLEURS en2xx and zh2xx test sets. Results are reported using BLEU (↑). Compared with competing models, Qwen3.5-Omni-Plus outperforms them on the majority of language pairs. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemin-3.1-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Pro</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 14: Multilingual translation performance on the FLEURS en2xx and zh2xx test sets. Results are reported using BLEU (↑). Compared with competing models, Qwen3.5-Omni-Plus outperforms them on the majority of language pairs. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-3-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 14: Multilingual translation performance on the FLEURS en2xx and zh2xx test sets. Results are reported using BLEU (↑). Compared with competing models, Qwen3.5-Omni-Plus outperforms them on the majority of language pairs. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Omni-Plus</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 14: Multilingual translation performance on the FLEURS en2xx and zh2xx test sets. Results are reported using BLEU (↑). Compared with competing models, Qwen3.5-Omni-Plus outperforms them on the majority of language pairs. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Omni-Flash</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 14: Multilingual translation performance on the FLEURS en2xx and zh2xx test sets. Results are reported using BLEU (↑). Compared with competing models, Qwen3.5-Omni-Plus outperforms them on the majority of language pairs. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemin-3.1-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Pro</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 14: Multilingual translation performance on the FLEURS en2xx and zh2xx test sets. Results are reported using BLEU (↑). Compared with competing models, Qwen3.5-Omni-Plus outperforms them on the majority of language pairs. The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-3-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><strong>Qwen3.5-</strong><br><strong>Omni-Plus</strong></td>
+<td style="text-align: center;"><strong>Qwen3.5-</strong><br><strong>Omni-Flash</strong></td>
+<td style="text-align: center;"><strong>Gemin-3.1-</strong><br><strong>Pro</strong></td>
+<td style="text-align: center;"><strong>Gemini-3-</strong><br><strong>Flash</strong></td>
+<td style="text-align: center;"><strong>Qwen3.5-</strong><br><strong>Omni-Plus</strong></td>
+<td style="text-align: center;"><strong>Qwen3.5-</strong><br><strong>Omni-Flash</strong></td>
+<td style="text-align: center;"><strong>Gemin-3.1-</strong><br><strong>Pro</strong></td>
+<td style="text-align: center;"><strong>Gemini-3-</strong><br><strong>Flash</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">Chinese</td>
@@ -2913,94 +2703,14 @@ As shown in Tables 14 and 15, the Qwen3.5-Omni series demonstrates distinct ad
 <tbody>
 <tr>
 <td style="text-align: left;"><span>2-5</span> (lr)<span>6-9</span> <strong>Language</strong></td>
-<td style="text-align: center;"><table>
-<caption>Table 15: Multilingual translation performance on the FLEURS xx2en and xx2zh test sets. Results are reported using BLEU (↑). The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Omni-Plus</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 15: Multilingual translation performance on the FLEURS xx2en and xx2zh test sets. Results are reported using BLEU (↑). The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Omni-Flash</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 15: Multilingual translation performance on the FLEURS xx2en and xx2zh test sets. Results are reported using BLEU (↑). The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemin-3.1-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Pro</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 15: Multilingual translation performance on the FLEURS xx2en and xx2zh test sets. Results are reported using BLEU (↑). The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-3-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 15: Multilingual translation performance on the FLEURS xx2en and xx2zh test sets. Results are reported using BLEU (↑). The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Omni-Plus</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 15: Multilingual translation performance on the FLEURS xx2en and xx2zh test sets. Results are reported using BLEU (↑). The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Omni-Flash</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 15: Multilingual translation performance on the FLEURS xx2en and xx2zh test sets. Results are reported using BLEU (↑). The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemin-3.1-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Pro</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 15: Multilingual translation performance on the FLEURS xx2en and xx2zh test sets. Results are reported using BLEU (↑). The best results are highlighted in bold.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-3-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><strong>Qwen3.5-</strong><br><strong>Omni-Plus</strong></td>
+<td style="text-align: center;"><strong>Qwen3.5-</strong><br><strong>Omni-Flash</strong></td>
+<td style="text-align: center;"><strong>Gemin-3.1-</strong><br><strong>Pro</strong></td>
+<td style="text-align: center;"><strong>Gemini-3-</strong><br><strong>Flash</strong></td>
+<td style="text-align: center;"><strong>Qwen3.5-</strong><br><strong>Omni-Plus</strong></td>
+<td style="text-align: center;"><strong>Qwen3.5-</strong><br><strong>Omni-Flash</strong></td>
+<td style="text-align: center;"><strong>Gemin-3.1-</strong><br><strong>Pro</strong></td>
+<td style="text-align: center;"><strong>Gemini-3-</strong><br><strong>Flash</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">Chinese</td>
@@ -3667,4 +3377,4 @@ As shown in Tables 14 and 15, the Qwen3.5-Omni series demonstrates distinct ad
 
 [^1]: <https://www.alibabacloud.com/help/en/model-studio/qwen-omni>
 
-[^2]: Alphabetical order. \* denotes the corresponding author.
+[^2]: Alphabetical order. * denotes the corresponding author.

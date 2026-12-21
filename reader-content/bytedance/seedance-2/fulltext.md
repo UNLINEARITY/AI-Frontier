@@ -14,11 +14,11 @@ ByteDance Seed
 
 # 1 Introduction
 
-Video generation models have become a core technology for modern digital content infrastructure and generative AI ecosystems, with rapid, widespread adoption across professional content production and consumer-facing creative scenarios. Through years of iterative research and engineering optimization, the ByteDance Seed team has built full-stack generative media technologies — including previous Seedance video generation series \[23, 15, 6, 16\], Seedream image generation and editing series \[7, 5, 17, 19, 20, 13\], Seed-VL multimodal vision-language models \[9, 4, 3\] for cross-modal semantic understanding, and other key components \[21, 22\], which are now widely integrated into our large-scale product ecosystem, supporting video generation services for billion-level daily active users.
+Video generation models have become a core technology for modern digital content infrastructure and generative AI ecosystems, with rapid, widespread adoption across professional content production and consumer-facing creative scenarios. Through years of iterative research and engineering optimization, the ByteDance Seed team has built full-stack generative media technologies — including previous Seedance video generation series [23, 15, 6, 16], Seedream image generation and editing series [7, 5, 17, 19, 20, 13], Seed-VL multimodal vision-language models [9, 4, 3] for cross-modal semantic understanding, and other key components [21, 22], which are now widely integrated into our large-scale product ecosystem, supporting video generation services for billion-level daily active users.
 
 In this work, we push the frontier of video generation technologies with a notable paradigm shift: from generating short video clips with limited controllability to robust, highly controllable video synthesis natively supporting diverse control signals. This industry-wide trend has driven the development of Seedance 2.0, our new model designed specifically to deliver enhanced generation quality with rich multi-modal controllability for large-scale creative engine platforms.
 
-Seedance 2.0 is a new **native multi-modal audio-video generation model**, officially released in China in early February 2026. Compared with its predecessors, Seedance 1.0 and 1.5 Pro \[6, 16\], Seedance 2.0 adopts a unified, highly efficient, and large-scale architecture for multi-modal audio-video joint generation. This allows it to support four input modalities: text, image, audio, and video, by integrating one of the most comprehensive suites of multi-modal content reference and editing capabilities available in the industry to date. It delivers substantial, well-rounded improvements across all key sub-dimensions of video and audio generation. In both expert evaluations and public user tests, the model has demonstrated performance on par with the leading levels in the field.
+Seedance 2.0 is a new **native multi-modal audio-video generation model**, officially released in China in early February 2026. Compared with its predecessors, Seedance 1.0 and 1.5 Pro [6, 16], Seedance 2.0 adopts a unified, highly efficient, and large-scale architecture for multi-modal audio-video joint generation. This allows it to support four input modalities: text, image, audio, and video, by integrating one of the most comprehensive suites of multi-modal content reference and editing capabilities available in the industry to date. It delivers substantial, well-rounded improvements across all key sub-dimensions of video and audio generation. In both expert evaluations and public user tests, the model has demonstrated performance on par with the leading levels in the field.
 
 Within its multi-modal framework, Seedance 2.0 is equipped with a full set of multi-modal reference and editing capabilities, supporting both standalone and combinatorial tasks, including subject control, motion manipulation, style transfer, special effects design and creative content generation, as well as video extension. This suite of capabilities renders the model applicable to a diverse array of creative production scenarios. The model achieves more accurate compliance with complex instructions and more stable motion performance, enabling it to accommodate more sophisticated production workflows. Coupled with its native, professional multi-shot narrative capability, vivid details of motion and facial expressions, and improved cross-frame consistency, the model reaches a competitive usability rate in real-world production settings.
 
@@ -32,7 +32,7 @@ Seedance 2.0 supports direct generation of audio-video content with durations ra
 
 - **Applications in Productivity Scenarios.** It exhibits strong cross-scene adaptability, which reduces the barriers to professional content production. In response to the diverse demands of video content production, Seedance 2.0 demonstrates high cross-scene adaptability. It delivers high-quality generation results across a wide range of use cases, including commercial advertising, cinematic and television visual effects, game animation, and commentary videos. By replacing complex visual effects production and live-action shooting workflows with AI generation, Seedance 2.0 can significantly reduce production costs and shorten the production cycle of professional audio-video content, helping creators and enterprises realize their creative concepts.
 
-From the audio-video synchronous generation achieved by Seedance 1.5 \[16\] to the unified multimodal audio-video joint generation framework established by Seedance 2.0, the Seedance series has consistently been built around a unified architecture, with a core commitment to high-fidelity reconstruction of real-world complexity.
+From the audio-video synchronous generation achieved by Seedance 1.5 [16] to the unified multimodal audio-video joint generation framework established by Seedance 2.0, the Seedance series has consistently been built around a unified architecture, with a core commitment to high-fidelity reconstruction of real-world complexity.
 
 We acknowledge that Seedance 2.0 remains imperfect, with room for improvement in its generation outputs. Moving forward, we will continue to explore deep alignment between generative models and the physical world, advance accurate modeling of real-world dynamics, deepen our understanding of physical and semantic rules, and enable the technology to better serve every creator.
 
@@ -110,9 +110,9 @@ Figure 2b: Image-to-Video generation leaderboard.
 
 Figure 2: Leaderboards on Arena.AI (Accessed: April 8, 2026, Eastern Time).
 
-Arena (formerly LMArena) \[2\], created by researchers from UC Berkeley, is a community-powered platform that evaluates AI models through real-world user preferences. For video generation, users are presented with outputs from two anonymous models side-by-side and vote for the one they prefer, producing an Elo-style leaderboard that reflects genuine human judgment at scale. Unlike automated benchmarks that rely on metrics such as FVD or CLIPScore, Arena captures holistic human preferences encompassing visual quality, motion realism, temporal coherence, and prompt adherence in a single unified ranking.
+Arena (formerly LMArena) [2], created by researchers from UC Berkeley, is a community-powered platform that evaluates AI models through real-world user preferences. For video generation, users are presented with outputs from two anonymous models side-by-side and vote for the one they prefer, producing an Elo-style leaderboard that reflects genuine human judgment at scale. Unlike automated benchmarks that rely on metrics such as FVD or CLIPScore, Arena captures holistic human preferences encompassing visual quality, motion realism, temporal coherence, and prompt adherence in a single unified ranking.
 
-As shown in Figure 2, our Dreamina Seedance 2.0 720p ranks \#1 on both the Text-to-Video and Image-to-Video leaderboards, with Elo scores of 1450 ($\pm$15) and 1449 ($\pm$11) respectively. On T2V (Figure 2), it leads the second-place veo-3.1-audio-1080p by 79 points; on I2V (Figure 2), it leads grok-imagine-video-720p by 29 points. Notably, the model achieves this at 720p resolution, outperforming competitors that operate at 1080p, which suggests that our improvements in motion dynamics and visual coherence are more perceptually significant than resolution alone. The Rank Spread of 1$\leftrightarrow$1 on both leaderboards indicates consistently top-ranked performance across evaluation dimensions. These results complement our SeedVideoBench2.0 findings, demonstrating that the gains observed in objective metrics translate directly into stronger human preference.
+As shown in Figure 2, our Dreamina Seedance 2.0 720p ranks \#1 on both the Text-to-Video and Image-to-Video leaderboards, with Elo scores of 1450 (±15) and 1449 (±11) respectively. On T2V (Figure 2a), it leads the second-place veo-3.1-audio-1080p by 79 points; on I2V (Figure 2b), it leads grok-imagine-video-720p by 29 points. Notably, the model achieves this at 720p resolution, outperforming competitors that operate at 1080p, which suggests that our improvements in motion dynamics and visual coherence are more perceptually significant than resolution alone. The Rank Spread of 1↔1 on both leaderboards indicates consistently top-ranked performance across evaluation dimensions. These results complement our SeedVideoBench2.0 findings, demonstrating that the gains observed in objective metrics translate directly into stronger human preference.
 
 ## 2.3 Text-to-Video Evaluation on SeedVideoBench 2.0
 
@@ -120,16 +120,16 @@ As shown in Figure 2, our Dreamina Seedance 2.0 720p ranks \#1 on both the Text
 
 | **Model** | **Motion** | **Video Prompt, Following** | **Aesthetics** | **Audio, Quality** | **Audio-Visual, Sync** | **Audio Prompt, Following** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| Kling 2.6 \[10\] | 2.72 | 2.39 | 3.21 | 2.46 | 2.67 | 2.00 |
-| Kling 3.0 \[12\] | <u>3.10</u> | 2.78 | <u>3.36</u> | 2.74 | 2.78 | 2.54 |
-| Sora2 Pro \[14\] | 2.69 | <u>2.81</u> | 2.82 | 2.76 | 2.65 | <u>2.92</u> |
-| Veo3.1 \[8\] | 2.73 | 2.59 | 2.88 | 2.62 | 2.54 | 2.24 |
-| Seedance 1.5 \[16\] | 2.39 | 2.59 | 3.19 | <u>2.88</u> | <u>2.91</u> | 2.69 |
+| Kling 2.6 [10] | 2.72 | 2.39 | 3.21 | 2.46 | 2.67 | 2.00 |
+| Kling 3.0 [12] | <u>3.10</u> | 2.78 | <u>3.36</u> | 2.74 | 2.78 | 2.54 |
+| Sora2 Pro [14] | 2.69 | <u>2.81</u> | 2.82 | 2.76 | 2.65 | <u>2.92</u> |
+| Veo3.1 [8] | 2.73 | 2.59 | 2.88 | 2.62 | 2.54 | 2.24 |
+| Seedance 1.5 [16] | 2.39 | 2.59 | 3.19 | <u>2.88</u> | <u>2.91</u> | 2.69 |
 | Seedance 2.0 | **3.75** | **3.43** | **3.67** | **3.63** | **3.75** | **3.56** |
 
 Table 1: T2V overall evaluation results across six dimensions (Rating from 1–5).
 
-Table 1 summarizes the T2V results. Seedance 2.0 ranks first on all six dimensions, the only model above 3.4 on every dimension and improving over Seedance 1.5 \[16\] by an average of 0.86 points, with the largest gain on motion quality (+1.36). On both motion quality and audio-visual sync, Seedance 2.0 reaches 3.75, at least 0.65 points ahead of the runner-up. The audio dimensions are where competitors struggle most—most stay below 2.9—while Seedance 2.0 exceeds 3.5 on all three. Among competitors, Kling 3.0 \[12\] is the most balanced overall, Sora 2 Pro \[14\] stands out on prompt following, and Veo 3.1 \[8\] is weaker on audio.
+Table 1 summarizes the T2V results. Seedance 2.0 ranks first on all six dimensions, the only model above 3.4 on every dimension and improving over Seedance 1.5 [16] by an average of 0.86 points, with the largest gain on motion quality (+1.36). On both motion quality and audio-visual sync, Seedance 2.0 reaches 3.75, at least 0.65 points ahead of the runner-up. The audio dimensions are where competitors struggle most—most stay below 2.9—while Seedance 2.0 exceeds 3.5 on all three. Among competitors, Kling 3.0 [12] is the most balanced overall, Sora 2 Pro [14] stands out on prompt following, and Veo 3.1 [8] is weaker on audio.
 
 The usability breakdown in Table 2 sharpens this picture. Seedance 2.0 is the only model with usability above 83% on all dimensions, reaching 97.55% on motion quality. More tellingly, Seedance 2.0 exceeds 51% satisfaction on every dimension—the majority of its outputs score 4 or above—while no competitor exceeds 44% on any single dimension. The gap is most pronounced on audio: audio quality satisfaction is 62.05% vs. below 10% for all competitors, and audio-visual sync reaches 68.30% vs. a competitor high of 25.45%. At the delight level (score of 5), only Seedance 2.0 produces any delight-rated audio quality outputs (6.70%), and its audio prompt following delight rate of 26.92% far exceeds the next-best Sora 2 Pro (11.68%).
 
@@ -187,7 +187,7 @@ Audio prompt following is the dimension where competitors score lowest. Seedance
 
 ### 2.4.1 Overall Results
 
-Table 9 summarizes the I2V results. Seedance 2.0 ranks first on all six dimensions, scoring 3.31–3.70, while no competitor exceeds 3.18. The three video dimensions show 3.35 (motion quality), 3.46 (video prompt following), and 3.31 (image preservation). Source image preservation is the tightest race—Kling 3.0 trails by only 0.13—while motion quality shows a 0.55-point gap to the runner-up. The three audio dimensions are where competitors fall furthest behind: Seedance 2.0 scores 3.61, 3.54, and 3.70, while Kling 2.6 (2.21) and Wan 2.6 \[1\] (2.18–2.55) sit well below 3.0. Seedance 1.5 Pro is second on audio (3.07, 2.95, 3.10) but still trails by 0.54–0.60. Audio prompt following (3.70) is Seedance 2.0’s highest I2V score. A two-tier pattern is clear: Seedance 2.0 leads on both video and audio, while competitors are weaker on audio than on video.
+Table 9 summarizes the I2V results. Seedance 2.0 ranks first on all six dimensions, scoring 3.31-3.70, while no competitor exceeds 3.18. The three video dimensions show 3.35 (motion quality), 3.46 (video prompt following), and 3.31 (image preservation). Source image preservation is the tightest race-Kling 3.0 trails by only 0.13-while motion quality shows a 0.55-point gap to the runner-up. The three audio dimensions are where competitors fall furthest behind: Seedance 2.0 scores 3.61, 3.54, and 3.70, while Kling 2.6 (2.21) and Wan 2.6 [1] (2.18–2.55) sit well below 3.0. Seedance 1.5 Pro is second on audio (3.07, 2.95, 3.10) but still trails by 0.54-0.60. Audio prompt following (3.70) is Seedance 2.0's highest I2V score. A two-tier pattern is clear: Seedance 2.0 leads on both video and audio, while competitors are weaker on audio than on video.
 
 Table 10 breaks this down further. Seedance 2.0 is the only model with usability above 87% on all six dimensions. On motion quality, its 43.88% satisfaction rate is over 3$\times$ the runner-up Kling 3.0 (12.00%); on video prompt following, 47.48% vs. Veo 3.1’s 20.54%. Source image preservation is again closest: 91.37% usability vs. Kling 3.0’s 90.55%, though the satisfaction gap is wider (38.85% vs. 27.27%). The audio contrast is sharper. On audio quality, Seedance 2.0 reaches 97.42% usability and 57.08% satisfaction; Kling 2.6 and Wan 2.6 have usability below 28%, meaning most of their audio is rated unacceptable. On audio prompt following, Seedance 2.0’s 63.52% satisfaction is 1.7$\times$ Seedance 1.5 Pro’s 37.77% and over 10$\times$ Kling 2.6’s 5.70%.
 
@@ -253,9 +253,9 @@ In Table 23, Seedance 2.0 scores 3.80 on instruments & audio APF, generating in
 
 ### 2.5.1 Quantitative Results
 
-Seedance 2.0 leads all evaluated models on R2V, outperforming Kling 3 Omni \[12\], Kling O1 \[11\], and Vidu Q2 Pro \[18\] across every dimension. It supports more multi-modal task types with higher accuracy—beyond subject, style, motion reference, and video editing supported by competitors, Seedance 2.0 also handles creative and visual-effects reference, video continuation and extension, and combined tasks such as motion reference + subject reference, with fewer issues of missing or confused input materials. Reference alignment is best across subject appearance and voice, motion, and style, with clear advantages in subject identity and style preservation. Motion quality—vividness, physical plausibility, and structural stability—is uniformly stronger, with stability as the largest lead. Prompt following is also strongest, particularly on long-text and complex narratives, visual effects, dialogue, text rendering, and open-ended instructions. Table 24 quantifies this: Seedance 2.0 ranks first on all five dimensions, scoring 2.50 and 2.52 on multimodal task following and prompt following (1–3 scale), and 3.54, 3.03, 3.24 on editing consistency, reference alignment, and motion quality (1–5 scale). The gaps are smallest on editing consistency (Kling 3.0 trails by 0.17) and largest on motion quality (0.86–0.94 behind across all competitors) and reference alignment (0.66–1.24 behind). Vidu Q2 Pro scores lowest on three of five dimensions. Kling 3.0 and Kling O1 trade second and third depending on the dimension, but neither approaches Seedance 2.0 on motion quality or prompt following.
+Seedance 2.0 leads all evaluated models on R2V, outperforming Kling 3 Omni [12], Kling O1 [11], and Vidu Q2 Pro [18] across every dimension. It supports more multi-modal task types with higher accuracy—beyond subject, style, motion reference, and video editing supported by competitors, Seedance 2.0 also handles creative and visual-effects reference, video continuation and extension, and combined tasks such as motion reference + subject reference, with fewer issues of missing or confused input materials. Reference alignment is best across subject appearance and voice, motion, and style, with clear advantages in subject identity and style preservation. Motion quality—vividness, physical plausibility, and structural stability—is uniformly stronger, with stability as the largest lead. Prompt following is also strongest, particularly on long-text and complex narratives, visual effects, dialogue, text rendering, and open-ended instructions. Table 24 quantifies this: Seedance 2.0 ranks first on all five dimensions, scoring 2.50 and 2.52 on multimodal task following and prompt following (1–3 scale), and 3.54, 3.03, 3.24 on editing consistency, reference alignment, and motion quality (1–5 scale). The gaps are smallest on editing consistency (Kling 3.0 trails by 0.17) and largest on motion quality (0.86–0.94 behind across all competitors) and reference alignment (0.66–1.24 behind). Vidu Q2 Pro scores lowest on three of five dimensions. Kling 3.0 and Kling O1 trade second and third depending on the dimension, but neither approaches Seedance 2.0 on motion quality or prompt following.
 
-| **Task** | **Input Modality** | **Seedance 2.0** | **Kling 3 Omni** \[12\] | **Vidu Q2 Pro** \[18\] | **Kling O1** \[11\] |
+| **Task** | **Input Modality** | **Seedance 2.0** | **Kling 3 Omni** [12] | **Vidu Q2 Pro** [18] | **Kling O1** [11] |
 |:---|:---|:--:|:--:|:--:|:--:|
 |  |  |  |  |  |  |
 | Reference | Image Reference |  |  |  |  |
@@ -284,7 +284,7 @@ Seedance 2.0 leads all evaluated models on R2V, outperforming Kling 3 Omni \[12
 |  | Extension |  |  |  |  |
 |  | Extension + Subject Image Reference |  |  |  |  |
 
-Table 25: R2V multi-modal task support across models.  = supported,  = not supported.
+Table 25: R2V multi-modal task support across models. ✓ = supported, ✗ = not supported.
 
 Table 25 compares multi-modal task support. Seedance 2.0 supports 20 of 22 input modalities—the broadest of any model. The two unsupported tasks (subject audio-visual + audio reference, video audio editing) are unsupported by every model. Three task groups are exclusive to Seedance 2.0: all three visual effects / creative reference variants and all four continuation / extension variants, totaling 7 tasks no competitor can handle. Kling 3 Omni supports 9 of 22, lacking style reference, visual effects / creative reference, and continuation / extension. Vidu Q2 Pro supports 13 of 22, covering style reference but missing visual effects / creative reference and continuation / extension. Kling O1 is the most limited at 10 of 22, additionally lacking video-based subject reference and audio-visual inputs.
 
@@ -308,11 +308,11 @@ Figure 4: Visualization of text-to-video (T2V) and image-to-video (I2V) generati
 
 ## References
 
-[1] Alibaba Group. . <https://wan.video/introduction/wan2.6>, 2025.
+[1] Alibaba Group. Wan2.6. <https://wan.video/introduction/wan2.6>, 2025.
 
 [2] Arena AI. Arena ai leaderboard. <https://arena.ai/leaderboard>.
 
-[3] ByteDance Seed Team. . <https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf>, 2026.
+[3] ByteDance Seed Team. Seed2.0 Model Card: Towards Intelligence Frontier for Real-World Complexity. <https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf>, 2026.
 
 [4] Chaorui Deng, Deyao Zhu, Kunchang Li, Chenhui Gou, Feng Li, Zeyu Wang, Shu Zhong, Weihao Yu, Xiaonan Nie, Ziang Song, et al. Emerging properties in unified multimodal pretraining. *arXiv preprint arXiv:2505.14683*, 2025.
 
@@ -330,7 +330,7 @@ Figure 4: Visualization of text-to-video (T2V) and image-to-video (I2V) generati
 
 [11] Kuaishou Technology. Kling o1. <https://kling.ai>, 2025.
 
-[12] Kuaishou Technology. . <https://kling.ai>, 2026.
+[12] Kuaishou Technology. Kling 3.0. <https://kling.ai>, 2026.
 
 [13] Chao Liao, Liyang Liu, Xun Wang, Zhengxiong Luo, Xinyu Zhang, Wenliang Zhao, Jie Wu, Liang Li, Zhi Tian, and Weilin Huang. Mogao: An omni foundation model for interleaved multi-modal generation. *arXiv preprint arXiv:2505.05472*, 2025.
 
@@ -358,179 +358,178 @@ Figure 4: Visualization of text-to-video (T2V) and image-to-video (I2V) generati
 
 All authors of Seedance-2.0 are listed in alphabetical order by their last names.
 
-3 \
-\
-\
-De Chen\
-Liyang Chen\
-Xin Chen\
-Ying Chen\
-Zhuo Chen\
-Zhuowei Chen\
-Feng Cheng\
-Tianheng Cheng\
-Yufeng Cheng\
-Mojie Chi\
-Xuyan Chi\
-Jian Cong\
-Qinpeng Cui\
-Fei Ding\
-Qide Dong\
-Yujiao Du\
-Haojie Duanmu\
-Junliang Fan\
-Jiarui Fang\
-Jing Fang\
-Zetao Fang\
-Chengjian Feng\
-Yu Gao\
-Diandian Gu\
-Dong Guo\
-Hanzhong Guo\
-Qiushan Guo\
-Boyang Hao\
-Hongxiang Hao\
-Haoxun He\
-Jiaao He\
-Qian He\
-Tuyen Hoang\
-Heng Hu\
-Ruoqing Hu\
-Yuxiang Hu\
-Jiancheng Huang\
-Weilin Huang\
-Zhaoyang Huang\
-Zhongyi Huang\
-Jishuo Jin\
-Ming Jing\
-Ashley Kim\
-Shanshan Lao\
-Yichong Leng\
-Bingchuan Li\
-Gen Li\
-Haifeng Li\
-Huixia Li\
-Jiashi Li\
-Ming Li\
-Xiaojie Li\
-Xingxing Li\
-Yameng Li\
-Yiying Li\
-Yu Li\
-Yueyan Li\
-Chao Liang\
-Han Liang\
-Jianzhong Liang\
-Ying Liang\
-Wang Liao\
-J. H. Lien\
-Shanchuan Lin\
-Xi Lin\
-Feng Ling\
-Yue Ling\
-Fangfang Liu\
-Jiawei Liu\
-Jihao Liu\
-Jingtuo Liu\
-Shu Liu\
-Sichao Liu\
-Wei Liu\
-Xue Liu\
-Zuxi Liu\
-Ruijie Lu\
-Lecheng Lyu\
-Jingting Ma\
-Tianxiang Ma\
-Xiaonan Nie\
-Jingzhe Ning\
-Junjie Pan\
-Xitong Pan\
-Ronggui Peng\
-Xueqiong Qu\
-Yuxi Ren\
-Yuchen Shen\
-Guang Shi\
-Lei Shi\
-Yinglong Song\
-Fan Sun\
-Li Sun\
-Renfei Sun\
-Wenjing Tang\
-Boyang Tao\
-Zirui Tao\
-Dongliang Wang\
-Feng Wang\
-Hulin Wang\
-Ke Wang\
-Qingyi Wang\
-Rui Wang\
-Shuai Wang\
-Shulei Wang\
-Weichen Wang\
-Xuanda Wang\
-Yanhui Wang\
-Yue Wang\
-Yuping Wang\
-Yuxuan Wang\
-Zijie Wang\
-Ziyu Wang\
-Guoqiang Wei\
-Meng Wei\
-Di Wu\
-Guohong Wu\
-Hanjie Wu\
-Huachao Wu\
-Jian Wu\
-Jie Wu\
-Ruolan Wu\
-Shaojin Wu\
-Xiaohu Wu\
-Xinglong Wu\
-Yonghui Wu\
-Ruiqi Xia\
-Xin Xia\
-Xuefeng Xiao\
-Shuang Xu\
-Bangbang Yang\
-Jiaqi Yang\
-Runkai Yang\
-Tao Yang\
-Yihang Yang\
-Zhixian Yang\
-Ziyan Yang\
-Fulong Ye\
-Bingqian Yi\
-Xing Yin\
-Yongbin You\
-Linxiao Yuan\
-Weihong Zeng\
-Xuejiao Zeng\
-Yan Zeng\
-Siyu Zhai\
-Zhonghua Zhai\
-Bowen Zhang\
-Chenlin Zhang\
-Heng Zhang\
-Jun Zhang\
-Manlin Zhang\
-Peiyuan Zhang\
-Shuo Zhang\
-Xiaohe Zhang\
-Xiaoying Zhang\
-Xinyan Zhang\
-Xinyi Zhang\
-Yichi Zhang\
-Zixiang Zhang\
-Haiyu Zhao\
-Huating Zhao\
-Liming Zhao\
-Yian Zhao\
-Guangcong Zheng\
-Jianbin Zheng\
-Xiaozheng Zheng\
-Zerong Zheng\
-Kuan Zhu\
-Feilong Zuo\
+**Team Seedance**
+
+- De Chen
+- Liyang Chen
+- Xin Chen
+- Ying Chen
+- Zhuo Chen
+- Zhuowei Chen
+- Feng Cheng
+- Tianheng Cheng
+- Yufeng Cheng
+- Mojie Chi
+- Xuyan Chi
+- Jian Cong
+- Qinpeng Cui
+- Fei Ding
+- Qide Dong
+- Yujiao Du
+- Haojie Duanmu
+- Junliang Fan
+- Jiarui Fang
+- Jing Fang
+- Zetao Fang
+- Chengjian Feng
+- Yu Gao
+- Diandian Gu
+- Dong Guo
+- Hanzhong Guo
+- Qiushan Guo
+- Boyang Hao
+- Hongxiang Hao
+- Haoxun He
+- Jiaao He
+- Qian He
+- Tuyen Hoang
+- Heng Hu
+- Ruoqing Hu
+- Yuxiang Hu
+- Jiancheng Huang
+- Weilin Huang
+- Zhaoyang Huang
+- Zhongyi Huang
+- Jishuo Jin
+- Ming Jing
+- Ashley Kim
+- Shanshan Lao
+- Yichong Leng
+- Bingchuan Li
+- Gen Li
+- Haifeng Li
+- Huixia Li
+- Jiashi Li
+- Ming Li
+- Xiaojie Li
+- Xingxing Li
+- Yameng Li
+- Yiying Li
+- Yu Li
+- Yueyan Li
+- Chao Liang
+- Han Liang
+- Jianzhong Liang
+- Ying Liang
+- Wang Liao
+- J. H. Lien
+- Shanchuan Lin
+- Xi Lin
+- Feng Ling
+- Yue Ling
+- Fangfang Liu
+- Jiawei Liu
+- Jihao Liu
+- Jingtuo Liu
+- Shu Liu
+- Sichao Liu
+- Wei Liu
+- Xue Liu
+- Zuxi Liu
+- Ruijie Lu
+- Lecheng Lyu
+- Jingting Ma
+- Tianxiang Ma
+- Xiaonan Nie
+- Jingzhe Ning
+- Junjie Pan
+- Xitong Pan
+- Ronggui Peng
+- Xueqiong Qu
+- Yuxi Ren
+- Yuchen Shen
+- Guang Shi
+- Lei Shi
+- Yinglong Song
+- Fan Sun
+- Li Sun
+- Renfei Sun
+- Wenjing Tang
+- Boyang Tao
+- Zirui Tao
+- Dongliang Wang
+- Feng Wang
+- Hulin Wang
+- Ke Wang
+- Qingyi Wang
+- Rui Wang
+- Shuai Wang
+- Shulei Wang
+- Weichen Wang
+- Xuanda Wang
+- Yanhui Wang
+- Yue Wang
+- Yuping Wang
+- Yuxuan Wang
+- Zijie Wang
+- Ziyu Wang
+- Guoqiang Wei
+- Meng Wei
+- Di Wu
+- Guohong Wu
+- Hanjie Wu
+- Huachao Wu
+- Jian Wu
+- Jie Wu
+- Ruolan Wu
+- Shaojin Wu
+- Xiaohu Wu
+- Xinglong Wu
+- Yonghui Wu
+- Ruiqi Xia
+- Xin Xia
+- Xuefeng Xiao
+- Shuang Xu
+- Bangbang Yang
+- Jiaqi Yang
+- Runkai Yang
+- Tao Yang
+- Yihang Yang
+- Zhixian Yang
+- Ziyan Yang
+- Fulong Ye
+- Bingqian Yi
+- Xing Yin
+- Yongbin You
+- Linxiao Yuan
+- Weihong Zeng
+- Xuejiao Zeng
+- Yan Zeng
+- Siyu Zhai
+- Zhonghua Zhai
+- Bowen Zhang
+- Chenlin Zhang
+- Heng Zhang
+- Jun Zhang
+- Manlin Zhang
+- Peiyuan Zhang
+- Shuo Zhang
+- Xiaohe Zhang
+- Xiaoying Zhang
+- Xinyan Zhang
+- Xinyi Zhang
+- Yichi Zhang
+- Zixiang Zhang
+- Haiyu Zhao
+- Huating Zhao
+- Liming Zhao
+- Yian Zhao
+- Guangcong Zheng
+- Jianbin Zheng
+- Xiaozheng Zheng
+- Zerong Zheng
+- Kuan Zhu
+- Feilong Zuo
 
 [^1]: https://www.doubao.com/chat/create-video
 

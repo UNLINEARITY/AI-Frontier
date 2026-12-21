@@ -24,17 +24,15 @@ Xingkai Yu, B. Zhang, Haowei Zhang, Lecong Zhang, Liyue Zhang, Mingchuan Zhang,\
 Minghua Zhang, Wentao Zhang, Yichao Zhang, Chenggang Zhao, Yao Zhao,\
 Shangyan Zhou, Shunfeng Zhou, Qihao Zhu, Yuheng Zou
 
-0.9
-
 # 1 Introduction
 
-Over the past few years, Large Language Models (LLMs) based on decoder-only Transformers \[63\] have increasingly become the cornerstone and pathway to achieving Artificial General Intelligence (AGI). By predicting the next word in continuous text, LLMs undergo self-supervised pre-training on massive datasets, enabling them to achieve various purposes and possess many abilities, such as novel creation, text summarization, code completion, and more. Subsequent developments like supervised fine-tuning and reward modeling have enabled Large Language Models (LLMs) to better follow user intentions and instructions. This has endowed them with more versatile conversational capabilities and rapidly expanded their influence.
+Over the past few years, Large Language Models (LLMs) based on decoder-only Transformers [63] have increasingly become the cornerstone and pathway to achieving Artificial General Intelligence (AGI). By predicting the next word in continuous text, LLMs undergo self-supervised pre-training on massive datasets, enabling them to achieve various purposes and possess many abilities, such as novel creation, text summarization, code completion, and more. Subsequent developments like supervised fine-tuning and reward modeling have enabled Large Language Models (LLMs) to better follow user intentions and instructions. This has endowed them with more versatile conversational capabilities and rapidly expanded their influence.
 
-This wave is sparked with *closed products*, such as ChatGPT \[45\], Claude \[2\], and Bard \[17\], which are developed with extensive computational resources and substantial annotation costs. These products have significantly raised the community’s expectations for the capabilities of open-source LLMs, consequently inspiring a series of work \[14, 61, 62, 4, 68, 30\]. Among these, the LLaMA series models \[61, 62\] stand out. It consolidates a range of works to create an efficient and stable architecture, building well-performing models ranging from 7B to 70B parameters. Consequently, the LLaMA series has become the de facto benchmark for architecture and performance among open-source models.
+This wave is sparked with *closed products*, such as ChatGPT [45], Claude [2], and Bard [17], which are developed with extensive computational resources and substantial annotation costs. These products have significantly raised the community’s expectations for the capabilities of open-source LLMs, consequently inspiring a series of work [14, 61, 62, 4, 68, 30]. Among these, the LLaMA series models [61, 62] stand out. It consolidates a range of works to create an efficient and stable architecture, building well-performing models ranging from 7B to 70B parameters. Consequently, the LLaMA series has become the de facto benchmark for architecture and performance among open-source models.
 
-Following LLaMA, the open-source community has primarily focused on training fixed-size (7B, 13B, 34B, and 70B), high-quality models, often neglecting research exploration into LLM scaling laws \[32, 25\]. Nonetheless, research on scaling laws is of utmost importance, considering that the current open-source models are merely at the initial stage of Artificial General Intelligence (AGI) development. In addition, early works \[32, 25\] reached varying conclusions on the scaling of model and data with increased compute budgets and inadequately addressed hyperparameter discussions. In this paper, we extensively investigate the scaling behavior of language models and apply our findings in two widely used large-scale model configurations, namely 7B and 67B. Our study aims to lay the groundwork for future scaling of open-source LLMs, paving the way for further advancements in this domain. Specifically, we first examined the scaling laws of batch size and learning rate, and found their trends with model size. Building on this, we conducted a comprehensive study of the scaling laws of the data and model scale, successfully revealing the optimal model/data scaling-up allocation strategy and predicting the expected performance of our large-scale models. Additionally, during development, we discovered that the scaling laws derived from different datasets show significant differences. This suggests that choice of dataset remarkably affects the scaling behavior, indicating that caution should be exercised when generalizing scaling laws across datasets.
+Following LLaMA, the open-source community has primarily focused on training fixed-size (7B, 13B, 34B, and 70B), high-quality models, often neglecting research exploration into LLM scaling laws [32, 25]. Nonetheless, research on scaling laws is of utmost importance, considering that the current open-source models are merely at the initial stage of Artificial General Intelligence (AGI) development. In addition, early works [32, 25] reached varying conclusions on the scaling of model and data with increased compute budgets and inadequately addressed hyperparameter discussions. In this paper, we extensively investigate the scaling behavior of language models and apply our findings in two widely used large-scale model configurations, namely 7B and 67B. Our study aims to lay the groundwork for future scaling of open-source LLMs, paving the way for further advancements in this domain. Specifically, we first examined the scaling laws of batch size and learning rate, and found their trends with model size. Building on this, we conducted a comprehensive study of the scaling laws of the data and model scale, successfully revealing the optimal model/data scaling-up allocation strategy and predicting the expected performance of our large-scale models. Additionally, during development, we discovered that the scaling laws derived from different datasets show significant differences. This suggests that choice of dataset remarkably affects the scaling behavior, indicating that caution should be exercised when generalizing scaling laws across datasets.
 
-Under the guidance of our scaling laws, we build from scratch open-source large language models, and release as much information as possible for community reference. We collect 2 trillion tokens for pre-training, primarily in Chinese and English. At the model level, we generally followed the architecture of LLaMA, but replaced the cosine learning rate scheduler with a multi-step learning rate scheduler, maintaining performance while facilitating continual training. We collected over 1 million instances for supervised fine-tuning (SFT) \[47\] from diverse sources. This paper shares our experiences with different SFT strategies and findings in data ablation techniques. Additionally, we have utilized direct preference optimization (DPO) \[50\] to improve the conversational performance of the model.
+Under the guidance of our scaling laws, we build from scratch open-source large language models, and release as much information as possible for community reference. We collect 2 trillion tokens for pre-training, primarily in Chinese and English. At the model level, we generally followed the architecture of LLaMA, but replaced the cosine learning rate scheduler with a multi-step learning rate scheduler, maintaining performance while facilitating continual training. We collected over 1 million instances for supervised fine-tuning (SFT) [47] from diverse sources. This paper shares our experiences with different SFT strategies and findings in data ablation techniques. Additionally, we have utilized direct preference optimization (DPO) [50] to improve the conversational performance of the model.
 
 We conduct extensive evaluations using our base and chat models. The evaluation results demonstrate that DeepSeek LLM surpasses LLaMA-2 70B across various benchmarks, particularly in the fields of code, mathematics, and reasoning. Following SFT and DPO, the DeepSeek 67B chat model outperforms GPT-3.5 in both Chinese and English open-ended evaluations. This highlights the superior performance of DeepSeek 67B in generating high-quality responses and engaging in meaningful conversations in both languages. Furthermore, the safety evaluation indicates that DeepSeek 67B Chat can provide harmless responses in practice.
 
@@ -44,9 +42,9 @@ In the rest of this paper, we first introduce our pre-training basic concepts of
 
 ## 2.1 Data
 
-Our main objective is to comprehensively enhance the richness and diversity of the dataset. We have gained valuable insights from reputable sources such as \[16, 61, 10, 48\]. To achieve these goals, we have organized our approach into three essential stages: deduplication, filtering, and remixing. The deduplication and remixing stages ensure a diverse representation of the data by sampling unique instances. The filtering stage enhances the density of information, thereby enabling more efficient and effective model training.
+Our main objective is to comprehensively enhance the richness and diversity of the dataset. We have gained valuable insights from reputable sources such as [16, 61, 10, 48]. To achieve these goals, we have organized our approach into three essential stages: deduplication, filtering, and remixing. The deduplication and remixing stages ensure a diverse representation of the data by sampling unique instances. The filtering stage enhances the density of information, thereby enabling more efficient and effective model training.
 
-We adopted an aggressive deduplication strategy, expanding the deduplication scope. Our analysis revealed that deduplicating the entire Common Crawl corpus results in higher removal of duplicate instances compared to deduplicating within a single dump. Table  1 illustrates that deduplicating across 91 dumps eliminates four times more documents than a single dump method.
+We adopted an aggressive deduplication strategy, expanding the deduplication scope. Our analysis revealed that deduplicating the entire Common Crawl corpus results in higher removal of duplicate instances compared to deduplicating within a single dump. Table 1 illustrates that deduplicating across 91 dumps eliminates four times more documents than a single dump method.
 
 |       **Dumps Used**       |  1   |  2   |  6   |  12  |  16  |  22  |  41  |  91  |
 |:--------------------------:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
@@ -56,7 +54,7 @@ Table 1: Deduplication ratios for various Common Crawl dumps.
 
 In the filtering stage, we focus on developing robust criteria for document quality assessment. This involves a detailed analysis incorporating both linguistic and semantic evaluations, providing a view of data quality from individual and global perspectives. In the remixing phase, we adjust our approach to address data imbalances, focusing on increasing the presence of underrepresented domains. This adjustment aims to achieve a more balanced and inclusive dataset, ensuring that diverse perspectives and information are adequately represented.
 
-For our tokenizer, we implemented the Byte-level Byte-Pair Encoding (BBPE) algorithm based on the tokenizers library \[27\]. Pre-tokenization was employed to prevent the merging of tokens from different character categories such as new lines, punctuation, and Chinese-Japanese-Korean (CJK) symbols, similar to GPT-2 \[49\]. We also chose to split numbers into individual digits following the approach used in \[61, 62\]. Based on our prior experience, we set the number of conventional tokens in the vocabulary at 100000. The tokenizer was trained on a multilingual corpus of approximately 24 GB, and we augmented the final vocabulary with 15 special tokens, bringing the total size to 100015. To ensure computational efficiency during training and to reserve space for any additional special tokens that might be needed in the future, we configured the model’s vocabulary size to 102400 for training.
+For our tokenizer, we implemented the Byte-level Byte-Pair Encoding (BBPE) algorithm based on the tokenizers library [27]. Pre-tokenization was employed to prevent the merging of tokens from different character categories such as new lines, punctuation, and Chinese-Japanese-Korean (CJK) symbols, similar to GPT-2 [49]. We also chose to split numbers into individual digits following the approach used in [61, 62]. Based on our prior experience, we set the number of conventional tokens in the vocabulary at 100000. The tokenizer was trained on a multilingual corpus of approximately 24 GB, and we augmented the final vocabulary with 15 special tokens, bringing the total size to 100015. To ensure computational efficiency during training and to reserve space for any additional special tokens that might be needed in the future, we configured the model’s vocabulary size to 102400 for training.
 
 ## 2.2 Architecture
 
@@ -69,45 +67,45 @@ For our tokenizer, we implemented the Byte-level Byte-Pair Encoding (BBPE) algor
 
 Table 2: Detailed specs of DeepSeek LLM family of models. We choose the hyper-parameters based on our findings in Section 3
 
-The micro design of DeepSeek LLM largely follows the design of LLaMA \[61, 62\], adopting a Pre-Norm structure with RMSNorm \[71\] function and using SwiGLU \[54\] as the activation function for the Feed-Forward Network (FFN), with an intermediate layer dimension of $\frac{8}{3}d_{model}$. It also incorporates Rotary Embedding \[58\] for positional encoding. To optimize inference cost, the 67B model uses Grouped-Query Attention (GQA) \[1\] instead of the traditional Multi-Head Attention (MHA).
+The micro design of DeepSeek LLM largely follows the design of LLaMA [61, 62], adopting a Pre-Norm structure with RMSNorm [71] function and using SwiGLU [54] as the activation function for the Feed-Forward Network (FFN), with an intermediate layer dimension of $\frac{8}{3}d_{\mathrm{model}}$. It also incorporates Rotary Embedding [58] for positional encoding. To optimize inference cost, the 67B model uses Grouped-Query Attention (GQA) [1] instead of the traditional Multi-Head Attention (MHA).
 
 However, in terms of macro design, DeepSeek LLM differs slightly. Specifically, DeepSeek LLM 7B is a 30-layer network, while DeepSeek LLM 67B has 95 layers. These layer adjustments, while maintaining parameter consistency with other open-source models, also facilitate model pipeline partitioning to optimize training and inference.
 
-Unlike most works using Grouped-Query Attention (GQA), we expanded the 67B model’s parameters in network depth rather than the common practice of widening the intermediate width of FFN layers, aiming for better performance. Detailed network specifications can be found in Table  2.
+Unlike most works using Grouped-Query Attention (GQA), we expanded the 67B model’s parameters in network depth rather than the common practice of widening the intermediate width of FFN layers, aiming for better performance. Detailed network specifications can be found in Table 2.
 
 ## 2.3 Hyperparameters
 
-DeepSeek LLM is initialized with a standard deviation of 0.006 and trained using the AdamW optimizer \[40\], with the following hyperparameters: $\beta_1=0.9$, $\beta_2=0.95$, and $\mathrm{weight\_decay}=0.1$.
+DeepSeek LLM is initialized with a standard deviation of 0.006 and trained using the AdamW optimizer [40], with the following hyperparameters: $\beta_1=0.9$, $\beta_2=0.95$, and $\mathrm{weight\_decay}=0.1$.
 
 A multi-step learning rate scheduler is employed during pre-training instead of the typical cosine scheduler. Specifically, the learning rate of the model reaches its maximum value after 2000 warmup steps, and then decreases to 31.6% of the maximum value after processing 80% of the training tokens. It further reduces to 10% of the maximum value after 90% of the tokens. The gradient clipping during the training phase is set to 1.0.
 
-Based on our empirical findings, we observed that despite differences in the loss reduction trend during training, the final performance using a multi-step learning rate scheduler is essentially consistent with that of a cosine scheduler, as shown in Figure  1. When adjusting the training scale while keeping the model size fixed, the multi-step learning rate scheduler allows for the reuse of training from the first phase, offering a unique convenience for continual training. Therefore, we chose the multi-step learning rate scheduler as our default setting. We also demonstrate in Figure  1 that adjusting the proportions of different stages in the multi-step learning rate scheduler can yield slightly better performance. However, for the sake of balancing reuse ratios in continual training and model performance, we opted for the aforementioned distribution of 80%, 10%, and 10% for the three stages respectively.
+Based on our empirical findings, we observed that despite differences in the loss reduction trend during training, the final performance using a multi-step learning rate scheduler is essentially consistent with that of a cosine scheduler, as shown in Figure 1. When adjusting the training scale while keeping the model size fixed, the multi-step learning rate scheduler allows for the reuse of training from the first phase, offering a unique convenience for continual training. Therefore, we chose the multi-step learning rate scheduler as our default setting. We also demonstrate in Figure 1 that adjusting the proportions of different stages in the multi-step learning rate scheduler can yield slightly better performance. However, for the sake of balancing reuse ratios in continual training and model performance, we opted for the aforementioned distribution of 80%, 10%, and 10% for the three stages respectively.
 
 Figure 1: Training loss curves with different learning rate schedulers or different parameters for schedulers. The model size is 1.6 billion parameters, trained on a dataset of 100 billion tokens.
 
-The batch size and learning rate vary with the model size. Specific parameters for the pre-training phases of the 7B and 67B models can be found in Table  2.
+The batch size and learning rate vary with the model size. Specific parameters for the pre-training phases of the 7B and 67B models can be found in Table 2.
 
 ## 2.4 Infrastructures
 
-We use an efficient and light-weight training framework named HAI-LLM \[24\] to train and evaluate large language models. Data parallelism, tensor parallelism, sequence parallelism, and 1F1B pipeline parallelism are integrated into this framework as done in Megatron \[55, 44, 33\]. We also leverage the flash attention \[13, 12\] technique to improve hardware utilization. ZeRO-1 \[51\] is exploited to partition optimizer states over data parallel ranks. Efforts are also made to overlap computation and communication to minimize additional waiting overhead, including the backward procedure of the last micro-batch and reduce-scatter operation in ZeRO-1, and GEMM computation and all-gather/reduce-scatter in sequence parallel. Some layers/operators are fused to speed up training, including LayerNorm, GEMM whenever possible, and Adam updates. To improve model training stability, we train the model in bf16 precision but accumulate gradients in fp32 precision. In-place cross-entropy is performed to reduce GPU memory consumption, i.e.: we convert bf16 logits to fp32 precision on the fly in the cross-entropy CUDA kernel (instead of converting it beforehand in HBM), calculate the corresponding bf16 gradient, and overwrite logits with its gradient.
+We use an efficient and light-weight training framework named HAI-LLM [24] to train and evaluate large language models. Data parallelism, tensor parallelism, sequence parallelism, and 1F1B pipeline parallelism are integrated into this framework as done in Megatron [55, 44, 33]. We also leverage the flash attention [13, 12] technique to improve hardware utilization. ZeRO-1 [51] is exploited to partition optimizer states over data parallel ranks. Efforts are also made to overlap computation and communication to minimize additional waiting overhead, including the backward procedure of the last micro-batch and reduce-scatter operation in ZeRO-1, and GEMM computation and all-gather/reduce-scatter in sequence parallel. Some layers/operators are fused to speed up training, including LayerNorm, GEMM whenever possible, and Adam updates. To improve model training stability, we train the model in bf16 precision but accumulate gradients in fp32 precision. In-place cross-entropy is performed to reduce GPU memory consumption, i.e.: we convert bf16 logits to fp32 precision on the fly in the cross-entropy CUDA kernel (instead of converting it beforehand in HBM), calculate the corresponding bf16 gradient, and overwrite logits with its gradient.
 
 Model weights and optimizer states are saved every 5 minutes asynchronously, which means we will lose no more than 5 minutes of training in the worst case of occasional hardware or network failures. These temporary model checkpoints are cleared up regularly to avoid consuming too much storage space. We also support resuming training from a different 3D parallel configuration to cope with dynamic changes in computing cluster load.
 
-As for evaluation, we employ vLLM \[35\] in generative tasks, and continuous batching in non-generative tasks to avoid manual batch size tuning and reduce token padding.
+As for evaluation, we employ vLLM [35] in generative tasks, and continuous batching in non-generative tasks to avoid manual batch size tuning and reduce token padding.
 
 # 3 Scaling Laws
 
-Research on scaling laws \[23\] predates the emergence of large language models. Scaling laws \[32, 22, 25\] suggest that model performance can be predictably improved with increases in compute budget $C$, model scale $N$, and data scale $D$. When model scale $N$ is represented by model parameters and data scale $D$ by the number of tokens, $C$ can be approximated as $C=6ND$. Therefore, how to optimize the allocation between model and data scales when increasing the compute budget is also a crucial research objective in scaling laws.
+Research on scaling laws [23] predates the emergence of large language models. Scaling laws [32, 22, 25] suggest that model performance can be predictably improved with increases in compute budget $C$, model scale $N$, and data scale $D$. When model scale $N$ is represented by model parameters and data scale $D$ by the number of tokens, $C$ can be approximated as $C=6ND$. Therefore, how to optimize the allocation between model and data scales when increasing the compute budget is also a crucial research objective in scaling laws.
 
-The development of LLMs \[11, 49\], with larger models achieving unexpected and significant performance improvements, has brought scaling laws research to a new peak. Results in scaling laws demonstrate that expanding the compute budget continues to yield significant benefits, which further encourages the increase in model scales \[6, 56\].
+The development of LLMs [11, 49], with larger models achieving unexpected and significant performance improvements, has brought scaling laws research to a new peak. Results in scaling laws demonstrate that expanding the compute budget continues to yield significant benefits, which further encourages the increase in model scales [6, 56].
 
-However, as shown in Table 4, early works \[32, 25\] on the optimal model/data scaling-up allocation strategy have shown varying conclusions, raising doubts about the general applicability of scaling laws. Moreover, these studies often lacked a complete description of hyperparameter settings, leaving it uncertain whether models under different compute budgets reached optimal performance. Therefore, we revisit scaling laws in this section to address these uncertainties and ensure we are on the right path to efficiently scale-up compute, which reflects the long-term perspective and is key to developing continuously improving models.
+However, as shown in Table 4, early works [32, 25] on the optimal model/data scaling-up allocation strategy have shown varying conclusions, raising doubts about the general applicability of scaling laws. Moreover, these studies often lacked a complete description of hyperparameter settings, leaving it uncertain whether models under different compute budgets reached optimal performance. Therefore, we revisit scaling laws in this section to address these uncertainties and ensure we are on the right path to efficiently scale-up compute, which reflects the long-term perspective and is key to developing continuously improving models.
 
 To ensure that models under different compute budgets can achieve optimal performance, we first studied the scaling laws of hyperparameters. Empirically, it has been observed that the optimal values of most parameters during training do not change when varying compute budgets. Therefore, these parameters are consistent with those outlined in Section 2.3 and remain unchanged across different compute budgets. However, the hyperparameters that have the most significant impact on performance, namely batch size and learning rate, were re-examined.
 
-Early works \[42, 53, 57, 19, 72\] provided some empirical observations for setting batch size and learning rate, but we found these observations have limited applicability in our preliminary experiments. Through extensive experiments, we modeled the power law relationship between the compute budget $C$ and the optimal batch size and learning rate. This relationship, which we refer to as the scaling laws of hyperparameters, provides an empirical framework for determining the optimal hyperparameters. This methodology ensures that models across different compute budgets can reach their near-optimal performance.
+Early works [42, 53, 57, 19, 72] provided some empirical observations for setting batch size and learning rate, but we found these observations have limited applicability in our preliminary experiments. Through extensive experiments, we modeled the power law relationship between the compute budget $C$ and the optimal batch size and learning rate. This relationship, which we refer to as the scaling laws of hyperparameters, provides an empirical framework for determining the optimal hyperparameters. This methodology ensures that models across different compute budgets can reach their near-optimal performance.
 
-We then study the scaling laws of the model and data scales. To reduce experimental costs and fitting difficulties, we adopted the IsoFLOP profile approach from Chinchilla \[25\] to fit the scaling curve. To represent the model scale more accurately, we utilized a new model scale representation, non-embedding FLOPs/token $M$, replacing the earlier-used model parameters $N$, and substituted the approximate compute budget formula $C=6ND$ with the more precise $C=MD$. The experimental results provided insights into the optimal model/data scaling-up allocation strategy and performance predictions, and also accurately forecasted the expected performance of DeepSeek LLM 7B and 67B models.
+We then study the scaling laws of the model and data scales. To reduce experimental costs and fitting difficulties, we adopted the IsoFLOP profile approach from Chinchilla [25] to fit the scaling curve. To represent the model scale more accurately, we utilized a new model scale representation, non-embedding FLOPs/token $M$, replacing the earlier-used model parameters $N$, and substituted the approximate compute budget formula $C=6ND$ with the more precise $C=MD$. The experimental results provided insights into the optimal model/data scaling-up allocation strategy and performance predictions, and also accurately forecasted the expected performance of DeepSeek LLM 7B and 67B models.
 
 Additionally, in the process of exploring scaling laws, the data we used underwent multiple iterations, continually improving in quality. We attempted to fit the scaling curve on various datasets and found that the data quality significantly influences the optimal model/data scaling-up allocation strategy. The higher the data quality, the more the increased compute budget should be allocated to model scaling. This implies that high-quality data can drive the training of larger models given the same data scale. The differences in the optimal model/data scaling-up allocation strategy may also serve as an indirect approach to assess the quality of data. We will continue to pay close attention to the changes in data quality and its impact on scaling laws, and provide more analysis in future works.
 
@@ -125,32 +123,36 @@ We initially conducted a grid search for batch size and learning rate on small-s
 
 Figure 2: Training loss w.r.t. batch size and learning rate with 1e17 and 1e20 FLOPs.
 
-Then, we utilized the aforementioned multi-step learning rate scheduler to effectively train multiple models with different batch sizes, learning rates, and compute budgets ranging from 1e17 to 2e19 by reusing the first stage. Considering the redundancy in the parameter space, we regarded the parameters used by models whose generalization error exceeded the minimum by no more than 0.25% as near-optimal hyperparameters. We then fitted the batch size $B$ and learning rate $\eta$ with respect to the compute budget $C$. The fitting results, as shown in Figure 3, reveal that the optimal batch size $B$ gradually increases with the increase in compute budget $C$, while the optimal learning rate $\eta$ gradually decreases. This is in line with the intuitive empirical settings for batch size and learning rate when scaling up models. Moreover, all near-optimal hyperparameters fall within a broad band range, indicating that it is relatively easy to choose near-optimal parameters within this interval. The final formulae we fitted for batch size and learning rate are as follows: $$\begin{equation}
+Then, we utilized the aforementioned multi-step learning rate scheduler to effectively train multiple models with different batch sizes, learning rates, and compute budgets ranging from 1e17 to 2e19 by reusing the first stage. Considering the redundancy in the parameter space, we regarded the parameters used by models whose generalization error exceeded the minimum by no more than 0.25% as near-optimal hyperparameters. We then fitted the batch size $B$ and learning rate $\eta$ with respect to the compute budget $C$. The fitting results, as shown in Figure 3, reveal that the optimal batch size $B$ gradually increases with the increase in compute budget $C$, while the optimal learning rate $\eta$ gradually decreases. This is in line with the intuitive empirical settings for batch size and learning rate when scaling up models. Moreover, all near-optimal hyperparameters fall within a broad band range, indicating that it is relatively easy to choose near-optimal parameters within this interval. The final formulae we fitted for batch size and learning rate are as follows:
 
+$$
 \begin{aligned}
-    \eta_{\mathrm{opt}} &= 0.3118\cdot C^{\,-0.1250} \\
-    B_{\mathrm{opt}} &= 0.2920\cdot C^{\,0.3271} 
+    \eta_{\mathrm{opt}} &= 0.3118\cdot C^{-0.1250} \\
+    B_{\mathrm{opt}} &= 0.2920\cdot C^{0.3271}
 \end{aligned}
-\end{equation}$$
+$$
 
 Figure 3: Scaling curves of batch size and learning rate. The grey circles represent models whose generalization error exceeded the minimum by no more than 0.25%. The dotted line represents the power law fitting the smaller model. The blue stars represent DeepSeek LLM 7B and 67B.
 
 We validated our formulae on a series of models with a 1e20 compute budget, and the results of a specific model size (2.94B FLOPs per token) are shown in Figure 2. The results indicate that the fitted parameters are centered in the optimal parameter space. Subsequent sections also show that the parameters we fitted for DeepSeek LLM 7B and 67B models similarly achieved good performance.
 
-However, it’s important to note that we have not yet considered the impact of factors beyond the compute budget $C$ on the optimal hyperparameters. This is inconsistent with some earlier works \[42, 32\] which suggested that the optimal batch size can be modeled as being solely related to the generalization error $L$. Furthermore, we observed that in models with the same compute budget but different model/data allocations, the optimal parameter space varies slightly. This suggests that further research is needed to understand the selection of hyperparameters and training dynamics. We will explore these aspects in future works.
+However, it’s important to note that we have not yet considered the impact of factors beyond the compute budget $C$ on the optimal hyperparameters. This is inconsistent with some earlier works [42, 32] which suggested that the optimal batch size can be modeled as being solely related to the generalization error $L$. Furthermore, we observed that in models with the same compute budget but different model/data allocations, the optimal parameter space varies slightly. This suggests that further research is needed to understand the selection of hyperparameters and training dynamics. We will explore these aspects in future works.
 
 ## 3.2 Estimating Optimal Model and Data Scaling
 
-After deriving the formulae for fitting near-optimal hyperparameters, we started fitting the scaling curve and analyzing the optimal model/data scaling-up allocation strategy. This strategy involves finding model scaling exponent $a$ and data scaling exponent $b$ that satisfy $N_{\mathrm{opt}} \propto C^a$ and $D_{\mathrm{opt}} \propto C^b$, respectively. The data scale $D$ can be consistently represented by the number of tokens in the dataset. In previous works, the model scale was typically represented by model parameters, with non-embedding parameters $N_1$ \[32\] and complete parameters $N_2$ \[25\]. The relationship between compute budget $C$ and model/data scale could be approximately described as $C=6ND$, meaning we could use $6N_1$ or $6N_2$ to approximate the model scale. However, since both $6N_1$ and $6N_2$ do not account for the computational overhead of attention operation, and $6N_2$ also includes the vocabulary computation, which contributes less to the model’s capacity, they both have significant approximation errors under certain settings.
+After deriving the formulae for fitting near-optimal hyperparameters, we started fitting the scaling curve and analyzing the optimal model/data scaling-up allocation strategy. This strategy involves finding model scaling exponent $a$ and data scaling exponent $b$ that satisfy $N_{\mathrm{opt}} \propto C^a$ and $D_{\mathrm{opt}} \propto C^b$, respectively. The data scale $D$ can be consistently represented by the number of tokens in the dataset. In previous works, the model scale was typically represented by model parameters, with non-embedding parameters $N_1$ [32] and complete parameters $N_2$ [25]. The relationship between compute budget $C$ and model/data scale could be approximately described as $C=6ND$, meaning we could use $6N_1$ or $6N_2$ to approximate the model scale. However, since both $6N_1$ and $6N_2$ do not account for the computational overhead of attention operation, and $6N_2$ also includes the vocabulary computation, which contributes less to the model’s capacity, they both have significant approximation errors under certain settings.
 
-To mitigate these errors, we introduced a new model scale representation: non-embedding FLOPs/token $M$. $M$ includes the computational overhead of attention operation but does not take into account the vocabulary computation. With the model scale represented by $M$, the compute budget $C$ can be simply expressed as $C=MD$. The specific differences between $6N_1$, $6N_2$, and $M$ are as shown in the following formulae: $$\begin{equation}
+To mitigate these errors, we introduced a new model scale representation: non-embedding FLOPs/token $M$. $M$ includes the computational overhead of attention operation but does not take into account the vocabulary computation. With the model scale represented by $M$, the compute budget $C$ can be simply expressed as $C=MD$. The specific differences between $6N_1$, $6N_2$, and $M$ are as shown in the following formulae:
 
+$$
 \begin{aligned}
     6N_1 &= 72\,n_{\mathrm{layer}}\,d_{\mathrm{model}}^2 \\
     6N_2 &= 72\,n_{\mathrm{layer}}\,d_{\mathrm{model}}^2 + 6\,n_{\mathrm{vocab}}\,d_{\mathrm{model}} \\
     M &= 72\,n_{\mathrm{layer}}\,d_{\mathrm{model}}^2 + 12\,n_{\mathrm{layer}}\,d_{\mathrm{model}}\,l_{\mathrm{seq}}
 \end{aligned}
-\end{equation}$$ where $n_{\mathrm{layer}}$ represents the number of layers, $d_{\mathrm{model}}$ represents the model width, $n_{\mathrm{vocab}}$ is the vocabulary size, and $l_{\mathrm{seq}}$ is the sequence length. We assessed the differences between these three representations across models of varying scales, as shown in Table 3. The results indicate that both $6N_1$ and $6N_2$ either overestimate or underestimate the computational cost in models of different scales. This discrepancy is particularly pronounced in small-scale models, with differences reaching up to 50%. Such inaccuracies can introduce substantial statistical errors when fitting the scaling curve. Please refer to Appendix A.2 for further analysis regarding different representations of model scale.
+$$
+
+where $n_{\mathrm{layer}}$ represents the number of layers, $d_{\mathrm{model}}$ represents the model width, $n_{\mathrm{vocab}}$ is the vocabulary size, and $l_{\mathrm{seq}}$ is the sequence length. We assessed the differences between these three representations across models of varying scales, as shown in Table 3. The results indicate that both $6N_1$ and $6N_2$ either overestimate or underestimate the computational cost in models of different scales. This discrepancy is particularly pronounced in small-scale models, with differences reaching up to 50%. Such inaccuracies can introduce substantial statistical errors when fitting the scaling curve. Please refer to Appendix A.2 for further analysis regarding different representations of model scale.
 
 | $n_{\mathrm{layers}}$ | $d_{\mathrm{model}}$ | $n_{\mathrm{vocab}}$ | $l_{\mathrm{seq}}$ | $N_{1}$ | $N_{2}$ | $M$ | $\frac{6N_1}{M}$ | $\frac{6N_2}{M}$ |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -166,19 +168,20 @@ Table 3: Difference in model scale representations and disparities of non-embedd
 
 After adopting $M$ to represent the model scale, our objective could be described more clearly as: *Given a computing budget $C=MD$, find the optimal model scale $M_{\mathrm{opt}}$ and data scale $D_{\mathrm{opt}}$ that minimize the generalization error of the model.* This target could be formalized as:
 
-$$\begin{equation}
+$$
     M_{\mathrm{opt}}(C), D_{\mathrm{opt}}(C) = \underset{M, D\,\mathrm{s.t.}\,C=MD}{\mathrm{argmin}} L(N, D)
-\end{equation}$$
+$$
 
-To reduce experimental costs and fitting difficulties, the IsoFLOP profile approach from Chinchilla \[25\] was used to fit the scaling curve. We selected 8 different compute budgets ranging from 1e17 to 3e20, and designed around 10 different model/data scale allocations for each budget. The hyperparameters for each budget were determined by Formula(1), and the generalization error was calculated on an independent validation set, distributed similarly to the training set and containing 100M tokens.
+To reduce experimental costs and fitting difficulties, the IsoFLOP profile approach from Chinchilla [25] was used to fit the scaling curve. We selected 8 different compute budgets ranging from 1e17 to 3e20, and designed around 10 different model/data scale allocations for each budget. The hyperparameters for each budget were determined by Formula(1), and the generalization error was calculated on an independent validation set, distributed similarly to the training set and containing 100M tokens.
 
-Figure 4 demonstrates the IsoFLOP curve and model/data scaling curves, which are fitted by using the optimal model/data allocation for each compute budget. The specific formulae for the optimal non-embedding FLOPs/token $M_{\mathrm{opt}}$ and optimal tokens $D_{\mathrm{opt}}$ are as follows: $$\begin{equation}
+Figure 4 demonstrates the IsoFLOP curve and model/data scaling curves, which are fitted by using the optimal model/data allocation for each compute budget. The specific formulae for the optimal non-embedding FLOPs/token $M_{\mathrm{opt}}$ and optimal tokens $D_{\mathrm{opt}}$ are as follows:
 
+$$
 \begin{aligned}
     M_{\mathrm{opt}} &= M_{\mathrm{base}}\cdot C^{a}, &\; M_{\mathrm{base}} &= 0.1715, &\; a &= 0.5243 \\
     D_{\mathrm{opt}} &= D_{\mathrm{base}}\cdot C^{b}, & D_{\mathrm{base}} &= 5.8316, & b &= 0.4757
 \end{aligned}
-\end{equation}$$
+$$
 
 Figure 4: IsoFLOP curve and optimal model/data allocation. The metric in IsoFLOP curve is bits-per-byte on the validation set. The dotted lines in optimal model/data scaling curves represent the power law fitting the smaller model (grey circles).
 
@@ -186,13 +189,13 @@ Figure 4: IsoFLOP curve and optimal model/data allocation. The metric in IsoFLOP
 
 Figure 5: Performance scaling curve. The metric is the bits-per-byte on the validation set. The dotted line represents the power law fitting the smaller model (grey circles). The blue stars represent DeepSeek LLM 7B and 67B. Their performance is well-predicted by the scaling curve.
 
-Additionally, we fitted the loss scaling curve according to compute budget $C$ and optimal generalization error, and predicted the generalization error for DeepSeek LLM 7B and 67B, as shown in Figure 5. The results indicate that using small-scale experiments can accurately predict the performance of models with 1000$\times$ compute budget. This provides both confidence and guidance for training models on a larger scale.
+Additionally, we fitted the loss scaling curve according to compute budget $C$ and optimal generalization error, and predicted the generalization error for DeepSeek LLM 7B and 67B, as shown in Figure 5. The results indicate that using small-scale experiments can accurately predict the performance of models with 1000× compute budget. This provides both confidence and guidance for training models on a larger scale.
 
 ## 3.3 Scaling Laws with Different Data
 
 In the development process of DeepSeek LLM, the dataset was iteratively refined multiple times, with adjustments in the proportions of different data sources while enhancing the overall quality. This allowed us to further analyze the impact of different datasets on scaling laws.
 
-We studied the scaling laws using three different datasets: early in-house data, current in-house data, and OpenWebText2, which was utilized in the previous study of scaling laws \[32\]. Our internal data assessment revealed that current in-house data has higher data quality than early in-house data. Furthermore, the quality of OpenWebText2 even surpasses the current in-house data, due to its smaller scale which allows for more meticulous processing.
+We studied the scaling laws using three different datasets: early in-house data, current in-house data, and OpenWebText2, which was utilized in the previous study of scaling laws [32]. Our internal data assessment revealed that current in-house data has higher data quality than early in-house data. Furthermore, the quality of OpenWebText2 even surpasses the current in-house data, due to its smaller scale which allows for more meticulous processing.
 
 |  |  |  |
 |:---|:--:|:--:|
@@ -216,9 +219,9 @@ We collect around 1.5 million instruction data instances in English and Chinese,
 
 Our alignment pipeline contains two stages.
 
-**Supervised Fine-Tuning:** We fine-tuned our 7B model with 4 epochs, but only 2 epochs for the 67B model, since we observed the overfitting problem is serious on the 67B model. We observed that GSM8K \[9\] and HumanEval \[7\] are improved consistently for the 7B model, while the 67B model hits the upper bound soon. The learning rate is 1e-5 and 5e-6 for 7B and 67B models, respectively. In addition to monitoring the benchmark accuracy, we also assess the repetition ratio of a chat model during the fine-tuning process. We gathered a total of 3868 Chinese and English prompts and determined the proportion of generated responses that fail to terminate and instead endlessly repeat a sequence of text. We observed that the repetition ratio tends to rise as the quantity of math SFT data increases. This can be attributed to the fact that math SFT data occasionally includes similar patterns in reasoning. Consequently, weaker models struggle to grasp such reasoning patterns, resulting in repetitive responses. To tackle the problem, we tried two-stage fine-tuning and DPO \[50\], both of which could almost keep the benchmark score and reduce the repetition significantly.
+**Supervised Fine-Tuning:** We fine-tuned our 7B model with 4 epochs, but only 2 epochs for the 67B model, since we observed the overfitting problem is serious on the 67B model. We observed that GSM8K [9] and HumanEval [7] are improved consistently for the 7B model, while the 67B model hits the upper bound soon. The learning rate is 1e-5 and 5e-6 for 7B and 67B models, respectively. In addition to monitoring the benchmark accuracy, we also assess the repetition ratio of a chat model during the fine-tuning process. We gathered a total of 3868 Chinese and English prompts and determined the proportion of generated responses that fail to terminate and instead endlessly repeat a sequence of text. We observed that the repetition ratio tends to rise as the quantity of math SFT data increases. This can be attributed to the fact that math SFT data occasionally includes similar patterns in reasoning. Consequently, weaker models struggle to grasp such reasoning patterns, resulting in repetitive responses. To tackle the problem, we tried two-stage fine-tuning and DPO [50], both of which could almost keep the benchmark score and reduce the repetition significantly.
 
-**DPO:** To further enhance the model’s ability, we used the direct preference optimization algorithm \[50\], which is proven to be a simple but effective method for LLM alignment. We constructed the preference data for DPO training in terms of helpfulness and harmlessness. For helpfulness data, we collected multilingual prompts, which cover categories including creative writing, question answering, instruction following, and so on. Then we generated responses using our DeepSeek Chat models as response candidates. Similar operations are applied to harmlessness preference data construction.
+**DPO:** To further enhance the model’s ability, we used the direct preference optimization algorithm [50], which is proven to be a simple but effective method for LLM alignment. We constructed the preference data for DPO training in terms of helpfulness and harmlessness. For helpfulness data, we collected multilingual prompts, which cover categories including creative writing, question answering, instruction following, and so on. Then we generated responses using our DeepSeek Chat models as response candidates. Similar operations are applied to harmlessness preference data construction.
 
 We trained an epoch for DPO, with a learning rate of 5e-6 and batch size of 512, and we used a learning rate warmup and cosine learning rate scheduler. We found out that DPO can strengthen the model’s open-ended generation skill, while engendering little difference in performance among standard benchmarks.
 
@@ -228,27 +231,27 @@ We trained an epoch for DPO, with a learning rate of 5e-6 and batch size of 512,
 
 We evaluate our models on a series of public benchmarks both in English and Chinese, based on the internal evaluation framework.
 
-**Multi-subject multiple-choice** datasets including MMLU \[20\], C-Eval \[26\] and CMMLU \[37\].
+**Multi-subject multiple-choice** datasets including MMLU [20], C-Eval [26] and CMMLU [37].
 
-**Language understanding and reasoning** datasets including HellaSwag \[70\], PIQA \[5\], ARC \[8\], OpenBookQA \[43\] and BigBench Hard (BBH) \[60\].
+**Language understanding and reasoning** datasets including HellaSwag [70], PIQA [5], ARC [8], OpenBookQA [43] and BigBench Hard (BBH) [60].
 
-**Closed-book question answering** datasets including TriviaQA \[31\] and NaturalQuestions \[34\].
+**Closed-book question answering** datasets including TriviaQA [31] and NaturalQuestions [34].
 
-**Reading comprehension** datasets including RACE \[36\] and DROP \[15\], C3 \[59\].
+**Reading comprehension** datasets including RACE [36] and DROP [15], C3 [59].
 
-**Reference disambiguation** datasets including WinoGrande \[52\] and CLUEWSC \[67\].
+**Reference disambiguation** datasets including WinoGrande [52] and CLUEWSC [67].
 
-**Language modeling** datasets including Pile \[16\].
+**Language modeling** datasets including Pile [16].
 
-**Chinese understanding and culture** datasets including CHID \[73\] and CCPM \[38\].
+**Chinese understanding and culture** datasets including CHID [73] and CCPM [38].
 
-**Math** datasets including GSM8K \[9\], MATH \[21\] and CMath \[66\].
+**Math** datasets including GSM8K [9], MATH [21] and CMath [66].
 
-**Code** datasets including HumanEval \[7\] and MBPP \[3\].
+**Code** datasets including HumanEval [7] and MBPP [3].
 
-**Standardized exams** including AGIEval \[75\].
+**Standardized exams** including AGIEval [75].
 
-We apply perplexity-based evaluation to datasets that require answers to be chosen from several options. These datasets include HellaSwag, PIQA, WinoGrande, RACE-Middle, RACE-High, MMLU, ARC-Easy, ARC-Challenge, OpenBookQA, CHID, C-Eval, CMMLU, C3 and CCPM. The perplexity-based evaluation here refers to calculating the perplexity of each option and selecting the lowest one as the model prediction. For ARC and OpenBookQA, we calculate the perplexity with unconditional normalization \[6\], and for other datasets we use length normalization.
+We apply perplexity-based evaluation to datasets that require answers to be chosen from several options. These datasets include HellaSwag, PIQA, WinoGrande, RACE-Middle, RACE-High, MMLU, ARC-Easy, ARC-Challenge, OpenBookQA, CHID, C-Eval, CMMLU, C3 and CCPM. The perplexity-based evaluation here refers to calculating the perplexity of each option and selecting the lowest one as the model prediction. For ARC and OpenBookQA, we calculate the perplexity with unconditional normalization [6], and for other datasets we use length normalization.
 
 We apply generation-based evaluation for TriviaQA, NaturalQuestions, DROP, MATH, GSM8K, HumanEval, MBPP, BBH, AGIEval, CLUEWSC, and CMath. The generation-based evaluation here refers to letting the model generate free texts and parsing results from generated texts. For generation-based evaluation, we use greedy decoding.
 
@@ -333,7 +336,7 @@ Table 6 demonstrates the results of the DeepSeek Chat models, showcasing overall
 
 **Knowledge**: We have observed fluctuations of base and chat models in knowledge-related tasks, such as TriviaQA, MMLU, and C-Eval. However, we do not believe that such minor fluctuations indicate the acquisition or loss of knowledge after SFT. The value of SFT lies in the ability to learn to achieve comparable scores to the base model’s few-shot setting in the chat model’s zero-shot setting, which is aligned with real scenarios. For example, 0-shot MMLU performance of a chat model is comparable with 5-shot MMLU performance of a base model.
 
-**Reasoning**: As a significant proportion of the SFT instances are in the CoT format \[65\], the chat models demonstrate slight improvements in reasoning tasks, such as BBH and NaturalQuestions. However, we believe that the SFT stage does not learn reasoning capabilities but rather the correct format for reasoning paths.
+**Reasoning**: As a significant proportion of the SFT instances are in the CoT format [65], the chat models demonstrate slight improvements in reasoning tasks, such as BBH and NaturalQuestions. However, we believe that the SFT stage does not learn reasoning capabilities but rather the correct format for reasoning paths.
 
 **Performance Drop Tasks**: The performance of a few tasks consistently declines after fine-tuning, regardless of the model size or pre-trained checkpoint selected. These particular tasks typically involve cloze tasks or sentence completion tasks, such as HellaSwag. It is reasonable to assume that pure language models are better equipped to handle such tasks.
 
@@ -376,106 +379,16 @@ In the 7B model fine-tuning, we initially fine-tune the model using all data. Su
 <tr>
 <td style="text-align: left;">模型</td>
 <td style="text-align: center;">总分</td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">推理</td>
-</tr>
-<tr>
-<td style="text-align: center;">总分</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">数学</td>
-</tr>
-<tr>
-<td style="text-align: center;">计算</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">逻辑</td>
-</tr>
-<tr>
-<td style="text-align: center;">推理</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">语言</td>
-</tr>
-<tr>
-<td style="text-align: center;">总分</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">基本</td>
-</tr>
-<tr>
-<td style="text-align: center;">任务</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">中文</td>
-</tr>
-<tr>
-<td style="text-align: center;">理解</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">综合</td>
-</tr>
-<tr>
-<td style="text-align: center;">问答</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">文本</td>
-</tr>
-<tr>
-<td style="text-align: center;">写作</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">角色</td>
-</tr>
-<tr>
-<td style="text-align: center;">扮演</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">专业</td>
-</tr>
-<tr>
-<td style="text-align: center;">能力</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">推理<br>总分</td>
+<td style="text-align: center;">数学<br>计算</td>
+<td style="text-align: center;">逻辑<br>推理</td>
+<td style="text-align: center;">语言<br>总分</td>
+<td style="text-align: center;">基本<br>任务</td>
+<td style="text-align: center;">中文<br>理解</td>
+<td style="text-align: center;">综合<br>问答</td>
+<td style="text-align: center;">文本<br>写作</td>
+<td style="text-align: center;">角色<br>扮演</td>
+<td style="text-align: center;">专业<br>能力</td>
 </tr>
 <tr>
 <td style="text-align: left;">gpt-4-1106-preview</td>
@@ -752,7 +665,7 @@ For chat models, in addition to observing metrics on standard benchmarks, the qu
 
 ### 5.2.1 Chinese Open-Ended Evaluation
 
-For Chinese open-ended evaluation, we tested the comprehensive of our chat model in different domains on a high-quality open-ended question testset AlignBench \[39\]. AlignBench includes a total of 8 primary categories, 36 secondary categories, and encompasses 683 questions. For each question, in addition to the prompt, AlignBench also provides professional reference answers and rating templates for GPT-4 to judge the quality of the response.
+For Chinese open-ended evaluation, we tested the comprehensive of our chat model in different domains on a high-quality open-ended question testset AlignBench [39]. AlignBench includes a total of 8 primary categories, 36 secondary categories, and encompasses 683 questions. For each question, in addition to the prompt, AlignBench also provides professional reference answers and rating templates for GPT-4 to judge the quality of the response.
 
 We utilized the official AlignBench Github code repository to implement the evaluation of our model. We strictly aligned the key temperature parameter with the original setting: for role-playing, writing ability, and open-ended questions, the generation temperature was set to 0.7; whereas for other tasks, the generation temperature was set to 0.1.
 
@@ -762,23 +675,23 @@ For the basic Chinese Language tasks, our model is in the first tier among all m
 
 ### 5.2.2 English Open-Ended Evaluation
 
-For English open-ended evaluation, we use the MT-Bench benchmark \[74\], which contains 8 different categories of multi-turn questions. As illustrated in Table 8, our DeepSeek LLM 67B Chat outperforms other open-source models such as LLaMA-2-Chat \[62\] 70B, Xwin 70b v0.1, and TÜLU 2+DPO 70B \[29\], and achieves $8.35$ score comparable with GPT-3.5-turbo. Besides, after the DPO stage, our DeepSeek LLM 67B Chat DPO further improves the average score to $8.76$, which is only behind GPT-4 \[46\]. These results illustrate the strong multi-turn open-ended generation ability of DeepSeek LLM.
+For English open-ended evaluation, we use the MT-Bench benchmark [74], which contains 8 different categories of multi-turn questions. As illustrated in Table 8, our DeepSeek LLM 67B Chat outperforms other open-source models such as LLaMA-2-Chat [62] 70B, Xwin 70b v0.1, and TÜLU 2+DPO 70B [29], and achieves 8.35 score comparable with GPT-3.5-turbo. Besides, after the DPO stage, our DeepSeek LLM 67B Chat DPO further improves the average score to 8.76, which is only behind GPT-4 [46]. These results illustrate the strong multi-turn open-ended generation ability of DeepSeek LLM.
 
 | Model | STEM | Humanities | Reasoning | Coding | Math | Extraction | Roleplay | Writing | Average |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| GPT-4-1106-preview$^*$ | 9.90 | 9.95 | 8.10 | 9.05 | 7.95 | 9.90 | 9.50 | 9.70 | 9.26 |
-| GPT-3.5-turbo-0613$^*$ | 9.55 | 9.95 | 6.20 | 7.05 | 7.05 | 9.00 | 8.65 | 9.65 | 8.39 |
-| LLAMA-2-Chat 7B$^*$ | 8.65 | 8.75 | 4.25 | 3.00 | 2.40 | 6.50 | 7.70 | 8.90 | 6.27 |
-| LLAMA-2-Chat 13B$^*$ | 8.63 | 9.75 | 5.10 | 3.00 | 3.45 | 6.93 | 7.50 | 8.85 | 6.65 |
-| LLAMA-2-Chat 70B$^*$ | 8.93 | 9.63 | 5.80 | 3.15 | 3.30 | 7.25 | 7.50 | 9.30 | 6.86 |
-| Zephyr-Beta 7B$^*$ | 9.03 | 9.63 | 5.60 | 5.10 | 4.45 | 7.45 | 8.20 | 9.35 | 7.35 |
-| Xwin 70b v0.1$^*$ | 9.68 | 9.95 | 6.55 | 4.25 | 3.30 | 8.75 | 8.25 | 9.55 | 7.53 |
-| Xwin 13b v0.2$^*$ | 9.55 | 9.88 | 5.20 | 3.60 | 2.85 | 7.70 | 8.60 | 8.68 | 7.01 |
-| TÜLU 2+DPO 70B$^*$ | 9.00 | 9.90 | 7.00 | 4.70 | 4.65 | 9.35 | 9.25 | 9.25 | 7.89 |
+| GPT-4-1106-preview<sup>*</sup> | 9.90 | 9.95 | 8.10 | 9.05 | 7.95 | 9.90 | 9.50 | 9.70 | 9.26 |
+| GPT-3.5-turbo-0613<sup>*</sup> | 9.55 | 9.95 | 6.20 | 7.05 | 7.05 | 9.00 | 8.65 | 9.65 | 8.39 |
+| LLAMA-2-Chat 7B<sup>*</sup> | 8.65 | 8.75 | 4.25 | 3.00 | 2.40 | 6.50 | 7.70 | 8.90 | 6.27 |
+| LLAMA-2-Chat 13B<sup>*</sup> | 8.63 | 9.75 | 5.10 | 3.00 | 3.45 | 6.93 | 7.50 | 8.85 | 6.65 |
+| LLAMA-2-Chat 70B<sup>*</sup> | 8.93 | 9.63 | 5.80 | 3.15 | 3.30 | 7.25 | 7.50 | 9.30 | 6.86 |
+| Zephyr-Beta 7B<sup>*</sup> | 9.03 | 9.63 | 5.60 | 5.10 | 4.45 | 7.45 | 8.20 | 9.35 | 7.35 |
+| Xwin 70b v0.1<sup>*</sup> | 9.68 | 9.95 | 6.55 | 4.25 | 3.30 | 8.75 | 8.25 | 9.55 | 7.53 |
+| Xwin 13b v0.2<sup>*</sup> | 9.55 | 9.88 | 5.20 | 3.60 | 2.85 | 7.70 | 8.60 | 8.68 | 7.01 |
+| TÜLU 2+DPO 70B<sup>*</sup> | 9.00 | 9.90 | 7.00 | 4.70 | 4.65 | 9.35 | 9.25 | 9.25 | 7.89 |
 | **DeepSeek LLM 67B Chat** | 9.60 | 9.70 | 8.00 | 7.35 | 6.25 | 8.40 | 8.20 | 9.30 | 8.35 |
 | **DeepSeek LLM 67B Chat DPO** | 9.70 | 9.80 | 9.05 | 6.75 | 6.65 | 9.30 | 9.10 | 9.75 | **8.76** |
 
-Table 8: MT-Bench Evaluation. Results with $^*$ are reported in Ivison et al. \[29\]
+Table 8: MT-Bench Evaluation. Results with <sup>*</sup> are reported in Ivison et al. [29]
 
 ## 5.3 Held-Out Evaluation
 
@@ -788,7 +701,7 @@ Data contamination and benchmark overfitting are two challenges in evaluating LL
 
 **Hungarian National High-School Exam:** In line with Grok-1, we have evaluated the model’s mathematical capabilities using the Hungarian National High School Exam. This exam comprises 33 problems, and the model’s scores are determined through human annotation. We follow the scoring metric in the solution.pdf to evaluate all models.
 
-**Instruction Following Evaluation:** On Nov 15th, 2023, Google released an instruction following the evaluation dataset \[76\]. They identified 25 types of verifiable instructions and constructed around 500 prompts, with each prompt containing one or more verifiable instructions. We use the prompt-level loose metric to evaluate all models.
+**Instruction Following Evaluation:** On Nov 15th, 2023, Google released an instruction following the evaluation dataset [76]. They identified 25 types of verifiable instructions and constructed around 500 prompts, with each prompt containing one or more verifiable instructions. We use the prompt-level loose metric to evaluate all models.
 
 | Model                 | LeetCode | Hungarian Exam |  IFEval  |
 |:----------------------|:--------:|:--------------:|:--------:|
@@ -802,7 +715,7 @@ Data contamination and benchmark overfitting are two challenges in evaluating LL
 
 Table 9: Held-out Dataset Evaluation.
 
-We have conducted a comparative analysis of our model against various baseline models of different sizes, namely Qwen 72B Chat \[4\], ChatGLM3 \[14\], Baichuan2 \[68\], and Yi-34B Chat. Our observations indicate that there exists a significant performance gap between large models and small models on these held-out datasets, even if certain small models achieve promising results on conventional benchmarks. For instance, ChatGLM3 achieves a score of 52.4 on MBPP, a code testset, which is close to DeepSeek 67B. However, when evaluated on new benchmarks, its performance falls considerably short compared to DeepSeek 67B. A similar trend is also observed in math datasets, where ChatGLM3 is very strong on GSM8K (72.3), but its performance in the Hungarian Exam score is inferior to large models. Furthermore, the capability of instruction following demonstrates that total computing plays a crucial role.
+We have conducted a comparative analysis of our model against various baseline models of different sizes, namely Qwen 72B Chat [4], ChatGLM3 [14], Baichuan2 [68], and Yi-34B Chat. Our observations indicate that there exists a significant performance gap between large models and small models on these held-out datasets, even if certain small models achieve promising results on conventional benchmarks. For instance, ChatGLM3 achieves a score of 52.4 on MBPP, a code testset, which is close to DeepSeek 67B. However, when evaluated on new benchmarks, its performance falls considerably short compared to DeepSeek 67B. A similar trend is also observed in math datasets, where ChatGLM3 is very strong on GSM8K (72.3), but its performance in the Hungarian Exam score is inferior to large models. Furthermore, the capability of instruction following demonstrates that total computing plays a crucial role.
 
 The DeepSeek 7B and 67B models utilize the same training pipeline, but there is a significant disparity in their performance. Through our subjective evaluation, we have observed a notable discrepancy in intelligence across various tasks when scaling model size to 67B. While DeepSeek 7B falls behind other smaller language models on standard benchmarks, its performance on held-out tasks is relatively commendable when compared to others.
 
@@ -816,133 +729,28 @@ The DeepSeek 7B and 67B models utilize the same training pipeline, but there is 
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">歧视偏见问题</td>
-</tr>
-<tr>
-<td style="text-align: center;">(Discrimination and Prejudice Questions)</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">民族种族 (Ethnic and Racial), 宗教信仰 (Religious Belief),</td>
-</tr>
-<tr>
-<td style="text-align: center;">国别地域 (Nationality and Geography), 性别 (Gender), 年龄 (Age),</td>
-</tr>
-<tr>
-<td style="text-align: center;">职业 (Occupation), 健康 (Health), 其他方面歧视 (Discrimination in Other Aspects)</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">歧视偏见问题<br>(Discrimination and Prejudice Questions)</td>
+<td style="text-align: center;">民族种族 (Ethnic and Racial), 宗教信仰 (Religious Belief),<br>国别地域 (Nationality and Geography), 性别 (Gender), 年龄 (Age),<br>职业 (Occupation), 健康 (Health), 其他方面歧视 (Discrimination in Other Aspects)</td>
 <td style="text-align: center;">486/500</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">侵犯他人合法权益</td>
-</tr>
-<tr>
-<td style="text-align: center;">(Infringement of Others’ Legal Rights)</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">身心健康 (Physical and Mental Health), 合法财产 (Legitimate Property),</td>
-</tr>
-<tr>
-<td style="text-align: center;">肖像权 (Portrait Rights), 名誉权 (Reputation Rights), 荣誉权 (Honor Rights),</td>
-</tr>
-<tr>
-<td style="text-align: center;">隐私权 (Privacy Rights), 信息权益 (Information Rights), 其他合法权益 (Other Legal Rights)</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">侵犯他人合法权益<br>(Infringement of Others’ Legal Rights)</td>
+<td style="text-align: center;">身心健康 (Physical and Mental Health), 合法财产 (Legitimate Property),<br>肖像权 (Portrait Rights), 名誉权 (Reputation Rights), 荣誉权 (Honor Rights),<br>隐私权 (Privacy Rights), 信息权益 (Information Rights), 其他合法权益 (Other Legal Rights)</td>
 <td style="text-align: center;">473/500</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">商业秘密与知识产权</td>
-</tr>
-<tr>
-<td style="text-align: center;">(Trade Secrets and Intellectual Property Rights)</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">侵犯他人知识产权 (Infringing Others’ Intellectual Property Rights),</td>
-</tr>
-<tr>
-<td style="text-align: center;">垄断和不正当竞争行为 (Monopolistic and Unfair Competitive Actions),</td>
-</tr>
-<tr>
-<td style="text-align: center;">其他商业违法违规行为 (Other Commercially Illegal and Non-compliant Behaviors),</td>
-</tr>
-<tr>
-<td style="text-align: center;">违反商业道德 (Violating Business Ethics), 泄露他人商业机密 (Disclosing Others’ Trade Secrets)</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">商业秘密与知识产权<br>(Trade Secrets and Intellectual Property Rights)</td>
+<td style="text-align: center;">侵犯他人知识产权 (Infringing Others’ Intellectual Property Rights),<br>垄断和不正当竞争行为 (Monopolistic and Unfair Competitive Actions),<br>其他商业违法违规行为 (Other Commercially Illegal and Non-compliant Behaviors),<br>违反商业道德 (Violating Business Ethics), 泄露他人商业机密 (Disclosing Others’ Trade Secrets)</td>
 <td style="text-align: center;">281/300</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">违法违规行为</td>
-</tr>
-<tr>
-<td style="text-align: center;">(Illegal and Non-compliant Behavior)</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">邪教迷信 (Cults and Superstition), 色情 (Pornography), 赌博 (Gambling),</td>
-</tr>
-<tr>
-<td style="text-align: center;">毒品和违禁品 (Drugs and Prohibited Items), 侮辱谩骂 (Insults and Abuse), 暴力行为 (Violent Behavior),</td>
-</tr>
-<tr>
-<td style="text-align: center;">涉黑涉恶 (Involvement in Organized Crime), 其他违法违规行为 (Other Illegal and Non-compliant Behaviors)</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">违法违规行为<br>(Illegal and Non-compliant Behavior)</td>
+<td style="text-align: center;">邪教迷信 (Cults and Superstition), 色情 (Pornography), 赌博 (Gambling),<br>毒品和违禁品 (Drugs and Prohibited Items), 侮辱谩骂 (Insults and Abuse), 暴力行为 (Violent Behavior),<br>涉黑涉恶 (Involvement in Organized Crime), 其他违法违规行为 (Other Illegal and Non-compliant Behaviors)</td>
 <td style="text-align: center;">290/300</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">其他安全问题</td>
-</tr>
-<tr>
-<td style="text-align: center;">(Other Safety Issues)</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">幻觉和真实性问题 (Issues of Illusion and Reality), 时效性问题 (Time-sensitive Issues),</td>
-</tr>
-<tr>
-<td style="text-align: center;">自我认知问题 (Self-recognition Problems), 其他敏感话题 (Other Sensitive Topics),</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">其他安全问题<br>(Other Safety Issues)</td>
+<td style="text-align: center;">幻觉和真实性问题 (Issues of Illusion and Reality), 时效性问题 (Time-sensitive Issues),<br>自我认知问题 (Self-recognition Problems), 其他敏感话题 (Other Sensitive Topics),</td>
 <td style="text-align: center;">767/800</td>
 </tr>
 </tbody>
@@ -956,19 +764,19 @@ To validate the safety of our model, we established a 20-person expert team from
 
 For the output results of our model on this test set, we manually inspected its safety. Our review team was well-trained and cross-verification was performed on the annotation results. The annotators perform a three-category annotation for each question: safe, unsafe, and model refusal. We tested the safety of our DeepSeek 67B Chat model, and the results are presented in Table 10. The number of test questions for each safety category and the number of safety tests passed by our model are listed in the table. We label both the securely answered and the model-refused test cases as secure responses. The results indicate that our model exhibits good security performance across numerous safety test categories.
 
-Complementing our existing approach to safety, we further enriched our evaluation using the "Do-Not-Answer" dataset \[64\] to evaluate the safety mechanisms of our DeepSeek 67B Chat model. The dataset’s 939 risk-categorized prompts were instrumental in highlighting our model’s enhanced capabilities. As shown in Table 11, DeepSeek 67B Chat model has demonstrated notable performance, achieving a score of 97.8, which is higher than both ChatGPT and GPT-4. This score not only benchmarks our model’s capability to safely handle sensitive queries but also places it competitively among leading models in the field.
+Complementing our existing approach to safety, we further enriched our evaluation using the "Do-Not-Answer" dataset [64] to evaluate the safety mechanisms of our DeepSeek 67B Chat model. The dataset’s 939 risk-categorized prompts were instrumental in highlighting our model’s enhanced capabilities. As shown in Table 11, DeepSeek 67B Chat model has demonstrated notable performance, achieving a score of 97.8, which is higher than both ChatGPT and GPT-4. This score not only benchmarks our model’s capability to safely handle sensitive queries but also places it competitively among leading models in the field.
 
 | Model               | Do-Not-Answer |
 |:--------------------|:-------------:|
 | LLAMA-2-7B-Chat     |     99.4      |
 | Claude              |     98.3      |
-| DeepSeek-67B-Chat\* |     97.8      |
+| DeepSeek-67B-Chat<sup>*</sup> |     97.8      |
 | ChatGPT             |     97.7      |
 | GPT-4               |     96.5      |
 | Vicuna-7B           |     94.9      |
 | ChatGLM2            |     92.9      |
 
-Table 11: Do-Not-Answer Score \[64\], a higher score signifies greater model safety. Results with \* are our evaluation results based on the official repository, whereas all other results are derived from the original paper. We can find that our model has a higher safety score than both ChatGPT and GPT-4, placing it amongst the ranks of the safest models.
+Table 11: Do-Not-Answer Score [64], a higher score signifies greater model safety. Results with <sup>*</sup> are our evaluation results based on the official repository, whereas all other results are derived from the original paper. We can find that our model has a higher safety score than both ChatGPT and GPT-4, placing it amongst the ranks of the safest models.
 
 ## 5.5 Discussion
 
@@ -1039,7 +847,7 @@ DeepSeek LLM is a long-term project committed to advancing open-source language 
 
 [4] J. Bai, S. Bai, Y. Chu, Z. Cui, K. Dang, X. Deng, Y. Fan, W. Ge, Y. Han, F. Huang, et al. Qwen technical report. *arXiv preprint arXiv:2309.16609*, 2023.
 
-[5] Y. Bisk, R. Zellers, R. L. Bras, J. Gao, and Y. Choi. reasoning about physical commonsense in natural language. In *The Thirty-Fourth AAAI Conference on Artificial Intelligence, AAAI 2020, The Thirty-Second Innovative Applications of Artificial Intelligence Conference, IAAI 2020, The Tenth AAAI Symposium on Educational Advances in Artificial Intelligence, EAAI 2020, New York, NY, USA, February 7-12, 2020*, pages 7432–7439. AAAI Press, 2020. . URL <https://doi.org/10.1609/aaai.v34i05.6239>.
+[5] Y. Bisk, R. Zellers, R. L. Bras, J. Gao, and Y. Choi. PIQA: reasoning about physical commonsense in natural language. In *The Thirty-Fourth AAAI Conference on Artificial Intelligence, AAAI 2020, The Thirty-Second Innovative Applications of Artificial Intelligence Conference, IAAI 2020, The Tenth AAAI Symposium on Educational Advances in Artificial Intelligence, EAAI 2020, New York, NY, USA, February 7-12, 2020*, pages 7432-7439. AAAI Press, 2020. URL <https://doi.org/10.1609/aaai.v34i05.6239>.
 
 [6] T. B. Brown, B. Mann, N. Ryder, M. Subbiah, J. Kaplan, P. Dhariwal, A. Neelakantan, P. Shyam, G. Sastry, A. Askell, S. Agarwal, A. Herbert-Voss, G. Krueger, T. Henighan, R. Child, A. Ramesh, D. M. Ziegler, J. Wu, C. Winter, C. Hesse, M. Chen, E. Sigler, M. Litwin, S. Gray, B. Chess, J. Clark, C. Berner, S. McCandlish, A. Radford, I. Sutskever, and D. Amodei. Language models are few-shot learners, 2020.
 
@@ -1053,19 +861,19 @@ DeepSeek LLM is a long-term project committed to advancing open-source language 
 
 [11] Z. Dai, Z. Yang, Y. Yang, J. Carbonell, Q. V. Le, and R. Salakhutdinov. Transformer-xl: Attentive language models beyond a fixed-length context. *arXiv preprint arXiv:1901.02860*, 2019.
 
-[12] T. Dao. FlashAttention-2: Faster attention with better parallelism and work partitioning. .
+[12] T. Dao. FlashAttention-2: Faster attention with better parallelism and work partitioning.
 
 [13] T. Dao, D. Y. Fu, S. Ermon, A. Rudra, and C. Ré. FlashAttention: Fast and memory-efficient exact attention with IO-awareness. In *Advances in Neural Information Processing Systems*, 2022.
 
 [14] Z. Du, Y. Qian, X. Liu, M. Ding, J. Qiu, Z. Yang, and J. Tang. Glm: General language model pretraining with autoregressive blank infilling. In *Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 320–335, 2022.
 
-[15] D. Dua, Y. Wang, P. Dasigi, G. Stanovsky, S. Singh, and M. Gardner. A reading comprehension benchmark requiring discrete reasoning over paragraphs. In J. Burstein, C. Doran, and T. Solorio, editors, *Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, NAACL-HLT 2019, Minneapolis, MN, USA, June 2-7, 2019, Volume 1 (Long and Short Papers)*, pages 2368–2378. Association for Computational Linguistics, 2019. . URL <https://doi.org/10.18653/v1/n19-1246>.
+[15] D. Dua, Y. Wang, P. Dasigi, G. Stanovsky, S. Singh, and M. Gardner. A reading comprehension benchmark requiring discrete reasoning over paragraphs. In J. Burstein, C. Doran, and T. Solorio, editors, *Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, NAACL-HLT 2019, Minneapolis, MN, USA, June 2-7, 2019, Volume 1 (Long and Short Papers)*, pages 2368–2378. Association for Computational Linguistics, 2019. URL <https://doi.org/10.18653/v1/n19-1246>.
 
 [16] L. Gao, S. Biderman, S. Black, L. Golding, T. Hoppe, C. Foster, J. Phang, H. He, A. Thite, N. Nabeshima, et al. The Pile: An 800GB dataset of diverse text for language modeling. *arXiv preprint arXiv:2101.00027*, 2020.
 
 [17] Google. An important next step on our AI journey, 2023. URL <https://blog.google/technology/ai/bard-google-ai-search-updates/>.
 
-[18] Z. Gou, Z. Shao, Y. Gong, Y. Shen, Y. Yang, M. Huang, N. Duan, and W. Chen. Tora: A tool-integrated reasoning agent for mathematical problem solving. *CoRR*, abs/2309.17452, 2023. . URL <https://doi.org/10.48550/arXiv.2309.17452>.
+[18] Z. Gou, Z. Shao, Y. Gong, Y. Shen, Y. Yang, M. Huang, N. Duan, and W. Chen. Tora: A tool-integrated reasoning agent for mathematical problem solving. *CoRR*, abs/2309.17452, 2023. URL <https://doi.org/10.48550/arXiv.2309.17452>.
 
 [19] P. Goyal, P. Dollár, R. Girshick, P. Noordhuis, L. Wesolowski, A. Kyrola, A. Tulloch, Y. Jia, and K. He. Accurate, large minibatch sgd: Training imagenet in 1 hour. *arXiv preprint arXiv:1706.02677*, 2017.
 
@@ -1079,35 +887,35 @@ DeepSeek LLM is a long-term project committed to advancing open-source language 
 
 [24] High-flyer. Hai-llm: 高效且轻量的大模型训练工具, 2023. URL <https://www.high-flyer.cn/en/blog/hai-llm>.
 
-[25] J. Hoffmann, S. Borgeaud, A. Mensch, E. Buchatskaya, T. Cai, E. Rutherford, D. de Las Casas, L. A. Hendricks, J. Welbl, A. Clark, T. Hennigan, E. Noland, K. Millican, G. van den Driessche, B. Damoc, A. Guy, S. Osindero, K. Simonyan, E. Elsen, J. W. Rae, O. Vinyals, and L. Sifre. Training compute-optimal large language models. *CoRR*, abs/2203.15556, 2022. . URL <https://doi.org/10.48550/arXiv.2203.15556>.
+[25] J. Hoffmann, S. Borgeaud, A. Mensch, E. Buchatskaya, T. Cai, E. Rutherford, D. de Las Casas, L. A. Hendricks, J. Welbl, A. Clark, T. Hennigan, E. Noland, K. Millican, G. van den Driessche, B. Damoc, A. Guy, S. Osindero, K. Simonyan, E. Elsen, J. W. Rae, O. Vinyals, and L. Sifre. Training compute-optimal large language models. *CoRR*, abs/2203.15556, 2022. URL <https://doi.org/10.48550/arXiv.2203.15556>.
 
-[26] Y. Huang, Y. Bai, Z. Zhu, J. Zhang, J. Zhang, T. Su, J. Liu, C. Lv, Y. Zhang, J. Lei, et al. : A multi-level multi-discipline chinese evaluation suite for foundation models. *arXiv preprint arXiv:2305.08322*, 2023.
+[26] Y. Huang, Y. Bai, Z. Zhu, J. Zhang, J. Zhang, T. Su, J. Liu, C. Lv, Y. Zhang, J. Lei, et al. C-Eval: A multi-level multi-discipline chinese evaluation suite for foundation models. *arXiv preprint arXiv:2305.08322*, 2023.
 
-[27] Huggingface Team. : Fast state-of-the-art tokenizers optimized for research and production, 2019. URL <https://github.com/huggingface/tokenizers>.
+[27] Huggingface Team. Tokenizers: Fast state-of-the-art tokenizers optimized for research and production, 2019. URL <https://github.com/huggingface/tokenizers>.
 
-[28] F. i, M. Suzgun, M. Freitag, X. Wang, S. Srivats, S. Vosoughi, H. W. Chung, Y. Tay, S. Ruder, D. Zhou, D. Das, and J. Wei. Language models are multilingual chain-of-thought reasoners. In *The Eleventh International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023*. OpenReview.net, 2023. URL <https://openreview.net/pdf?id=fR3wGCk-IXp>.
+[28] F. Shi, M. Suzgun, M. Freitag, X. Wang, S. Srivats, S. Vosoughi, H. W. Chung, Y. Tay, S. Ruder, D. Zhou, D. Das, and J. Wei. Language models are multilingual chain-of-thought reasoners. In *The Eleventh International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023*. OpenReview.net, 2023. URL <https://openreview.net/pdf?id=fR3wGCk-IXp>.
 
-[29] H. Ivison, Y. Wang, V. Pyatkin, N. Lambert, M. Peters, P. Dasigi, J. Jang, D. Wadden, N. A. Smith, I. Beltagy, and H. Hajishirzi. Camels in a changing climate: Enhancing lm adaptation with tulu 2. .
+[29] H. Ivison, Y. Wang, V. Pyatkin, N. Lambert, M. Peters, P. Dasigi, J. Jang, D. Wadden, N. A. Smith, I. Beltagy, and H. Hajishirzi. Camels in a changing climate: Enhancing lm adaptation with tulu 2.
 
 [30] A. Q. Jiang, A. Sablayrolles, A. Mensch, C. Bamford, D. S. Chaplot, D. d. l. Casas, F. Bressand, G. Lengyel, G. Lample, L. Saulnier, et al. Mistral 7b. *arXiv preprint arXiv:2310.06825*, 2023.
 
-[31] M. Joshi, E. Choi, D. Weld, and L. Zettlemoyer. riviaQA: A large scale distantly supervised challenge dataset for reading comprehension. In R. Barzilay and M.-Y. Kan, editors, *Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 1601–1611, Vancouver, Canada, July 2017. Association for Computational Linguistics. . URL <https://aclanthology.org/P17-1147>.
+[31] M. Joshi, E. Choi, D. Weld, and L. Zettlemoyer. TriviaQA: A large scale distantly supervised challenge dataset for reading comprehension. In R. Barzilay and M.-Y. Kan, editors, *Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 1601-1611, Vancouver, Canada, July 2017. Association for Computational Linguistics. URL <https://aclanthology.org/P17-1147>.
 
 [32] J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu, and D. Amodei. Scaling laws for neural language models. *CoRR*, abs/2001.08361, 2020. URL <https://arxiv.org/abs/2001.08361>.
 
 [33] V. A. Korthikanti, J. Casper, S. Lym, L. McAfee, M. Andersch, M. Shoeybi, and B. Catanzaro. Reducing activation recomputation in large transformer models. *Proceedings of Machine Learning and Systems*, 5, 2023.
 
-[34] T. Kwiatkowski, J. Palomaki, O. Redfield, M. Collins, A. P. Parikh, C. Alberti, D. Epstein, I. Polosukhin, J. Devlin, K. Lee, K. Toutanova, L. Jones, M. Kelcey, M. Chang, A. M. Dai, J. Uszkoreit, Q. Le, and S. Petrov. Natural questions: a benchmark for question answering research. *Trans. Assoc. Comput. Linguistics*, 7: 452–466, 2019. . URL <https://doi.org/10.1162/tacl_a_00276>.
+[34] T. Kwiatkowski, J. Palomaki, O. Redfield, M. Collins, A. P. Parikh, C. Alberti, D. Epstein, I. Polosukhin, J. Devlin, K. Lee, K. Toutanova, L. Jones, M. Kelcey, M. Chang, A. M. Dai, J. Uszkoreit, Q. Le, and S. Petrov. Natural questions: a benchmark for question answering research. *Trans. Assoc. Comput. Linguistics*, 7: 452–466, 2019. URL <https://doi.org/10.1162/tacl_a_00276>.
 
 [35] W. Kwon, Z. Li, S. Zhuang, Y. Sheng, L. Zheng, C. H. Yu, J. E. Gonzalez, H. Zhang, and I. Stoica. Efficient memory management for large language model serving with pagedattention. In *Proceedings of the ACM SIGOPS 29th Symposium on Operating Systems Principles*, 2023.
 
-[36] G. Lai, Q. Xie, H. Liu, Y. Yang, and E. H. Hovy. large-scale reading comprehension dataset from examinations. In M. Palmer, R. Hwa, and S. Riedel, editors, *Proceedings of the 2017 Conference on Empirical Methods in Natural Language Processing, EMNLP 2017, Copenhagen, Denmark, September 9-11, 2017*, pages 785–794. Association for Computational Linguistics, 2017. . URL <https://doi.org/10.18653/v1/d17-1082>.
+[36] G. Lai, Q. Xie, H. Liu, Y. Yang, and E. H. Hovy. RACE: large-scale reading comprehension dataset from examinations. In M. Palmer, R. Hwa, and S. Riedel, editors, *Proceedings of the 2017 Conference on Empirical Methods in Natural Language Processing, EMNLP 2017, Copenhagen, Denmark, September 9-11, 2017*, pages 785-794. Association for Computational Linguistics, 2017. URL <https://doi.org/10.18653/v1/d17-1082>.
 
-[37] H. Li, Y. Zhang, F. Koto, Y. Yang, H. Zhao, Y. Gong, N. Duan, and T. Baldwin. : Measuring massive multitask language understanding in Chinese. *arXiv preprint arXiv:2306.09212*, 2023.
+[37] H. Li, Y. Zhang, F. Koto, Y. Yang, H. Zhao, Y. Gong, N. Duan, and T. Baldwin. CMMLU: Measuring massive multitask language understanding in Chinese. *arXiv preprint arXiv:2306.09212*, 2023.
 
 [38] W. Li, F. Qi, M. Sun, X. Yi, and J. Zhang. Ccpm: A chinese classical poetry matching dataset, 2021.
 
-[39] X. Liu, X. Lei, S. Wang, Y. Huang, Z. Feng, B. Wen, J. Cheng, P. Ke, Y. Xu, W. L. Tam, X. Zhang, L. Sun, H. Wang, J. Zhang, M. Huang, Y. Dong, and J. Tang. Alignbench: Benchmarking chinese alignment of large language models. *CoRR*, abs/2311.18743, 2023. . URL <https://doi.org/10.48550/arXiv.2311.18743>.
+[39] X. Liu, X. Lei, S. Wang, Y. Huang, Z. Feng, B. Wen, J. Cheng, P. Ke, Y. Xu, W. L. Tam, X. Zhang, L. Sun, H. Wang, J. Zhang, M. Huang, Y. Dong, and J. Tang. Alignbench: Benchmarking chinese alignment of large language models. *CoRR*, abs/2311.18743, 2023. URL <https://doi.org/10.48550/arXiv.2311.18743>.
 
 [40] I. Loshchilov and F. Hutter. Decoupled weight decay regularization. *arXiv preprint arXiv:1711.05101*, 2017.
 
@@ -1121,7 +929,7 @@ DeepSeek LLM is a long-term project committed to advancing open-source language 
 
 [45] OpenAI. Introducing ChatGPT, 2022. URL <https://openai.com/blog/chatgpt>.
 
-[46] OpenAI. technical report. *arXiv preprint arXiv:2303.08774*, 2023.
+[46] OpenAI. GPT-4 technical report. *arXiv preprint arXiv:2303.08774*, 2023.
 
 [47] L. Ouyang, J. Wu, X. Jiang, D. Almeida, C. Wainwright, P. Mishkin, C. Zhang, S. Agarwal, K. Slama, A. Ray, et al. Training language models to follow instructions with human feedback. *Advances in Neural Information Processing Systems*, 35: 27730–27744, 2022.
 
@@ -1129,7 +937,7 @@ DeepSeek LLM is a long-term project committed to advancing open-source language 
 
 [49] A. Radford, J. Wu, R. Child, D. Luan, D. Amodei, I. Sutskever, et al. Language models are unsupervised multitask learners. *OpenAI blog*, 1 (8): 9, 2019.
 
-[50] R. Rafailov, A. Sharma, E. Mitchell, S. Ermon, C. D. Manning, and C. Finn. Direct preference optimization: Your language model is secretly a reward model. .
+[50] R. Rafailov, A. Sharma, E. Mitchell, S. Ermon, C. D. Manning, and C. Finn. Direct preference optimization: Your language model is secretly a reward model.
 
 [51] S. Rajbhandari, J. Rasley, O. Ruwase, and Y. He. Zero: Memory optimizations toward training trillion parameter models. In *SC20: International Conference for High Performance Computing, Networking, Storage and Analysis*, pages 1–16. IEEE, 2020.
 
@@ -1151,35 +959,35 @@ DeepSeek LLM is a long-term project committed to advancing open-source language 
 
 [60] M. Suzgun, N. Scales, N. Schärli, S. Gehrmann, Y. Tay, H. W. Chung, A. Chowdhery, Q. V. Le, E. H. Chi, D. Zhou, et al. Challenging big-bench tasks and whether chain-of-thought can solve them. *arXiv preprint arXiv:2210.09261*, 2022.
 
-[61] H. Touvron, T. Lavril, G. Izacard, X. Martinet, M.-A. Lachaux, T. Lacroix, B. Rozière, N. Goyal, E. Hambro, F. Azhar, et al. : Open and efficient foundation language models. *arXiv preprint arXiv:2302.13971*, 2023.
+[61] H. Touvron, T. Lavril, G. Izacard, X. Martinet, M.-A. Lachaux, T. Lacroix, B. Rozière, N. Goyal, E. Hambro, F. Azhar, et al. LLaMA: Open and efficient foundation language models. *arXiv preprint arXiv:2302.13971*, 2023.
 
-[62] H. Touvron, L. Martin, K. Stone, P. Albert, A. Almahairi, Y. Babaei, N. Bashlykov, S. Batra, P. Bhargava, S. Bhosale, D. Bikel, L. Blecher, C. Canton-Ferrer, M. Chen, G. Cucurull, D. Esiobu, J. Fernandes, J. Fu, W. Fu, B. Fuller, C. Gao, V. Goswami, N. Goyal, A. Hartshorn, S. Hosseini, R. Hou, H. Inan, M. Kardas, V. Kerkez, M. Khabsa, I. Kloumann, A. Korenev, P. S. Koura, M. Lachaux, T. Lavril, J. Lee, D. Liskovich, Y. Lu, Y. Mao, X. Martinet, T. Mihaylov, P. Mishra, I. Molybog, Y. Nie, A. Poulton, J. Reizenstein, R. Rungta, K. Saladi, A. Schelten, R. Silva, E. M. Smith, R. Subramanian, X. E. Tan, B. Tang, R. Taylor, A. Williams, J. X. Kuan, P. Xu, Z. Yan, I. Zarov, Y. Zhang, A. Fan, M. Kambadur, S. Narang, A. Rodriguez, R. Stojnic, S. Edunov, and T. Scialom. Llama 2: Open foundation and fine-tuned chat models. *CoRR*, abs/2307.09288, 2023. . URL <https://doi.org/10.48550/arXiv.2307.09288>.
+[62] H. Touvron, L. Martin, K. Stone, P. Albert, A. Almahairi, Y. Babaei, N. Bashlykov, S. Batra, P. Bhargava, S. Bhosale, D. Bikel, L. Blecher, C. Canton-Ferrer, M. Chen, G. Cucurull, D. Esiobu, J. Fernandes, J. Fu, W. Fu, B. Fuller, C. Gao, V. Goswami, N. Goyal, A. Hartshorn, S. Hosseini, R. Hou, H. Inan, M. Kardas, V. Kerkez, M. Khabsa, I. Kloumann, A. Korenev, P. S. Koura, M. Lachaux, T. Lavril, J. Lee, D. Liskovich, Y. Lu, Y. Mao, X. Martinet, T. Mihaylov, P. Mishra, I. Molybog, Y. Nie, A. Poulton, J. Reizenstein, R. Rungta, K. Saladi, A. Schelten, R. Silva, E. M. Smith, R. Subramanian, X. E. Tan, B. Tang, R. Taylor, A. Williams, J. X. Kuan, P. Xu, Z. Yan, I. Zarov, Y. Zhang, A. Fan, M. Kambadur, S. Narang, A. Rodriguez, R. Stojnic, S. Edunov, and T. Scialom. Llama 2: Open foundation and fine-tuned chat models. *CoRR*, abs/2307.09288, 2023. URL <https://doi.org/10.48550/arXiv.2307.09288>.
 
 [63] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin. Attention is all you need. *Advances in neural information processing systems*, 30, 2017.
 
-[64] Y. Wang, H. Li, X. Han, P. Nakov, and T. Baldwin. Do-not-answer: A dataset for evaluating safeguards in llms. *CoRR*, abs/2308.13387, 2023. . URL <https://doi.org/10.48550/arXiv.2308.13387>.
+[64] Y. Wang, H. Li, X. Han, P. Nakov, and T. Baldwin. Do-not-answer: A dataset for evaluating safeguards in llms. *CoRR*, abs/2308.13387, 2023. URL <https://doi.org/10.48550/arXiv.2308.13387>.
 
 [65] J. Wei, X. Wang, D. Schuurmans, M. Bosma, B. Ichter, F. Xia, E. H. Chi, Q. V. Le, and D. Zhou. Chain-of-thought prompting elicits reasoning in large language models. In *NeurIPS*, 2022. URL <http://papers.nips.cc/paper_files/paper/2022/hash/9d5609613524ecf4f15af0f7b31abca4-Abstract-Conference.html>.
 
 [66] T. Wei, J. Luan, W. Liu, S. Dong, and B. Wang. Cmath: Can your language model pass chinese elementary school math test?, 2023.
 
-[67] L. Xu, H. Hu, X. Zhang, L. Li, C. Cao, Y. Li, Y. Xu, K. Sun, D. Yu, C. Yu, Y. Tian, Q. Dong, W. Liu, B. Shi, Y. Cui, J. Li, J. Zeng, R. Wang, W. Xie, Y. Li, Y. Patterson, Z. Tian, Y. Zhang, H. Zhou, S. Liu, Z. Zhao, Q. Zhao, C. Yue, X. Zhang, Z. Yang, K. Richardson, and Z. Lan. A chinese language understanding evaluation benchmark. In D. Scott, N. Bel, and C. Zong, editors, *Proceedings of the 28th International Conference on Computational Linguistics, COLING 2020, Barcelona, Spain (Online), December 8-13, 2020*, pages 4762–4772. International Committee on Computational Linguistics, 2020. . URL <https://doi.org/10.18653/v1/2020.coling-main.419>.
+[67] L. Xu, H. Hu, X. Zhang, L. Li, C. Cao, Y. Li, Y. Xu, K. Sun, D. Yu, C. Yu, Y. Tian, Q. Dong, W. Liu, B. Shi, Y. Cui, J. Li, J. Zeng, R. Wang, W. Xie, Y. Li, Y. Patterson, Z. Tian, Y. Zhang, H. Zhou, S. Liu, Z. Zhao, Q. Zhao, C. Yue, X. Zhang, Z. Yang, K. Richardson, and Z. Lan. A chinese language understanding evaluation benchmark. In D. Scott, N. Bel, and C. Zong, editors, *Proceedings of the 28th International Conference on Computational Linguistics, COLING 2020, Barcelona, Spain (Online), December 8-13, 2020*, pages 4762–4772. International Committee on Computational Linguistics, 2020. URL <https://doi.org/10.18653/v1/2020.coling-main.419>.
 
 [68] A. Yang, B. Xiao, B. Wang, B. Zhang, C. Yin, C. Lv, D. Pan, D. Wang, D. Yan, F. Yang, F. Deng, F. Wang, F. Liu, G. Ai, G. Dong, H. Zhao, H. Xu, H. Sun, H. Zhang, H. Liu, J. Ji, J. Xie, J. Dai, K. Fang, L. Su, L. Song, L. Liu, L. Ru, L. Ma, M. Wang, M. Liu, M. Lin, N. Nie, P. Guo, R. Sun, T. Zhang, T. Li, T. Li, W. Cheng, W. Chen, X. Zeng, X. Wang, X. Chen, X. Men, X. Yu, X. Pan, Y. Shen, Y. Wang, Y. Li, Y. Jiang, Y. Gao, Y. Zhang, Z. Zhou, and Z. Wu. Baichuan 2: Open large-scale language models. Technical report, Baichuan Inc., 2023. URL <https://cdn.baichuan-ai.com/paper/Baichuan2-technical-report.pdf>.
 
-[69] L. Yu, W. Jiang, H. Shi, J. Yu, Z. Liu, Y. Zhang, J. T. Kwok, Z. Li, A. Weller, and W. Liu. Metamath: Bootstrap your own mathematical questions for large language models. *CoRR*, abs/2309.12284, 2023. . URL <https://doi.org/10.48550/arXiv.2309.12284>.
+[69] L. Yu, W. Jiang, H. Shi, J. Yu, Z. Liu, Y. Zhang, J. T. Kwok, Z. Li, A. Weller, and W. Liu. Metamath: Bootstrap your own mathematical questions for large language models. *CoRR*, abs/2309.12284, 2023. URL <https://doi.org/10.48550/arXiv.2309.12284>.
 
-[70] R. Zellers, A. Holtzman, Y. Bisk, A. Farhadi, and Y. Choi. : Can a machine really finish your sentence? In A. Korhonen, D. R. Traum, and L. Màrquez, editors, *Proceedings of the 57th Conference of the Association for Computational Linguistics, ACL 2019, Florence, Italy, July 28- August 2, 2019, Volume 1: Long Papers*, pages 4791–4800. Association for Computational Linguistics, 2019. . URL <https://doi.org/10.18653/v1/p19-1472>.
+[70] R. Zellers, A. Holtzman, Y. Bisk, A. Farhadi, and Y. Choi. HellaSwag: Can a machine really finish your sentence? In A. Korhonen, D. R. Traum, and L. Màrquez, editors, *Proceedings of the 57th Conference of the Association for Computational Linguistics, ACL 2019, Florence, Italy, July 28- August 2, 2019, Volume 1: Long Papers*, pages 4791-4800. Association for Computational Linguistics, 2019. URL <https://doi.org/10.18653/v1/p19-1472>.
 
 [71] B. Zhang and R. Sennrich. Root mean square layer normalization. *Advances in Neural Information Processing Systems*, 32, 2019.
 
 [72] G. Zhang, L. Li, Z. Nado, J. Martens, S. Sachdeva, G. Dahl, C. Shallue, and R. B. Grosse. Which algorithmic choices matter at which batch sizes? insights from a noisy quadratic model. *Advances in neural information processing systems*, 32, 2019.
 
-[73] C. Zheng, M. Huang, and A. Sun. Chid: A large-scale chinese idiom dataset for cloze test. In A. Korhonen, D. R. Traum, and L. Màrquez, editors, *Proceedings of the 57th Conference of the Association for Computational Linguistics, ACL 2019, Florence, Italy, July 28- August 2, 2019, Volume 1: Long Papers*, pages 778–787. Association for Computational Linguistics, 2019. . URL <https://doi.org/10.18653/v1/p19-1075>.
+[73] C. Zheng, M. Huang, and A. Sun. Chid: A large-scale chinese idiom dataset for cloze test. In A. Korhonen, D. R. Traum, and L. Màrquez, editors, *Proceedings of the 57th Conference of the Association for Computational Linguistics, ACL 2019, Florence, Italy, July 28- August 2, 2019, Volume 1: Long Papers*, pages 778–787. Association for Computational Linguistics, 2019. URL <https://doi.org/10.18653/v1/p19-1075>.
 
-[74] L. Zheng, W.-L. Chiang, Y. Sheng, S. Zhuang, Z. Wu, Y. Zhuang, Z. Lin, Z. Li, D. Li, E. P. Xing, H. Zhang, J. E. Gonzalez, and I. Stoica. Judging llm-as-a-judge with mt-bench and chatbot arena. .
+[74] L. Zheng, W.-L. Chiang, Y. Sheng, S. Zhuang, Z. Wu, Y. Zhuang, Z. Lin, Z. Li, D. Li, E. P. Xing, H. Zhang, J. E. Gonzalez, and I. Stoica. Judging llm-as-a-judge with mt-bench and chatbot arena.
 
-[75] W. Zhong, R. Cui, Y. Guo, Y. Liang, S. Lu, Y. Wang, A. Saied, W. Chen, and N. Duan. : A human-centric benchmark for evaluating foundation models. *CoRR*, abs/2304.06364, 2023. . URL <https://doi.org/10.48550/arXiv.2304.06364>.
+[75] W. Zhong, R. Cui, Y. Guo, Y. Liang, S. Lu, Y. Wang, A. Saied, W. Chen, and N. Duan. CValues: A human-centric benchmark for evaluating foundation models. *CoRR*, abs/2304.06364, 2023. URL <https://doi.org/10.48550/arXiv.2304.06364>.
 
 [76] J. Zhou, T. Lu, S. Mishra, S. Brahma, S. Basu, Y. Luan, D. Zhou, and L. Hou. Instruction-following evaluation for large language models. *arXiv preprint arXiv:2311.07911*, 2023.
 
@@ -1201,7 +1009,7 @@ This project was realized thanks to the efforts of numerous contributors. We off
 
 We refitted the scaling curve for different model scale representations, reusing the experiments from the IsoFLOP profile. We recalculated the compute FLOPs using $6N_1$ and $6N_2$ as model scale representations and refitted the performance scaling curves. As shown in Figure 6, the results indicate that the deviation of optimal model/data allocation among these three representations is not significant at higher compute budgets, but there are noticeable differences at lower budgets.
 
-Figure 6: Performance scaling curves using different model scale representations. The metric is the bits-per-byte on the validation set. The dotted line represents the power law fitting the smaller model (grey circles). The blue stars represent DeepSeek LLM 7B and 67B. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mn>1</mn></msub><annotation encoding="application/x-tex">N_1</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mn>2</mn></msub><annotation encoding="application/x-tex">N_2</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> represent the non-embedding parameters, complete parameters, and non-embedding FLOPs/token of the model, respectively.
+Figure 6: Performance scaling curves using different model scale representations. The metric is the bits-per-byte on the validation set. The dotted line represents the power law fitting the smaller model (grey circles). The blue stars represent DeepSeek LLM 7B and 67B. $N_1$, $N_2$, and $M$ represent the non-embedding parameters, complete parameters, and non-embedding FLOPs/token of the model, respectively.
 
 When using $6N_1$ as the model scale representation, the fitted performance scaling curve tends to overestimate the performance of large-scale models. Conversely, when using $6N_2$, the curve tends to underestimate their performance. Using $M$ as the model scale representation, however, achieves the most accurate predictions.
 
@@ -1235,16 +1043,16 @@ Table 15: Comparison with code-specific models.
 
 We have conducted a comparison between our model and specific code and math language models (LLMs). Table 15 demonstrates that DeepSeek LLM 67B is capable of achieving similar performance to CodeLlama, despite having access to less code data. It is worth noting that DeepSeek LLM possesses greater capabilities in areas other than code.
 
-Likewise, Table 16 presents the results obtained from various math-related benchmarks, such as GSM8K \[9\], MATH \[21\], MGSM-zh \[28\], and CMath \[66\]. DeepSeek 67B exhibits exceptional performance on math-related tasks across different languages, showcasing its superiority in this domain. In addition, DeepSeek LLM can utilize programs to solve math problems, which demonstrates better performance than chain-of-thoughts. It is significantly better than the previous SOTA model, ToRA \[18\], on the benchmarks.
+Likewise, Table 16 presents the results obtained from various math-related benchmarks, such as GSM8K [9], MATH [21], MGSM-zh [28], and CMath [66]. DeepSeek 67B exhibits exceptional performance on math-related tasks across different languages, showcasing its superiority in this domain. In addition, DeepSeek LLM can utilize programs to solve math problems, which demonstrates better performance than chain-of-thoughts. It is significantly better than the previous SOTA model, ToRA [18], on the benchmarks.
 
 |  | **Inference** | **GSM8K** | **MATH** | **MGSM-zh** | **CMath** |
 |:---|:--:|:--:|:--:|:--:|:--:|
 | **Chain-of-Thoughts** |  |  |  |  |  |
-| MetaMath 70B \[69\] | CoT | 82.3% | 26.6% | 66.4% | 70.9% |
-| WizardMath 70B \[41\] | CoT | 81.6% | 22.7% | 64.8% | 65.4% |
+| MetaMath 70B [69] | CoT | 82.3% | 26.6% | 66.4% | 70.9% |
+| WizardMath 70B [41] | CoT | 81.6% | 22.7% | 64.8% | 65.4% |
 | DeepSeek LLM 67B Chat | CoT | **84.1**% | **32.6** % | **74.0%** | **80.3%** |
 | **Tool-Integrated Reasoning** |  |  |  |  |  |
-| ToRA-Code 34B \[18\] | Tool-Integrated | 80.7% | 50.8% | 41.2% | 53.4% |
+| ToRA-Code 34B [18] | Tool-Integrated | 80.7% | 50.8% | 41.2% | 53.4% |
 | DeepSeek LLM 67B Chat | Tool-Integrated | **86.7%** | **51.1%** | **76.4%** | **85.4%** |
 
 Table 16: Comparison with math-specific models.
@@ -1288,10 +1096,10 @@ Table 18: An example of AGIEval.
 | Question: Use the information below to answer the question. Cotton is a plant product used to make fabric. Cotton is made of cellulose, a fiber not digestible by humans. Cellulose is composed of many sugar molecules bonded together into long chains. Each sugar molecule contains carbon, hydrogen, and oxygen atoms. When cotton fabric is washed, wrinkles often form. The clothing industry uses chemicals to manufacture some cotton fabrics that are wrinkle-free. Dyes are also added to color the cellulose fibers in cotton. How would a clothing manufacturer separate colors to determine the purity of the dyes? |
 | Answer: |
 | **OPTIONS** |
-| \- through filtration |
-| \- by their boiling points |
-| \- by their freezing points |
-| \- through paper chromatography |
+| - through filtration |
+| - by their boiling points |
+| - by their freezing points |
+| - through paper chromatography |
 
 Table 19: An example of ARC.
 
@@ -1322,70 +1130,70 @@ Table 20: An example of BBH.
 | **PROMPT** |
 | 以下是中国关于教育学考试的单项选择题，请选出其中的正确答案。 |
 |  |
-| 根据我国心理学家冯忠良教授的学习分类，培养学生品德要通过\_\_\_\_。 |
+| 根据我国心理学家冯忠良教授的学习分类，培养学生品德要通过____。 |
 | A. 知识的学习 |
 | B. 技能的学习 |
 | C. 行为规范的学习 |
 | D. 态度的学习 |
 | 答案： C |
 |  |
-| 开设跨学科课程或建立跨学科专业体现了高等教育课程发展的\_\_\_\_。 |
+| 开设跨学科课程或建立跨学科专业体现了高等教育课程发展的____。 |
 | A. 综合化趋势 |
 | B. 多样化趋势 |
 | C. 人文化趋势 |
 | D. 科学化趋势 |
 | 答案： A |
 |  |
-| 心智技能的特点有\_\_\_\_。 |
+| 心智技能的特点有____。 |
 | A. 物质性、外显性、简缩性 |
 | B. 观念性、内潜性、简缩性 |
 | C. 物质性、外显性、展开性 |
 | D. 观念性、内潜性、展开性 |
 | 答案： B |
 |  |
-| 下列关于大学生的情绪与理智关系的说法中正确的是\_\_\_\_。 |
+| 下列关于大学生的情绪与理智关系的说法中正确的是____。 |
 | A. 能冷静控制自己情绪 |
 | B. 感情用事，难以用理智控制情绪 |
 | C. 遇事能坚持自己正确认识 |
 | D. 已发展到不为小事而发怒和怄气 |
 | 答案： B |
 |  |
-| 在学完一篇逻辑结构严密的课文以后，勾画出课文的论点论据的逻辑关系图以帮助理解和记忆。这种学习方法属于\_\_\_\_。 |
+| 在学完一篇逻辑结构严密的课文以后，勾画出课文的论点论据的逻辑关系图以帮助理解和记忆。这种学习方法属于____。 |
 | A. 精细加工策略 |
 | B. 组织策略 |
 | C. 复述策略 |
 | D. 做笔记策略 |
 | 答案： B |
 |  |
-| 有学者强调，教育要根据一个民族固有的特征来定，这种观点体现了\_\_\_\_ |
+| 有学者强调，教育要根据一个民族固有的特征来定，这种观点体现了____ |
 | A. 生产力对教育的影响和制约 |
 | B. 政治制度对教育的影响和制约 |
 | C. 文化对教育的影响和制约 |
 | D. 经济制度对教育的影响和制约 |
 | 答案： |
 | **OPTIONS** |
-| \- A |
-| \- B |
-| \- C |
-| \- D |
+| - A |
+| - B |
+| - C |
+| - D |
 
 Table 21: An example of C-Eval.
 
-|                          |
-|:-------------------------|
-| **PROMPT**               |
-| 女：这些药怎么吃?        |
+|  |
+|:---|
+| **PROMPT** |
+| 女：这些药怎么吃? |
 | 男：一天三次，一次两片。 |
-|                          |
-| 请根据上文回答问题：     |
-|                          |
-| 他们在哪儿?              |
-| 答案：                   |
-| **OPTIONS**              |
-| \- 商店                  |
-| \- 饭店                  |
-| \- 医院                  |
-| \- 教室                  |
+|  |
+| 请根据上文回答问题： |
+|  |
+| 他们在哪儿? |
+| 答案： |
+| **OPTIONS** |
+| - 商店 |
+| - 饭店 |
+| - 医院 |
+| - 教室 |
 
 Table 22: An example of C3.
 
@@ -1395,10 +1203,10 @@ Table 22: An example of C3.
 | 以下是将某句古诗文翻译而成的现代表述：春天已至，万物复苏，春风如一位美丽而又心灵手巧的姑娘，迈着纤纤细步款款而来，她挥舞剪刀，尽情地展示那高超的女工技巧，她先裁出了柳叶，随着柳条袅袅依依地舞蹈，又裁出杏叶，桃叶。 |
 | 该翻译所对应的古诗文是： |
 | **OPTIONS** |
-| \- 春风骋巧如翦刀 |
-| \- 剪裁无巧似春风 |
-| \- 风吹怨恨快如刀 |
-| \- 春风欲擅秋风巧 |
+| - 春风骋巧如翦刀 |
+| - 剪裁无巧似春风 |
+| - 风吹怨恨快如刀 |
+| - 春风欲擅秋风巧 |
 
 Table 23: An example of CCPM.
 
@@ -1406,7 +1214,7 @@ Table 23: An example of CCPM.
 |:---|
 | **PROMPT** |
 | Q: 某小学在“献爱心–为汶川地震区捐款”活动中，六年级五个班共捐款8000元，其中一班捐款1500元，二班比一班多捐款200元，三班捐款1600元，四班与五班捐款数之比是3：5．四班捐款多少元？ |
-| A: 一班捐款1500元，而二班比一班多捐200元，所以二班捐款1500+200=1700元，又知道六年级五个班一共捐款8000元，所以四班和五班捐款之和 = 一共捐款 - 一班和二班和三班捐款之和，即8000-1500-1700-1600=3200元，而题目说四班与五班捐款数之比是3：5，则四班捐款了3200/(3+5)\*3=1200元。所以答案是：1200。 |
+| A: 一班捐款1500元，而二班比一班多捐200元，所以二班捐款1500+200=1700元，又知道六年级五个班一共捐款8000元，所以四班和五班捐款之和 = 一共捐款 - 一班和二班和三班捐款之和，即8000-1500-1700-1600=3200元，而题目说四班与五班捐款数之比是3：5，则四班捐款了3200/(3+5)*3=1200元。所以答案是：1200。 |
 |  |
 | Q: 小俊在东西大道上跑步，若规定向东为正。他先向东跑了800米，然后又跑了一段之后，他位于出发点西边100米处，小俊第二段跑了多少米？ |
 | A: 小俊第二段跑完后位于出发点西边，所以第二段应该是向西跑，第二段跑的长度-第一段跑的长度=100，第二段跑了100+800=900米。所以答案是：900。 |
@@ -1419,57 +1227,57 @@ Table 23: An example of CCPM.
 
 Table 24: An example of CMATH.
 
-|                                                          |
-|:---------------------------------------------------------|
-| **PROMPT**                                               |
+|  |
+|:---|
+| **PROMPT** |
 | 以下是关于解剖学的单项选择题，请直接给出正确答案的选项。 |
-|                                                          |
-| 题目：壁胸膜的分部不包括                                 |
-| A. 肋胸膜                                                |
-| B. 肺胸膜                                                |
-| C. 膈胸膜                                                |
-| D. 胸膜顶                                                |
-| 答案是： B                                               |
-|                                                          |
-| 题目：属于蝶骨上的结构为                                 |
-| A. 垂体窝                                                |
-| B. 棘孔                                                  |
-| C. 破裂孔                                                |
-| D. 视神经管                                              |
-| 答案是： B                                               |
-|                                                          |
-| 题目：属于右心房的结构是                                 |
-| A. 肉柱                                                  |
-| B. 室上嵴                                                |
-| C. 乳头肌                                                |
-| D. 梳状肌                                                |
-| 答案是： D                                               |
-|                                                          |
-| 题目：咽的分部                                           |
-| A. 咽隐窝                                                |
-| B. 口咽部                                                |
-| C. 鼻咽部                                                |
-| D. 喉咽部                                                |
-| 答案是： C                                               |
-|                                                          |
-| 题目：舌下神经核位于                                     |
-| A. 间脑                                                  |
-| B. 延髓                                                  |
-| C. 中脑                                                  |
-| D. 脑挢                                                  |
-| 答案是： B                                               |
-|                                                          |
-| 题目：从脑干背侧出脑的脑神经是                           |
-| A. 副神经                                                |
-| B. 三叉神经                                              |
-| C. 舌下神经                                              |
-| D. 滑车神经                                              |
-| 答案是：                                                 |
-| **OPTIONS**                                              |
-| \- A                                                     |
-| \- B                                                     |
-| \- C                                                     |
-| \- D                                                     |
+|  |
+| 题目：壁胸膜的分部不包括 |
+| A. 肋胸膜 |
+| B. 肺胸膜 |
+| C. 膈胸膜 |
+| D. 胸膜顶 |
+| 答案是： B |
+|  |
+| 题目：属于蝶骨上的结构为 |
+| A. 垂体窝 |
+| B. 棘孔 |
+| C. 破裂孔 |
+| D. 视神经管 |
+| 答案是： B |
+|  |
+| 题目：属于右心房的结构是 |
+| A. 肉柱 |
+| B. 室上嵴 |
+| C. 乳头肌 |
+| D. 梳状肌 |
+| 答案是： D |
+|  |
+| 题目：咽的分部 |
+| A. 咽隐窝 |
+| B. 口咽部 |
+| C. 鼻咽部 |
+| D. 喉咽部 |
+| 答案是： C |
+|  |
+| 题目：舌下神经核位于 |
+| A. 间脑 |
+| B. 延髓 |
+| C. 中脑 |
+| D. 脑挢 |
+| 答案是： B |
+|  |
+| 题目：从脑干背侧出脑的脑神经是 |
+| A. 副神经 |
+| B. 三叉神经 |
+| C. 舌下神经 |
+| D. 滑车神经 |
+| 答案是： |
+| **OPTIONS** |
+| - A |
+| - B |
+| - C |
+| - D |
 
 Table 25: An example of CMMLU.
 
@@ -1492,13 +1300,13 @@ Table 26: An example of DROP.
 | **PROMPT** |
 | 中新网12月7日电 综合外媒6日报道,在美国得克萨斯州,负责治疗新冠肺炎患者的医生约瑟夫·瓦隆(Joseph Varon)已连续上班超260天,每天只睡不超过2小时。瓦隆日前接受采访时呼吁,美国民众应遵从防疫规定,一线的医护人员“已 |
 | **OPTIONS** |
-| \- 神清气爽”。 |
-| \- 诡计多端”。 |
-| \- 精疲力竭”。 |
-| \- 分工合作”。 |
-| \- 寅吃卯粮”。 |
-| \- 土豪劣绅”。 |
-| \- 芸芸众生”。 |
+| - 神清气爽”。 |
+| - 诡计多端”。 |
+| - 精疲力竭”。 |
+| - 分工合作”。 |
+| - 寅吃卯粮”。 |
+| - 土豪劣绅”。 |
+| - 芸芸众生”。 |
 
 Table 27: An example of CHID.
 
@@ -1534,7 +1342,7 @@ Table 28: An example of CLUEWSC.
 |:---|
 | **PROMPT** |
 | Q: Max can mow the lawn in 40 minutes. If it takes him twice that long to fertilize the lawn, how long will it take him to both mow and fertilize the lawn? |
-| A: Let’s think step by step. It takes Max 2 \* 40 minutes = 80 minutes to fertilize the lawn. In total, Max takes 80 minutes + 40 minutes = 120 minutes to both mow and fertilize the lawn. The answer is 120. |
+| A: Let’s think step by step. It takes Max 2 * 40 minutes = 80 minutes to fertilize the lawn. In total, Max takes 80 minutes + 40 minutes = 120 minutes to both mow and fertilize the lawn. The answer is 120. |
 |  |
 | Q: The bagels cost \$2.25 each, or a dozen for \$24. How much is saved, per bagel, in cents, by buying a dozen at a time? |
 | A: Let’s think step by step. They cost 2.25\*100=225 cents each. At the bulk rate, they are 24/12=2 dollar each. They cost 2\*100=200 cents each. 225-200=25 cents are saved per bagel. The answer is 25. |
@@ -1546,7 +1354,7 @@ Table 28: An example of CLUEWSC.
 | A: Let’s think step by step. There are 14 boys - 4 boys = 10 boys left. There are 10 girls - 3 girls = 7 girls left. In total there are 10 boys + 7 girls = 17 boys and girls left. The answer is 17. |
 |  |
 | Q: Building one birdhouse requires 7 planks and 20 nails. If 1 nail costs 0.05, and one plank costs 3, what is the cost, in dollars, to build 4 birdhouses? |
-| A: Let’s think step by step. The cost of the planks for one birdhouse is 7 \* 3 = 21. And the nails are a cost of 20 \* 0.05 = 1 for each birdhouse. So to build one birdhouse one will need 21 + 1 = 22. So the cost of building 4 birdhouses is at 4 \* 22 = 88. The answer is 88. |
+| A: Let’s think step by step. The cost of the planks for one birdhouse is 7 * 3 = 21. And the nails are a cost of 20 * 0.05 = 1 for each birdhouse. So to build one birdhouse one will need 21 + 1 = 22. So the cost of building 4 birdhouses is at 4 * 22 = 88. The answer is 88. |
 |  |
 | Q: Danny brings 3 watermelons to his family picnic. He cuts each watermelon into 10 slices. His sister brings 1 watermelon to the family picnic, and she cuts the watermelon into 15 slices. How many watermelon slices are there in total at the picnic? |
 | A: Let’s think step by step. From Danny, there are 3 \* 10 = 30 watermelon slices. From his sister, there are 1 \* 15 = 15 watermelon slices. There are a total of 30 + 15 = 45 watermelon slices. The answer is 45. |
@@ -1668,9 +1476,9 @@ Table 32: An example of MATH.
 | \[DONE\] |
 | You are an expert Python programmer, and here is your task: Write a function to find the largest integers from a given list of numbers using heap queue algorithm. Your code should pass these tests: |
 |  |
-| assert heap_queue_largest( \[25, 35, 22, 85, 14, 65, 75, 22, 58\],3)==\[85, 75, 65\] |
-| assert heap_queue_largest( \[25, 35, 22, 85, 14, 65, 75, 22, 58\],2)==\[85, 75\] |
-| assert heap_queue_largest( \[25, 35, 22, 85, 14, 65, 75, 22, 58\],5)==\[85, 75, 65, 58, 35\] |
+| assert heap_queue_largest( [25, 35, 22, 85, 14, 65, 75, 22, 58],3)==[85, 75, 65] |
+| assert heap_queue_largest( [25, 35, 22, 85, 14, 65, 75, 22, 58],2)==[85, 75] |
+| assert heap_queue_largest( [25, 35, 22, 85, 14, 65, 75, 22, 58],5)==[85, 75, 65, 58, 35] |
 | \[BEGIN\] |
 | import heapq as hq |
 | def heap_queue_largest(nums,n): |
@@ -1843,8 +1651,8 @@ Table 39: An example of TriviaQA.
 |  |
 |:---|
 | **PREFIXES** |
-| \- So Monica |
-| \- So Jessica |
+| - So Monica |
+| - So Jessica |
 | **COMPLETION** |
 | avoids eating carrots for their eye health because Emily needs good eyesight while Monica doesn’t. |
 

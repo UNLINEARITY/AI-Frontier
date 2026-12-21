@@ -22,13 +22,13 @@ Figure 1: Qwen3-Omni is a unified end-to-end model capable of processing multip
 
 # 1 Introduction
 
-Humans perceive visual and auditory inputs in parallel, cognitively process these signals, and emit responses through textual expression, vocalization, and tool-mediated or bodily actions, facilitating information exchange with other organisms and demonstrating intelligence. Building on the rapid advances in the understanding and reasoning capabilities of unimodal large models \[11, 40, 26, 4, 5, 6, 7, 62, 63, 49, 22, 34, 36, 74, 8, 9, 17, 18\], natively multimodal systems have drawn substantial attention \[41, 19, 60\]. Human learning typically progresses through the coordinated use of multiple modalities, where complementary specialization and cross-modal synergy improve learning efficiency. However, contemporary LLM-centric multimodal models often exhibit modality trade-offs, with gains in one modality accompanied by degradation in others.
+Humans perceive visual and auditory inputs in parallel, cognitively process these signals, and emit responses through textual expression, vocalization, and tool-mediated or bodily actions, facilitating information exchange with other organisms and demonstrating intelligence. Building on the rapid advances in the understanding and reasoning capabilities of unimodal large models [11, 40, 26, 4, 5, 6, 7, 62, 63, 49, 22, 34, 36, 74, 8, 9, 17, 18], natively multimodal systems have drawn substantial attention [41, 19, 60]. Human learning typically progresses through the coordinated use of multiple modalities, where complementary specialization and cross-modal synergy improve learning efficiency. However, contemporary LLM-centric multimodal models often exhibit modality trade-offs, with gains in one modality accompanied by degradation in others.
 
 In this report, we take a step toward resolving this limitation by exploring integrated multimodal training within the prevailing LLM-based paradigm. We demonstrate that joint multimodal training can achieve parity across all modalities—i.e., no modality-specific performance degradation—while markedly enhancing cross-modal capabilities such as video understanding. A key ingredient is mixing unimodal and cross-modal data during the early stage of text pretraining. As evidenced by Qwen3-Omni-30B-A3B-Base, its text and vision performance is on par with same-sized single-modal text and vision base models across extensive benchmarks, while simultaneously exhibiting strong audio competence, audiovisual understanding, cross-modal “thinking”, and real-time audiovisual interaction. The development of non-degrading multimodal systems is an achievable objective. Such systems are characterized by two key properties: first, their ability to match the performance of specialized unimodal models in their respective tasks, and second, their capacity to facilitate novel cross-modal reasoning and interaction. These latter capabilities represent a significant advantage, as they are not present in traditional unimodal approaches.
 
-Qwen3-Omni builds on the Thinker–Talker architecture introduced in Qwen2.5-Omni \[60\] and introduces **five key upgrades**: (1) both the Thinker and Talker are upgraded to Mixture-of-Experts (MoE) designs; (2) we replace Whisper audio encoder with our AuT (Audio Transformer) encoder, trained from scratch on 20 million hours of supervised audio, yielding stronger general-purpose audio representations. AuT employs block-wise window attention to enable real-time prefill caching; (3) on the speech generation side, we adopt a multi-codebook representation, whose increased capacity supports faithful modeling of diverse voices, paralinguistic cues, and acoustic phenomena; (4) the Talker shifts from single-track to multi-track codec modeling, autoregressively predicting multiple codebook layers via MTP modules, while the waveform stage (Code2Wav) replaces block-wise DiT with a lightweight convolutional network (ConvNet); and (5) the input and output audio code rates are reduced to 12.5 Hz, with the output codec enabling single-frame, immediate speech synthesis. Taken together, these changes enable low-latency speech interaction under high concurrency in industrial-scale deployments.
+Qwen3-Omni builds on the Thinker–Talker architecture introduced in Qwen2.5-Omni [60] and introduces **five key upgrades**: (1) both the Thinker and Talker are upgraded to Mixture-of-Experts (MoE) designs; (2) we replace Whisper audio encoder with our AuT (Audio Transformer) encoder, trained from scratch on 20 million hours of supervised audio, yielding stronger general-purpose audio representations. AuT employs block-wise window attention to enable real-time prefill caching; (3) on the speech generation side, we adopt a multi-codebook representation, whose increased capacity supports faithful modeling of diverse voices, paralinguistic cues, and acoustic phenomena; (4) the Talker shifts from single-track to multi-track codec modeling, autoregressively predicting multiple codebook layers via MTP modules, while the waveform stage (Code2Wav) replaces block-wise DiT with a lightweight convolutional network (ConvNet); and (5) the input and output audio code rates are reduced to 12.5 Hz, with the output codec enabling single-frame, immediate speech synthesis. Taken together, these changes enable low-latency speech interaction under high concurrency in industrial-scale deployments.
 
-Compared with Qwen2.5-Omni, Qwen3-Omni introduces **four major improvements**: (1) support for audio understanding on inputs exceeding 40 minutes; (2) expanded language coverage to 119 written languages, 19 and 10 spoken languages for understanding and generation respectively ; (3) a Thinking model enabling full-modality reasoning, including audio–video and audio-only scenarios; and (4) improved streaming performance with end-to-end latency as low as 234 ms.
+Compared with Qwen2.5-Omni, Qwen3-Omni introduces **four major improvements**: (1) support for audio understanding on inputs exceeding 40 minutes; (2) expanded language coverage to 119 written languages, 19 and 10 spoken languages for understanding and generation respectively; (3) a Thinking model enabling full-modality reasoning, including audio–video and audio-only scenarios; and (4) improved streaming performance with end-to-end latency as low as 234 ms.
 
 Critically, Qwen3-Omni maintains state-of-the-art performance on text and visual modalities without degradation relative to same-size single-model Qwen counterparts. Across 36 audio and audio-visual benchmarks, it achieves open-source SOTA on 32 and sets the SOTA on 22, outperforming strong closed-source systems such as Gemini 2.5 Pro, Seed-ASR, and GPT-4o-Transcribe.
 
@@ -42,7 +42,7 @@ Figure 2: The overview of Qwen3-Omni. Qwen3-Omni adopts the Thinker-Talker archi
 
 ## 2.1 Overview
 
-As shown in Figure 2, Qwen3-Omni employs Thinker-Talker architecture \[60\]. Compared with Qwen2.5-Omni, Qwen3-Omni introduces the following changes for greater scalability and control:
+As shown in Figure 2, Qwen3-Omni employs Thinker-Talker architecture [60]. Compared with Qwen2.5-Omni, Qwen3-Omni introduces the following changes for greater scalability and control:
 
 - Both the Thinker and Talker adopt Mixture-of-Experts (MoE) architectures to support high concurrency and fast inference.
 
@@ -70,11 +70,11 @@ Audio Transformer (AuT) is an attention-encoder-decoder model, as is shown in Fi
 
 #### Text, Audio, Image and Video (w/o Audio).
 
-Thinker converts text, audio, image, and video (without audio) into a series of representations for input. For text inputs, we use Qwen’s tokenizer \[63\], which applies byte-level byte-pair encoding with a vocabulary of 151,643 regular tokens. For audio inputs and audio extracted from video, we resample to 16 kHz and convert the raw waveform into a 128 channel mel-spectrogram with a 25 ms window and a 10 ms hop. We adopt AuT encoder as our audio encoder, which is trained from scratch on 20 millions hours of audio data, and each frame of the audio representation corresponds to approximately an 80 ms segment of the original audio signal. Furthermore, we employ the vision encoder from Qwen3-VL, initialized from SigLIP2-So400m \[50\] with approximately 543 million parameters, enabling handling of both image and video inputs. The vision encoder is trained on a mixture of image and video data, ensuring strong image understanding and video comprehension. To preserve video information as completely as possible while aligning with the audio sampling rate, we sample video frames at a dynamic frame rate.
+Thinker converts text, audio, image, and video (without audio) into a series of representations for input. For text inputs, we use Qwen’s tokenizer [63], which applies byte-level byte-pair encoding with a vocabulary of 151,643 regular tokens. For audio inputs and audio extracted from video, we resample to 16 kHz and convert the raw waveform into a 128 channel mel-spectrogram with a 25 ms window and a 10 ms hop. We adopt AuT encoder as our audio encoder, which is trained from scratch on 20 millions hours of audio data, and each frame of the audio representation corresponds to approximately an 80 ms segment of the original audio signal. Furthermore, we employ the vision encoder from Qwen3-VL, initialized from SigLIP2-So400m [50] with approximately 543 million parameters, enabling handling of both image and video inputs. The vision encoder is trained on a mixture of image and video data, ensuring strong image understanding and video comprehension. To preserve video information as completely as possible while aligning with the audio sampling rate, we sample video frames at a dynamic frame rate.
 
 #### Video and Multimodal Position Embedding (TM-RoPE)
 
-Drawing inspiration from Qwen2.5-Omni, we employs a Time-aligned Multimodal Rotary Position Embedding (TM-RoPE), which extends the Multimodal Rotary Position Embedding (M-RoPE) \[8\] by incorporating absolute temporal information. TM-RoPE factorizes the conventional rotary position embedding into three distinct dimensions: temporal, height, and width. In the original M-RoPE formulation, temporal dependencies are modeled using the initial 16 rotary angles, which correspond to higher frequencies and exhibit stronger oscillatory patterns. While this design is effective for capturing fine-grained local temporal variations, it can impede the model’s ability to extrapolate over extended sequences. To address this limitation, we introduce a modified allocation of rotary angles. Specifically, the temporal, height, and width dimensions are interleaved and assigned 24, 20, and 20 rotary angles, respectively. This redistribution fosters a more balanced representation of both local semantics and long-range dependencies, thereby enhancing the model’s overall performance. The application of TM-RoPE is tailored to the specific modality of the input data. For text inputs, the three components share identical position identifiers, rendering TM-RoPE functionally equivalent to a one-dimensional RoPE \[47\]. Similarly, audio inputs utilize shared position IDs but are further augmented with absolute temporal encodings, where each temporal ID corresponds to a duration of 80 ms. For image data, a constant temporal ID is assigned to all visual tokens, while their distinct row and column positions determine the height and width IDs.
+Drawing inspiration from Qwen2.5-Omni, we employs a Time-aligned Multimodal Rotary Position Embedding (TM-RoPE), which extends the Multimodal Rotary Position Embedding (M-RoPE) [8] by incorporating absolute temporal information. TM-RoPE factorizes the conventional rotary position embedding into three distinct dimensions: temporal, height, and width. In the original M-RoPE formulation, temporal dependencies are modeled using the initial 16 rotary angles, which correspond to higher frequencies and exhibit stronger oscillatory patterns. While this design is effective for capturing fine-grained local temporal variations, it can impede the model’s ability to extrapolate over extended sequences. To address this limitation, we introduce a modified allocation of rotary angles. Specifically, the temporal, height, and width dimensions are interleaved and assigned 24, 20, and 20 rotary angles, respectively. This redistribution fosters a more balanced representation of both local semantics and long-range dependencies, thereby enhancing the model’s overall performance. The application of TM-RoPE is tailored to the specific modality of the input data. For text inputs, the three components share identical position identifiers, rendering TM-RoPE functionally equivalent to a one-dimensional RoPE [47]. Similarly, audio inputs utilize shared position IDs but are further augmented with absolute temporal encodings, where each temporal ID corresponds to a duration of 80 ms. For image data, a constant temporal ID is assigned to all visual tokens, while their distinct row and column positions determine the height and width IDs.
 
 In the context of multimodal audiovisual streams, the audio component is encoded with a temporal ID for every 80 ms. The video is treated as a sequence of frames with monotonically increasing temporal IDs that are dynamically adjusted based on their actual timestamps to ensure a consistent temporal resolution of 80 ms per ID. The height and width IDs for video frames are assigned in the same manner as for still images. To prevent positional conflicts when processing multiple modalities, the position numbering is made contiguous, with each subsequent modality commencing from one plus the maximum position ID of the preceding modality. This refined approach to positional encoding enables the model to effectively integrate and jointly model information from diverse modalities. In a departure from Qwen2.5-Omni, which segments audiovisual representations into fixed 2-second chunks, Qwen3-Omni directly aligns these representations using their temporal IDs, which are explicitly anchored to absolute time. This design choice affords the model the flexibility to support streaming inputs of arbitrary duration.
 
@@ -82,7 +82,7 @@ In the context of multimodal audiovisual streams, the audio component is encoded
 
 For speech synthesis in multi-turn dialogues, our Talker module is conditioned on a rich context inherited from a "Thinker" component, comprising historical textual tokens, multimodal representations, and the current turn’s streamed text. This reliance on long-context information is critical, as high-fidelity speech synthesis must adapt acoustic attributes like prosody, loudness, and emotion to the ongoing discourse, a principle well-established in context-aware generative models.
 
-Architecturally, our approach departs from Xu et al. \[60\] by operating directly on RVQ tokens. The Talker employs a hierarchical prediction scheme: the backbone ingests the aggregated codebook features of the current frame and uses a linear head to predict the zeroth codebook, after which a multi-token prediction (MTP) module generates all residual codebooks. This strategy enables the model to learn a complete representation of acoustic details, enhancing vocal expressivity. Consequently, waveform reconstruction is simplified to a lightweight causal ConvNet (Code2Wav), which significantly reduces inference latency and computational cost (FLOPs) while achieving superior audio fidelity compared to more complex DiT-based vocoders.
+Architecturally, our approach departs from Xu et al. [60] by operating directly on RVQ tokens. The Talker employs a hierarchical prediction scheme: the backbone ingests the aggregated codebook features of the current frame and uses a linear head to predict the zeroth codebook, after which a multi-token prediction (MTP) module generates all residual codebooks. This strategy enables the model to learn a complete representation of acoustic details, enhancing vocal expressivity. Consequently, waveform reconstruction is simplified to a lightweight causal ConvNet (Code2Wav), which significantly reduces inference latency and computational cost (FLOPs) while achieving superior audio fidelity compared to more complex DiT-based vocoders.
 
 ## 2.5 Designs for Streaming and Concurrency
 
@@ -90,12 +90,12 @@ In streaming audiovisual interaction scenarios, the first-packet latency is a cr
 
 | **Module** | **Architecture** | **Params** | **Streaming** |
 |:---|:--:|:--:|:--:|
-| Audio Encoder | AuT | 650M | $\checkmark$ |
-| Vision Encoder | SigLIP2-So400M | 540M | \- |
-| Thinker | MoE Transformer | 30B-A3B | $\checkmark$ |
-| Talker | MoE Transformer | 3B-A0.3B | $\checkmark$ |
-| MTP | Dense Transformer | 80M | $\checkmark$ |
-| Code2wav | ConvNet | 200M | $\checkmark$ |
+| Audio Encoder | AuT | 650M | ✓ |
+| Vision Encoder | SigLIP2-So400M | 540M | - |
+| Thinker | MoE Transformer | 30B-A3B | ✓ |
+| Talker | MoE Transformer | 3B-A0.3B | ✓ |
+| MTP | Dense Transformer | 80M | ✓ |
+| Code2wav | ConvNet | 200M | ✓ |
 | End-to-End First-Packet Latency: **234/547ms** |  |  |  |
 
 Table 1: **The architectural design of Qwen3-Omni-30B-A3B and the end-to-end first-packet latency for Audio/Video (ms).**
@@ -127,7 +127,7 @@ Both the MTP module and codec decoder are lightweight modules, which have low co
 
 Table 2: **Theoretical First-Packet Latency of Qwen3-Omni wit Different Concurrency.**
 
-Table 2 presents the theoretical first-packet latency for Qwen3-Omni under typical computational resources across varying concurrency scenarios. Experiments are conducted on the vLLM framework \[32\] to process concurrent audiovisual streams, with optimizations applied via *torch.compile* and CUDA Graph acceleration to the MTP Module and codec decoder. Several factors influence the total first-packet latency. First, the model sizes of Thinker and Talker impact their tail packet preprocessing latency (multi-modal data preprocessing and inference for Audio and Vision Encoder) and Time-To-First-Token (TTPT). Second, the architectures and sizes of the MTP Module and Codec Decoder affect their inference latency. Due to the sequential dependency between these components, the total first-packet latency represents the sum of these individual latencies. As shown in the results, the MoE architecture of Thinker and Talker ensures that their prefill latency and TTPT remain largely unaffected under high concurrency. Meanwhile, the lightweight design of the MTP Module and Codec Decoder minimizes their computational overhead, resulting in a lower impact on first-packet latency. Furthermore, after the initial packet is output and the model starts streaming audio synthesis, the 12.5Hz token rate Talker requires only one token to synthesize 80ms audio. Consequently, the Generation Real Time Factor (RTF) is calculated by dividing the sum of: (1) the time taken by Thinker and Talker to generate one token; and (2) the processing time per token for the MTP Module and Codec Decoder by 80ms. As demonstrated, the RTF consistently remains below 1 across varying concurrency levels, ensuring that users receive continuously streaming audio responses.
+Table 2 presents the theoretical first-packet latency for Qwen3-Omni under typical computational resources across varying concurrency scenarios. Experiments are conducted on the vLLM framework [32] to process concurrent audiovisual streams, with optimizations applied via *torch.compile* and CUDA Graph acceleration to the MTP Module and codec decoder. Several factors influence the total first-packet latency. First, the model sizes of Thinker and Talker impact their tail packet preprocessing latency (multi-modal data preprocessing and inference for Audio and Vision Encoder) and Time-To-First-Token (TTPT). Second, the architectures and sizes of the MTP Module and Codec Decoder affect their inference latency. Due to the sequential dependency between these components, the total first-packet latency represents the sum of these individual latencies. As shown in the results, the MoE architecture of Thinker and Talker ensures that their prefill latency and TTPT remain largely unaffected under high concurrency. Meanwhile, the lightweight design of the MTP Module and Codec Decoder minimizes their computational overhead, resulting in a lower impact on first-packet latency. Furthermore, after the initial packet is output and the model starts streaming audio synthesis, the 12.5Hz token rate Talker requires only one token to synthesize 80ms audio. Consequently, the Generation Real Time Factor (RTF) is calculated by dividing the sum of: (1) the time taken by Thinker and Talker to generate one token; and (2) the processing time per token for the MTP Module and Codec Decoder by 80ms. As demonstrated, the RTF consistently remains below 1 across varying concurrency levels, ensuring that users receive continuously streaming audio responses.
 
 # 3 Pretraining
 
@@ -143,7 +143,7 @@ Qwen3-Omni is pre-trained on a diverse dataset that encompasses multiple languag
 
 The pre-training of Qwen3-Omni is structured into three distinct stages. In the first stage, we lock the LLM parameters and focus on training the vision and audio encoders, utilizing a vast corpus of audio-text and image-text pairs to enhance semantic understanding within the LLM. In the second stage, we unfreeze all parameters and train with a wider range of multimodal data for more comprehensive learning. In the final stage, we use data with a sequence length of 32,768 to enhance the model’s ability to understand complex long-sequence data:
 
-1.  **Encoder Alignment Stage (S1)**: During the initial pretraining phase, the LLM component of Qwen3-Omni is initialized with parameters from Qwen3 \[63\], while the vision encoder is adopted from Qwen3-VL, and the audio encoder is initialized with AuT. The two encoders are trained separately on the fixed LLM, with both initially focusing on training their respective adapters before training the encoders. We abandon the stage used in \[9, 60\] where the encoder and adapter are trained jointly while keeping the LLM frozen, because this approach may cause the encoder to compensate for the limitations of the frozen LLM, which can lead to degraded perception capabilities.
+1.  **Encoder Alignment Stage (S1)**: During the initial pretraining phase, the LLM component of Qwen3-Omni is initialized with parameters from Qwen3 [63], while the vision encoder is adopted from Qwen3-VL, and the audio encoder is initialized with AuT. The two encoders are trained separately on the fixed LLM, with both initially focusing on training their respective adapters before training the encoders. We abandon the stage used in [9, 60] where the encoder and adapter are trained jointly while keeping the LLM frozen, because this approach may cause the encoder to compensate for the limitations of the frozen LLM, which can lead to degraded perception capabilities.
 
 2.  **General Stage (S2)**: The second phase of pretraining utilizes a large-scale dataset containing approximately 2 trillion tokens, with the following distribution across modalities: text (0.57 trillion), audio (0.77 trillion), image (0.82 trillion), video (0.05 trillion), and video-audio (0.05 trillion). During this stage, the introduction of more diverse multimodal data and tasks enhances the model’s understanding and interaction capabilities in auditory, visual, textual, and audiovisual information.
 
@@ -153,17 +153,17 @@ The pre-training of Qwen3-Omni is structured into three distinct stages. In the 
 
 ## 4.1 Thinker
 
-The post-training phase comprises a three-stage training process for Thinker, enabling Qwen3-Omni to possess instruction-following capabilities. The dataset, designed in the ChatML \[39\] format, includes pure text-based dialogue data, visual modality conversation data, audio modality conversation data, and mixed-modality conversation data.
+The post-training phase comprises a three-stage training process for Thinker, enabling Qwen3-Omni to possess instruction-following capabilities. The dataset, designed in the ChatML [39] format, includes pure text-based dialogue data, visual modality conversation data, audio modality conversation data, and mixed-modality conversation data.
 
 In the first stage, we introduce a lightweight Supervised Fine-Tuning (SFT) to bridge the gap between pretrained representations and downstream task requirements through targeted instruction optimization. SFT deliberately diverges from the pretraining data schema while maintaining architectural consistency with the pretrained model, enabling efficient knowledge transfer and preserving the completeness of the pretrained features.
 
-The second stage adopts the Strong-to-Weak Distillation pipeline as described in Qwen3 \[63\] to further improve model performance. This distillation process consists of two main phases:
+The second stage adopts the Strong-to-Weak Distillation pipeline as described in Qwen3 [63] to further improve model performance. This distillation process consists of two main phases:
 
 1.  **Off-policy Distillation**: In the initial phase, outputs generated by teacher models are combined to provide response distillation. This helps lightweight student models acquire fundamental reasoning abilities, establishing a strong foundation for subsequent on-policy training.
 
 2.  **On-policy Distillation**: In the second phase, the student model generates the responses based on sampled prompts. These on-policy sequences are then used for fine-tuning, where the student’s predicted logits are aligned with those of a teacher model (Qwen3-32B or Qwen3-235B-A22B) by minimizing the KL divergence.
 
-Finally, we leverage GSPO \[70\] to comprehensively enhance the model’s capabilities and stability across various modalities, including text, image, video, and audio. To provide feedback for the aforementioned modalities, we employ two different types of rewards:
+Finally, we leverage GSPO [70] to comprehensively enhance the model’s capabilities and stability across various modalities, including text, image, video, and audio. To provide feedback for the aforementioned modalities, we employ two different types of rewards:
 
 - **Rule-based Reward**: For verifiable multimodal tasks (e.g., mathematics, coding, instruction following), the reward signal is derived from a set of predefined rules. Well-designed rule-based rewards can assess the correctness of model outputs with high precision, preventing issues like reward hacking.
 
@@ -173,15 +173,15 @@ Finally, we leverage GSPO \[70\] to comprehensively enhance the model’s capab
 
 We introduce a four-stage training process for Talker, enabling Qwen3-Omni to generate speech response simultaneously with text. All training data is structured in the ChatML format to ensure consistency with Thinker.
 
-In the first stage, we leverage hundreds of millions of speech data with multimodal context to train Talker, establishing a monotonic mapping from multimodal representation to speech. In the second stage, we perform Continual Pretraining (CPT) with high-quality data, which alleviates hallucinations caused by noisy data in the first stage and significantly improve the quality of generated speech. Concurrently, we perform long-context training that enhances Talker’s ability to process extended and complex inputs and generate contextually appropriate speech response. In the third stage, to improve the generalization of multilingual speech generation and system stability, we construct preference pairs from diverse multilingual speech samples and optimize the model using Direct Preference Optimization (DPO) \[44\]. Finally, we apply speaker fine-tuning on the aforementioned base model, enabling Talker to adopt specific voices while refining the naturalness, expressiveness, and controllability of its speech response.
+In the first stage, we leverage hundreds of millions of speech data with multimodal context to train Talker, establishing a monotonic mapping from multimodal representation to speech. In the second stage, we perform Continual Pretraining (CPT) with high-quality data, which alleviates hallucinations caused by noisy data in the first stage and significantly improve the quality of generated speech. Concurrently, we perform long-context training that enhances Talker’s ability to process extended and complex inputs and generate contextually appropriate speech response. In the third stage, to improve the generalization of multilingual speech generation and system stability, we construct preference pairs from diverse multilingual speech samples and optimize the model using Direct Preference Optimization (DPO) [44]. Finally, we apply speaker fine-tuning on the aforementioned base model, enabling Talker to adopt specific voices while refining the naturalness, expressiveness, and controllability of its speech response.
 
 ## 4.3 Captioner
 
-Captioning is a foundational task in multimodal understanding, integral to the training and evaluation of large multimodal models. However, the vast majority of existing research has concentrated on visual captioning, largely neglecting the audio modality. This omission is significant, as auditory perception is a crucial component of human sensory experience and interaction with the world. To address this gap and facilitate more comprehensive research in multimodal perception, we introduce the Qwen3-Omni-30B-A3B-Captioner. This model was developed by fine-tuning the Qwen3-Omni-30B-A3B on a large-scale dataset of detailed audio descriptions. The resulting system generates detailed, low-hallucination captions for arbitrary audio inputs. The **Appendix** 9.2 provides qualitative results that demonstrate our model’s captioning capabilities across diverse acoustic scenarios.
+Captioning is a foundational task in multimodal understanding, integral to the training and evaluation of large multimodal models. However, the vast majority of existing research has concentrated on visual captioning, largely neglecting the audio modality. This omission is significant, as auditory perception is a crucial component of human sensory experience and interaction with the world. To address this gap and facilitate more comprehensive research in multimodal perception, we introduce the Qwen3-Omni-30B-A3B-Captioner. This model was developed by fine-tuning the Qwen3-Omni-30B-A3B on a large-scale dataset of detailed audio descriptions. The resulting system generates detailed, low-hallucination captions for arbitrary audio inputs. The **Appendix** 9.2 provides qualitative results that demonstrate our model’s captioning capabilities across diverse acoustic scenarios.
 
 # 5 Evaluation
 
-A comprehensive evaluation was performed on a suite of models, including Qwen3-Omni-30B-A3B-Instruct, Qwen3-Omni-30B-A3B-Thinking, and two in-house developed variants, designated Qwen3-Omni-Flash-Instruct and Qwen3-Omni-Flash-Thinking. These “Flash” models were designed to improve both computational efficiency and performance efficacy, integrating new functionalities, notably the support for various dialects. The evaluation results are divided into two main categories: understanding (X$\to$Text) and speech generation (X$\to$Speech).
+A comprehensive evaluation was performed on a suite of models, including Qwen3-Omni-30B-A3B-Instruct, Qwen3-Omni-30B-A3B-Thinking, and two in-house developed variants, designated Qwen3-Omni-Flash-Instruct and Qwen3-Omni-Flash-Thinking. These “Flash” models were designed to improve both computational efficiency and performance efficacy, integrating new functionalities, notably the support for various dialects. The evaluation results are divided into two main categories: understanding (X$\to$Text) and speech generation (X$\to$Speech).
 
 ## 5.1 Evaluation of X$\to$Text
 
@@ -189,19 +189,19 @@ In this section, we evaluate Qwen3-Omni’s ability to comprehend various multim
 
 #### Text$\to$Text
 
-Our evaluation of Qwen3-Omni on text $\to$ text primarily focuses on general tasks, reasoning ability, coding ability, alignment tasks, agent, and multilingual tasks. Specifically, we utilize MMLU-Redux \[25\] and GPQA \[45\] for general tasks, AIME25 \[2\] and ZebraLogic \[35\] for reasoning evaluation, MultiPL-E \[12\] for coding, IFEval \[71\], Creative Writing V3 \[42\] and WritingBench \[59\] for alignment tasks, BFCL-v3 \[61\] for agent evaluation, MultiIF \[29\] and PolyMath \[56\] for multilingual tasks.
+Our evaluation of Qwen3-Omni on text $\to$ text primarily focuses on general tasks, reasoning ability, coding ability, alignment tasks, agent, and multilingual tasks. Specifically, we utilize MMLU-Redux [25] and GPQA [45] for general tasks, AIME25 [2] and ZebraLogic [35] for reasoning evaluation, MultiPL-E [12] for coding, IFEval [71], Creative Writing V3 [42] and WritingBench [59] for alignment tasks, BFCL-v3 [61] for agent evaluation, MultiIF [29] and PolyMath [56] for multilingual tasks.
 
 #### Audio$\to$Text
 
-The evaluation can be categorized into basic audio tasks, including Automatic Speech Recognition (ASR), Speech-to-Text (S2TT), and Music Understanding, as well as advanced audio tasks, including Voice Chatting and Audio Reasoning. For music understanding, we use RUL-MuchoMusic \[68\] for a comprehensive evaluation of the music understanding capabilities of the model. We utilize MMAU \[46\] and MMSU \[52\] for audio reasoning tasks, VoiceBench \[14\] for voice-chatting tasks. We also employ multiple datasets including GTZAN \[51\], four subsets of MTG-Jamendo (MTG, \[10\]), and MagnaTagATune \[33\] to evaluate the model’s capabilities across various music information retrieval tasks including genre identification, emotion and theme recognition, instrument recognition and music keyword annotation. We follow the evaluation set composition in MARBLE \[65\] for GTZAN, MTG-Jamendo and MagnaTagATune.
+The evaluation can be categorized into basic audio tasks, including Automatic Speech Recognition (ASR), Speech-to-Text (S2TT), and Music Understanding, as well as advanced audio tasks, including Voice Chatting and Audio Reasoning. For music understanding, we use RUL-MuchoMusic [68] for a comprehensive evaluation of the music understanding capabilities of the model. We utilize MMAU [46] and MMSU [52] for audio reasoning tasks, VoiceBench [14] for voice-chatting tasks. We also employ multiple datasets including GTZAN [51], four subsets of MTG-Jamendo (MTG, [10]), and MagnaTagATune [33] to evaluate the model’s capabilities across various music information retrieval tasks including genre identification, emotion and theme recognition, instrument recognition and music keyword annotation. We follow the evaluation set composition in MARBLE [65] for GTZAN, MTG-Jamendo and MagnaTagATune.
 
 #### Vision$\to$Text
 
-The evaluation of the model’s vision-to-text capabilities encompasses a suite of benchmarks targeting diverse and challenging tasks. To assess performance in general visual question answering, the model is evaluated on MMStar \[13\], HallusionBench \[28\], and MM-MT-Bench \[1\]. For the specialized domain of mathematical and STEM reasoning, we utilize MathVista \[37\], MathVision \[53\], MMMU \[66\], and MMMU-Pro \[67\]. The model’s proficiency in document understanding is measured using the AI2D \[31\] and ChartQA \[38\] benchmarks. Furthermore, the model’s numerical reasoning and counting abilities are specifically tested on CountBench \[43\]. To evaluate performance on dynamic visual data, we report results on three long video understanding benchmarks: Video-MME \[24\], LVBench \[54\], and MLVU \[72\].
+The evaluation of the model’s vision-to-text capabilities encompasses a suite of benchmarks targeting diverse and challenging tasks. To assess performance in general visual question answering, the model is evaluated on MMStar [13], HallusionBench [28], and MM-MT-Bench [1]. For the specialized domain of mathematical and STEM reasoning, we utilize MathVista [37], MathVision [53], MMMU [66], and MMMU-Pro [67]. The model’s proficiency in document understanding is measured using the AI2D [31] and ChartQA [38] benchmarks. Furthermore, the model’s numerical reasoning and counting abilities are specifically tested on CountBench [43]. To evaluate performance on dynamic visual data, we report results on three long video understanding benchmarks: Video-MME [24], LVBench [54], and MLVU [72].
 
 #### AudioVisual Video$\to$Text
 
-To evaluate the model’s ability to process dynamic multi-modal information, we first assessed its performance on the WorldSense benchmark \[30\]. This benchmark is designed to measure the integration of visual and auditory signals, a foundational capability for operating in complex, open-world environments. To further examine the model’s higher-order cognitive functions, we then evaluated its performance on two audiovisual reasoning benchmarks: DailyOmni \[73\] and VideoHolmes \[16\].
+To evaluate the model’s ability to process dynamic multi-modal information, we first assessed its performance on the WorldSense benchmark [30]. This benchmark is designed to measure the integration of visual and auditory signals, a foundational capability for operating in complex, open-world environments. To further examine the model’s higher-order cognitive functions, we then evaluated its performance on two audiovisual reasoning benchmarks: DailyOmni [73] and VideoHolmes [16].
 
 ### 5.1.1 Performance of Text$\to$Text
 
@@ -214,50 +214,10 @@ We compare Qwen3-Omni with other leading large language models (thinking or inst
 <th style="text-align: center;"><em></em></th>
 <th style="text-align: left;"><em></em></th>
 <th style="text-align: center;"><strong>GPT-4o-0327</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Text <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-235B-A22B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Non Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Text <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Instruct-2507</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Text <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Instruct</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Text <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni-Flash</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Instruct</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Qwen3-235B-A22B</strong><br><strong>Non Thinking</strong></th>
+<th style="text-align: center;"><strong>Qwen3-30B-A3B</strong><br><strong>-Instruct-2507</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong><br><strong>-Instruct</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni-Flash</strong><br><strong>-Instruct</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -307,17 +267,7 @@ We compare Qwen3-Omni with other leading large language models (thinking or inst
 <td style="text-align: center;">81.5</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 4: <strong>Text <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Alignment</td>
-</tr>
-<tr>
-<td style="text-align: center;">Tasks</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Alignment<br>Tasks</td>
 <td style="text-align: left;">IFEval</td>
 <td style="text-align: center;">83.9</td>
 <td style="text-align: center;">83.2</td>
@@ -353,17 +303,7 @@ We compare Qwen3-Omni with other leading large language models (thinking or inst
 <td style="text-align: center;">65.0</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 4: <strong>Text <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Multilingual</td>
-</tr>
-<tr>
-<td style="text-align: center;">Tasks</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Multilingual<br>Tasks</td>
 <td style="text-align: left;">MultiIF</td>
 <td style="text-align: center;"><strong>70.4</strong></td>
 <td style="text-align: center;">70.2</td>
@@ -389,61 +329,11 @@ We compare Qwen3-Omni with other leading large language models (thinking or inst
 <tr>
 <th style="text-align: center;"><em></em></th>
 <th style="text-align: left;"><em></em></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Text <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Thinking and other reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.5-Flash</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Text <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Thinking and other reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-235B-A22B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Text <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Thinking and other reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Thinking-2507</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Text <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Thinking and other reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Text <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Thinking and other reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni-Flash</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Gemini-2.5-Flash</strong><br><strong>Thinking</strong></th>
+<th style="text-align: center;"><strong>Qwen3-235B-A22B</strong><br><strong>Thinking</strong></th>
+<th style="text-align: center;"><strong>Qwen3-30B-A3B</strong><br><strong>-Thinking-2507</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong><br><strong>-Thinking</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni-Flash</strong><br><strong>-Thinking</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -567,94 +457,14 @@ We compare Qwen3-Omni with other leading specialist and generalist models on ASR
 <thead>
 <tr>
 <th style="text-align: left;"></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Instruct with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-ASR</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Instruct with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Voxtral</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Mini</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Instruct with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Voxtral</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Small</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Instruct with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-4o</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Transcribe</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Instruct with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Instruct with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Omni</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Instruct with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-30B-A3B-Instruct</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Instruct with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Flash-Instruct</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Seed</strong><br><strong>-ASR</strong></th>
+<th style="text-align: center;"><strong>Voxtral</strong><br><strong>-Mini</strong></th>
+<th style="text-align: center;"><strong>Voxtral</strong><br><strong>-Small</strong></th>
+<th style="text-align: center;"><strong>GPT-4o</strong><br><strong>-Transcribe</strong></th>
+<th style="text-align: center;"><strong>Gemini-2.5</strong><br><strong>-Pro</strong></th>
+<th style="text-align: center;"><strong>Qwen2.5</strong><br><strong>-Omni</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni</strong><br><strong>-30B-A3B-Instruct</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni</strong><br><strong>-Flash-Instruct</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -670,17 +480,7 @@ We compare Qwen3-Omni with other leading specialist and generalist models on ASR
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 6: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Instruct with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Wenetspeech</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>net</em>|<em>meeting</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Wenetspeech<br><em>net</em>|<em>meeting</em></td>
 <td style="text-align: center;">4.66|<strong>5.69</strong></td>
 <td style="text-align: center;">24.30|31.53</td>
 <td style="text-align: center;">20.33|26.08</td>
@@ -691,17 +491,7 @@ We compare Qwen3-Omni with other leading specialist and generalist models on ASR
 <td style="text-align: center;"><strong>4.62</strong>|5.75</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 6: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Instruct with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Librispeech</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>clean</em> | <em>other</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Librispeech<br><em>clean</em> | <em>other</em></td>
 <td style="text-align: center;">1.58|2.84</td>
 <td style="text-align: center;">1.88|4.12</td>
 <td style="text-align: center;">1.56|3.30</td>
@@ -767,17 +557,7 @@ We compare Qwen3-Omni with other leading specialist and generalist models on ASR
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 6: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Instruct with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Fleurs-avg</td>
-</tr>
-<tr>
-<td style="text-align: left;">(19 lang)</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Fleurs-avg<br>(19 lang)</td>
 <td style="text-align: center;">-</td>
 <td style="text-align: center;">15.67</td>
 <td style="text-align: center;">8.09</td>
@@ -893,94 +673,14 @@ Additionally, on VoiceBench shown in Table 7, Qwen3-Omni-Thinking achieves an im
 <thead>
 <tr>
 <th style="text-align: left;"></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Voice interaction and audio reasoning performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-4o</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Audio</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Voice interaction and audio reasoning performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Voice interaction and audio reasoning performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Voice interaction and audio reasoning performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Omni</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Voice interaction and audio reasoning performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-30B-A3B-Instruct</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Voice interaction and audio reasoning performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-30B-A3B-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Voice interaction and audio reasoning performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Flash-Instruct</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Voice interaction and audio reasoning performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Flash-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>GPT-4o</strong><br><strong>-Audio</strong></th>
+<th style="text-align: center;"><strong>Gemini-2.5</strong><br><strong>-Flash</strong></th>
+<th style="text-align: center;"><strong>Gemini-2.5</strong><br><strong>-Pro</strong></th>
+<th style="text-align: center;"><strong>Qwen2.5</strong><br><strong>-Omni</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni</strong><br><strong>-30B-A3B-Instruct</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni</strong><br><strong>-30B-A3B-Thinking</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni</strong><br><strong>-Flash-Instruct</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni</strong><br><strong>-Flash-Thinking</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -1148,85 +848,18 @@ For music understanding, we compare Qwen3-Omni-Instruct with both generalist aud
 <thead>
 <tr>
 <th style="text-align: left;"></th>
-<th style="text-align: center;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Best Specialist</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Models</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-4o</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Audio</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Omni</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-30B-A3B-Instruct</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Flash-Instruct</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Best Specialist</strong><br><strong>Models</strong></th>
+<th style="text-align: center;"><strong>GPT-4o</strong><br><strong>-Audio</strong></th>
+<th style="text-align: center;"><strong>Gemini-2.5</strong><br><strong>-Pro</strong></th>
+<th style="text-align: center;"><strong>Qwen2.5</strong><br><strong>-Omni</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni</strong><br><strong>-30B-A3B-Instruct</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni</strong><br><strong>-Flash-Instruct</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">RUL-MuchoMusic</td>
-<td style="text-align: center;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
 <td style="text-align: center;">47.6 (Audio Flamingo 3)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">36.1</td>
 <td style="text-align: center;">49.4</td>
 <td style="text-align: center;">47.3</td>
@@ -1234,25 +867,8 @@ For music understanding, we compare Qwen3-Omni-Instruct with both generalist aud
 <td style="text-align: center;"><strong>52.1</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">GTZAN</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Acc.</em></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
+<td style="text-align: left;">GTZAN<br><em>Acc.</em></td>
 <td style="text-align: center;">87.9 (CLaMP 3)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">76.5</td>
 <td style="text-align: center;">81.0</td>
 <td style="text-align: center;">81.7</td>
@@ -1260,25 +876,8 @@ For music understanding, we compare Qwen3-Omni-Instruct with both generalist aud
 <td style="text-align: center;"><strong>93.1</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">MTG Genre</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Micro F1</em></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
+<td style="text-align: left;">MTG Genre<br><em>Micro F1</em></td>
 <td style="text-align: center;">35.8 (MuQ-MuLan)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">25.3</td>
 <td style="text-align: center;">32.6</td>
 <td style="text-align: center;">32.5</td>
@@ -1286,25 +885,8 @@ For music understanding, we compare Qwen3-Omni-Instruct with both generalist aud
 <td style="text-align: center;"><strong>39.5</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">MTG Mood/Theme</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Micro F1</em></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
+<td style="text-align: left;">MTG Mood/Theme<br><em>Micro F1</em></td>
 <td style="text-align: center;">10.9 (MuQ-MuLan)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">11.3</td>
 <td style="text-align: center;">14.1</td>
 <td style="text-align: center;">8.9</td>
@@ -1312,25 +894,8 @@ For music understanding, we compare Qwen3-Omni-Instruct with both generalist aud
 <td style="text-align: center;"><strong>21.7</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">MTG Instrument</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Micro F1</em></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
+<td style="text-align: left;">MTG Instrument<br><em>Micro F1</em></td>
 <td style="text-align: center;">39.8 (MuQ-MuLan)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">34.2</td>
 <td style="text-align: center;">33.0</td>
 <td style="text-align: center;">22.6</td>
@@ -1338,25 +903,8 @@ For music understanding, we compare Qwen3-Omni-Instruct with both generalist aud
 <td style="text-align: center;"><strong>40.7</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">MTG Top50</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Micro F1</em></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
+<td style="text-align: left;">MTG Top50<br><em>Micro F1</em></td>
 <td style="text-align: center;">33.2 (MuQ-MuLan)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">25.0</td>
 <td style="text-align: center;">26.1</td>
 <td style="text-align: center;">21.6</td>
@@ -1364,25 +912,8 @@ For music understanding, we compare Qwen3-Omni-Instruct with both generalist aud
 <td style="text-align: center;"><strong>36.9</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">MagnaTagATune</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Micro F1</em></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 8: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Instruct with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
+<td style="text-align: left;">MagnaTagATune<br><em>Micro F1</em></td>
 <td style="text-align: center;">41.6 (MuQ)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">29.2</td>
 <td style="text-align: center;">28.1</td>
 <td style="text-align: center;">30.1</td>
@@ -1403,55 +934,11 @@ To assess its capabilities, we evaluated the performance of Qwen3-Omni-Thinking 
 <thead>
 <tr>
 <th style="text-align: left;"><strong>Datasets</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 9: <strong>Vision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT4-o</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 9: <strong>Vision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.0-Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 9: <strong>Vision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen2.5-VL</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>72B</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 9: <strong>Vision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Instruct</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 9: <strong>Vision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni-Flash</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Instruct</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>GPT4-o</strong></th>
+<th style="text-align: center;"><strong>Gemini-2.0-Flash</strong></th>
+<th style="text-align: center;"><strong>Qwen2.5-VL</strong><br><strong>72B</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong><br><strong>-Instruct</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni-Flash</strong><br><strong>-Instruct</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -1607,47 +1094,10 @@ To assess its capabilities, we evaluated the performance of Qwen3-Omni-Thinking 
 <thead>
 <tr>
 <th style="text-align: left;"><strong>Datasets</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 10: <strong>Vision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Thinking and other reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.5-Flash</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 10: <strong>Vision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Thinking and other reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>InternVL-3.5-241B-A28B</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 10: <strong>Vision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Thinking and other reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 10: <strong>Vision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Thinking and other reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni-Flash</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Gemini-2.5-Flash</strong><br><strong>-Thinking</strong></th>
+<th style="text-align: center;"><strong>InternVL-3.5-241B-A28B</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong><br><strong>-Thinking</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni-Flash</strong><br><strong>-Thinking</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -1790,55 +1240,11 @@ As is shown in Table 11, the experimental results validate the efficacy of Qwen3
 <tr>
 <th style="text-align: center;"></th>
 <th style="text-align: left;"><strong>Datasets</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: <strong>AudioVisual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Previous</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Open-source SoTA</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: <strong>AudioVisual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.5-Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: <strong>AudioVisual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen2.5-Omni</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: <strong>AudioVisual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Instruct</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: <strong>AudioVisual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-Instruct and other non-reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni-Flash</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Instruct</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Previous</strong><br><strong>Open-source SoTA</strong></th>
+<th style="text-align: center;"><strong>Gemini-2.5-Flash</strong></th>
+<th style="text-align: center;"><strong>Qwen2.5-Omni</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong><br><strong>-Instruct</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni-Flash</strong><br><strong>-Instruct</strong></th>
 <th style="text-align: center;"></th>
 </tr>
 </thead>
@@ -1862,50 +1268,10 @@ As is shown in Table 11, the experimental results validate the efficacy of Qwen3
 <tr>
 <th style="text-align: center;"></th>
 <th style="text-align: left;"><strong>Datasets</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 12: <strong>AudioVisual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-30B-A3B-Thinking and other reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Previous</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Open-source SoTA</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 12: <strong>AudioVisual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-30B-A3B-Thinking and other reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.5-Flash</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 12: <strong>AudioVisual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-30B-A3B-Thinking and other reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 12: <strong>AudioVisual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> Text performance of Qwen3-Omni-30B-A3B-Thinking and other reasoning baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni-Flash</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Previous</strong><br><strong>Open-source SoTA</strong></th>
+<th style="text-align: center;"><strong>Gemini-2.5-Flash</strong><br><strong>-Thinking</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong><br><strong>-Thinking</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni-Flash</strong><br><strong>-Thinking</strong></th>
 <th style="text-align: center;"></th>
 <th style="text-align: center;"></th>
 </tr>
@@ -1938,15 +1304,15 @@ As is shown in Table 11, the experimental results validate the efficacy of Qwen3
 
 In this section, we evaluate the speech generation capabilities of Qwen3-Omni. Due to the lack of relevant assessments, the evaluation of speech generation focuses primarily speech generation given texts, similarity to text-to-speech (TTS), on following three aspects:
 
-- **Zero-Shot Speech Generation**: We assess the content consistency (WER) and speaker similarity (SIM) of our model in zero-shot speech generation on SEED \[3\].
+- **Zero-Shot Speech Generation**: We assess the content consistency (WER) and speaker similarity (SIM) of our model in zero-shot speech generation on SEED [3].
 
-- **Multilingual Speech Generation**: We assess the content consistency and speaker similarity of our model in zero-shot multilingual speech generation on MiniMax multilingual test set \[69\].
+- **Multilingual Speech Generation**: We assess the content consistency and speaker similarity of our model in zero-shot multilingual speech generation on MiniMax multilingual test set [69].
 
-- **Cross-Lingual Speech Generation**: We assess the content consistency of our model in zero-shot cross-lingual speech generation on CV3-Eval \[21\].
+- **Cross-Lingual Speech Generation**: We assess the content consistency of our model in zero-shot cross-lingual speech generation on CV3-Eval [21].
 
 ### 5.2.1 Evaluation of Zero-Shot Speech Generation
 
-We compare the Qwen3-Omni with state-of-the-art zero-shot TTS systems. As shown in Table 13, Qwen3-Omni demonstrates highly competitive performance, highlighting its robust speech understanding and generation capabilities developed through pretraining and continual pretraining. Additionally, with reinforcement learning (RL) optimization, Qwen3-Omni yields significant improvements in generation stability, which achieves the best performance in the test-en set.
+We compare the Qwen3-Omni with state-of-the-art zero-shot TTS systems. As shown in Table 13, Qwen3-Omni demonstrates highly competitive performance, highlighting its robust speech understanding and generation capabilities developed through pretraining and continual pretraining. Additionally, with reinforcement learning (RL) optimization, Qwen3-Omni yields significant improvements in generation stability, which achieves the best performance in the test-en set.
 
 <table>
 <caption>Table 13: <strong>Zero-Shot Speech Generation on Seed-TTS Test Set. The highest scores are shown in bold.</strong></caption>
@@ -1964,17 +1330,7 @@ We compare the Qwen3-Omni with state-of-the-art zero-shot TTS systems. As shown 
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 13: <strong>Zero-Shot Speech Generation on Seed-TTS Test Set. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>SEED</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>test-zh</em> | <em>test-en</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><strong>SEED</strong><br><em>test-zh</em> | <em>test-en</em></td>
 <td style="text-align: left;">Seed-TTS<sub>ICL</sub> [3]</td>
 <td style="text-align: left;">1.11 | 2.24</td>
 </tr>
@@ -2046,30 +1402,10 @@ Qwen3-Omni supports speech generation across 10 languages. We evaluate its perfo
 <tbody>
 <tr>
 <td style="text-align: left;"><span>2-7</span></td>
-<td style="text-align: left;"><table>
-<caption>Table 14: <strong>Multilingual Speech Generation on MiniMax Multilingual Test Set. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-30B-A3B</strong></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;"><strong>Qwen3-Omni</strong><br><strong>-30B-A3B</strong></td>
 <td style="text-align: left;"><strong>MiniMax</strong></td>
 <td style="text-align: left;"><strong>ElevenLabs</strong></td>
-<td style="text-align: left;"><table>
-<caption>Table 14: <strong>Multilingual Speech Generation on MiniMax Multilingual Test Set. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-30B-A3B</strong></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;"><strong>Qwen3-Omni</strong><br><strong>-30B-A3B</strong></td>
 <td style="text-align: left;"><strong>MiniMax</strong></td>
 <td style="text-align: left;"><strong>ElevenLabs</strong></td>
 </tr>
@@ -2201,54 +1537,14 @@ Due to the prohibitive experimental cost, we could not conduct a comprehensive s
 <tr>
 <th style="text-align: center;"></th>
 <th style="text-align: left;"><strong>Datasets</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 16: <strong>We compare the performance of 30A3 models that are contemporaneous and identical in size in Qwen series. To ensure experimental rigor, all models were trained under the same schedule, using identical datasets for their respective modalities and exactly matched training compute (FLOPs).</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Base-202507</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 16: <strong>We compare the performance of 30A3 models that are contemporaneous and identical in size in Qwen series. To ensure experimental rigor, all models were trained under the same schedule, using identical datasets for their respective modalities and exactly matched training compute (FLOPs).</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-VL-30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Base-202507</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 16: <strong>We compare the performance of 30A3 models that are contemporaneous and identical in size in Qwen series. To ensure experimental rigor, all models were trained under the same schedule, using identical datasets for their respective modalities and exactly matched training compute (FLOPs).</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Base-202507</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Qwen3-30B-A3B</strong><br><strong>-Base-202507</strong></th>
+<th style="text-align: center;"><strong>Qwen3-VL-30B-A3B</strong><br><strong>-Base-202507</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni-30B-A3B</strong><br><strong>-Base-202507</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 16: <strong>We compare the performance of 30A3 models that are contemporaneous and identical in size in Qwen series. To ensure experimental rigor, all models were trained under the same schedule, using identical datasets for their respective modalities and exactly matched training compute (FLOPs).</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><em>General</em></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>Tasks</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><em>General</em><br><em>Tasks</em></td>
 <td style="text-align: left;">MMLU</td>
 <td style="text-align: center;">81.24</td>
 <td style="text-align: center;">-</td>
@@ -2283,17 +1579,7 @@ Due to the prohibitive experimental cost, we could not conduct a comprehensive s
 <td style="text-align: center;">83.53</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 16: <strong>We compare the performance of 30A3 models that are contemporaneous and identical in size in Qwen series. To ensure experimental rigor, all models were trained under the same schedule, using identical datasets for their respective modalities and exactly matched training compute (FLOPs).</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><em>Math &amp; STEAM</em></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>Tasks</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><em>Math &amp; STEAM</em><br><em>Tasks</em></td>
 <td style="text-align: left;">GSM8K</td>
 <td style="text-align: center;">90.83</td>
 <td style="text-align: center;">-</td>
@@ -2307,17 +1593,7 @@ Due to the prohibitive experimental cost, we could not conduct a comprehensive s
 <td style="text-align: center;">60.42</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 16: <strong>We compare the performance of 30A3 models that are contemporaneous and identical in size in Qwen series. To ensure experimental rigor, all models were trained under the same schedule, using identical datasets for their respective modalities and exactly matched training compute (FLOPs).</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><em>Coding</em></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>Tasks</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><em>Coding</em><br><em>Tasks</em></td>
 <td style="text-align: left;">EvalPlus</td>
 <td style="text-align: center;">69.70</td>
 <td style="text-align: center;">-</td>
@@ -2345,17 +1621,7 @@ Due to the prohibitive experimental cost, we could not conduct a comprehensive s
 <td style="text-align: center;"><strong>69.06</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 16: <strong>We compare the performance of 30A3 models that are contemporaneous and identical in size in Qwen series. To ensure experimental rigor, all models were trained under the same schedule, using identical datasets for their respective modalities and exactly matched training compute (FLOPs).</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><em>Multilingual</em></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>Tasks</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><em>Multilingual</em><br><em>Tasks</em></td>
 <td style="text-align: left;">MGSM</td>
 <td style="text-align: center;">78.75</td>
 <td style="text-align: center;">-</td>
@@ -2369,34 +1635,14 @@ Due to the prohibitive experimental cost, we could not conduct a comprehensive s
 <td style="text-align: center;">64.73</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 16: <strong>We compare the performance of 30A3 models that are contemporaneous and identical in size in Qwen series. To ensure experimental rigor, all models were trained under the same schedule, using identical datasets for their respective modalities and exactly matched training compute (FLOPs).</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><em>College-level</em></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>Problems</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><em>College-level</em><br><em>Problems</em></td>
 <td style="text-align: left;">MMMU<sub>val</sub></td>
 <td style="text-align: center;">-</td>
 <td style="text-align: center;">57.22</td>
 <td style="text-align: center;"><strong>59.33</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 16: <strong>We compare the performance of 30A3 models that are contemporaneous and identical in size in Qwen series. To ensure experimental rigor, all models were trained under the same schedule, using identical datasets for their respective modalities and exactly matched training compute (FLOPs).</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><em>General Visual</em></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>Question Answering</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><em>General Visual</em><br><em>Question Answering</em></td>
 <td style="text-align: left;">MMStar</td>
 <td style="text-align: center;">-</td>
 <td style="text-align: center;">67.2</td>
@@ -2410,17 +1656,7 @@ Due to the prohibitive experimental cost, we could not conduct a comprehensive s
 <td style="text-align: center;">71.89</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 16: <strong>We compare the performance of 30A3 models that are contemporaneous and identical in size in Qwen series. To ensure experimental rigor, all models were trained under the same schedule, using identical datasets for their respective modalities and exactly matched training compute (FLOPs).</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><em>OCR-related</em></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>Tasks</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><em>OCR-related</em><br><em>Tasks</em></td>
 <td style="text-align: left;">AI2D</td>
 <td style="text-align: center;">-</td>
 <td style="text-align: center;">85.88</td>
@@ -2462,17 +1698,7 @@ Due to the prohibitive experimental cost, we could not conduct a comprehensive s
 <td style="text-align: center;"><strong>86.0</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 16: <strong>We compare the performance of 30A3 models that are contemporaneous and identical in size in Qwen series. To ensure experimental rigor, all models were trained under the same schedule, using identical datasets for their respective modalities and exactly matched training compute (FLOPs).</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><em>Video Understanding</em></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>Tasks</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><em>Video Understanding</em><br><em>Tasks</em></td>
 <td style="text-align: left;">Video-MME<sub>w/o sub</sub></td>
 <td style="text-align: center;">-</td>
 <td style="text-align: center;">69.22</td>
@@ -2507,7 +1733,7 @@ For practical usage, Qwen3-Omni-30B-A3B offers strong text and vision capabiliti
 
 **Core Contributors:** Jin Xu, Zhifang Guo, Hangrui Hu, Yunfei Chu, Xiong Wang, Jinzheng He, Yuxuan Wang, Xian Shi, Ting He, Xinfa Zhu, Yuanjun Lv, Yongqi Wang, Dake Guo, He Wang, Linhan Ma, Pei Zhang, Xinyu Zhang, Hongkun Hao, Zishan Guo, Baosong Yang, Bin Zhang, Ziyang Ma, Xipin Wei, Shuai Bai, Keqin Chen, Xuejing Liu, Peng Wang, Mingkun Yang, Dayiheng Liu, Xingzhang Ren, Bo Zheng, Rui Men, Fan Zhou, Bowen Yu, Jianxin Yang, Le Yu, Jingren Zhou, Junyang Lin
 
-**Contributors[^1]:** An Yang, Anfeng Li, Bei Chen, Beichen Zhang, Bin Lin, Binyuan Hui, Bohan Wang, Buxiao Wu, Chenfei Wu, Cheng Chen, Chen Qiang, Chenhan Yuan, Chenhao Li, Chenxu Lv, Chujie Zheng, Daren Chen, Dayiheng Liu, Dake Guo, Fei Huang, Gezhengyang Zhu, Guangdong Zhou, Hang Zhang, Hongjian Tu, Humen Zhong, Jialong Zuo, Jianhong Tu, Jianwei Zhang, Jiayi Leng, Jing Zhou, Jingren Zhou, Kai Dang, Kexin Yang, Kun Yan, Laiwen Zheng, Lei Xie, Lianghao Deng, Lingchen Meng, Mei Li, Miao Hong, Mingfeng Xue, Minsheng Li, Mingze Li, Peiyang Zhang, Peng Liu, Pengfei Wang, Ruibin Yuan, Rui Hu, Ruiyang Xu, Qidong Huang, Qin Zhu, Que Shen, Shen Li, Shixuan Liu, Sibo Song, Siqi Zhang, Song Chen, Su Hao, Tianyi Tang, Wenbin Ge, Wentao Yao, Wei Ding, Wei Wang, Xiaodong Deng, Xiaotong Chen, Xiao Li, Xian Yang, Xinyao Niu, Xudong Guo, Xin Le, Xuechun Wang, Xutong Jin, Xuancheng Ren, Yang Fan, Yang Liu, Yang Su, Yantao Liu, Yi Wu, Yichang Zhang, Yilei Chen, Yiming Dong, Yinger Zhang, Yizhong Cao, Yuchong Sun, Yuezhang Wang, Yuhao Wang, Yuqiong Liu, Yuanzhi Zhu, Yuxiang Chen, Yuxuan Cai, Yuxuan Liu, Zeyu Cui, Zheng Li, Zhenghao Xing, Zhenru Zhang, Zihan Qiu, ZiYue Jiang, Zhaohai Li, Zhi Li, Zhibo Yang, Zhihai Wang, Zhipeng Zhou
+**Contributors<sup>1</sup>:** An Yang, Anfeng Li, Bei Chen, Beichen Zhang, Bin Lin, Binyuan Hui, Bohan Wang, Buxiao Wu, Chenfei Wu, Cheng Chen, Chen Qiang, Chenhan Yuan, Chenhao Li, Chenxu Lv, Chujie Zheng, Daren Chen, Dayiheng Liu, Dake Guo, Fei Huang, Gezhengyang Zhu, Guangdong Zhou, Hang Zhang, Hongjian Tu, Humen Zhong, Jialong Zuo, Jianhong Tu, Jianwei Zhang, Jiayi Leng, Jing Zhou, Jingren Zhou, Kai Dang, Kexin Yang, Kun Yan, Laiwen Zheng, Lei Xie, Lianghao Deng, Lingchen Meng, Mei Li, Miao Hong, Mingfeng Xue, Minsheng Li, Mingze Li, Peiyang Zhang, Peng Liu, Pengfei Wang, Ruibin Yuan, Rui Hu, Ruiyang Xu, Qidong Huang, Qin Zhu, Que Shen, Shen Li, Shixuan Liu, Sibo Song, Siqi Zhang, Song Chen, Su Hao, Tianyi Tang, Wenbin Ge, Wentao Yao, Wei Ding, Wei Wang, Xiaodong Deng, Xiaotong Chen, Xiao Li, Xian Yang, Xinyao Niu, Xudong Guo, Xin Le, Xuechun Wang, Xutong Jin, Xuancheng Ren, Yang Fan, Yang Liu, Yang Su, Yantao Liu, Yi Wu, Yichang Zhang, Yilei Chen, Yiming Dong, Yinger Zhang, Yizhong Cao, Yuchong Sun, Yuezhang Wang, Yuhao Wang, Yuqiong Liu, Yuanzhi Zhu, Yuxiang Chen, Yuxuan Cai, Yuxuan Liu, Zeyu Cui, Zheng Li, Zhenghao Xing, Zhenru Zhang, Zihan Qiu, ZiYue Jiang, Zhaohai Li, Zhi Li, Zhibo Yang, Zhihai Wang, Zhipeng Zhou
 
 # 9 Appendix
 
@@ -2520,94 +1746,14 @@ This section reports the performance of the Qwen3-Omni-thinking model on tasks p
 <thead>
 <tr>
 <th style="text-align: left;"></th>
-<th style="text-align: center;"><table>
-<caption>Table 17: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Thinking with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-ASR</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 17: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Thinking with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Voxtral</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Mini</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 17: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Thinking with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Voxtral</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Small</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 17: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Thinking with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-4o</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Transcribe</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 17: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Thinking with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 17: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Thinking with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Omni</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 17: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Thinking with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-30B-A3B-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 17: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Thinking with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Flash-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Seed</strong><br><strong>-ASR</strong></th>
+<th style="text-align: center;"><strong>Voxtral</strong><br><strong>-Mini</strong></th>
+<th style="text-align: center;"><strong>Voxtral</strong><br><strong>-Small</strong></th>
+<th style="text-align: center;"><strong>GPT-4o</strong><br><strong>-Transcribe</strong></th>
+<th style="text-align: center;"><strong>Gemini-2.5</strong><br><strong>-Pro</strong></th>
+<th style="text-align: center;"><strong>Qwen2.5</strong><br><strong>-Omni</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni</strong><br><strong>-30B-A3B-Thinking</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni</strong><br><strong>-Flash-Thinking</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -2623,17 +1769,7 @@ This section reports the performance of the Qwen3-Omni-thinking model on tasks p
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 17: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Thinking with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Wenetspeech</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>net</em>|<em>meeting</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Wenetspeech<br><em>net</em>|<em>meeting</em></td>
 <td style="text-align: center;">4.66 | 5.69</td>
 <td style="text-align: center;">24.30|31.53</td>
 <td style="text-align: center;">20.33|26.08</td>
@@ -2644,17 +1780,7 @@ This section reports the performance of the Qwen3-Omni-thinking model on tasks p
 <td style="text-align: center;">6.85|8.42</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 17: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Thinking with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Librispeech</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>clean</em> | <em>other</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Librispeech<br><em>clean</em> | <em>other</em></td>
 <td style="text-align: center;">1.58 | 2.84</td>
 <td style="text-align: center;">1.88|4.12</td>
 <td style="text-align: center;">1.56|3.30</td>
@@ -2720,17 +1846,7 @@ This section reports the performance of the Qwen3-Omni-thinking model on tasks p
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 17: <strong>Transcription performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks (ASR &amp; S2TT), comparing Qwen3-Omni-Thinking with the baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Fleurs-avg</td>
-</tr>
-<tr>
-<td style="text-align: left;">(19 lang)</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Fleurs-avg<br>(19 lang)</td>
 <td style="text-align: center;">-</td>
 <td style="text-align: center;">15.67</td>
 <td style="text-align: center;">8.09</td>
@@ -2842,85 +1958,18 @@ The results encompass translations across 15 languages: Arabic, Cantonese, Chine
 <thead>
 <tr>
 <th style="text-align: left;"></th>
-<th style="text-align: center;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Best Specialist</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Models</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-4o</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Audio</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Omni</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-30B-A3B-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-Omni</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Flash-Thinking</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Best Specialist</strong><br><strong>Models</strong></th>
+<th style="text-align: center;"><strong>GPT-4o</strong><br><strong>-Audio</strong></th>
+<th style="text-align: center;"><strong>Gemini-2.5</strong><br><strong>-Pro</strong></th>
+<th style="text-align: center;"><strong>Qwen2.5</strong><br><strong>-Omni</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni</strong><br><strong>-30B-A3B-Thinking</strong></th>
+<th style="text-align: center;"><strong>Qwen3-Omni</strong><br><strong>-Flash-Thinking</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">RUL-MuchoMusic</td>
-<td style="text-align: center;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
 <td style="text-align: center;">47.6 (Audio Flamingo 3)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">36.1</td>
 <td style="text-align: center;"><strong>49.4</strong></td>
 <td style="text-align: center;">47.3</td>
@@ -2928,25 +1977,8 @@ The results encompass translations across 15 languages: Arabic, Cantonese, Chine
 <td style="text-align: center;">48.4</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">GTZAN</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Acc.</em></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
+<td style="text-align: left;">GTZAN<br><em>Acc.</em></td>
 <td style="text-align: center;">87.9 (CLaMP 3)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">76.5</td>
 <td style="text-align: center;">81.0</td>
 <td style="text-align: center;">81.7</td>
@@ -2954,25 +1986,8 @@ The results encompass translations across 15 languages: Arabic, Cantonese, Chine
 <td style="text-align: center;"><strong>89.0</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">MTG Genre</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Micro F1</em></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
+<td style="text-align: left;">MTG Genre<br><em>Micro F1</em></td>
 <td style="text-align: center;"><strong>35.8</strong> (MuQ-MuLan)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">25.3</td>
 <td style="text-align: center;">32.6</td>
 <td style="text-align: center;">32.5</td>
@@ -2980,25 +1995,8 @@ The results encompass translations across 15 languages: Arabic, Cantonese, Chine
 <td style="text-align: center;">33.0</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">MTG Mood/Theme</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Micro F1</em></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
+<td style="text-align: left;">MTG Mood/Theme<br><em>Micro F1</em></td>
 <td style="text-align: center;">10.9 (MuQ-MuLan)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">11.3</td>
 <td style="text-align: center;">14.1</td>
 <td style="text-align: center;">8.9</td>
@@ -3006,25 +2004,8 @@ The results encompass translations across 15 languages: Arabic, Cantonese, Chine
 <td style="text-align: center;"><strong>15.4</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">MTG Instrument</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Micro F1</em></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
+<td style="text-align: left;">MTG Instrument<br><em>Micro F1</em></td>
 <td style="text-align: center;"><strong>39.8</strong> (MuQ-MuLan)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">34.2</td>
 <td style="text-align: center;">33.0</td>
 <td style="text-align: center;">22.6</td>
@@ -3032,25 +2013,8 @@ The results encompass translations across 15 languages: Arabic, Cantonese, Chine
 <td style="text-align: center;">36.4</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">MTG Top50</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Micro F1</em></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
+<td style="text-align: left;">MTG Top50<br><em>Micro F1</em></td>
 <td style="text-align: center;"><strong>33.2</strong> (MuQ-MuLan)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">25.0</td>
 <td style="text-align: center;">26.1</td>
 <td style="text-align: center;">21.6</td>
@@ -3058,25 +2022,8 @@ The results encompass translations across 15 languages: Arabic, Cantonese, Chine
 <td style="text-align: center;">29.3</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;">MagnaTagATune</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Micro F1</em></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 18: <strong>Music understanding performance for Audio<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>Text tasks, comparing Qwen3-Omni-Thinking with baselines. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
+<td style="text-align: left;">MagnaTagATune<br><em>Micro F1</em></td>
 <td style="text-align: center;"><strong>41.6</strong> (MuQ)</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">29.2</td>
 <td style="text-align: center;">28.1</td>
 <td style="text-align: center;">30.1</td>
@@ -3095,11 +2042,11 @@ After a brief, deliberate pause, the speaker shifts to a more self-deprecating y
 Throughout the speech, the recording remains clean and undistorted, with no background noises, environmental cues, or audience sounds. The voice is centrally positioned in the stereo field, and the use of reverb and EQ creates a sense of theatricality and spatial depth, while the electronic hiss and hum are subtle but present, hinting at professional studio equipment and post-processing. The clip concludes with a sudden, complete cut to silence, with no trailing sounds or fade-out, indicating a deliberate and precise edit.\
 In summary, this audio features a single male speaker delivering a self-introductory monologue in Mandarin, portraying the legendary Taoist figure Taiyi Zhenren in a comedic, over-the-top manner. The performance blends exaggerated bravado with self-deprecating humor, employing dramatic inflection, expressive pacing, and professional studio production to create a memorable, entertaining character portrayal. The absence of background noise and the clean, intentional editing reinforce the clip’s crafted, theatrical nature, making it suitable for online content, podcasts, or digital entertainment aimed at a modern, culturally literate audience.
 
-The audio clip is a highly produced, cinematic soundscape, lasting 25 seconds, designed to evoke intense drama and imminent danger. It begins with a deep, resonant musical drone and a sharp, metallic clank, immediately establishing a mood of tension and foreboding. A slow, rhythmic, and ominous beat joins, layered with swelling orchestral strings and synthetic textures that build suspense and a sense of scale.Around the 9-second mark, the soundscape explodes with the thunderous, mechanical roar of a massive engine, its deep, percussive pulses dominating the mix. This is accompanied by a high-pitched, metallic screech, suggesting immense machinery in motion or under strain. The orchestral music intensifies, becoming more urgent and climactic, with the addition of a high-frequency electronic whine that adds to the feeling of technological threat.\
+The audio clip is a highly produced, cinematic soundscape, lasting 25 seconds, designed to evoke intense drama and imminent danger. It begins with a deep, resonant musical drone and a sharp, metallic clank, immediately establishing a mood of tension and foreboding. A slow, rhythmic, and ominous beat joins, layered with swelling orchestral strings and synthetic textures that build suspense and a sense of scale. Around the 9-second mark, the soundscape explodes with the thunderous, mechanical roar of a massive engine, its deep, percussive pulses dominating the mix. This is accompanied by a high-pitched, metallic screech, suggesting immense machinery in motion or under strain. The orchestral music intensifies, becoming more urgent and climactic, with the addition of a high-frequency electronic whine that adds to the feeling of technological threat.\
 At the 15-second point, a colossal, explosive impact occurs, characterized by a sharp, high-frequency crack followed by a deep, resonant boom. The sound of shattering and debris fills the space, with reverberation suggesting a vast, hard-walled environment—perhaps a hangar, tunnel, or industrial facility. The orchestral music reaches its peak, becoming chaotic and overwhelming, before abruptly ceasing at the 19-second mark.\
 Immediately after the impact, the focus shifts to the sounds of a single person: heavy, strained breathing, the rustle of heavy fabric, and a low groan. These sounds, recorded with close-mic clarity and natural reverberation, indicate the individual is recovering from exertion or injury, likely amidst the aftermath of the catastrophic event. There are no spoken words, but the vocalizations and physical sounds strongly suggest the presence of a male character.\
 Throughout the clip, there are no voices, dialogue, or environmental cues that would suggest a specific culture, language, or geographic setting. The orchestral and electronic musical elements are universal to modern action, sci-fi, and thriller genres, and the production values are consistent with contemporary Hollywood or AAA video game trailers.\
-In summary, the audio is a tightly crafted, non-verbal scene of a catastrophic event—likely a crash, explosion, or mechanical disaster—in a vast, industrial or futuristic setting, immediately followed by the physical and emotional aftermath of a single survivor. The absence of speech, combined with the orchestration, sound design, and spatial cues, positions the clip as a generic but highly effective trailer or scene cue for a dramatic, action-oriented media product.\
+In summary, the audio is a tightly crafted, non-verbal scene of a catastrophic event—likely a crash, explosion, or mechanical disaster—in a vast, industrial or futuristic setting, immediately followed by the physical and emotional aftermath of a single survivor. The absence of speech, combined with the orchestration, sound design, and spatial cues, positions the clip as a generic but highly effective trailer or scene cue for a dramatic, action-oriented media product.
 
 The audio begins with a deep, resonant metallic clang, immediately followed by a powerful, low-frequency rumble that evokes the sound of a massive engine or heavy machinery. The space is acoustically vast, with long reverberation tails and a faint, high-pitched whine, suggesting a colossal, metallic environment such as a spaceship hangar or a vast industrial chamber. A mechanical whirring sound emerges, layered with metallic clanking and grinding, creating the impression of a large vehicle or portal activating. These sounds are punctuated by a sharp, high-frequency crackle, reminiscent of electrical arcs or energy discharges, further reinforcing the technological setting. The mechanical noises intensify, with rapid, high-pitched metallic screeches and impacts that imply the movement or collision of massive metal components.\
 Suddenly, the mechanical sounds fade, and the ambient rumble persists, revealing a subtle, high-frequency hiss—possibly from an air filtration system or atmospheric turbulence—while the vastness of the space remains evident through lingering echoes. A female voice, distant and high-pitched, emerges with a plaintive, childlike tone, asking, "Are we there yet?" Her speech is slightly muffled and reverberant, indicating she is physically separated from the microphone, likely inside the vehicle or machinery. This is followed by a deeper, gravelly male voice, close to the microphone, responding with a gruff, impatient tone: "We get there when we get there." His voice is clear and assertive, contrasting with the female’s, and the exchange is typical of familial banter.\
@@ -3111,7 +2058,7 @@ In summary, the audio presents a dynamic, high-fidelity soundscape of a massive,
 
 [1] Pravesh Agrawal, Szymon Antoniak, Emma Bou Hanna, Baptiste Bout, Devendra Chaplot, Jessica Chudnovsky, Diogo Costa, Baudouin De Monicault, Saurabh Garg, Theophile Gervet, Soham Ghosh, Amélie Héliou, Paul Jacob, Albert Q. Jiang, Kartik Khandelwal, Timothée Lacroix, Guillaume Lample, Diego Las Casas, Thibaut Lavril, Teven Le Scao, Andy Lo, William Marshall, Louis Martin, Arthur Mensch, Pavankumar Muddireddy, Valera Nemychnikova, Marie Pellat, Patrick Von Platen, Nikhil Raghuraman, Baptiste Rozière, Alexandre Sablayrolles, Lucile Saulnier, Romain Sauvestre, Wendy Shang, Roman Soletskyi, Lawrence Stewart, Pierre Stock, Joachim Studnia, Sandeep Subramanian, Sagar Vaze, Thomas Wang, and Sophia Yang. Pixtral 12b, 2024. URL <https://arxiv.org/abs/2410.07073>.
 
-[2] AIME. problems and solutions, 2025. URL <https://artofproblemsolving.com/wiki/index.php/AIME_Problems_and_Solutions>.
+[2] AIME. AIME problems and solutions, 2025. URL <https://artofproblemsolving.com/wiki/index.php/AIME_Problems_and_Solutions>.
 
 [3] Philip Anastassiou, Jiawei Chen, Jitong Chen, Yuanzhe Chen, Zhuo Chen, Ziyi Chen, Jian Cong, Lelai Deng, Chuang Ding, Lu Gao, et al. Seed-tts: A family of high-quality versatile speech generation models. *arXiv preprint arXiv:2406.02430*, 2024.
 
@@ -3123,7 +2070,7 @@ In summary, the audio presents a dynamic, high-fidelity soundscape of a massive,
 
 [7] Jinze Bai, Shuai Bai, Yunfei Chu, Zeyu Cui, Kai Dang, Xiaodong Deng, Yang Fan, Wenbin Ge, Yu Han, Fei Huang, Binyuan Hui, Luo Ji, Mei Li, Junyang Lin, Runji Lin, Dayiheng Liu, Gao Liu, Chengqiang Lu, Keming Lu, Jianxin Ma, Rui Men, Xingzhang Ren, Xuancheng Ren, Chuanqi Tan, Sinan Tan, Jianhong Tu, Peng Wang, Shijie Wang, Wei Wang, Shengguang Wu, Benfeng Xu, Jin Xu, An Yang, Hao Yang, Jian Yang, Shusheng Yang, Yang Yao, Bowen Yu, Hongyi Yuan, Zheng Yuan, Jianwei Zhang, Xingxuan Zhang, Yichang Zhang, Zhenru Zhang, Chang Zhou, Jingren Zhou, Xiaohuan Zhou, and Tianhang Zhu. Qwen technical report. *CoRR*, abs/2309.16609, 2023.
 
-[8] Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan Tan, Peng Wang, Junyang Lin, Chang Zhou, and Jingren Zhou. : A frontier large vision-language model with versatile abilities. *CoRR*, abs/2308.12966, 2023.
+[8] Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan Tan, Peng Wang, Junyang Lin, Chang Zhou, and Jingren Zhou. Qwen-VL: A frontier large vision-language model with versatile abilities. *CoRR*, abs/2308.12966, 2023.
 
 [9] Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, et al. Qwen2. 5-vl technical report. *arXiv preprint arXiv:2502.13923*, 2025.
 
@@ -3131,7 +2078,7 @@ In summary, the audio presents a dynamic, high-fidelity soundscape of a massive,
 
 [11] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et al. Language models are few-shot learners. In *NeurIPS*, 2020.
 
-[12] Federico Cassano, John Gouwar, Daniel Nguyen, Sydney Nguyen, Luna Phipps-Costin, Donald Pinckney, Ming-Ho Yee, Yangtian Zi, Carolyn Jane Anderson, Molly Q. Feldman, Arjun Guha, Michael Greenberg, and Abhinav Jangda. : A scalable and polyglot approach to benchmarking neural code generation. *IEEE Trans. Software Eng.*, 49 (7): 3675–3691, 2023.
+[12] Federico Cassano, John Gouwar, Daniel Nguyen, Sydney Nguyen, Luna Phipps-Costin, Donald Pinckney, Ming-Ho Yee, Yangtian Zi, Carolyn Jane Anderson, Molly Q. Feldman, Arjun Guha, Michael Greenberg, and Abhinav Jangda. MultiPL-E: A scalable and polyglot approach to benchmarking neural code generation. *IEEE Trans. Software Eng.*, 49 (7): 3675-3691, 2023.
 
 [13] Lin Chen, Jinsong Li, Xiaoyi Dong, Pan Zhang, Yuhang Zang, Zehui Chen, Haodong Duan, Jiaqi Wang, Yu Qiao, Dahua Lin, et al. Are we on the right way for evaluating large vision-language models? *arXiv:2403.20330*, 2024.
 
@@ -3141,7 +2088,7 @@ In summary, the audio presents a dynamic, high-fidelity soundscape of a massive,
 
 [16] Junhao Cheng, Yuying Ge, Teng Wang, Yixiao Ge, Jing Liao, and Ying Shan. Video-holmes: Can MLLM think like holmes for complex video reasoning? *CoRR*, abs/2505.21374, 2025.
 
-[17] Yunfei Chu, Jin Xu, Xiaohuan Zhou, Qian Yang, Shiliang Zhang, Zhijie Yan, Chang Zhou, and Jingren Zhou. : Advancing universal audio understanding via unified large-scale audio-language models. *CoRR*, abs/2311.07919, 2023.
+[17] Yunfei Chu, Jin Xu, Xiaohuan Zhou, Qian Yang, Shiliang Zhang, Zhijie Yan, Chang Zhou, and Jingren Zhou. Qwen-Audio: Advancing universal audio understanding via unified large-scale audio-language models. *CoRR*, abs/2311.07919, 2023.
 
 [18] Yunfei Chu, Jin Xu, Qian Yang, Haojie Wei, Xipin Wei, Zhifang Guo, Yichong Leng, Yuanjun Lv, Jinzheng He, Junyang Lin, et al. Qwen2-audio technical report. *arXiv preprint arXiv:2407.10759*, 2024.
 
@@ -3165,7 +2112,7 @@ In summary, the audio presents a dynamic, high-fidelity soundscape of a massive,
 
 [28] Tianrui Guan, Fuxiao Liu, Xiyang Wu, Ruiqi Xian, Zongxia Li, Xiaoyu Liu, Xijun Wang, Lichang Chen, Furong Huang, Yaser Yacoob, Dinesh Manocha, and Tianyi Zhou. Hallusionbench: An advanced diagnostic suite for entangled language hallucination and visual illusion in large vision-language models. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2024, Seattle, WA, USA, June 16-22, 2024*, pp. 14375–14385. IEEE, 2024.
 
-[29] Yun He, Di Jin, Chaoqi Wang, Chloe Bi, Karishma Mandyam, Hejia Zhang, Chen Zhu, Ning Li, Tengyu Xu, Hongjiang Lv, Shruti Bhosale, Chenguang Zhu, Karthik Abinav Sankararaman, Eryk Helenowski, Melanie Kambadur, Aditya Tayade, Hao Ma, Han Fang, and Sinong Wang. Multi-if: Benchmarking llms on multi-turn and multilingual instructions following. *CoRR*, abs/2410.15553, 2024. . URL <https://doi.org/10.48550/arXiv.2410.15553>.
+[29] Yun He, Di Jin, Chaoqi Wang, Chloe Bi, Karishma Mandyam, Hejia Zhang, Chen Zhu, Ning Li, Tengyu Xu, Hongjiang Lv, Shruti Bhosale, Chenguang Zhu, Karthik Abinav Sankararaman, Eryk Helenowski, Melanie Kambadur, Aditya Tayade, Hao Ma, Han Fang, and Sinong Wang. Multi-if: Benchmarking llms on multi-turn and multilingual instructions following. *CoRR*, abs/2410.15553, 2024. doi: 10.48550/ARXIV.2410.15553. URL <https://doi.org/10.48550/arXiv.2410.15553>.
 
 [30] Jack Hong, Shilin Yan, Jiayin Cai, Xiaolong Jiang, Yao Hu, and Weidi Xie. Worldsense: Evaluating real-world omnimodal understanding for multimodal llms. *CoRR*, abs/2502.04326, 2025.
 
@@ -3177,7 +2124,7 @@ In summary, the audio presents a dynamic, high-fidelity soundscape of a massive,
 
 [34] Junnan Li, Dongxu Li, Silvio Savarese, and Steven Hoi. Blip-2: Bootstrapping language-image pre-training with frozen image encoders and large language models. *arXiv:2301.12597*, 2023.
 
-[35] Bill Yuchen Lin, Ronan Le Bras, Kyle Richardson, Ashish Sabharwal, Radha Poovendran, Peter Clark, and Yejin Choi. : On the scaling limits of LLMs for logical reasoning. *CoRR*, abs/2502.01100, 2025.
+[35] Bill Yuchen Lin, Ronan Le Bras, Kyle Richardson, Ashish Sabharwal, Radha Poovendran, Peter Clark, and Yejin Choi. ZebraLogic: On the scaling limits of LLMs for logical reasoning. *CoRR*, abs/2502.01100, 2025.
 
 [36] Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee. Visual instruction tuning. *arXiv:2304.08485*, 2023.
 
@@ -3185,9 +2132,9 @@ In summary, the audio presents a dynamic, high-fidelity soundscape of a massive,
 
 [38] Ahmed Masry, Do Xuan Long, Jia Qing Tan, Shafiq Joty, and Enamul Hoque. Chartqa: A benchmark for question answering about charts with visual and logical reasoning. *arXiv:2203.10244*, 2022.
 
-[39] OpenAI. , 2022. URL <https://github.com/openai/openai-python/blob/e389823ba013a24b4c32ce38fa0bd87e6bccae94/chatml.md>.
+[39] OpenAI. ChatML, 2022. URL <https://github.com/openai/openai-python/blob/e389823ba013a24b4c32ce38fa0bd87e6bccae94/chatml.md>.
 
-[40] OpenAI. technical report. *CoRR*, abs/2303.08774, 2023.
+[40] OpenAI. GPT4 technical report. *CoRR*, abs/2303.08774, 2023.
 
 [41] OpenAI. Hello GPT-4o, 2024. URL <https://openai.com/index/hello-gpt-4o/>.
 
@@ -3197,7 +2144,7 @@ In summary, the audio presents a dynamic, high-fidelity soundscape of a massive,
 
 [44] Rafael Rafailov, Archit Sharma, Eric Mitchell, Christopher D. Manning, Stefano Ermon, and Chelsea Finn. Direct preference optimization: Your language model is secretly a reward model. In *NeurIPS*, 2023.
 
-[45] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. : A graduate-level Google-proof Q&A benchmark. *CoRR*, abs/2311.12022, 2023.
+[45] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. GPQA: A graduate-level Google-proof Q&A benchmark. *CoRR*, abs/2311.12022, 2023.
 
 [46] S Sakshi, Utkarsh Tyagi, Sonal Kumar, Ashish Seth, Ramaneswaran Selvakumar, Oriol Nieto, Ramani Duraiswami, Sreyan Ghosh, and Dinesh Manocha. Mmau: A massive multi-task audio understanding and reasoning benchmark, 2024. URL <https://arxiv.org/abs/2410.19168>.
 
@@ -3211,7 +2158,7 @@ In summary, the audio presents a dynamic, high-fidelity soundscape of a massive,
 
 [51] George Tzanetakis and Perry Cook. Musical genre classification of audio signals. *IEEE Transactions on speech and audio processing*, 10 (5): 293–302, 2002.
 
-[52] Dingdong Wang, Jincenzi Wu, Junan Li, Dongchao Yang, Xueyuan Chen, Tianhua Zhang, and Helen Meng. A massive multi-task spoken language understanding and reasoning benchmark. *CoRR*, abs/2506.04779, 2025. . URL <https://doi.org/10.48550/arXiv.2506.04779>.
+[52] Dingdong Wang, Jincenzi Wu, Junan Li, Dongchao Yang, Xueyuan Chen, Tianhua Zhang, and Helen Meng. MMSU: A massive multi-task spoken language understanding and reasoning benchmark. *CoRR*, abs/2506.04779, 2025. doi: 10.48550/ARXIV.2506.04779. URL <https://doi.org/10.48550/arXiv.2506.04779>.
 
 [53] Ke Wang, Junting Pan, Weikang Shi, Zimu Lu, Mingjie Zhan, and Hongsheng Li. Measuring multimodal mathematical reasoning with math-vision dataset. *arXiv:2402.14804*, 2024.
 
@@ -3219,13 +2166,13 @@ In summary, the audio presents a dynamic, high-fidelity soundscape of a massive,
 
 [55] Xinsheng Wang, Mingqi Jiang, Ziyang Ma, Ziyu Zhang, Songxiang Liu, Linqin Li, Zheng Liang, Qixi Zheng, Rui Wang, Xiaoqin Feng, Weizhen Bian, Zhen Ye, Sitong Cheng, Ruibin Yuan, Zhixian Zhao, Xinfa Zhu, Jiahao Pan, Liumeng Xue, Pengcheng Zhu, Yunlin Chen, Zhifei Li, Xie Chen, Lei Xie, Yike Guo, and Wei Xue. Spark-tts: An efficient llm-based text-to-speech model with single-stream decoupled speech tokens. *CoRR*, abs/2503.01710, 2025.
 
-[56] Yiming Wang, Pei Zhang, Jialong Tang, Haoran Wei, Baosong Yang, Rui Wang, Chenshu Sun, Feitong Sun, Jiran Zhang, Junxuan Wu, Qiqian Cang, Yichang Zhang, Fei Huang, Junyang Lin, Fei Huang, and Jingren Zhou. Polymath: Evaluating mathematical reasoning in multilingual contexts. *CoRR*, abs/2504.18428, 2025. . URL <https://doi.org/10.48550/arXiv.2504.18428>.
+[56] Yiming Wang, Pei Zhang, Jialong Tang, Haoran Wei, Baosong Yang, Rui Wang, Chenshu Sun, Feitong Sun, Jiran Zhang, Junxuan Wu, Qiqian Cang, Yichang Zhang, Fei Huang, Junyang Lin, Fei Huang, and Jingren Zhou. Polymath: Evaluating mathematical reasoning in multilingual contexts. *CoRR*, abs/2504.18428, 2025. doi: 10.48550/ARXIV.2504.18428. URL <https://doi.org/10.48550/arXiv.2504.18428>.
 
 [57] Yuancheng Wang, Haoyue Zhan, Liwei Liu, Ruihong Zeng, Haotian Guo, Jiachen Zheng, Qiang Zhang, Xueyao Zhang, Shunsi Zhang, and Zhizheng Wu. Maskgct: Zero-shot text-to-speech with masked generative codec transformer. *arXiv preprint arXiv:2409.00750*, 2024.
 
 [58] Shangda Wu, Zhancheng Guo, Ruibin Yuan, Junyan Jiang, Seungheon Doh, Gus Xia, Juhan Nam, Xiaobing Li, Feng Yu, and Maosong Sun. Clamp 3: Universal music information retrieval across unaligned modalities and unseen languages. *arXiv preprint arXiv:2502.10362*, 2025.
 
-[59] Yuning Wu, Jiahao Mei, Ming Yan, Chenliang Li, Shaopeng Lai, Yuran Ren, Zijia Wang, Ji Zhang, Mengyue Wu, Qin Jin, and Fei Huang. : A comprehensive benchmark for generative writing. *CoRR*, abs/2503.05244, 2025.
+[59] Yuning Wu, Jiahao Mei, Ming Yan, Chenliang Li, Shaopeng Lai, Yuran Ren, Zijia Wang, Ji Zhang, Mengyue Wu, Qin Jin, and Fei Huang. WritingBench: A comprehensive benchmark for generative writing. *CoRR*, abs/2503.05244, 2025.
 
 [60] Jin Xu, Zhifang Guo, Jinzheng He, Hangrui Hu, Ting He, Shuai Bai, Keqin Chen, Jialin Wang, Yang Fan, Kai Dang, et al. Qwen2. 5-omni technical report. *arXiv preprint arXiv:2503.20215*, 2025.
 
@@ -3251,7 +2198,7 @@ In summary, the audio presents a dynamic, high-fidelity soundscape of a massive,
 
 [71] Jeffrey Zhou, Tianjian Lu, Swaroop Mishra, Siddhartha Brahma, Sujoy Basu, Yi Luan, Denny Zhou, and Le Hou. Instruction-following evaluation for large language models. *CoRR*, abs/2311.07911, 2023.
 
-[72] Junjie Zhou, Yan Shu, Bo Zhao, Boya Wu, Zhengyang Liang, Shitao Xiao, Minghao Qin, Xi Yang, Yongping Xiong, Bo Zhang, Tiejun Huang, and Zheng Liu. benchmarking multi-task long video understanding. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2025, Nashville, TN, USA, June 11-15, 2025*, pp. 13691–13701. Computer Vision Foundation / IEEE, 2025.
+[72] Junjie Zhou, Yan Shu, Bo Zhao, Boya Wu, Zhengyang Liang, Shitao Xiao, Minghao Qin, Xi Yang, Yongping Xiong, Bo Zhang, Tiejun Huang, and Zheng Liu. MLVU: benchmarking multi-task long video understanding. In *IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2025, Nashville, TN, USA, June 11-15, 2025*, pp. 13691-13701. Computer Vision Foundation / IEEE, 2025.
 
 [73] Ziwei Zhou, Rui Wang, and Zuxuan Wu. Daily-omni: Towards audio-visual reasoning with temporal alignment across modalities. *CoRR*, abs/2505.17862, 2025.
 

@@ -20,21 +20,21 @@ Figure 1: Qwen3.8-Omni-Flash is a unified end-to-end model capable of processin
 
 # 1 Introduction
 
-Recent advances in reasoning models have made long-horizon agentic tasks increasingly feasible, with test-time computation emerging as a complementary axis of scaling \[52, 17, 27, 59\]. However, most existing agentic systems focus on software development, text-based knowledge work, graphical user interface interaction, or collaborative assistance, with multimodal capabilities used primarily for perception. This emphasis leaves a gap in support for video-centric, multimodal productivity workflows, such as agentic video editing, music video creation, and film production. These workflows require not only multimodal perception but also global planning, temporal reasoning, and the evaluation of coherence and quality in generated multimodal content. Moreover, long-form audiovisual understanding itself can benefit from agentic capabilities, including selective memory, narrative tracking, and targeted review of relevant segments. Motivated by these requirements and the limitations of existing systems, we investigate the potential of omni models to support agentic multimodal productivity.
+Recent advances in reasoning models have made long-horizon agentic tasks increasingly feasible, with test-time computation emerging as a complementary axis of scaling [52, 17, 27, 59]. However, most existing agentic systems focus on software development, text-based knowledge work, graphical user interface interaction, or collaborative assistance, with multimodal capabilities used primarily for perception. This emphasis leaves a gap in support for video-centric, multimodal productivity workflows, such as agentic video editing, music video creation, and film production. These workflows require not only multimodal perception but also global planning, temporal reasoning, and the evaluation of coherence and quality in generated multimodal content. Moreover, long-form audiovisual understanding itself can benefit from agentic capabilities, including selective memory, narrative tracking, and targeted review of relevant segments. Motivated by these requirements and the limitations of existing systems, we investigate the potential of omni models to support agentic multimodal productivity.
 
-To this end, we present Qwen3.8-Omni-Flash, Qwen’s latest native omnimodal MoE model, which supports reasoning over text, images, audio, and audiovisual content. The model follows the architecture of Qwen3.5-Omni Thinker \[58\], with a sparse MoE language backbone \[55\] and an upgraded AuT \[58\] designed to better capture spatial cues in audio. To develop the perceptual and reasoning capabilities required by multimodal productivity workflows, we first conduct native multimodal pretraining to strengthen unified perception and multimodal reasoning with long chains of thought. We then build on this foundation through post-training to enhance long-context reasoning and inference-time scaling. The post-training data and objectives emphasize long-horizon problems across text, vision, and audiovisual settings, spanning general reasoning, coding, and agentic workflows. To ground reasoning in environmental feedback, we complement static supervision with training in interactive environments, including executable code sandboxes and open harness-based interfaces. Finally, we apply multi-teacher distillation to consolidate domain-specialized and effort-specialized policies into a unified model for agentic multimodal productivity.
+To this end, we present Qwen3.8-Omni-Flash, Qwen’s latest native omnimodal MoE model, which supports reasoning over text, images, audio, and audiovisual content. The model follows the architecture of Qwen3.5-Omni Thinker [58], with a sparse MoE language backbone [55] and an upgraded AuT [58] designed to better capture spatial cues in audio. To develop the perceptual and reasoning capabilities required by multimodal productivity workflows, we first conduct native multimodal pretraining to strengthen unified perception and multimodal reasoning with long chains of thought. We then build on this foundation through post-training to enhance long-context reasoning and inference-time scaling. The post-training data and objectives emphasize long-horizon problems across text, vision, and audiovisual settings, spanning general reasoning, coding, and agentic workflows. To ground reasoning in environmental feedback, we complement static supervision with training in interactive environments, including executable code sandboxes and open harness-based interfaces. Finally, we apply multi-teacher distillation to consolidate domain-specialized and effort-specialized policies into a unified model for agentic multimodal productivity.
 
 Our primary objective for this generation of omni models is to improve agentic productivity. Achieving this objective requires addressing three key challenges: (i) video inputs incur substantial storage and transmission costs and require large token budgets, making long-form processing expensive in agentic workflows; (ii) most existing harnesses lack support for streaming audio and video inputs within the main model context; and (iii) productivity-oriented applications of omni models remain underexplored.
 
 To address the first challenge, we develop modules for information abstraction and on-demand access to multimodal content. Specifically, *Omni-Caption* and *Omni-Video2Note* convert videos into detailed captions and structured textual summaries, respectively; *Omni-Memory* supports agentic lazy loading of audiovisual content; and *Omni-Skill-Creator* transforms video tutorials or SOP-style content into executable skills that can be invoked by agent harnesses. Together, these modules reduce the need for dense processing of entire audiovisual inputs when abstracted information or selective retrieval suffices. To address the second challenge, we integrate these modules into *Qwen-MM-Plugins*, which provides a lightweight interface through which existing agent harnesses can access audiovisual capabilities. To address the third challenge, the plugin includes ready-to-use productivity modules, such as *Omni-Chatcut*, supporting applications including long-form audiovisual translation, film narration, and music video generation from audio tracks. All components are released as open source in *Qwen-MM-Plugin*, and Qwen3.8-Omni-Flash can operate either as a native multimodal main agent or as a sub-agent that invokes these tools.
 
-Critically, Qwen3.8-Omni-Flash supports sequences of up to one million tokens while maintaining text capabilities comparable to those of similarly sized text-only models and substantially improving omnimodal performance. Compared with its predecessor, Qwen3.5-Omni-Plus \[58\], it achieves an increase of more than 25% in the average score across 29 evaluations spanning audio reasoning, audiovisual reasoning, and audiovisual agent tasks. Estimated API input costs per hour of audio and audiovisual content are reduced by more than 98% and 93%, respectively.
+Critically, Qwen3.8-Omni-Flash supports sequences of up to one million tokens while maintaining text capabilities comparable to those of similarly sized text-only models and substantially improving omnimodal performance. Compared with its predecessor, Qwen3.5-Omni-Plus [58], it achieves an increase of more than 25% in the average score across 29 evaluations spanning audio reasoning, audiovisual reasoning, and audiovisual agent tasks. Estimated API input costs per hour of audio and audiovisual content are reduced by more than 98% and 93%, respectively.
 
 # 2 Model Design
 
 ## 2.1 Architecture
 
-Qwen3.8-Omni-Flash adopts the unified multimodal architecture, Thinker-Talker architecture, of the Qwen-Omni family \[54, 61, 58\]. Compared with Qwen3.5-Omni-Plus \[58\], Qwen3.8-Omni-Flash introduces several key improvements in scalability, alignment, and real-time interaction:
+Qwen3.8-Omni-Flash adopts the unified multimodal architecture, Thinker-Talker architecture, of the Qwen-Omni family [54, 61, 58]. Compared with Qwen3.5-Omni-Plus [58], Qwen3.8-Omni-Flash introduces several key improvements in scalability, alignment, and real-time interaction:
 
 - The Thinker uses a hybrid sparse MoE language model to understand multimodal inputs and generate text for reasoning, dialogue, and tool use.
 
@@ -44,29 +44,29 @@ Qwen3.8-Omni-Flash adopts the unified multimodal architecture, Thinker-Talker ar
 
 #### Backbone
 
-The Thinker builds on the hybrid sparse MoE language backbone of Qwen3.8-Next \[55\]. Sparse expert activation increases model capacity while controlling the amount of feed-forward computation used by each token. For token mixing, the backbone combines Gated DeltaNet (GDN), which summarizes preceding context in a fixed-size recurrent state, with interleaved attention layers that retain direct access to context tokens.
+The Thinker builds on the hybrid sparse MoE language backbone of Qwen3.8-Next [55]. Sparse expert activation increases model capacity while controlling the amount of feed-forward computation used by each token. For token mixing, the backbone combines Gated DeltaNet (GDN), which summarizes preceding context in a fixed-size recurrent state, with interleaved attention layers that retain direct access to context tokens.
 
 The attention layers transition to Qwen Sparse Attention (QSA) through the warmup and sparse training stages. QSA uses a lightweight indexer to score compressed micro-block representations and select relevant context blocks, while core attention operates on the original tokens within the selected blocks. The resulting backbone combines recurrent processing with selective token-level retrieval over long multimodal sequences. Pretraining uses a native context window of 256K tokens throughout, followed by an extension to 1M tokens after post-training.
 
 #### Multimodal Encoder
 
-The Thinker uses three perception encoders for visual, spatial-audio, and general-audio inputs. The vision encoder, adopted from Qwen3.8-Next \[55\], processes images and sampled video frames.
+The Thinker uses three perception encoders for visual, spatial-audio, and general-audio inputs. The vision encoder, adopted from Qwen3.8-Next [55], processes images and sampled video frames.
 
 ![](images/e4de57872af930764df2ff5df6b97c546848b47be9e0f87ab210f799504ece8f.webp)
 
 Figure 2: Overview of the audio encoders in Qwen3.8-Omni-Flash. The general AuT encoder extracts contextual audio representations at 6.25 Hz via convolutional downsampling and self-attention. A parallel Spatial AuT pathway processes multichannel spatial audio to capture directional and spatial cues.
 
-For audio understanding, Qwen3.8-Omni-Flash combines a general-purpose AuT encoder for acoustic and linguistic content with a dedicated Spatial AuT encoder for spatial cues. The general-purpose AuT encoder \[58\] uses a convolutional front end comprising four Conv2D blocks to downsample input acoustic features by a factor of 16, followed by temporal self-attention layers that produce contextualized audio representations. The encoder outputs tokens at 6,25 Hz, corresponding to approximately one token every 160 ms. AuT is pretrained on a sizable audio corpus, using transcriptions generated by a dedicated Qwen ASR model \[60\] as supervision. The pretraining corpus covers more than 20 languages, with Chinese, English, and other languages represented in a ratio of 3.5:3.5:3. Dynamic attention-window training supports both streaming inference with cached context and offline audio understanding.
+For audio understanding, Qwen3.8-Omni-Flash combines a general-purpose AuT encoder for acoustic and linguistic content with a dedicated Spatial AuT encoder for spatial cues. The general-purpose AuT encoder [58] uses a convolutional front end comprising four Conv2D blocks to downsample input acoustic features by a factor of 16, followed by temporal self-attention layers that produce contextualized audio representations. The encoder outputs tokens at 6.25 Hz, corresponding to approximately one token every 160 ms. AuT is pretrained on a sizable audio corpus, using transcriptions generated by a dedicated Qwen ASR model [60] as supervision. The pretraining corpus covers more than 20 languages, with Chinese, English, and other languages represented in a ratio of 3.5:3.5:3. Dynamic attention-window training supports both streaming inference with cached context and offline audio understanding.
 
 For spatial audio inputs, Spatial AuT provides a parallel processing pathway. A spatial interface first represents multichannel audio in first-order ambisonics (FOA) format. Spatial AuT then processes the complex-valued short-time Fourier transform (STFT) of the FOA channels, retaining both real and imaginary components to preserve interchannel amplitude and phase relationships. These relationships provide spatial cues associated with source direction, distance, and motion. A convolutional front end, temporal self-attention layers, and an output projection transform the spectral features into spatial audio representations. Modality-specific adapters project the outputs of both audio encoders and the vision encoder into the language backbone’s shared representation space, and all three encoders are aligned with the backbone during stage S1.
 
 ## 2.2 Perception
 
-The Thinker converts text, images, audio, spatial audio, and video into a unified token sequence. Text is tokenized with the Qwen3.8-Next byte-level byte-pair encoding tokenizer, which uses a vocabulary of approximately 250K tokens \[55\]. Images and dynamically sampled video frames are processed by the vision encoder. General audio, including audio extracted from video, is resampled to 16 kHz and converted into a 128-channel mel-spectrogram using a 25 ms window and a 10 ms hop before being encoded by AuT. For multichannel audio, Spatial AuT produces a parallel spatial representation that complements the general audio representation from AuT. The resulting visual, audio, and spatial-audio representations are projected into the Thinker’s embedding space and arranged in temporal order for unified multimodal modeling. We retain explicit textual timestamps to expose the source timeline directly to the language backbone. The position IDs of spatial-audio embeddings are arranged analogously to those of visual patches at different spatial locations within a video frame: embeddings associated with the same temporal slice share a temporal index while retaining distinct spatial position indices. This layout preserves alignment with the audio stream while allowing the model to distinguish multiple spatial embeddings at each time step.
+The Thinker converts text, images, audio, spatial audio, and video into a unified token sequence. Text is tokenized with the Qwen3.8-Next byte-level byte-pair encoding tokenizer, which uses a vocabulary of approximately 250K tokens [55]. Images and dynamically sampled video frames are processed by the vision encoder. General audio, including audio extracted from video, is resampled to 16 kHz and converted into a 128-channel mel-spectrogram using a 25 ms window and a 10 ms hop before being encoded by AuT. For multichannel audio, Spatial AuT produces a parallel spatial representation that complements the general audio representation from AuT. The resulting visual, audio, and spatial-audio representations are projected into the Thinker’s embedding space and arranged in temporal order for unified multimodal modeling. We retain explicit textual timestamps to expose the source timeline directly to the language backbone. The position IDs of spatial-audio embeddings are arranged analogously to those of visual patches at different spatial locations within a video frame: embeddings associated with the same temporal slice share a temporal index while retaining distinct spatial position indices. This layout preserves alignment with the audio stream while allowing the model to distinguish multiple spatial embeddings at each time step.
 
 # 3 Pretraining
 
-Qwen3.8-Omni-Flash is pre-trained on a diverse dataset that encompasses multiple languages and dialects as shown in Table 1 and modalities, including image–text, video–text, audio–text, video–audio, video–audio–text, and pure-text corpora. Following Qwen3.5-Omni-Plus \[58\], we employ a wider range of natural-language prompts to enhance both the generalization ability and instruction-following capabilities. To achieve robust performance across all modalities, our training strategy incorporates both unimodal and cross-modal data from the early pretraining stage.
+Qwen3.8-Omni-Flash is pre-trained on a diverse dataset that encompasses multiple languages and dialects as shown in Table 1 and modalities, including image–text, video–text, audio–text, video–audio, video–audio–text, and pure-text corpora. Following Qwen3.5-Omni-Plus [58], we employ a wider range of natural-language prompts to enhance both the generalization ability and instruction-following capabilities. To achieve robust performance across all modalities, our training strategy incorporates both unimodal and cross-modal data from the early pretraining stage.
 
 <table>
 <caption>Table 1: <strong>Supported languages and dialects in Qwen3.8-Omni-Flash-Plus.</strong></caption>
@@ -98,11 +98,11 @@ Qwen3.8-Omni-Flash is pre-trained on a diverse dataset that encompasses multiple
 </tbody>
 </table>
 
-We retain the temporal modeling strategy of Qwen3.5-Omni-Plus \[58\], including its audio-visual timestamp representation, without modification. In this generation, spatial audio is introduced as an additional input modality. Spatial AuT representations are temporally aligned with the existing audio and video representations, allowing spatial information to be incorporated into the unified multimodal sequence while preserving the established timestamp convention.
+We retain the temporal modeling strategy of Qwen3.5-Omni-Plus [58], including its audio-visual timestamp representation, without modification. In this generation, spatial audio is introduced as an additional input modality. Spatial AuT representations are temporally aligned with the existing audio and video representations, allowing spatial information to be incorporated into the unified multimodal sequence while preserving the established timestamp convention.
 
 The pre-training of Qwen3.8-Omni-Flash is structured into four distinct stages, all using a native sequence length of 262,144 tokens. In the first stage, we freeze the language model parameters and focus on aligning the vision encoder, AuT, and Spatial AuT using image–text, monaural audio–text, and multichannel audio–text data. In the second stage, we unfreeze all parameters and train with a wider range of multimodal data for more comprehensive learning. In the third stage, we keep the backbone fixed and warm up the QSA indexer using supervision from dense attention. In the final stage, we enable QSA and jointly optimize the backbone and indexer to adapt the model to sparse attention patterns:
 
-1.  **Encoder Alignment Stage (S1)**: During the initial pretraining phase, the LLM component of Qwen3.8-Omni-Flash is initialized with parameters from Qwen3.8-Next \[55\], while the vision encoder is adopted from Qwen3.5 and the audio encoders are initialized with AuT and Spatial AuT. The three encoders are trained separately on the fixed LLM, initially focusing on their respective adapters before training the encoders.
+1.  **Encoder Alignment Stage (S1)**: During the initial pretraining phase, the LLM component of Qwen3.8-Omni-Flash is initialized with parameters from Qwen3.8-Next [55], while the vision encoder is adopted from Qwen3.5 and the audio encoders are initialized with AuT and Spatial AuT. The three encoders are trained separately on the fixed LLM, initially focusing on their respective adapters before training the encoders.
 
 2.  **General Stage (S2)**: The second phase of pretraining utilizes a large-scale dataset containing approximately 2.5 trillion tokens, with the following distribution across modalities: text (1.1 trillion), audio (0.7 trillion), image (0.35 trillion), video (0.15 trillion), and video–audio (0.3 trillion). The audio data include both monaural and multichannel audio. All model parameters are unfrozen during this stage. The introduction of more diverse multimodal data and tasks enhances the model’s understanding and interaction capabilities in auditory, spatial-audio, visual, textual, and audio-visual information.
 
@@ -112,7 +112,7 @@ The pre-training of Qwen3.8-Omni-Flash is structured into four distinct stages, 
 
 # 4 Post-Training
 
-The post-training of the Thinker follows a two-stage pipeline comprising *Multi-Teacher Distillation* and *Reinforcement Learning*. The pipeline is designed to consolidate heterogeneous capabilities into a unified model while mitigating cross-domain and cross-modal interference, and to further improve response quality and interaction robustness through reinforcement learning. The training data are serialized using the ChatML \[21\] format and cover text-only, visual, audio, and mixed-modality conversations.
+The post-training of the Thinker follows a two-stage pipeline comprising *Multi-Teacher Distillation* and *Reinforcement Learning*. The pipeline is designed to consolidate heterogeneous capabilities into a unified model while mitigating cross-domain and cross-modal interference, and to further improve response quality and interaction robustness through reinforcement learning. The training data are serialized using the ChatML [21] format and cover text-only, visual, audio, and mixed-modality conversations.
 
 - **Stage 1: Multi-Teacher Distillation.** We first construct a collection of domain-specialized teacher models, each initialized from the pre-trained Qwen3.8 base checkpoint and independently optimized through supervised fine-tuning (SFT) and reinforcement learning (RL). The specialists cover a broad range of capabilities, including general instruction following, foundational reasoning, coding, agentic tasks, visual understanding, and audio understanding. The specialist models are subsequently used to generate high-quality domain-specific training trajectories. These trajectories are combined into a unified multimodal training mixture and distilled into a single student model. This formulation allows each specialist to provide targeted supervision in its domain of expertise, while enabling the student to acquire these capabilities within a shared parameterization. Compared with directly fine-tuning the base model on a heterogeneous data mixture, specialist distillation provides stronger and more consistent supervision, reduces interference among modalities and task domains, and establishes a robust initial policy for the subsequent reinforcement-learning stage.
 
@@ -166,15 +166,15 @@ Video demonstrations convey both procedural knowledge and domain-specific expert
 
 ## 5.4 Omni-Autoresearch
 
-With Qwen3.8-Omni-Flash, we explore autoresearch: using a native omni model’s multimodal understanding to drive model development autonomously. We tasked it with improving Qwen2.5-Omni-3B \[54\]’s Sichuan dialect speech recognition within 12 hours and delivering a usable model—a practical test of automating the expertise-intensive work needed to adapt smaller models for cost-sensitive applications. Qwen3.8-Omni-Flash independently selected the WenetSpeech-Chuan evaluation set, fixed the evaluation criteria, and established a baseline. It then listened directly to audio samples, diagnosed recognition errors, and constructed targeted training data. Across four rounds of experiments, it created 3,413 training examples and refined its approach using evaluation feedback, retaining effective changes and rolling back unsuccessful attempts. The smaller model’s character error rate fell from 25.79% to 15.30% on the same evaluation set, a relative reduction of approximately 40.7%. This experiment demonstrates how native omni models can connect multimodal perception, experimental planning, and iterative training in an autonomous research workflow, helping smaller models acquire specialized capabilities for real-world applications.
+With Qwen3.8-Omni-Flash, we explore autoresearch: using a native omni model’s multimodal understanding to drive model development autonomously. We tasked it with improving Qwen2.5-Omni-3B [54]’s Sichuan dialect speech recognition within 12 hours and delivering a usable model—a practical test of automating the expertise-intensive work needed to adapt smaller models for cost-sensitive applications. Qwen3.8-Omni-Flash independently selected the WenetSpeech-Chuan evaluation set, fixed the evaluation criteria, and established a baseline. It then listened directly to audio samples, diagnosed recognition errors, and constructed targeted training data. Across four rounds of experiments, it created 3,413 training examples and refined its approach using evaluation feedback, retaining effective changes and rolling back unsuccessful attempts. The smaller model’s character error rate fell from 25.79% to 15.30% on the same evaluation set, a relative reduction of approximately 40.7%. This experiment demonstrates how native omni models can connect multimodal perception, experimental planning, and iterative training in an autonomous research workflow, helping smaller models acquire specialized capabilities for real-world applications.
 
 # 6 Evaluation
 
-We organize the evaluation around the capabilities needed for native omni agents. Section 6.1 establishes the model’s general and modality-specific capabilities, spanning text, vision, audio, and audio-visual tasks. These include perception and reasoning as well as coding, office work, and visual agent tasks. Section 6.2 then examines omni agentic capabilities through multimodal task execution and agentic audio-visual evidence gathering. Together, the evaluations assess the model’s capability profile, its progress over Qwen3.5-Omni-Plus \[58\], and the effect of agentic execution on understanding accuracy and token consumption.
+We organize the evaluation around the capabilities needed for native omni agents. Section 6.1 establishes the model’s general and modality-specific capabilities, spanning text, vision, audio, and audio-visual tasks. These include perception and reasoning as well as coding, office work, and visual agent tasks. Section 6.2 then examines omni agentic capabilities through multimodal task execution and agentic audio-visual evidence gathering. Together, the evaluations assess the model’s capability profile, its progress over Qwen3.5-Omni-Plus [58], and the effect of agentic execution on understanding accuracy and token consumption.
 
 #### Evaluation setup.
 
-For text and vision tasks, we compare against Qwen3.8-Flash \[57\], Qwen3.8-27B \[59\], Qwen3.7-Plus \[56\], and the additional baselines listed in the corresponding tables. For audio and audio-visual tasks, we include Qwen3.5-Omni-Plus \[58\], Gemini 3.8 Flash \[30\], Seed 2.0 Lite \[64\][^3], and Muse Spark 1.2 \[47\] where results are available. Benchmark-specific harnesses and scoring conventions are described in the table notes. Results involving tools reflect the model together with the stated execution setting. The capability groups below describe task domains rather than a distinction between tool-free and tool-assisted inference. We separately compare direct input interpretation with agentic evidence gathering in Section 6.2.2. Bold values indicate the best result among the listed models for each metric, including ties; – denotes an unavailable or inapplicable result.
+For text and vision tasks, we compare against Qwen3.8-Flash [57], Qwen3.8-27B [59], Qwen3.7-Plus [56], and the additional baselines listed in the corresponding tables. For audio and audio-visual tasks, we include Qwen3.5-Omni-Plus [58], Gemini 3.8 Flash [30], Seed 2.0 Lite \[64\][^3], and Muse Spark 1.2 [47] where results are available. Benchmark-specific harnesses and scoring conventions are described in the table notes. Results involving tools reflect the model together with the stated execution setting. The capability groups below describe task domains rather than a distinction between tool-free and tool-assisted inference. We separately compare direct input interpretation with agentic evidence gathering in Section 6.2.2. Bold values indicate the best result among the listed models for each metric, including ties; – denotes an unavailable or inapplicable result.
 
 ## 6.1 General and Multimodal Capabilities
 
@@ -182,89 +182,19 @@ We first examine four complementary capability domains. Text and visual evaluati
 
 ### 6.1.1 Text Capabilities
 
-We evaluate software engineering, repository-level code generation, and office-oriented agent tasks using DeepSWE 1.1 \[28\], SWE-bench Pro \[67\], SWE-bench Multilingual \[66\], NL2Repo-Bench \[48\], and CoWorkBench \[57\]. General text capabilities are assessed using IFBench \[36\], GPQA Diamond \[31\], HLE \[35\], and LiveCodeBench v6 \[39\], covering instruction following, scientific and multidisciplinary reasoning, and competitive coding.
+We evaluate software engineering, repository-level code generation, and office-oriented agent tasks using DeepSWE 1.1 [28], SWE-bench Pro [67], SWE-bench Multilingual [66], NL2Repo-Bench [48], and CoWorkBench [57]. General text capabilities are assessed using IFBench [36], GPQA Diamond [31], HLE [35], and LiveCodeBench v6 [39], covering instruction following, scientific and multidisciplinary reasoning, and competitive coding.
 
 <table>
 <caption>Table 2: <strong>Text capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
 <thead>
 <tr>
-<th style="text-align: left;"><table>
-<caption>Table 2: <strong>Text capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Benchmark</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: <strong>Text capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: <strong>Text capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: <strong>Text capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>27B</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: <strong>Text capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.7-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Plus</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: <strong>Text capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>DeepSeek-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>V4-Flash-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>0731</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: <strong>Text capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Claude-Opus-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>4.6 (Max)</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Benchmark</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-Omni-</strong><br><strong>Flash</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-</strong><br><strong>Flash</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-</strong><br><strong>27B</strong></th>
+<th style="text-align: center;"><strong>Qwen3.7-</strong><br><strong>Plus</strong></th>
+<th style="text-align: center;"><strong>DeepSeek-</strong><br><strong>V4-Flash-</strong><br><strong>0731</strong></th>
+<th style="text-align: center;"><strong>Claude-Opus-</strong><br><strong>4.6 (Max)</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -388,75 +318,18 @@ The same pattern extends to general text tasks: Qwen3.8-Omni-Flash achieves 81.5
 
 ### 6.1.2 Visual Capabilities
 
-We assess visual agent capabilities with ClawEval-MM \[25\], AndroidWorld \[16\], and Vision2Web \[69\]. General visual evaluation covers embodied reasoning with ERQA \[29\], long-video understanding with LVBench \[40\], real-world perception with RealWorldQA \[62\], and mathematical and chart reasoning with MathVision \[43\] and CharXiv (RQ) \[70\]. For the latter two benchmarks, we report both the default setting and the additional CI setting.
+We assess visual agent capabilities with ClawEval-MM [25], AndroidWorld [16], and Vision2Web [69]. General visual evaluation covers embodied reasoning with ERQA [29], long-video understanding with LVBench [40], real-world perception with RealWorldQA [62], and mathematical and chart reasoning with MathVision [43] and CharXiv (RQ) [70]. For the latter two benchmarks, we report both the default setting and the additional CI setting.
 
 <table>
 <caption>Table 3: <strong>Visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
 <thead>
 <tr>
-<th style="text-align: left;"><table>
-<caption>Table 3: <strong>Visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Benchmark</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: <strong>Visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: <strong>Visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: <strong>Visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>27B</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: <strong>Visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.7-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Plus</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: <strong>Visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Claude-Opus-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>4.6 (Max)</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Benchmark</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-Omni-</strong><br><strong>Flash</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-</strong><br><strong>Flash</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-</strong><br><strong>27B</strong></th>
+<th style="text-align: center;"><strong>Qwen3.7-</strong><br><strong>Plus</strong></th>
+<th style="text-align: center;"><strong>Claude-Opus-</strong><br><strong>4.6 (Max)</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -571,69 +444,18 @@ For general visual capabilities, Qwen3.8-Omni-Flash achieves 76.9 on LVBench and
 
 ### 6.1.3 Audio Capabilities
 
-Our audio evaluation covers multi-speaker automatic speech recognition (ASR), general ASR, multilingual recognition, speech-to-text translation (S2TT), and instruction following, audio grounding and understanding, long-audio reasoning, music understanding, and audio-conditioned interaction. Multi-speaker ASR is assessed on AliMeeting Test \[15\], AISHELL-4 \[14\], MagicData-RAMC \[42\], and MLC-SLM (en) \[44\], using DER and cpWER. WenetSpeech \[3\] complements these tasks with the Net and Meeting ASR subsets. The multilingual evaluation includes FLEURS-ASR and FLEURS-S2TT \[2\], covering the 60 languages listed in Table 4, together with OmniLingua-LongAudioASR, OmniLingua-AudioMaxIfe, and OmniLingua-MultiSpeaker from Omnilingua-Bench \[51\], and MuLA-Bench \[74\]. These additional benchmarks assess multilingual long-form transcription, spoken instruction following, multi-speaker transcription, and long-form audio understanding, respectively. We assess grounding with SpotSoundBench \[65\], general audio understanding with MMAU \[63\], MMAR \[45\], and MMSU \[46\], and long-audio reasoning with LongAudioSpan \[1\], Vox-Infinity \[24\] and LAMAR-Bench \[71\]. We further use MuchoMusic-RUL \[75\], HumMusQA \[4\], and MusTBench \[7\] for music understanding, and Audio MultiChallenge \[18\], WildSpeech \[76\], and VoiceBench \[22\] for audio-conditioned interaction. All results in this subsection concern textual outputs from audio inputs.
+Our audio evaluation covers multi-speaker automatic speech recognition (ASR), general ASR, multilingual recognition, speech-to-text translation (S2TT), and instruction following, audio grounding and understanding, long-audio reasoning, music understanding, and audio-conditioned interaction. Multi-speaker ASR is assessed on AliMeeting Test [15], AISHELL-4 [14], MagicData-RAMC [42], and MLC-SLM (en) [44], using DER and cpWER. WenetSpeech [3] complements these tasks with the Net and Meeting ASR subsets. The multilingual evaluation includes FLEURS-ASR and FLEURS-S2TT [2], covering the 60 languages listed in Table 4, together with OmniLingua-LongAudioASR, OmniLingua-AudioMaxIfe, and OmniLingua-MultiSpeaker from Omnilingua-Bench [51], and MuLA-Bench [74]. These additional benchmarks assess multilingual long-form transcription, spoken instruction following, multi-speaker transcription, and long-form audio understanding, respectively. We assess grounding with SpotSoundBench [65], general audio understanding with MMAU [63], MMAR [45], and MMSU [46], and long-audio reasoning with LongAudioSpan [1], Vox-Infinity [24] and LAMAR-Bench [71]. We further use MuchoMusic-RUL [75], HumMusQA [4], and MusTBench [7] for music understanding, and Audio MultiChallenge [18], WildSpeech [76], and VoiceBench [22] for audio-conditioned interaction. All results in this subsection concern textual outputs from audio inputs.
 
 <table>
 <caption>Table 4: <strong>Audio capability evaluation of Qwen3.8-Omni-Flash and baseline models. The best scores are shown in bold.</strong></caption>
 <thead>
 <tr>
-<th style="text-align: left;"><table>
-<caption>Table 4: <strong>Audio capability evaluation of Qwen3.8-Omni-Flash and baseline models. The best scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Benchmark</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Audio capability evaluation of Qwen3.8-Omni-Flash and baseline models. The best scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Audio capability evaluation of Qwen3.8-Omni-Flash and baseline models. The best scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Plus</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Audio capability evaluation of Qwen3.8-Omni-Flash and baseline models. The best scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini 3.8</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Audio capability evaluation of Qwen3.8-Omni-Flash and baseline models. The best scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed 2.0 Lite</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Audio capability evaluation of Qwen3.8-Omni-Flash and baseline models. The best scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Muse Spark 1.2</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Benchmark</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-Omni-</strong><br><strong>Flash</strong></th>
+<th style="text-align: center;"><strong>Qwen3.5-Omni-</strong><br><strong>Plus</strong></th>
+<th style="text-align: center;"><strong>Gemini 3.8</strong><br><strong>Flash</strong></th>
+<th style="text-align: center;"><strong>Seed 2.0 Lite</strong></th>
+<th style="text-align: center;"><strong>Muse Spark 1.2</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -743,61 +565,11 @@ Our audio evaluation covers multi-speaker automatic speech recognition (ASR), ge
 </tr>
 <tr>
 <td style="text-align: left;">OmniLingua-MultiSpeaker</td>
-<td style="text-align: center;"><table>
-<caption>Table 4: <strong>Audio capability evaluation of Qwen3.8-Omni-Flash and baseline models. The best scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>100.00</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> <strong>43.25</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>34.97</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> <strong>20.15</strong></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 4: <strong>Audio capability evaluation of Qwen3.8-Omni-Flash and baseline models. The best scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;">88.33 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 84.46</td>
-</tr>
-<tr>
-<td style="text-align: center;">50.73 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 47.61</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 4: <strong>Audio capability evaluation of Qwen3.8-Omni-Flash and baseline models. The best scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;">97.00 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 129.03</td>
-</tr>
-<tr>
-<td style="text-align: center;">44.58 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 71.02</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 4: <strong>Audio capability evaluation of Qwen3.8-Omni-Flash and baseline models. The best scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;">88.67 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 99.28</td>
-</tr>
-<tr>
-<td style="text-align: center;">43.44 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 50.42</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 4: <strong>Audio capability evaluation of Qwen3.8-Omni-Flash and baseline models. The best scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;">98.67 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 105.83</td>
-</tr>
-<tr>
-<td style="text-align: center;">77.19 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 74.05</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><strong>100.00</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> <strong>43.25</strong><br><strong>34.97</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> <strong>20.15</strong></td>
+<td style="text-align: center;">88.33 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 84.46<br>50.73 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 47.61</td>
+<td style="text-align: center;">97.00 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 129.03<br>44.58 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 71.02</td>
+<td style="text-align: center;">88.67 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 99.28<br>43.44 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 50.42</td>
+<td style="text-align: center;">98.67 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 105.83<br>77.19 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∣</mi><annotation encoding="application/x-tex">\mid</annotation></semantics></math> 74.05</td>
 </tr>
 <tr>
 <td style="text-align: left;"><em>Audio Grounding</em></td>
@@ -980,63 +752,12 @@ Qwen3.8-Omni-Flash obtains the lowest WenetSpeech (Meeting) error rate of 4.6, w
 <caption>Table 5: <strong>Audio-visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
 <thead>
 <tr>
-<th style="text-align: left;"><table>
-<caption>Table 5: <strong>Audio-visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Benchmark</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Audio-visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Audio-visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Plus</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Audio-visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini 3.8</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Audio-visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed 2.0 Lite</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Audio-visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Muse Spark 1.2</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Benchmark</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-Omni-</strong><br><strong>Flash</strong></th>
+<th style="text-align: center;"><strong>Qwen3.5-Omni-</strong><br><strong>Plus</strong></th>
+<th style="text-align: center;"><strong>Gemini 3.8</strong><br><strong>Flash</strong></th>
+<th style="text-align: center;"><strong>Seed 2.0 Lite</strong></th>
+<th style="text-align: center;"><strong>Muse Spark 1.2</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -1241,7 +962,7 @@ OmniCap-IF results are reported as CSR $\mid$ ISR; the highest score for each me
 
 Omni2Web results are reported as Track A $\mid$ Track B; the highest score for each track is shown in bold.
 
-We evaluate joint audio-visual understanding, reasoning, captioning, and interaction using the benchmarks in Table 5. The suite includes DailyOmni \[26\], WorldSense \[73\], AVUT \[20\], AVSpeaker \[19\], JoinAVBench \[37\]; OmniVideoBench \[9\], Video-MME-v2 \[12\], MMOU \[5\], and LVOmniBench \[41\] for reasoning over video; OmniCloze \[49\] and OmniCap-IF \[8\] for captioning; and QIVD \[53\], ODUbench \[23\], ProactiveVideoQA \[10\], StreamingBench \[11\], OmniVChat-Bench \[34\], and Omni2Web \[33\] for interaction; OmniEchoBench \[38\] for audiovisual spatial intelligence. The video-reasoning results provide the reference setting for the agentic comparison in Section 6.2.2.
+We evaluate joint audio-visual understanding, reasoning, captioning, and interaction using the benchmarks in Table 5. The suite includes DailyOmni [26], WorldSense [73], AVUT [20], AVSpeaker [19], JoinAVBench [37]; OmniVideoBench [9], Video-MME-v2 [12], MMOU [5], and LVOmniBench [41] for reasoning over video; OmniCloze [49] and OmniCap-IF [8] for captioning; and QIVD [53], ODUbench [23], ProactiveVideoQA [10], StreamingBench [11], OmniVChat-Bench [34], and Omni2Web [33] for interaction; OmniEchoBench [38] for audiovisual spatial intelligence. The video-reasoning results provide the reference setting for the agentic comparison in Section 6.2.2.
 
 Compared with Qwen3.5-Omni-Plus, Qwen3.8-Omni-Flash improves on OmniVideoBench from 53.8 to 63.4, Video-MME-v2 from 47.9 to 65.0, and LVOmniBench from 53.2 to 63.3. These results show stronger joint audio-visual performance across the evaluated tasks. Gemini 3.8 Flash nevertheless retains higher scores on the three video-reasoning benchmarks above, motivating the investigation of agentic inference rather than relying solely on direct input interpretation. Captioning and interaction also show substantial, though task-dependent, gains. On OmniCap-IF, CSR and ISR increase from 72.1 and 14.1 to 80.6 and 28.2, approaching Gemini 3.8 Flash’s 81.9 and 28.3. StreamingBench improves from 57.1 to 80.8, and ProactiveVideoQA from 35.1 to 61.5. Qwen3.8-Omni-Flash achieves the highest listed QIVD score of 69.6 and ties the previous generation on OmniVChat-Bench at 89.0. On Omni2Web, it scores 56.7 on Track A and 51.6 on Track B, compared with 29.6 and 49.1 previously. It also improves on both ODUbench settings significantly. In contrast, Seed 2.0 Lite remains ahead on ProactiveVideoQA. Beyond these tasks, we extend Qwen3.8-Omni-Flash with omni-spatial intelligence, with its OmniEchoBench score increasing from 23.3 to 41.7.
 
@@ -1251,61 +972,17 @@ Building on these capability-specific evaluations, we focus on agent workflows t
 
 ### 6.2.1 Multimodal Agent Benchmarks
 
-WildClawBench-MM \[72\], UniClawBench \[68\], and AgenticVBench \[13\] assess multimodal tool use, while OmniGAIA \[50\] assesses tasks involving web search. WildClawBench-MM is restricted to WildClawBench tasks that involve images, video, or audio. WildClawBench-MM and AgenticVBench use Claude Code, UniClawBench uses OpenClaw, and OmniGAIA is evaluated without an external agent harness. These are distinct execution settings rather than a single shared harness.
+WildClawBench-MM [72], UniClawBench [68], and AgenticVBench [13] assess multimodal tool use, while OmniGAIA [50] assesses tasks involving web search. WildClawBench-MM is restricted to WildClawBench tasks that involve images, video, or audio. WildClawBench-MM and AgenticVBench use Claude Code, UniClawBench uses OpenClaw, and OmniGAIA is evaluated without an external agent harness. These are distinct execution settings rather than a single shared harness.
 
 <table>
 <caption>Table 6: <strong>Omni agentic performance of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
 <thead>
 <tr>
-<th style="text-align: left;"><table>
-<caption>Table 6: <strong>Omni agentic performance of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Benchmark</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Omni agentic performance of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Omni agentic performance of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Plus</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Omni agentic performance of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini 3.8</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 6: <strong>Omni agentic performance of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed 2.0 Lite</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Benchmark</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-Omni-</strong><br><strong>Flash</strong></th>
+<th style="text-align: center;"><strong>Qwen3.5-Omni-</strong><br><strong>Plus</strong></th>
+<th style="text-align: center;"><strong>Gemini 3.8</strong><br><strong>Flash</strong></th>
+<th style="text-align: center;"><strong>Seed 2.0 Lite</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -1358,58 +1035,11 @@ Long audio-visual inputs often distribute relevant evidence across multiple segm
 <caption>Table 7: <strong>Agentic omni understanding performance under Static and Qwen Code settings. The highest scores are shown in bold.</strong></caption>
 <thead>
 <tr>
-<th style="text-align: left;"><table>
-<caption>Table 7: <strong>Agentic omni understanding performance under Static and Qwen Code settings. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Benchmark</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Agentic omni understanding performance under Static and Qwen Code settings. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-Omni-Flash</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>(Static)</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Agentic omni understanding performance under Static and Qwen Code settings. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-Omni-Flash</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>(Qwen Code)</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Agentic omni understanding performance under Static and Qwen Code settings. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini 3.8 Flash</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>(Static)</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Agentic omni understanding performance under Static and Qwen Code settings. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini 3.8 Flash</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>(Qwen Code)</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Benchmark</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-Omni-Flash</strong><br><strong>(Static)</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-Omni-Flash</strong><br><strong>(Qwen Code)</strong></th>
+<th style="text-align: center;"><strong>Gemini 3.8 Flash</strong><br><strong>(Static)</strong></th>
+<th style="text-align: center;"><strong>Gemini 3.8 Flash</strong><br><strong>(Qwen Code)</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -1464,9 +1094,9 @@ Figure 3: The overview of Qwen3.8-Omni-Flash-Realtime and Qwen-Live-Harness. Qwe
 
 ## 7.1 Talker
 
-Inherited from Qwen3.5-Omni-Plus \[58\], Talker operates on Residual Vector Quantization (RVQ) tokens and employs a Multi-Token Prediction (MTP) module to model residual codebooks, ensuring precise control over acoustic details. In addition, we design a dedicated system prompt to specify target voice characteristics and incorporate ARIA for streaming speech generation. Furthermore, an upsampling pathway is integrated into the causal Code2Wav decoder, elevating waveform reconstruction from 24 kHz to 48 kHz and substantially improving high-frequency fidelity.
+Inherited from Qwen3.5-Omni-Plus [58], Talker operates on Residual Vector Quantization (RVQ) tokens and employs a Multi-Token Prediction (MTP) module to model residual codebooks, ensuring precise control over acoustic details. In addition, we design a dedicated system prompt to specify target voice characteristics and incorporate ARIA for streaming speech generation. Furthermore, an upsampling pathway is integrated into the causal Code2Wav decoder, elevating waveform reconstruction from 24 kHz to 48 kHz and substantially improving high-frequency fidelity.
 
-We employ a five-stage training pipeline to enable Talker to adapt to the rich contextual representations from Thinker and generate natural spoken responses. In the initial pre-training stage, a dedicated data pipeline is established to build a comprehensive, balanced dataset. During continual pre-training (CPT), complex conversational context corpora are introduced to bolster Talker’s contextual modeling capability. Following CPT, we train individual language experts and utilize Multi-Teacher On-Policy Distillation (MOPD) \[6\] for multilingual speech generation, which effectively mitigates foreign accent artifacts induced by monolingual corpora. Subsequently, a lightweight speaker fine-tuning stage is conducted to capture target speaker characteristics. Finally, in the reinforcement learning stage, we fine-tune Thinker to align with human preferences and optimize Talker via GSPO \[32\] using reward signals from the aligned Thinker, further elevating overall performance.
+We employ a five-stage training pipeline to enable Talker to adapt to the rich contextual representations from Thinker and generate natural spoken responses. In the initial pre-training stage, a dedicated data pipeline is established to build a comprehensive, balanced dataset. During continual pre-training (CPT), complex conversational context corpora are introduced to bolster Talker’s contextual modeling capability. Following CPT, we train individual language experts and utilize Multi-Teacher On-Policy Distillation (MOPD) [6] for multilingual speech generation, which effectively mitigates foreign accent artifacts induced by monolingual corpora. Subsequently, a lightweight speaker fine-tuning stage is conducted to capture target speaker characteristics. Finally, in the reinforcement learning stage, we fine-tune Thinker to align with human preferences and optimize Talker via GSPO [32] using reward signals from the aligned Thinker, further elevating overall performance.
 
 ## 7.2 Efficiency
 
@@ -1513,63 +1143,12 @@ We evaluate Qwen3.8-Omni-Flash-Realtime against Qwen3.5-Omni-Plus, Gemini 3.8 Fl
 <caption>Table 10: <strong>Multimodal interaction performance comparison of Qwen3.8-Omni-Flash-Realtime and baseline models. The highest scores are shown in bold.</strong></caption>
 <thead>
 <tr>
-<th style="text-align: left;"><table>
-<caption>Table 10: <strong>Multimodal interaction performance comparison of Qwen3.8-Omni-Flash-Realtime and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Benchmark</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 10: <strong>Multimodal interaction performance comparison of Qwen3.8-Omni-Flash-Realtime and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash-Realtime</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 10: <strong>Multimodal interaction performance comparison of Qwen3.8-Omni-Flash-Realtime and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Plus</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 10: <strong>Multimodal interaction performance comparison of Qwen3.8-Omni-Flash-Realtime and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini 3.8</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 10: <strong>Multimodal interaction performance comparison of Qwen3.8-Omni-Flash-Realtime and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed 2.0 Lite</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 10: <strong>Multimodal interaction performance comparison of Qwen3.8-Omni-Flash-Realtime and baseline models. The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Muse Spark 1.2</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Benchmark</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-Omni-</strong><br><strong>Flash-Realtime</strong></th>
+<th style="text-align: center;"><strong>Qwen3.5-Omni-</strong><br><strong>Plus</strong></th>
+<th style="text-align: center;"><strong>Gemini 3.8</strong><br><strong>Flash</strong></th>
+<th style="text-align: center;"><strong>Seed 2.0 Lite</strong></th>
+<th style="text-align: center;"><strong>Muse Spark 1.2</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -1666,52 +1245,11 @@ In particular, it achieves substantial gains over Gemini 3.8 Flash on OmniVChat-
 <caption>Table 11: <strong>Voice cloning capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
 <thead>
 <tr>
-<th style="text-align: center;"><table>
-<caption>Table 11: <strong>Voice cloning capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Benchmark</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: <strong>Voice cloning capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash-Realtime</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: <strong>Voice cloning capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Plus</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: <strong>Voice cloning capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>SeedAudio</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: <strong>Voice cloning capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>MiniMax-Speech-2.8</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Benchmark</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-Omni-</strong><br><strong>Flash-Realtime</strong></th>
+<th style="text-align: center;"><strong>Qwen3.5-Omni-</strong><br><strong>Plus</strong></th>
+<th style="text-align: center;"><strong>SeedAudio</strong></th>
+<th style="text-align: center;"><strong>MiniMax-Speech-2.8</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -1850,86 +1388,19 @@ timbre consistency is measured by speaker similarity (higher is better).
 
 Multiple values are separated by $\mid$, in the order of the subset shown under each benchmark.
 
-To evaluate real-time speech response capabilities, we benchmark Qwen3.8-Omni-Flash-Realtime against leading industry baselines, including SeedAudio, MiniMax-Speech-2.8, Gemini 3.1 TTS Flash, SeedTTS 2.0, and ElevenLabs V3, across both public and in-house evaluation suites. As detailed in Table 11 and Table 12, Qwen3.8-Omni-Flash-Realtime demonstrates superior content stability, timbre consistency, controllability, and naturalness. **Voice Cloning**. In zero-shot voice cloning (Table 11), Qwen3.8-Omni-Flash-Realtime consistently achieves the best content stability (lowest WER/CER) and highest timbre similarity across the SEED, multilingual, cross-lingual, and accented speech benchmarks. Notably, for long-horizon generation, it substantially mitigates degradation, maintaining robust stability on both SwanBench-Speech and LongSpeechGeneration. In challenging in-the-wild evaluations (SpeechSuperClue), Qwen3.8-Omni-Flash-Realtime achieves overall cloning scores of 3.749 (multilingual) and 3.306 (cross-lingual), outperforming SeedAudio and MiniMax-Speech-2.8 by a clear margin. **Custom Voice**. As shown in Table 12, Qwen3.8-Omni-Flash-Realtime maintains leading content stability, excelling in phonetic precision (93.3% accuracy on PhonePronunciation) and ultra-long speech generation (1.83 WER and 0.693 similarity). For stylistic controllability, Qwen3.8-Omni-Flash-Realtime attains a 95.0% success rate, closely matching Gemini 3.1 TTS Flash (97.5%). Furthermore, in speech naturalness arena, Qwen3.8-Omni-Flash-Realtime achieves a competitive 72.7% win rate, approaching Gemini 3.1 TTS Flash (74.2%) while significantly outperforming MiniMax 2.8 HD (48.0%), SeedTTS 2.0 (66.2%), and ElevenLabs V3 (23.1%).
+To evaluate real-time speech response capabilities, we benchmark Qwen3.8-Omni-Flash-Realtime against leading industry baselines, including SeedAudio, MiniMax-Speech-2.8, Gemini 3.1 TTS Flash, SeedTTS 2.0, and ElevenLabs V3, across both public and in-house evaluation suites. As detailed in Table 11 and Table 12, Qwen3.8-Omni-Flash-Realtime demonstrates superior content stability, timbre consistency, controllability, and naturalness. **Voice Cloning**. In zero-shot voice cloning (Table 11), Qwen3.8-Omni-Flash-Realtime consistently achieves the best content stability (lowest WER/CER) and highest timbre similarity across the SEED, multilingual, cross-lingual, and accented speech benchmarks. Notably, for long-horizon generation, it substantially mitigates degradation, maintaining robust stability on both SwanBench-Speech and LongSpeechGeneration. In challenging in-the-wild evaluations (SpeechSuperClue), Qwen3.8-Omni-Flash-Realtime achieves overall cloning scores of 3.749 (multilingual) and 3.306 (cross-lingual), outperforming SeedAudio and MiniMax-Speech-2.8 by a clear margin. **Custom Voice**. As shown in Table 12, Qwen3.8-Omni-Flash-Realtime maintains leading content stability, excelling in phonetic precision (93.3% accuracy on PhonePronunciation) and ultra-long speech generation (1.83 WER and 0.693 similarity). For stylistic controllability, Qwen3.8-Omni-Flash-Realtime attains a 95.0% success rate, closely matching Gemini 3.1 TTS Flash (97.5%). Furthermore, in speech naturalness arena, Qwen3.8-Omni-Flash-Realtime achieves a competitive 72.7% win rate, approaching Gemini 3.1 TTS Flash (74.2%) while significantly outperforming MiniMax 2.8 HD (48.0%), SeedTTS 2.0 (66.2%), and ElevenLabs V3 (23.1%).
 
 <table>
 <caption>Table 12: <strong>Comprehensive Custom-Voice capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
 <thead>
 <tr>
-<th style="text-align: center;"><table>
-<caption>Table 12: <strong>Comprehensive Custom-Voice capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Benchmark</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 12: <strong>Comprehensive Custom-Voice capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.8-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash-Realtime</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 12: <strong>Comprehensive Custom-Voice capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3.5-Omni-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Plus</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 12: <strong>Comprehensive Custom-Voice capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini 3.1</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>TTS Flash</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 12: <strong>Comprehensive Custom-Voice capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Minimax</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>2.8 HD</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 12: <strong>Comprehensive Custom-Voice capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>SeedTTS</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>2.0</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 12: <strong>Comprehensive Custom-Voice capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>ElevenLabs</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>V3</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Benchmark</strong></th>
+<th style="text-align: center;"><strong>Qwen3.8-Omni-</strong><br><strong>Flash-Realtime</strong></th>
+<th style="text-align: center;"><strong>Qwen3.5-Omni-</strong><br><strong>Plus</strong></th>
+<th style="text-align: center;"><strong>Gemini 3.1</strong><br><strong>TTS Flash</strong></th>
+<th style="text-align: center;"><strong>Minimax</strong><br><strong>2.8 HD</strong></th>
+<th style="text-align: center;"><strong>SeedTTS</strong><br><strong>2.0</strong></th>
+<th style="text-align: center;"><strong>ElevenLabs</strong><br><strong>V3</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -2090,7 +1561,7 @@ Users generating content with this model should ensure that all input data are l
 
 [23] Qi Chen, Yunfei Chu, Haolin He, Yifan Yang, Zihan Liu, Yuxuan Wang, Ziyang Ma, Ruiyang Xu, Meng Gao, Yinsong Yan, Ling Wang, Hui Wang, Wen Huang, Yiheng Chen, Guanrou Yang, Qiuqiang Kong, Jin Xu, and Xie Chen. Omni demand understanding: A benchmark for contextual user-intent inference in multimodal interaction, 2026.
 
-[24] Xize Cheng, Wenxu Jia, Chenyuhao Wen, Dongjie Fu, Zehan Wang, Xinyu Zhang, and Tao Jin. Vox-infinity: Benchmarking the limits of long- context spoken language models, September 2026.
+[24] Xize Cheng, Wenxu Jia, Chenyuhao Wen, Dongjie Fu, Zehan Wang, Xinyu Zhang, and Tao Jin. Vox-infinity: Benchmarking the limits of long-context spoken language models, September 2026.
 
 [25] Bowen Ye, Rang Li, Qibin Yang, Yuanxin Liu, Linli Yao, Hanglong Lv, Zhihui Xie, Chenxin An, Lei Li, Lingpeng Kong, Qi Liu, Zhifang Sui, and Tong Yang. Claw-eval: Towards trustworthy evaluation of autonomous agents, 2026.
 
@@ -2150,13 +1621,13 @@ Users generating content with this model should ensure that all input data are l
 
 [53] Reza Pourreza, Rishit Dagli, Apratim Bhattacharyya, Sunny Panchal, Guillaume Berger, and Roland Memisevic. Can vision-language models answer face to face questions in the real-world? , 2025.
 
-[54] Jin Xu, Zhifang Guo, Jinzheng He, Hangrui Hu, Ting He, Shuai Bai, Keqin Chen, Jialin Wang, Yang Fan, Kai Dang, et al. Qwen2. 5-omni technical report. , 2025.
+[54] Jin Xu, Zhifang Guo, Jinzheng He, Hangrui Hu, Ting He, Shuai Bai, Keqin Chen, Jialin Wang, Yang Fan, Kai Dang, et al. Qwen2.5-omni technical report. , 2025.
 
 [55] Qwen Team. On the design of Qwen3.8-Next architecture: Evaluation, efficiency, and training stability. Technical report, Alibaba Group, August 2026.
 
 [56] Qwen Team. Qwen3.7-plus: Multimodal agent intelligence, June 2026.
 
-[57] Zihan Qiu, Zekun Wang, Xiao Li, Yanpeng Li, Yang Xu, Yixuan Wang, Huaqing Zhang, Rui Men, Bochao Mao, Chengruidong Zhang, et al. On the design of qwen3. 8-next architecture: Evaluation, efficiency, and training stability. , 2026.
+[57] Zihan Qiu, Zekun Wang, Xiao Li, Yanpeng Li, Yang Xu, Yixuan Wang, Huaqing Zhang, Rui Men, Bochao Mao, Chengruidong Zhang, et al. On the design of qwen3.8-next architecture: Evaluation, efficiency, and training stability. , 2026.
 
 [58] Qwen Team. Qwen3.5-omni: Technical report. , 2026.
 
@@ -2170,7 +1641,7 @@ Users generating content with this model should ensure that all input data are l
 
 [63] S Sakshi, Utkarsh Tyagi, Sonal Kumar, Ashish Seth, Ramaneswaran Selvakumar, Oriol Nieto, Ramani Duraiswami, Sreyan Ghosh, and Dinesh Manocha. Mmau: A massive multi-task audio understanding and reasoning benchmark, 2024.
 
-[64] Bytedance Seed. Seed2. 0 model card: Towards intelligence frontier for real-world complexity. , 2026.
+[64] Bytedance Seed. Seed2.0 model card: Towards intelligence frontier for real-world complexity. , 2026.
 
 [65] Luoyi Sun, Xiao Zhou, Zeqian Li, Ya Zhang, Yanking Wang, and Weidi Xie. Spotsound: Enhancing large audio-language models with fine-grained temporal grounding. , 2026.
 
@@ -2200,19 +1671,17 @@ Users generating content with this model should ensure that all input data are l
 
 **Core Contributors[^4]**
 
-6
-
 Bing Han\
 Baosong Yang\
 Dake Guo\
-Dayiheng Liu$^*$\
+Dayiheng Liu<sup>*</sup>\
 Fei Huang\
 Hangrui Hu\
 Hongkun Hao\
 Hao Wang\
 Hui Wang\
 Junming Lin\
-Jin Xu$^*$\
+Jin Xu<sup>*</sup>\
 Keda Tao\
 Linhan Ma\
 Pei Zhang\
@@ -2242,11 +1711,9 @@ Zishan Guo\
 Ziyue Jiang\
 Zhanzhao Liu\
 Zhenxin Lei\
-Zhijun Wang\
+Zhijun Wang
 
-**Contributors**
-
-6
+**Contributors<sup>4</sup>**
 
 An Yang\
 Bohua Chen\
@@ -2370,7 +1837,7 @@ Zhiyong Wu\
 Zhenghao Xing\
 Zeyu Yang\
 Zhaoqing Zhu\
-Zhiyuan Zhu\
+Zhiyuan Zhu
 
 # Acknowledgements
 
@@ -2382,4 +1849,4 @@ We thank the Qwen-Audio team for their discussions and technical contributions r
 
 [^3]: We use the API model `doubao-seed-2-0-lite-260428`.
 
-[^4]: Alphabetical order. \* denotes the corresponding author.
+[^4]: Alphabetical order. * denotes the corresponding author.

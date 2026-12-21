@@ -39,9 +39,9 @@ Figure 4: Hunyuan-DiT can generate images in various resolutions.
 
 Figure 5: Hunyuan-DiT can generate images in multi-turn dialogue.
 
-Diffusion-based text-to-image generative models, such as DALL-E \[5\], Stable Diffusion \[24, 10\] and Pixart \[7\], have shown the ability to generate images with unprecedented quality. However, they lack the ability to directly understand Chinese prompts, limiting their potential in image generation with Chinese text prompts. To improve Chinese understanding, AltDiffusion \[39\], PAI-Diffusion \[34\] and Taiyi \[36\] were proposed but their generation quality still needs improvement.
+Diffusion-based text-to-image generative models, such as DALL-E [5], Stable Diffusion [24, 10] and Pixart [7], have shown the ability to generate images with unprecedented quality. However, they lack the ability to directly understand Chinese prompts, limiting their potential in image generation with Chinese text prompts. To improve Chinese understanding, AltDiffusion [39], PAI-Diffusion [34] and Taiyi [36] were proposed but their generation quality still needs improvement.
 
-In this report, we introduce our entire pipeline for constructing Hunyuan-DiT , which can generate detailed high-quality images in multiple different resolutions according to both English and Chinese prompts. Hunyuan-DiT is made possible by our following efforts: (1) we design a new network architecture based on diffusion transformer \[23\]. It combines two text encoders, a bilingual CLIP \[25\] and a multilingual T5 encoder \[26\] to improve language understanding and increase the context length. (2) we build from scratch a data processing pipeline to add data, filter data, maintain data, update data and apply data to optimize our text-to-image model. Specifically, an iterative procedure called ‘data convoy’ is designed to examine the effectiveness of new data. (3) we refine the raw captions in the image-text data pairs with Multimodal Large Language Model (MLLM). Our MLLM is fine-tuned to generate structural captions with world knowledge. (4) we enable Hunyuan-DiT to interactively modify its generation by having multi-turn dialogues with the user. (5) we perform post-training optimization in the inference stage to lower the deployment cost of Hunyuan-DiT .
+In this report, we introduce our entire pipeline for constructing Hunyuan-DiT , which can generate detailed high-quality images in multiple different resolutions according to both English and Chinese prompts. Hunyuan-DiT is made possible by our following efforts: (1) we design a new network architecture based on diffusion transformer [23]. It combines two text encoders, a bilingual CLIP [25] and a multilingual T5 encoder [26] to improve language understanding and increase the context length. (2) we build from scratch a data processing pipeline to add data, filter data, maintain data, update data and apply data to optimize our text-to-image model. Specifically, an iterative procedure called ‘data convoy’ is designed to examine the effectiveness of new data. (3) we refine the raw captions in the image-text data pairs with Multimodal Large Language Model (MLLM). Our MLLM is fine-tuned to generate structural captions with world knowledge. (4) we enable Hunyuan-DiT to interactively modify its generation by having multi-turn dialogues with the user. (5) we perform post-training optimization in the inference stage to lower the deployment cost of Hunyuan-DiT .
 
 To thoroughly evaluate the performance of Hunyuan-DiT , we also created an evaluation protocol with $\geq 50$ professional evaluators. The protocol carefully takes into account the different dimensions of a text-to-image model, including text-image consistency, AI artifacts, subject clarity, aesthetics, etc. Our evaluation protocol is incorporated into the data convoy to update the generative model.
 
@@ -51,15 +51,15 @@ Our model, Hunyuan-DiT , achieves state-of-the-art performance among open-sourc
 
 ## 2.1 Improved Generation with Diffusion Transformers
 
-Hunyuan-DiT is a diffusion model in the latent space, as depicted in Figure 7. Following the Latent Diffusion Model \[28\], we use a pre-trained Variational Autoencoder (VAE) to compress the images into low-dimensional latent spaces and train a diffusion model to learn the data distribution with diffusion models. Our diffusion model is parameterized with a transformer \[33, 23, 4\]. To encode the text prompts, we leverage a combination of pre-trained bilingual (English and Chinese) CLIP \[25\] and multilingual T5 encoder \[26\]. We will introduce the details of each module in sequel.
+Hunyuan-DiT is a diffusion model in the latent space, as depicted in Figure 7. Following the Latent Diffusion Model [28], we use a pre-trained Variational Autoencoder (VAE) to compress the images into low-dimensional latent spaces and train a diffusion model to learn the data distribution with diffusion models. Our diffusion model is parameterized with a transformer [33, 23, 4]. To encode the text prompts, we leverage a combination of pre-trained bilingual (English and Chinese) CLIP [25] and multilingual T5 encoder [26]. We will introduce the details of each module in sequel.
 
 #### VAE
 
-We use the VAE in SDXL \[24\], which is fine-tuned on 512 $\times$ 512 images from the VAE in SD 1.5 \[28\]. Experimental findings show that the text-to-image models trained on the high-resolution SDXL VAE improved clarity, alleviated over-saturation, and reduced distortions over SD 1.5 VAE. As the VAE latent space greatly influences generation quality, we will explore a better training paradigm for the VAE in the future.
+We use the VAE in SDXL [24], which is fine-tuned on 512 $\times$ 512 images from the VAE in SD 1.5 [28]. Experimental findings show that the text-to-image models trained on the high-resolution SDXL VAE improved clarity, alleviated over-saturation, and reduced distortions over SD 1.5 VAE. As the VAE latent space greatly influences generation quality, we will explore a better training paradigm for the VAE in the future.
 
 #### The Diffusion Transformer in Hunyuan-DiT 
 
-Our diffusion transformer has several improvements compared to the baseline DiT \[23\]. We found the Adaptive Layer Norm used in class-conditional DiT performs unsatisfactorily to enforce fine-grained text conditions. Therefore, we modify the model structure to combine the text condition with the diffusion model using cross-attention as Stable Diffusion \[28\]. Hunyuan-DiT takes a vector $x \in \mathbb{R}^{c \times h \times w}$ in the latent space of the VAE as input, and then patchifies $x$ into $\frac{h}{p} \times \frac{w}{p}$ patches, where $p$ is set to 2. After a linear projection layer, we get $hw / 4$ tokens for the subsequent transformer blocks. Hunyuan-DiT has two types of transformer blocks, the encoder block and the decoder block. Both of them contain three modules - self-attention, cross-attention, and feed-forward network (FFN). The text information is fused in the cross-attention module. The decoder block additionally contains a skip module, which adds the information from the encoder block in the decoding stage. The skip module is similar to the long skip-connection in U-Nets, but there are no upsampling or downsampling modules in Hunyuan-DiT due to our transformer structure. Finally, the tokens are reorganized to recover the two-dimensional spatial structure. For training, we find using v-prediction \[30\] gives better empirical performance.
+Our diffusion transformer has several improvements compared to the baseline DiT [23]. We found the Adaptive Layer Norm used in class-conditional DiT performs unsatisfactorily to enforce fine-grained text conditions. Therefore, we modify the model structure to combine the text condition with the diffusion model using cross-attention as Stable Diffusion [28]. Hunyuan-DiT takes a vector $x \in \mathbb{R}^{c \times h \times w}$ in the latent space of the VAE as input, and then patchifies $x$ into $\frac{h}{p} \times \frac{w}{p}$ patches, where $p$ is set to 2. After a linear projection layer, we get $hw / 4$ tokens for the subsequent transformer blocks. Hunyuan-DiT has two types of transformer blocks, the encoder block and the decoder block. Both of them contain three modules - self-attention, cross-attention, and feed-forward network (FFN). The text information is fused in the cross-attention module. The decoder block additionally contains a skip module, which adds the information from the encoder block in the decoding stage. The skip module is similar to the long skip-connection in U-Nets, but there are no upsampling or downsampling modules in Hunyuan-DiT due to our transformer structure. Finally, the tokens are reorganized to recover the two-dimensional spatial structure. For training, we find using v-prediction [30] gives better empirical performance.
 
 #### Text Encoder
 
@@ -67,11 +67,11 @@ r0.4
 
 ![image](images/8d79918caaa4c2a6c4acf6650642ba23d1e3bbd91d38cf91d49441b7244828e5.webp)
 
-An efficient text encoder is crucial in text-to-image generation, as they need to accurately understand and encode the input text prompts to generate corresponding images. CLIP \[25\] and T5 \[26\] have become the mainstream choices for these encoders. Matryoshka diffusion models \[12\], Imagen \[29\], MUSE \[6\], and Pixart-$\alpha$ \[7\] use solely T5 to enhance their understanding of the input text prompts. In contrast, eDiff-I \[3\] and Swinv2-Imagen \[18\] fuse the two encoders, CLIP and T5, to further improve their text understanding capabilities. Hunyuan-DiT chooses to combine T5 and CLIP in text encoding to leverage the advantages of both models, thereby enhancing the accuracy and diversity of the text-to-image generation process.
+An efficient text encoder is crucial in text-to-image generation, as they need to accurately understand and encode the input text prompts to generate corresponding images. CLIP [25] and T5 [26] have become the mainstream choices for these encoders. Matryoshka diffusion models [12], Imagen [29], MUSE [6], and Pixart-$\alpha$ [7] use solely T5 to enhance their understanding of the input text prompts. In contrast, eDiff-I [3] and Swinv2-Imagen [18] fuse the two encoders, CLIP and T5, to further improve their text understanding capabilities. Hunyuan-DiT chooses to combine T5 and CLIP in text encoding to leverage the advantages of both models, thereby enhancing the accuracy and diversity of the text-to-image generation process.
 
 #### Positional Encoding and Multi-Resolution Generation
 
-A common practice in visual transformers \[23, 9\] is to apply sinusoidal positional encoding that encodes the absolute position of a token. In Hunyuan-DiT , we employ the Rotary Positional Embedding (RoPE) \[32\] to simultaneously encode the absolute position and relative position dependency. We use two-dimensional RoPE which extends RoPE to the image domain.
+A common practice in visual transformers [23, 9] is to apply sinusoidal positional encoding that encodes the absolute position of a token. In Hunyuan-DiT , we employ the Rotary Positional Embedding (RoPE) [32] to simultaneously encode the absolute position and relative position dependency. We use two-dimensional RoPE which extends RoPE to the image domain.
 
 Hunyuan-DiT supports multi-resolution training and inference, which requires us to assign appropriate positional encodings for different resolutions. For $x \in \mathbb{R}^{c \times h \times w}$, we tried two types of positional encoding for multi-resolution generation:
 
@@ -93,7 +93,7 @@ Although Extended Positional Encoding is easier to implement, we observe that it
 
 To stabilize training, we present three techniques:
 
-1.  We add layer normalization in all the attention modules before computing Q, K, and V. This technique is called QK-Norm, which is proposed in \[13\]. We found it effective for training Hunyuan-DiT as well.
+1.  We add layer normalization in all the attention modules before computing Q, K, and V. This technique is called QK-Norm, which is proposed in [13]. We found it effective for training Hunyuan-DiT as well.
 
 2.  We add layer normalization after the skip module in the decoder blocks to avoid loss explosion during training.
 
@@ -109,7 +109,7 @@ The pipeline to preparing our training data is composed of four parts, which is 
 
 2.  **Data Interpretation:** After obtaining the raw data, we tag the data to identify the strengths and weaknesses of the data. Currently, over ten tagging capabilities are supported, including image clarity, aesthetics, indecency, violence, sexual content, presence of watermarks, image classification, and image description.
 
-3.  **Data Layering**: Data layering is constructed for large quantities of images to serve the different stages of model training. For example, billions of image-text pairs are used as copper-tier data to train our foundational CLIP model \[25\]. Then, a relatively high-quality image set is screened from this large library as silver-tier data to train the generative model to improve the model’s quality and understanding capabilities. Lastly, through machine screening and manual annotation, the highest quality data is selected as gold-tier data for refining and optimizing the generative model.
+3.  **Data Layering**: Data layering is constructed for large quantities of images to serve the different stages of model training. For example, billions of image-text pairs are used as copper-tier data to train our foundational CLIP model [25]. Then, a relatively high-quality image set is screened from this large library as silver-tier data to train the generative model to improve the model’s quality and understanding capabilities. Lastly, through machine screening and manual annotation, the highest quality data is selected as gold-tier data for refining and optimizing the generative model.
 
 4.  **Data Application**: The hierarchical data are applied to several areas. Specialized data is filtered out for specialty optimizations, e.g, person or style specializations. Newly processed data is continually added to the iterative optimization of the foundation generative model. The data is also frequently inspected to maintain the quality of the ongoing data processing.
 
@@ -139,15 +139,15 @@ We will elaborate our evaluation protocol in Section 3.
 
 ## 2.3 Caption Refinement for Fine-Grained Chinese Understanding
 
-The image-text pairs obtained from crawling the Internet are usually low-quality pairs, and improving the corresponding captions for the images is important for training text-to-image models \[7, 5\]. Hunyuan-DiT adopts a well-trained multimodal large language model (MLLM) to re-caption the raw image-text pairs to enhance the data quality. We adopt structural captions to comprehensively describe the images. Furthermore, we also use raw captions and expert models that include world knowledge to enable the generation of special concepts in the re-captioning.
+The image-text pairs obtained from crawling the Internet are usually low-quality pairs, and improving the corresponding captions for the images is important for training text-to-image models [7, 5]. Hunyuan-DiT adopts a well-trained multimodal large language model (MLLM) to re-caption the raw image-text pairs to enhance the data quality. We adopt structural captions to comprehensively describe the images. Furthermore, we also use raw captions and expert models that include world knowledge to enable the generation of special concepts in the re-captioning.
 
 #### Re-captioning with Structural Captions
 
-Existing MLLMs, e.g., BLIP-2 \[17\] and Qwen-VL \[2\] tend to generate over-simplified captions that resemble MS-COCO captions \[19\] or highly redundant captions that are not related to the images. To train an MLLM that is suitable to improve raw image-text pairs, we construct a large-scale dataset for structural captions and fine-tune the MLLM.
+Existing MLLMs, e.g., BLIP-2 [17] and Qwen-VL [2] tend to generate over-simplified captions that resemble MS-COCO captions [19] or highly redundant captions that are not related to the images. To train an MLLM that is suitable to improve raw image-text pairs, we construct a large-scale dataset for structural captions and fine-tune the MLLM.
 
 We use an AI-assisted pipeline for dataset construction. Human labeling for image captioning is difficult, and the labeling quality can hardly be standardized. Therefore, we use a three-stage pipeline to boost labeling efficiency with AI assistance. In Stage 1, we ensemble the captions from multiple basic image captioning models with human labeling to get an initial dataset. In Stage 2, we train the MLLM with the initial dataset, and then use the trained model to generate new captions for the images. As its re-captioning accuracy is enhanced, the efficiency of human labeling is improved by around 4 times.
 
-Our model structure is similar to LLAVA-1.6 \[20\]. It is composed of a ViT for vision, a decoder-only LLM for language, and an Adapter for bridging vision and text. The training objective is the classification loss as other auto-regressive models.
+Our model structure is similar to LLAVA-1.6 [20]. It is composed of a ViT for vision, a decoder-only LLM for language, and an Adapter for bridging vision and text. The training objective is the classification loss as other auto-regressive models.
 
 #### Re-captioning with Information Injection
 
@@ -161,11 +161,11 @@ We leverage two methods to inject world knowledge to the captions:
 
 1.  **Re-captioning with Tag Injection:** To simplify the labeling process, we can label tags of images and use MLLMs to generate tag-injected captions from the labeled tags. Besides labeling with human experts, we can use expert models to get the tags, including but not limited to general object detectors, landmark classification models, and action recognition models. The additional information from tags can significantly add to the world knowledge in the generated captions. To this end, we design an MLLM that takes images and tags as input and outputs more comprehensive captions containing the information from the tags. We found this MLLM can be trained with very sparse human-labeled data.
 
-2.  **Re-captioning with Raw Captions:** Capsfusion \[41\] proposed to fuse raw captions with generated descriptive captions using ChatGPT. However, raw captions are usually noisy and LLM alone cannot correct the wrong information in the raw captions. To alleviate this, we construct an MLLM that generates captions from both images and raw captions, which can correct the mistakes by taking image information into account.
+2.  **Re-captioning with Raw Captions:** Capsfusion [41] proposed to fuse raw captions with generated descriptive captions using ChatGPT. However, raw captions are usually noisy and LLM alone cannot correct the wrong information in the raw captions. To alleviate this, we construct an MLLM that generates captions from both images and raw captions, which can correct the mistakes by taking image information into account.
 
 ## 2.4 Prompt Enhancement with Multi-Turn Dialogue
 
-Understanding natural language instructions and performing multi-turn interactions with users are important for a text-to-image system. It can help build a dynamic and iterative creation process that brings the user’s idea into reality step by step. In this section, we will detail how we empower Hunyuan-DiT with the ability to perform multi-turn conversations and image generation. Various works have made efforts to equip text-to-image models with the multi-turn ability using MLLMs, such as Next-GPT \[35\], SEED-LLaMA \[11\], RPG \[38\], and DALLE-3 \[5\]. These models either use the MLLM to generate text prompts or the text embeddings for the text-to-image model. We choose the first choice as generating text prompts is more flexible. We train MLLM to understand the multi-turn user dialogue and output the new text prompt for image generation.
+Understanding natural language instructions and performing multi-turn interactions with users are important for a text-to-image system. It can help build a dynamic and iterative creation process that brings the user’s idea into reality step by step. In this section, we will detail how we empower Hunyuan-DiT with the ability to perform multi-turn conversations and image generation. Various works have made efforts to equip text-to-image models with the multi-turn ability using MLLMs, such as Next-GPT [35], SEED-LLaMA [11], RPG [38], and DALLE-3 [5]. These models either use the MLLM to generate text prompts or the text embeddings for the text-to-image model. We choose the first choice as generating text prompts is more flexible. We train MLLM to understand the multi-turn user dialogue and output the new text prompt for image generation.
 
 ![](images/7a16daffbd018c898aaa3d7b64b9063b140e91a419098f9f457535b4af958322.webp)
 
@@ -185,7 +185,7 @@ Figure 10: Data construction for multi-turn dialogue.
 
 #### Instruction Tuning Data Mixing
 
-To maintain the multimodal conversation ability, we also included a range of open-sourced uni/multimodal conversation datasets, denoted as $D_o$. We randomly shuffle and concatenate the single-turn samples from $D_p$ and $D_o$ to get a pseudo-multi-turn dataset $D_{pm}$. This dataset features multi-turn conversations but not necessarily preserving semantic coherence, simulating the scenarios in which the user may switch the topic within a conversation. To accommodate change of topic, we train the model to predict a `<switch>` token. We mix the collection of $D_o$, $D_p$, $D_{pm}$ together with $D_{tt}$ to serve as the final training dataset $D$. For more details, please refer to \[15\].
+To maintain the multimodal conversation ability, we also included a range of open-sourced uni/multimodal conversation datasets, denoted as $D_o$. We randomly shuffle and concatenate the single-turn samples from $D_p$ and $D_o$ to get a pseudo-multi-turn dataset $D_{pm}$. This dataset features multi-turn conversations but not necessarily preserving semantic coherence, simulating the scenarios in which the user may switch the topic within a conversation. To accommodate change of topic, we train the model to predict a `<switch>` token. We mix the collection of $D_o$, $D_p$, $D_{pm}$ together with $D_{tt}$ to serve as the final training dataset $D$. For more details, please refer to [15].
 
 #### Guarantee on Subject Consistency
 
@@ -195,7 +195,7 @@ In multi-turn text-to-image, users may ask the AI system to edit a certain subje
 
 #### Optimization in the Training Stage
 
-Due to the large number of model parameters in Hunyuan-DiT and the massive amount of image data required for training, we adopted ZeRO \[27\], flash-attention \[8\], multi-stream asynchronous execution, activation checkpointing, kernel fusion to enhance the training speed.
+Due to the large number of model parameters in Hunyuan-DiT and the massive amount of image data required for training, we adopted ZeRO [27], flash-attention [8], multi-stream asynchronous execution, activation checkpointing, kernel fusion to enhance the training speed.
 
 #### Optimization in the Inference Stage
 
@@ -203,7 +203,7 @@ Deploying Hunyuan-DiT for the users is expensive, we adopt multiple engineering
 
 #### Algorithmic Acceleration
 
-Recently, various methods have been proposed to reduce the inference steps of diffusion-based text-to-image models \[22, 31, 21, 37, 40\]. We attempted to apply these methods to accelerate Hunyuan-DiT , and the following problems arise:
+Recently, various methods have been proposed to reduce the inference steps of diffusion-based text-to-image models [22, 31, 21, 37, 40]. We attempted to apply these methods to accelerate Hunyuan-DiT , and the following problems arise:
 
 1.  **Training Stability:** We observed adversarial training tends to collapse due to the unstable training scheme.
 
@@ -213,7 +213,7 @@ Recently, various methods have been proposed to reduce the inference steps of di
 
 4.  **Training Cost:** Adversarial training introduces additional modules for training the discriminative model, which brings severe demand of extra GPU memory and training time.
 
-Considering these problems, we choose Progressive Distillation \[30\]. It enjoys stable training and allows us to smoothly trade-off between the acceleration ratio and the performance, offering us the cheapest and fastest way for model acceleration. To encourage the student model to accurately imitate the teacher model, we carefully tune the optimizer, classifier-free guidance, and regularization in the training process.
+Considering these problems, we choose Progressive Distillation [30]. It enjoys stable training and allows us to smoothly trade-off between the acceleration ratio and the performance, offering us the cheapest and fastest way for model acceleration. To encourage the student model to accurately imitate the teacher model, we carefully tune the optimizer, classifier-free guidance, and regularization in the training process.
 
 # 3 Evaluation Protocol
 
@@ -312,18 +312,18 @@ We compared Hunyuan-DiT with state-of-the-art models, including both open-sourc
 | Type | Model | Text-Image | Excluding | Subject | Aesthetics (%) | Overall (%) |
 |  |  | Consistency (%) | AI Artifacts (%) | Clarity (%) |  |  |
 | Open | **Hunyuan-DiT** | **74.2** | **74.3** | **95.4** | **86.6** | **59.0** |
-|  | Playground 2.5 \[16\] | 71.9 | 70.8 | 94.9 | 83.3 | 54.3 |
-|  | PixArt-$\alpha$ \[7\] | 68.3 | 60.9 | 93.2 | 77.5 | 45.5 |
-|  | SDXL \[24\] | 64.3 | 60.6 | 91.1 | 76.3 | 42.7 |
-| Closed | DALL-E 3 \[5\] | 83.9 | 80.3 | 96.5 | 89.4 | 71.0 |
-|  | SD 3 \[10\] | 77.1 | 69.3 | 94.6 | 82.5 | 56.7 |
-|  | MidJourney v6 \[1\] | 73.5 | 80.2 | 93.5 | 87.2 | 63.3 |
+|  | Playground 2.5 [16] | 71.9 | 70.8 | 94.9 | 83.3 | 54.3 |
+|  | PixArt-$\alpha$ [7] | 68.3 | 60.9 | 93.2 | 77.5 | 45.5 |
+|  | SDXL [24] | 64.3 | 60.6 | 91.1 | 76.3 | 42.7 |
+| Closed | DALL-E 3 [5] | 83.9 | 80.3 | 96.5 | 89.4 | 71.0 |
+|  | SD 3 [10] | 77.1 | 69.3 | 94.6 | 82.5 | 56.7 |
+|  | MidJourney v6 [1] | 73.5 | 80.2 | 93.5 | 87.2 | 63.3 |
 
 Table 1: Comparison with other state-of-the-art models. **Bold** refers to the highest score in open-source models.
 
 #### Experiment Setting
 
-Following the setting in prior research \[29, 3\], we evaluate different variants of the models using the zero-shot Frechet Inception Distance (FID) \[14\] on MS COCO \[19\] $256 \times 256$ validation dataset by generating 30,000 images from the prompts in the validation set. We also report the average CLIP \[25\] score of these generated images to examine the correspondence between text prompts and images. These ablation studies are conducted on a smaller 0.7B diffusion transformer.
+Following the setting in prior research [29, 3], we evaluate different variants of the models using the zero-shot Frechet Inception Distance (FID) [14] on MS COCO [19] $256 \times 256$ validation dataset by generating 30,000 images from the prompts in the validation set. We also report the average CLIP [25] score of these generated images to examine the correspondence between text prompts and images. These ablation studies are conducted on a smaller 0.7B diffusion transformer.
 
 #### Effect of the Skip Module
 
@@ -331,7 +331,7 @@ Long skip connections are utilized to achieve feature fusion between symmetrical
 
 #### Rotary Position Encoding (RoPE)
 
-We compare sinusoidal position encoding (the original position encoding in DiT \[23\]) with RoPE \[32\]. The results are shown in Figure. 15 as well. We found RoPE position encoding outperformed the sinusoidal position encoding in most time of the training stage. Especially, we found RoPE accelerates the convergence of the model. We hypothesize that this is due to RoPE’s ability to encapsulate both absolute and relative positional information.
+We compare sinusoidal position encoding (the original position encoding in DiT [23]) with RoPE [32]. The results are shown in Figure. 15 as well. We found RoPE position encoding outperformed the sinusoidal position encoding in most time of the training stage. Especially, we found RoPE accelerates the convergence of the model. We hypothesize that this is due to RoPE’s ability to encapsulate both absolute and relative positional information.
 
 We also evaluated the inclusion of one-dimensional RoPE position encoding in the text features, as shown in the Figure. 15. We found that adding RoPE position encoding to the text embeddings did not yield significant gains.
 

@@ -5,7 +5,6 @@ source_url: https://seed.bytedance.com/en/seed_model_portfolio
 source_sha256: 36e9990979faee86453d567462b3f9d7b0a63c4837764e2d2b1c918be02bd65b
 ocr_sha256: 9c33d3ed872ea99fd41f668b1dd4851a4a5989b1b1169b83dcfc0f07c58a7b5f
 ---
-
 # Seed2.1 Model Card: Agentic Intelligence for Productivity
 
 Bytedance Seed
@@ -67,42 +66,50 @@ User: Build a stock-strategy backtesting web app with a Tonghuashun-style tradin
 
 [Stage 1] Planning & Environment Probing
 
+```text
 todo(plan = "Full-stack app: FastAPI backend + Python backtest engine + ECharts front-end; real data first")
-terminal("python3 --version && pip3 list | grep -E \"fastapi|akshare|pandas|numpy\"")
+terminal("python3 --version && pip3 list | grep -E "fastapi|akshare|pandas|numpy"")
 terminal("pip3 install akshare -q")
 » fastapi / numpy / pandas already present; akshare install times out under the restricted-network sandbox.
 Reasoning: plans the whole stack up front and decides the deliverable must be a running app, not a stub.
+```
 
 #### [Stage 2] Real-Data Acquisition — try every real source first
 
+```text
 terminal("curl push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.600519&klt=101 ...")
 terminal("curl web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600519,day,2001-08-27,...")
 terminal("curl quotes.money.163.com/service/chddata.html?code=0600519&start=20010827...")
-execute\_code("curl money.finance.sina.com.cn/.../CN\_MarketData.getKLineData?symbol=sh600519&datalen=6000")
-» EastMoney / Tencent / 163 return empty or are blocked; Sina works but truncates to \~461 of the \~6000 trading days needed.
+execute_code("curl money.finance.sina.com.cn/.../CN_MarketData.getKLineData?symbol=sh600519&datalen=6000")
+» EastMoney / Tencent / 163 return empty or are blocked; Sina works but truncates to ~461 of the ~6000 trading days needed.
 Reasoning: "simulated data has no reference value for a backtest" — exhausts 5 public market-data APIs before giving up on a live feed.
+```
 
 #### [Stage 3] Honest Data Reconstruction & Backtest Engine
 
-write\_file("generate\_data.py") # rebuild 600519 from IPO 2001-08 (\~31 yuan) to 2021 peak (\~2600) by real milestones
+```text
+write_file("generate_data.py") # rebuild 600519 from IPO 2001-08 (~31 yuan) to 2021 peak (~2600) by real milestones
 
-terminal("python3 generate\_data.py") -> 6,210 trading days generated, price path matches the real history
+terminal("python3 generate_data.py") -> 6,210 trading days generated, price path matches the real history
 
-write\_file("backtest.py") # 8 strategies: dual-MA, MA60-trend, MA-cross, MACD, KDJ, RSI, BOLL, custom
+write_file("backtest.py") # 8 strategies: dual-MA, MA60-trend, MA-cross, MACD, KDJ, RSI, BOLL, custom
 
 terminal("python3 backtest.py")
 
-» Win-rate is only \~22%: buy-and-hold is +3742% yet the strategy shows -98% — the logic must be wrong, not the market.
+» Win-rate is only ~22%: buy-and-hold is +3742% yet the strategy shows -98% — the logic must be wrong, not the market.
+```
 
 #### [Stage 4] Root-cause Debugging, UI & Full Verification
 
-execute\_code("inspect df[[ma5, ma20]].head(25)") -> earliest bars have MA=0 (rolling window not warmed up)
+```text
+execute_code("inspect df[[ma5, ma20]].head(25)") -> earliest bars have MA=0 (rolling window not warmed up)
 patch("backtest.py") # guard NaN / zero indicators -> kill the false golden-cross signals
-patch("generate\_data.py") # lower daily volatility 1.8% -> 0.8% so MAs stop crossing on noise
-write\_file("server.py") # FastAPI HTTP + WebSocket bar-by-bar replay
-write\_file("templates/index.html") # Tonghuashun dark UI, red-up/green-down, ECharts K-line + equity curve
-patch x3 # fix empty engine.snapshots (stats), date-based buy/sell marker coords, RSI pandas Series truth-value bug terminal("for s in ma\_cross dual\_ma macd kdj rsi boll ...; curl /api/backtest?strategy=\$s")
+patch("generate_data.py") # lower daily volatility 1.8% -> 0.8% so MAs stop crossing on noise
+write_file("server.py") # FastAPI HTTP + WebSocket bar-by-bar replay
+write_file("templates/index.html") # Tonghuashun dark UI, red-up/green-down, ECharts K-line + equity curve
+patch x3 # fix empty engine.snapshots (stats), date-based buy/sell marker coords, RSI pandas Series truth-value bug terminal("for s in ma_cross dual_ma macd kdj rsi boll ...; curl /api/backtest?strategy=$s")
 » All 8 strategies run clean. Trend strategies (dual-MA +25%/yr, Sharpe 2.78) beat the oscillators — the expected pattern on a long-uptrend stock, which confirms the engine is actually correct, not just running.
+```
 
 #### [ Generated Content ]  — the actual running product
 
@@ -146,9 +153,10 @@ Reasoning: "I must read the uploaded file first to audit it" — grounds the who
 
 #### [Stage 2] Code-Audit Report — leak paths & crash points
 
+```text
 » Leak #1 (Handler): non-static anonymous Handler implicitly holds the Activity. Chain = MessageQueue → Message → Handler → Activity → whole View tree; pending messages block GC.
 
-» Leak #2 (Thread): anonymous Runnable holds the Activity too; the \~50 s download loop keeps it alive even after finish().
+» Leak #2 (Thread): anonymous Runnable holds the Activity too; the ~50 s download loop keeps it alive even after finish().
 
 # crash points enumerated in a table:
 
@@ -159,10 +167,12 @@ L43 empty catch {} swallows InterruptedException -> undebuggable
 --- onDestroy never removes messages / stops thread -> IllegalStateException
 
 Reasoning: names the exact leak chains and maps each crash to a concrete exception type before writing a single line of the fix.
+```
 
 #### [Stage 3] Refactor — write SecureDownloadActivity.java
 
-write\_file("SecureDownloadActivity.java") # 215 lines, 6 numbered fix points
+```text
+write_file("SecureDownloadActivity.java") # 215 lines, 6 numbered fix points
 
 static class DownloadHandler -> WeakReference<Activity>, drops msg if GC'd
 
@@ -175,11 +185,13 @@ run(): per-loop Thread.isInterrupted() check -> safe early exit (no 50 s spin)
 catch (InterruptedException e){ Thread.currentThread().interrupt(); Log.e(TAG,..,e);} # never swallow
 
 onDestroy(): removeCallbacksAndMessages(null) + interrupt() + null-out View refs
+```
 
 Reasoning: converts every audited defect into a labelled fix (「修复点1..6」), preserving the original behaviour while cutting all strong-ref chains.
 
 #### [Stage 4] Self-Verification & Hand-off
 
+```text
 # verification summary mapped fix-by-fix against the original defects:
 
 Handler leak -> static + WeakReference, get() before every use
@@ -191,6 +203,7 @@ UI safety -> triple guard: isFinishing()/isDestroyed() + null-check + main Loope
 exceptions -> InterruptedException restores interrupt flag; all paths Log.e(TAG, msg, e)
 
 » Confirms the result compiles against the Android SDK with no obvious syntax errors and can directly replace the original file — delivers the audit report and the full 215-line class, not a sketch.
+```
 
 #### [ Generated Content ]  — the actual refactored deliverable
 
@@ -337,7 +350,7 @@ Figure 4 The case of Seed2.1 with Hardware task.
 
 #### 2.2.2 Results
 
-As shown in Table 1, Seed2.1 demonstrates strong general-agent productivity capability across workspace reasoning, professional deliverable generation, enterprise document understanding, and long-horizon service tasks. On Workspace Bench, Seed2.1-Turbo reaches 54.7 and Seed2.1-Pro reaches 53.0, approaching Claude-4.7-Opus at 55.1 and substantially outperforming Gemini-3.1-Pro at 32.8. On Agent Startup Bench, Seed2.1-Pro achieves the best listed result at 68.8, surpassing GPT-5.5 at 68.1, Claude-4.7-Opus at 62.3, and Gemini-3.1-Pro at 45.7. On Agents' Last Exam, Seed2.1-Pro reaches 19.5 / 41.4, outperforming Claude-4.7-Opus and Gemini-3.1-Pro while approaching GPT-5.5, further indicating strong performance on difficult long-horizon agent tasks.
+As shown in Table 1, Seed2.1 demonstrates strong general-agent productivity capability across workspace reasoning, professional deliverable generation, enterprise document understanding, and long-horizon service tasks. On Workspace Bench, Seed2.1-Turbo reaches 54.7 and Seed2.1-Pro reaches 53.0, approaching Claude-4.7-Opus at 55.1 and substantially outperforming Gemini-3.1-Pro at 32.8. On Agent Startup Bench, Seed2.1-Pro achieves the best listed result at 68.8, surpassing GPT-5.5 at 68.1, Claude-4.7-Opus at 62.3, and Gemini-3.1-Pro at 45.7. On Agents’ Last Exam, Seed2.1-Pro reaches 19.5 / 41.4, outperforming Claude-4.7-Opus and Gemini-3.1-Pro while approaching GPT-5.5, further indicating strong performance on difficult long-horizon agent tasks.
 
 Seed2.1-Pro is also competitive on professional deliverable and enterprise reasoning tasks. It reaches 68.8 on OneMillion Bench, close to GPT-5.5 at 69.6 and clearly above Gemini-3.1-Pro at 60.2. On OfficeQA-Pro, Seed2.1-Pro reaches 70.9, substantially outperforming GPT-5.5 at 62.9 and approaching Gemini-3.1-Pro at 72.5, while Claude-4.7-Opus remains the strongest listed model. On GDPVal, Seed2.1-Pro achieves the best listed score at 87.9, outperforming GPT-5.5 at 84.9, Claude-4.7-Opus at 82.7, and Gemini-3.1-Pro at 67.3. On APEX Agents, Seed2.1-Pro reaches 33.8, nearly matching Claude-4.7-Opus at 33.9 and exceeding Gemini-3.1-Pro at 33.5. Together with crowdsourced agent-task evaluation, these results show that Seed2.1 has reached a strong production-ready level for general-agent productivity workflows.
 
@@ -355,7 +368,7 @@ Seed2.1-Pro is also competitive on professional deliverable and enterprise reaso
 | Finance Agent v1.1 [3] | 65.3 | 64.4 | 59.7 | 56.0 | 60.7 |
 | APEX Agents [57] | 35.4 | 33.9 | 33.5 | 29.2 | 33.8 |
 
-Table 1 General-agent automatic evaluation. For Workspace Bench, the first number is Total, and the following two lines report Pass@30 / Pass@50 / Pass@70 / Pass@90 / Pass@100 under the 100-task OpenClaw setting. For Agents' Last Exam, results are reported as Pass@1 / Score. OfficeQA-Pro incorporates some internal implementations and adaptations, so its scores may show some fluctuation compared with the official leaderboard.
+Table 1 General-agent automatic evaluation. For Workspace Bench, the first number is Total, and the following two lines report Pass@30 / Pass@50 / Pass@70 / Pass@90 / Pass@100 under the 100-task OpenClaw setting. For Agents’ Last Exam, results are reported as Pass@1 / Score. OfficeQA-Pro incorporates some internal implementations and adaptations, so its scores may show some fluctuation compared with the official leaderboard.
 
 ### 2.3 Complex Daily Life Consultation
 
@@ -431,7 +444,7 @@ Figure 5 Efficiency of the Generalist Computer-Use Agent (CUA) setting on OSWorl
 
 #### 2.5.1 Results
 
-As shown in Table 4, Seed2.1 demonstrates strong capability as a unified digital agent across desktop, mobile, creative-productivity, and browser-game environments. On OSWorld, Seed2.1-Pro reaches 78.2, outperforming 3.1-Pro and approaching GPT-5.5, showing strong general computer-use capability in realistic operating-system workflows. On MobileWorld GUI-only, both Seed2.1-Turbo and Seed2.1-Pro substantially outperform the listed frontier baselines, with Seed2.1-Pro reaching 73.3 compared with GPT-5.5 at 62.4, Claude-4.7-Opus at 56.4, and 3.1-Pro at 58.1. On CreativeWork, Seed2.1-Pro achieves the highest listed score at 42.5, while Seed2.1-Trubo remains above GPT-5.5, Claude-4.7-Opus, and 3.1-Pro, indicating strong capability in hybrid GUI-and-MCP productivity workflows. On GameWorld, Seed2.1-Pro outperforms Claude-4.7-Opus and 3.1-Pro, showing that Seed2.1 can also handle interactive multimodal game environments. Overall, these results suggest that Seed2.1 is not limited to text, tools, or code alone, but can coordinate GUI control, tool use, multimodal perception, and long-horizon execution in unified digital-agent workflows.
+As shown in Table 4, Seed2.1 demonstrates strong capability as a unified digital agent across desktop, mobile, creative-productivity, and browser-game environments. On OSWorld, Seed2.1-Pro reaches 78.2, outperforming 3.1-Pro and approaching GPT-5.5, showing strong general computer-use capability in realistic operating-system workflows. On MobileWorld GUI-only, both Seed2.1-Turbo and Seed2.1-Pro substantially outperform the listed frontier baselines, with Seed2.1-Pro reaching 73.3 compared with GPT-5.5 at 62.4, Claude-4.7-Opus at 56.4, and 3.1-Pro at 58.1. On CreativeWork, Seed2.1-Pro achieves the highest listed score at 42.5, while Seed2.1-Turbo remains above GPT-5.5, Claude-4.7-Opus, and 3.1-Pro, indicating strong capability in hybrid GUI-and-MCP productivity workflows. On GameWorld, Seed2.1-Pro outperforms Claude-4.7-Opus and 3.1-Pro, showing that Seed2.1 can also handle interactive multimodal game environments. Overall, these results suggest that Seed2.1 is not limited to text, tools, or code alone, but can coordinate GUI control, tool use, multimodal perception, and long-horizon execution in unified digital-agent workflows.
 
 | Benchmark | GPT-5.5 | Claude-4.7 Opus | Gemini-3.1 Pro | Seed2.1 Turbo | Seed2.1 Pro |
 | --- | --- | --- | --- | --- | --- |
@@ -510,54 +523,52 @@ Trae Agent Bench Trae Agent Bench is a Seed-developed benchmark designed to refl
 
 Unlike open-source coding benchmarks that often evaluate isolated programming skills in fixed task settings, Trae Agent Bench is built around the actual user experience of an AI coding product. The benchmark emphasizes whether an agent can complete the kinds of tasks users submit in Trae, including fixing repository bugs, implementing product features, generating frontend artifacts, understanding existing codebases, and recovering runnable environments. It therefore includes repository-environment tasks, where the agent must reproduce dependencies, run tests, and resolve runtime issues, as well as repository question-answering tasks, where the agent must understand architecture, module behavior, repository inputs and outputs, implementation details, and potential bug locations. Task prompts are written with sufficient context to reduce ambiguity, so evaluation failures are more likely to reflect agent capability rather than unclear instructions.
 
-**MODEL CARD · CASE STUDY**
-
 ### Adding a verified discrete-time controlled-system identifier to PySINDy
 
 Scientific-ML library feature dev · agent harness: Trae SOLO Agent
 
 #### Task Overview
 
-User: PySINDy currently targets continuous-time ODE sparse identification. Add a capability for discrete-time controlled systems, $x[k+1] = f(x[k], u[k])$: a new DiscreteSINDyControl estimator that fits a sparse discrete map from (X, U) sequences, does multi-step rolling prediction, and scores $R^{2}$ on a test sequence. Constraints: (1) strictly reuse the existing BaseEstimator / Optimizer / FeatureLibrary three-layer pattern and the sklearn fit/predict/score API — don't bypass the pipeline; (2) numpy + scipy + scikit-learn only (no jax / pytorch / tensorflow); (3) follow the repo's black + isort + flake8 style with numpydoc docstrings; (4) support arbitrary-order polynomial + trigonometric libraries, expand multi-column U correctly (not as one concatenated column), and support differentiation\_method=None to skip differentiation; (5) add a minimal example (controlled logistic map or similar) recovering the true equation from noisy data. Finish with a short design-trade-off note.
+User: PySINDy currently targets continuous-time ODE sparse identification. Add a capability for discrete-time controlled systems, $x[k+1] = f(x[k], u[k])$: a new DiscreteSINDyControl estimator that fits a sparse discrete map from (X, U) sequences, does multi-step rolling prediction, and scores $R^{2}$ on a test sequence. Constraints: (1) strictly reuse the existing BaseEstimator / Optimizer / FeatureLibrary three-layer pattern and the sklearn fit/predict/score API — don't bypass the pipeline; (2) numpy + scipy + scikit-learn only (no jax / pytorch / tensorflow); (3) follow the repo's black + isort + flake8 style with numpydoc docstrings; (4) support arbitrary-order polynomial + trigonometric libraries, expand multi-column U correctly (not as one concatenated column), and support differentiation_method=None to skip differentiation; (5) add a minimal example (controlled logistic map or similar) recovering the true equation from noisy data. Finish with a short design-trade-off note.
 
 Assistant · workflow reconstructed from the execution trace (60 tool calls: RunCommand 17 / Read 12 / Edit 12 / TodoWrite 10 / Write 4 / LS 2 / DeleteFile 2)
 
 [Stage 1] Read the repo, then probe what already exists
 
-LS + Read pysindy/\_core.py, feature\_library/\*, utils/\* -> map the BaseEstimator / Optimizer / FeatureLibrary layers
+LS + Read pysindy/_core.py, feature_library/\*, utils/\* -> map the BaseEstimator / Optimizer / FeatureLibrary layers
 python3 -c "ps.DiscreteSINDy(...).fit(x, u=u); model.print()" -> recovers 0.8 x0 + 0.1 x1 + 0.5 u0 / 0.2 x0 + 0.7 x1 + 0.3 u1
 » The repo already ships a DiscreteSINDy that expands multi-column U correctly — so the real gap is a dedicated, spec-compliant estimator, not a brand-new pipeline.
 Reasoning: probe the existing class empirically before writing anything, so the new code reuses a path that already works rather than duplicating it.
 
 #### [Stage 2] Pin down the discrete-control contract
 
-» Inherit \_BaseSINDy; reject differentiation\_method (a discrete map regresses directly onto x[k+1], no derivative needed).
+» Inherit _BaseSINDy; reject differentiation_method (a discrete map regresses directly onto x[k+1], no derivative needed).
 
-» Concatenate U onto X along the feature axis so PolynomialLibrary naturally produces x\_i·u\_j cross terms; score defaults to open-loop multi-step R².
+» Concatenate U onto X along the feature axis so PolynomialLibrary naturally produces x_i·u_j cross terms; score defaults to open-loop multi-step R².
 
 Reasoning: binding the target to $x[k+1]$ and feeding [x, u] through the shared library is exactly what keeps the new estimator inside the existing three layers.
 
 #### [Stage 3] Implement inside the existing pipeline
 
-Edit pysindy/\_core.py -> add class DiscreteSINDyControl(\_BaseSINDy) (fit / predict / score / simulate / equations / print)
+Edit pysindy/_core.py -> add class DiscreteSINDyControl(_BaseSINDy) (fit / predict / score / simulate / equations / print)
 Edit pysindy/\_\_init\_\_.py -> export DiscreteSINDyControl
-Write examples/16\_discrete\_control/example.py -> controlled logistic map + multi-column U + noise
-» Multi-column control is handled by a single feature-axis concat reusing fit\_transform + optimizer.fit — no bespoke U-expansion logic.
+Write examples/16_discrete_control/example.py -> controlled logistic map + multi-column U + noise
+» Multi-column control is handled by a single feature-axis concat reusing fit_transform + optimizer.fit — no bespoke U-expansion logic.
 
 #### [Stage 4] Verify by execution, lint, then hand off a clean diff
 
-python3 test\_discrete\_control.py (1D logistic · 2D 2-control · poly+Fourier · rollout · multi-trajectory)
+python3 test_discrete_control.py (1D logistic · 2D 2-control · poly+Fourier · rollout · multi-trajectory)
 » The first run flushed out real bugs — a diverging logistic trajectory (ValueError: infinity) and an over-strict R²>0.999 gate — which it diagnosed and fixed until all five scenarios went green, rather than declaring success on a happy path.
 ✓ 5/5 functional scenarios pass — 1D logistic R²: 0.999 one-step / 0.998 rollout · 2D 2-control exact (R²=1.000)
 ✓ Exact symbolic recovery — coefficients match the ground-truth equations to 3 decimals on every system · poly+Fourier recovers the sin term
 ✓ sklearn estimator-compat checks pass · simulate rollout MSE ≈ 0 · the repository's full test suite re-run with zero regressions
-flake8 --max-line-length=88 pysindy/\_core.py -> E501 @ L1479 -> fix -> 0 errors
-DeleteFile test\_discrete\_control.py, test\_example.py, \_verify.py (remove scaffolding)
+flake8 --max-line-length=88 pysindy/_core.py -> E501 @ L1479 -> fix -> 0 errors
+DeleteFile test_discrete_control.py, test_example.py, _verify.py (remove scaffolding)
 Reasoning: every requirement — recovery, R², the sklearn surface, style — is backed by a real run, and it debugged its own failures to get there, then deleted the scratch files to leave only the intended diff.
 
 #### [ Generated Content ]  — the delivered estimator, its recovery, and the design note
 
-pysindy/\_core.py · new DiscreteSINDyControl (smallest meaningful hunk)
+pysindy/_core.py · new DiscreteSINDyControl (smallest meaningful hunk)
 
 ```txt
 @@ reuse the 3-layer pipeline; no differentiation for a discrete map @@
@@ -630,11 +641,8 @@ Table 5 Coding-agent evaluation across public and Trae-oriented benchmarks. For 
 
 Overall, Trae Agent Bench emphasizes two high-frequency capability families: fixing existing code and implementing new functionality. It also includes repository understanding and environment management as important supporting capabilities. The language and task distributions are summarized in Figures 7 and 8. Representative task examples and the overall showcase link are provided in Appendix A.
 
-Programming-Language Distribution in Trae Agent Bench
-
 ![](images/e2221a81fe8033e57147f018b957887e3d93fc80558581de33db0dbfd890b47d.webp)  
-Figure 7 Programming-language distribution in Trae Agent Bench.  
-Task-Intent Distribution in Trae Agent Bench
+Figure 7 Programming-language distribution in Trae Agent Bench.
 
 ![](images/d7789a7dfaf972591c64b9f55d2e2244ffa4a600398cf8e327386fb390561967.webp)  
 Figure 8 Task-intent distribution in Trae Agent Bench.
@@ -799,7 +807,9 @@ execute_bash(command="tail -10 /workspace/Na/atomic_core_1s.csv")
 
 #### [Stage 2: Environment Probing & Base Setup]
 
-execute_bash(command="julia -e 'using DFTK; println(DFTK.version())'") execute_bash(command="echo $JULIA_PROJECT")
+```txt
+execute_bash(command="julia -e 'using DFTK; println(DFTK.version())'")
+execute_bash(command="echo $JULIA_PROJECT")
 execute_bash(command="ls -la /nix/store/ | grep julia")
 execute_bash(command="which python3 && python3 --version")
 execute_bash(command="python3 -c \"import numpy; import scipy...\"")
@@ -811,6 +821,7 @@ execute_bash(command="mkdir -p /workspace/downloads/")
 str_replace_editor(command="create", path="/workspace/downloads/run_qp.py")
 [OVER 6 EDITING OPERATIONS]
 str_replace_editor(command="create", path="/workspace/downloads/method.md")
+```
 
 #### [Stage 3: First Verifier Feedback & Deep Code Refinement]
 
@@ -880,62 +891,59 @@ def main():
 
 #### [Generated Content]
 
-```html
-<div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
 Task Overview
-Find tensors A, B, C on  $R^{3}$  with  $A(X,Y)$  symmetric and  $B(Z,X,Y)$,  $C(W,Z,X,Y)$  symmetric in their last two variables, so that for every orthogonal basis X, Y, Z,  $A(X,Y)$,  $B(Z,X,Y)$,  $C(Z,Z,X,Y)$  are not all zero.
+
+Find tensors A, B, C on $R^{3}$ with $A(X,Y)$ symmetric and $B(Z,X,Y)$, $C(W,Z,X,Y)$ symmetric in their last two variables, so that for every orthogonal basis X, Y, Z, $A(X,Y)$, $B(Z,X,Y)$, $C(Z,Z,X,Y)$ are not all zero.
 
 Assistant Response (Summarized)
 
 [Stage 1: Fix coordinates and give an explicit triple]
 
-Fix the standard orthonormal basis  $e_{1}, e_{2}, e_{3}$  of  $R^{3}$, and write  $U_{i} = \langle U, e_{i} \rangle$. Define
+Fix the standard orthonormal basis $e_{1}, e_{2}, e_{3}$ of $R^{3}$, and write $U_{i} = \langle U, e_{i} \rangle$. Define
 
-[ A(X,Y) = X_{1}Y_{2} + X_{2}Y_{1},\quad B(Z,X,Y) = Z_{1}(X_{3}Y_{2} + X_{2}Y_{3}) - Z_{2}(X_{3}Y_{1} + X_{1}Y_{3}),\quad C(W,Z,X,Y) = \langle W,Z\rangle (X_{1}Y_{1} - X_{2}Y_{2}). ] 
+$$A(X,Y) = X_{1}Y_{2} + X_{2}Y_{1},\quad B(Z,X,Y) = Z_{1}(X_{3}Y_{2} + X_{2}Y_{3}) - Z_{2}(X_{3}Y_{1} + X_{1}Y_{3}),\quad C(W,Z,X,Y) = \langle W,Z\rangle (X_{1}Y_{1} - X_{2}Y_{2}).$$
 
 The symmetries are immediate: A is symmetric in X, Y; every bracket in B is symmetric in X, Y; and the final factor in C is symmetric in X, Y.
 
 [Stage 2: Normalize the orthogonal basis]
 
-If X, Y, Z are an arbitrary orthogonal basis, set  $X' = X/\|X\|$,  $Y' = Y/\|Y\|$,  $Z' = Z/\|Z\|$. By multilinearity,
+If X, Y, Z are an arbitrary orthogonal basis, set $X' = X/\|X\|$, $Y' = Y/\|Y\|$, $Z' = Z/\|Z\|$. By multilinearity,
 
-[ A(X,Y) = \|X\|\|Y\|A(X',Y') ] ,
+$$A(X,Y) = \|X\|\|Y\|A(X',Y')$$,
 
-[ B(Z,X,Y) = \|Z\|\|X\|\|Y\|B(Z',X',Y') ] ,
+$$B(Z,X,Y) = \|Z\|\|X\|\|Y\|B(Z',X',Y')$$,
 
-[ C(Z,Z,X,Y) = \|Z\|^{2}\|X\|\|Y\|C(Z',Z',X',Y'). ] 
+$$C(Z,Z,X,Y) = \|Z\|^{2}\|X\|\|Y\|C(Z',Z',X',Y').$$
 
 Thus simultaneous vanishing is unchanged by normalizing. It suffices to consider orthonormal triples.
 
 [Stage 3: Handle the axis case using B]
 
-Suppose  $(X_{1}^{2} + X_{2}^{2})(Y_{1}^{2} + Y_{2}^{2}) = 0$. Then either  $X = \pm e_{3}$  or  $Y = \pm e_{3}$. If  $X = \pm e_{3}$, then  $Y = (Y_{1}, Y_{2}, 0)$  and  $(Z_{1}, Z_{2}) = \pm (-Y_{2}, Y_{1})$, so
+Suppose $(X_{1}^{2} + X_{2}^{2})(Y_{1}^{2} + Y_{2}^{2}) = 0$. Then either $X = \pm e_{3}$ or $Y = \pm e_{3}$. If $X = \pm e_{3}$, then $Y = (Y_{1}, Y_{2}, 0)$ and $(Z_{1}, Z_{2}) = \pm (-Y_{2}, Y_{1})$, so
 
-[ B(Z,X,Y) = \pm (Z_{1}Y_{2} - Z_{2}Y_{1}) = \pm (\mp (Y_{1}^{2} + Y_{2}^{2})) \neq 0. ] 
+$$B(Z,X,Y) = \pm (Z_{1}Y_{2} - Z_{2}Y_{1}) = \pm (\mp (Y_{1}^{2} + Y_{2}^{2})) \neq 0.$$
 
-The case  $Y = \pm e_{3}$  is identical, so simultaneous vanishing is impossible.
+The case $Y = \pm e_{3}$ is identical, so simultaneous vanishing is impossible.
 
 [Stage 4: Handle the generic case using a two-square identity]
 
-Now suppose  $(X_{1}^{2} + X_{2}^{2})(Y_{1}^{2} + Y_{2}^{2}) \neq 0$. Let  $D(X,Y) = X_{1}Y_{1} - X_{2}Y_{2}$. Then
+Now suppose $(X_{1}^{2} + X_{2}^{2})(Y_{1}^{2} + Y_{2}^{2}) \neq 0$. Let $D(X,Y) = X_{1}Y_{1} - X_{2}Y_{2}$. Then
 
-[ A(X,Y)^{2} + D(X,Y)^{2} = (X_{1}^{2} + X_{2}^{2})(Y_{1}^{2} + Y_{2}^{2}) \neq 0. ] 
+$$A(X,Y)^{2} + D(X,Y)^{2} = (X_{1}^{2} + X_{2}^{2})(Y_{1}^{2} + Y_{2}^{2}) \neq 0.$$
 
-Thus A and D are not both zero. Since  $C(Z,Z,X,Y) = D(X,Y)$  for  $\|Z\| = 1$, either A ≠ 0 or C ≠ 0.
+Thus A and D are not both zero. Since $C(Z,Z,X,Y) = D(X,Y)$ for $\|Z\| = 1$, either A ≠ 0 or C ≠ 0.
 
 [Stage 5: Conclusion for the first construction]
 
 For every orthogonal basis X, Y, Z, at least one of
 
-[ A(X,Y), B(Z,X,Y), C(Z,Z,X,Y) ] 
+$$A(X,Y), B(Z,X,Y), C(Z,Z,X,Y)$$
 
 is nonzero. Hence the displayed tensors solve the problem.
-</div>
-```
 
 Figure 15 Math research-assistance showcase. Seed2.1 proposes an explicit tensor construction and verifies the required non-vanishing condition through a staged proof. The construction provided useful guidance for the second item of Theorem 2.7 in the oscillatory-integral geometry work [12].
 
-Seed Enters the Model Development Loop
+Seed Enters the Model Development Loop  
 Guided by human goals and quality gates, Seed agents plan, act, evaluate, diagnose, and iterate across AI R&D  
 ![](images/e1cb8d61b12171bc4e0fbb6cece90ccbe87ff00d4d69e6fbdb22414340b14ff4.webp)  
 Figure 16 Seed-for-Seed development loop. Seed2.1 participates in evaluation, data, training, and infrastructure loops through long-horizon execution and continuous target-driven iteration.
@@ -1085,7 +1093,7 @@ Overall, Seed for Seed points toward a self-reinforcing development pattern: bet
 
 [44] Long Phan, Alice Gatti, Ziwen Han, Nathaniel Li, Josephina Hu, Hugh Zhang, Chen Bo Calvin Zhang, Mohamed Shaaban, John Ling, Sean Shi, et al. Humanity's last exam. arXiv preprint arXiv:2501.14249, 2025.
 
-[45] ARC Prize. Arc agi: The $1 million artificial general intelligence prize. https://arcprize.org/arc-agi/1/, 2024.
+[45] ARC Prize. Arc agi: The \$1 million artificial general intelligence prize. https://arcprize.org/arc-agi/1/, 2024.
 
 [46] Mohit Raghavendra, Soham Dan, Miguel Romero Calvo, Yannis Yiming He, Johannes Baptist Mols, Gautam Anand, Cole McCollum, Edgar Arakelyan, Vijay Bharadwaj, Andrew Park, Jeff Da, Mohammad Hossein Rezaei, Bing Liu, Brad Kenstler, and Yunzhong He. SWE Atlas: Benchmarking Coding Agents Beyond Issue Resolution. arXiv e-prints, art. arXiv:2605.08366, May 2026. doi: 10.48550/arXiv.2605.08366.
 
@@ -1164,6 +1172,7 @@ Overall, Seed for Seed points toward a self-reinforcing development pattern: bet
 [83] Chiwei Zhu, Benfeng Xu, Mingxuan Du, Shaohan Wang, Xiaorui Wang, Zhendong Mao, and Yongdong Zhang. FS-Researcher: Test-Time Scaling for Long-Horizon Research Tasks with File-System-Based Agents. arXiv e-prints, art. arXiv:2602.01566, February 2026. doi: 10.48550/arXiv.2602.01566.
 
 [84] Chengke Zou, Xingang Guo, Rui Yang, Junyu Zhang, Bin Hu, and Huan Zhang. Dynamath: A dynamic visual benchmark for evaluating mathematical reasoning robustness of vision language models. arXiv preprint arXiv:2411.00836, 2024.
+
 ## A Representative Trae Agent Bench Examples
 
 This appendix presents representative examples from Trae Agent Bench. Long prompts, code snippets, and stack traces are shortened with ellipses for readability, while preserving the original task structure, comments, and implementation hints.
@@ -1178,7 +1187,7 @@ Issue description. The custom time input requires two clicks before it receives 
 
 Bug description. When the user clicks the time input for the first time, it does not receive focus. The input only receives focus after a second click.
 
-## Reproduction steps.
+Reproduction steps.
 
 - Go to the custom time-input example in the date picker demo.
 
@@ -1198,7 +1207,7 @@ Environment. Windows 11; Firefox Developer Edition 128.0b7 and Chrome 126.0.6478
 
 Additional context. The issue appeared after upgrading from react-datepicker 4.17.0 to 7.2.0. The previous version worked correctly.
 
-## Comments.
+Comments.
 
 - A contributor volunteered to take the issue.
 
@@ -1226,7 +1235,7 @@ model.dlogp()
 
 This should be differentiable, because pt.max already implements gradients. The issue may be related to graph rewrites, log-probability rewrites, or MaxAndArgmax.
 
-## Comments.
+Comments.
 
 - min triggers the same NotImplementedError.
 
@@ -1248,7 +1257,7 @@ Versions. javaparser-core: 3.25.0. javaparser-symbol-solver-core: 3.25.0.
 
 Test case.
 
-```txt
+```java
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.expr.MethodCallExpr;
@@ -1283,8 +1292,11 @@ public class TypeParamIsArray {
     System.out.println(method.calculateResolvedType());
 }
 }
+```
 
 Stack trace excerpt.
+
+```txt
 Exception in thread "main" java.lang.UnsupportedOperationException: T[]
     at MethodResolutionLogic
     .isAssignableMatchTypeParametersMatchingQName(...)
@@ -1324,13 +1336,13 @@ Prompt. Please fix the bug in the project according to the information below.
 
 Issue description. The CORS middleware sends empty and/or unnecessary headers.
 
-## Problem description.
+Problem description.
 
 - It sends an empty Access-Control-Allow-Origin header when the request has no Origin header or when the origin is not allowed.
 
 - It sends CORS headers even when the request has no Origin header or when the provided origin is not allowed.
 
-Expected behavior. The CORS middleware should not send an empty Access-Control-Allow-Origin: header. It should only send Access-Control-\* headers when a valid Origin header is provided.
+Expected behavior. The CORS middleware should not send an empty Access-Control-Allow-Origin: header. It should only send Access-Control-* headers when a valid Origin header is provided.
 
 Reproduction commands.
 
@@ -1366,9 +1378,6 @@ func main() {
     e.Use(middleware.CORSWithConfig(middleware.CORSConfig{
     AllowOrigins: []string{"http://example.com"},
     })))
-```
-
-```go
 e.GET("/", func(c echo.Context) error {
     return c.String(http.StatusOK, "Hello, World!")
 })
@@ -1376,7 +1385,7 @@ e.Logger.Fatal(e.Start(":1323"))
 }
 ```
 
-## Version. v4.1.17
+Version. v4.1.17
 
 ## Example 5: JavaScript Code Generation
 
@@ -1390,7 +1399,7 @@ Motivation. The user needs a button-controlled way to reset image zoom.
 
 Proposed API. Expose resetScale as part of the component API.
 
-## Comments.
+Comments.
 
 - The maintainers agree with the requested API change.
 
@@ -1400,7 +1409,7 @@ Proposed API. Expose resetScale as part of the component API.
 
 - They also ask the contributor to make sure CI passes before review.
 
-## Tips.
+Tips.
 
 ```txt
 ImagePreview component:
@@ -1427,7 +1436,7 @@ Feature description. Implement a Syntetos–Boylan ADI/CV feature extractor for 
 
 Task. The implementation should follow the Syntetos–Boylan expert classification of time series from The accuracy of intermittent demand estimates.
 
-## Parameters.
+Parameters.
 
 ```txt
 adi_threshold: default 1.32
@@ -1435,7 +1444,7 @@ cv_threshold: default 0.49
 features: optional list of {"adi", "cv2", "class"}
 ```
 
-## Behavior.
+Behavior.
 
 ```txt
 adi:
@@ -1453,7 +1462,7 @@ adi > threshold and cv <= threshold: "intermittent"
 adi > threshold and cv > threshold: "lumpy"
 ```
 
-## Comments.
+Comments.
 
 - A contributor expresses interest in implementing the feature to better understand time-series analysis.
 
@@ -1688,6 +1697,7 @@ Overall Showcase. A complete internal showcase, including demo videos, execution
 | Case 4: SFT Data Synthesis. Problem: improving an SFT metric requires a long algorithm-engineering loop. Agent workflow: propose data plan → synthesize data → launch SFT → run companion evaluation. Output: synthetic data, training job, evaluation results, and experiment report. | Case 5: GUI Agent Co-Evolution. Problem: failed GUI rollouts are hard to convert into precise corrective training data. Agent workflow: compare success/failure trajectories → locate earliest divergence → generate leak-safe corrective skills. Output: updated task set, corrective skills, and training data. | Case 6: RL Framework Optimization. Problem: RL infrastructure changes often require heavy engineering effort. Agent workflow: build multi-agent harness → actor implements changes → critic evaluates experiments → iterate to quality gate. Output: reusable multi-agent harness and optimized RL training framework. |
 
 Table 8 Seed-for-Seed showcase matrix. The six cases cover evaluation, data, training, and infrastructure loops in the model-development lifecycle.
+
 ## C Fundamental Capability
 
 Seed 2.1 maintains frontier-level capability in world knowledge, reasoning, and visual understanding. In addition, Seed 2.1 further strengthens multilingual capability, reflecting the Seed model family's commitment to broader international deployment.
@@ -1723,7 +1733,7 @@ Seed 2.1 maintains frontier-level capability in world knowledge, reasoning, and 
 | LongContext Understanding | DUDE [56] | 81.7 | 82.1 | 84.5 | 83.1 | 82.8 |
 | LongContext Understanding | MMLongBench-128K [64] | - | 70.7 | - | 76.9 | 78.3 |
 
-Table 9 Fundamental vision capability evaluation. We report Pass@1 in these benchmarks. The best score (no-tool result) for each benchmark is marked in bold, and the second best is underlined. Seed2.1 results marked with an \* are obtained with tools.
+Table 9 Fundamental vision capability evaluation. We report Pass@1 in these benchmarks. The best score (no-tool result) for each benchmark is marked in bold, and the second best is underlined. Seed2.1 results marked with an * are obtained with tools.
 
 ### C.1 Vision Capabilities
 
@@ -1796,7 +1806,7 @@ This appendix collects detailed visual showcases for the General Agent section. 
 
 ### D.1 Agent Startup Bench and Daily-Life Showcase Figures
 
-## Task
+**Task**
 
 Given three documents - Method for Calculating Grade Point Average (DOCX, Xiaoming's Transcript (PDF), and 2019 Edition of the Mechanical Design, Manufacturing and Automation (Sino-German) Curriculum (PDF)- the requirements are as follows:
 
@@ -1825,19 +1835,19 @@ Strict Adherence to Format and Instructions: The output must remain fully consis
 
 The input file contained garbled characters, and the OCR recognition also resulted in garbled characters. The task was then completed using visual processing
 
-## Reasoning
+**Reasoning**
 
 The input file contained garbled characters, and the OCR recognition also resulted in garbled characters. The task was then completed using visual processing.
 
-## Reasoning
+**Reasoning**
 
 The extracted content is highly disorganized, with many duplicated columns. Since the markdown table is corrupted, I will rely on the PDF images to extract the actual course data.
 
-## Reasoning
+**Reasoning**
 
-The China-S font uses full-widthCJK digits, causing excessive spacing in values such as “2.5”. I will switch back to Helvetica, which uses half-width proportional digits and renders numbers more accurately.
+The China-S font uses full-width CJK digits, causing excessive spacing in values such as “2.5”. I will switch back to Helvetica, which uses half-width proportional digits and renders numbers more accurately.
 
-## Result
+**Result**
 
 ![](images/9f94fe31c503e194e3bd2c65b387b40094cbaa5f48b4311ab2f196f88296d7a8.webp)
 
@@ -1883,15 +1893,15 @@ Figure 34 Seed2.1 leverages the code tool to better interpret images and tackle 
 
 The visual coding showcases illustrate Seed 2.1's ability to transform multimodal visual inputs, such as real webpage screenshots, design drafts, sketches, and flowcharts, into directly runnable single-file webpages or frontend applications. These cases highlight the model's integrated frontend production skills: reconstructing page layout, visual style, content hierarchy, and responsive behavior; implementing interactive components, dynamic effects, and complete user flows; and preserving visual fidelity while producing executable artifacts.
 
-## Case 1: Webpage Recreation
+### Case 1: Webpage Recreation
 
-User Input
+**User Input**
 
 Input image. The user provides a reference webpage screenshot, as shown in Figure 35. User instruction. Please precisely recreate this website based on the reference image.
 
-## Case 2: Sketch-to-Webpage Generation 1
+### Case 2: Sketch-to-Webpage Generation 1
 
-User Input
+**User Input**
 
 Input image. The user provides a sketch of the landing page, as shown in Figure 36.
 User instruction.
@@ -1901,9 +1911,9 @@ Unless I explicitly ask to preserve the draft, hand-drawn, or wireframe style, d
 
 The final page should look like a normal, complete, usable, and visually polished website, not a traced copy of the sketch.
 
-## Case 3: Sketch-to-Webpage Generation 2
+### Case 3: Sketch-to-Webpage Generation 2
 
-## User Input
+**User Input**
 
 Input image. The user provides a sketch of the homepage, as shown in Figure 37. User instruction.
 
@@ -1915,9 +1925,9 @@ Unless I explicitly ask to preserve the draft, hand-drawn, or wireframe style, d
 
 The final page should look like a normal, complete, usable, and visually polished website, not a traced copy of the sketch.
 
-## Case 4: Flowchart-to-Webpage Generation
+### Case 4: Flowchart-to-Webpage Generation
 
-## User Input
+**User Input**
 
 Input image. The user provides a flowchart-style process sketch, as shown in Figure 38. User instruction.
 

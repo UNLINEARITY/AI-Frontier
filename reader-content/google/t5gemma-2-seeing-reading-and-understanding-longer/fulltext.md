@@ -18,15 +18,15 @@ Figure 1: Summary of pretraining (top) and post-training (bottom) performance fo
 
 # 1 Introduction
 
-The ability of jointly reading and perceiving under sufficient context has become essential in large language models (LLMs) for acquiring general world knowledge and advanced intelligence, as well as for many real-world applications, regardless of model architectures \[17, 3, 15\]. In recent years, the encoder-decoder architecture has regained increasing interests in LLMs for its competitive scaling properties and flexible architectures \[35, 66\] and promising pre-/post-training performance \[57, 58, 6, 48, 34, 30, 47, 21\]. Particularly, T5Gemma establishes modern, general-purpose encoder-decoder LLMs with non-trivial performance across benchmarks \[65\]. Still, the vast majority of these models (if not all) are *blind*, operating exclusively on text-based data with limited context length – a substantial gap compared to the advanced decoder-only LLMs \[56, 50, 49\].
+The ability of jointly reading and perceiving under sufficient context has become essential in large language models (LLMs) for acquiring general world knowledge and advanced intelligence, as well as for many real-world applications, regardless of model architectures [17, 3, 15]. In recent years, the encoder-decoder architecture has regained increasing interests in LLMs for its competitive scaling properties and flexible architectures [35, 66] and promising pre-/post-training performance [57, 58, 6, 48, 34, 30, 47, 21]. Particularly, T5Gemma establishes modern, general-purpose encoder-decoder LLMs with non-trivial performance across benchmarks [65]. Still, the vast majority of these models (if not all) are *blind*, operating exclusively on text-based data with limited context length – a substantial gap compared to the advanced decoder-only LLMs [56, 50, 49].
 
 ![](images/8c64bcafb32828561de070e130a3635f8e62ad7726353546a70e16d16c9b3ff5.webp)
 
 Figure 2: Overview of T5Gemma 2. Encoder/decoder parameters are initialized from the pretrained decoder-only model, and then pretrained with UL2. We tie all word embeddings (in blue) and merge decoder self- and cross-attention sub-layers. Image is preprocessed by SigLIP into 256 embedding tokens and fed to the encoder for vision understanding (see *[img]* for illustration).
 
-In this paper, we fill this gap and present T5Gemma 2, a new family of lightweight open encoder-decoder LLMs with strong multilingual, multimodal and long-context capabilities. T5Gemma 2 follows the adaptation recipe from T5Gemma \[65\]: initializing model parameters from a pretrained decoder-only checkpoint and then adapting them with the UL2 objective as in Figure 2. We further extend the recipe from the text-only realm to multimodal and long-context based on the powerful Gemma 3 models \[49\]. For vision modeling, T5Gemma 2 reuses the same vision encoder from Gemma 3 and keeps it frozen; vision tokens are always fed to the encoder and all encoder tokens always have full visibility to each other in the self attention. For long-context modeling, we adopt the positional interpolation methods \[12, 49\]. We also propose two strategies to save model parameters and improve the efficiency: 1) tying all word embeddings across encoder and decoder; and 2) merging the decoder self- and cross-attention into a single unified merged attention.
+In this paper, we fill this gap and present T5Gemma 2, a new family of lightweight open encoder-decoder LLMs with strong multilingual, multimodal and long-context capabilities. T5Gemma 2 follows the adaptation recipe from T5Gemma [65]: initializing model parameters from a pretrained decoder-only checkpoint and then adapting them with the UL2 objective as in Figure 2. We further extend the recipe from the text-only realm to multimodal and long-context based on the powerful Gemma 3 models [49]. For vision modeling, T5Gemma 2 reuses the same vision encoder from Gemma 3 and keeps it frozen; vision tokens are always fed to the encoder and all encoder tokens always have full visibility to each other in the self attention. For long-context modeling, we adopt the positional interpolation methods [12, 49]. We also propose two strategies to save model parameters and improve the efficiency: 1) tying all word embeddings across encoder and decoder; and 2) merging the decoder self- and cross-attention into a single unified merged attention.
 
-T5Gemma 2 features three model sizes: *270M-270M*, *1B-1B*, and *4B-4B*. We pretrain each model on $\sim$2T tokens with an input/output sequence length up to 16K, and perform evaluation following Gemma 3. As in Figure 1, the resulting T5Gemma 2 model shows competitive performance across different capabilities, matching and even surpassing its Gemma 3 counterpart in both pre- and post-training. Particularly, T5Gemma 2 270M-270M and 1B-1B yield encouraging multimodal performance even though their Gemma 3 base models are text-only, resonating with PaliGemma \[44\]. Besides, T5Gemma 2 delivers consistently improved long-context performance (up to 128K) despite of being pretrained on shorter sequences (only 16K), suggesting the special advantage of the encoder-decoder architecture on handling long context \[66\]. We present the detailed results and also provide ablations justifying our architectural designs.
+T5Gemma 2 features three model sizes: *270M-270M*, *1B-1B*, and *4B-4B*. We pretrain each model on $\sim$2T tokens with an input/output sequence length up to 16K, and perform evaluation following Gemma 3. As in Figure 1, the resulting T5Gemma 2 model shows competitive performance across different capabilities, matching and even surpassing its Gemma 3 counterpart in both pre- and post-training. Particularly, T5Gemma 2 270M-270M and 1B-1B yield encouraging multimodal performance even though their Gemma 3 base models are text-only, resonating with PaliGemma [44]. Besides, T5Gemma 2 delivers consistently improved long-context performance (up to 128K) despite of being pretrained on shorter sequences (only 16K), suggesting the special advantage of the encoder-decoder architecture on handling long context [66]. We present the detailed results and also provide ablations justifying our architectural designs.
 
 | Setting                                  | Performance | \#Parameters  |
 |:-----------------------------------------|------------:|:--------------|
@@ -37,15 +37,15 @@ T5Gemma 2 features three model sizes: *270M-270M*, *1B-1B*, and *4B-4B*. We pret
 
 # 2 T5Gemma 2
 
-T5Gemma 2 is a Transformer-based encoder-decoder LLM \[51\]. Its basic building block follows Gemma 3: grouped-query attention \[4\] with QK-norm \[18\], pre- and post-norm with RMSNorm \[64\], RoPE for positional encoding \[45\], and interleaved local and global attention layers with a ratio of 5:1. To improve long-context modeling, we set the RoPE base frequency to 10k and 1M for local and global attention layers, respectively \[49\]. The 400M SigLIP encoder is adopted as the vision encoder \[62\], which transforms an image to 256 embedding tokens and is frozen during the training.
+T5Gemma 2 is a Transformer-based encoder-decoder LLM [51]. Its basic building block follows Gemma 3: grouped-query attention [4] with QK-norm [18], pre- and post-norm with RMSNorm [64], RoPE for positional encoding [45], and interleaved local and global attention layers with a ratio of 5:1. To improve long-context modeling, we set the RoPE base frequency to 10k and 1M for local and global attention layers, respectively [49]. The 400M SigLIP encoder is adopted as the vision encoder [62], which transforms an image to 256 embedding tokens and is frozen during the training.
 
 #### Tied Embedding
 
-T5Gemma uses separate word embeddings for the encoder and the decoder, which add a significant amount of model parameters particularly for small models. In T5Gemma 2, we instead tie all word embeddings (encoder input embedding, decoder input embedding and decoder output/softmax embedding) following T5 \[47, 36\]. Table 1 shows that tying embeddings leads to nearly no quality change but reduces the parameters by 10.5%, suggesting the high redundancy of embedding parameters.
+T5Gemma uses separate word embeddings for the encoder and the decoder, which add a significant amount of model parameters particularly for small models. In T5Gemma 2, we instead tie all word embeddings (encoder input embedding, decoder input embedding and decoder output/softmax embedding) following T5 [47, 36]. Table 1 shows that tying embeddings leads to nearly no quality change but reduces the parameters by 10.5%, suggesting the high redundancy of embedding parameters.
 
 #### Merged Attention
 
-In the encoder-decoder architecture, cross-attention is often represented as a separated sub-layer in the decoder block, inserted in between the self-attention and feed-forward sub-layers. However, the functionality of the self- and cross-attention shares high similarity: gathering relevant information from the past. Inspired by previous studies \[63, 22, 13\], we merge these two types of attentions into a single module with shared attention parameters.
+In the encoder-decoder architecture, cross-attention is often represented as a separated sub-layer in the decoder block, inserted in between the self-attention and feed-forward sub-layers. However, the functionality of the self- and cross-attention shares high similarity: gathering relevant information from the past. Inspired by previous studies [63, 22, 13], we merge these two types of attentions into a single module with shared attention parameters.
 
 Concretely, given the encoder output $\mathbf{H} \in \mathbb{R}^{n \times d}$ and the decoder self-attention input $\mathbf{X} \in \mathbb{R}^{m \times d}$, the merged attention operates as below: $$\begin{align}
     \mathbf{Q} \in \mathbb{R}^{m\times d_h} = \mathbf{X} \mathbf{W}_q \\
@@ -59,7 +59,7 @@ Merged attention narrows the architectural differences between the T5Gemma 2 dec
 
 #### *Rejected Ablation*: Cross-Attention on Global Layers Only
 
-By default, T5Gemma applies cross-attention to all decoder layers following the standard encoder-decoder architecture \[51\]. However, this adds non-ignorable computational cost particularly considering the autoregressive inference bottleneck and its global-attention structure. We thus explored a variant where we only apply it to decoder layers with global self-attention sub-layers, i.e. adding one cross-attention sub-layer every six decoder layers. Unfortunately, the experiments show a substantial quality drop by $\sim$1.3 points on average (see Table 1). We consider this direction as reasonable but will need more efforts to retain the performance.
+By default, T5Gemma applies cross-attention to all decoder layers following the standard encoder-decoder architecture [51]. However, this adds non-ignorable computational cost particularly considering the autoregressive inference bottleneck and its global-attention structure. We thus explored a variant where we only apply it to decoder layers with global self-attention sub-layers, i.e. adding one cross-attention sub-layer every six decoder layers. Unfortunately, the experiments show a substantial quality drop by $\sim$1.3 points on average (see Table 1). We consider this direction as reasonable but will need more efforts to retain the performance.
 
 | Model     | Vision Encoder | Embedding | Non-Embedding |         |
 |:----------|---------------:|----------:|--------------:|--------:|
@@ -74,11 +74,11 @@ By default, T5Gemma applies cross-attention to all decoder layers following the 
 
 #### Data
 
-Our pretraining data follows Gemma 3, which is a mixture of multilingual web documents, code, mathematical corpus and images \[49\]. We preprocess the data with UL2 \[48\] into $\leq$16K input sequences paired with $\leq$16K target outputs. Specifically, for text data, we apply the following five denoising tasks: $(\mu=3, r=0.15, n), (\mu=12, r=0.5, n), (\mu=32, r=0.15, n), (\mu=32, r=0.5, n)$ and $(\mu=\frac{3}{4}L, r=0.75, 1)$ with a mixing ratio of 1:1:1:1:4, where $\mu$ is the mean span length, $r$ is the corruption rate, $n$ is the number of corrupted spans, and $L$ is the input sequence length. We refer the readers to \[48\] for more details. For vision data, we only use prefix language modeling: all input tokens until the end of the final image are used as prefix, and the remaining text tokens are used as targets. Note, distillation is not used. The final pretraining data includes $\sim$2T tokens.
+Our pretraining data follows Gemma 3, which is a mixture of multilingual web documents, code, mathematical corpus and images [49]. We preprocess the data with UL2 [48] into $\leq$16K input sequences paired with $\leq$16K target outputs. Specifically, for text data, we apply the following five denoising tasks: $(\mu=3, r=0.15, n), (\mu=12, r=0.5, n), (\mu=32, r=0.15, n), (\mu=32, r=0.5, n)$ and $(\mu=\frac{3}{4}L, r=0.75, 1)$ with a mixing ratio of 1:1:1:1:4, where $\mu$ is the mean span length, $r$ is the corruption rate, $n$ is the number of corrupted spans, and $L$ is the input sequence length. We refer the readers to [48] for more details. For vision data, we only use prefix language modeling: all input tokens until the end of the final image are used as prefix, and the remaining text tokens are used as targets. Note, distillation is not used. The final pretraining data includes $\sim$2T tokens.
 
 #### Optimization
 
-We initialize T5Gemma 2 parameters from the corresponding Gemma 3 pretraining checkpoint. All models are trained with a batch size of 4.2M tokens, and with the standard cross-entropy loss. Learning rate follows cosine decay with a warmup step of 100. To stabilize the training, we apply global gradient clipping at 1.0 and weight decay. We perform a simple grid search to decide the optimal learning rate for each model. The final pretraining checkpoint is created by averaging over the last 5 checkpoints (saved with an interval of 10K steps) \[55\].
+We initialize T5Gemma 2 parameters from the corresponding Gemma 3 pretraining checkpoint. All models are trained with a batch size of 4.2M tokens, and with the standard cross-entropy loss. Learning rate follows cosine decay with a warmup step of 100. To stabilize the training, we apply global gradient clipping at 1.0 and weight decay. We perform a simple grid search to decide the optimal learning rate for each model. The final pretraining checkpoint is created by averaging over the last 5 checkpoints (saved with an interval of 10K steps) [55].
 
 | Model               | Setting       | Pretraining Performance |
 |:--------------------|:--------------|------------------------:|
@@ -91,26 +91,26 @@ We initialize T5Gemma 2 parameters from the corresponding Gemma 3 pretraining ch
 
 ## 3.2 Post-training
 
-We also perform slight instruction tuning to showcase the strengths of encoder-decoder LLMs on downstream finetuning. Different from Gemma 3 post-training which includes distillation from stronger teacher and RL finetuning \[49\], we only apply distillation learning and train models with much less compute. Note the post-training performance in this paper should be considered as the lowerbound.
+We also perform slight instruction tuning to showcase the strengths of encoder-decoder LLMs on downstream finetuning. Different from Gemma 3 post-training which includes distillation from stronger teacher and RL finetuning [49], we only apply distillation learning and train models with much less compute. Note the post-training performance in this paper should be considered as the lowerbound.
 
 ## 3.3 Evaluation
 
-We evaluate the models following Gemma 3 \[49\]. Benchmarks include:
+We evaluate the models following Gemma 3 [49]. Benchmarks include:
 
 Reasoning and factuality:  
-HellaSwag \[61\], BoolQ \[14\], PIQA \[9\], SIQA \[40\], TriviaQA \[1\], Natural Questions \[29\], ARC-C and ARC-E \[5\], WinoGrande \[39\], BBH \[46\], DROP \[20\], and BIG-Bench Extra Hard \[27\].
+HellaSwag [61], BoolQ [14], PIQA [9], SIQA [40], TriviaQA [1], Natural Questions [29], ARC-C and ARC-E [5], WinoGrande [39], BBH [46], DROP [20], and BIG-Bench Extra Hard [27].
 
 Stem and code:  
-MMLU-Pro \[54\], AGIEval \[67\], MATH \[25\], GSM8K \[16\], GPQA \[38\], MBPP \[8\], and HumanEval \[11\].
+MMLU-Pro [54], AGIEval [67], MATH [25], GSM8K [16], GPQA [38], MBPP [8], and HumanEval [11].
 
 Multilingual:  
-MGSM \[41\], Global-MMLU-Lite \[43\], WMT24++ \[19\], FLoRes \[24\], and XQuAD \[7\].
+MGSM [41], Global-MMLU-Lite [43], WMT24++ [19], FLoRes [24], and XQuAD [7].
 
 Multimodal:  
-COCO Caption \[10\], DocVQA \[32\], InfographicVQA \[33\], MMMU \[60\], TextVQA \[42\], RealWorldQA \[37\], AI2D \[28\], ChartQA \[31\], VQA v2 \[23\], TallyQA \[2\], and SpatialSense VQA \[59\].
+COCO Caption [10], DocVQA [32], InfographicVQA [33], MMMU [60], TextVQA [42], RealWorldQA [37], AI2D [28], ChartQA [31], VQA v2 [23], TallyQA [2], and SpatialSense VQA [59].
 
 Long Context:  
-RULER \[26\] and MRCR \[53\].
+RULER [26] and MRCR [53].
 
 # 4 Results
 
@@ -196,15 +196,15 @@ RULER \[26\] and MRCR \[53\].
 
 T5Gemma ablates the effect of different pretraining data (PrefixLM+KD vs. UL2), showing mixed results. In T5Gemma 2, we further examine these options and also compare to UL2+KD, where we use teacher logits for real target tokens and one-hot logits for special masking tokens.
 
-Table 3 shows that PrefixLM+KD generally performs the worst while UL2(+KD) is consistently better for models $\leq$ 1B-1B. UL2+KD performs slightly better at 1B-1B than UL2 by $\sim$0.4 points on average. With T5Gemma results, we argue that the effect of distillation highly depends on the teacher and student modeling capacity \[68\]. We decided to drop the distillation due to its expensive data loading overhead and simply use UL2 for T5Gemma 2.
+Table 3 shows that PrefixLM+KD generally performs the worst while UL2(+KD) is consistently better for models $\leq$ 1B-1B. UL2+KD performs slightly better at 1B-1B than UL2 by $\sim$0.4 points on average. With T5Gemma results, we argue that the effect of distillation highly depends on the teacher and student modeling capacity [68]. We decided to drop the distillation due to its expensive data loading overhead and simply use UL2 for T5Gemma 2.
 
 #### Text-only LLMs can be adapted into strong multimodal and long-context encoder-decoder models.
 
-While Gemma 3 270M and 1B are text-only and context limited, Table 4 shows that our adaptation recipe successfully adapts them into multimodal and long-context with non-trivial performance, resonating with previous findings \[44, 12\]. For example, T5Gemma 2 1B-1B yields an average multimodal and long-context result of 49.8 and 43.8, lagging behind Gemma 3 4B by only $8.7$ and $6.9$ points, respectively, despite being much smaller. We ascribe this to the special architecture of encoder-decoder models, where the encoder parameters are exclusively used for input/vision understanding with bidirectional attention, and the cross-attention allows for attending to high-level representations of the input.
+While Gemma 3 270M and 1B are text-only and context limited, Table 4 shows that our adaptation recipe successfully adapts them into multimodal and long-context with non-trivial performance, resonating with previous findings [44, 12]. For example, T5Gemma 2 1B-1B yields an average multimodal and long-context result of 49.8 and 43.8, lagging behind Gemma 3 4B by only $8.7$ and $6.9$ points, respectively, despite being much smaller. We ascribe this to the special architecture of encoder-decoder models, where the encoder parameters are exclusively used for input/vision understanding with bidirectional attention, and the cross-attention allows for attending to high-level representations of the input.
 
 #### T5Gemma 2 achieves competitive pretraining performance and improved post-training performance than Gemma 3.
 
-Overall, T5Gemma 2 270M-270M and 1B-1B substantially outperform Gemma 3 270M and 1B after pretraining across benchmarks, respectively. It performs on par with or slightly better than Gemma 3 at 4B-4B scale, as shown in Table 4. After post-training, T5Gemma 2 generally surpasses Gemma 3 despite its lightweight finetuning, as shown in Table 5, echoing with previous findings \[65, 66, 34\]. Note the post-training result for T5Gemma 2 is for illustration only, and we believe it could be significantly enhanced with comprehensive RL learning.
+Overall, T5Gemma 2 270M-270M and 1B-1B substantially outperform Gemma 3 270M and 1B after pretraining across benchmarks, respectively. It performs on par with or slightly better than Gemma 3 at 4B-4B scale, as shown in Table 4. After post-training, T5Gemma 2 generally surpasses Gemma 3 despite its lightweight finetuning, as shown in Table 5, echoing with previous findings [65, 66, 34]. Note the post-training result for T5Gemma 2 is for illustration only, and we believe it could be significantly enhanced with comprehensive RL learning.
 
 We note that T5Gemma 2 shows consistently better long-context and multi-modal performance than Gemma 3 and T5Gemma. This demonstrates 1) the adaptation recipe from T5Gemma generalizes across modalities, and 2) the unique adaptability of encoder-decoder models. We hope these insights can inspire further exploration on the encoder-decoder architecture for general-purpose language modeling.
 
@@ -216,7 +216,7 @@ T5Gemma 2 accepts text and/or image as inputs to the encoder, and generates resp
 
 Especially, T5Gemma 2 shows strong multimodal and long-context performance, thanks to its encoder-decoder architecture. Unlike decoder-only LLMs, T5Gemma 2 has a dedicated set of encoder parameters for input/vision or prompt understanding. Its cross-attention over the encoder outputs also endows it with better ability on retrieving relevant information from the inputs.
 
-Beyond standalone usage, T5Gemma 2 serves as a robust foundation for training high-quality downstream embedding models. For example, EmbeddingGemma \[52\] leverages T5Gemma 2 checkpoints to achieve state-of-the-art performance on text retrieval benchmarks.
+Beyond standalone usage, T5Gemma 2 serves as a robust foundation for training high-quality downstream embedding models. For example, EmbeddingGemma [52] leverages T5Gemma 2 checkpoints to achieve state-of-the-art performance on text retrieval benchmarks.
 
 We released all three pretrained checkpoints (270M-270M, 1B-1B and 4B-4B) to facilitate the evaluation, adaptation and research by the community. Note, to the best of our knowledge, T5Gemma 2 presents itself as the first capable long-context encoder-decoder LLMs (up to 128K) in the community. By offering novel insights into encoder-decoder LLMs, we hope this work to be a catalyst for future innovation, ultimately benefiting the development of more sophisticated and powerful LLMs.
 

@@ -20,9 +20,9 @@ We introduce Qwen2.5-VL, the latest flagship model of Qwen vision-language serie
 
 # 1 Introduction
 
-Large vision-language models ( LVLMs ) \[68, 3, 81, 88\] represent a pivotal breakthrough in artificial intelligence, signaling a transformative approach to multimodal understanding and interaction. By seamlessly integrating visual perception with natural language processing, these advanced models are fundamentally reshaping how machines interpret and analyze complex information across diverse domains. Despite significant advancements in multimodal large language models, the current capabilities of these models can be likened to the middle layer of a sandwich cookie—competent across various tasks but falling short of exceptional performance. Fine-grained visual tasks form the foundational layer of this analogy. In this iteration of Qwen2.5-VL, we are committed to exploring fine-grained perception capabilities, aiming to establish a robust foundation for LVLMs and create an agentic amplifier for real-world applications. The top layer of this framework is multi-modal reasoning, which is enhanced by leveraging the latest Qwen2.5 LLM and employing multi-modal QA data construction.
+Large vision-language models (LVLMs) [68, 3, 81, 88] represent a pivotal breakthrough in artificial intelligence, signaling a transformative approach to multimodal understanding and interaction. By seamlessly integrating visual perception with natural language processing, these advanced models are fundamentally reshaping how machines interpret and analyze complex information across diverse domains. Despite significant advancements in multimodal large language models, the current capabilities of these models can be likened to the middle layer of a sandwich cookie—competent across various tasks but falling short of exceptional performance. Fine-grained visual tasks form the foundational layer of this analogy. In this iteration of Qwen2.5-VL, we are committed to exploring fine-grained perception capabilities, aiming to establish a robust foundation for LVLMs and create an agentic amplifier for real-world applications. The top layer of this framework is multi-modal reasoning, which is enhanced by leveraging the latest Qwen2.5 LLM and employing multi-modal QA data construction.
 
-A spectrum of works have promoted the development of multimodal large models, characterized by architectural design, visual input processing, and data curation. One of the primary drivers of progress in LVLMs is the continuous innovation in architecture. The studies presented in \[2, 39, 40, 53, 52, 92, 113, 91\] have incrementally shaped the current paradigm, which typically consists of a visual encoder, a cross-modal projector, and LLM. Fine-grained perception models have emerged as another crucial area. Models like  \[101, 54, 76, 112, 115, 72, 17\] have pushed the boundaries of what is possible in terms of detailed visual understanding. The architectures of Omni \[46, 47, 106\] and MoE \[77, 34, 48, 38, 99\] also inspire the future evolution of LVLMs. Enhancements in visual encoders \[10, 57, 50\] and resolution scaling \[49, 107, 35\] have played a pivotal role in improving the quality of practical visual understanding. Curating data with more diverse scenarios and higher-quality is an essential step in training advanced LVLMs. The efforts proposed in \[28, 11, 55, 6, 82, 36\] are highly valuable contributions to this endeavor.
+A spectrum of works have promoted the development of multimodal large models, characterized by architectural design, visual input processing, and data curation. One of the primary drivers of progress in LVLMs is the continuous innovation in architecture. The studies presented in [2, 39, 40, 53, 52, 92, 113, 91] have incrementally shaped the current paradigm, which typically consists of a visual encoder, a cross-modal projector, and LLM. Fine-grained perception models have emerged as another crucial area. Models like [101, 54, 76, 112, 115, 72, 17] have pushed the boundaries of what is possible in terms of detailed visual understanding. The architectures of Omni [46, 47, 106] and MoE [77, 34, 48, 38, 99] also inspire the future evolution of LVLMs. Enhancements in visual encoders [10, 57, 50] and resolution scaling [49, 107, 35] have played a pivotal role in improving the quality of practical visual understanding. Curating data with more diverse scenarios and higher-quality is an essential step in training advanced LVLMs. The efforts proposed in [28, 11, 55, 6, 82, 36] are highly valuable contributions to this endeavor.
 
 However, despite their remarkable progress, vision-language models currently face developmental bottlenecks, including computational complexity, limited contextual understanding, poor fine-grained visual perception, and inconsistent performance across varied sequence length.
 
@@ -89,7 +89,7 @@ The vision encoder plays a pivotal role in multimodal large language models (MLL
 
 For positional encoding, we adopt 2D Rotary Positional Embedding (RoPE) to effectively capture spatial relationships in 2D space. Furthermore, to better handle video inputs, we extend our approach to 3D patch partitioning. Specifically, we use 14×14 image patches as the basic unit, consistent with traditional ViTs for static images. For video data, two consecutive frames are grouped together, significantly reducing the number of tokens fed into the language model. This design not only maintains compatibility with existing architectures but also enhances efficiency when processing sequential video data.
 
-To streamline the overall network structure, we align the ViT architecture more closely with the design principles of large language models (LLMs). Specifically, we adopt RMSNorm \[111\] for normalization and SwiGLU \[14\] as the activation function. These choices enhance both computational efficiency and compatibility between the vision and language components of the model.
+To streamline the overall network structure, we align the ViT architecture more closely with the design principles of large language models (LLMs). Specifically, we adopt RMSNorm [111] for normalization and SwiGLU [14] as the activation function. These choices enhance both computational efficiency and compatibility between the vision and language components of the model.
 
 In terms of training, we train the redesigned ViT from scratch. The training process consists of several stages, including CLIP pre-training, vision-language alignment, and end-to-end fine-tuning. To ensure robustness across varying input resolutions, we employ dynamic sampling at native resolutions during training. Images are randomly sampled according to their original aspect ratios, enabling the model to generalize effectively to inputs of diverse resolutions. This approach not only improves the model’s adaptability but also ensures stable and efficient training across different sizes of visual data.
 
@@ -105,7 +105,7 @@ For video inputs, Qwen2.5-VL incorporates dynamic frame rate (FPS) training and 
 
 Positional embeddings are crucial for modeling sequential data in both vision and language modalities. Building upon the Multimodal Rotary Position Embedding (MRoPE) introduced in Qwen2-VL, we extend its capabilities to better handle temporal information in videos.
 
-The MRoPE in Qwen2-VL decomposes the position embedding into three distinct components: temporal, height, and width to effectively model multimodal inputs. For textual inputs, all three components use identical position IDs, making MRoPE functionally equivalent to traditional 1D RoPE \[79\]. For images, the temporal ID remains constant across visual tokens, while unique IDs are assigned to the height and width components based on each token’s spatial position within the image. When processing videos, which are treated as sequences of frames, the temporal ID increments for each frame, while the height and width components follow the same assignment pattern as for static images.
+The MRoPE in Qwen2-VL decomposes the position embedding into three distinct components: temporal, height, and width to effectively model multimodal inputs. For textual inputs, all three components use identical position IDs, making MRoPE functionally equivalent to traditional 1D RoPE [79]. For images, the temporal ID remains constant across visual tokens, while unique IDs are assigned to the height and width components based on each token’s spatial position within the image. When processing videos, which are treated as sequences of frames, the temporal ID increments for each frame, while the height and width components follow the same assignment pattern as for static images.
 
 However, in Qwen2-VL, the temporal position IDs in MRoPE were tied to the number of input frames, which did not account for the speed of content changes or the absolute timing of events within the video. To address this limitation, Qwen2.5-VL introduces a key improvement: aligning the temporal component of MRoPE with absolute time. As shown in Figure 1, by leveraging the intervals between temporal IDs, the model is able to learn consistent temporal alignment across videos with different FPS sampling rates.
 
@@ -119,9 +119,9 @@ Compared to Qwen2-VL, we have significantly expanded the volume of our pre-train
 
 #### Interleaved Image-Text Data
 
-Interleaved image-text data is essential for multimodal learning, offering three key benefits: (1) enabling in-context learning with simultaneous visual and textual cues \[2\], (2) maintaining strong text-only capabilities when images are missing \[51\], and (3) containing a wide range of general information. However, much of the available interleaved data lacks meaningful text-image associations and is often noisy, limiting its usefulness for complex reasoning and creative generation.
+Interleaved image-text data is essential for multimodal learning, offering three key benefits: (1) enabling in-context learning with simultaneous visual and textual cues [2], (2) maintaining strong text-only capabilities when images are missing [51], and (3) containing a wide range of general information. However, much of the available interleaved data lacks meaningful text-image associations and is often noisy, limiting its usefulness for complex reasoning and creative generation.
 
-To address these challenges, we developed a pipeline for scoring and cleaning data, ensuring only high-quality, relevant interleaved data is used. Our process involves two steps: standard data cleaning \[44\] followed by a four-stage scoring system using an internal evaluation model. The scoring criteria include: (1) text-only quality, (2) image-text relevance, (3) image-text complementarity, and (4) information density balance. This meticulous approach improves the model’s ability to perform complex reasoning and generate coherent multimodal content.
+To address these challenges, we developed a pipeline for scoring and cleaning data, ensuring only high-quality, relevant interleaved data is used. Our process involves two steps: standard data cleaning [44] followed by a four-stage scoring system using an internal evaluation model. The scoring criteria include: (1) text-only quality, (2) image-text relevance, (3) image-text complementarity, and (4) information density balance. This meticulous approach improves the model’s ability to perform complex reasoning and generate coherent multimodal content.
 
 The following is a description of these image-text scoring criteria:
 
@@ -135,11 +135,11 @@ Balance of Information Density: A higher score means a more balanced distributio
 
 We adopt native resolution training with the aim of achieving a more accurate perception of the world. In contrast, relative coordinates fail to effectively represent the original size and position of objects within images. To address this limitation, Qwen2.5-VL uses coordinate values based on the actual dimensions of the input images during training to represent bounding boxes and points. This approach ensures that the model can better capture the real-world scale and spatial relationships of objects, leading to improved performance in tasks such as object detection and localization.
 
-To improve the generalizability of grounding capabilities, we have developed a comprehensive dataset encompassing bounding boxes and points with referring expressions, leveraging both publicly available datasets and proprietary data. Our methodology involves synthesizing data into various formats, including XML, JSON, and custom formats, employing techniques such as copy-paste augmentation \[26\] and synthesis with off-the-shelf models such as Grounding DINO \[54\] and SAM \[33\]. This approach facilitates a more robust evaluation and advancement of grounding abilities.
+To improve the generalizability of grounding capabilities, we have developed a comprehensive dataset encompassing bounding boxes and points with referring expressions, leveraging both publicly available datasets and proprietary data. Our methodology involves synthesizing data into various formats, including XML, JSON, and custom formats, employing techniques such as copy-paste augmentation [26] and synthesis with off-the-shelf models such as Grounding DINO [54] and SAM [33]. This approach facilitates a more robust evaluation and advancement of grounding abilities.
 
 To enhance the model’s performance on open-vocabulary detection, we expanded the training dataset to include over 10,000 object categories. Additionally, to improve the model’s effectiveness in extreme object detection scenarios, we synthesized non-existent object categories within the queries and constructed image data containing multiple instances for each object.
 
-To ensure superior point-based object grounding capabilities, we have constructed a comprehensive pointing dataset comprising both publicly available and synthetic data. Specifically, the data source includes public pointing and counting data from PixMo \[17\], publicly accessible object grounding data (from both object detection and instance segmentation tasks), and data synthesized by an automated pipeline for generating precise pointing data towards certain image details.
+To ensure superior point-based object grounding capabilities, we have constructed a comprehensive pointing dataset comprising both publicly available and synthetic data. Specifically, the data source includes public pointing and counting data from PixMo [17], publicly accessible object grounding data (from both object detection and instance segmentation tasks), and data synthesized by an automated pipeline for generating precise pointing data towards certain image details.
 
 #### Document Omni-Parsing Data
 
@@ -147,24 +147,28 @@ To train Qwen2.5-VL, we synthesized a large corpus of document data. Traditional
 
 Below is the QwenVL HTML format:
 
-&lt;html\>&lt;body\>\
-<span style="color: blue">\# paragraph</span>\
-&lt;p data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> <span style="color: red">content</span> &lt;/p\>\
-<span style="color: blue">\# table</span>\
-&lt;style\><span style="color: red">table{id} style</span>&lt;/style\>&lt;table data-bbox="<span style="color: red">x1 y1 x2 y2</span>" class="table<span style="color: red">{id}</span>"\> <span style="color: red">table content</span> &lt;/table\>\
-<span style="color: blue">\# chart</span>\
-&lt;div class="chart" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> &lt;img data-bbox="<span style="color: red">x1 y1 x2 y2</span>" /\>&lt;table\> <span style="color: red">chart content</span> &lt;/table\>&lt;/div\>\
-<span style="color: blue">\# formula</span>\
-&lt;div class="formula" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> &lt;img data-bbox="<span style="color: red">x1 y1 x2 y2</span>" /\> &lt;div\> <span style="color: red">formula content</span> &lt;/div\>&lt;/div\>\
-<span style="color: blue">\# image caption</span>\
-&lt;div class="image caption" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> &lt;img data-bbox="<span style="color: red">x1 y1 x2 y2</span>" /\>&lt;p\> <span style="color: red">image caption</span> &lt;/p\>&lt;/div\>\
-<span style="color: blue">\# image ocr</span>\
-&lt;div class="image ocr" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> &lt;img data-bbox="<span style="color: red">x1 y1 x2 y2</span>" /\>&lt;p\> <span style="color: red">image ocr</span> &lt;/p\>&lt;/div\>\
-<span style="color: blue">\# music sheet</span>\
-&lt;div class="music sheet" format="abc notation" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> &lt;img data-bbox="<span style="color: red">x1 y1 x2 y2</span>" /\> &lt;div\> <span style="color: red">music sheet content</span> &lt;/div\>&lt;/div\>\
-<span style="color: blue">\# chemical formula content</span>\
-&lt;div class="chemical formula" format="smile" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> &lt;img data-bbox="<span style="color: red">x1 y1 x2 y2</span>" /\> &lt;div\> <span style="color: red">chemical formula content</span> &lt;/div\>&lt;/div\>\
-&lt;/html\>&lt;/body\>
+QwenVL HTML Format
+
+```html
+<html><body>
+# paragraph
+<p data-bbox="x1 y1 x2 y2"> content </p>
+# table
+<style>table{id} style</style><table data-bbox="x1 y1 x2 y2" class="table{id}"> table content </table>
+# chart
+<div class="chart" data-bbox="x1 y1 x2 y2"> <img data-bbox="x1 y1 x2 y2" /><table> chart content </table></div>
+# formula
+<div class="formula" data-bbox="x1 y1 x2 y2"> <img data-bbox="x1 y1 x2 y2" /> <div> formula content </div></div>
+# image caption
+<div class="image caption" data-bbox="x1 y1 x2 y2"> <img data-bbox="x1 y1 x2 y2" /><p> image caption </p></div>
+# image ocr
+<div class="image ocr" data-bbox="x1 y1 x2 y2"> <img data-bbox="x1 y1 x2 y2" /><p> image ocr </p></div>
+# music sheet
+<div class="music sheet" format="abc notation" data-bbox="x1 y1 x2 y2"> <img data-bbox="x1 y1 x2 y2" /> <div> music sheet content </div></div>
+# chemical formula content
+<div class="chemical formula" format="smile" data-bbox="x1 y1 x2 y2"> <img data-bbox="x1 y1 x2 y2" /> <div> chemical formula content </div></div>
+</html></body>
+```
 
 This format ensures that all document elements are represented in a structured and accessible manner, enabling efficient processing and understanding by Qwen2.5-VL.
 
@@ -178,11 +182,11 @@ To ensure enhanced robustness in understanding video data with varying frames pe
 
 #### Agent Data
 
-We enhance the perception and decision-making abilities to build the agent capabilities of Qwen2.5-VL. For perception, we collect screenshots on mobile, web, and desktop platforms. A synthetic data engine is used to generate screenshot captions and UI element grounding annotations. The caption task helps Qwen2.5-VL understand the graphic interface, while the grounding task helps it align the appearance and function of elements. For decision-making, we first unify the operations across mobile, web, and desktop platforms into a function call format with a shared action space. A set of annotated multi-step trajectories collected from open-source data and synthesized by agent framework \[94, 84, 85\] on virtual environments are reformatted into a function format. We further generate a reasoning process for each step through human and model annotators \[103\]. Specifically, given a ground-truth operation, we highlight it on the screenshot. Then, we provide the global query, along with screenshots from before and after this operation, to the annotators and require them to write reasoning content to explain the intention behind this operation. A model-based filter is used to screen out low-quality reasoning content. Such reasoning content prevents Qwen2.5-VL from overfitting to the ground-truth operations and makes it more robust in real-world scenarios.
+We enhance the perception and decision-making abilities to build the agent capabilities of Qwen2.5-VL. For perception, we collect screenshots on mobile, web, and desktop platforms. A synthetic data engine is used to generate screenshot captions and UI element grounding annotations. The caption task helps Qwen2.5-VL understand the graphic interface, while the grounding task helps it align the appearance and function of elements. For decision-making, we first unify the operations across mobile, web, and desktop platforms into a function call format with a shared action space. A set of annotated multi-step trajectories collected from open-source data and synthesized by agent framework [94, 84, 85] on virtual environments are reformatted into a function format. We further generate a reasoning process for each step through human and model annotators [103]. Specifically, given a ground-truth operation, we highlight it on the screenshot. Then, we provide the global query, along with screenshots from before and after this operation, to the annotators and require them to write reasoning content to explain the intention behind this operation. A model-based filter is used to screen out low-quality reasoning content. Such reasoning content prevents Qwen2.5-VL from overfitting to the ground-truth operations and makes it more robust in real-world scenarios.
 
 | **Stages** | **Visual Pre-Training** | **Multimodal Pre-Training** | **Long-Context Pre-Training** |
 |:---|:--:|:--:|:--:|
-| Data | Image Caption , Knowledge , OCR | \+ , Pure text , Interleaved Data , VQA, Video , Grounding, Agent | \+ , Long Video, Long Agent , Long Document |
+| Data | Image Caption, Knowledge, OCR | +, Pure text, Interleaved Data, VQA, Video, Grounding, Agent | +, Long Video, Long Agent, Long Document |
 | Tokens | 1.5T | 2T | 0.6T |
 | Sequence length | 8192 | 8192 | 32768 |
 | Training | ViT | ViT & LLM | ViT & LLM |
@@ -191,7 +195,7 @@ Table 2: Training data volume and composition across different stages.
 
 ### 2.2.2 Training Recipe
 
-We trained a Vision Transformer (ViT) from scratch using DataComp \[23\] and some in-house datasets as the initialization for the vision encoder, while leveraging the pre-trained Qwen2.5 large language model (LLM) \[104\] as the initialization for the LLM component. As shown in Table 2, the pre-training process is divided into three distinct phases, each employing different data configurations and training strategies to progressively enhance the model’s capabilities.
+We trained a Vision Transformer (ViT) from scratch using DataComp [23] and some in-house datasets as the initialization for the vision encoder, while leveraging the pre-trained Qwen2.5 large language model (LLM) [104] as the initialization for the LLM component. As shown in Table 2, the pre-training process is divided into three distinct phases, each employing different data configurations and training strategies to progressively enhance the model’s capabilities.
 
 In the first phase, only the Vision Transformer (ViT) is trained to improve its alignment with the language model, laying a solid foundation for multimodal understanding. The primary data sources during this phase include image captions, visual knowledge, and OCR data. These datasets are carefully selected to foster ViT’s ability to extract meaningful visual representations that can be effectively integrated with textual information.
 
@@ -203,9 +207,9 @@ To address the challenges posed by varying image sizes and text lengths, which c
 
 ## 2.3 Post-training
 
-The post-training alignment framework of Qwen2.5-VL employs a dual-stage optimization paradigm comprising Supervised Fine-Tuning (SFT) and Direct Preference Optimization (DPO) \[73\]. This hierarchical alignment strategy synergizes parameter-efficient domain adaptation with human preference distillation, addressing both representational grounding and behavioral refinement through distinct optimization objectives.
+The post-training alignment framework of Qwen2.5-VL employs a dual-stage optimization paradigm comprising Supervised Fine-Tuning (SFT) and Direct Preference Optimization (DPO) [73]. This hierarchical alignment strategy synergizes parameter-efficient domain adaptation with human preference distillation, addressing both representational grounding and behavioral refinement through distinct optimization objectives.
 
-Supervised Fine-Tuning (SFT) aims to bridge the gap between pretrained representations and downstream task requirements through targeted instruction optimization. During this phase, we employ the ChatML format \[67\] to structure instruction-following data, deliberately diverging from the pretraining data schema while maintaining architectural consistency with Qwen2-VL \[87\]. This format transition enables three critical adaptations: 1) Explicit dialogue role tagging for multimodal turn-taking, 2) Structured injection of visual embeddings alongside textual instructions, and 3) Preservation of cross-modal positional relationships through format-aware packing. By exposing the model to curated multimodal instruction-response pairs under this enhanced schema, SFT enables efficient knowledge transfer while maintaining the integrity of pre-trained features.
+Supervised Fine-Tuning (SFT) aims to bridge the gap between pretrained representations and downstream task requirements through targeted instruction optimization. During this phase, we employ the ChatML format [67] to structure instruction-following data, deliberately diverging from the pretraining data schema while maintaining architectural consistency with Qwen2-VL [87]. This format transition enables three critical adaptations: 1) Explicit dialogue role tagging for multimodal turn-taking, 2) Structured injection of visual embeddings alongside textual instructions, and 3) Preservation of cross-modal positional relationships through format-aware packing. By exposing the model to curated multimodal instruction-response pairs under this enhanced schema, SFT enables efficient knowledge transfer while maintaining the integrity of pre-trained features.
 
 ### 2.3.1 Instruction Data
 
@@ -235,7 +239,7 @@ The second stage involves domain-tailored filtering, which integrates both rule-
 
 ### 2.3.3 Rejection Sampling for Enhanced Reasoning
 
-To complement our structured data filtering pipeline, we employ rejection sampling as a strategy to refine the dataset and enhance the reasoning capabilities of the vision-language model (VLM). This approach is particularly critical for tasks requiring complex inference, such as mathematical problem-solving, code generation, and domain-specific visual question answering (VQA). Prior research has shown that incorporating Chain-of-Thought (CoT) \[96\] reasoning significantly improves a model’s inferential performance. \[16\] Our post-training experiments confirm this, underscoring the importance of structured reasoning processes for achieving high-quality outcomes.
+To complement our structured data filtering pipeline, we employ rejection sampling as a strategy to refine the dataset and enhance the reasoning capabilities of the vision-language model (VLM). This approach is particularly critical for tasks requiring complex inference, such as mathematical problem-solving, code generation, and domain-specific visual question answering (VQA). Prior research has shown that incorporating Chain-of-Thought (CoT) [96] reasoning significantly improves a model’s inferential performance. [16] Our post-training experiments confirm this, underscoring the importance of structured reasoning processes for achieving high-quality outcomes.
 
 The rejection sampling process begins with datasets enriched with ground truth annotations. These datasets are carefully curated to include tasks that demand multi-step reasoning, such as mathematical problem-solving, code generation, and domain-specific VQA. Using an intermediate version of the Qwen2.5-VL model, we evaluate the generated responses against the ground truth. Only samples where the model’s output matches the expected answers are retained, ensuring the dataset consists solely of high-quality, accurate examples.
 
@@ -258,40 +262,40 @@ In this section, we first introduce the overall model and compare it with the cu
 | **Datasets** | **Previous** , **Open-source SoTA** | **Claude-3.5** , **Sonnet-0620** | **GPT-4o** , **0513** | **InternVL2.5** , **78B** | **Qwen2-VL** , **72B** | **Qwen2.5-VL** , **72B** | **Qwen2.5-VL** , **7B** | **Qwen2.5-VL** , **3B** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | *College-level Problems* |  |  |  |  |  |  |  |  |
-| MMMU$_{\text{val}}$ \[109\] | 70.1 \[11\] | 68.3 | 69.1 | 70.1 | 64.5 | **70.2** | 58.6 | 53.1 |
-| MMMU-Pro$_{\text{overall}}$ \[110\] | 48.6 \[11\] | 51.5 | **51.9** | 48.6 | 46.2 | 51.1 | 38.3 | 31.56 |
+| MMMU$_{\text{val}}$ [109] | 70.1 [11] | 68.3 | 69.1 | 70.1 | 64.5 | **70.2** | 58.6 | 53.1 |
+| MMMU-Pro$_{\text{overall}}$ [110] | 48.6 [11] | 51.5 | **51.9** | 48.6 | 46.2 | 51.1 | 38.3 | 31.56 |
 | *Math* |  |  |  |  |  |  |  |  |
-| MathVista$_{\text{mini}}$ \[60\] | 72.3 \[11\] | 67.7 | 63.8 | 72.3 | 70.5 | **74.8** | 68.2 | 62.3 |
-| MATH-Vision$_{\text{full}}$ \[86\] | 32.2 \[11\] | \- | 30.4 | 32.2 | 25.9 | **38.1** | 25.1 | 21.2 |
-| MathVerse$_{\text{mini}}$ \[114\] | 51.7 \[11\] | \- | 50.2 | 51.7 | \- | **57.6** | 49.2 | 47.6 |
+| MathVista$_{\text{mini}}$ [60] | 72.3 [11] | 67.7 | 63.8 | 72.3 | 70.5 | **74.8** | 68.2 | 62.3 |
+| MATH-Vision$_{\text{full}}$ [86] | 32.2 [11] | \- | 30.4 | 32.2 | 25.9 | **38.1** | 25.1 | 21.2 |
+| MathVerse$_{\text{mini}}$ [114] | 51.7 [11] | \- | 50.2 | 51.7 | \- | **57.6** | 49.2 | 47.6 |
 | *General Visual Question Answering* |  |  |  |  |  |  |  |  |
-| MegaBench \[7\] | 47.4 \[66\] | 52.1 | **54.2** | 45.6 | 46.8 | 51.3 | 36.8 | 28.9 |
-| MMBench-EN$_{\text{test}}$ \[56\] | 88.3 \[11\] | 82.6 | 83.4 | 88.3 | 86.9 | **88.6** | 83.5 | 79.1 |
-| MMBench-CN$_{\text{test}}$ \[56\] | 88.5 \[11\] | 83.5 | 82.1 | **88.5** | 86.7 | 87.9 | 83.4 | 78.1 |
-| MMBench-V1.1-EN$_{\text{test}}$ \[56\] | 87.4 \[11\] | 80.9 | 83.1 | 87.4 | 86.1 | **88.4** | 82.6 | 77.4 |
-| MMStar \[8\] | 69.5 \[11\] | 65.1 | 64.7 | 69.5 | 68.3 | **70.8** | 63.9 | 55.9 |
-| MME$_{\text{sum}}$ \[19\] | **2494** \[11\] | 1920 | 2328 | **2494** | 2483 | 2448 | 2347 | 2157 |
-| MuirBench \[83\] | 63.5 \[11\] | \- | 68.0 | 63.5 | \- | **70.7** | 59.6 | 47.7 |
-| BLINK$_{\text{val}}$ \[22\] | 63.8 \[11\] | \- | **68.**0 | 63.8 | \- | 64.4 | 56.4 | 47.6 |
-| CRPE$_{\text{relation}}$ \[90\] | 78.8 \[11\] | \- | 76.6 | 78.8 | \- | **79.2** | 76.4 | 73.6 |
-| HallBench$_{\text{avg}}$ \[27\] | **58.1** \[88\] | 55.5 | 55.0 | 57.4 | **58.1** | 55.2 | 52.9 | 46.3 |
-| MTVQA \[80\] | **31.9** \[11\] | 25.7 | 27.8 | 31.9 | 30.9 | 31.7 | 29.2 | 24.8 |
-| RealWorldQA$_{\text{avg}}$ \[100\] | 78.7 \[11\] | 60.1 | 75.4 | **78.7** | 77.8 | 75.7 | 68.5 | 65.4 |
-| MME-RealWorld$_{\text{en}}$ \[117\] | 62.9 \[11\] | 51.6 | 45.2 | 62.9 | \- | **63.2** | 57.4 | 53.1 |
-| MMVet$_{\text{turbo}}$ \[108\] | 74.0 \[88\] | 70.1 | 69.1 | 72.3 | 74.0 | **76.2** | 67.1 | 61.8 |
-| MM-MT-Bench \[1\] | 7.4 \[1\] | 7.5 | **7.72** | \- | 6.59 | 7.6 | 6.3 | 5.7 |
+| MegaBench [7] | 47.4 [66] | 52.1 | **54.2** | 45.6 | 46.8 | 51.3 | 36.8 | 28.9 |
+| MMBench-EN$_{\text{test}}$ [56] | 88.3 [11] | 82.6 | 83.4 | 88.3 | 86.9 | **88.6** | 83.5 | 79.1 |
+| MMBench-CN$_{\text{test}}$ [56] | 88.5 [11] | 83.5 | 82.1 | **88.5** | 86.7 | 87.9 | 83.4 | 78.1 |
+| MMBench-V1.1-EN$_{\text{test}}$ [56] | 87.4 [11] | 80.9 | 83.1 | 87.4 | 86.1 | **88.4** | 82.6 | 77.4 |
+| MMStar [8] | 69.5 [11] | 65.1 | 64.7 | 69.5 | 68.3 | **70.8** | 63.9 | 55.9 |
+| MME$_{\text{sum}}$ [19] | **2494** [11] | 1920 | 2328 | **2494** | 2483 | 2448 | 2347 | 2157 |
+| MuirBench [83] | 63.5 [11] | \- | 68.0 | 63.5 | \- | **70.7** | 59.6 | 47.7 |
+| BLINK$_{\text{val}}$ [22] | 63.8 [11] | \- | **68.**0 | 63.8 | \- | 64.4 | 56.4 | 47.6 |
+| CRPE$_{\text{relation}}$ [90] | 78.8 [11] | \- | 76.6 | 78.8 | \- | **79.2** | 76.4 | 73.6 |
+| HallBench$_{\text{avg}}$ [27] | **58.1** [88] | 55.5 | 55.0 | 57.4 | **58.1** | 55.2 | 52.9 | 46.3 |
+| MTVQA [80] | **31.9** [11] | 25.7 | 27.8 | 31.9 | 30.9 | 31.7 | 29.2 | 24.8 |
+| RealWorldQA$_{\text{avg}}$ [100] | 78.7 [11] | 60.1 | 75.4 | **78.7** | 77.8 | 75.7 | 68.5 | 65.4 |
+| MME-RealWorld$_{\text{en}}$ [117] | 62.9 [11] | 51.6 | 45.2 | 62.9 | \- | **63.2** | 57.4 | 53.1 |
+| MMVet$_{\text{turbo}}$ [108] | 74.0 [88] | 70.1 | 69.1 | 72.3 | 74.0 | **76.2** | 67.1 | 61.8 |
+| MM-MT-Bench [1] | 7.4 [1] | 7.5 | **7.72** | \- | 6.59 | 7.6 | 6.3 | 5.7 |
 
 Table 3: **Performance of Qwen2.5-VL and State-of-the-art.**
 
-The experimental section evaluates the performance of Qwen2.5-VL across a variety of datasets, comparing it with state-of-the-art models such as Claude-3.5-Sonnet-0620 \[3\], GPT-4o-0513 \[68\], InternVL2.5 \[11\], and different sizes of Qwen2-VL \[87\]. In college-level problems, Qwen2.5-VL-72B achieves a score of 70.2 on MMMU \[109\]. For MMMU-Pro \[110\], Qwen2.5-VL-72B scores 51.1, surpassing the previous open-source state-of-the-art models and achieving performance comparable to GPT-4o.
+The experimental section evaluates the performance of Qwen2.5-VL across a variety of datasets, comparing it with state-of-the-art models such as Claude-3.5-Sonnet-0620 [3], GPT-4o-0513 [68], InternVL2.5 [11], and different sizes of Qwen2-VL [87]. In college-level problems, Qwen2.5-VL-72B achieves a score of 70.2 on MMMU [109]. For MMMU-Pro [110], Qwen2.5-VL-72B scores 51.1, surpassing the previous open-source state-of-the-art models and achieving performance comparable to GPT-4o.
 
-In math-related tasks, Qwen2.5-VL-72B demonstrates strong capabilities. On MathVista \[60\], it achieves a score of 74.8, outperforming the previous open-source state-of-the-art score of 72.3. For MATH-Vision \[86\], Qwen2.5-VL-72B scores 38.1, while MathVerse \[114\] achieves 57.6, both showing competitive results compared to other leading models.
+In math-related tasks, Qwen2.5-VL-72B demonstrates strong capabilities. On MathVista [60], it achieves a score of 74.8, outperforming the previous open-source state-of-the-art score of 72.3. For MATH-Vision [86], Qwen2.5-VL-72B scores 38.1, while MathVerse [114] achieves 57.6, both showing competitive results compared to other leading models.
 
-For general visual question answering, Qwen2.5-VL-72B excels across multiple benchmarks. On MMbench-EN \[56\], it achieves a score of 88.6, slightly surpassing the previous best score of 88.3. The model also performs well in MuirBench \[83\] with a score of 70.7 and BLINK \[22\] with 64.4. In the multilingual capability evaluation of MTVQA \[80\], Qwen2.5-VL-72B achieves a score of 31.7, showcasing its powerful multilingual text recognition abilities. In subjective evaluations such as MMVet \[108\] and MM-MT-Bench \[1\], Qwen2.5-VL-72B scores 76.2 and 7.6, respectively, demonstrating excellent natural conversational experience and user satisfaction.
+For general visual question answering, Qwen2.5-VL-72B excels across multiple benchmarks. On MMbench-EN [56], it achieves a score of 88.6, slightly surpassing the previous best score of 88.3. The model also performs well in MuirBench [83] with a score of 70.7 and BLINK [22] with 64.4. In the multilingual capability evaluation of MTVQA [80], Qwen2.5-VL-72B achieves a score of 31.7, showcasing its powerful multilingual text recognition abilities. In subjective evaluations such as MMVet [108] and MM-MT-Bench [1], Qwen2.5-VL-72B scores 76.2 and 7.6, respectively, demonstrating excellent natural conversational experience and user satisfaction.
 
 ## 3.2 Performance on Pure Text Tasks
 
-To critically evaluate the performance of instruction-tuned models on pure text tasks, as illustrated in Table 4, we selected several representative benchmarks to assess the model’s capabilities across a variety of domains, including general tasks \[93, 25, 97\], mathematics and science tasks \[75, 29, 13\], coding tasks \[9, 5\], and alignment task \[119\]. We compared Qwen2.5-VL with several large language models (LLMs) of similar size. The results demonstrate that Qwen2.5-VL not only achieves state-of-the-art (SoTA) performance on multimodal tasks but also exhibits leading performance on pure text tasks, showcasing its versatility and robustness across diverse evaluation criteria.
+To critically evaluate the performance of instruction-tuned models on pure text tasks, as illustrated in Table 4, we selected several representative benchmarks to assess the model’s capabilities across a variety of domains, including general tasks [93, 25, 97], mathematics and science tasks [75, 29, 13], coding tasks [9, 5], and alignment task [119]. We compared Qwen2.5-VL with several large language models (LLMs) of similar size. The results demonstrate that Qwen2.5-VL not only achieves state-of-the-art (SoTA) performance on multimodal tasks but also exhibits leading performance on pure text tasks, showcasing its versatility and robustness across diverse evaluation criteria.
 
 | **Datasets** | **Llama-3.1-70B** | **Llama-3.1-405B** | **Qwen2-72B** | **Qwen2.5-72B** | **Qwen2.5-VL-72B** |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -315,7 +319,7 @@ Table 4: **Performance on pure text tasks of the 70B+ Instruct models and Qwen2.
 
 ### 3.3.1 General Visual Question Answering
 
-To comprehensively evaluate the model’s capabilities in general visual question answering (VQA) and dialogue, we conducted extensive experiments across a diverse range of datasets. As illustrated in Table 3, Qwen2.5-VL demonstrates state-of-the-art performance in various VQA tasks, subjective evaluations, multilingual scenarios, and multi-image questions. Specifically, it excels on benchmark datasets such as MMBench series \[56\], MMStar \[8\], MME \[19\], MuirBench \[83\], BLINK\[22\], CRPE \[90\], HallBench \[27\], MTVQA \[80\], MME-RealWorld \[117\], MMVet \[108\], and MM-MT-Bench \[1\].
+To comprehensively evaluate the model’s capabilities in general visual question answering (VQA) and dialogue, we conducted extensive experiments across a diverse range of datasets. As illustrated in Table 3, Qwen2.5-VL demonstrates state-of-the-art performance in various VQA tasks, subjective evaluations, multilingual scenarios, and multi-image questions. Specifically, it excels on benchmark datasets such as MMBench series [56], MMStar [8], MME [19], MuirBench [83], BLINK [22], CRPE [90], HallBench [27], MTVQA [80], MME-RealWorld [117], MMVet [108], and MM-MT-Bench [1].
 
 In the domain of visual detail comprehension and reasoning, Qwen2.5-VL-72B achieves an accuracy of 88.4% on the MMBench-EN-V1.1 dataset, surpassing previous state-of-the-art models such as InternVL2.5 (78B) and Claude-3.5 Sonnet-0620. Similarly, on the MMStar dataset, Qwen2.5-VL attains a score of 70.8%, outperforming other leading models in this benchmark. These results underscore the model’s robustness and adaptability across diverse linguistic contexts.
 
@@ -325,7 +329,7 @@ Notably, even the smaller-scale versions of Qwen2.5-VL, specifically Qwen2.5-VL-
 
 ### 3.3.2 Document Understanding and OCR
 
-We evaluated our models across a diverse range of OCR, chart, and document understanding benchmarks. Table 5 demonstrates the performance comparison between Qwen2.5-VL models and top-tier models on following OCR-related benchmarks: AI2D \[32\], TextVQA \[78\], DocVQA \[65\], InfoVQA \[64\], ChartQA \[63\], CharXiv \[95\], SEED-Bench-2-Plus \[37\], OCRBench \[59\], OCRBench_v2 \[21\], CC-OCR \[105\], OmniDocBench \[69\], VCR \[116\].
+We evaluated our models across a diverse range of OCR, chart, and document understanding benchmarks. Table 5 demonstrates the performance comparison between Qwen2.5-VL models and top-tier models on following OCR-related benchmarks: AI2D [32], TextVQA [78], DocVQA [65], InfoVQA [64], ChartQA [63], CharXiv [95], SEED-Bench-2-Plus [37], OCRBench [59], OCRBench_v2 [21], CC-OCR [105], OmniDocBench [69], VCR [116].
 
 For OCR-related parsing benchmarks on element parsing for multi-scene, multilingual, and various built-in (handwriting, tables, charts, chemical formulas, and mathematical expressions) documents, as CC-OCR and OmniDocBench, Qwen2.5-VL-72B model sets the new state-of-the-art due to curated training data and excellent capability of LLM models.
 
@@ -355,24 +359,24 @@ Table 5: **Performance of Qwen2.5-VL and other models on OCR, chart, and documen
 
 ### 3.3.3 Spatial Understanding
 
-Understanding spatial relationships is crucial for developing AI models that can interpret and interact with the world as humans do. In Large Vision-Language Models, visual grounding allows for the precise localization and identification of specific objects, regions, or elements within an image based on natural language queries or descriptions. This capability transcends traditional object detection by establishing a semantic relationship between visual content and linguistic context, facilitating more nuanced and contextually aware visual reasoning. We evaluated Qwen2.5-VL’s grounding capabilities on the referring expression comprehension benchmarks \[31, 62\], object detection in the wild  \[43\], self-curated point grounding benchmark, and CountBench \[70\].
+Understanding spatial relationships is crucial for developing AI models that can interpret and interact with the world as humans do. In Large Vision-Language Models, visual grounding allows for the precise localization and identification of specific objects, regions, or elements within an image based on natural language queries or descriptions. This capability transcends traditional object detection by establishing a semantic relationship between visual content and linguistic context, facilitating more nuanced and contextually aware visual reasoning. We evaluated Qwen2.5-VL’s grounding capabilities on the referring expression comprehension benchmarks [31, 62], object detection in the wild [43], self-curated point grounding benchmark, and CountBench [70].
 
-We compare Qwen2.5-VL’s visual grounding capabilities with other leading LVLMs including Gemini, Grounding-DINO \[54\], Molmo \[17\], and InternVL2.5.
+We compare Qwen2.5-VL’s visual grounding capabilities with other leading LVLMs including Gemini, Grounding-DINO [54], Molmo [17], and InternVL2.5.
 
 Qwen2.5-VL achieves leading performance across different benchmarks from box-grounding, and point-grounding to counting. By equipping Qwen2.5-VL with both box and point-grounding capability, it is able to understand, locate, and reason on the very details of certain parts of an image. For open-vocabulary object detection, Qwen2.5-VL achieves a good performance of 43.1 mAP on ODinW-13, surpassing most LVLMs and quickly narrowing the gap between generalist models and specialist models. In addition, Qwen2.5-VL unlocks the point-based grounding ability so that it could precisely locate the very details of a certain object, which was difficult to represent by a bounding box in the past. Qwen2.5-VL’s counting ability also makes great progress, achieving a leading accuracy of 93.6 on CountBench with Qwen2.5-VL-72B using a “detect then count”-style prompt.
 
-| **Datasets** | **Gemini 1.5** , **Pro** | **Grounding** , **DINO** | **Molmo** , **72B** | **InternVL2.5** , **78B** | **Qwen2.5-VL** , **72B** | **Qwen2.5-VL** , **7B** | **Qwen2.5-VL** , **3B** |
+| **Datasets** | **Gemini 1.5-Pro** | **Grounding-DINO** | **Molmo-72B** | **InternVL2.5-78B** | **Qwen2.5-VL-72B** | **Qwen2.5-VL-7B** | **Qwen2.5-VL-3B** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| Refcoco$_{val}$ | 73.2 | 90.6 | \- | 93.7 | 92.7 | 90.0 | 89.1 |
-| Refcoco$_{testA}$ | 72.9 | 93.2 | \- | 95.6 | 94.6 | 92.5 | 91.7 |
-| Refcoco$_{testB}$ | 74.6 | 88.2 | \- | 92.5 | 89.7 | 85.4 | 84.0 |
-| Refcoco+$_{val}$ | 62.5 | 88.2 | \- | 90.4 | 88.9 | 84.2 | 82.4 |
-| Refcoco+$_{testA}$ | 63.9 | 89.0 | \- | 94.7 | 92.2 | 89.1 | 88.0 |
-| Refcoco+$_{testB}$ | 65.0 | 75.9 | \- | 86.9 | 83.7 | 76.9 | 74.1 |
-| Refcocog$_{val}$ | 75.2 | 86.1 | \- | 92.7 | 89.9 | 87.2 | 85.2 |
-| Refcocog$_{test}$ | 76.2 | 87.0 | \- | 92.2 | 90.3 | 87.2 | 85.7 |
-| ODinW | 36.7 | 55.0 | \- | 31.7 | 43.1 | 37.3 | 37.5 |
-| PointGrounding | \- | \- | 69.2 | \- | 67.5 | 67.3 | 58.3 |
+| Refcoco$_{val}$ | 73.2 | 90.6 | - | 93.7 | 92.7 | 90.0 | 89.1 |
+| Refcoco$_{testA}$ | 72.9 | 93.2 | - | 95.6 | 94.6 | 92.5 | 91.7 |
+| Refcoco$_{testB}$ | 74.6 | 88.2 | - | 92.5 | 89.7 | 85.4 | 84.0 |
+| Refcoco+$_{val}$ | 62.5 | 88.2 | - | 90.4 | 88.9 | 84.2 | 82.4 |
+| Refcoco+$_{testA}$ | 63.9 | 89.0 | - | 94.7 | 92.2 | 89.1 | 88.0 |
+| Refcoco+$_{testB}$ | 65.0 | 75.9 | - | 86.9 | 83.7 | 76.9 | 74.1 |
+| Refcocog$_{val}$ | 75.2 | 86.1 | - | 92.7 | 89.9 | 87.2 | 85.2 |
+| Refcocog$_{test}$ | 76.2 | 87.0 | - | 92.2 | 90.3 | 87.2 | 85.7 |
+| ODinW | 36.7 | 55.0 | - | 31.7 | 43.1 | 37.3 | 37.5 |
+| PointGrounding | - | - | 69.2 | - | 67.5 | 67.3 | 58.3 |
 
 Table 6: **Performance of Qwen2.5-VL and other models on grounding.**
 
@@ -384,7 +388,7 @@ Table 7: **Performance of Qwen2.5-VL and other models on counting.**
 
 ### 3.3.4 Video Understanding and Grounding
 
-We assessed our models across a diverse range of video understanding and grounding tasks, utilizing benchmarks that include videos ranging from a few seconds to several hours in length. Table 8 demonstrates the performance comparison between Qwen2.5-VL models and top-tier proprietary models on the following video benchmarks: Video-MME \[20\], Video-MMMU \[30\], MMVU \[118\], MVBench \[42\], MMBench-Video \[18\], LongVideoBench \[98\], EgoSchema \[61\], PerceptionTest \[71\], MLVU \[120\], LVBench \[89\], TempCompass \[58\] and Charades-STA \[24\]. Notably, on LVBench and MLVU, which evaluate long-form video understanding capabilities through question-answering tasks, Qwen2.5-VL-72B achieves remarkable results, significantly outperforming strong competitors such as GPT-4o.
+We assessed our models across a diverse range of video understanding and grounding tasks, utilizing benchmarks that include videos ranging from a few seconds to several hours in length. Table 8 demonstrates the performance comparison between Qwen2.5-VL models and top-tier proprietary models on the following video benchmarks: Video-MME [20], Video-MMMU [30], MMVU [118], MVBench [42], MMBench-Video [18], LongVideoBench [98], EgoSchema [61], PerceptionTest [71], MLVU [120], LVBench [89], TempCompass [58] and Charades-STA [24]. Notably, on LVBench and MLVU, which evaluate long-form video understanding capabilities through question-answering tasks, Qwen2.5-VL-72B achieves remarkable results, significantly outperforming strong competitors such as GPT-4o.
 
 By utilizing the proposed synchronized MRoPE, Qwen2.5-VL enhances its capabilities in time-sensitive video understanding, featuring improved timestamp referencing, temporal grounding, dense captioning, and additional functionalities. On the Charades-STA dataset, which assesses the capability to accurately localize events or activities with precise timestamps, Qwen2.5-VL-72B achieves an impressive mIoU score of 50.9, thereby surpassing the performance of GPT-4o. For all evaluated benchmarks, we capped the maximum number of frames analyzed per video at 768, with the total number of video tokens not exceeding 24,576.
 
@@ -393,33 +397,33 @@ By utilizing the proposed synchronized MRoPE, Qwen2.5-VL enhances its capabiliti
 | *Video Understanding Tasks* |  |  |  |  |  |
 | Video-MME$_{\text{w/o\ sub.}}$ | **75.0** | 71.9 | 73.3 | 65.1 | 61.5 |
 | Video-MME$_{\text{w\ sub.}}$ | **81.3** | 77.2 | 79.1 | 71.6 | 67.6 |
-| Video-MMMU | 53.9 | **61.2** | 60.2 | 47.4 | \- |
-| MMVU$_{\text{val}}$ | 65.4 | **67.4** | 62.9 | 50.1 | \- |
+| Video-MMMU | 53.9 | **61.2** | 60.2 | 47.4 | - |
+| MMVU$_{\text{val}}$ | 65.4 | **67.4** | 62.9 | 50.1 | - |
 | MVBench | 60.5 | 64.6 | **70.4** | 69.6 | 67.0 |
 | MMBench-Video | 1.30 | 1.63 | **2.02** | 1.79 | 1.63 |
 | LongVideoBench$_{\text{val}}$ | 64.0 | **66.7** | 60.7 | 56.0 | 54.2 |
 | LVBench | 33.1 | 30.8 | **47.3** | 45.3 | 43.3 |
 | EgoSchema$_{\text{test}}$ | 71.2 | 72.2 | **76.2** | 65.0 | 64.8 |
-| PerceptionTest$_{\text{test}}$ | \- | \- | **73.2** | 70.5 | 66.9 |
-| MLVU$_{\text{M-Avg}}$ | \- | 64.6 | **74.6** | 70.2 | 68.2 |
+| PerceptionTest$_{\text{test}}$ | - | - | **73.2** | 70.5 | 66.9 |
+| MLVU$_{\text{M-Avg}}$ | - | 64.6 | **74.6** | 70.2 | 68.2 |
 | TempCompass$_{\text{Avg}}$ | 67.1 | 73.8 | **74.8** | 71.7 | 64.4 |
 | *Video Grounding Tasks* |  |  |  |  |  |
-| Charades-STA$_{\text{mIoU}}$ | \- | 35.7 | **50.9** | 43.6 | 38.8 |
+| Charades-STA$_{\text{mIoU}}$ | - | 35.7 | **50.9** | 43.6 | 38.8 |
 
 Table 8: **Performance of Qwen2.5-VL and other models on video benchmarks.**
 
 ### 3.3.5 Agent
 
-Agent capabilities within multimodal models are crucial for enabling these models to effectively interact with real-world devices. We assess the agent capabilities of Qwen2.5-VL through various aspects. The UI elements grounding is evaluated by ScreenSpot \[12\] and ScreenSpot Pro \[41\]. Offline evaluations are conducted on Android Control \[45\], while online evaluations are performed on platforms including AndroidWorld \[74\], MobileMiniWob++ \[74\], and OSWorld \[102\]. We compare the performance of Qwen2.5-VL-72B againsts other prominent models, such as GPT-4o \[68\], Gemini 2.0 \[15\], Claude \[4\], Aguvis-72B \[103\], and Qwen2-VL-72B \[87\]. The results are demonstrated in Table 9.
+Agent capabilities within multimodal models are crucial for enabling these models to effectively interact with real-world devices. We assess the agent capabilities of Qwen2.5-VL through various aspects. The UI elements grounding is evaluated by ScreenSpot [12] and ScreenSpot Pro [41]. Offline evaluations are conducted on Android Control [45], while online evaluations are performed on platforms including AndroidWorld [74], MobileMiniWob++ [74], and OSWorld [102]. We compare the performance of Qwen2.5-VL-72B againsts other prominent models, such as GPT-4o [68], Gemini 2.0 [15], Claude [4], Aguvis-72B [103], and Qwen2-VL-72B [87]. The results are demonstrated in Table 9.
 
 | **Benchmarks** | **GPT-4o** | **Gemini 2.0** | **Claude** | **Aguvis-72B** | **Qwen2-VL-72B** | **Qwen2.5-VL-72B** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| ScreenSpot | 18.1 | 84.0 | 83.0 | **89.2** | \- | 87.1 |
-| ScreenSpot Pro | \- | \- | 17.1 | 23.6 | 1.6 | **43.6** |
-| Android Control High$_\text{EM}$ | 20.8 | 28.5 | 12.5 | 66.4 | 59.1 | **67.36** |
-| Android Control Low$_\text{EM}$ | 19.4 | 60.2 | 19.4 | 84.4 | 59.2 | **93.7** |
-| AndroidWorld$_\text{SR}$ | 34.5% (SoM) | 26% (SoM) | 27.9% | 26.1% | 6% (SoM) | **35%** |
-| MobileMiniWob++$_\text{SR}$ | 61% | 42% (SoM) | 61% (SoM) | 66% | 50% (SoM) | **68%** |
+| ScreenSpot | 18.1 | 84.0 | 83.0 | **89.2** | - | 87.1 |
+| ScreenSpot Pro | - | - | 17.1 | 23.6 | 1.6 | **43.6** |
+| Android Control High$_{\text{EM}}$ | 20.8 | 28.5 | 12.5 | 66.4 | 59.1 | **67.36** |
+| Android Control Low$_{\text{EM}}$ | 19.4 | 60.2 | 19.4 | 84.4 | 59.2 | **93.7** |
+| AndroidWorld$_{\text{SR}}$ | 34.5% (SoM) | 26% (SoM) | 27.9% | 26.1% | 6% (SoM) | **35%** |
+| MobileMiniWob++$_{\text{SR}}$ | 61% | 42% (SoM) | 61% (SoM) | 66% | 50% (SoM) | **68%** |
 | OSWorld | 5.03 | 4.70 | **14.90** | 10.26 | 2.42 | 8.83 |
 
 Table 9: **Performance of Qwen2.5-VL and other models on GUI Agent benchmarks.**
@@ -446,7 +450,7 @@ We present Qwen2.5-VL, a state-of-the-art vision-language model series that achi
 
 [4] Anthropic. Introducing computer use, a new claude 3.5 sonnet, and claude 3.5 haiku, 2024. URL <https://www.anthropic.com/news/3-5-models-and-computer-use>.
 
-[5] Federico Cassano, John Gouwar, Daniel Nguyen, Sydney Nguyen, Luna Phipps-Costin, Donald Pinckney, Ming-Ho Yee, Yangtian Zi, Carolyn Jane Anderson, Molly Q. Feldman, Arjun Guha, Michael Greenberg, and Abhinav Jangda. : A scalable and polyglot approach to benchmarking neural code generation. *IEEE Trans. Software Eng.*, 49 (7): 3675–3691, 2023.
+[5] Federico Cassano, John Gouwar, Daniel Nguyen, Sydney Nguyen, Luna Phipps-Costin, Donald Pinckney, Ming-Ho Yee, Yangtian Zi, Carolyn Jane Anderson, Molly Q. Feldman, Arjun Guha, Michael Greenberg, and Abhinav Jangda. MultiPL-E: A scalable and polyglot approach to benchmarking neural code generation. *IEEE Trans. Software Eng.*, 49 (7): 3675-3691, 2023.
 
 [6] Guiming Hardy Chen, Shunian Chen, Ruifei Zhang, Junying Chen, Xiangbo Wu, Zhiyi Zhang, Zhihong Chen, Jianquan Li, Xiang Wan, and Benyou Wang. Allava: Harnessing gpt4v-synthesized data for a lite vision-language model. *arXiv preprint arXiv:2402.11684*, 2024.
 
@@ -468,7 +472,7 @@ We present Qwen2.5-VL, a state-of-the-art vision-language model series that achi
 
 [15] Google Deepmind. Introducing gemini 2.0: our new ai model for the agentic era, 2024. URL <https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/>.
 
-[16] DeepSeek-AI, Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Chenggang Zhao, Chengqi Deng, Chenyu Zhang, Chong Ruan, Damai Dai, Daya Guo, Dejian Yang, Deli Chen, Dongjie Ji, Erhang Li, Fangyun Lin, Fucong Dai, Fuli Luo, Guangbo Hao, Guanting Chen, Guowei Li, H. Zhang, Han Bao, Hanwei Xu, Haocheng Wang, Haowei Zhang, Honghui Ding, Huajian Xin, Huazuo Gao, Hui Li, Hui Qu, J. L. Cai, Jian Liang, Jianzhong Guo, Jiaqi Ni, Jiashi Li, Jiawei Wang, Jin Chen, Jingchang Chen, Jingyang Yuan, Junjie Qiu, Junlong Li, Junxiao Song, Kai Dong, Kai Hu, Kaige Gao, Kang Guan, Kexin Huang, Kuai Yu, Lean Wang, Lecong Zhang, Lei Xu, Leyi Xia, Liang Zhao, Litong Wang, Liyue Zhang, Meng Li, Miaojun Wang, Mingchuan Zhang, Minghua Zhang, Minghui Tang, Mingming Li, Ning Tian, Panpan Huang, Peiyi Wang, Peng Zhang, Qiancheng Wang, Qihao Zhu, Qinyu Chen, Qiushi Du, R. J. Chen, R. L. Jin, Ruiqi Ge, Ruisong Zhang, Ruizhe Pan, Runji Wang, Runxin Xu, Ruoyu Zhang, Ruyi Chen, S. S. Li, Shanghao Lu, Shangyan Zhou, Shanhuang Chen, Shaoqing Wu, Shengfeng Ye, Shengfeng Ye, Shirong Ma, Shiyu Wang, Shuang Zhou, Shuiping Yu, Shunfeng Zhou, Shuting Pan, T. Wang, Tao Yun, Tian Pei, Tianyu Sun, W. L. Xiao, and Wangding Zeng. Deepseek-v3 technical report. *CoRR*, abs/2412.19437, 2024. . URL <https://doi.org/10.48550/arXiv.2412.19437>.
+[16] DeepSeek-AI, Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Chenggang Zhao, Chengqi Deng, Chenyu Zhang, Chong Ruan, Damai Dai, Daya Guo, Dejian Yang, Deli Chen, Dongjie Ji, Erhang Li, Fangyun Lin, Fucong Dai, Fuli Luo, Guangbo Hao, Guanting Chen, Guowei Li, H. Zhang, Han Bao, Hanwei Xu, Haocheng Wang, Haowei Zhang, Honghui Ding, Huajian Xin, Huazuo Gao, Hui Li, Hui Qu, J. L. Cai, Jian Liang, Jianzhong Guo, Jiaqi Ni, Jiashi Li, Jiawei Wang, Jin Chen, Jingchang Chen, Jingyang Yuan, Junjie Qiu, Junlong Li, Junxiao Song, Kai Dong, Kai Hu, Kaige Gao, Kang Guan, Kexin Huang, Kuai Yu, Lean Wang, Lecong Zhang, Lei Xu, Leyi Xia, Liang Zhao, Litong Wang, Liyue Zhang, Meng Li, Miaojun Wang, Mingchuan Zhang, Minghua Zhang, Minghui Tang, Mingming Li, Ning Tian, Panpan Huang, Peiyi Wang, Peng Zhang, Qiancheng Wang, Qihao Zhu, Qinyu Chen, Qiushi Du, R. J. Chen, R. L. Jin, Ruiqi Ge, Ruisong Zhang, Ruizhe Pan, Runji Wang, Runxin Xu, Ruoyu Zhang, Ruyi Chen, S. S. Li, Shanghao Lu, Shangyan Zhou, Shanhuang Chen, Shaoqing Wu, Shengfeng Ye, Shengfeng Ye, Shirong Ma, Shiyu Wang, Shuang Zhou, Shuiping Yu, Shunfeng Zhou, Shuting Pan, T. Wang, Tao Yun, Tian Pei, Tianyu Sun, W. L. Xiao, and Wangding Zeng. Deepseek-v3 technical report. *CoRR*, abs/2412.19437, 2024. URL <https://doi.org/10.48550/arXiv.2412.19437>.
 
 [17] Matt Deitke, Christopher Clark, Sangho Lee, Rohun Tripathi, Yue Yang, Jae Sung Park, Mohammadreza Salehi, Niklas Muennighoff, Kyle Lo, Luca Soldaini, et al. Molmo and pixmo: Open weights and open data for state-of-the-art multimodal models. *arXiv preprint arXiv:2409.17146*, 2024.
 
@@ -544,17 +548,17 @@ We present Qwen2.5-VL, a state-of-the-art vision-language model series that achi
 
 [53] Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee. Visual instruction tuning. *arXiv:2304.08485*, 2023.
 
-[54] Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao Zhang, Jie Yang, Chun yue Li, Jianwei Yang, Hang Su, Jun-Juan Zhu, and Lei Zhang. Grounding dino: Marrying dino with grounded pre-training for open-set object detection. *arXiv:2303.05499*, 2023.
+[54] Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao Zhang, Jie Yang, Chunyue Li, Jianwei Yang, Hang Su, Jun-Juan Zhu, and Lei Zhang. Grounding dino: Marrying dino with grounded pre-training for open-set object detection. *arXiv:2303.05499*, 2023.
 
 [55] Yangzhou Liu, Yue Cao, Zhangwei Gao, Weiyun Wang, Zhe Chen, Wenhai Wang, Hao Tian, Lewei Lu, Xizhou Zhu, Tong Lu, et al. Mminstruct: A high-quality multi-modal instruction tuning dataset with extensive diversity. *Science China Information Sciences*, 67 (12): 1–16, 2024.
 
-[56] Yuan Liu, Haodong Duan, Bo Li Yuanhan Zhang, Songyang Zhang, Wangbo Zhao, Yike Yuan, Jiaqi Wang, Conghui He, Ziwei Liu, Kai Chen, and Dahua Lin. Mmbench: Is your multi-modal model an all-around player? *arXiv:2307.06281*, 2023.
+[56] Yuan Liu, Haodong Duan, Bo Li, Yuanhan Zhang, Songyang Zhang, Wangbo Zhao, Yike Yuan, Jiaqi Wang, Conghui He, Ziwei Liu, Kai Chen, and Dahua Lin. Mmbench: Is your multi-modal model an all-around player? *arXiv:2307.06281*, 2023.
 
 [57] Yuan Liu, Zhongyin Zhao, Ziyuan Zhuang, Le Tian, Xiao Zhou, and Jie Zhou. Points: Improving your vision-language model with affordable strategies. *arXiv preprint arXiv:2409.04828*, 2024.
 
 [58] Yuanxin Liu, Shicheng Li, Yi Liu, Yuxiang Wang, Shuhuai Ren, Lei Li, Sishuo Chen, Xu Sun, and Lu Hou. Tempcompass: Do video llms really understand videos? *arXiv preprint arXiv:2403.00476*, 2024.
 
-[59] Yuliang Liu, Zhang Li, Mingxin Huang, Biao Yang, Wenwen Yu, Chunyuan Li, Xucheng Yin, Cheng lin Liu, Lianwen Jin, and Xiang Bai. Ocrbench: On the hidden mystery of ocr in large multimodal models. *arXiv:2305.07895*, 2023.
+[59] Yuliang Liu, Zhang Li, Mingxin Huang, Biao Yang, Wenwen Yu, Chunyuan Li, Xucheng Yin, Cheng-Lin Liu, Lianwen Jin, and Xiang Bai. Ocrbench: On the hidden mystery of ocr in large multimodal models. *arXiv:2305.07895*, 2023.
 
 [60] Pan Lu, Hritik Bansal, Tony Xia, Jiacheng Liu, Chunyuan Li, Hannaneh Hajishirzi, Hao Cheng, Kai-Wei Chang, Michel Galley, and Jianfeng Gao. Mathvista: Evaluating mathematical reasoning of foundation models in visual contexts. In *ICLR*, 2024.
 
@@ -586,9 +590,9 @@ We present Qwen2.5-VL, a state-of-the-art vision-language model series that achi
 
 [74] Christopher Rawles, Sarah Clinckemaillie, Yifan Chang, Jonathan Waltz, Gabrielle Lau, Marybeth Fair, Alice Li, William Bishop, Wei Li, Folawiyo Campbell-Ajala, et al. Androidworld: A dynamic benchmarking environment for autonomous agents. *arXiv:2405.14573*, 2024.
 
-[75] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. : A graduate-level Google-proof Q&A benchmark. *CoRR*, abs/2311.12022, 2023.
+[75] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. GPQA: A graduate-level Google-proof Q&A benchmark. *CoRR*, abs/2311.12022, 2023.
 
-[76] Tianhe Ren, Qing Jiang, Shilong Liu, Zhaoyang Zeng, Wenlong Liu, Han Gao, Hongjie Huang, Zhengyu Ma, Xiaoke Jiang, Yihao Chen, et al. Grounding dino 1.5: Advance the" edge" of open-set object detection. *arXiv preprint arXiv:2405.10300*, 2024.
+[76] Tianhe Ren, Qing Jiang, Shilong Liu, Zhaoyang Zeng, Wenlong Liu, Han Gao, Hongjie Huang, Zhengyu Ma, Xiaoke Jiang, Yihao Chen, et al. Grounding dino 1.5: Advance the "edge" of open-set object detection. *arXiv preprint arXiv:2405.10300*, 2024.
 
 [77] Carlos Riquelme, Joan Puigcerver, Basil Mustafa, Maxim Neumann, Rodolphe Jenatton, André Susano Pinto, Daniel Keysers, and Neil Houlsby. Scaling vision with sparse mixture of experts. *Advances in Neural Information Processing Systems*, 34: 8583–8595, 2021.
 
@@ -622,7 +626,7 @@ We present Qwen2.5-VL, a state-of-the-art vision-language model series that achi
 
 [92] Xinlong Wang, Xiaosong Zhang, Zhengxiong Luo, Quan Sun, Yufeng Cui, Jinsheng Wang, Fan Zhang, Yueze Wang, Zhen Li, Qiying Yu, et al. Emu3: Next-token prediction is all you need. *arXiv preprint arXiv:2409.18869*, 2024.
 
-[93] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, Tianle Li, Max Ku, Kai Wang, Alex Zhuang, Rongqi Fan, Xiang Yue, and Wenhu Chen. : A more robust and challenging multi-task language understanding benchmark. *CoRR*, abs/2406.01574, 2024.
+[93] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, Tianle Li, Max Ku, Kai Wang, Alex Zhuang, Rongqi Fan, Xiang Yue, and Wenhu Chen. MMLU-Pro: A more robust and challenging multi-task language understanding benchmark. *CoRR*, abs/2406.01574, 2024.
 
 [94] Zhenhailong Wang, Haiyang Xu, Junyang Wang, Xi Zhang, Ming Yan, Ji Zhang, Fei Huang, and Heng Ji. Mobile-agent-e: Self-evolving mobile assistant for complex tasks. *arXiv preprint arXiv:2501.11733*, 2025.
 
@@ -630,7 +634,7 @@ We present Qwen2.5-VL, a state-of-the-art vision-language model series that achi
 
 [96] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Ed H. Chi, Quoc Le, and Denny Zhou. Chain of thought prompting elicits reasoning in large language models. *CoRR*, abs/2201.11903, 2022. URL <https://arxiv.org/abs/2201.11903>.
 
-[97] Colin White, Samuel Dooley, Manley Roberts, Arka Pal, Benjamin Feuer, Siddhartha Jain, Ravid Shwartz-Ziv, Neel Jain, Khalid Saifullah, Siddartha Naidu, Chinmay Hegde, Yann LeCun, Tom Goldstein, Willie Neiswanger, and Micah Goldblum. : A challenging, contamination-free LLM benchmark. *CoRR*, abs/2406.19314, 2024.
+[97] Colin White, Samuel Dooley, Manley Roberts, Arka Pal, Benjamin Feuer, Siddhartha Jain, Ravid Shwartz-Ziv, Neel Jain, Khalid Saifullah, Siddartha Naidu, Chinmay Hegde, Yann LeCun, Tom Goldstein, Willie Neiswanger, and Micah Goldblum. LiveBench: A challenging, contamination-free LLM benchmark. *CoRR*, abs/2406.19314, 2024.
 
 [98] Haoning Wu, Dongxu Li, Bei Chen, and Junnan Li. Longvideobench: A benchmark for long-context interleaved video-language understanding, 2024. URL <https://arxiv.org/abs/2407.15754>.
 
@@ -638,7 +642,7 @@ We present Qwen2.5-VL, a state-of-the-art vision-language model series that achi
 
 [100] X.AI. Grok-1.5 vision preview. <https://x.ai/blog/grok-1.5v>, 2024.
 
-[101] Bin Xiao, Haiping Wu, Weijian Xu, Xiyang Dai, Houdong Hu, Yumao Lu, Michael Zeng, Ce Liu, and Lu Yuan. Florence-2: Advancing a unified representation for a variety of vision tasks (2023). *URL https://arxiv. org/abs/2311.06242*, 2023.
+[101] Bin Xiao, Haiping Wu, Weijian Xu, Xiyang Dai, Houdong Hu, Yumao Lu, Michael Zeng, Ce Liu, and Lu Yuan. Florence-2: Advancing a unified representation for a variety of vision tasks (2023). *URL https://arxiv.org/abs/2311.06242*, 2023.
 
 [102] Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, Ruisheng Cao, Jing Hua Toh, Zhoujun Cheng, Dongchan Shin, Fangyu Lei, et al. Osworld: Benchmarking multimodal agents for open-ended tasks in real computer environments. *Advances in Neural Information Processing Systems*, 37: 52040–52094, 2025.
 
@@ -662,7 +666,7 @@ We present Qwen2.5-VL, a state-of-the-art vision-language model series that achi
 
 [112] Haotian Zhang, Haoxuan You, Philipp Dufter, Bowen Zhang, Chen Chen, Hong-You Chen, Tsu-Jui Fu, William Yang Wang, Shih-Fu Chang, Zhe Gan, and Yinfei Yang. Ferret-v2: An improved baseline for referring and grounding with large language models. *arXiv:2404.07973*, 2024.
 
-[113] Pan Zhang, Xiaoyi Dong, Yuhang Cao, Yuhang Zang, Rui Qian, Xilin Wei, Lin Chen, Yifei Li, Junbo Niu, Shuangrui Ding, et al. Internlm-xcomposer2. 5-omnilive: A comprehensive multimodal system for long-term streaming video and audio interactions. *arXiv preprint arXiv:2412.09596*, 2024.
+[113] Pan Zhang, Xiaoyi Dong, Yuhang Cao, Yuhang Zang, Rui Qian, Xilin Wei, Lin Chen, Yifei Li, Junbo Niu, Shuangrui Ding, et al. Internlm-xcomposer2.5-omnilive: A comprehensive multimodal system for long-term streaming video and audio interactions. *arXiv preprint arXiv:2412.09596*, 2024.
 
 [114] Renrui Zhang, Dongzhi Jiang, Yichi Zhang, Haokun Lin, Ziyu Guo, Pengshuo Qiu, Aojun Zhou, Pan Lu, Kai-Wei Chang, Yu Qiao, et al. Mathverse: Does your multi-modal llm truly see the diagrams in visual math problems? In *European Conference on Computer Vision*, pp. 169–186. Springer, 2024.
 

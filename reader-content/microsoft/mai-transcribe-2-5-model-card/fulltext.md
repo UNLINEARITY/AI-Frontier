@@ -5,7 +5,6 @@ source_url: https://microsoft.ai/news/mai-transcribe-2-5/
 source_sha256: 9eeb03c341e6535fd41c441d8e52a3d5f0a0a050c3b92ba7a836a21f70769eeb
 ocr_sha256: cc6359369e0f480534245fb22a92d7303cf3b292e0e32512ec3457fb97cbb1ca
 ---
-
 # MAI-Transcribe-2.5 Model Card
 
 Last updated: December 1, 2026
@@ -48,8 +47,6 @@ On our 21-language accuracy benchmark, MAI-Transcribe-2.5 has the best average r
 
 Word error rate (WER) by language on David AI's multilingual leaderboard, with character error rate (CER) for Japanese, Korean, Thai and Chinese. Separated audio channels. Lower is better; darker cells are lower within each column.
 
-Lower □ Higher error rate
-
 | Model | Avg. rank | Mean | AR WER | BN WER | DE WER | EN WER | ES WER | FR WER | HI WER | ID WER | IT WER | JA CER | KO CER | MR WER | PT WER | RU WER | TA WER | TE WER | TH CER | TL WER | TR WER | VI WER | ZH CER |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | MAI Transcribe 2.5 | 1.05 | 7.45 | 7.58 | 13.70 | 4.64 | 3.01 | 3.59 | 5.21 | 5.32 | 7.30 | 5.28 | 4.55 | 2.95 | 8.58 | 5.04 | 6.87 | 22.62 | 22.93 | 4.19 | 9.47 | 5.02 | 5.31 | 3.20 |
@@ -88,8 +85,6 @@ Compared with MAI-Transcribe-2, overall DER falls from 22.85% to 21.23% and the 
 **MAI Transcribe 2.5 is among the models with the lowest diarization error rate**
 
 Overall diarization error rate (DER) by language on David AI's leaderboard, all overlap levels. Lower is better; darker cells are lower within each column.
-
-Lower □ Higher error rate
 
 | Model | Avg. rank | Overall | AR | BN | DE | EN | ES | FR | HI | ID | IT | JA | KO | MR | PT | RU | TA | TE | TH | TL | TR | VI | ZH |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -138,7 +133,7 @@ Acronyms, product names, and people's names are some of the hardest things to tr
 
 ## Pricing
 
-$0.10 per hour of audio.
+\$0.10 per hour of audio.
 
 ## Technical specs
 

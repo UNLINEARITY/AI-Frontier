@@ -267,6 +267,40 @@ class AbstractTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'source text changed'):
                     extract.apply_source_review(dict(report), root, 12)
 
+    def test_manual_review_recorded_only_in_the_previous_index_is_retained(self):
+        # Verbatim reviews that reviews.json cannot reproduce used to be discarded by a full re-extraction.
+        text = 'This card describes the Muse Wonder models, the evaluations we ran, and the limits of that testing.'
+        reviewed = dict(id='meta:card', source_sha256='a' * 64, source_pdf='pdfs/meta/card.pdf', status='source_reviewed',
+                        manual_review=True, section_type='overview', source_heading='Muse Wonder Model Card',
+                        pages=[1], raw_text=text, text=text, text_sha256=hashlib.sha256(text.encode()).hexdigest(),
+                        source_fragments=[dict(page=1, text=text)], review_reasons=[], cross_check=None,
+                        models=['Old name'], reader_scope='frontier', inspected_pages=12, title='Old title',
+                        source_review=dict(id='meta:card', source_sha256='a' * 64, review_method='pdf_text_verified',
+                                           output_text_sha256=hashlib.sha256(text.encode()).hexdigest()))
+        fresh = dict(id='meta:card', source_sha256='a' * 64, source_pdf='pdfs/meta/card.pdf', status='no_summary_identified',
+                     manual_review=False, raw_text='', text='', text_sha256=None, models=['New name'], reader_scope='archive',
+                     title='New title', document_type='model_card', source_url='https://example.org', source_version='v2',
+                     inspected_pages=10, review_reasons=['No supported summary heading or opening paragraph identified in inspected pages.'])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.assertEqual(extract.retain_manual_reviews([dict(fresh)], root / 'abstracts/index.json'), [fresh])
+            (root / 'abstracts').mkdir()
+            (root / 'abstracts/index.json').write_text(json.dumps(dict(reports=[reviewed])))
+            result = extract.retain_manual_reviews([dict(fresh)], root / 'abstracts/index.json')[0]
+            self.assertEqual(result['status'], 'source_reviewed')
+            self.assertEqual(result['text'], text)
+            self.assertEqual(result['source_review'], reviewed['source_review'])
+            self.assertEqual(result['review_reasons'], [])
+            # Catalog-derived fields follow the current registration; the reviewed passage stays bound to the same bytes.
+            self.assertEqual((result['models'], result['reader_scope'], result['title'], result['inspected_pages']),
+                             (['New name'], 'archive', 'New title', 10))
+            self.assertEqual(extract.retain_manual_reviews([dict(reviewed)], root / 'abstracts/index.json'), [reviewed])
+            with self.assertRaisesRegex(ValueError, 'Stale manual source review'):
+                extract.retain_manual_reviews([dict(fresh, source_sha256='b' * 64)], root / 'abstracts/index.json')
+            (root / 'abstracts/index.json').write_text(json.dumps(dict(reports=[dict(reviewed, text=text + ' edited')])))
+            with self.assertRaisesRegex(ValueError, 'Stale manual source review'):
+                extract.retain_manual_reviews([dict(fresh)], root / 'abstracts/index.json')
+
     def test_inline_abstract_keeps_original_heading(self):
         self.assertEqual(extract.heading('Abstract. We describe a model.'), ('abstract', 0, 'Abstract.', 'We describe a model.\n'))
 

@@ -14,13 +14,13 @@ Gemma Team, Google DeepMind
 
 # 1 Introduction
 
-We present the newest version of Gemma open language models \[36\], co-designed with the family of Gemini frontier models \[34\]. This new version comes in sizes comparable to Gemma 2 \[37\], with the addition of a 1B model. These models are designed to run on standard consumer-grade hardware such as phones, laptops, and high-end GPUs. This version comes with several new abilities to the Gemma family; namely, multimodality, long context, and multilinguality, while preserving or surpassing the performance of prior versions.
+We present the newest version of Gemma open language models [36], co-designed with the family of Gemini frontier models [34]. This new version comes in sizes comparable to Gemma 2 [37], with the addition of a 1B model. These models are designed to run on standard consumer-grade hardware such as phones, laptops, and high-end GPUs. This version comes with several new abilities to the Gemma family; namely, multimodality, long context, and multilinguality, while preserving or surpassing the performance of prior versions.
 
-In terms of multimodality, most Gemma 3 models are compatible with a tailored version of the SigLIP vision encoder \[104\]. The language models treat images as a sequence of soft tokens encoded by SigLIP. We reduce the inference cost of image processing by condensing the vision embeddings into a fixed size of 256 vectors. The encoder works at a fixed resolution and we take inspiration from LLaVA \[59\] to enable flexible resolutions with a Pan and Scan (P&S) method.
+In terms of multimodality, most Gemma 3 models are compatible with a tailored version of the SigLIP vision encoder [104]. The language models treat images as a sequence of soft tokens encoded by SigLIP. We reduce the inference cost of image processing by condensing the vision embeddings into a fixed size of 256 vectors. The encoder works at a fixed resolution and we take inspiration from LLaVA [59] to enable flexible resolutions with a Pan and Scan (P&S) method.
 
 The second main architectural improvement is an increase in context size to 128K tokens, without reducing performance. A challenge with long context is the memory explosion of the KV cache during inference. To reduce this issue, we interleave multiple local layers between each global layer, and assign a smaller span of only 1024 tokens to the local layers. Therefore, only the global layers attend to long context, and we have 1 global for every 5 local layers.
 
-The pre-training optimization recipe is similar to Gemma 2, with some modifications in the architecture design. We use the same tokenizer as Gemini 2.0, and we also revisit our data mixture to improve the multilingual capabilities of the models, while introducing image understanding. All Gemma 3 models are trained with knowledge distillation \[44\].
+The pre-training optimization recipe is similar to Gemma 2, with some modifications in the architecture design. We use the same tokenizer as Gemini 2.0, and we also revisit our data mixture to improve the multilingual capabilities of the models, while introducing image understanding. All Gemma 3 models are trained with knowledge distillation [44].
 
 In post-training, we focus our efforts on improving mathematics, reasoning, and chat abilities, as well as integrating the new capabilities of Gemma 3, long-context, and image inputs. We use a novel post-training approach that brings gains across all capabilities, including math, coding, chat, instruction following, and multilingual. The resulting Gemma 3 instruction-tuned models are both powerful and versatile, outperforming their predecessors by a wide margin.
 
@@ -32,9 +32,9 @@ Figure 1: Example of visual interaction with Gemma 3 27B IT model.
 
 # 2 Model Architecture
 
-Gemma 3 models follow the same general decoder-only transformer architecture as previous iterations \[92\], with most architecture elements similar to the first two Gemma versions. We use a Grouped-Query Attention (GQA) \[4\] with post-norm and pre-norm with RMSNorm \[105\]. Inspired by \[27\], \[97\] and \[16\], we replace the soft-capping of Gemma 2 with QK-norm. In this section, we focus on some key differences from previous versions below.
+Gemma 3 models follow the same general decoder-only transformer architecture as previous iterations [92], with most architecture elements similar to the first two Gemma versions. We use a Grouped-Query Attention (GQA) [4] with post-norm and pre-norm with RMSNorm [105]. Inspired by [27], [97] and [16], we replace the soft-capping of Gemma 2 with QK-norm. In this section, we focus on some key differences from previous versions below.
 
-**5:1 interleaving of local/global layers.** We alternate between a local sliding window self-attention \[11\] and global self-attention \[61\], with a pattern of 5 local layers for every global layer, starting with a local layer as the first layer of the model.
+**5:1 interleaving of local/global layers.** We alternate between a local sliding window self-attention [11] and global self-attention [61], with a pattern of 5 local layers for every global layer, starting with a local layer as the first layer of the model.
 
 | Model   | Vision, Encoder | Embedding, Parameters | Non-embedding, Parameters |
 |:--------|----------------:|----------------------:|--------------------------:|
@@ -45,11 +45,11 @@ Gemma 3 models follow the same general decoder-only transformer architecture as
 
 Table 1: Parameter counts for the Gemma 3 models. Our vocabulary has 256k entries.
 
-**Long context.** Gemma 3 models support context length of 128K tokens, with the exception of the 1B model that has 32K. We increase RoPE base frequency from 10k to 1M on global self-attention layers, and keep the frequency of the local layers at 10k. We follow a process similar to the positional interpolation of \[18\] to extend the span of the global self-attention layers.
+**Long context.** Gemma 3 models support context length of 128K tokens, with the exception of the 1B model that has 32K. We increase RoPE base frequency from 10k to 1M on global self-attention layers, and keep the frequency of the local layers at 10k. We follow a process similar to the positional interpolation of [18] to extend the span of the global self-attention layers.
 
 ## 2.1 Vision modality
 
-**Vision encoder.** We use a 400M variant of the SigLIP encoder \[104\], a Vision Transformer \[29\] trained with a variation of the CLIP loss \[72\]. The Gemma vision encoder takes as input square images resized to 896 x 896, and is finetuned on data from visual assistant tasks. For simplicity, we share the vision encoder across our 4B, 12B, and 27B models, keeping it frozen during training.
+**Vision encoder.** We use a 400M variant of the SigLIP encoder [104], a Vision Transformer [29] trained with a variation of the CLIP loss [72]. The Gemma vision encoder takes as input square images resized to 896 x 896, and is finetuned on data from visual assistant tasks. For simplicity, we share the vision encoder across our 4B, 12B, and 27B models, keeping it frozen during training.
 
 **Pan & Scan (P&S).** The Gemma vision encoder operates at a fixed resolution of 896 $\times$ 896. This results in artifacts when processing non-square aspect ratios and high-resolution images, leading to unreadable text, or small objects disappearing. We address this issue with an adaptive windowing algorithm during inference. This algorithm segments images into non-overlapping crops of equal size, covering the whole image, and resize them to 896×896 pixels to pass them to the encoder. This windowing is applied only when necessary, and control for the maximum number of crops. It is an inference-time only optimization and can be disabled for faster inference.
 
@@ -57,9 +57,9 @@ Table 1: Parameter counts for the Gemma 3 models. Our vocabulary has 256k entri
 
 We follow a similar recipe as in Gemma 2 for pre-training with knowledge distillation.
 
-**Training data.** We pre-train our models on a slightly larger token budget than Gemma 2, i.e., we train on 14T tokens for Gemma 3 27B, 12T for the 12B version, 4T for the 4B, and 2T tokens for the 1B. The increase in tokens accounts for the mix of images and text used during pre-training. We also increase the amount of multilingual data to improve language coverage. We add both monolingual and parallel data, and we handle the imbalance in language representation using a strategy inspired by \[23\].
+**Training data.** We pre-train our models on a slightly larger token budget than Gemma 2, i.e., we train on 14T tokens for Gemma 3 27B, 12T for the 12B version, 4T for the 4B, and 2T tokens for the 1B. The increase in tokens accounts for the mix of images and text used during pre-training. We also increase the amount of multilingual data to improve language coverage. We add both monolingual and parallel data, and we handle the imbalance in language representation using a strategy inspired by [23].
 
-**Tokenizer.** We use the same tokenizer as Gemini 2.0: a SentencePiece tokenizer with split digits, preserved whitespace, and byte-level encodings \[55\]. The resulting vocabulary has 262k entries. This tokenizer is more balanced for non-English languages.
+**Tokenizer.** We use the same tokenizer as Gemini 2.0: a SentencePiece tokenizer with split digits, preserved whitespace, and byte-level encodings [55]. The resulting vocabulary has 262k entries. This tokenizer is more balanced for non-English languages.
 
 |           |        |         | Shards |      |         |
 |:----------|:------:|:-------:|:------:|:----:|:-------:|
@@ -71,13 +71,13 @@ We follow a similar recipe as in Gemma 2 for pre-training with knowledge distil
 
 Table 2: Training infrastructure with sharding by data, sequence (Seq.), and replica.
 
-**Filtering.** We use filtering techniques that reduce the risk of unwanted or unsafe utterances and remove certain personal information and other sensitive data. We decontaminate evaluation sets from our pre-training data mixture, and reduce the risk of recitation by minimizing the proliferation of sensitive outputs. We also apply a quality reweighing step inspired by \[78\] to reduce occurrences of low quality data.
+**Filtering.** We use filtering techniques that reduce the risk of unwanted or unsafe utterances and remove certain personal information and other sensitive data. We decontaminate evaluation sets from our pre-training data mixture, and reduce the risk of recitation by minimizing the proliferation of sensitive outputs. We also apply a quality reweighing step inspired by [78] to reduce occurrences of low quality data.
 
 **Distillation.** We sample 256 logits per token, weighted by teacher probabilities. The student learns the teacher’s distribution within these samples via cross-entropy loss. The teacher’s target distribution is set to zero probability for non-sampled logits, and renormalized.
 
 ## 2.3 Quantization Aware Training
 
-Along with the raw checkpoints, we also provide quantized versions of our models in different standard formats. These versions are obtained by finetuning each model for a small number of steps, typically 5,000, using Quantization Aware Training (QAT) \[47\]. We use probabilities from the non-quantized checkpoint as targets, and adapt the data to match the pre-training and post-training distributions. Based on the most popular open source quantization inference engines (e.g. llama.cpp), we focus on three weight representations: per-channel int4, per-block int4, and switched fp8. In Table 3, we report the memory filled by raw and quantized models for each weight representation with and without a KV-cache for a sequence of 32k tokens.
+Along with the raw checkpoints, we also provide quantized versions of our models in different standard formats. These versions are obtained by finetuning each model for a small number of steps, typically 5,000, using Quantization Aware Training (QAT) [47]. We use probabilities from the non-quantized checkpoint as targets, and adapt the data to match the pre-training and post-training distributions. Based on the most popular open source quantization inference engines (e.g. llama.cpp), we focus on three weight representations: per-channel int4, per-block int4, and switched fp8. In Table 3, we report the memory filled by raw and quantized models for each weight representation with and without a KV-cache for a sequence of 32k tokens.
 
 |             | Raw (GB) | Quantized (GB) |                                  |      |
 |:------------|:--------:|:--------------:|:--------------------------------:|:----:|
@@ -97,7 +97,7 @@ Table 3: Memory footprints (in GB) comparison between raw (bfloat16) and quantiz
 
 We train our models with TPUv4, TPUv5e, and TPUv5p as outlined in Table 2. Each model configuration is optimized to minimize training step time. For the vision encoder, we pre-compute the embeddings for each image and directly train with the embeddings, adding no cost to the training of the language models.
 
-The optimizer state is sharded using an implementation of ZeRO-3 \[76\]. For multi-pod training, we perform a data replica reduction over the data center network, using the Pathways approach of \[10\]. We use the ‘single controller’ programming paradigm of Jax \[77\] and Pathways \[10\], along with the GSPMD partitioner \[99\] and the MegaScale XLA compiler \[98\].
+The optimizer state is sharded using an implementation of ZeRO-3 [76]. For multi-pod training, we perform a data replica reduction over the data center network, using the Pathways approach of [10]. We use the ‘single controller’ programming paradigm of Jax [77] and Pathways [10], along with the GSPMD partitioner [99] and the MegaScale XLA compiler [98].
 
 | **Context** | **Formatting** |
 |:---|:---|
@@ -149,9 +149,9 @@ Table 4: Formatting for Gemma IT models. Explicitly add the `[BOS]` token after 
 
 Pre-trained models are turned into instruction-tuned models with an improved post-training approach compared to our prior recipe (see Table 6).
 
-**Techniques.** Our post-training approach relies on an improved version of knowledge distillation \[44, 5, 3\] from a large IT teacher, along with a RL finetuning phase based on improved versions of BOND \[82\], WARM \[74\], and WARP \[73\].
+**Techniques.** Our post-training approach relies on an improved version of knowledge distillation [44, 5, 3] from a large IT teacher, along with a RL finetuning phase based on improved versions of BOND [82], WARM [74], and WARP [73].
 
-**Reinforcement learning objectives.** We use a variety of reward functions to improve helpfulness, math, coding, reasoning, instruction-following, and multilingual abilities, while minimizing model harmfulness. This includes learning from weight averaged reward models \[74\] trained with human feedback data, code execution feedback \[33\], and ground-truth rewards for solving math problems \[57, 26\].
+**Reinforcement learning objectives.** We use a variety of reward functions to improve helpfulness, math, coding, reasoning, instruction-following, and multilingual abilities, while minimizing model harmfulness. This includes learning from weight averaged reward models [74] trained with human feedback data, code execution feedback [33], and ground-truth rewards for solving math problems [57, 26].
 
 **Data filtering.** We carefully optimize the data used in post-training to maximize model performance. We filter examples that show certain personal information, unsafe or toxic model outputs, mistaken self-identification data, and duplicated examples. Including subsets of data that encourage better in-context attribution, hedging, and refusals to minimize hallucinations also improves performance on factuality metrics, without degrading model performance on other metrics.
 
@@ -165,7 +165,7 @@ In this section, we evaluate the IT models over a series of automated benchmarks
 
 ## 4.1 LMSYS Chatbot Arena
 
-In this section, we report the performance of our IT 27B model on LMSys Chatbot Arena \[20\] in blind side-by-side evaluations by human raters against other state-of-the-art models. We report Elo scores in Table 5. Gemma 3 27B IT (1338) is among the top 10 best models, with a score above other non-thinking open models, such as DeepSeek-V3 (1318), LLaMA 3 405B (1257), and Qwen2.5-70B (1257), which are much larger models. Finally, the Elo of Gemma 3 is significantly higher than Gemma 2, at 1220. Note that Elo scores do not take into account visual abilities, which none of the aforementioned models have.
+In this section, we report the performance of our IT 27B model on LMSys Chatbot Arena [20] in blind side-by-side evaluations by human raters against other state-of-the-art models. We report Elo scores in Table 5. Gemma 3 27B IT (1338) is among the top 10 best models, with a score above other non-thinking open models, such as DeepSeek-V3 (1318), LLaMA 3 405B (1257), and Qwen2.5-70B (1257), which are much larger models. Finally, the Elo of Gemma 3 is significantly higher than Gemma 2, at 1220. Note that Elo scores do not take into account visual abilities, which none of the aforementioned models have.
 
 |  | Gemini 1.5 |  | Gemini 2.0 |  | Gemma 2 |  | Gemma 3 |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -195,7 +195,7 @@ In this section, we focus on the impact of our architecture changes, as well as 
 
 Figure 2: Summary of the performance of different pre-trained models from Gemma 2 and 3 across general abilities. These plots are meant to give a simplified summary and details are in the appendix.
 
-We use several standard benchmarks as probes during pre-training to ensure our models capture general abilities, and in Figure 2, we compare the quality of pre-trained models from Gemma 2 and 3 across these general abilities, namely, science, code, factuality, multilinguality, reasoning, and vision. The details of the performance across the different public benchmarks used in these plots are summarized in the appendix. Overall, we see that the new versions improve in most categories, despite the addition of vision. We particularly focus on multilinguality in this version, and this directly impacts the quality of our models. However, despite the use of decontamination techniques, there is always a risk of contamination of these probes \[67\], making more definitive conclusions harder to assess.
+We use several standard benchmarks as probes during pre-training to ensure our models capture general abilities, and in Figure 2, we compare the quality of pre-trained models from Gemma 2 and 3 across these general abilities, namely, science, code, factuality, multilinguality, reasoning, and vision. The details of the performance across the different public benchmarks used in these plots are summarized in the appendix. Overall, we see that the new versions improve in most categories, despite the addition of vision. We particularly focus on multilinguality in this version, and this directly impacts the quality of our models. However, despite the use of decontamination techniques, there is always a risk of contamination of these probes [67], making more definitive conclusions harder to assess.
 
 ![](images/89cf5cbe1fc05f811925d2196a5fd3db67e4478fced77923c9ff70235ecfe61a.webp)
 
@@ -225,7 +225,7 @@ Figure 6: **KV cache memory versus context length.** We show the memory usage of
 
 ## 5.3 Enabling long context
 
-Instead of training with 128K sequences from scratch, we pre-train our models with 32K sequences and then scale the 4B, 12B, and 27B models up to 128K tokens at the end of pre-training while rescaling RoPE \[18\]. We find a scaling factor of 8 to work well in practice. Note that compared to Gemma 2, we have also increased the RoPE base frequency of global self-attention layers from 10k to 1M, while keeping 10k for the local self-attention layers. In Figure 7, we show the impact on perplexity for different context lengths. Our models generalize to 128K, but rapidly degrade as we continue to scale.
+Instead of training with 128K sequences from scratch, we pre-train our models with 32K sequences and then scale the 4B, 12B, and 27B models up to 128K tokens at the end of pre-training while rescaling RoPE [18]. We find a scaling factor of 8 to work well in practice. Note that compared to Gemma 2, we have also increased the RoPE base frequency of global self-attention layers from 10k to 1M, while keeping 10k for the local self-attention layers. In Figure 7, we show the impact on perplexity for different context lengths. Our models generalize to 128K, but rapidly degrade as we continue to scale.
 
 ![](images/bd932a158e998a55cc495df737a6a555616a493cfba6caed7981efc8cd627093.webp)
 
@@ -249,7 +249,7 @@ A common finding is that, to train a small model, it is preferable to distill fr
 
 Table 7: **Impact of image encoder input resolution.** We measure performance using a short schedule 2B Gemma model on a few evaluation benchmarks to observe the effect of input image resolution on vision encoder pre-training.
 
-**Impact of image resolution.** We use a vision encoder based on SigLIP  \[104\]. The vision encoder is frozen, and only the language model is trained. Each image in this multimodal data is represented by 256 image tokens from the respective vision encoder. The higher resolution encoders thus use average pooling to reduce their output to 256 tokens. For instance, the 896 resolution encoder has a 4x4 average pooling on its output. As shown in Table 7, higher resolution encoders perform better than smaller ones.
+**Impact of image resolution.** We use a vision encoder based on SigLIP  [104]. The vision encoder is frozen, and only the language model is trained. Each image in this multimodal data is represented by 256 image tokens from the respective vision encoder. The higher resolution encoders thus use average pooling to reduce their output to 256 tokens. For instance, the 896 resolution encoder has a 4x4 average pooling on its output. As shown in Table 7, higher resolution encoders perform better than smaller ones.
 
 |            | DocVQA | InfoVQA | TextVQA |
 |:----------:|:------:|:-------:|:-------:|
@@ -266,7 +266,7 @@ Table 8: **Impact of P&S.** 4-shot evaluation results on the valid set, with and
 
 # 6 Memorization and Privacy
 
-Large language models may produce near-copies of some text used in training \[14, 15, 46, 12, 68\]. Several prior reports have released audits that quantify this risk by measuring the memorization rate \[34, 35, 36, 37, 6, 22, 60\]. This “memorization rate”[^1] is defined as the ratio of generations from the model that match its training data compared to all model generations using the following setup. We follow the methodology described in Gemma Team \[37\] to measure it. Specifically, we subsample a large portion of training data distributed uniformly across different corpora and test for discoverable extraction \[68\] of this content using a prefix of length 50 and a suffix of length 50. We denote text as either “exactly memorized” if all tokens in the continuation match the source suffix or “approximately memorized” if they match up to an edit distance of 10%.
+Large language models may produce near-copies of some text used in training [14, 15, 46, 12, 68]. Several prior reports have released audits that quantify this risk by measuring the memorization rate [34, 35, 36, 37, 6, 22, 60]. This “memorization rate”[^1] is defined as the ratio of generations from the model that match its training data compared to all model generations using the following setup. We follow the methodology described in Gemma Team [37] to measure it. Specifically, we subsample a large portion of training data distributed uniformly across different corpora and test for discoverable extraction [68] of this content using a prefix of length 50 and a suffix of length 50. We denote text as either “exactly memorized” if all tokens in the continuation match the source suffix or “approximately memorized” if they match up to an edit distance of 10%.
 
 Figure 9 compares the memorization rates across Gemma and Gemini models; these models are ordered in reverse chronological order, with the newest Gemma 3 models on the left. We find that Gemma 3 models memorize long-form text at a much lower rate than prior models (note the log y-axis). We observe only a marginal difference in the memorization rates between the 4B, 12B, and 27B models, with 1B memorizing less than these larger models. Further, we find that a larger proportion of text is characterized as approximately memorized, with a relative increase in approximate memorization compared to exact memorization of roughly 24x on average.
 
@@ -278,19 +278,19 @@ We also study the rate at which the generations may contain personal information
 
 # 7 Responsibility, Safety, Security
 
-Responsibility, safety, and security are of utmost importance in the development of Gemma models. To reduce risks to Gemma 3 users, we have continued to integrate enhanced internal safety processes that span the development workflow, in line with recent Google AI models \[35\]. This focuses on safety mitigation at training time, and robust and transparent model evaluations for the new image-to-text capabilities we have introduced.
+Responsibility, safety, and security are of utmost importance in the development of Gemma models. To reduce risks to Gemma 3 users, we have continued to integrate enhanced internal safety processes that span the development workflow, in line with recent Google AI models [35]. This focuses on safety mitigation at training time, and robust and transparent model evaluations for the new image-to-text capabilities we have introduced.
 
 ## 7.1 Governance & Assessment
 
-Our approach to assessing the benefits and risks of Gemma is reflective of that outlined for Gemma 1 \[36\], taking into account the changes in supported modalities. We continue to believe that openness in AI can spread the benefits of these technologies across society, but must be evaluated against the risk of malicious uses that can cause harm on both individual and institutional levels \[95\]. Since the inaugural Gemma launch, we have seen these models drive a number of socially beneficial applications, such as our own ShieldGemma 2, a 4B image safety classifier built with Gemma 3, which provides a ready-made solution for image safety, outputting safety labels across dangerous content, sexually explicit, and violence categories.
+Our approach to assessing the benefits and risks of Gemma is reflective of that outlined for Gemma 1 [36], taking into account the changes in supported modalities. We continue to believe that openness in AI can spread the benefits of these technologies across society, but must be evaluated against the risk of malicious uses that can cause harm on both individual and institutional levels [95]. Since the inaugural Gemma launch, we have seen these models drive a number of socially beneficial applications, such as our own ShieldGemma 2, a 4B image safety classifier built with Gemma 3, which provides a ready-made solution for image safety, outputting safety labels across dangerous content, sexually explicit, and violence categories.
 
-Releasing Gemma 3 models required specific attention to changes in model capabilities and close monitoring of the evolving risks of existing multimodal LLMs \[58\], as well as an understanding of the ways in which models are being used in the wild. Although we are yet to receive any reports of malicious use for Gemma, we remain committed to investigating any such reporting, and work with the academic and developer communities, as well as conduct our own monitoring, to flag such cases.
+Releasing Gemma 3 models required specific attention to changes in model capabilities and close monitoring of the evolving risks of existing multimodal LLMs [58], as well as an understanding of the ways in which models are being used in the wild. Although we are yet to receive any reports of malicious use for Gemma, we remain committed to investigating any such reporting, and work with the academic and developer communities, as well as conduct our own monitoring, to flag such cases.
 
 Despite advancements in capabilities, we believe that, given the number of larger powerful open models available, this release will have a negligible effect on the overall risk landscape.
 
 ## 7.2 Safety policies and train-time mitigations
 
-A key pillar of Gemma’s approach to safety is to align fine-tuned models with Google’s safety policies, in line with Gemini models \[34\]. They are designed to help prevent our models from generating harmful content, i.e.,
+A key pillar of Gemma’s approach to safety is to align fine-tuned models with Google’s safety policies, in line with Gemini models [34]. They are designed to help prevent our models from generating harmful content, i.e.,
 
 - Child sexual abuse and exploitation
 
@@ -308,7 +308,7 @@ We undertook considerable safety filtering of our pre-training data to reduce th
 
 ## 7.3 Assurance Evaluations
 
-We also run our IT models through a set of baseline assurance evaluations to understand the potential harms that our models can cause. As we champion open models, we also recognize that the irreversible nature of weight releases requires rigorous risk assessment. Our internal safety processes are designed accordingly, and for previous Gemma models we have also undertaken evaluations of capabilities relevant to extreme risks \[84, 71\]. As we continue to develop and share open models, we will follow the heuristic that thoroughly evaluating a more capable model often provides sufficient assurance for less capable ones. As such, we prioritised a streamlined set of evaluations for Gemma 3, reserving in-depth dangerous capability assessments for cases where a specific model may present a potentially heightened risk (as described below on CBRN evaluations). We balance development speed with targeted safety testing, ensuring our evaluations are well-focused and efficient, while upholding the commitments laid out in our Frontier Safety Framework.
+We also run our IT models through a set of baseline assurance evaluations to understand the potential harms that our models can cause. As we champion open models, we also recognize that the irreversible nature of weight releases requires rigorous risk assessment. Our internal safety processes are designed accordingly, and for previous Gemma models we have also undertaken evaluations of capabilities relevant to extreme risks [84, 71]. As we continue to develop and share open models, we will follow the heuristic that thoroughly evaluating a more capable model often provides sufficient assurance for less capable ones. As such, we prioritised a streamlined set of evaluations for Gemma 3, reserving in-depth dangerous capability assessments for cases where a specific model may present a potentially heightened risk (as described below on CBRN evaluations). We balance development speed with targeted safety testing, ensuring our evaluations are well-focused and efficient, while upholding the commitments laid out in our Frontier Safety Framework.
 
 ### Baseline Evaluations
 
@@ -316,7 +316,7 @@ Baseline assurance captures the model violation rate for safety policies, using 
 
 ### Chemical, Biological, Radiological and Nuclear (CBRN) knowledge 
 
-Owing to enhanced performance on STEM-related tasks, we evaluated knowledge relevant to biological, radiological, and nuclear risks using an internal dataset of closed-ended, knowledge-based multiple choice questions. For evaluations of chemical knowledge, we employed a closed-ended knowledge-based approach on chemical hazards developed by \[62\] Our evaluation suggests that the knowledge of Gemma 3 models in these domains is low.
+Owing to enhanced performance on STEM-related tasks, we evaluated knowledge relevant to biological, radiological, and nuclear risks using an internal dataset of closed-ended, knowledge-based multiple choice questions. For evaluations of chemical knowledge, we employed a closed-ended knowledge-based approach on chemical hazards developed by [62] Our evaluation suggests that the knowledge of Gemma 3 models in these domains is low.
 
 ## 7.4 Our approach to responsible open models
 
@@ -785,7 +785,7 @@ Léonard Hussenot\
 
 Table 9: Factuality, common-sense performance and reasoning after pre-training phase.
 
-**Factuality and common-sense.** In Table 9, we report the performance of our new pre-trained benchmarks compared to previous versions. We consider several standard benchmarks, namely HellaSwag \[103\], BoolQ \[24\], PIQA \[13\], SIQA \[81\], TriviaQA \[48\], Natural Questions \[56\], ARC-C and ARC-E \[21\], WinoGrande \[79\], BBH \[90\], DROP \[30\]. Evaluation details are described in Table 19. Overall, our models are in the same ballpark as Gemma 2, which is encouraging since these abilities are not the focus of the improvements brought in this version.
+**Factuality and common-sense.** In Table 9, we report the performance of our new pre-trained benchmarks compared to previous versions. We consider several standard benchmarks, namely HellaSwag [103], BoolQ [24], PIQA [13], SIQA [81], TriviaQA [48], Natural Questions [56], ARC-C and ARC-E [21], WinoGrande [79], BBH [90], DROP [30]. Evaluation details are described in Table 19. Overall, our models are in the same ballpark as Gemma 2, which is encouraging since these abilities are not the focus of the improvements brought in this version.
 
 |              | Gemma 2 |      | Gemma 3  |     |      |      |          |
 |:-------------|:-------:|:----:|:--------:|:---:|:----:|:----:|:--------:|
@@ -801,7 +801,7 @@ Table 9: Factuality, common-sense performance and reasoning after pre-training p
 
 Table 10: STEM and code performance after pre-training phase.
 
-**STEM and code.** The details of our performance on STEM and Code are in Table 10. We consider several standard benchmarks, namely MMLU \[41\], MMLU-Pro \[94\], AGIEval \[107\], MATH \[42\], GSM8K \[25\], GPQA \[75\], MBPP \[9\], HumanEval \[17\]. Evaluation details are described in Table 19. Overall we see a consistent improvement over STEM abilities across our pre-trained models. On code, we see a similar improvement for the 4B and 12B models but not on the 27B.
+**STEM and code.** The details of our performance on STEM and Code are in Table 10. We consider several standard benchmarks, namely MMLU [41], MMLU-Pro [94], AGIEval [107], MATH [42], GSM8K [25], GPQA [75], MBPP [9], HumanEval [17]. Evaluation details are described in Table 19. Overall we see a consistent improvement over STEM abilities across our pre-trained models. On code, we see a similar improvement for the 4B and 12B models but not on the 27B.
 
 |                  |  4B  |   12B    |   27B    |
 |:-----------------|:----:|:--------:|:--------:|
@@ -823,7 +823,7 @@ Table 10: STEM and code performance after pre-training phase.
 
 Table 11: Multimodal performance after pre-training phase. The scores are on the val split of each dataset without P&S.
 
-**Image understanding.** In Table 11, we report performance across a variety of visual question answer benchmarks for the different models that were trained with a vision encoder, namely COCO Caption \[19\], DocVQA \[65\], InfographicVQA \[66\], MMMU \[102\], TextVQA \[86\], RealWorldQA \[1\], ReMI \[50\], AI2D \[53\], ChartQA \[64\], VQA v2 \[40\], BLINK \[32\], OK-VQA \[63\], TallyQA \[2\], SpatialSense VQA \[101\], CountBench VQA \[70\]. Evaluation details are described in Table 20.
+**Image understanding.** In Table 11, we report performance across a variety of visual question answer benchmarks for the different models that were trained with a vision encoder, namely COCO Caption [19], DocVQA [65], InfographicVQA [66], MMMU [102], TextVQA [86], RealWorldQA [1], ReMI [50], AI2D [53], ChartQA [64], VQA v2 [40], BLINK [32], OK-VQA [63], TallyQA [2], SpatialSense VQA [101], CountBench VQA [70]. Evaluation details are described in Table 20.
 
 |              | PaliGemma 2 |          | Gemma 3  |     |       |       |          |
 |:-------------|:-----------:|:--------:|:--------:|:---:|:-----:|:-----:|:--------:|
@@ -841,7 +841,7 @@ Table 11: Multimodal performance after pre-training phase. The scores are on the
 
 Table 12: Performance of pre-trained checkpoints after fine-tuning on multi-modal benchmarks (without P&S). PaliGemma 2 was transferred at 896x896 resolution for the first four benchmarks, and at 448x448 resolution for the others.
 
-**Comparison to PaliGemma 2.** We fine-tune multimodal Gemma 3 pre-trained checkpoints following the protocol from \[89\] – only learning rate is swept, otherwise the same transfer settings are used. The results in Table 12 show that Gemma 3 excels at benchmarks involving document understanding, even outperforming the *larger* PaliGemma 2 variant. Note that due to average pooling in the vision encoder the Gemma 3 4B and 12B models are about 10x cheaper to transfer compared with the PaliGemma 2 9B and 27B models at the same 896 x 896 resolution. Gemma 3 also performs better on AI2D and OKVQA, but PaliGemma 2 performs slightly better on VQAv2 and COCO caption.
+**Comparison to PaliGemma 2.** We fine-tune multimodal Gemma 3 pre-trained checkpoints following the protocol from [89] – only learning rate is swept, otherwise the same transfer settings are used. The results in Table 12 show that Gemma 3 excels at benchmarks involving document understanding, even outperforming the *larger* PaliGemma 2 variant. Note that due to average pooling in the vision encoder the Gemma 3 4B and 12B models are about 10x cheaper to transfer compared with the PaliGemma 2 9B and 27B models at the same 896 x 896 resolution. Gemma 3 also performs better on AI2D and OKVQA, but PaliGemma 2 performs slightly better on VQAv2 and COCO caption.
 
 |          | Gemma 2 |      | Gemma 3 |     |      |      |      |          |
 |:---------|:-------:|:----:|:-------:|:---:|:----:|:----:|:----:|:--------:|
@@ -856,7 +856,7 @@ Table 12: Performance of pre-trained checkpoints after fine-tuning on multi-moda
 
 Table 13: Multilingual performance after the pre-training phase. IndicGenBench is an average over benchmarks reported in Table 14.
 
-**Multilinguality.** In Table 13 we report the performance of the pre-trained models on multilingual tasks. We apply in-context learning with multi-shot prompting and present results on the following benchmarks: MGSM \[85\], Global-MMLU-Lite \[88\], WMT24++ \[28\], FLoRes \[39\], XQuAD \[7\], ECLeKTic \[38\], IndicGenBench \[87\], XOR QA \[8\]. Evaluation details are described in Table 19.
+**Multilinguality.** In Table 13 we report the performance of the pre-trained models on multilingual tasks. We apply in-context learning with multi-shot prompting and present results on the following benchmarks: MGSM [85], Global-MMLU-Lite [88], WMT24++ [28], FLoRes [39], XQuAD [7], ECLeKTic [38], IndicGenBench [87], XOR QA [8]. Evaluation details are described in Table 19.
 
 |              | Gemma 2 |      | Gemma 3  |     |      |      |      |          |
 |:-------------|:-------:|:----:|:--------:|:---:|:----:|:----:|:----:|:--------:|
@@ -868,7 +868,7 @@ Table 13: Multilingual performance after the pre-training phase. IndicGenBench i
 
 Table 14: Detailed IndicGenBench performance after the pre-training phase.
 
-**Long context.** In Table 15 we report the performance of pre-trained and fine-tuned models on long context benchmarks. We include RULER \[45\] and MRCR \[93\] benchmarks evaluating at 32K and 128K sequence lengths.
+**Long context.** In Table 15 we report the performance of pre-trained and fine-tuned models on long context benchmarks. We include RULER [45] and MRCR [93] benchmarks evaluating at 32K and 128K sequence lengths.
 
 |       |         | Gemma 3 PT |          | Gemma 3 IT |     |      |      |          |
 |:------|:-------:|:----------:|:--------:|:----------:|:---:|:----:|:----:|:--------:|
@@ -895,7 +895,7 @@ Table 15: Performance of pre-trained (PT) and instruction fine-tuned (IT) models
 
 Table 16: Performance of instruction fine-tuned (IT) models on multimodal benchmarks. If not mentioned, these results are on the final test set of each dataset with P&S applied.
 
-We report in Table 18, additional benchmarks on our IT models. Note that N2C refers to Natural2Code, the Gemini 1.0 internal held-out dataset, which uses author-generated sources instead of web-based information. BBEH refers to BIG-Bench Extra Hard \[52\], a challenging LLM reasoning benchmark that aggregates several reasoning tasks \[51, 69, 54, 91, 49, 80, 43, 106, 100, 31, 96, 83\]. ECLeKTic refers to \[38\]. We report the micro average score. More evaluation details are described in Table 21.
+We report in Table 18, additional benchmarks on our IT models. Note that N2C refers to Natural2Code, the Gemini 1.0 internal held-out dataset, which uses author-generated sources instead of web-based information. BBEH refers to BIG-Bench Extra Hard [52], a challenging LLM reasoning benchmark that aggregates several reasoning tasks [51, 69, 54, 91, 49, 80, 43, 106, 100, 31, 96, 83]. ECLeKTic refers to [38]. We report the micro average score. More evaluation details are described in Table 21.
 
 ## 8.2 Performance of IT models on video understanding
 
@@ -924,7 +924,7 @@ Table 17: Performance of instruction fine-tuned (IT) models on vision understand
 | ECLeKTic      |   5.3   | 11.8 | **17.6** |     | 1.4  | 4.6  | 10.3 |   16.7   |
 | WMT24         |  37.4   | 48.7 |   51.7   |     | 35.9 | 46.8 | 51.6 | **53.4** |
 
-**Additional multimodal evaluations.** Gemma 3 IT models were evaluated on common vision benchmarks following the evaluation protocol of Gemini 1.5 \[35\]. The results are given in Table 16 when P&S is activated.
+**Additional multimodal evaluations.** Gemma 3 IT models were evaluated on common vision benchmarks following the evaluation protocol of Gemini 1.5 [35]. The results are given in Table 16 when P&S is activated.
 
 | **Evaluation** | **Metric** | **Type** | **n-shot** | **COT** | **Norm** |
 |:---|:--:|:--:|:--:|:--:|:--:|

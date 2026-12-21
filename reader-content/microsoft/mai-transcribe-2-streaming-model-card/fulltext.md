@@ -5,7 +5,6 @@ source_url: https://microsoft.ai/news/our-first-streaming-transcription-model/
 source_sha256: 919c213d94e0027ff4c119a7887f0270d018c33126acf2b5f6afaae1318fbf87
 ocr_sha256: b6f7d39b1b01e4b1640056ed9bc23fda429d732d878d6fe8f6fa9a4509c0e656
 ---
-
 # MAI-Transcribe-2-Streaming Model Card
 
 Last updated: October 1st, 2026
@@ -35,7 +34,7 @@ Artificial Analysis - Word-Error-Rate Leaderboard to final transcription:
 % of words transcribed incorrectly at Final Transcription and First Partial Transcription after detected End of Speech
 
 ![](images/5d3487490387246e0e13dc8f87c772f442ba028a7c1a7656fe69ec184f17b017.webp)  
-Note: Bars show final transcription AA-WER, ordered lowest first. The overlay marks the same model's first partial AA-WER, so the gap is how much the transcript improves after the first partial. Chart shows the 20 streaming models at or below $10\%$ first partial AA-WER.  
+Note: Bars show final transcription AA-WER, ordered lowest first. The overlay marks the same model's first partial AA-WER, so the gap is how much the transcript improves after the first partial. Chart shows the 20 streaming models at or below 10% first partial AA-WER.  
 Source: Artificial Analysis Speech to Text (Streaming) leaderboard, 28 September 2026.
 
 ## Use cases
@@ -55,7 +54,7 @@ Source: Artificial Analysis Speech to Text (Streaming) leaderboard, 28 September
 
 ## Pricing
 
-\$0.54 per hour of audio through December 31, 2026.
+$0.54 per hour of audio through December 31, 2026.
 
 ## Technical specs
 
@@ -80,7 +79,6 @@ Visit our API documentation to start integrating MAI-Transcribe-API documentatio
 You can call the model in one of two ways, depending on your preferred setup:
 
 - OpenAI Realtime-compatible API over WebSockets: a drop-in option if you already build against the Realtime API, so existing integration patterns carry over with minimal changes.
-- Azure Speech SDK: a drop-in option if you already build using the Azure Speech SDK.
 
 MAI-Transcribe-2-Streaming is available in the following Azure regions:
 

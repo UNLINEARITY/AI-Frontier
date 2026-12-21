@@ -60,7 +60,7 @@ The first equality holds because $z_i$ is a deterministic function of $x$. The
 
 ## 2.1 Decoder
 
-We use diffusion models \[\] to produce images conditioned on CLIP image embeddings (and optionally text captions). Specifically, we modify the architecture described in  \[35\] by projecting and adding CLIP embeddings to the existing timestep embedding, and by projecting CLIP embeddings into four extra tokens of context that are concatenated to the sequence of outputs from the GLIDE text encoder. We retained the text conditioning pathway present in the original GLIDE model, hypothesizing that it could allow the diffusion model to learn aspects of natural language that CLIP fails to capture (e.g. variable binding), but find that it offers little help in this regard (Section 7).
+We use diffusion models \[\] to produce images conditioned on CLIP image embeddings (and optionally text captions). Specifically, we modify the architecture described in  [35] by projecting and adding CLIP embeddings to the existing timestep embedding, and by projecting CLIP embeddings into four extra tokens of context that are concatenated to the sequence of outputs from the GLIDE text encoder. We retained the text conditioning pathway present in the original GLIDE model, hypothesizing that it could allow the diffusion model to learn aspects of natural language that CLIP fails to capture (e.g. variable binding), but find that it offers little help in this regard (Section 7).
 
 While we can sample from the conditional distribution of the decoder directly, past work using diffusion models shows using guidance on the conditioning information \[\] improves sample quality a lot. We enable classifier-free guidance \[\] by randomly setting the CLIP embeddings to zero (or a learned embedding) 10% of the time, and randomly dropping the text caption 50% of the time during training.
 
@@ -177,17 +177,17 @@ Finally, in Figure 11 we compute MS-COCO zero-shot FID \[\] while sweeping over 
 
 |          Model           |   FID    | Zero-shot FID | Zero-shot FID (filt) |
 |:------------------------:|:--------:|:-------------:|:--------------------:|
-|      AttnGAN \[56\]      |  35.49   |               |                      |
-|      DM-GAN \[63\]       |  32.64   |               |                      |
-|      DF-GAN \[49\]       |  21.42   |               |                      |
-|    DM-GAN + CL \[57\]    |  20.79   |               |                      |
-|      XMC-GAN \[58\]      |   9.33   |               |                      |
-|      LAFITE \[61\]       |   8.12   |               |                      |
-|   Make-A-Scene \[17\]    | **7.55** |               |                      |
-|      DALL-E \[40\]       |          |   $\sim$ 28   |                      |
-|      LAFITE \[61\]       |          |     26.94     |                      |
-|       GLIDE \[35\]       |          |     12.24     |        12.89         |
-|   Make-A-Scene \[17\]    |          |               |        11.84         |
+|      AttnGAN [56]      |  35.49   |               |                      |
+|      DM-GAN [63]       |  32.64   |               |                      |
+|      DF-GAN [49]       |  21.42   |               |                      |
+|    DM-GAN + CL [57]    |  20.79   |               |                      |
+|      XMC-GAN [58]      |   9.33   |               |                      |
+|      LAFITE [61]       |   8.12   |               |                      |
+|   Make-A-Scene [17]    | **7.55** |               |                      |
+|      DALL-E [40]       |          |   $\sim$ 28   |                      |
+|      LAFITE [61]       |          |     26.94     |                      |
+|       GLIDE [35]       |          |     12.24     |        12.89         |
+|   Make-A-Scene [17]    |          |               |        11.84         |
 |    unCLIP (AR prior)     |          |     10.63     |        11.08         |
 | unCLIP (Diffusion prior) |          |   **10.39**   |      **10.87**       |
 

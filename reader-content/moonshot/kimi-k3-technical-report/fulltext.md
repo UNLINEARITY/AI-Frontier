@@ -260,7 +260,7 @@ Each domain is filtered by a combination of rule-based heuristics, classifier-ba
 
 #### Vision data
 
-The vision corpus follows the taxonomy of Kimi K2.5 , combining open-source collections with in-house pipelines for filtering, synthesis, and deduplication. During training, coordinate supervision is provided in both absolute and normalized (\[0,1\]) formats, enabling precise and resolution-robust localization. In addition to classical text-captioned images, we substantially scale up programmatic multimodal data, coupling code snippets with their rendered visuals across domain-specific formats including SVG, 3D assets, Webpage, Game, and CAD schematics.
+The vision corpus follows the taxonomy of Kimi K2.5 , combining open-source collections with in-house pipelines for filtering, synthesis, and deduplication. During training, coordinate supervision is provided in both absolute and normalized ([0,1]) formats, enabling precise and resolution-robust localization. In addition to classical text-captioned images, we substantially scale up programmatic multimodal data, coupling code snippets with their rendered visuals across domain-specific formats including SVG, 3D assets, Webpage, Game, and CAD schematics.
 
 ## 3.2 Scaling Law
 

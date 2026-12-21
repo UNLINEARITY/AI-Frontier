@@ -2,15 +2,19 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**41 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**42 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-18 | [Gemini Helium Model Card](https://deepmind.google/models/model-cards/gemini-helium/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-helium/) |
+| 2026-12-16 | Advancing frontier cyber defense with Gemini Titanium (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) |
+| 2026-12-15 | Gemini Decision 2: A frontier decision model (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) |
 | 2026-12-08 | [Nano Banana 3 Model Card](https://deepmind.google/models/model-cards/nano-banana-3/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/nano-banana-3/) |
 | 2026-12-02 | [Gemini 4 Audio (Live, Live Translate) Model Card](https://deepmind.google/models/model-cards/gemini-4-audio/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-audio/) |
 | 2026-11-18 | [Genie 4 Model Card](https://deepmind.google/models/model-cards/genie-4/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/genie-4/) |
 | 2026-11-18 | [Gemini 4 Neon Model Card](https://deepmind.google/models/model-cards/gemini-4-neon/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-neon/) |
 | 2026-11-12 | [Gemini 4 Hydrogen Model Card](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) |
+| 2026-11-11 | Gemini Decisions API: Fast, calibrated multimodal decisions (Gemini Decision 1) (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/) |
 | 2026-11-10 | [Gemini 4 Carbon Model Card](https://deepmind.google/models/model-cards/gemini-4-carbon/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-carbon/) |
 | 2026-11-05 | [Gemini Omni 1.2 Flash Model Card](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) |
 | 2026-10-13 | [Gemini 4 Argon Model Card](https://deepmind.google/models/model-cards/gemini-4-argon/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-argon/) |

@@ -27,13 +27,13 @@ Figure 1: CogVideoX can generate long-duration, high-resolution videos with cohe
 
 # 1 Introduction
 
-The rapid development of text-to-video models has been phenomenal, driven by both the Transformer architecture \[38\] and diffusion model \[15\]. Early attempts to pretrain and scale Transformers to generate videos from text have shown great promise, such as CogVideo \[17\] and Phenaki \[39\]. Meanwhile, diffusion models have recently made exciting advancements in video generation\[34, 16\]. By using Transformers as the backbone of diffusion models, i.e., Diffusion Transformers (DiT) \[27\], text-to-video generation has reached a new milestone, as evidenced by the impressive Sora showcases \[26\].
+The rapid development of text-to-video models has been phenomenal, driven by both the Transformer architecture [38] and diffusion model [15]. Early attempts to pretrain and scale Transformers to generate videos from text have shown great promise, such as CogVideo [17] and Phenaki [39]. Meanwhile, diffusion models have recently made exciting advancements in video generation[34, 16]. By using Transformers as the backbone of diffusion models, i.e., Diffusion Transformers (DiT) [27], text-to-video generation has reached a new milestone, as evidenced by the impressive Sora showcases [26].
 
 Despite these rapid advancements in DiTs, it remains technically unclear how to achieve long-term consistent video generation with dynamic plots. For example, previous models had difficulty generating a video based on a prompt like “a bolt of lightning splits a rock, and a person jumps out from inside the rock”.
 
 In this work, we train and introduce CogVideoX, a set of large-scale diffusion transformer models designed for generating long-term, temporally consistent videos with rich motion semantics. We address the challenges mentioned above by developing a 3D Variational Autoencoder, an expert Transformer, a progressive training pipeline, and a video data filtering and captioning pipeline, respectively.
 
-First, to efficiently consume high-dimension video data, we design and train a 3D causal VAE that compresses the video along both spatial and temporal dimensions. Compared to previous method\[7\] of fine-tuning 2D VAE, this strategy helps significantly reduce the sequence length and associated training compute and also helps prevent flicker in the generated videos, that is, ensuring continuity among frames.
+First, to efficiently consume high-dimension video data, we design and train a 3D causal VAE that compresses the video along both spatial and temporal dimensions. Compared to previous method[7] of fine-tuning 2D VAE, this strategy helps significantly reduce the sequence length and associated training compute and also helps prevent flicker in the generated videos, that is, ensuring continuity among frames.
 
 r0.5 ![image](images/0458c12d8aff0e8f8db361f03896f096b666eb91cb40494a960c962a4e6b92ed.webp)
 
@@ -57,7 +57,7 @@ Our contributions can be summarized as follows:
 
 # 3 The CogVideoX Architecture
 
-In the section, we present the CogVideoX model. Figure 3 illustrates the overall architecture. Given a pair of video and text input, we design a **3D causal VAE** to compress the video into the latent space, and the latents are then patchified and unfolded into a long sequence denoted as $z_{\text{vision}}$. Simultaneously, we encode the textual input into text embeddings $z_{\text{text}}$ using T5 \[29\]. Subsequently, $z_{\text{text}}$ and $z_{\text{vision}}$ are concatenated along the sequence dimension. The concatenated embeddings are then fed into a stack of **expert transformer** blocks. Finally, the model output are unpatchified to restore the original latent shape, which is then decoded using a 3D causal VAE decoder to reconstruct the video. We illustrate the technical design of the 3D causal VAE and expert transfomer in detail.
+In the section, we present the CogVideoX model. Figure 3 illustrates the overall architecture. Given a pair of video and text input, we design a **3D causal VAE** to compress the video into the latent space, and the latents are then patchified and unfolded into a long sequence denoted as $z_{\text{vision}}$. Simultaneously, we encode the textual input into text embeddings $z_{\text{text}}$ using T5 [29]. Subsequently, $z_{\text{text}}$ and $z_{\text{vision}}$ are concatenated along the sequence dimension. The concatenated embeddings are then fed into a stack of **expert transformer** blocks. Finally, the model output are unpatchified to restore the original latent shape, which is then decoded using a 3D causal VAE decoder to reconstruct the video. We illustrate the technical design of the 3D causal VAE and expert transfomer in detail.
 
 ![](images/9e62ec4053a6312acc8a595e75fda1ae70a65e7250b1b1b6e59c7fadf1a838a8.webp)
 
@@ -65,7 +65,7 @@ Figure 3: **The overall architecture of CogVideoX.**
 
 ## 3.1 3D Causal VAE
 
-Videos contain both spatial and temporal information, typically resulting in much larger data volumes than images. To tackle the computational challenge of modeling video data, we propose to implement a video compression module based on 3D Variational Autoencoders  \[44\]. The idea is to incorporate three-dimentional convolutions to compress videos both spatially and temporally. This can help achieve a higher compression ratio with largely improved quality and continuity of video reconstruction.
+Videos contain both spatial and temporal information, typically resulting in much larger data volumes than images. To tackle the computational challenge of modeling video data, we propose to implement a video compression module based on 3D Variational Autoencoders  [44]. The idea is to incorporate three-dimentional convolutions to compress videos both spatially and temporally. This can help achieve a higher compression ratio with largely improved quality and continuity of video reconstruction.
 
 ![](images/22335b05a9df5536d2eb1dbc3b72ab24889837c918447cc5f6c109abaf7da143.webp)
 
@@ -73,7 +73,7 @@ Figure 4: (a) The structure of the 3D VAE in CogVideoX. It comprises an encoder,
 
 Figure 4 (a) shows the structure of the proposed 3D VAE. It comprises an encoder, a decoder and a Kullback-Leibler (KL) regularizer. The encoder and decoder consist of symmetrically arranged stages, respectively performing 2$\times$ downsampling and upsampling by the interleaving of ResNet block stacked stages. Some blocks perform 3D downsampling (upsampling), while others only perform 2D downsampling (upsampling).
 
-We adopt the temporally causal convolution \[44\], which places all the paddings at the beginning of the convolution space, as shown in Figure 4 (b). This ensures that future information does not influence the present or past predictions.
+We adopt the temporally causal convolution [44], which places all the paddings at the beginning of the convolution space, as shown in Figure 4 (b). This ensures that future information does not influence the present or past predictions.
 
 We also conducted ablation studies comparing different compression ratios and latent channels in Table 1. After using 3D structures, the reconstructed video shows almost no more jitter, and as the latent channels increase, the restoration quality improves. However, when spatial-temporal compression is too aggressive (16$\times$16$\times$8), even if the channel dimensions are correspondingly increased, the convergence of the model also becomes extremely difficult. Exploring VAE with larger compression ratios is our future work.
 
@@ -84,13 +84,13 @@ We also conducted ablation studies comparing different compression ratios and la
 | Flickering$\downarrow$ | 93.2 | 87.6 | 86.3 | 87.7 | 87.8 | 87.3 |
 | PSNR$\uparrow$ | 28.4 | 27.2 | 28.7 | 30.5 | 29 | 27.9 |
 
-Table 1: Ablation with different variants of 3D VAE. The baseline is SDXL\[28\] 2D VAE. Flickering calculates the L1 difference between each pair of adjacent frames to evaluate the degree of flickering in the video. We use variant B for pretraining.
+Table 1: Ablation with different variants of 3D VAE. The baseline is SDXL[28] 2D VAE. Flickering calculates the L1 difference between each pair of adjacent frames to evaluate the degree of flickering in the video. We use variant B for pretraining.
 
 Given that processing long-duration videos introduces excessive GPU memory usage, we apply context parallel at the temporal dimension for 3D convolution to distribute computation among multiple devices. As illustrated by Figure 4 (b), due to the causal nature of the convolution, each rank simply sends a segment of length $k-1$ to the next rank, where $k$ indicates the temporal kernel size. This results in relatively low communication overhead.
 
 During training, we first train a 3D VAE at $256\times256$ resolution and $17$ frames to save computation. Randomly select 8 or 16 fps to enhance the model’s robustness. We observe that the model can encode larger resolution videos well without additional training as it has no attention modules, but this isn’t effective when encoding videos with more frames.
 
-Therefore, we conduct a two-stage training by first training on 17-frame videos and finetuning by context parallel on 161-frame videos. Both stages utilize a weighted combination of the L1 reconstruction loss, LPIPS \[49\] perceptual loss, and KL loss. After a few thousand training steps, we additionally introduce the GAN loss from a 3D discriminator.
+Therefore, we conduct a two-stage training by first training on 17-frame videos and finetuning by context parallel on 161-frame videos. Both stages utilize a weighted combination of the L1 reconstruction loss, LPIPS [49] perceptual loss, and KL loss. After a few thousand training steps, we additionally introduce the GAN loss from a 3D discriminator.
 
 ## 3.2 Expert Transformer
 
@@ -102,17 +102,17 @@ The 3D causal VAE encodes a video latent of shape $T \times H \times W \times C$
 
 #### 3D-RoPE.
 
-Rotary Position Embedding (RoPE) \[35\] is a relative positional encoding that has been demonstrated to capture inter-token relationships effectively in LLMs, particularly excelling in modeling long sequences. To adapt to video data, we extend the original RoPE to 3D-RoPE. Each latent in the video tensor can be represented by a 3D coordinate $(x, y, t)$. We independently apply 1D-RoPE to each dimension of the coordinates, each occupying $3/8$, $3/8$, and $2/8$ of the hidden states’ channel. The resulting encoding is then concatenated along the channel dimension to obtain the final 3D-RoPE encoding.
+Rotary Position Embedding (RoPE) [35] is a relative positional encoding that has been demonstrated to capture inter-token relationships effectively in LLMs, particularly excelling in modeling long sequences. To adapt to video data, we extend the original RoPE to 3D-RoPE. Each latent in the video tensor can be represented by a 3D coordinate $(x, y, t)$. We independently apply 1D-RoPE to each dimension of the coordinates, each occupying $3/8$, $3/8$, and $2/8$ of the hidden states’ channel. The resulting encoding is then concatenated along the channel dimension to obtain the final 3D-RoPE encoding.
 
 r0.5 ![image](images/5014f149015d56894b372c432b3bb048a58b619a6aca840f34b452ef5344fb23.webp)
 
 #### Expert Adaptive Layernorm.
 
-We concatenate the embeddings of both text and video at the input stage to better align visual and semantic information. However, the feature spaces of these two modalities differ significantly, and their embeddings may even have different numerical scales. To better process them within the same sequence, we employ the Expert Adaptive Layernorm to handle each modality independently. As shown in Figure 3, following DiT \[27\], we use the timestep $t$ of the diffusion process as the input to the modulation module. Then, the Vision Expert Adaptive Layernorm (Vison Expert AdaLN) and Text Expert Adaptive Layernorm (Text Expert AdaLN) apply this modulation to the vision hidden states and text hidden states, respectively. This strategy promotes the alignment of feature spaces across two modalities while minimizing additional parameters.
+We concatenate the embeddings of both text and video at the input stage to better align visual and semantic information. However, the feature spaces of these two modalities differ significantly, and their embeddings may even have different numerical scales. To better process them within the same sequence, we employ the Expert Adaptive Layernorm to handle each modality independently. As shown in Figure 3, following DiT [27], we use the timestep $t$ of the diffusion process as the input to the modulation module. Then, the Vision Expert Adaptive Layernorm (Vison Expert AdaLN) and Text Expert Adaptive Layernorm (Text Expert AdaLN) apply this modulation to the vision hidden states and text hidden states, respectively. This strategy promotes the alignment of feature spaces across two modalities while minimizing additional parameters.
 
 #### 3D Full Attention.
 
-Previous works \[34, 14\] often employ separated spatial and temporal attention to reduce computational complexity and facilitate fine-tuning from text-to-image models. However, as illustrated in Figure 5, this separated attention approach requires extensive implicit transmission of visual information, significantly increasing the learning complexity and making it challenging to maintain the consistency of large-movement objects. Considering the great success of long-context training in LLMs \[3\] and the efficiency of FlashAttention \[11\], we propose a 3D text-video hybrid attention mechanism. This mechanism not only achieves better results but can also be easily adapted to various parallel acceleration methods.
+Previous works [34, 14] often employ separated spatial and temporal attention to reduce computational complexity and facilitate fine-tuning from text-to-image models. However, as illustrated in Figure 5, this separated attention approach requires extensive implicit transmission of visual information, significantly increasing the learning complexity and making it challenging to maintain the consistency of large-movement objects. Considering the great success of long-context training in LLMs [3] and the efficiency of FlashAttention [11], we propose a 3D text-video hybrid attention mechanism. This mechanism not only achieves better results but can also be easily adapted to various parallel acceleration methods.
 
 ![](images/17a4063e3d3f4c2d915c31ec4f6e08d4f6484bf1747e60c50fa1f35e303052eb.webp)
 
@@ -120,13 +120,13 @@ Figure 7: The diagram of mixed-duration training and Frame Pack. To fully utiliz
 
 # 4 Training CogVideoX
 
-We mix images and videos during training, treating each image as a single-frame video. Additionally, we employ progressive training from the resolution perspective. For the diffusion setting, we adopt v-prediction \[32\] and zero SNR \[23\], following the noise schedule used in LDM \[30\].
+We mix images and videos during training, treating each image as a single-frame video. Additionally, we employ progressive training from the resolution perspective. For the diffusion setting, we adopt v-prediction [32] and zero SNR [23], following the noise schedule used in LDM [30].
 
 ## 4.1 Multi-Resolution Frame Pack
 
-Previous video training methods often involve joint training of images and videos with a fixed number of frames \[34, 7\]. However, this approach usually leads to two issues: First, there is a significant gap between the two input types using bidirectional attention, with images having one frame while videos having dozens of frames. We observe that models trained this way tend to diverge into two generative modes based on the token count and not to have good generalizations. Second, to train with a fixed duration, we have to discard short videos and truncate long videos, which prevents full utilization of the videos of varying number of frames. For different resolutions, SDXL\[28\] uses a bucketed approach to address the issue of generating cropped images, but it makes the data and training pipeline more complex.
+Previous video training methods often involve joint training of images and videos with a fixed number of frames [34, 7]. However, this approach usually leads to two issues: First, there is a significant gap between the two input types using bidirectional attention, with images having one frame while videos having dozens of frames. We observe that models trained this way tend to diverge into two generative modes based on the token count and not to have good generalizations. Second, to train with a fixed duration, we have to discard short videos and truncate long videos, which prevents full utilization of the videos of varying number of frames. For different resolutions, SDXL[28] uses a bucketed approach to address the issue of generating cropped images, but it makes the data and training pipeline more complex.
 
-To address these issues, we chose mixed-duration training, which means training videos of different lengths together. However, inconsistent data shapes within the batch make training difficult. Inspired by Patch’n Pack \[12\], we place videos of different duration (also different resolutions) into the same batch to ensure consistent shapes within each batch, a method we refer to as *Multi-Resolution Frame Pack*, illustrated in Figure 7.
+To address these issues, we chose mixed-duration training, which means training videos of different lengths together. However, inconsistent data shapes within the batch make training difficult. Inspired by Patch’n Pack [12], we place videos of different duration (also different resolutions) into the same batch to ensure consistent shapes within each batch, a method we refer to as *Multi-Resolution Frame Pack*, illustrated in Figure 7.
 
 We use 3D RoPE to model the position relationship of various video shape. There are two ways to adapt RoPE to different resolutions and durations. One approach is to expand the position encoding table and, for each video, select the front portion of the table according to the resolution (extrapolation). The other is to scale a fixed-length position encoding table to match the resolution of the video (interpolation). Considering that RoPE is a relative position encoding, we chose the first approach to keep the clarity of model details.
 
@@ -136,14 +136,14 @@ Videos from the Internet usually include a significant amount of low-resolution 
 
 ## 4.3 Explicit Uniform Sampling
 
- Ho et al. \[15\] defines the training objective of diffusion as $$\begin{equation}
+ Ho et al. [15] defines the training objective of diffusion as $$\begin{equation}
 ~
     L_\mathrm{simple}(\theta) := \mathbf{E}_{t, x_0, \epsilon}{ \left\| \epsilon - \epsilon_\theta(\sqrt{\bar\alpha_t} x_0 + \sqrt{1-\bar\alpha_t}\epsilon, t) \right\|^2},
 \end{equation}$$ where $t$ is uniformly distributed between 1 and T. The common practice is for each rank in the data parallel group to uniformly sample a value between 1 and $T$, which is in theory equivalent to Equation 1. However, in practice, the results obtained from such random sampling are often not sufficiently uniform, and since the magnitude of the diffusion loss is related to the timesteps, this can lead to significant fluctuations in the loss. Thus, we propose to use *Explicit Uniform Sampling* to divide the range from 1 to $T$ into $n$ intervals, where $n$ is the number of ranks. Each rank then uniformly samples within its respective interval. This method ensures a more uniform distribution of timesteps. As shown in Figure 12 (d), the loss curve from training with Explicit Uniform Sampling is noticeably more stable.
 
 ## 4.4 Data
 
-We construct a collection of relatively high-quality video clips with text descriptions with video filters and recaption models. After filtering, approximately 35M single-shot clips remain, with each clip averaging about 6 seconds. We additionally use 2B images filtered with aesthetics score from LAION-5B \[33\] and COYO-700M \[8\] datasets to assist training.
+We construct a collection of relatively high-quality video clips with text descriptions with video filters and recaption models. After filtering, approximately 35M single-shot clips remain, with each clip averaging about 6 seconds. We additionally use 2B images filtered with aesthetics score from LAION-5B [33] and COYO-700M [8] datasets to assist training.
 
 #### Video Filtering.
 
@@ -161,19 +161,19 @@ Video generation models should capture the dynamic nature of the world. However,
 
 - **Noisy Screenshots**: Videos captured directly from phone or computer screens, often characterized by poor quality.
 
-We first sample 20,000 videos and label each video as positive or negative by their quality. Using these annotations, we train 6 filters based on Video-LLaMA \[48\] to screen out low-quality video data. Examples of negative labels and the classifier’s performance on the test set can be found in Sec. K. In addition, we calculate the optical flow scores and image aesthetic scores of all training videos, and dynamically adjust their threshold during training to ensure the dynamic and aesthetic quality of generated videos.
+We first sample 20,000 videos and label each video as positive or negative by their quality. Using these annotations, we train 6 filters based on Video-LLaMA [48] to screen out low-quality video data. Examples of negative labels and the classifier’s performance on the test set can be found in Sec. K. In addition, we calculate the optical flow scores and image aesthetic scores of all training videos, and dynamically adjust their threshold during training to ensure the dynamic and aesthetic quality of generated videos.
 
 #### Video Captioning.
 
-Video-text pairs are essential for the training of text-to-video generation models. However, most video data does not come with corresponding descriptive text. Therefore, it is necessary to label the video data with comprehensive textual descriptions. There are some video caption datasets available now, such as Panda70M \[10\], COCO Caption \[24\], and WebVid \[5\]. However, the captions in these datasets are usually very short and fail to describe the video comprehensively.
+Video-text pairs are essential for the training of text-to-video generation models. However, most video data does not come with corresponding descriptive text. Therefore, it is necessary to label the video data with comprehensive textual descriptions. There are some video caption datasets available now, such as Panda70M [10], COCO Caption [24], and WebVid [5]. However, the captions in these datasets are usually very short and fail to describe the video comprehensively.
 
 ![](images/c479f062107a5bbcdaaaa16274ca2b1e6899e2c0d230408625487f8c0626d702.webp)
 
 Figure 8: The pipeline for dense video caption data generation. In this pipeline, we generate short video captions with the Panda70M model, extract frames to create dense image captions, and use GPT-4 to summarize these into final video captions. To accelerate this process, we fine-tuned a Llama 2 model with the GPT-4 summaries.
 
-To generate high-quality video caption data, we establish a *Dense Video Caption Data Generation* pipeline, as detailed in Figure 8. The main idea is to generate video captions with the help of image captions. First, we use the video caption model from Chen et al. \[10\] to generate short captions for the videos. Then, we employ the image recaptioning model CogVLM \[40\] used in CogView3 \[50\] to create dense image captions for each frame. Subsequently, we use GPT-4 to summarize all the image captions to produce the final video caption. To accelerate the generation from image captions to video captions, we fine-tune a LLaMA2 \[36\] using the summary data generated by GPT-4 \[2\], enabling large-scale video caption data generation. Additional details regarding the video caption data generation process can be found in Appendix G.
+To generate high-quality video caption data, we establish a *Dense Video Caption Data Generation* pipeline, as detailed in Figure 8. The main idea is to generate video captions with the help of image captions. First, we use the video caption model from Chen et al. [10] to generate short captions for the videos. Then, we employ the image recaptioning model CogVLM [40] used in CogView3 [50] to create dense image captions for each frame. Subsequently, we use GPT-4 to summarize all the image captions to produce the final video caption. To accelerate the generation from image captions to video captions, we fine-tune a LLaMA2 [36] using the summary data generated by GPT-4 [2], enabling large-scale video caption data generation. Additional details regarding the video caption data generation process can be found in Appendix G.
 
-To further accelerate video recaptioning, we also fine-tune an end-to-end video understanding model CogVLM2-Caption , based on the CogVLM2-Video \[18\] and Llama3 \[3\], by using the dense caption data generated from the aforementioned pipeline. Examples of video captions generated by this end-to-end CogVLM2-Caption model are shown in Fig. 17 and Appendix H. CogVLM2-Caption can provide detailed descriptions of video content and changes. Interestingly, we find that we can perform video-to-video generation by connecting CogVideoX and CogVLM2-Caption, as detailed in  Sec. I.
+To further accelerate video recaptioning, we also fine-tune an end-to-end video understanding model CogVLM2-Caption , based on the CogVLM2-Video [18] and Llama3 [3], by using the dense caption data generated from the aforementioned pipeline. Examples of video captions generated by this end-to-end CogVLM2-Caption model are shown in Fig. 17 and Appendix H. CogVLM2-Caption can provide detailed descriptions of video content and changes. Interestingly, we find that we can perform video-to-video generation by connecting CogVideoX and CogVLM2-Caption, as detailed in  Sec. I.
 
 # 5 Experiments
 
@@ -191,7 +191,7 @@ We compared 3D RoPE with sinusoidal absolute position embedding. As shown in Fig
 
 #### Expert Adaptive Layernorm.
 
-We compare three architectures in Figure 9a,  9d and Figure 12: MMDiT Esser et al. \[13\], Expert AdaLN(CogVideoX), without Expert AdaLN. Cross-attention DiT has been shown to be inferior to MMDiT in \[13\], so we don’t repeat. According to FVD, CLIP4Clip\[25\] Score and loss, expert AdaLN significantly outperforms the model without expert AdaLN and MMDiT with the same number of parameters. We infer that expert adaptive layernorm is enough to alleviate the difference in feature space between the two modalities. So two independent transformers in MMDiT are not necessary, which greatly increases the number of parameters. Moreover, the design of Expert AdaLN is more simplified than MMDiT and is closer to current LLMs, making it easier to scale up further.
+We compare three architectures in Figure 9a,  9d and Figure 12: MMDiT Esser et al. [13], Expert AdaLN(CogVideoX), without Expert AdaLN. Cross-attention DiT has been shown to be inferior to MMDiT in [13], so we don’t repeat. According to FVD, CLIP4Clip[25] Score and loss, expert AdaLN significantly outperforms the model without expert AdaLN and MMDiT with the same number of parameters. We infer that expert adaptive layernorm is enough to alleviate the difference in feature space between the two modalities. So two independent transformers in MMDiT are not necessary, which greatly increases the number of parameters. Moreover, the design of Expert AdaLN is more simplified than MMDiT and is closer to current LLMs, making it easier to scale up further.
 
 #### 3D Full Attention.
 
@@ -207,7 +207,7 @@ From Figure 9c and Figure 12, we find that using Explicit Uniform Sampling can
 
 #### VAE Reconstruction Effect
 
-We compared our 3DVAE with other open-source 3DVAE on $256\times256$ resolution 17-frame videos, using the validation set of the WebVid \[4\]. On Table 2, our VAE achieved the best PSNR and exhibited the least jitter. Notably, other VAE methods use fewer latent channels than ours.
+We compared our 3DVAE with other open-source 3DVAE on $256\times256$ resolution 17-frame videos, using the validation set of the WebVid [4]. On Table 2, our VAE achieved the best PSNR and exhibited the least jitter. Notably, other VAE methods use fewer latent channels than ours.
 
 r0.5
 
@@ -219,9 +219,9 @@ r0.5
 
 #### Evaluation Metrics.
 
-To evaluate the text-to-video generation, we employ several metrics in Vbench \[19\] that are consistent with human perception: *Human Action*, *Scene*, *Dynamic Degree*, *Multiple Objects*, and *Appearance Style*. Other metrics, such as color, tend to give higher scores to simple, static videos, so we do not use them.
+To evaluate the text-to-video generation, we employ several metrics in Vbench [19] that are consistent with human perception: *Human Action*, *Scene*, *Dynamic Degree*, *Multiple Objects*, and *Appearance Style*. Other metrics, such as color, tend to give higher scores to simple, static videos, so we do not use them.
 
-For longer-generated videos, some models might produce videos with minimal changes between frames to get higher scores, but these videos lack rich content. Therefore, metrics for evaluating the dynamism become important. To address this, we use two video evaluation tools: *Dynamic Quality* \[22\] and *GPT4o-MTScore* \[46\].
+For longer-generated videos, some models might produce videos with minimal changes between frames to get higher scores, but these videos lack rich content. Therefore, metrics for evaluating the dynamism become important. To address this, we use two video evaluation tools: *Dynamic Quality* [22] and *GPT4o-MTScore* [46].
 
 *Dynamic Quality* is defined by the integration of various quality metrics with dynamic scores, mitigating biases arising from negative correlations between video dynamics and video quality. GPT4o-MTScore is a metric designed to measure the metamorphic amplitude of time-lapse videos using GPT-4o, such as those depicting physical, biological, and meteorological changes.
 
@@ -487,7 +487,7 @@ Figure 14: Text to video showcases.
 
 # D Image To Video Model
 
-We finetune an image-to-video model from the text-to-video model. Drawing from the \[7\], we add an image as an additional condition alongside the text. The image is passed through 3D VAE and concatenated with the noised input in the channel dimension. Similar to super-resolution tasks, there is a significant distribution gap between training and inference (the first frame of videos vs. real-world images). To enhance the model’s robustness, we add large noise to the image condition during training. Some examples are shown in Figure 15, Figure 16. CogVideoX can handle different styles of image input.
+We finetune an image-to-video model from the text-to-video model. Drawing from the [7], we add an image as an additional condition alongside the text. The image is passed through 3D VAE and concatenated with the noised input in the channel dimension. Similar to super-resolution tasks, there is a significant distribution gap between training and inference (the first frame of videos vs. real-world images). To enhance the model’s robustness, we add large noise to the image condition during training. Some examples are shown in Figure 15, Figure 16. CogVideoX can handle different styles of image input.
 
 ![](images/68c3a38d50e39b8fbfe1ee4950f895d55e2eb45aa38f22c274463e84ff409bf0.webp)
 
@@ -501,17 +501,17 @@ Figure 16: Image to video showcases.
 
 #### Video diffusion models
 
-Generating videos has been explored through various types of generative models, such as Generative Adversarial Networks (GANs) \[45, 37\], autoregressive methods \[17, 42\], and non-autoregressive methods \[39, 43\]. Diffusion models have recently gained significant attention, achieving remarkable results in both image generation\[30, 13\] and video generation\[34, 7, 14\]. However, the limited compression ratio and simple training strategy often restrict the generation to low-resolution short-duration videos (2-3 seconds), requiring multiple super-resolution and frame interpolation models to be cascaded\[34, 16\] for a generation. This leads to generated videos with limited semantic information and minimal motion.
+Generating videos has been explored through various types of generative models, such as Generative Adversarial Networks (GANs) [45, 37], autoregressive methods [17, 42], and non-autoregressive methods [39, 43]. Diffusion models have recently gained significant attention, achieving remarkable results in both image generation[30, 13] and video generation[34, 7, 14]. However, the limited compression ratio and simple training strategy often restrict the generation to low-resolution short-duration videos (2-3 seconds), requiring multiple super-resolution and frame interpolation models to be cascaded[34, 16] for a generation. This leads to generated videos with limited semantic information and minimal motion.
 
 #### Video VAEs
 
-To increase the compression ratio of videos and reduce computation costs, a common approach is to encode the video into a latent space using a Variational Autoencoder(VAE), which is also widely used in image generation. Early video models usually directly use image VAE for generation. However, modeling only the space dimension can result in jittery videos. SVD\[7\] tries to finetune the image VAE decoder to solve the jittering issue. However, this approach cannot take advantage of the temporal redundancy in videos and still cannot achieve an optimal compression rate. Recently, some video models\[51, 20\] try to use 3D VAE for temporal compression, but small latent channels still result in blurry and jittery videos.
+To increase the compression ratio of videos and reduce computation costs, a common approach is to encode the video into a latent space using a Variational Autoencoder(VAE), which is also widely used in image generation. Early video models usually directly use image VAE for generation. However, modeling only the space dimension can result in jittery videos. SVD[7] tries to finetune the image VAE decoder to solve the jittering issue. However, this approach cannot take advantage of the temporal redundancy in videos and still cannot achieve an optimal compression rate. Recently, some video models[51, 20] try to use 3D VAE for temporal compression, but small latent channels still result in blurry and jittery videos.
 
 # F Caption Upsampler
 
-To ensure that text input distribution during inference is as close as possible to the distribution during training, similar to \[6\], we use a large language model to upsample the user’s input during inference, making it more detailed and precise. Finetuned LLM can generate better prompts than zero/few-shot.
+To ensure that text input distribution during inference is as close as possible to the distribution during training, similar to [6], we use a large language model to upsample the user’s input during inference, making it more detailed and precise. Finetuned LLM can generate better prompts than zero/few-shot.
 
-For image-to-video, we use the vision language model to upsample the prompt, such as GPT4V, CogVLM\[40\].
+For image-to-video, we use the vision language model to upsample the prompt, such as GPT4V, CogVLM[40].
 
     You are part of a team of bots that create videos. You work 
     with an assistant bot that will draw anything you say in 

@@ -20,7 +20,8 @@ def collect(vendor, slugs, refresh=False):
     previous = {(r['vendor'], r['pdf_url']): r for r in rows}
     results = [archive.fetch_one(source, previous, refresh) for source in selected]
     paths = {r['local_path'] for r in results if r['local_path']}
-    keys = {(s['vendor'], s['pdf_url']) for s in selected}
+    # Web-only registrations share an empty pdf_url; match those by exact title only.
+    keys = {(s['vendor'], s['pdf_url']) for s in selected if s['pdf_url']}
     names = {(s['vendor'], s['title']) for s in selected}
     # Match the main CLI's preservation rule: replace current results, retain history.
     retained = [r for r in rows if r['local_path'] not in paths and

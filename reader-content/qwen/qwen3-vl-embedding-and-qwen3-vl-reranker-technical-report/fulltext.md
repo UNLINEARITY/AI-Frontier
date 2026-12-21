@@ -10,7 +10,7 @@ arxiv_main_tex: colm2024_conference.tex
 ---
 # Qwen3-VL-Embedding and Qwen3-VL-Reranker Technical Report
 
-Mingxin Li Yanzhao Zhang<span class="footnote-mark" data-note-num="1"></span> Dingkun Long<span class="footnote-mark" data-note-num="1"></span> Keqin Chen\
+Mingxin Li Yanzhao Zhang<sup>1</sup> Dingkun Long<sup>1</sup> Keqin Chen\
 Sibo Song Shuai Bai Zhibo Yang Pengjun Xie\
 An Yang Dayiheng Liu Jingren Zhou Junyang Lin\
 **Tongyi Lab, Alibaba Group**
@@ -27,15 +27,15 @@ Figure 1: Illustration of the Unified Multimodal Representation Space. Qwen3-VL-
 
 # 1 Introduction
 
-The exponential growth of multimodal content on the internet has fundamentally transformed how information is created, shared, and consumed. Modern digital ecosystems are increasingly populated with diverse data modalities, including natural images, text documents, infographics, screenshots, and videos. This proliferation necessitates advanced retrieval systems capable of understanding and matching semantic concepts across different modalities, moving beyond traditional text-only search paradigms. Multimodal search, which aims to retrieve relevant content regardless of the query or document modality, has emerged as a critical capability for applications ranging from e-commerce product discovery to scientific literature exploration and social media navigation \[11, 12\].
+The exponential growth of multimodal content on the internet has fundamentally transformed how information is created, shared, and consumed. Modern digital ecosystems are increasingly populated with diverse data modalities, including natural images, text documents, infographics, screenshots, and videos. This proliferation necessitates advanced retrieval systems capable of understanding and matching semantic concepts across different modalities, moving beyond traditional text-only search paradigms. Multimodal search, which aims to retrieve relevant content regardless of the query or document modality, has emerged as a critical capability for applications ranging from e-commerce product discovery to scientific literature exploration and social media navigation [11, 12].
 
-Within contemporary multimodal retrieval architectures, embedding and reranking models constitute the two most critical modules. The field of multimodal representation learning has witnessed significant progress over the past decade \[27, 28\]. Among these pioneering works, CLIP (Contrastive Language-Image Pre-training) \[35\] has been particularly influential by demonstrating that large-scale contrastive learning on image-text pairs can produce powerful aligned representations. Its success has cemented the importance of learning shared embedding spaces where semantically similar content is positioned proximate in the representation space regardless of its modality.
+Within contemporary multimodal retrieval architectures, embedding and reranking models constitute the two most critical modules. The field of multimodal representation learning has witnessed significant progress over the past decade [27, 28]. Among these pioneering works, CLIP (Contrastive Language-Image Pre-training) [35] has been particularly influential by demonstrating that large-scale contrastive learning on image-text pairs can produce powerful aligned representations. Its success has cemented the importance of learning shared embedding spaces where semantically similar content is positioned proximate in the representation space regardless of its modality.
 
-As the development of foundation models accelerates, multimodal pre-trained vision-language models (VLMs) such as Qwen-VL \[42, 3\] and GPT-4o \[16\] have achieved unprecedented success in multimodal comprehension. Building on these breakthroughs, the multimodal retrieval community has increasingly explored training unified multimodal embedding models based on VLMs. Notable efforts in this space include E5-V \[18\], GME \[47\], BGE-VL \[49\], and VLM2Vec \[29, 19\]. Training unified multimodal representations based on VLMs offers several compelling advantages. First, VLMs possess inherent cross-modal alignment through their pre-training on large-scale image-text datasets. Second, they leverage sophisticated attention mechanisms to capture fine-grained interactions between visual and textual elements. Third, they provide a natural pathway to handling complex multimodal documents such as infographics and presentation slides where visual and textual information are deeply intertwined. Furthermore, VLM-based approaches can inherit the extensive multilingual and multi-domain knowledge encoded in foundation models, enabling more robust generalization across diverse retrieval scenarios.
+As the development of foundation models accelerates, multimodal pre-trained vision-language models (VLMs) such as Qwen-VL [42, 3] and GPT-4o [16] have achieved unprecedented success in multimodal comprehension. Building on these breakthroughs, the multimodal retrieval community has increasingly explored training unified multimodal embedding models based on VLMs. Notable efforts in this space include E5-V [18], GME [47], BGE-VL [49], and VLM2Vec [29, 19]. Training unified multimodal representations based on VLMs offers several compelling advantages. First, VLMs possess inherent cross-modal alignment through their pre-training on large-scale image-text datasets. Second, they leverage sophisticated attention mechanisms to capture fine-grained interactions between visual and textual elements. Third, they provide a natural pathway to handling complex multimodal documents such as infographics and presentation slides where visual and textual information are deeply intertwined. Furthermore, VLM-based approaches can inherit the extensive multilingual and multi-domain knowledge encoded in foundation models, enabling more robust generalization across diverse retrieval scenarios.
 
-In this work, we introduce the Qwen3-VL-Embedding and Qwen3-VL-Reranker model series, which are specifically designed for multimodal retrieval applications. Built upon the powerful Qwen3-VL \[3\] foundation model, these models bring together advanced vision-language understanding capabilities with specialized training methodologies tailored for retrieval tasks. The Qwen3-VL-Embedding series employs a sophisticated multi-stage training paradigm that progresses from contrastive pre-training on large-scale multimodal data to knowledge distillation from ranking models, ultimately producing semantically rich embeddings that capture nuanced relationships across modalities. These models support Matryoshka Representation Learning \[21\], allowing users to flexibly select embedding dimensions according to their storage and computational constraints without retraining. Additionally, we incorporate quantization-aware training strategies during the training process to ensure that the generated embeddings maintain robust performance after quantization. This capability significantly improves the storage efficiency and computational friendliness of downstream tasks. The models can process inputs containing up to 32,768 tokens, enabling comprehensive understanding of long documents and videos. Complementing the embedding models, the Qwen3-VL-Reranker series adopts a cross-encoder architecture that performs deep cross-attention between query and document representations, providing precise relevance scores for candidate retrieval results. Both model series inherit the impressive multilingual capabilities of the Qwen3-VL foundation model, supporting more than 30 languages with high proficiency, and are released in two sizes (2B, and 8B parameters) to accommodate diverse application scenarios.
+In this work, we introduce the Qwen3-VL-Embedding and Qwen3-VL-Reranker model series, which are specifically designed for multimodal retrieval applications. Built upon the powerful Qwen3-VL [3] foundation model, these models bring together advanced vision-language understanding capabilities with specialized training methodologies tailored for retrieval tasks. The Qwen3-VL-Embedding series employs a sophisticated multi-stage training paradigm that progresses from contrastive pre-training on large-scale multimodal data to knowledge distillation from ranking models, ultimately producing semantically rich embeddings that capture nuanced relationships across modalities. These models support Matryoshka Representation Learning [21], allowing users to flexibly select embedding dimensions according to their storage and computational constraints without retraining. Additionally, we incorporate quantization-aware training strategies during the training process to ensure that the generated embeddings maintain robust performance after quantization. This capability significantly improves the storage efficiency and computational friendliness of downstream tasks. The models can process inputs containing up to 32,768 tokens, enabling comprehensive understanding of long documents and videos. Complementing the embedding models, the Qwen3-VL-Reranker series adopts a cross-encoder architecture that performs deep cross-attention between query and document representations, providing precise relevance scores for candidate retrieval results. Both model series inherit the impressive multilingual capabilities of the Qwen3-VL foundation model, supporting more than 30 languages with high proficiency, and are released in two sizes (2B, and 8B parameters) to accommodate diverse application scenarios.
 
-We evaluate the Qwen3-VL-Embedding and Qwen3-VL-ReRanker model series across a comprehensive set of benchmarks spanning multiple tasks and domains. Experimental results demonstrate that our embedding and reranking models achieve state-of-the-art performance across multiple types of downstream tasks. For example, the flagship model Qwen3-VL-Embedding-8B attains a score of 77.8 on the MMEB-V2 benchmark \[29\], as evaluated in January 2026, surpassing all models currently on the leaderboard[^1], including both open-source models and closed-source API services. Beyond multimodal evaluation, in pure text evaluation, the Qwen3-VL-Embedding-8B model achieves a mean task score of 67.9 on the MTEB Multilingual benchmark \[8\], demonstrating highly competitive performance. Moreover, our reranking model delivers competitive results across a range of retrieval tasks. The Qwen3-VL-Reranker-2B model exceeds previously top-performing models in numerous retrieval tasks, while the larger Qwen3-VL-Reranker-8B model demonstrates even superior performance, improving ranking results by 4.1 points over the 2B model across multiple tasks. Furthermore, we include a constructive ablation study to elucidate the key factors contributing to the superior performance of the Qwen3-VL-Embedding series, providing insights into its effectiveness.
+We evaluate the Qwen3-VL-Embedding and Qwen3-VL-ReRanker model series across a comprehensive set of benchmarks spanning multiple tasks and domains. Experimental results demonstrate that our embedding and reranking models achieve state-of-the-art performance across multiple types of downstream tasks. For example, the flagship model Qwen3-VL-Embedding-8B attains a score of 77.8 on the MMEB-V2 benchmark [29], as evaluated in January 2026, surpassing all models currently on the leaderboard[^1], including both open-source models and closed-source API services. Beyond multimodal evaluation, in pure text evaluation, the Qwen3-VL-Embedding-8B model achieves a mean task score of 67.9 on the MTEB Multilingual benchmark [8], demonstrating highly competitive performance. Moreover, our reranking model delivers competitive results across a range of retrieval tasks. The Qwen3-VL-Reranker-2B model exceeds previously top-performing models in numerous retrieval tasks, while the larger Qwen3-VL-Reranker-8B model demonstrates even superior performance, improving ranking results by 4.1 points over the 2B model across multiple tasks. Furthermore, we include a constructive ablation study to elucidate the key factors contributing to the superior performance of the Qwen3-VL-Embedding series, providing insights into its effectiveness.
 
 In the following sections, we present the architectural design of our model, elaborate on the training procedures, report comprehensive experimental results for both the embedding and reranking components, and conclude this technical report by synthesizing key findings and discussing promising avenues for future investigation.
 
@@ -52,61 +52,11 @@ Figure 2: Overview of the Qwen3-VL-Embedding and Qwen3-VL-Reranker architecture.
 <th style="text-align: center;">Model Type</th>
 <th style="text-align: center;">Size</th>
 <th style="text-align: center;">Layers</th>
-<th style="text-align: center;"><table>
-<caption>Table 1: Model specifications for the Qwen3-VL-Embedding and Qwen3-VL-Reranker. “Quantization Support” indicates the supported quantization formats for the embeddings. “MRL support” denotes whether the embedding model allows user-specified embedding dimensionalities. “Instruction-aware” indicates whether the models support task-specific customization of the input instruction. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Sequence</td>
-</tr>
-<tr>
-<td style="text-align: center;">Length</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 1: Model specifications for the Qwen3-VL-Embedding and Qwen3-VL-Reranker. “Quantization Support” indicates the supported quantization formats for the embeddings. “MRL support” denotes whether the embedding model allows user-specified embedding dimensionalities. “Instruction-aware” indicates whether the models support task-specific customization of the input instruction. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Embedding</td>
-</tr>
-<tr>
-<td style="text-align: center;">Dimension</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 1: Model specifications for the Qwen3-VL-Embedding and Qwen3-VL-Reranker. “Quantization Support” indicates the supported quantization formats for the embeddings. “MRL support” denotes whether the embedding model allows user-specified embedding dimensionalities. “Instruction-aware” indicates whether the models support task-specific customization of the input instruction. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Quantization</td>
-</tr>
-<tr>
-<td style="text-align: center;">Support</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 1: Model specifications for the Qwen3-VL-Embedding and Qwen3-VL-Reranker. “Quantization Support” indicates the supported quantization formats for the embeddings. “MRL support” denotes whether the embedding model allows user-specified embedding dimensionalities. “Instruction-aware” indicates whether the models support task-specific customization of the input instruction. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">MRL</td>
-</tr>
-<tr>
-<td style="text-align: center;">Support</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 1: Model specifications for the Qwen3-VL-Embedding and Qwen3-VL-Reranker. “Quantization Support” indicates the supported quantization formats for the embeddings. “MRL support” denotes whether the embedding model allows user-specified embedding dimensionalities. “Instruction-aware” indicates whether the models support task-specific customization of the input instruction. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Instruction</td>
-</tr>
-<tr>
-<td style="text-align: center;">Aware</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;">Sequence<br>Length</th>
+<th style="text-align: center;">Embedding<br>Dimension</th>
+<th style="text-align: center;">Quantization<br>Support</th>
+<th style="text-align: center;">MRL<br>Support</th>
+<th style="text-align: center;">Instruction<br>Aware</th>
 </tr>
 </thead>
 <tbody>
@@ -163,32 +113,36 @@ Both the embedding and reranking models are built on the Qwen3-VL backbone, usin
 
 The embedding model extracts task-aware dense vectors for multimodal inputs. The input format follows the Qwen3-VL context structure, where the instruction is passed as a system message, with the default instruction being “Represent the user’s input.” The multimodal instance to be represented is passed as a user message, and it can be in the form of text, images, videos, or any combination of these modalities. Finally, a “PAD” (`<|endoftext|>`) token is appended to the input, and the last hidden state corresponding to this token is used as the dense vector representation of the instance.
 
-Input Template for Embedding
+**Input Template for Embedding**
 
-    <|im_start|>system
-    {Instruction}
-    <|im_end|>
-    <|im_start|>user
-    {Instance}
-    <|im_end|>
-    <|im_start|>assistant
-    <|endoftext|>
+```text
+<|im_start|>system
+{Instruction}
+<|im_end|>
+<|im_start|>user
+{Instance}
+<|im_end|>
+<|im_start|>assistant
+<|endoftext|>
+```
 
 #### Reranking Method
 
 The reranking model adopts a pointwise ranking approach, which evaluates the relevance between a pair of multimodal instances according to the relevance definition provided in the instruction. The input format follows the Qwen3-VL context structure, where both the relevance-defining instruction and the pair of multimodal instances to be evaluated are passed as user messages. These multimodal inputs can be text, images, videos, or any combination of these modalities. Finally, the relevance estimation for the pair is obtained by calculating the model’s probability of predicting “yes” or “no” as the next output token.
 
-Input Template for Reranking
+**Input Template for Reranking**
 
-    <|im_start|>system
-    Judge whether the Document meets the requirements based on the Query and the Instruct provided. Note that the answer can only be "yes" or "no".
-    <|im_end|>
-    <|im_start|>user
-    <Instruct>: {Instruction} 
-    <Query>: {Query} 
-    <Document>: {Document}
-    <|im_end|>
-    <|im_start|>assistant
+```text
+<|im_start|>system
+Judge whether the Document meets the requirements based on the Query and the Instruct provided. Note that the answer can only be "yes" or "no".
+<|im_end|>
+<|im_start|>user
+<Instruct>: {Instruction}
+<Query>: {Query}
+<Document>: {Document}
+<|im_end|>
+<|im_start|>assistant
+```
 
 # 3 Data
 
@@ -218,13 +172,13 @@ Figure 3: Distribution of different categories in the training data.
 
 Figure 4: Data distribution of the seed pool for data synthesis.
 
-We employ data synthesis to construct various sub-datasets $D_i$. Specifically, we extend the methodology introduced in Qwen3 Embedding \[34\] to multimodal scenarios.
+We employ data synthesis to construct various sub-datasets $D_i$. Specifically, we extend the methodology introduced in Qwen3 Embedding [34] to multimodal scenarios.
 
 #### Seed Pool Construction
 
-Since the diversity of synthesized data depends on the underlying seed pool, we first aggregate an extensive collection of high-quality and diverse raw image and video datasets. To establish a high-quality foundation, we first apply coarse-grained quality filtering to prune assets with low resolutions or irregular aspect ratios. This is followed by structural refinement, specifically employing scene cut detection and removing static or corrupted segments, to preserve the integrity of temporal dynamics in video data. Subsequently, we leverage Qwen3-VL-32B \[3\] to generate fine-grained categorical labels for the remaining assets. To ensure cross-modal alignment, we implement a rigorous filtering mechanism that excludes samples with low-confidence annotations or poor visual-text correspondence, as measured by similarity scores from the GME \[47\] embedding model. Finally, we perform category-wise rebalancing on the refined dataset to construct the final seed pool. The resulting category distribution is illustrated in Figure 4.
+Since the diversity of synthesized data depends on the underlying seed pool, we first aggregate an extensive collection of high-quality and diverse raw image and video datasets. To establish a high-quality foundation, we first apply coarse-grained quality filtering to prune assets with low resolutions or irregular aspect ratios. This is followed by structural refinement, specifically employing scene cut detection and removing static or corrupted segments, to preserve the integrity of temporal dynamics in video data. Subsequently, we leverage Qwen3-VL-32B [3] to generate fine-grained categorical labels for the remaining assets. To ensure cross-modal alignment, we implement a rigorous filtering mechanism that excludes samples with low-confidence annotations or poor visual-text correspondence, as measured by similarity scores from the GME [47] embedding model. Finally, we perform category-wise rebalancing on the refined dataset to construct the final seed pool. The resulting category distribution is illustrated in Figure 4.
 
-Based on the seed pool, we leverage Qwen3-VL-32B \[3\] to perform multimodal and multi-task annotation.
+Based on the seed pool, we leverage Qwen3-VL-32B [3] to perform multimodal and multi-task annotation.
 
 #### Image Tasks Annotation
 
@@ -252,7 +206,7 @@ Prior to synthesizing task-specific annotations, we require the model to generat
 
 ## 3.3 Positive Refinement and Hard Negative Mining
 
-Hard negative samples play a crucial role in contrastive representation learning \[37\]. To enhance the quality of positive pairs and identify effective hard negatives, we implement an automated two-stage mining pipeline: Recall and Relevance Filtering.
+Hard negative samples play a crucial role in contrastive representation learning [37]. To enhance the quality of positive pairs and identify effective hard negatives, we implement an automated two-stage mining pipeline: Recall and Relevance Filtering.
 
 #### Recall
 
@@ -272,7 +226,7 @@ Finally, we refine the relevance labels $R_i$ based on the relevance scores $S$ 
 
 Figure 5: The multi-stage training pipeline of Qwen3-VL-Embedding and Qwen3-VL-Reranker.
 
-To train our Qwen3-VL-Embedding and Qwen3-VL-Reranker, we employ a multi-stage training pipeline, as shown in Figure 5. This approach is designed to mitigate the data imbalance between abundant weakly-supervised data and scarce high-quality samples \[40, 24, 6, 34\]. The model is first pre-trained on vast amounts of weakly supervised, noisy data to establish a baseline for relevance understanding and to boost generalization. We then perform fine-tuning on high-quality, task-specific datasets to steer the model toward more precise relevance scoring and fine-grained interaction. In addition to the aforementioned reasons, another objective of the multi-stage training strategy is to bootstrap both data quality and model performance. As the training progresses through successive stages, the model’s capabilities are continuously enhanced. This improvement, in turn, facilitates more effective data mining, thereby refining the quality of the training data. This iterative cycle ultimately leads to a substantial boost in the model’s overall performance.
+To train our Qwen3-VL-Embedding and Qwen3-VL-Reranker, we employ a multi-stage training pipeline, as shown in Figure 5. This approach is designed to mitigate the data imbalance between abundant weakly-supervised data and scarce high-quality samples [40, 24, 6, 34]. The model is first pre-trained on vast amounts of weakly supervised, noisy data to establish a baseline for relevance understanding and to boost generalization. We then perform fine-tuning on high-quality, task-specific datasets to steer the model toward more precise relevance scoring and fine-grained interaction. In addition to the aforementioned reasons, another objective of the multi-stage training strategy is to bootstrap both data quality and model performance. As the training progresses through successive stages, the model’s capabilities are continuously enhanced. This improvement, in turn, facilitates more effective data mining, thereby refining the quality of the training data. This iterative cycle ultimately leads to a substantial boost in the model’s overall performance.
 
 ## 4.1 Multi-stage Training
 
@@ -280,7 +234,7 @@ We implement a three-stage training strategy as follows:
 
 #### Stage 1: Contrastive Pre-training
 
-In the pre-training stage, we first perform contrastive learning on the embedding model using large-scale, multimodal, and multi-task synthetic data. The synthetic data utilized in this stage is mined using the methodology described in Section 3.3, utilizing an existing open-source model \[47\] as the embedding model.
+In the pre-training stage, we first perform contrastive learning on the embedding model using large-scale, multimodal, and multi-task synthetic data. The synthetic data utilized in this stage is mined using the methodology described in Section 3.3, utilizing an existing open-source model [47] as the embedding model.
 
 The optimization objective employed during training is defined in Equation 1. Upon completion of this stage, we obtain the initial model version, Qwen3-VL-Embedding: s0.
 
@@ -294,15 +248,15 @@ Simultaneously, we train a new reranking model, Qwen3-VL-Reranker, by training o
 
 In this final stage, we further enhance the embedding model by distilling the relevance discrimination expertise from the previously trained Qwen3-VL-Reranker. To achieve this, we curate a compact sub-dataset from both public and proprietary sources, ensuring a balanced distribution across multiple retrieval categories. We then employ Qwen3-VL-Reranker to generate fine-grained relevance scores for this subset, which serves as the supervision signal for training the embedding model under the objective defined in Equation 3. This distillation process yields Qwen3-VL-Embedding: s2.
 
-While Qwen3-VL-Embedding: s2 exhibits significant gains in retrieval-centric tasks, it suffers a slight performance degradation in classification and QA tasks. To address this, we merge Qwen3-VL-Embedding: s2 with Qwen3-VL-Embedding: s1 using the methodology proposed by \[25\]. This process results in our final model, Qwen3-VL-Embedding: s3, which achieves optimal and balanced performance across all evaluated tasks.
+While Qwen3-VL-Embedding: s2 exhibits significant gains in retrieval-centric tasks, it suffers a slight performance degradation in classification and QA tasks. To address this, we merge Qwen3-VL-Embedding: s2 with Qwen3-VL-Embedding: s1 using the methodology proposed by [25]. This process results in our final model, Qwen3-VL-Embedding: s3, which achieves optimal and balanced performance across all evaluated tasks.
 
 ## 4.2 Implementation
 
-We employ Low-Rank Adaptation (LoRA) \[2\] for model training, with the model parameters initialized from Qwen3-VL-Instruct. This approach offers several key advantages: 1) reduced memory footprint, allowing for larger effective batch sizes; 2) enhanced generalization performance; and 3) significantly more efficient hyperparameter search for model merging \[25\]. Additionally, we adopt dynamic resolution and frame rates. For the image modality, we preserve the original aspect ratio while capping the maximum token consumption at 1,280 (approximately $1.3 \times 10^6$ pixels). For video, we first sample at 1 FPS with a maximum of 64 frames. For each frame, the aspect ratio is maintained, and the total token budget for all frames is constrained to 4,500 (approximately $9.2 \times 10^6$ pixels).
+We employ Low-Rank Adaptation (LoRA) [2] for model training, with the model parameters initialized from Qwen3-VL-Instruct. This approach offers several key advantages: 1) reduced memory footprint, allowing for larger effective batch sizes; 2) enhanced generalization performance; and 3) significantly more efficient hyperparameter search for model merging [25]. Additionally, we adopt dynamic resolution and frame rates. For the image modality, we preserve the original aspect ratio while capping the maximum token consumption at 1,280 (approximately $1.3 \times 10^6$ pixels). For video, we first sample at 1 FPS with a maximum of 64 frames. For each frame, the aspect ratio is maintained, and the total token budget for all frames is constrained to 4,500 (approximately $9.2 \times 10^6$ pixels).
 
 # 5 Training Objective
 
-This section outlines the training objectives for the Qwen3-VL-Embedding and Qwen3-VL-Reranker. For Qwen3-VL Embedding model, We extend the loss function from the Qwen3 Embedding model \[34\] to handle a wider variety of data types. We also integrate two key techniques: Matryoshka Representation Learning (MRL) \[21\] to produce variable-dimension embeddings, and Quantization-Aware Training (QAT) \[10\] to support multiple numerical precisions. Together, these methods reduce storage and compute costs, improving inference efficiency. The Qwen3-VL-Reranker adopts the same objective function as Qwen3 Reranker \[34\]. The specific loss functions for each model are detailed below.
+This section outlines the training objectives for the Qwen3-VL-Embedding and Qwen3-VL-Reranker. For Qwen3-VL Embedding model, We extend the loss function from the Qwen3 Embedding model [34] to handle a wider variety of data types. We also integrate two key techniques: Matryoshka Representation Learning (MRL) [21] to produce variable-dimension embeddings, and Quantization-Aware Training (QAT) [10] to support multiple numerical precisions. Together, these methods reduce storage and compute costs, improving inference efficiency. The Qwen3-VL-Reranker adopts the same objective function as Qwen3 Reranker [34]. The specific loss functions for each model are detailed below.
 
 ## 5.1 Loss Functions for the Embedding Model
 
@@ -310,18 +264,35 @@ The training of Qwen3-VL-Embedding involves diverse data types across multiple s
 
 #### Loss for Retrieval Data
 
-This category includes data from various multimodal and cross-modal retrieval tasks, such as Text-to-Text (T2T), Text-to-Image (T2I), and Image+Text-to-Image+Text (IT2IT) retrieval. In Stage 1, we use the same InfoNCE loss \[33\] formulation as in the Qwen3-Embedding: $$\begin{equation}
+This category includes data from various multimodal and cross-modal retrieval tasks, such as Text-to-Text (T2T), Text-to-Image (T2I), and Image+Text-to-Image+Text (IT2IT) retrieval. In Stage 1, we use the same InfoNCE loss [33] formulation as in the Qwen3-Embedding:
 
+$$
+\begin{equation}
     \mathcal{L}_\textrm{retrieval} = - \frac{1}{N} \sum_i^N \log\frac{e^{(s(q_i, d_i^+)/\tau)}}{Z_i},
-\end{equation}$$ where $s(\cdot, \cdot)$ is a similarity function (we use cosine similarity), $\tau$ is a temperature parameter, and $Z_i$ aggregates scores from the positive pair and various types of negative pairs: $$\begin{equation*}
+\end{equation}
+$$
+
+where $s(\cdot, \cdot)$ is a similarity function (we use cosine similarity), $\tau$ is a temperature parameter, and $Z_i$ aggregates scores from the positive pair and various types of negative pairs:
+
+$$
+\begin{equation*}
     Z_i = e^{(s(q_i, d_i^+) / \tau)}  + \sum_k^K m_{ik}e^{(s(q_i, d_{i,k}^-)/\tau)} + \sum_{j\neq i} m_{ij}e^{(s(q_i, q_j) / \tau)} + \sum_{j\neq i} m_{ij}e^{(s(d_i^+, d_j) / \tau)} + \sum_{j\neq i} m_{ij}e^{(s(q_i, d_j) / \tau)}
-\end{equation*}$$ corresponding to similarities with (1) the positive document $d_i^+$, (2) $K$ hard negatives $\{d_{i,k}^-\}_{k=1}^{K}$, (3) other in-batch queries $\{q_j\}_{j\neq i}$, (4) other in-batch documents $\{d_j\}_{j\neq i}$ contrasted with $d_i^+$, and (5) other in-batch documents $\{d_j\}_{j\neq i}$ contrasted with $q_i$. $m_{ij}$ is a masking factor to mitigate the impact of false negatives: $$\begin{equation*}
+\end{equation*}
+$$
+
+corresponding to similarities with (1) the positive document $d_i^+$, (2) $K$ hard negatives $\{d_{i,k}^-\}_{k=1}^{K}$, (3) other in-batch queries $\{q_j\}_{j\neq i}$, (4) other in-batch documents $\{d_j\}_{j\neq i}$ contrasted with $d_i^+$, and (5) other in-batch documents $\{d_j\}_{j\neq i}$ contrasted with $q_i$. $m_{ij}$ is a masking factor to mitigate the impact of false negatives:
+
+$$
+\begin{equation*}
 m_{ij}=
 \begin{cases}
 0, & \text{if } s_{ij} > s(q_i,d_i^+) + 0.1 \text{ or } d_j = d_i^+,\\
 1, & \text{otherwise},
 \end{cases}
-\end{equation*}$$ where $s_{ij}$ denotes the corresponding similarity score (e.g., $s(q_i,d_j)$ or $s(q_i,q_j)$).
+\end{equation*}
+$$
+
+where $s_{ij}$ denotes the corresponding similarity score (e.g., $s(q_i,d_j)$ or $s(q_i,q_j)$).
 
 In Stage 2, we further modify the objective by removing the query–query and document–document terms from $Z_i$. Empirically, this adjustment yields better performance on high-quality multimodal retrieval data.
 
@@ -331,8 +302,10 @@ For text or image classification tasks, we likewise formulate training as contra
 
 #### Semantic Textual Similarity (STS) Data
 
-STS datasets are symmetric and thus do not admit a natural query–document asymmetry. Moreover, supervision is typically provided as real-valued similarity scores. To exploit this fine-grained signal, we optimize the model with the CoSent loss \[1\], which encourages cosine similarities between paired embeddings to preserve the ordering induced by ground-truth similarity scores: $$\begin{equation}
+STS datasets are symmetric and thus do not admit a natural query–document asymmetry. Moreover, supervision is typically provided as real-valued similarity scores. To exploit this fine-grained signal, we optimize the model with the CoSent loss [1], which encourages cosine similarities between paired embeddings to preserve the ordering induced by ground-truth similarity scores:
 
+$$
+\begin{equation}
 \mathcal{L}_{\mathrm{sts}}
 =
 \log\!\left(
@@ -341,18 +314,25 @@ STS datasets are symmetric and thus do not admit a natural query–document asym
 \frac{\cos(q_m,d_n) - \cos(q_i,d_j)}{\tau}
 \right)
 \right),
-\end{equation}$$
+\end{equation}
+$$
 
 where $\hat{s}(q_i, d_j)$ denotes the ground-truth score for the pair $(q_i, d_j)$.
 
 #### Distillation Data
 
-In the final training stage, we further improve the embedding model via knowledge distillation. We sample a high-quality subset from the union of all training data and use a strong reranker to provide supervision. Concretely, for each query $q$, we pre-compute (offline) reranker relevance logits for its positive document and $k$ negatives. During training, we compute embedding-based scores online using cosine similarity and minimize a distribution-matching objective (cross-entropy) to align the embedding model’s score distribution with that of the reranker: $$\begin{equation}
+In the final training stage, we further improve the embedding model via knowledge distillation. We sample a high-quality subset from the union of all training data and use a strong reranker to provide supervision. Concretely, for each query $q$, we pre-compute (offline) reranker relevance logits for its positive document and $k$ negatives. During training, we compute embedding-based scores online using cosine similarity and minimize a distribution-matching objective (cross-entropy) to align the embedding model’s score distribution with that of the reranker:
+
+$$
+\begin{equation}
 \mathcal{L}_{\text{distill}}
 =
 -\sum_{i=1}^{k+1} P_{\text{reranker}}(d_i \mid q)\,
 \log P_{\text{embedding}}(d_i \mid q),
-\end{equation}$$ where $P(d_i \mid q)$ is the softmax distribution over the $(k{+}1)$ candidate documents (one positive and $k$ negatives) for query $q$.
+\end{equation}
+$$
+
+where $P(d_i \mid q)$ is the softmax distribution over the $(k{+}1)$ candidate documents (one positive and $k$ negatives) for query $q$.
 
 ### 5.1.1 Additional Techniques for Efficient Inference
 
@@ -360,26 +340,31 @@ In practical retrieval systems, index construction requires storing a large numb
 
 #### Matryoshka Representation Learning (MRL)
 
-When optimizing the objectives described above, we compute each loss not only on the full-dimensional embedding, but also on truncated lower-dimensional prefixes of the same representation \[21\]. Empirically, training over a sufficiently dense set of MRL dimensions yields strong generalization, enabling competitive performance at intermediate dimensions that are not explicitly included during training.
+When optimizing the objectives described above, we compute each loss not only on the full-dimensional embedding, but also on truncated lower-dimensional prefixes of the same representation [21]. Empirically, training over a sufficiently dense set of MRL dimensions yields strong generalization, enabling competitive performance at intermediate dimensions that are not explicitly included during training.
 
 #### Quantization-Aware Training (QAT)
 
-Storing embeddings with lower numerical precision (int8 or binary) can further reduce both storage and compute overhead. To preserve embedding quality under low-precision representations, we adopt a quantization-aware training (QAT) strategy. Concretely, during training we compute the optimization objective using both full-precision embeddings and their low-precision (quantized) counterparts, so that the model learns to produce embeddings that are robust to quantization. This allows the learned representations to better adapt to low-bit embedding formats, mitigating the performance degradation that may otherwise occur at deployment time. We instantiate QAT with Learned Step Size Quantization (LSQ) \[10\]. LSQ treats the quantization scale (step size) as a learnable parameter and optimizes it jointly with the model weights via backpropagation. In addition, it uses a Straight-Through Estimator (STE) \[5\] to propagate gradients through the non-differentiable rounding operation, enabling end-to-end training under simulated quantization.
+Storing embeddings with lower numerical precision (int8 or binary) can further reduce both storage and compute overhead. To preserve embedding quality under low-precision representations, we adopt a quantization-aware training (QAT) strategy. Concretely, during training we compute the optimization objective using both full-precision embeddings and their low-precision (quantized) counterparts, so that the model learns to produce embeddings that are robust to quantization. This allows the learned representations to better adapt to low-bit embedding formats, mitigating the performance degradation that may otherwise occur at deployment time. We instantiate QAT with Learned Step Size Quantization (LSQ) [10]. LSQ treats the quantization scale (step size) as a learnable parameter and optimizes it jointly with the model weights via backpropagation. In addition, it uses a Straight-Through Estimator (STE) [5] to propagate gradients through the non-differentiable rounding operation, enabling end-to-end training under simulated quantization.
 
 ## 5.2 Loss Function for the Reranking Model
 
 We frame reranking as a binary classification problem: given a query–document pair, the model predicts either a special yes token (relevant) or no token (irrelevant).
 
-$$\begin{equation}
-
+$$
+\begin{equation}
         \mathcal{L}_\textrm{reranking} = -\log p(l|I,q,d),
-\end{equation}$$
+\end{equation}
+$$
 
-where $p(\cdot|*)$ denotes the probability assigned by the VLM. The label $l$ is “yes” for positive pairs and “no” for negatives. This loss function encourages the model to assign higher probabilities to correct labels, thereby improving the ranking performance \[7\].
+where $p(\cdot|*)$ denotes the probability assigned by the VLM. The label $l$ is “yes” for positive pairs and “no” for negatives. This loss function encourages the model to assign higher probabilities to correct labels, thereby improving the ranking performance [7].
 
-During inference, the final relevance score is computed by applying the sigmoid function to the difference between the logits of the ’yes’ and ’no’ tokens: $$\begin{equation}
+During inference, the final relevance score is computed by applying the sigmoid function to the difference between the logits of the 'yes' and 'no' tokens:
+
+$$
+\begin{equation}
     s = \text{sigmoid}(\text{logit}(\text{yes}) - \text{logit}(\text{no})).
-\end{equation}$$
+\end{equation}
+$$
 
 # 6 Evaluation
 
@@ -793,23 +778,24 @@ During inference, the final relevance score is computed by applying the sigmoid 
 </tr>
 </tbody>
 </table>
-1. <https://huggingface.co/datasets/VLM2Vec/MMLongBench-page-fixed>, <https://huggingface.co/datasets/VLM2Vec/ViDoSeek-page-fixed>↩︎
 
-To evaluate the overall performance of Qwen3-VL-Embedding in multimodal and multi-task representation learning, we report its results on the MMEB-v2 benchmark \[29\]. MMEB-v2 provides a comprehensive assessment spanning three primary domains—Image, Video, and Visual Document—comprising nine task categories and 78 datasets in total. We compared our model against several prominent open-source and proprietary baselines. During evaluation, the context length is constrained to 16,384 tokens. For image-based tasks, the maximum token consumption is set at 1,800, while for video-based tasks, we cap the total tokens at 15,000 and the frame count at 64. As summarized in Table 2, the results demonstrate that our model achieves state-of-the-art (SOTA) average performance and exhibits exceptional proficiency across all three domains. Specifically, Qwen3-VL-Embedding-8B achieves an average score of 77.8 on MMEB-v2, representing a 6.7% improvement over the previous best open-source model.
+1. <https://huggingface.co/datasets/VLM2Vec/MMLongBench-page-fixed>, <https://huggingface.co/datasets/VLM2Vec/ViDoSeek-page-fixed>
+
+To evaluate the overall performance of Qwen3-VL-Embedding in multimodal and multi-task representation learning, we report its results on the MMEB-v2 benchmark [29]. MMEB-v2 provides a comprehensive assessment spanning three primary domains—Image, Video, and Visual Document—comprising nine task categories and 78 datasets in total. We compared our model against several prominent open-source and proprietary baselines. During evaluation, the context length is constrained to 16,384 tokens. For image-based tasks, the maximum token consumption is set at 1,800, while for video-based tasks, we cap the total tokens at 15,000 and the frame count at 64. As summarized in Table 2, the results demonstrate that our model achieves state-of-the-art (SOTA) average performance and exhibits exceptional proficiency across all three domains. Specifically, Qwen3-VL-Embedding-8B achieves an average score of 77.8 on MMEB-v2, representing a 6.7% improvement over the previous best open-source model.
 
 ## 6.2 Visual Document Benchmarks
 
-In addition to the evaluation datasets in MMEB-V2, we conducted further tests on the latest JinaVDR \[14\] and Vidore-v3 [^3] benchmarks for visual document retrieval tasks. We compared our models with current state-of-the-art ColPali-style models, with the results illustrated in Table 3. As shown, our embedding model achieves performance comparable to ColPali-style models that require significantly higher computational costs. Furthermore, our reranker model substantially outperforms ColPali models of a similar parameter size.
+In addition to the evaluation datasets in MMEB-V2, we conducted further tests on the latest JinaVDR [14] and Vidore-v3 [^3] benchmarks for visual document retrieval tasks. We compared our models with current state-of-the-art ColPali-style models, with the results illustrated in Table 3. As shown, our embedding model achieves performance comparable to ColPali-style models that require significantly higher computational costs. Furthermore, our reranker model substantially outperforms ColPali models of a similar parameter size.
 
 | Model | Size | VisRAG | VisDocOOD | Vidore-v1 | Vidore-v2 | Vidore-v3 | JinaVDR | Avg |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| llama-nemoretriever-colembed-1b-v1 \[45\] | 1B | 82.4 | 65.6 | 90.5 | 62.1 | 55.5 | 66.4 | 70.4 |
-| llama-nemoretriever-colembed-3b-v1 \[45\] | 3B | 85.5 | 69.7 | 91.0 | 55.5 | 57.1 | 67.8 | 71.1 |
-| colnomic-embed-multimodal-3b \[32\] | 3B | 86.8 | 71.0 | 89.7 | 63.5 | 56.4 | 77.6 | 74.2 |
-| colqwen2.5-v0.2 \[11\] | 3B | 86.6 | 70.9 | 89.5 | 59.3 | 52.4 | 75.6 | 72.4 |
-| tomoro-colqwen3-embed-4b \[15\] | 4B | 89.0 | 75.9 | 90.6 | 66.0 | 60.2 | 76.2 | 76.5 |
-| colnomic-embed-multimodal-7b \[32\] | 7B | 88.7 | 75.6 | 90.0 | 62.0 | 57.6 | 78.9 | 75.5 |
-| tomoro-colqwen3-embed-8b \[15\] | 8B | 90.2 | 76.8 | 90.8 | 67.7 | 61.6 | 79.2 | 77.7 |
+| llama-nemoretriever-colembed-1b-v1 [45] | 1B | 82.4 | 65.6 | 90.5 | 62.1 | 55.5 | 66.4 | 70.4 |
+| llama-nemoretriever-colembed-3b-v1 [45] | 3B | 85.5 | 69.7 | 91.0 | 55.5 | 57.1 | 67.8 | 71.1 |
+| colnomic-embed-multimodal-3b [32] | 3B | 86.8 | 71.0 | 89.7 | 63.5 | 56.4 | 77.6 | 74.2 |
+| colqwen2.5-v0.2 [11] | 3B | 86.6 | 70.9 | 89.5 | 59.3 | 52.4 | 75.6 | 72.4 |
+| tomoro-colqwen3-embed-4b [15] | 4B | 89.0 | 75.9 | 90.6 | 66.0 | 60.2 | 76.2 | 76.5 |
+| colnomic-embed-multimodal-7b [32] | 7B | 88.7 | 75.6 | 90.0 | 62.0 | 57.6 | 78.9 | 75.5 |
+| tomoro-colqwen3-embed-8b [15] | 8B | 90.2 | 76.8 | 90.8 | 67.7 | 61.6 | 79.2 | 77.7 |
 | ***Qwen3 VL Embedding Models*** |  |  |  |  |  |  |  |  |
 | Qwen3-VL-Embedding-2B | 2B | 86.4 | 69.4 | 84.4 | 65.3 | 52.9 | 71.0 | 71.6 |
 | Qwen3-VL-Embedding-8B | 8B | 88.7 | 73.3 | 87.2 | 69.9 | 59.0 | 76.9 | 75.8 |
@@ -821,32 +807,32 @@ Table 3: Results on visual document retrieval benchmarks. All results are obtain
 
 ## 6.3 Text Benchmarks
 
-Table 4 compares our Qwen3-VL-Embedding models with standard text-only embedding models on the MMTEB \[9\] benchmark. Compared to text-only Qwen3 embedding models of similar sizes, the Qwen3-VL-Embedding model series show slightly lower performance. Nevertheless, Qwen3-VL-Embedding maintains competitive performance on pure text tasks. Specifically, Qwen3-VL-Embedding-8B achieves a mean task score of 67.9 on MMTEB, performing on par with other similarly sized text-only embedding models.
+Table 4 compares our Qwen3-VL-Embedding models with standard text-only embedding models on the MMTEB [9] benchmark. Compared to text-only Qwen3 embedding models of similar sizes, the Qwen3-VL-Embedding model series show slightly lower performance. Nevertheless, Qwen3-VL-Embedding maintains competitive performance on pure text tasks. Specifically, Qwen3-VL-Embedding-8B achieves a mean task score of 67.9 on MMTEB, performing on par with other similarly sized text-only embedding models.
 
 | **Model** | **Size** |  |  |  |  |  |  |  |  | **Rerank** | **Retrieval** | **STS** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | ***Open-Source Models*** |  |  |  |  |  |  |  |  |  |  |  |  |
-| KaLM-Embedding-Gemma3-12B-2511 \[48\] | 12B | 72.3 | 62.5 | 83.8 | 77.9 | 55.8 | 5.5 | 33.0 | 84.7 | 67.3 | 75.7 | 79.0 |
-| llama-embed-nemotron-8b \[4\] | 8B | 69.5 | 61.1 | 81.7 | 73.2 | 54.4 | 10.8 | 29.9 | 84.0 | 67.8 | 68.7 | 79.4 |
-| NV-Embed-v2 \[22\] | 7B | 56.3 | 49.6 | 57.8 | 57.3 | 40.8 | 1.0 | 18.6 | 78.9 | 63.8 | 56.7 | 71.1 |
-| GritLM-7B \[31\] | 7B | 60.9 | 53.7 | 70.5 | 61.8 | 49.8 | 3.5 | 22.8 | 80.9 | 63.8 | 58.3 | 73.3 |
-| BGE-M3 \[6\] | 0.6B | 59.6 | 52.2 | 79.1 | 60.4 | 40.9 | -3.1 | 20.1 | 80.8 | 62.8 | 54.6 | 74.1 |
-| multilingual-e5-large-instruct \[41\] | 0.6B | 63.2 | 55.1 | 80.1 | 64.9 | 50.8 | -0.4 | 22.9 | 80.9 | 62.6 | 57.1 | 76.8 |
-| gte-Qwen2-1.5B-instruct \[24\] | 1.5B | 59.5 | 52.7 | 62.5 | 58.3 | 52.1 | 0.74 | 24.0 | 81.6 | 62.6 | 60.8 | 71.6 |
-| gte-Qwen2-7b-instruct \[24\] | 7B | 62.5 | 55.9 | 73.9 | 61.6 | 52.8 | 4.9 | 25.5 | 85.1 | 65.6 | 60.1 | 74.0 |
-| Qwen3-Embedding-0.6B \[34\] | 0.6B | 64.3 | 56.0 | 72.2 | 66.8 | 52.3 | 5.1 | 24.6 | 80.8 | 61.4 | 64.6 | 76.2 |
-| Qwen3-Embedding-4B \[34\] | 4B | 69.5 | 60.9 | 79.4 | 72.3 | 57.2 | 11.6 | 26.8 | 85.1 | 65.1 | 69.6 | 80.9 |
-| Qwen3-Embedding-8B \[34\] | 8B | 70.6 | 61.7 | 80.9 | 74.0 | 57.7 | 10.1 | 28.7 | 86.4 | 65.6 | 70.9 | 81.1 |
+| KaLM-Embedding-Gemma3-12B-2511 [48] | 12B | 72.3 | 62.5 | 83.8 | 77.9 | 55.8 | 5.5 | 33.0 | 84.7 | 67.3 | 75.7 | 79.0 |
+| llama-embed-nemotron-8b [4] | 8B | 69.5 | 61.1 | 81.7 | 73.2 | 54.4 | 10.8 | 29.9 | 84.0 | 67.8 | 68.7 | 79.4 |
+| NV-Embed-v2 [22] | 7B | 56.3 | 49.6 | 57.8 | 57.3 | 40.8 | 1.0 | 18.6 | 78.9 | 63.8 | 56.7 | 71.1 |
+| GritLM-7B [31] | 7B | 60.9 | 53.7 | 70.5 | 61.8 | 49.8 | 3.5 | 22.8 | 80.9 | 63.8 | 58.3 | 73.3 |
+| BGE-M3 [6] | 0.6B | 59.6 | 52.2 | 79.1 | 60.4 | 40.9 | -3.1 | 20.1 | 80.8 | 62.8 | 54.6 | 74.1 |
+| multilingual-e5-large-instruct [41] | 0.6B | 63.2 | 55.1 | 80.1 | 64.9 | 50.8 | -0.4 | 22.9 | 80.9 | 62.6 | 57.1 | 76.8 |
+| gte-Qwen2-1.5B-instruct [24] | 1.5B | 59.5 | 52.7 | 62.5 | 58.3 | 52.1 | 0.74 | 24.0 | 81.6 | 62.6 | 60.8 | 71.6 |
+| gte-Qwen2-7b-instruct [24] | 7B | 62.5 | 55.9 | 73.9 | 61.6 | 52.8 | 4.9 | 25.5 | 85.1 | 65.6 | 60.1 | 74.0 |
+| Qwen3-Embedding-0.6B [34] | 0.6B | 64.3 | 56.0 | 72.2 | 66.8 | 52.3 | 5.1 | 24.6 | 80.8 | 61.4 | 64.6 | 76.2 |
+| Qwen3-Embedding-4B [34] | 4B | 69.5 | 60.9 | 79.4 | 72.3 | 57.2 | 11.6 | 26.8 | 85.1 | 65.1 | 69.6 | 80.9 |
+| Qwen3-Embedding-8B [34] | 8B | 70.6 | 61.7 | 80.9 | 74.0 | 57.7 | 10.1 | 28.7 | 86.4 | 65.6 | 70.9 | 81.1 |
 | ***Closed-Source Models*** |  |  |  |  |  |  |  |  |  |  |  |  |
 | text-embedding-3-large [$\textsuperscript{\dag}$](https://platform.openai.com/docs/models/text-embedding-3-large) | \- | 58.9 | 51.4 | 62.2 | 60.3 | 46.9 | -2.7 | 22.0 | 79.2 | 63.9 | 59.3 | 71.7 |
 | Cohere-embed-multilingual-v3.0 [$\textsuperscript{\dag}$](https://cohere.com/blog/introducing-embed-v3) | \- | 61.1 | 53.2 | 70.5 | 63.0 | 46.9 | -1.9 | 22.7 | 79.9 | 64.1 | 59.2 | 74.8 |
-| Gemini Embedding \[23\] | \- | 68.4 | 59.6 | 79.3 | 71.8 | 54.6 | 5.2 | 29.2 | 83.6 | 65.6 | 67.7 | 79.4 |
+| Gemini Embedding [23] | \- | 68.4 | 59.6 | 79.3 | 71.8 | 54.6 | 5.2 | 29.2 | 83.6 | 65.6 | 67.7 | 79.4 |
 | Seed-1.6-embedding-1215[$\textsuperscript{\dag}$](https://seed1-6-embedding.github.io/) | \- | 70.3 | 61.3 | 78.7 | 76.8 | 56.8 | -0.0 | 46.2 | 85.5 | 66.2 | 66.1 | 75.9 |
 | ***Qwen3 VL Embedding Models*** |  |  |  |  |  |  |  |  |  |  |  |  |
 | Qwen3-VL-Embeddnig-2B | 2B | 63.9 | 55.8 | 69.5 | 65.9 | 52.5 | 3.9 | 26.1 | 78.5 | 64.8 | 67.1 | 74.3 |
 | Qwen3-VL-Embeddnig-8B | 8B | 67.9 | 58.9 | 77.5 | 72.0 | 55.8 | 4.5 | 28.6 | 81.1 | 65.7 | 69.4 | 75.4 |
 
-Table 4: Performance on MTEB Multilingual \[8\]. For compared models, the scores are retrieved from MTEB online leaderboard on December 25th, 2025.
+Table 4: Performance on MTEB Multilingual [8]. For compared models, the scores are retrieved from MTEB online leaderboard on December 25th, 2025.
 
 ## 6.4 Evaluation for Reranking Model
 
@@ -860,8 +846,6 @@ Table 5 presents the evaluation results across various reranking tasks. For mul
 | Qwen3-VL-Reranker-2B | 2B | 75.2 | 74.0 | 53.2 | 83.2 | 70.0 | 80.9 | 60.8 |  |
 | Qwen3-VL-Reranker-8B | 8B | 79.2 | 78.2 | 61.0 | 85.8 | 74.9 | 83.6 | 66.7 |  |
 
-Table 5: Evaluation results for reranking models and baselines. All scores are obtained from our experimental runs.
-
 # 7 Analysis
 
 ## 7.1 Efficacy of Matryoshka Representation Learning and Embedding Quantization
@@ -872,7 +856,7 @@ Figure 6: Performance analysis of different embedding dimensions and embedding q
 
 Embedding models are foundational to modern retrieval systems, spanning both unimodal tasks (e.g., text retrieval) and cross-modal scenarios (e.g., text to image retrieval). In large-scale production environments, the corpus size often reaches millions or even billions of entries. Consequently, optimizing storage requirements for the corpus while enhancing computational efficiency by reducing retrieval latency is a critical challenge. The Qwen3-VL-Embedding series addresses these needs by integrating Matryoshka Representation Learning (MRL) and Quantization-Aware Training (QAT) into its training pipeline.
 
-To evaluate the practical impact of these strategies on retrieval performance, we conduct benchmarks across two representative tasks. The first is a text retrieval task utilizing the MSMARCO Passage Ranking dataset \[30\], where we sample 10,000 queries and use all passages from the training dataset as our test corpus. The second is a cross-modal text to image retrieval task based on the VL3-Syn \[39\] dataset, featuring 10,000 captions as queries and a corpus of 2,000,000 images. We adopt the Qwen3-VL-Embedding-2B model for experimentation and utilize MRR@10 as our primary evaluation metric. Furthermore, we provide a comprehensive analysis of index storage overhead and retrieval latency across varying embedding dimensions and quantization schemes to demonstrate the tradeoffs between accuracy and efficiency.
+To evaluate the practical impact of these strategies on retrieval performance, we conduct benchmarks across two representative tasks. The first is a text retrieval task utilizing the MSMARCO Passage Ranking dataset [30], where we sample 10,000 queries and use all passages from the training dataset as our test corpus. The second is a cross-modal text to image retrieval task based on the VL3-Syn [39] dataset, featuring 10,000 captions as queries and a corpus of 2,000,000 images. We adopt the Qwen3-VL-Embedding-2B model for experimentation and utilize MRR@10 as our primary evaluation metric. Furthermore, we provide a comprehensive analysis of index storage overhead and retrieval latency across varying embedding dimensions and quantization schemes to demonstrate the tradeoffs between accuracy and efficiency.
 
 As illustrated in Figure 6, we observe consistent patterns in both text retrieval and text to image cross-modal retrieval. Regarding embedding dimensionality, retrieval performance degrades as dimensions decrease; however, within a reasonable range, this degradation is acceptable given the substantial savings in storage and retrieval latency. For instance, in text retrieval tasks, reducing the embedding dimension from 1024 to 512 results in only a 1.4% decrease in retrieval performance while achieving 50% storage reduction and doubling retrieval speed. Regarding embedding quantization, we find that int8 quantization preserves retrieval performance with negligible degradation, whereas binary quantization significantly impairs retrieval effectiveness. Moreover, this performance loss becomes increasingly pronounced as embedding dimensionality decreases.
 
@@ -892,17 +876,7 @@ We first analyzed the distribution of image/video resolutions and frame counts a
 <caption>Table 6: Performance of Qwen3-VL-Embedding-2B across different training stages on the MMEB-V2. </caption>
 <thead>
 <tr>
-<th style="text-align: left;"><table>
-<caption>Table 6: Performance of Qwen3-VL-Embedding-2B across different training stages on the MMEB-V2. </caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Model</td>
-</tr>
-<tr>
-<td style="text-align: left;">Stage</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;">Model<br>Stage</th>
 <th style="text-align: center;"><strong>Image</strong></th>
 <th style="text-align: center;"><strong>Video</strong></th>
 <th style="text-align: center;"><strong>VisDoc</strong></th>
@@ -1028,13 +1002,13 @@ In this work, we present Qwen3-VL-Embedding and Qwen3-VL-Reranker, a state-of-th
 
 ## References
 
-[1] Xiang Huang, Hao Peng, Dongcheng Zou, Zhiwei Liu, Jianxin Li, Kay Liu, Jia Wu, Jianlin Su, and Philip S. Yu. Cosent: Consistent sentence embedding via similarity ranking. , 32:2800–2813, May 2024.
+[1] Xiang Huang, Hao Peng, Dongcheng Zou, Zhiwei Liu, Jianxin Li, Kay Liu, Jia Wu, Jianlin Su, and Philip S. Yu. Cosent: Consistent sentence embedding via similarity ranking. , 32:2800–2813, May 2024.
 
-[2] Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen. Lora: Low-rank adaptation of large language models. In *The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022*. OpenReview.net, 2022.
+[2] Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen. Lora: Low-rank adaptation of large language models. In *The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022*. OpenReview.net, 2022.
 
-[3] Shuai Bai, Yuxuan Cai, Ruizhe Chen, Keqin Chen, Xionghui Chen, Zesen Cheng, Lianghao Deng, Wei Ding, Chang Gao, Chunjiang Ge, Wenbin Ge, Zhifang Guo, Qidong Huang, Jie Huang, Fei Huang, Binyuan Hui, Shutong Jiang, Zhaohai Li, Mingsheng Li, Mei Li, Kaixin Li, Zicheng Lin, Junyang Lin, Xuejing Liu, Jiawei Liu, Chenglong Liu, Yang Liu, Dayiheng Liu, Shixuan Liu, Dunjie Lu, Ruilin Luo, Chenxu Lv, Rui Men, Lingchen Meng, Xuancheng Ren, Xingzhang Ren, Sibo Song, Yuchong Sun, Jun Tang, Jianhong Tu, Jianqiang Wan, Peng Wang, Pengfei Wang, Qiuyue Wang, Yuxuan Wang, Tianbao Xie, Yiheng Xu, Haiyang Xu, Jin Xu, Zhibo Yang, Mingkun Yang, Jianxin Yang, An Yang, Bowen Yu, Fei Zhang, Hang Zhang, Xi Zhang, Bo Zheng, Humen Zhong, Jingren Zhou, Fan Zhou, Jing Zhou, Yuanzhi Zhu, and Ke Zhu. Qwen3-vl technical report. , 2025.
+[3] Shuai Bai, Yuxuan Cai, Ruizhe Chen, Keqin Chen, Xionghui Chen, Zesen Cheng, Lianghao Deng, Wei Ding, Chang Gao, Chunjiang Ge, Wenbin Ge, Zhifang Guo, Qidong Huang, Jie Huang, Fei Huang, Binyuan Hui, Shutong Jiang, Zhaohai Li, Mingsheng Li, Mei Li, Kaixin Li, Zicheng Lin, Junyang Lin, Xuejing Liu, Jiawei Liu, Chenglong Liu, Yang Liu, Dayiheng Liu, Shixuan Liu, Dunjie Lu, Ruilin Luo, Chenxu Lv, Rui Men, Lingchen Meng, Xuancheng Ren, Xingzhang Ren, Sibo Song, Yuchong Sun, Jun Tang, Jianhong Tu, Jianqiang Wan, Peng Wang, Pengfei Wang, Qiuyue Wang, Yuxuan Wang, Tianbao Xie, Yiheng Xu, Haiyang Xu, Jin Xu, Zhibo Yang, Mingkun Yang, Jianxin Yang, An Yang, Bowen Yu, Fei Zhang, Hang Zhang, Xi Zhang, Bo Zheng, Humen Zhong, Jingren Zhou, Fan Zhou, Jing Zhou, Yuanzhi Zhu, and Ke Zhu. Qwen3-vl technical report. , 2025.
 
-[4] Yauhen Babakhin, Radek Osmulski, Ronay Ak, Gabriel Moreira, Mengyao Xu, Benedikt Schifferer, Bo Liu, and Even Oldridge. Llama-embed-nemotron-8b: A universal text embedding model for multilingual and cross-lingual tasks, 2025.
+[4] Yauhen Babakhin, Radek Osmulski, Ronay Ak, Gabriel Moreira, Mengyao Xu, Benedikt Schifferer, Bo Liu, and Even Oldridge. Llama-embed-nemotron-8b: A universal text embedding model for multilingual and cross-lingual tasks, 2025.
 
 [5] Yoshua Bengio, Nicholas Léonard, and Aaron Courville. Estimating or propagating gradients through stochastic neurons for conditional computation. , 2013.
 
@@ -1042,75 +1016,75 @@ In this work, we present Qwen3-VL-Embedding and Qwen3-VL-Reranker, a state-of-th
 
 [7] Ziqi Dai, Xin Zhang, Mingxin Li, Yanzhao Zhang, Dingkun Long, Pengjun Xie, Meishan Zhang, Wenjie Li, and Min Zhang. Supervised fine-tuning or contrastive learning? towards better multimodal llm reranking. , 2025.
 
-[8] Kenneth Enevoldsen, Isaac Chung, Imene Kerboua, Márton Kardos, Ashwin Mathur, David Stap, Jay Gala, Wissam Siblini, Dominik Krzeminski, Genta Indra Winata, et al. Mmteb: Massive multilingual text embedding benchmark. In *International Conference on Learning Representations*. International Conference on Learning Representations, 2025.
+[8] Kenneth Enevoldsen, Isaac Chung, Imene Kerboua, Márton Kardos, Ashwin Mathur, David Stap, Jay Gala, Wissam Siblini, Dominik Krzeminski, Genta Indra Winata, et al. Mmteb: Massive multilingual text embedding benchmark. In *International Conference on Learning Representations*. International Conference on Learning Representations, 2025.
 
-[9] Kenneth Enevoldsen, Isaac Chung, Imene Kerboua, Márton Kardos, Ashwin Mathur, David Stap, Jay Gala, Wissam Siblini, Dominik Krzemiński, Genta Indra Winata, Saba Sturua, Saiteja Utpala, Mathieu Ciancone, Marion Schaeffer, Gabriel Sequeira, Diganta Misra, Shreeya Dhakal, Jonathan Rystrøm, Roman Solomatin, Ömer Çağatan, Akash Kundu, Martin Bernstorff, Shitao Xiao, Akshita Sukhlecha, Bhavish Pahwa, Rafał Poświata, Kranthi Kiran GV, Shawon Ashraf, Daniel Auras, Björn Plüster, Jan Philipp Harries, Loïc Magne, Isabelle Mohr, Mariya Hendriksen, Dawei Zhu, Hippolyte Gisserot-Boukhlef, Tom Aarsen, Jan Kostkan, Konrad Wojtasik, Taemin Lee, Marek Šuppa, Crystina Zhang, Roberta Rocca, Mohammed Hamdy, Andrianos Michail, John Yang, Manuel Faysse, Aleksei Vatolin, Nandan Thakur, Manan Dey, Dipam Vasani, Pranjal Chitale, Simone Tedeschi, Nguyen Tai, Artem Snegirev, Michael Günther, Mengzhou Xia, Weijia Shi, Xing Han Lù, Jordan Clive, Gayatri Krishnakumar, Anna Maksimova, Silvan Wehrli, Maria Tikhonova, Henil Panchal, Aleksandr Abramov, Malte Ostendorff, Zheng Liu, Simon Clematide, Lester James Miranda, Alena Fenogenova, Guangyu Song, Ruqiya Bin Safi, Wen-Ding Li, Alessia Borghini, Federico Cassano, Hongjin Su, Jimmy Lin, Howard Yen, Lasse Hansen, Sara Hooker, Chenghao Xiao, Vaibhav Adlakha, Orion Weller, Siva Reddy, and Niklas Muennighoff. Mmteb: Massive multilingual text embedding benchmark, 2025.
+[9] Kenneth Enevoldsen, Isaac Chung, Imene Kerboua, Márton Kardos, Ashwin Mathur, David Stap, Jay Gala, Wissam Siblini, Dominik Krzemiński, Genta Indra Winata, Saba Sturua, Saiteja Utpala, Mathieu Ciancone, Marion Schaeffer, Gabriel Sequeira, Diganta Misra, Shreeya Dhakal, Jonathan Rystrøm, Roman Solomatin, Ömer Çağatan, Akash Kundu, Martin Bernstorff, Shitao Xiao, Akshita Sukhlecha, Bhavish Pahwa, Rafał Poświata, Kranthi Kiran GV, Shawon Ashraf, Daniel Auras, Björn Plüster, Jan Philipp Harries, Loïc Magne, Isabelle Mohr, Mariya Hendriksen, Dawei Zhu, Hippolyte Gisserot-Boukhlef, Tom Aarsen, Jan Kostkan, Konrad Wojtasik, Taemin Lee, Marek Šuppa, Crystina Zhang, Roberta Rocca, Mohammed Hamdy, Andrianos Michail, John Yang, Manuel Faysse, Aleksei Vatolin, Nandan Thakur, Manan Dey, Dipam Vasani, Pranjal Chitale, Simone Tedeschi, Nguyen Tai, Artem Snegirev, Michael Günther, Mengzhou Xia, Weijia Shi, Xing Han Lù, Jordan Clive, Gayatri Krishnakumar, Anna Maksimova, Silvan Wehrli, Maria Tikhonova, Henil Panchal, Aleksandr Abramov, Malte Ostendorff, Zheng Liu, Simon Clematide, Lester James Miranda, Alena Fenogenova, Guangyu Song, Ruqiya Bin Safi, Wen-Ding Li, Alessia Borghini, Federico Cassano, Hongjin Su, Jimmy Lin, Howard Yen, Lasse Hansen, Sara Hooker, Chenghao Xiao, Vaibhav Adlakha, Orion Weller, Siva Reddy, and Niklas Muennighoff. Mmteb: Massive multilingual text embedding benchmark, 2025.
 
-[10] Steven K Esser, Jeffrey L McKinstry, Deepika Bablani, Rathinakumar Appuswamy, and Dharmendra S Modha. Learned step size quantization. In *International Conference on Learning Representations*, 2020.
+[10] Steven K Esser, Jeffrey L McKinstry, Deepika Bablani, Rathinakumar Appuswamy, and Dharmendra S Modha. Learned step size quantization. In *International Conference on Learning Representations*, 2020.
 
 [11] Manuel Faysse, Hugues Sibille, Tony Wu, Bilel Omrani, Gautier Viaud, Céline Hudelot, and Pierre Colombo. Colpali: Efficient document retrieval with vision language models. In *ICLR*, 2025.
 
-[12] Chenghan Fu, Daoze Zhang, Yukang Lin, Zhanheng Nie, Xiang Zhang, Jianyu Liu, Yueran Liu, Wanxian Guan, Pengjie Wang, Jian Xu, et al. Moon embedding: Multimodal representation learning for e-commerce search advertising. , 2025.
+[12] Chenghan Fu, Daoze Zhang, Yukang Lin, Zhanheng Nie, Xiang Zhang, Jianyu Liu, Yueran Liu, Wanxian Guan, Pengjie Wang, Jian Xu, et al. Moon embedding: Multimodal representation learning for e-commerce search advertising. , 2025.
 
 [13] Yash Goyal, Tejas Khot, Douglas Summers-Stay, Dhruv Batra, and Devi Parikh. Making the v in vqa matter: Elevating the role of image understanding in visual question answering. In *Proceedings of the IEEE conference on computer vision and pattern recognition*, pages 6904–6913, 2017.
 
-[14] Michael Günther, Saba Sturua, Mohammad Kalim Akram, Isabelle Mohr, Andrei Ungureanu, Sedigheh Eslami, Scott Martens, Bo Wang, Nan Wang, and Han Xiao. jina-embeddings-v4: Universal embeddings for multimodal multilingual retrieval, 2025.
+[14] Michael Günther, Saba Sturua, Mohammad Kalim Akram, Isabelle Mohr, Andrei Ungureanu, Sedigheh Eslami, Scott Martens, Bo Wang, Nan Wang, and Han Xiao. jina-embeddings-v4: Universal embeddings for multimodal multilingual retrieval, 2025.
 
-[15] Xin Huang and Kye Min Tan. Beyond text: Unlocking true multimodal, end-to-end rag with tomoro colqwen3, 2025.
+[15] Xin Huang and Kye Min Tan. Beyond text: Unlocking true multimodal, end-to-end rag with tomoro colqwen3, 2025.
 
-[16] Aaron Hurst, Adam Lerer, Adam P Goucher, Adam Perelman, Aditya Ramesh, Aidan Clark, AJ Ostrow, Akila Welihinda, Alan Hayes, Alec Radford, et al. Gpt-4o system card. , 2024.
+[16] Aaron Hurst, Adam Lerer, Adam P Goucher, Adam Perelman, Aditya Ramesh, Aidan Clark, AJ Ostrow, Akila Welihinda, Alan Hayes, Alec Radford, et al. Gpt-4o system card. , 2024.
 
 [17] Weijian Jian, Yajun Zhang, Dawei Liang, Chunyu Xie, Yixiao He, Dawei Leng, and Yuhui Yin. Rzenembed: Towards comprehensive multimodal retrieval. , 2025.
 
-[18] Ting Jiang, Minghui Song, Zihan Zhang, Haizhen Huang, Weiwei Deng, Feng Sun, Qi Zhang, Deqing Wang, and Fuzhen Zhuang. E5-v: Universal embeddings with multimodal large language models. , 2024.
+[18] Ting Jiang, Minghui Song, Zihan Zhang, Haizhen Huang, Weiwei Deng, Feng Sun, Qi Zhang, Deqing Wang, and Fuzhen Zhuang. E5-v: Universal embeddings with multimodal large language models. , 2024.
 
 [19] Ziyan Jiang, Rui Meng, Xinyi Yang, Semih Yavuz, Yingbo Zhou, and Wenhu Chen. Vlm2vec: Training vision-language models for massive multimodal embedding tasks. In *ICLR*, 2025.
 
-[20] Alex Krizhevsky, Geoffrey Hinton, et al. Learning multiple layers of features from tiny images. .
+[20] Alex Krizhevsky, Geoffrey Hinton, et al. Learning multiple layers of features from tiny images. .
 
-[21] Aditya Kusupati, Gantavya Bhatt, Aniket Rege, Matthew Wallingford, Aditya Sinha, Vivek Ramanujan, William Howard-Snyder, Kaifeng Chen, Sham Kakade, Prateek Jain, et al. Matryoshka representation learning. , 35:30233–30249, 2022.
+[21] Aditya Kusupati, Gantavya Bhatt, Aniket Rege, Matthew Wallingford, Aditya Sinha, Vivek Ramanujan, William Howard-Snyder, Kaifeng Chen, Sham Kakade, Prateek Jain, et al. Matryoshka representation learning. , 35:30233–30249, 2022.
 
 [22] Chankyu Lee, Rajarshi Roy, Mengyao Xu, Jonathan Raiman, Mohammad Shoeybi, Bryan Catanzaro, and Wei Ping. Nv-embed: Improved techniques for training llms as generalist embedding models. , 2024.
 
-[23] Jinhyuk Lee, Feiyang Chen, Sahil Dua, Daniel Cer, Madhuri Shanbhogue, Iftekhar Naim, Gustavo Hernández Ábrego, Zhe Li, Kaifeng Chen, Henrique Schechter Vera, et al. Gemini embedding: Generalizable embeddings from gemini. , 2025.
+[23] Jinhyuk Lee, Feiyang Chen, Sahil Dua, Daniel Cer, Madhuri Shanbhogue, Iftekhar Naim, Gustavo Hernández Ábrego, Zhe Li, Kaifeng Chen, Henrique Schechter Vera, et al. Gemini embedding: Generalizable embeddings from gemini. , 2025.
 
 [24] Zehan Li, Xin Zhang, Yanzhao Zhang, Dingkun Long, Pengjun Xie, and Meishan Zhang. Towards general text embeddings with multi-stage contrastive learning. , 2023.
 
 [25] Mingxin Li, Zhijie Nie, Yanzhao Zhang, Dingkun Long, Richong Zhang, and Pengjun Xie. Improving general text embedding model: Tackling task conflict and data imbalance through model merging. , 2024.
 
-[26] Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva Ramanan, Piotr Dollár, and C Lawrence Zitnick. Microsoft coco: Common objects in context. In *European conference on computer vision*, pages 740–755. Springer, 2014.
+[26] Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva Ramanan, Piotr Dollár, and C Lawrence Zitnick. Microsoft coco: Common objects in context. In *European conference on computer vision*, pages 740–755. Springer, 2014.
 
-[27] Muhammad Arslan Manzoor, Sarah Albarri, Ziting Xian, Zaiqiao Meng, Preslav Nakov, and Shangsong Liang. Multimodality representation learning: A survey on evolution, pretraining and its applications. , 20(3):1–34, 2023.
+[27] Muhammad Arslan Manzoor, Sarah Albarri, Ziting Xian, Zaiqiao Meng, Preslav Nakov, and Shangsong Liang. Multimodality representation learning: A survey on evolution, pretraining and its applications. , 20(3):1–34, 2023.
 
 [28] Lang Mei, Siyu Mo, Zhihan Yang, and Chong Chen. A survey of multimodal retrieval-augmented generation. , 2025.
 
-[29] Rui Meng, Ziyan Jiang, Ye Liu, Mingyi Su, Xinyi Yang, Yuepeng Fu, Can Qin, Zeyuan Chen, Ran Xu, Caiming Xiong, et al. Vlm2vec-v2: Advancing multimodal embedding for videos, images, and visual documents. , 2025.
+[29] Rui Meng, Ziyan Jiang, Ye Liu, Mingyi Su, Xinyi Yang, Yuepeng Fu, Can Qin, Zeyuan Chen, Ran Xu, Caiming Xiong, et al. Vlm2vec-v2: Advancing multimodal embedding for videos, images, and visual documents. , 2025.
 
-[30] Payal Bajaj, Daniel Campos, Nick Craswell, Li Deng, Jianfeng Gao, Xiaodong Liu, Rangan Majumder, Andrew McNamara, Bhaskar Mitra, Tri Nguyen, et al. Ms marco: A human generated machine reading comprehension dataset. , 2016.
+[30] Payal Bajaj, Daniel Campos, Nick Craswell, Li Deng, Jianfeng Gao, Xiaodong Liu, Rangan Majumder, Andrew McNamara, Bhaskar Mitra, Tri Nguyen, et al. Ms marco: A human generated machine reading comprehension dataset. , 2016.
 
 [31] Niklas Muennighoff, Hongjin Su, Liang Wang, Nan Yang, Furu Wei, Tao Yu, Amanpreet Singh, and Douwe Kiela. Generative representational instruction tuning, 2024.
 
 [32] Nomic Team. Nomic embed multimodal: Interleaved text, image, and screenshots for visual document retrieval, 2025.
 
-[33] Aaron van den Oord, Yazhe Li, and Oriol Vinyals. Representation learning with contrastive predictive coding. , 2018.
+[33] Aaron van den Oord, Yazhe Li, and Oriol Vinyals. Representation learning with contrastive predictive coding. , 2018.
 
-[34] Yanzhao Zhang, Mingxin Li, Dingkun Long, Xin Zhang, Huan Lin, Baosong Yang, Pengjun Xie, An Yang, Dayiheng Liu, Junyang Lin, Fei Huang, and Jingren Zhou. Qwen3 embedding: Advancing text embedding and reranking through foundation models. , 2025.
+[34] Yanzhao Zhang, Mingxin Li, Dingkun Long, Xin Zhang, Huan Lin, Baosong Yang, Pengjun Xie, An Yang, Dayiheng Liu, Junyang Lin, Fei Huang, and Jingren Zhou. Qwen3 embedding: Advancing text embedding and reranking through foundation models. , 2025.
 
-[35] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learning transferable visual models from natural language supervision. In *International conference on machine learning*, pages 8748–8763. PmLR, 2021.
+[35] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learning transferable visual models from natural language supervision. In *International conference on machine learning*, pages 8748–8763. PmLR, 2021.
 
 [36] Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Liang. Squad: 100,000+ questions for machine comprehension of text. , 2016.
 
 [37] Joshua Robinson, Ching-Yao Chuang, Suvrit Sra, and Stefanie Jegelka. Contrastive learning with hard negative samples. In *International Conference on Learning Representations (ICLR)*, 2021.
 
-[38] Khurram Soomro, Amir Roshan Zamir, and Mubarak Shah. Ucf101: A dataset of 101 human actions classes from videos in the wild. , 2012.
+[38] Khurram Soomro, Amir Roshan Zamir, and Mubarak Shah. Ucf101: A dataset of 101 human actions classes from videos in the wild. , 2012.
 
-[39] Boqiang Zhang, Kehan Li, Zesen Cheng, Zhiqiang Hu, Yuqian Yuan, Guanzheng Chen, Sicong Leng, Yuming Jiang, Hang Zhang, Xin Li, et al. Videollama 3: Frontier multimodal foundation models for image and video understanding. , 2025.
+[39] Boqiang Zhang, Kehan Li, Zesen Cheng, Zhiqiang Hu, Yuqian Yuan, Guanzheng Chen, Sicong Leng, Yuming Jiang, Hang Zhang, Xin Li, et al. Videollama 3: Frontier multimodal foundation models for image and video understanding. , 2025.
 
 [40] Liang Wang, Nan Yang, Xiaolong Huang, Binxing Jiao, Linjun Yang, Daxin Jiang, Rangan Majumder, and Furu Wei. Text embeddings by weakly-supervised contrastive pre-training. , 2022.
 
 [41] Liang Wang, Nan Yang, Xiaolong Huang, Linjun Yang, Rangan Majumder, and Furu Wei. Multilingual e5 text embeddings: A technical report. , 2024.
 
-[42] Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, et al. Qwen2-vl: Enhancing vision-language model’s perception of the world at any resolution. , 2024.
+[42] Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, et al. Qwen2-vl: Enhancing vision-language model’s perception of the world at any resolution. , 2024.
 
 [43] Junbin Xiao, Xindi Shang, Angela Yao, and Tat-Seng Chua. Next-qa: Next phase of question-answering to explaining temporal actions. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pages 9777–9786, 2021.
 
@@ -1124,131 +1098,121 @@ In this work, we present Qwen3-VL-Embedding and Qwen3-VL-Reranker, a state-of-th
 
 [48] Xinping Zhao, Xinshuo Hu, Zifei Shan, Shouzheng Huang, Yao Zhou, Xin Zhang, Zetian Sun, Zhenyu Liu, Dongfang Li, Xinyuan Wei, Youcheng Pan, Yang Xiang, Meishan Zhang, Haofen Wang, Jun Yu, Baotian Hu, and Min Zhang. Kalm-embedding-v2: Superior training techniques and data inspire a versatile embedding model, 2025.
 
-[49] Junjie Zhou, Yongping Xiong, Zheng Liu, Ze Liu, Shitao Xiao, Yueze Wang, Bo Zhao, Chen Jason Zhang, and Defu Lian. Megapairs: Massive data synthesis for universal multimodal retrieval. In *Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 19076–19095, 2025.
+[49] Junjie Zhou, Yongping Xiong, Zheng Liu, Ze Liu, Shitao Xiao, Yueze Wang, Bo Zhao, Chen Jason Zhang, and Defu Lian. Megapairs: Massive data synthesis for universal multimodal retrieval. In *Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 19076–19095, 2025.
 
 # A Dataset Examples
 
-l Z **Dataset** & Docmatix\
-**Instruction** & Find a screenshot that relevant to the user’s question.\
+**Dataset:** Docmatix  
+**Instruction:** Find a screenshot that relevant to the user’s question.
 
-l Z p0cm **Queries ($Q_i$)**\
-q_01 & &\
+**Queries ($Q_i$)**: q_01
 
-l p1.2cm Z **Corpus ($C_i$)**\
-d_01 & &\
-d_02 & &\
-d_03 & &\
+**Corpus ($C_i$)**: d_01, d_02, d_03
 
-l Z **Relevance ($R_i$)** & ` {q_01: ``pos: [d_01]``, neg: [d_02, d_03]}; `\
+**Relevance ($R_i$)**: `{q_01: pos: [d_01], neg: [d_02, d_03]};`
 
-l Z **Dataset** & MS-COCO\
-**Instruction** & Find an image caption describing the following everyday image.\
-
-l p8cm Z **Queries ($Q_i$)**\
-q_01 & &\
-
-l Z p0cm **Corpus ($C_i$)**\
-d_01 & &\
-d_02 & &\
-d_03 & &\
-
-l Z **Relevance ($R_i$)** & ` {q_01: ``pos: [d_01]``, neg: [d_02, d_03]}; `\
+**Dataset:** MS-COCO  
+**Instruction:** Find an image caption describing the following everyday image.
 
 # B Examples of Data Synthesis Prompts
 
 Image Question Answering Prompt
 
-    You are given an image. Your job is to create ONE high-quality multimodal training example for an Image Question Answering (IQA) dataset.
-    The final answer MUST be a single JSON object and nothing else.
+```text
+You are given an image. Your job is to create ONE high-quality multimodal training example for an Image Question Answering (IQA) dataset.
+The final answer MUST be a single JSON object and nothing else.
 
-    STEP 1 - Visual Description (less or equal than 500 {language} words)
-    - General scene summary and object-level details (attributes, positions, relations).
-    - Contextual features (environment, lighting, actions).
-    - Brainstorm the types of reasoning enabled (e.g., spatial, comparative, predictive).
+STEP 1 - Visual Description (less or equal than 500 {language} words)
+- General scene summary and object-level details (attributes, positions, relations).
+- Contextual features (environment, lighting, actions).
+- Brainstorm the types of reasoning enabled (e.g., spatial, comparative, predictive).
 
-    STEP 2 - Task Selection
-    Choose ONE task type from the list below that best fits the image content:
-    - Factoid Identification: Questions about specific entities, brands, or basic facts (e.g., "What brand is the watch?").
-    - Visual Reasoning: Questions requiring logical inference or analysis (e.g., "How many rats were fed the control diet?").
-    - OCR-based Data Extraction: Questions targeting text, tables, or document info (e.g., "Who is the author of the book?").
-    - Domain-specific Knowledge Inquiry: Questions requiring specialized background knowledge (e.g., "What style of architecture is this?").
+STEP 2 - Task Selection
+Choose ONE task type from the list below that best fits the image content:
+- Factoid Identification: Questions about specific entities, brands, or basic facts (e.g., "What brand is the watch?").
+- Visual Reasoning: Questions requiring logical inference or analysis (e.g., "How many rats were fed the control diet?").
+- OCR-based Data Extraction: Questions targeting text, tables, or document info (e.g., "Who is the author of the book?").
+- Domain-specific Knowledge Inquiry: Questions requiring specialized background knowledge (e.g., "What style of architecture is this?").
 
-    STEP 3 - Populate the Example
-    Fill every key below using double quotes. Do not add extra keys.
-    {
-     "description": "<STEP 1 output>",
-     "task_type": "<Task selected in STEP 2>",
-     "question": "<A visually grounded question in {language}>",
-     "positive_answer": "<Concise, correct answer in {language}>",
-     "hard_negative_answer": "<A plausible but deceptive incorrect answer in {language}>"
-    }
+STEP 3 - Populate the Example
+Fill every key below using double quotes. Do not add extra keys.
+{
+ "description": "<STEP 1 output>",
+ "task_type": "<Task selected in STEP 2>",
+ "question": "<A visually grounded question in {language}>",
+ "positive_answer": "<Concise, correct answer in {language}>",
+ "hard_negative_answer": "<A plausible but deceptive incorrect answer in {language}>"
+}
 
-    Hard Constraints:
-    - "task_type" must be exactly chosen from the list in STEP 2.
-    - Ensure the question is directly answerable from the visual or embedded textual content.
-    - Output ONLY the JSON object.
+Hard Constraints:
+- "task_type" must be exactly chosen from the list in STEP 2.
+- Ensure the question is directly answerable from the visual or embedded textual content.
+- Output ONLY the JSON object.
+```
 
 Video Classification Prompt
 
-    You are given a video. Your job is to create ONE high-quality multimodal training example for a video classification dataset.  
-    The final answer MUST be a single JSON object and nothing else.
+```text
+You are given a video. Your job is to create ONE high-quality multimodal training example for a video classification dataset.  
+The final answer MUST be a single JSON object and nothing else.
 
-    STEP 1 - Visual Analysis (less or equal than 300 {language} words)
-    - General overview of the video content.
-    - Identify primary actions, environmental settings, and the overall event type.
-    - Brainstorm potential ways this video could support the classification tasks listed in STEP 2.
+STEP 1 - Visual Analysis (less or equal than 300 {language} words)
+- General overview of the video content.
+- Identify primary actions, environmental settings, and the overall event type.
+- Brainstorm potential ways this video could support the classification tasks listed in STEP 2.
 
-    STEP 2 - Task Selection
-    Choose ONE task type from the list below that best fits the video:
-    - Activity Recognition: Identifying the main activity or action being performed.
-    - Scene Parsing: Determining the primary environment or setting of the video.
-    - Event Categorization: Classifying the video into a specific event type or intended purpose.
-    - Sentiment/Intent Analysis: Recognizing the dominant emotional tone or the sentiment expressed.
+STEP 2 - Task Selection
+Choose ONE task type from the list below that best fits the video:
+- Activity Recognition: Identifying the main activity or action being performed.
+- Scene Parsing: Determining the primary environment or setting of the video.
+- Event Categorization: Classifying the video into a specific event type or intended purpose.
+- Sentiment/Intent Analysis: Recognizing the dominant emotional tone or the sentiment expressed.
 
-    STEP 3 - Populate the Example
-    Fill every key below using double quotes. Do not add extra keys.
-    {
-      "description": "<STEP 1 output>",
-      "task_type": "<Task Selected in STEP 2>",
-      "label": "<Correct label in {language}>",
-      "misleading_label": "<Plausible but incorrect label in {language} for hard negative mining>"
-    }
+STEP 3 - Populate the Example
+Fill every key below using double quotes. Do not add extra keys.
+{
+  "description": "<STEP 1 output>",
+  "task_type": "<Task Selected in STEP 2>",
+  "label": "<Correct label in {language}>",
+  "misleading_label": "<Plausible but incorrect label in {language} for hard negative mining>"
+}
 
-    Hard Constraints:
-    - "task_type" must be exactly chosen from the list in STEP 2.
-    - "description", "label", and "misleading_label" must be in {language}.
-    - Output ONLY the JSON object—no extra text or explanations.
+Hard Constraints:
+- "task_type" must be exactly chosen from the list in STEP 2.
+- "description", "label", and "misleading_label" must be in {language}.
+- Output ONLY the JSON object—no extra text or explanations.
+```
 
 # C Model Applications and Examples
 
-In this section, we present several real-world application scenarios to demonstrate the practical utility of Qwen3-VL-Embedding. The showcases in Table Table 8 and Table 9 and Table 10 and Table 11 illustrate how the model handles diverse queries and complex visual data, providing a clearer understanding of its integration into downstream tasks.
+In this section, we present several real-world application scenarios to demonstrate the practical utility of Qwen3-VL-Embedding. The showcases in Table 8 and Table 9 and Table 10 and Table 11 illustrate how the model handles diverse queries and complex visual data, providing a clearer understanding of its integration into downstream tasks.
 
-l Y **Task** & **AG News \[46\]**\
-**Instruction** & Classify the news article.\
+**Task:** **AG News [46]**  
+**Instruction:** Classify the news article.
 
 | **Ex.** | **Query** | **Document** | **Sim.** |
 |:--------|:----------|:-------------|:--------:|
 | 1       |           |              |   0.55   |
 | 2       |           |              |   0.57   |
 
-l Y **Task** & **SQuAD \[36\]**\
-**Instruction** & Retrieve passages that answer this question.\
+**Task:** **SQuAD [36]**  
+**Instruction:** Retrieve passages that answer this question.
 
 | **Ex.** | **Query** | **Document** | **Sim.** |
 |:--------|:----------|:-------------|:--------:|
 | 1       |           |              |   0.81   |
 | 2       |           |              |   0.75   |
 
-l Y **Task** & **MS MARCO \[26\]**\
-**Instruction** & Retrieve relevant passages.\
+**Task:** **MS MARCO [26]**  
+**Instruction:** Retrieve relevant passages.
 
 | **Ex.** | **Query** | **Document** | **Sim.** |
 |:--------|:----------|:-------------|:--------:|
 | 1       |           |              |   0.77   |
 | 2       |           |              |   0.81   |
 
-l Y **Task** & **CIFAR-10 \[20\]**\
-**Instruction** & Classify the object in this image.\
+**Task:** **CIFAR-10 [20]**  
+**Instruction:** Classify the object in this image.
 
 | **Ex.** | **Query** | **Document** | **Sim.** |
 |:---|:---|:---|:--:|
@@ -1257,8 +1221,8 @@ l Y **Task** & **CIFAR-10 \[20\]**\
 | 2 |  |  |  |
 | ![image](images/b64334d59ceb32bea86631117e6809a13595c1c1db0d4394955a2d96119c24ba.webp) |  | 0.69 |  |
 
-l Y **Task** & **VQAv2 \[13\]**\
-**Instruction** & Find the answer to this question about the image.\
+**Task:** **VQAv2 [13]**  
+**Instruction:** Find the answer to this question about the image.
 
 | **Ex.** | **Query** | **Document** | **Sim.** |
 |:---|:---|:---|:--:|
@@ -1269,8 +1233,8 @@ l Y **Task** & **VQAv2 \[13\]**\
 |  |  |  |  |
 | ![image](images/dc63fb97a77f6caad5826ad437056f88457acffa91127156fe47ae485f60c682.webp) |  | 0.67 |  |
 
-l Y **Task** & **MS COCO \[26\]**\
-**Instruction** & Find images matching this description.\
+**Task:** **MS COCO [26]**  
+**Instruction:** Find images matching this description.
 
 | **Ex.** | **Query** | **Document** | **Sim.** |
 |:---|:---|:---|:--:|
@@ -1279,16 +1243,16 @@ l Y **Task** & **MS COCO \[26\]**\
 | 2 |  |  |  |
 | ![image](images/cbb0f9ba12b206db57ecade64ee0f22e026c65b6824b18fb358dc15657444a62.webp) | 0.46 |  |  |
 
-l Y **Task** & **UCF101 \[38\]**\
-**Instruction** & Classify the action in this video.\
+**Task:** **UCF101 [38]**  
+**Instruction:** Classify the action in this video.
 
 | **Ex.** | **Query** | **Document** | **Sim.** |
 |:---|:---|:---|:--:|
 | 1 |  |  |  |
 | ![image](images/230b322b836e1b730135415838fe68319c57fec61dd365f3b3d99846456259a0.webp) |  | 0.66 |  |
 
-l Y **Task** & **NExTQA \[43\]**\
-**Instruction** & Find the answer to this question about the video.\
+**Task:** **NExTQA [43]**  
+**Instruction:** Find the answer to this question about the video.
 
 | **Ex.** | **Query** | **Document** | **Sim.** |
 |:---|:---|:---|:--:|
@@ -1296,16 +1260,16 @@ l Y **Task** & **NExTQA \[43\]**\
 |  |  |  |  |
 | ![image](images/36b9618c38402e8f8d888e33664fda143f42848b31ca834352fdcb18861ac5a0.webp) |  | 0.64 |  |
 
-l Y **Task** & **MST-VTT \[44\]**\
-**Instruction** & Find videos matching this description.\
+**Task:** **MST-VTT [44]**  
+**Instruction:** Find videos matching this description.
 
 | **Ex.** | **Query** | **Document** | **Sim.** |
 |:---|:---|:---|:--:|
 | 1 |  |  |  |
 | ![image](images/972c884c8f28b927bb866eaf90929b8a2f2e1ebb65f70197cad19fc79efc3b98.webp) | 0.80 |  |  |
 
-l Y **Task** & **ViDoRe_ArxivQA \[11\]**\
-**Instruction** & Find documents that answer this question.\
+**Task:** **ViDoRe_ArxivQA [11]**  
+**Instruction:** Find documents that answer this question.
 
 | **Ex.** | **Query** | **Document** | **Sim.** |
 |:---|:---|:---|:--:|

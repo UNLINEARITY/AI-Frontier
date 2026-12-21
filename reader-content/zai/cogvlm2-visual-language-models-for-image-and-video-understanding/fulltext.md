@@ -32,13 +32,13 @@ In recent years, large language models (LLMs) have demonstrated increasingly pow
 
 Since April 2023, CogVLM Team are actively engaged in the research of visual language models. As shown in Figure 1, we have successively **open-sourced** a family of visual language models covering a wide range of modalities and capabilities including image understanding, video understanding, visual grounding, GUI (Graphical User Interfaces) agent, etc.
 
-As our initial effort in developing a visual language model, **VisualGLM** is the first open-source multi-modal dialog language model that supports both Chinese and English. The model is built on an architecture similar to BLIP-2 \[33\] and is trained based on the ChatGLM-6B.
+As our initial effort in developing a visual language model, **VisualGLM** is the first open-source multi-modal dialog language model that supports both Chinese and English. The model is built on an architecture similar to BLIP-2 [33] and is trained based on the ChatGLM-6B.
 
-While VLMs are all built upon powerful LLMs, we have observed that VLMs typically employ shallow alignment techniques to connect image features with the LLM, which hinders deep integration and understanding between visual and linguistic modalities. To overcome this, we proposed **CogVLM** \[78\] and its grounding version **CogVLM-grounding**. CogVLM features the design of visual experts, which enables a deep fusion of vision language features without sacrificing natural language performance.
+While VLMs are all built upon powerful LLMs, we have observed that VLMs typically employ shallow alignment techniques to connect image features with the LLM, which hinders deep integration and understanding between visual and linguistic modalities. To overcome this, we proposed **CogVLM** [78] and its grounding version **CogVLM-grounding**. CogVLM features the design of visual experts, which enables a deep fusion of vision language features without sacrificing natural language performance.
 
-To explore VLM’s application in the domain of GUI agents, we proposed **CogAgent** \[20\] based on CogVLM’s robust visual understanding capabilities. We propose a high-resolution cross-module to efficiently enhance the image resolution processed by the model to $1120 \times 1120$ pixels, thereby improving its text recognition and GUI comprehension abilities.
+To explore VLM’s application in the domain of GUI agents, we proposed **CogAgent** [20] based on CogVLM’s robust visual understanding capabilities. We propose a high-resolution cross-module to efficiently enhance the image resolution processed by the model to $1120 \times 1120$ pixels, thereby improving its text recognition and GUI comprehension abilities.
 
-To further boost the visual understanding capability, we proposed the **CogVLM2** (CogVLM2-LLaMA3-8B) model based on LLaMA3-8B and the **GLM-4V-9B** model based on GLM-4-9B. Both CogVLM2 and GLM-4V share nearly the same enhanced training recipe, while the only difference is that CogVLM2 adopts visual expert to preserve language capability while GLM-4V uses text-image co-training. CogVLM2 has surpassed many latest closed-source models in natural image understanding and OCR capabilities, achieving top scores on various benchmarks including MMBench \[45\], VCR \[92\], MM-Vet \[86\], TextVQA \[72\], DocVQA \[61\], and ChartQA \[58\]. GLM-4V-9B complemented CogVLM2’s performance, excelling in OCRbench with the highest score among all models. It also showed strong results in MMStar \[11\], AI2D \[26\] and MMMU \[88\], often outperforming other open-source models. These results demonstrate the versatility and effectiveness of both models across a wide range of visual understanding tasks.
+To further boost the visual understanding capability, we proposed the **CogVLM2** (CogVLM2-LLaMA3-8B) model based on LLaMA3-8B and the **GLM-4V-9B** model based on GLM-4-9B. Both CogVLM2 and GLM-4V share nearly the same enhanced training recipe, while the only difference is that CogVLM2 adopts visual expert to preserve language capability while GLM-4V uses text-image co-training. CogVLM2 has surpassed many latest closed-source models in natural image understanding and OCR capabilities, achieving top scores on various benchmarks including MMBench [45], VCR [92], MM-Vet [86], TextVQA [72], DocVQA [61], and ChartQA [58]. GLM-4V-9B complemented CogVLM2’s performance, excelling in OCRbench with the highest score among all models. It also showed strong results in MMStar [11], AI2D [26] and MMMU [88], often outperforming other open-source models. These results demonstrate the versatility and effectiveness of both models across a wide range of visual understanding tasks.
 
 To extend CogVLM family’s modality to video, recently we proposed **CogVLM2-Video** . We propose an automated temporal grounding data construction method based on visual models, and introduce multi-frame video images and timestamps as encoder inputs. CogVLM2-Video not only achieves state-of-the-art performance on public video understanding benchmarks but also excels in video captioning and temporal grounding, providing a powerful tool for subsequent tasks such as video generation and video summarization.
 
@@ -54,17 +54,17 @@ It is noteworthy that we have open-sourced all the aforementioned VLM models to 
 
 # 2 The CogVLM2 Family
 
-The CogVLM family of models comprises four key components: a Vision Transformer (ViT \[3\]) encoder, an adapter, a language model, and an optional visual expert module. Table 1 provides a comparison of different model architectures within the CogVLM series. Figure 2 shows the overall architecture of all CogVLM2 models including CogVLM2, CogVLM2-Video and GLM-4V.
+The CogVLM family of models comprises four key components: a Vision Transformer (ViT [3]) encoder, an adapter, a language model, and an optional visual expert module. Table 1 provides a comparison of different model architectures within the CogVLM series. Figure 2 shows the overall architecture of all CogVLM2 models including CogVLM2, CogVLM2-Video and GLM-4V.
 
-The ViT encoder transforms discrete raw image inputs into continuous image features rich in semantic content. We employ the state-of-the-art EVA-CLIP \[74\] model as our image encoder, which demonstrates robust performance across various language model sizes and architectural designs.
+The ViT encoder transforms discrete raw image inputs into continuous image features rich in semantic content. We employ the state-of-the-art EVA-CLIP [74] model as our image encoder, which demonstrates robust performance across various language model sizes and architectural designs.
 
-The adapter serves as a bridge between visual and linguistic features. While existing approaches like BLIP-2 \[33\] and Qwen-VL \[5\] utilize Q-former for feature alignment, and models such as LLaVA \[43\] and PaLI \[13\] implement a linear layer for this purpose, both methods have limitations. Q-former significantly reduces image sequence length but introduces lossy transformation, sacrificing image details and spatial information. Conversely, LLaVA’s linear mapping, though simple and effective, suffers from computational inefficiency due to extended image sequences and the limited expressive capacity of a single linear layer.
+The adapter serves as a bridge between visual and linguistic features. While existing approaches like BLIP-2 [33] and Qwen-VL [5] utilize Q-former for feature alignment, and models such as LLaVA [43] and PaLI [13] implement a linear layer for this purpose, both methods have limitations. Q-former significantly reduces image sequence length but introduces lossy transformation, sacrificing image details and spatial information. Conversely, LLaVA’s linear mapping, though simple and effective, suffers from computational inefficiency due to extended image sequences and the limited expressive capacity of a single linear layer.
 
-To address these challenges, our adapter incorporates a 2$\times$2 convolutional layer followed by a SwiGLU \[71\] module. This design reduces the sequence length output by the ViT to one-quarter of its original size through the convolutional layer. Subsequently, the SwiGLU module aligns these features with linguistic representations, achieving a near-lossless transformation that preserves critical image information while enhancing computational efficiency.
+To address these challenges, our adapter incorporates a 2$\times$2 convolutional layer followed by a SwiGLU [71] module. This design reduces the sequence length output by the ViT to one-quarter of its original size through the convolutional layer. Subsequently, the SwiGLU module aligns these features with linguistic representations, achieving a near-lossless transformation that preserves critical image information while enhancing computational efficiency.
 
 #### CogVLM2
 
-Similar to the first generation of CogVLM, CogVLM2 features the architecture of visual expert in both the attention and FFN module. This architectural innovation facilitates a deep fusion of visual and linguistic features while preserving the model’s inherent language capabilities. For a comprehensive analysis of this implementation, readers are referred to the CogVLM study \[78\]. Different from the first generation model, CogVLM2 further adopts 2$\times$2 downsampling module to increase input resolution while preserving efficiency, and using LLaMA3-8B as the LLM backbone. Besides, we continuously enhance the pre-training as well as post-training data from both diversity and quality aspects, which is detailed in Sec 3.1 and Sec 4.1.
+Similar to the first generation of CogVLM, CogVLM2 features the architecture of visual expert in both the attention and FFN module. This architectural innovation facilitates a deep fusion of visual and linguistic features while preserving the model’s inherent language capabilities. For a comprehensive analysis of this implementation, readers are referred to the CogVLM study [78]. Different from the first generation model, CogVLM2 further adopts 2$\times$2 downsampling module to increase input resolution while preserving efficiency, and using LLaMA3-8B as the LLM backbone. Besides, we continuously enhance the pre-training as well as post-training data from both diversity and quality aspects, which is detailed in Sec 3.1 and Sec 4.1.
 
 | **Model** | **Parameters** | **Image Encoder** | **LLM Backbone** | **Adapter** | **Visual Expert** |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -79,11 +79,11 @@ Table 1: Comparison of different model architectures. CA denotes cross attention
 
 #### CogVLM2-Video
 
-Currently, the mainstream approach in video understanding involves using image encoders to extract frames from videos, encoding them, and then designing encoding compression modules (e.g., temporal pooling \[53, 81\] or Q-Former modules \[90, 35\]) to compress the video encoding information before inputting it into a large language model (LLM) for joint understanding with textual inputs. Although this method effectively compresses video information, it causes the model to lose temporal awareness, preventing it from accurately associating video frames with precise timestamps. Consequently, the model lacks the capability for temporal localization, timestamp detection, and summarizing key moments. Additionally, video understanding models trained with existing temporal grounding annotated data are limited by the data’s scope and the fixed format of question-answering \[79, 51, 67, 39\], resulting in a lack of open-domain question-answering and processing capabilities. To address these issues, we propose CogVLM2-Video, an extended video model based on the CogVLM2 image understanding model. This model not only achieves state-of-the-art performance in open-domain question-answering but also perceives timestamp information within videos, enabling temporal localization and related question-answering. Specifically, we extract frames from the input video segments and annotate them with timestamp information, allowing the subsequent language model to accurately know the exact time each frame corresponds to in the original video.
+Currently, the mainstream approach in video understanding involves using image encoders to extract frames from videos, encoding them, and then designing encoding compression modules (e.g., temporal pooling [53, 81] or Q-Former modules [90, 35]) to compress the video encoding information before inputting it into a large language model (LLM) for joint understanding with textual inputs. Although this method effectively compresses video information, it causes the model to lose temporal awareness, preventing it from accurately associating video frames with precise timestamps. Consequently, the model lacks the capability for temporal localization, timestamp detection, and summarizing key moments. Additionally, video understanding models trained with existing temporal grounding annotated data are limited by the data’s scope and the fixed format of question-answering [79, 51, 67, 39], resulting in a lack of open-domain question-answering and processing capabilities. To address these issues, we propose CogVLM2-Video, an extended video model based on the CogVLM2 image understanding model. This model not only achieves state-of-the-art performance in open-domain question-answering but also perceives timestamp information within videos, enabling temporal localization and related question-answering. Specifically, we extract frames from the input video segments and annotate them with timestamp information, allowing the subsequent language model to accurately know the exact time each frame corresponds to in the original video.
 
 #### GLM-4V
 
-With the similar training recipe and model architecture as CogVLM2, we further propose GLM-4V, a 13-billion-parameter bilingual visual language model to explore the image understanding capabilities in both English and Chinese. GLM-4V-9B is pre-trained based on GLM-4-9B \[17\], a recently released open-sourced pre-trained bilingual language model by Zhipu AI. GLM-4V’s architecture is similar to CogVLM2, and accommodates input images with a resolution of $1120\times1120$ pixels. The input images are first patchified and processed by a 4B-parameter ViT (EVA-E), downsampled by $2\times2$, then concatenated with language embeddings and fed into the language decoder. We chose a large-scale ViT because we found it critical to the performance of Chinese character recognition. To reduce deployment and computation costs, we preserved the model’s language knowledge by image-language co-training instead of utilizing vision experts. However, we observed that the loss of language and image understanding exhibited a competitive relationship, inevitably leading to a slight degradation in the performance of language tasks. Additionally, we present GLM-4V-Plus models, pre-trained for both image and video understanding tasks using the same training recipe. GLM-4V-Plus achieved state-of-the-art performance on a series of image and video understanding benchmarks. Please refer to Table 4 and Table 5 for more details.
+With the similar training recipe and model architecture as CogVLM2, we further propose GLM-4V, a 13-billion-parameter bilingual visual language model to explore the image understanding capabilities in both English and Chinese. GLM-4V-9B is pre-trained based on GLM-4-9B [17], a recently released open-sourced pre-trained bilingual language model by Zhipu AI. GLM-4V’s architecture is similar to CogVLM2, and accommodates input images with a resolution of $1120\times1120$ pixels. The input images are first patchified and processed by a 4B-parameter ViT (EVA-E), downsampled by $2\times2$, then concatenated with language embeddings and fed into the language decoder. We chose a large-scale ViT because we found it critical to the performance of Chinese character recognition. To reduce deployment and computation costs, we preserved the model’s language knowledge by image-language co-training instead of utilizing vision experts. However, we observed that the loss of language and image understanding exhibited a competitive relationship, inevitably leading to a slight degradation in the performance of language tasks. Additionally, we present GLM-4V-Plus models, pre-trained for both image and video understanding tasks using the same training recipe. GLM-4V-Plus achieved state-of-the-art performance on a series of image and video understanding benchmarks. Please refer to Table 4 and Table 5 for more details.
 
 ![](images/1835372c9b97762426ac0a5f3d26e1ba54b9695fe387fedb1000d601a2b7466c.webp)
 
@@ -95,7 +95,7 @@ Pre-training is a foundational phase in the training of VLMs, designed to enhanc
 
 ## 3.1 Pre-training Data
 
-The aim of visual language pre-training is to endow models with the capability to comprehend visual input and align with language space based on large-scale image-text pairs. While there are several open-source large-scale image-text pair datasets, such as LAION \[68\] and DataComp \[15\], they generally contain significant noise and obtaining high-quality image-text pairs is challenging. Additionally, these datasets focus on coarse-grained natural language descriptions of real images, resulting in limited distribution. To address this, we employs two main techniques to obtain and process the pre-training dataset:
+The aim of visual language pre-training is to endow models with the capability to comprehend visual input and align with language space based on large-scale image-text pairs. While there are several open-source large-scale image-text pair datasets, such as LAION [68] and DataComp [15], they generally contain significant noise and obtaining high-quality image-text pairs is challenging. Additionally, these datasets focus on coarse-grained natural language descriptions of real images, resulting in limited distribution. To address this, we employs two main techniques to obtain and process the pre-training dataset:
 
 **Iterative Refinement.** While large-scale image-text datasets provide with massive visual language knowledge, they are often noisy or weakly related. Therefore, we use iterative refinement to enhance the data quality. To begin with, the initial model is trained on publicly available datasets, and then used to re-annotate a new batch of data. The annotations generated by the model undergo meticulous manual correction to ensure their accuracy. The corrected data is subsequently used to iteratively refine and enhance future versions of the model. This iterative process fosters continuous improvement in the quality of the training data and, consequently, the model’s performance.
 
@@ -103,13 +103,13 @@ The aim of visual language pre-training is to endow models with the capability t
 
 Utilizing these two techniques, the construction of pre-training data for CogVLM family is progressive and incremental. Here we presents the datasets and their usage in chronological order:
 
-**LAION-2B and COYO-700M \[9\]** are two extensive, publicly available datasets comprising numerous images paired with corresponding captions. These datasets form the foundational base for the pre-training stages of all models in CogVLM family, offering a diverse collection of image-text pairs essential for effective model training.
+**LAION-2B and COYO-700M [9]** are two extensive, publicly available datasets comprising numerous images paired with corresponding captions. These datasets form the foundational base for the pre-training stages of all models in CogVLM family, offering a diverse collection of image-text pairs essential for effective model training.
 
-**LAION-40M-grounding** is an in-house grounding dataset developed using LAION-400M \[69\] and GLIPv2 \[91\]. This specialized dataset is designed to enhance the model’s grounding capabilities, making it particularly suitable for use in models such as CogVLM-grounding and CogAgent, which require precise and accurate grounding annotations.
+**LAION-40M-grounding** is an in-house grounding dataset developed using LAION-400M [69] and GLIPv2 [91]. This specialized dataset is designed to enhance the model’s grounding capabilities, making it particularly suitable for use in models such as CogVLM-grounding and CogAgent, which require precise and accurate grounding annotations.
 
 The **Digital World Grounding Dataset** consists of 7 million English and 5 million Chinese entries. This dataset is created by crawling web pages with a web browser, capturing screenshots along with all visible DOM elements and their corresponding rendered boxes using Playwright [^1]. This comprehensive approach allows for the creation of REC (Referring Expression Comprehension) and REG (Referring Expression Generation) question-answer pairs, significantly enhancing the model’s ability to understand and generate natural language descriptions for visual elements.
 
-The **Synthetic OCR Dataset** is another vital component of the pre-training data. This dataset includes 120 million English and 150 million Chinese entries, focusing on four specific OCR scenarios: (1) fully generated OCR images with source text printed on the images using Python; (2) real-world images with extracted text obtained using PaddleOCR \[32\]; (3) academic papers with extracted LaTeX code by Nougat \[8\]; and (4) HTML or LaTeX code of tables and formulae rendered to images using various tools. This extensive dataset is utilized in models such as CogAgent, CogVLM2, and GLM-4V to enhance their OCR capabilities.
+The **Synthetic OCR Dataset** is another vital component of the pre-training data. This dataset includes 120 million English and 150 million Chinese entries, focusing on four specific OCR scenarios: (1) fully generated OCR images with source text printed on the images using Python; (2) real-world images with extracted text obtained using PaddleOCR [32]; (3) academic papers with extracted LaTeX code by Nougat [8]; and (4) HTML or LaTeX code of tables and formulae rendered to images using various tools. This extensive dataset is utilized in models such as CogAgent, CogVLM2, and GLM-4V to enhance their OCR capabilities.
 
 Finally, **CLAY-1B** is an in-house recaption dataset built upon LAION-2B and COYO-700M. This dataset is developed with the aid of a fine-tuned CogVLM model specifically designed to generate long, detailed captions for images. The Chinese captions in this dataset are translated by a fine-tuned ChatGLM. CLAY-1B is used in models like CogVLM2 and GLM-4V to improve their captioning abilities.
 
@@ -131,37 +131,37 @@ These pre-training settings are meticulously designed to optimize the integratio
 
 | **Categories** | **Datasets** | **Type** | **CogVLM** | **CogVLM2** | **GLM4V-9B** |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| General QA | OKVQA \[55\] | 0 |  |  |  |
-|  | STVQA \[7\] | 0 |  |  |  |
-|  | VGQA \[30\] | 0 |  |  |  |
-|  | VQAV2 \[4\] | 0 |  |  |  |
-|  | A-OKVQA \[70\] | 0 |  |  |  |
-|  | TQA \[28\] | 0 |  |  |  |
-| OCR | IAM \[56\] | 1 |  |  |  |
-|  | DocVQA \[62\] | 0 |  |  |  |
-|  | OCRVQA \[64\] | 0 |  |  |  |
-|  | TextVQA \[73\] | 0 |  |  |  |
+| General QA | OKVQA [55] | 0 |  |  |  |
+|  | STVQA [7] | 0 |  |  |  |
+|  | VGQA [30] | 0 |  |  |  |
+|  | VQAV2 [4] | 0 |  |  |  |
+|  | A-OKVQA [70] | 0 |  |  |  |
+|  | TQA [28] | 0 |  |  |  |
+| OCR | IAM [56] | 1 |  |  |  |
+|  | DocVQA [62] | 0 |  |  |  |
+|  | OCRVQA [64] | 0 |  |  |  |
+|  | TextVQA [73] | 0 |  |  |  |
 |  | Rendered_text [^2] | 0 |  |  |  |
-| Math & Science | GeoMetry3K \[47\] | 0 |  |  |  |
-|  | Geo170K \[16\] | 1 |  |  |  |
-|  | GeoQA \[10\] | 0 |  |  |  |
-|  | Geomverse \[25\] | 1 |  |  |  |
-|  | Raven \[89\] | 1 |  |  |  |
-|  | InterGPS \[47\] | 0 |  |  |  |
-|  | Ai2D \[26\] | 0 |  |  |  |
-|  | ScienceQA \[48\] | 1 |  |  |  |
-| Chart Analysis | ChartQA \[57\] | 0 |  |  |  |
-|  | FigureVQA \[24\] | 0 |  |  |  |
-|  | InfoVQA \[60\] | 0 |  |  |  |
-|  | DVQA \[22\] | 0 |  |  |  |
-|  | ArxivQA \[37\] | 1 |  |  |  |
-|  | TabMWP \[49\] | 1 |  |  |  |
-|  | VQARAD \[31\] | 0 |  |  |  |
-| Other | VSR \[40\] | 0 |  |  |  |
-|  | TDIUC \[23\] | 0 |  |  |  |
-|  | TallyQA \[1\] | 0 |  |  |  |
-|  | IconQA \[50\] | 0 |  |  |  |
-|  | VisText \[75\] | 0 |  |  |  |
+| Math & Science | GeoMetry3K [47] | 0 |  |  |  |
+|  | Geo170K [16] | 1 |  |  |  |
+|  | GeoQA [10] | 0 |  |  |  |
+|  | Geomverse [25] | 1 |  |  |  |
+|  | Raven [89] | 1 |  |  |  |
+|  | InterGPS [47] | 0 |  |  |  |
+|  | Ai2D [26] | 0 |  |  |  |
+|  | ScienceQA [48] | 1 |  |  |  |
+| Chart Analysis | ChartQA [57] | 0 |  |  |  |
+|  | FigureVQA [24] | 0 |  |  |  |
+|  | InfoVQA [60] | 0 |  |  |  |
+|  | DVQA [22] | 0 |  |  |  |
+|  | ArxivQA [37] | 1 |  |  |  |
+|  | TabMWP [49] | 1 |  |  |  |
+|  | VQARAD [31] | 0 |  |  |  |
+| Other | VSR [40] | 0 |  |  |  |
+|  | TDIUC [23] | 0 |  |  |  |
+|  | TallyQA [1] | 0 |  |  |  |
+|  | IconQA [50] | 0 |  |  |  |
+|  | VisText [75] | 0 |  |  |  |
 |  | Diagram_image_to_text [^3] | 1 |  |  |  |
 
 Table 2: VQA datasets used in image understanding models. The "Type" column signifies the format of the answers provided. "0" corresponds to concise responses, such as multiple-choice, Y/N, etc. "1" denotes comprehensive answers that incorporate a chain of thought processes.
@@ -170,14 +170,14 @@ Table 2: VQA datasets used in image understanding models. The "Type" column sign
 
 Our image post-training datasets is composed of a collection of open-sourced visual question-answering (VQA) datasets and annotateded alignment data.
 
-The whole collection of VQA datasets are listed in Table 2. Experimental results show that incorporating more and broader VQA data can continuously and effectively enhance the model’s performance. Consequently, in comparison to CogVLM \[78\], we added more VQA datasets in CogVLM2 and GLM-4V. During our experiments, we observed that add VQA data with concise responses (such as VQAv2 \[4\]) could detract from the model’s conversational performance. To deal with it, we prefixed concise answers with “Short Answer” to distinguish VQA-type concise responses from dialogue-type responses, thereby reducing interference between the two.
+The whole collection of VQA datasets are listed in Table 2. Experimental results show that incorporating more and broader VQA data can continuously and effectively enhance the model’s performance. Consequently, in comparison to CogVLM [78], we added more VQA datasets in CogVLM2 and GLM-4V. During our experiments, we observed that add VQA data with concise responses (such as VQAv2 [4]) could detract from the model’s conversational performance. To deal with it, we prefixed concise answers with “Short Answer” to distinguish VQA-type concise responses from dialogue-type responses, thereby reducing interference between the two.
 
 Moreover, we meticulously annotated approximately 300K alignment corpora. Based on the characteristics of the images and instructions, these corpora are categorized into different categories for proportional control during training. Additionally, we annotated 50K preference alignment corpora to steer the model towards generating outputs that align with human preferences.
 
 | **Categories** | **Datasets** |
 |:--:|:--:|
 | Video Caption | In-house Detailed Caption Dataset |
-| Video QA | VideoChat \[34\], VideoChatGPT \[53\], NExT-QA \[80\], CLEVRER \[84\], Kinetics-710 \[36\], SthSthV2 \[18\], Ego4D \[19\], TGIF-QA \[21\], WebVidQA \[82\], In-house VideoQA Dataset |
+| Video QA | VideoChat [34], VideoChatGPT [53], NExT-QA [80], CLEVRER [84], Kinetics-710 [36], SthSthV2 [18], Ego4D [19], TGIF-QA [21], WebVidQA [82], In-house VideoQA Dataset |
 | Temporal Grounding | TQA Dataset |
 
 Table 3: Datasets used in video understanding models.
@@ -188,7 +188,7 @@ Figure 3: The pipeline for temporal grounding data generation. In this pipeline,
 
 #### Video TQA Dataset.
 
-The training of video understanding models using existing temporal grounding annotation data is limited by the scope of the data and the fixed format of question and answer pairs \[79, 51, 67, 39\], lacking the capability for open-domain question answering and processing. Compared to the plain text data used to train LLMs and the image understanding data used to train VLMs, the annotation cost for high-quality video question answering and temporal grounding data is extremely high. Manual annotation alone cannot meet the demands of large-scale training. To prepare temporal grounding data suitable for large-scale training, we developed a fully automated video question-answering data generation process as shown in Figure 3. We leverage the latest image understanding models to extract frame-level understanding from video data, and then use GPT-4o \[65\] for data filtering and generation. Through this automated data processing workflow and large-scale training, CogVLM2-Video not only excels on public benchmarks but also possesses the temporal question-answering capability that most previous video models lacked. Through this pipeline, we ultimately generated 30k Temporal Grounding Question and Answer (TQA) data points. More details for generating the TQA dataset can be found in Appendix A.
+The training of video understanding models using existing temporal grounding annotation data is limited by the scope of the data and the fixed format of question and answer pairs [79, 51, 67, 39], lacking the capability for open-domain question answering and processing. Compared to the plain text data used to train LLMs and the image understanding data used to train VLMs, the annotation cost for high-quality video question answering and temporal grounding data is extremely high. Manual annotation alone cannot meet the demands of large-scale training. To prepare temporal grounding data suitable for large-scale training, we developed a fully automated video question-answering data generation process as shown in Figure 3. We leverage the latest image understanding models to extract frame-level understanding from video data, and then use GPT-4o [65] for data filtering and generation. Through this automated data processing workflow and large-scale training, CogVLM2-Video not only excels on public benchmarks but also possesses the temporal question-answering capability that most previous video models lacked. Through this pipeline, we ultimately generated 30k Temporal Grounding Question and Answer (TQA) data points. More details for generating the TQA dataset can be found in Appendix A.
 
 ## 4.2 Post-training Settings
 
@@ -210,11 +210,11 @@ Figure 4: Performance visualization of CogVLM2 family with radar charts.
 
 ## 5.1 Evaluation of Image Tasks
 
-We evaluate our models on multiple image tasks alongside widely used large visual language models, including both proprietary and open-source variants, as detailed in Table 4. To comprehensively assess the performance of our models, we select the following tasks: (1) OCR comprehension: TextVQA \[72\], DocVQA \[63\], OCRbench \[46\], VCR \[92\]); (2) Chart and diagram understanding: ChartQA \[59\], AI2D \[27\]; (3) Subject-specific question answering: MMMU \[88\]; (4) General question answering: MMVet \[87\], MMBench \[45\], MMStar \[11\] and MME \[85\]. Compared to open-source models of similar parameter scales, CogVLM2 and GLM-4V-9B achieve state-of-the-art performance on most tasks, and even surpass models of much larger scale such as Mini-Gemini 34B, LLaVA-NeXT-110B and proprietary models such as QwenVL-Plus, Claude3-Opus, Gemini 1.5 Pro, GPT-4v-20231106 on multiple benchmarks.
+We evaluate our models on multiple image tasks alongside widely used large visual language models, including both proprietary and open-source variants, as detailed in Table 4. To comprehensively assess the performance of our models, we select the following tasks: (1) OCR comprehension: TextVQA [72], DocVQA [63], OCRbench [46], VCR [92]); (2) Chart and diagram understanding: ChartQA [59], AI2D [27]; (3) Subject-specific question answering: MMMU [88]; (4) General question answering: MMVet [87], MMBench [45], MMStar [11] and MME [85]. Compared to open-source models of similar parameter scales, CogVLM2 and GLM-4V-9B achieve state-of-the-art performance on most tasks, and even surpass models of much larger scale such as Mini-Gemini 34B, LLaVA-NeXT-110B and proprietary models such as QwenVL-Plus, Claude3-Opus, Gemini 1.5 Pro, GPT-4v-20231106 on multiple benchmarks.
 
 ## 5.2 Evaluation of Video Tasks
 
-CogVLM2-Video achieves state-of-the-art performance on multiple video question-answering tasks. Table 5 shows the performance of CogVLM2-Video on the MVBench \[35\], VideoChatGPT-Bench \[54\] and LVBench \[77\]. Where MV-\* refers to the MVBench, VCG-\* refers to the VideoChatGPT-Bench. More details on MVBench can be found in Appendix C.
+CogVLM2-Video achieves state-of-the-art performance on multiple video question-answering tasks. Table 5 shows the performance of CogVLM2-Video on the MVBench [35], VideoChatGPT-Bench [54] and LVBench [77]. Where MV-\* refers to the MVBench, VCG-\* refers to the VideoChatGPT-Bench. More details on MVBench can be found in Appendix C.
 
 # 6 Conclusion
 
@@ -620,18 +620,18 @@ We show the detailed results on MVBench as below:
 
 | Model | AVG | AA | AC | AL | AP | AS | CO | CI | EN | ER | FA | FP | MA | MC | MD | OE | OI | OS | ST | SC | UA |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| IG-VLM GPT4V \[29\] | 43.7 | 72.0 | 39.0 | 40.5 | 63.5 | 55.5 | 52.0 | 11.0 | 31.0 | 59.0 | 46.5 | 47.5 | 22.5 | 12.0 | 12.0 | 18.5 | 59.0 | 29.5 | 83.5 | 45.0 | 73.5 |
-| ST-LLM \[44\] | 54.9 | 84.0 | 36.5 | 31.0 | 53.5 | 66.0 | 46.5 | 58.5 | 34.5 | 41.5 | 44.0 | 44.5 | 78.5 | 56.5 | 42.5 | 80.5 | 73.5 | 38.5 | 86.5 | 43.0 | 58.5 |
-| ShareGPT4Video \[12\] | 51.2 | 79.5 | 35.5 | 41.5 | 39.5 | 49.5 | 46.5 | 51.5 | 28.5 | 39.0 | 40.0 | 25.5 | 75.0 | 62.5 | 50.5 | 82.5 | 54.5 | 32.5 | 84.5 | 51.0 | 54.5 |
-| VideoGPT+ \[52\] | 58.7 | 83.0 | 39.5 | 34.0 | 60.0 | 69.0 | 50.0 | 60.0 | 29.5 | 44.0 | 48.5 | 53.0 | 90.5 | 71.0 | 44.0 | 85.5 | 75.5 | 36.0 | 89.5 | 45.0 | 66.5 |
-| VideoChat2_HD_mistral \[35\] | 62.3 | 79.5 | 60.0 | **87.5** | 50.0 | 68.5 | **93.5** | 71.5 | 36.5 | 45.0 | 49.5 | **87.0** | 40.0 | 76.0 | **92.0** | 53.0 | 62.0 | **45.5** | 36.0 | 44.0 | 69.5 |
-| PLLaVA-34B \[81\] | 58.1 | 82.0 | 40.5 | 49.5 | 53.0 | 67.5 | 66.5 | 59.0 | **39.5** | **63.5** | 47.0 | 50.0 | 70.0 | 43.0 | 37.5 | 68.5 | 67.5 | 36.5 | 91.0 | 51.5 | **79.0** |
-| GPT-4o-2024-05-13 \[65\] | 47.8 | 71.5 | 35.0 | 38.5 | 42.5 | 51.5 | 46.0 | 36.5 | 32.0 | 60.5 | 47.0 | 51.0 | 42.0 | 30.5 | 17.0 | 54.5 | 60.0 | 37.0 | 85.0 | 47.5 | 71.0 |
-| Gemini 1.5 Pro \[66\] | 52.6 | 55.0 | 32.0 | 50.0 | 56.0 | 66.0 | 51.0 | 46.5 | 29.0 | 62.0 | 41.5 | 59.0 | 56.5 | 41.5 | 34.5 | 57.0 | 73.0 | 41.0 | 84.0 | 44.0 | 74.0 |
+| IG-VLM GPT4V [29] | 43.7 | 72.0 | 39.0 | 40.5 | 63.5 | 55.5 | 52.0 | 11.0 | 31.0 | 59.0 | 46.5 | 47.5 | 22.5 | 12.0 | 12.0 | 18.5 | 59.0 | 29.5 | 83.5 | 45.0 | 73.5 |
+| ST-LLM [44] | 54.9 | 84.0 | 36.5 | 31.0 | 53.5 | 66.0 | 46.5 | 58.5 | 34.5 | 41.5 | 44.0 | 44.5 | 78.5 | 56.5 | 42.5 | 80.5 | 73.5 | 38.5 | 86.5 | 43.0 | 58.5 |
+| ShareGPT4Video [12] | 51.2 | 79.5 | 35.5 | 41.5 | 39.5 | 49.5 | 46.5 | 51.5 | 28.5 | 39.0 | 40.0 | 25.5 | 75.0 | 62.5 | 50.5 | 82.5 | 54.5 | 32.5 | 84.5 | 51.0 | 54.5 |
+| VideoGPT+ [52] | 58.7 | 83.0 | 39.5 | 34.0 | 60.0 | 69.0 | 50.0 | 60.0 | 29.5 | 44.0 | 48.5 | 53.0 | 90.5 | 71.0 | 44.0 | 85.5 | 75.5 | 36.0 | 89.5 | 45.0 | 66.5 |
+| VideoChat2_HD_mistral [35] | 62.3 | 79.5 | 60.0 | **87.5** | 50.0 | 68.5 | **93.5** | 71.5 | 36.5 | 45.0 | 49.5 | **87.0** | 40.0 | 76.0 | **92.0** | 53.0 | 62.0 | **45.5** | 36.0 | 44.0 | 69.5 |
+| PLLaVA-34B [81] | 58.1 | 82.0 | 40.5 | 49.5 | 53.0 | 67.5 | 66.5 | 59.0 | **39.5** | **63.5** | 47.0 | 50.0 | 70.0 | 43.0 | 37.5 | 68.5 | 67.5 | 36.5 | 91.0 | 51.5 | **79.0** |
+| GPT-4o-2024-05-13 [65] | 47.8 | 71.5 | 35.0 | 38.5 | 42.5 | 51.5 | 46.0 | 36.5 | 32.0 | 60.5 | 47.0 | 51.0 | 42.0 | 30.5 | 17.0 | 54.5 | 60.0 | 37.0 | 85.0 | 47.5 | 71.0 |
+| Gemini 1.5 Pro [66] | 52.6 | 55.0 | 32.0 | 50.0 | 56.0 | 66.0 | 51.0 | 46.5 | 29.0 | 62.0 | 41.5 | 59.0 | 56.5 | 41.5 | 34.5 | 57.0 | 73.0 | 41.0 | 84.0 | 44.0 | 74.0 |
 | CogVLM2-Video (ours) | 62.3 | 85.5 | 41.5 | 31.5 | 65.5 | **79.5** | 58.5 | 77.0 | 28.5 | 42.5 | **54.0** | 57.0 | 91.5 | 73.0 | 48.0 | 91.0 | 78.0 | 36.0 | **91.5** | 47.0 | 68.5 |
 | GLM-4V-Plus (ours) | **71.2** | **94.0** | **71.0** | 70.0 | **66.0** | **79.5** | 76.5 | **82.0** | 36.0 | 54.0 | 48.5 | 53.5 | **97.5** | **86.5** | 55.5 | **95.5** | **80.0** | 37.5 | 91.0 | **77.5** | 72.0 |
 
-Table 6: Video understanding performance comparison on MVBench \[35\]. Best results are **bolded**.
+Table 6: Video understanding performance comparison on MVBench [35]. Best results are **bolded**.
 
 [^1]: https://playwright.dev
 

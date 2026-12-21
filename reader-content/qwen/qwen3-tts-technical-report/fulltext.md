@@ -22,7 +22,7 @@ In this report, we present the Qwen3-TTS series, a family of advanced multilingu
 
 Figure 1: Qwen3-TTS is a multilingual, controllable, robust, and streaming text-to-speech model. Based on these features, Qwen3-TTS supports a wide range of tasks, including but not limited to cloning, creating and controlling voice, and easily handling various complex texts.
 
-Stable, controllable, and human-like speech synthesis is widely viewed as a key capability on the path to AGI. Modern neural text-to-speech (TTS) models, trained on large-scale datasets, already deliver exceptional capability to generate high-quality speech from a few seconds of reference audio \[35, 22, 23, 34, 10, 11, 6, 32, 18, 17\]. Among them, discrete speech tokenization \[1, 3, 9\] combined with autoregressive language modeling of discrete units has gained traction, offering improved stability while preserving high naturalness and human-likeness \[8, 12, 21, 28, 20\]. Conditioning on vocal features or text instructions facilitates finer-grained control over prosody and style, resulting in outputs of greater richness and diversity \[7, 24, 39, 5, 27\]. These breakthroughs are paving the way for diverse applications in fields such as virtual assistants and automated content creation.
+Stable, controllable, and human-like speech synthesis is widely viewed as a key capability on the path to AGI. Modern neural text-to-speech (TTS) models, trained on large-scale datasets, already deliver exceptional capability to generate high-quality speech from a few seconds of reference audio [35, 22, 23, 34, 10, 11, 6, 32, 18, 17]. Among them, discrete speech tokenization [1, 3, 9] combined with autoregressive language modeling of discrete units has gained traction, offering improved stability while preserving high naturalness and human-likeness [8, 12, 21, 28, 20]. Conditioning on vocal features or text instructions facilitates finer-grained control over prosody and style, resulting in outputs of greater richness and diversity [7, 24, 39, 5, 27]. These breakthroughs are paving the way for diverse applications in fields such as virtual assistants and automated content creation.
 
 | **Model Name** | **Streaming** | **Multilinguality** | **Voice Clone** | **Instruction Following** |
 |:---|:--:|:--:|:--:|:--:|
@@ -41,7 +41,7 @@ Table 1: **Overview of the Qwen3-TTS model family.**
 
 In this report, we take a step toward stable, controllable, and human-like speech synthesis and introduce Qwen3-TTS, the first text-to-speech model in the Qwen series. Qwen3-TTS exhibits the following properties: 1) **Controllability**: Qwen3-TTS allows users to create new voices or manipulate fine-grained attributes of generated speech via natural language descriptions, while also supporting the stable generation of any content using the created voice. 2) **Voice Cloning and Predefined Voice Profiles**: Qwen3-TTS supports 3-second voice cloning and generation using a set of x curated, high-quality preset voices. 3) **Naturalness**: Beyond achieving robust synthesis, Qwen3-TTS excels in generating highly natural and expressive speech. Our 1.7B model, in particular, delivers state-of-the-art, human-like quality, demonstrating our approach successfully maximizes perceptual quality without overfitting to ASR-related metrics. 4) **Multilinguality**: The model is trained across more than 10 languages and supports speaker-consistent multilingual generation. 5) **Streaming**: Designed for streaming text input and streaming audio output, it achieves a first-packet latency as low as 97 ms (0.6B variant) and 101 ms (1.7B variant).
 
-Beyond the aforementioned aspects, and from a broader perspective of practical application, it is crucial for our model to integrate seamlessly with Large Language Models (LLMs) and achieve extremely low first-packet latency. To this end, we use discrete speech representations as the cornerstone of our architecture and introduce two tokenizers in the Qwen3-TTS family: 1) *Qwen-TTS-Tokenizer-25Hz* employs a 25 Hz single-codebook representation with waveform reconstruction via block-wise flow matching to enable streaming synthesis \[28\]. Empirically, we find that semantic tokenizers lack expressive power, whereas purely acoustic tokenizers inject excessive low-level detail that complicates LLM-based modeling and leads to long-horizon error accumulation. To balance these factors, Qwen-TTS-Tokenizer-25Hz integrates semantic and acoustic cues, leveraging the Qwen2-Audio encoder for both expressivity and tractability. Although it supports streaming with a block-wise diffusion decoder, we found that its single-codebook design limits suitability for ultra-low-latency applications and general speech synthesis. Therefore, we develop 2) *Qwen-TTS-Tokenizer-12Hz*, which adopts a 12.5 Hz multi-codebook scheme inspired by \[43\]. Its first codebook layer encodes semantic content, while the subsequent layers capture acoustic details. The increased capacity permits waveform reconstruction using only a lightweight causal ConvNet, eliminating the need for speaker vector extraction or complex diffusion models \[7, 20\]. To further support ultra–low-latency streaming, we designed a dual-track autoregressive architecture for streaming text input and audio output. This architecture incorporates a Multi-Token Prediction (MTP) module to effectively model the multi-codebook sequence, which enables immediate speech decoding from the first codec frame.
+Beyond the aforementioned aspects, and from a broader perspective of practical application, it is crucial for our model to integrate seamlessly with Large Language Models (LLMs) and achieve extremely low first-packet latency. To this end, we use discrete speech representations as the cornerstone of our architecture and introduce two tokenizers in the Qwen3-TTS family: 1) *Qwen-TTS-Tokenizer-25Hz* employs a 25 Hz single-codebook representation with waveform reconstruction via block-wise flow matching to enable streaming synthesis [28]. Empirically, we find that semantic tokenizers lack expressive power, whereas purely acoustic tokenizers inject excessive low-level detail that complicates LLM-based modeling and leads to long-horizon error accumulation. To balance these factors, Qwen-TTS-Tokenizer-25Hz integrates semantic and acoustic cues, leveraging the Qwen2-Audio encoder for both expressivity and tractability. Although it supports streaming with a block-wise diffusion decoder, we found that its single-codebook design limits suitability for ultra-low-latency applications and general speech synthesis. Therefore, we develop 2) *Qwen-TTS-Tokenizer-12Hz*, which adopts a 12.5 Hz multi-codebook scheme inspired by [43]. Its first codebook layer encodes semantic content, while the subsequent layers capture acoustic details. The increased capacity permits waveform reconstruction using only a lightweight causal ConvNet, eliminating the need for speaker vector extraction or complex diffusion models [7, 20]. To further support ultra–low-latency streaming, we designed a dual-track autoregressive architecture for streaming text input and audio output. This architecture incorporates a Multi-Token Prediction (MTP) module to effectively model the multi-codebook sequence, which enables immediate speech decoding from the first codec frame.
 
 Trained on over 5 million hours of speech data, Qwen3-TTS achieves impressive performance across diverse benchmarks. Specifically, it establishes a new state-of-the-art in zero-shot voice cloning, achieving the lowest Word Error Rate (WER) on the Seed-TTS benchmark while delivering superior speaker similarity across all 10 evaluated languages compared to commercial baselines like MiniMax and ElevenLabs. In cross-lingual scenarios, Qwen3-TTS demonstrates exceptional adaptability, reducing error rates by significant margins in challenging pairs such as Chinese-to-Korean. Regarding controllability, Qwen3-TTS excels in following complex natural language instructions for voice design and control, outperforming GPT-4o-mini-tts in target speaker manipulation. Furthermore, the model exhibits remarkable stability in long-form generation, capable of synthesizing over 10 minutes of natural and fluent speech. To facilitate community research and development, we release the complete family of Qwen3-TTS models and tokenizers.
 
@@ -59,13 +59,13 @@ Qwen-TTS-Tokenizer-25 Hz is a 25 Hz single-codebook tokenizer built upon Qwen2-A
 
 #### Streaming Detokenizer
 
-To enable streaming audio generation, particularly for long sequences, we propose a sliding-window block attention mechanism that restricts each token to a limited context. Specifically, we use a Diffusion Transformer (DiT) trained with Flow Matching \[13\]. The input code sequence is first mapped to a mel-spectrogram via Flow Matching, after which a modified BigVGAN \[30\] reconstructs the waveform from the generated mel-spectrogram.
+To enable streaming audio generation, particularly for long sequences, we propose a sliding-window block attention mechanism that restricts each token to a limited context. Specifically, we use a Diffusion Transformer (DiT) trained with Flow Matching [13]. The input code sequence is first mapped to a mel-spectrogram via Flow Matching, after which a modified BigVGAN [30] reconstructs the waveform from the generated mel-spectrogram.
 
-To support streaming decoding, we group adjacent codes into fixed-length blocks and construct the corresponding attention mask \[33\]. The DiT’s receptive field is restricted to 4 blocks—the current block, a 3-block lookback, and a 1-block lookahead. During decoding, we generate mel-spectrograms in chunks with Flow Matching, ensuring that each code chunk has access to the required context blocks. This design improves streaming quality by preserving necessary context. We apply the same chunked procedure to BigVGAN, whose receptive field is fixed, to support streaming waveform synthesis.
+To support streaming decoding, we group adjacent codes into fixed-length blocks and construct the corresponding attention mask [33]. The DiT’s receptive field is restricted to 4 blocks—the current block, a 3-block lookback, and a 1-block lookahead. During decoding, we generate mel-spectrograms in chunks with Flow Matching, ensuring that each code chunk has access to the required context blocks. This design improves streaming quality by preserving necessary context. We apply the same chunked procedure to BigVGAN, whose receptive field is fixed, to support streaming waveform synthesis.
 
 ## 2.2 Qwen-TTS-Tokenizer-12Hz
 
-Qwen-TTS-Tokenizer-12Hz is a 12.5 Hz multi-codebook tokenizer with jointly optimized semantic and acoustic streams. Building on the semantic–acoustic disentangled quantization strategy of the Mimi architecture \[21\], speech is decomposed into two discrete code sequences: a semantic codebook capturing high-level semantic content and an acoustic codebook modeling acoustic detail, prosody, and others. Training adopts a GAN-based framework in which the generator operates directly on raw waveforms to extract and quantize both representations, while the discriminator improves the naturalness and fidelity of reconstructed speech. A multi-scale mel-spectrogram reconstruction loss further enforces time–frequency consistency. For the semantic path, WavLM \[40\] serves as a teacher to guide the first semantic codebook layer toward semantically aligned features. The acoustic path employs a 15-layer residual vector quantization (RVQ) module that progressively refines details not captured by the semantic codebook. To enable streaming, we use fully causal feature encoders and decoders: the encoder processes frames sequentially and emits semantic and acoustic tokens at 12.5 Hz without look-ahead, and the decoder reconstructs audio incrementally from these tokens. This end-to-end causal design supports streaming inference with low latency, making the tokenizer suitable for real-time online services.
+Qwen-TTS-Tokenizer-12Hz is a 12.5 Hz multi-codebook tokenizer with jointly optimized semantic and acoustic streams. Building on the semantic–acoustic disentangled quantization strategy of the Mimi architecture [21], speech is decomposed into two discrete code sequences: a semantic codebook capturing high-level semantic content and an acoustic codebook modeling acoustic detail, prosody, and others. Training adopts a GAN-based framework in which the generator operates directly on raw waveforms to extract and quantize both representations, while the discriminator improves the naturalness and fidelity of reconstructed speech. A multi-scale mel-spectrogram reconstruction loss further enforces time–frequency consistency. For the semantic path, WavLM [40] serves as a teacher to guide the first semantic codebook layer toward semantically aligned features. The acoustic path employs a 15-layer residual vector quantization (RVQ) module that progressively refines details not captured by the semantic codebook. To enable streaming, we use fully causal feature encoders and decoders: the encoder processes frames sequentially and emits semantic and acoustic tokens at 12.5 Hz without look-ahead, and the decoder reconstructs audio incrementally from these tokens. This end-to-end causal design supports streaming inference with low latency, making the tokenizer suitable for real-time online services.
 
 # 3 Method
 
@@ -97,7 +97,7 @@ The pre-training of Qwen3-TTS is structured into three stages:
 
 3.  **Long-Context Stage (S3)**: In the final pre-training phase, we increase the maximum token length from 8,192 to 32,768 and upsample long speech in the training data. Experimental results indicate that these adjustments enhance the model’s ability to process extended and complex inputs and to generate contextually appropriate speech responses.
 
-The post-training phase comprises three stages, enabling Qwen3-TTS to generate human-like speech and remain stable across tasks. In the first stage, we introduce Direct Preference Optimization (DPO) \[29\] to align model outputs with human preferences. Specifically, we construct preference pairs for multilingual speech samples based on human feedback and then perform DPO on Qwen3-TTS. In the second stage, we employ rule-based rewards and leverage GSPO to comprehensively enhance the model’s capabilities and stability across tasks. Finally, we introduce lightweight speaker fine-tuning on the base model, enabling Qwen3-TTS to adopt specific voices while further improving the naturalness, expressiveness, and controllability of its speech responses.
+The post-training phase comprises three stages, enabling Qwen3-TTS to generate human-like speech and remain stable across tasks. In the first stage, we introduce Direct Preference Optimization (DPO) [29] to align model outputs with human preferences. Specifically, we construct preference pairs for multilingual speech samples based on human feedback and then perform DPO on Qwen3-TTS. In the second stage, we employ rule-based rewards and leverage GSPO to comprehensively enhance the model’s capabilities and stability across tasks. Finally, we introduce lightweight speaker fine-tuning on the base model, enabling Qwen3-TTS to adopt specific voices while further improving the naturalness, expressiveness, and controllability of its speech responses.
 
 ## 3.3 Features
 
@@ -138,13 +138,13 @@ We conduct a comprehensive evaluation of Qwen3-TTS. The evaluation is divided in
 
 ### 4.1.1 Qwen-TTS-Tokenizer-25Hz
 
-As shown in Table 3, we compare S3 Tokenizer series \[6, 7\], also supervised semantic speech tokenizers, on automatic speech recognition (ASR) tasks across English and Chinese subsets of the CommonVoice (C.V.) and Fleurs benchmark. The Qwen-TTS-Tokenizer-25Hz variants demonstrate competitive performance. Qwen-TTS-Tokenizer-25Hz in the S1 stage (trained with ASR supervision) achieves ASR performance comparable to or better than the S3 Tokenizer series, attaining the lowest or near-lowest WER across multiple datasets. In the S2 stage, where the model is further fine-tuned to enhance the acoustic expressiveness of the tokens, ASR performance slightly degrades—consistent with expectations. This mild drop in recognition accuracy is attributed to the incorporation of additional acoustic details into the tokens, which, while reducing pure semantic discriminability, benefits downstream speech generation tasks such as high-quality TTS or waveform reconstruction, reflecting a deliberate trade-off between semantic fidelity and acoustic richness.
+As shown in Table 3, we compare S3 Tokenizer series [6, 7], also supervised semantic speech tokenizers, on automatic speech recognition (ASR) tasks across English and Chinese subsets of the CommonVoice (C.V.) and Fleurs benchmark. The Qwen-TTS-Tokenizer-25Hz variants demonstrate competitive performance. Qwen-TTS-Tokenizer-25Hz in the S1 stage (trained with ASR supervision) achieves ASR performance comparable to or better than the S3 Tokenizer series, attaining the lowest or near-lowest WER across multiple datasets. In the S2 stage, where the model is further fine-tuned to enhance the acoustic expressiveness of the tokens, ASR performance slightly degrades—consistent with expectations. This mild drop in recognition accuracy is attributed to the incorporation of additional acoustic details into the tokens, which, while reducing pure semantic discriminability, benefits downstream speech generation tasks such as high-quality TTS or waveform reconstruction, reflecting a deliberate trade-off between semantic fidelity and acoustic richness.
 
 | **Model** | **Codebook Size** | **FPS** | **C.V. EN** | **C.V. CN** | **Fluers EN** | **Fluers CN** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| S3 Tokenizer(VQ) \[6\] | 4096 | 50 | 12.06 | 15.38 | \- | \- |
-| S3 Tokenizer(VQ) \[6\] | 4096 | 25 | 11.56 | 18.26 | 7.65 | 5.03 |
-| S3 Tokenizer(FSQ) \[6\] | 6561 | 25 | 10.67 | **7.29** | 6.58 | 4.43 |
+| S3 Tokenizer(VQ) [6] | 4096 | 50 | 12.06 | 15.38 | - | - |
+| S3 Tokenizer(VQ) [6] | 4096 | 25 | 11.56 | 18.26 | 7.65 | 5.03 |
+| S3 Tokenizer(FSQ) [6] | 6561 | 25 | 10.67 | **7.29** | 6.58 | 4.43 |
 | Qwen-TTS-Tokenizer-25Hz (Stage 1) | 32768 | 25 | **7.51** | 10.73 | **3.07** | **4.23** |
 | Qwen-TTS-Tokenizer-25Hz (Stage 2) | 32768 | 25 | 10.40 | 14.99 | 4.14 | 4.67 |
 
@@ -152,16 +152,16 @@ Table 3: **Comparison between different supervised semantic speech tokenizers on
 
 ### 4.1.2 Qwen-TTS-Tokenizer-12Hz
 
-We evaluate speech reconstruction performance on the LibriSpeech test-clean set, which comprises 2,620 utterances. To enable fair comparison across models, we report key configuration parameters, including the number of quantizers (NQ), the codebook size, and the frame per second (FPS). Acoustic quality is assessed using Short-Time Objective Intelligibility (STOI), Perceptual Evaluation of Speech Quality (PESQ), and UTMOS, while speaker similarity (SIM) is measured with a WavLM-based speaker verification model. We compare Qwen-TTS-Tokenizer-12Hz against prior semantic-aware methods, including SpeechTokenizer \[4\], XCodec series \[41, 17\], XY-Tokenizer \[42\], Mimi \[21\], and FireredTTS 2 \[2\]. As shown in Table 4, Qwen-TTS-Tokenizer-12Hz not only sets a new state-of-the-art in speech reconstruction across all key metrics but, crucially, does so with remarkable encoding efficiency. This dual breakthrough in both quality and efficiency underscores the advanced capabilities of our method in speech representation learning and semantic information fusion.
+We evaluate speech reconstruction performance on the LibriSpeech test-clean set, which comprises 2,620 utterances. To enable fair comparison across models, we report key configuration parameters, including the number of quantizers (NQ), the codebook size, and the frame per second (FPS). Acoustic quality is assessed using Short-Time Objective Intelligibility (STOI), Perceptual Evaluation of Speech Quality (PESQ), and UTMOS, while speaker similarity (SIM) is measured with a WavLM-based speaker verification model. We compare Qwen-TTS-Tokenizer-12Hz against prior semantic-aware methods, including SpeechTokenizer [4], XCodec series [41, 17], XY-Tokenizer [42], Mimi [21], and FireredTTS 2 [2]. As shown in Table 4, Qwen-TTS-Tokenizer-12Hz not only sets a new state-of-the-art in speech reconstruction across all key metrics but, crucially, does so with remarkable encoding efficiency. This dual breakthrough in both quality and efficiency underscores the advanced capabilities of our method in speech representation learning and semantic information fusion.
 
 | **Model** | **NQ** | **Codebook Size** | **FPS** | **PESQ_WB** | **PESQ_NB** | **STOI** | **UTMOS** | **SIM** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| SpeechTokenizer \[4\] | 8 | 1024 | 50 | 2.60 | 3.05 | 0.92 | 3.90 | 0.85 |
-| X-codec \[41\] | 2 | 1024 | 50 | 2.68 | 3.27 | 0.86 | 4.11 | 0.84 |
-| X-codec 2 \[17\] | 1 | 65536 | 50 | 2.43 | 3.04 | 0.92 | 4.13 | 0.82 |
-| XY-Tokenizer \[42\] | 8 | 1024 | 12.5 | 2.41 | 3.00 | 0.91 | 3.98 | 0.83 |
-| Mimi \[21\] | 16 | 2048 | 12.5 | 2.88 | 3.42 | 0.94 | 3.87 | 0.87 |
-| FireredTTS 2 Tokenizer \[2\] | 16 | 2048 | 12.5 | 2.73 | 3.28 | 0.94 | 3.88 | 0.87 |
+| SpeechTokenizer [4] | 8 | 1024 | 50 | 2.60 | 3.05 | 0.92 | 3.90 | 0.85 |
+| X-codec [41] | 2 | 1024 | 50 | 2.68 | 3.27 | 0.86 | 4.11 | 0.84 |
+| X-codec 2 [17] | 1 | 65536 | 50 | 2.43 | 3.04 | 0.92 | 4.13 | 0.82 |
+| XY-Tokenizer [42] | 8 | 1024 | 12.5 | 2.41 | 3.00 | 0.91 | 3.98 | 0.83 |
+| Mimi [21] | 16 | 2048 | 12.5 | 2.88 | 3.42 | 0.94 | 3.87 | 0.87 |
+| FireredTTS 2 Tokenizer [2] | 16 | 2048 | 12.5 | 2.73 | 3.28 | 0.94 | 3.88 | 0.87 |
 | Qwen-TTS-Tokenizer-12Hz | 16 | 2048 | 12.5 | **3.21** | **3.68** | **0.96** | **4.16** | **0.95** |
 
 Table 4: **Comparison between different semantic-related speech tokenizers. The highest scores are shown in bold.**
@@ -170,21 +170,21 @@ Table 4: **Comparison between different semantic-related speech tokenizers. The 
 
 In this section, we conduct a comprehensive evaluation of the speech generation capabilities of Qwen3-TTS. To ensure a robust assessment across diverse scenarios, we categorize our experiments as follows:
 
-- **Zero-Shot Speech Generation**: We evaluate the model’s ability to clone unseen voices by measuring content consistency—specifically Word Error Rate (WER)—on the public Seed-TTS test set \[31\].
+- **Zero-Shot Speech Generation**: We evaluate the model's ability to clone unseen voices by measuring content consistency-specifically Word Error Rate (WER)-on the public Seed-TTS test set [31].
 
-- **Multilingual Speech Generation**: To assess linguistic versatility, we examine both content intelligibility and speaker similarity in a zero-shot multilingual setting using the multilingual test set from \[20\].
+- **Multilingual Speech Generation**: To assess linguistic versatility, we examine both content intelligibility and speaker similarity in a zero-shot multilingual setting using the multilingual test set from [20].
 
-- **Cross-Lingual Speech Generation**: We investigate the model’s capacity for cross-lingual voice transfer (e.g., preserving timbre across language barriers) by evaluating content consistency on the CV3-Eval benchmark \[8\].
+- **Cross-Lingual Speech Generation**: We investigate the model's capacity for cross-lingual voice transfer (e.g., preserving timbre across language barriers) by evaluating content consistency on the CV3-Eval benchmark [8].
 
-- **Controllable Speech Generation**: We verify the effectiveness of models’ instruction-following on the InstructTTSEval benchmark \[15\].
+- **Controllable Speech Generation**: We verify the effectiveness of models' instruction-following on the InstructTTSEval benchmark [15].
 
-- **Target-Speaker Speech Generation**: We analyze the generalization performance of our speaker fine-tuned (SFT) model variants on the multilingual test set \[20\], focusing on specific speaker adaptation.
+- **Target-Speaker Speech Generation**: We analyze the generalization performance of our speaker fine-tuned (SFT) model variants on the multilingual test set [20], focusing on specific speaker adaptation.
 
 - **Long Speech Generation**: To validate the robustness and stability of our autoregressive architecture, we evaluate content consistency on an internal dataset consisting of generated speech samples exceeding 10 minutes in duration.
 
 ### 4.2.1 Evaluation of Zero-Shot Speech Generation
 
-We conduct a comparative analysis of Qwen3-TTS against leading state-of-the-art zero-shot TTS systems. Table 5 reports the Word Error Rate (WER) as the primary metric for content consistency. The results highlight several key findings. 1): Qwen3-TTS delivers robust performance across languages, attributed to the diverse acoustic data seen during pretraining and continual pretraining. 2): We observe that the 12Hz variants consistently outperform the 25Hz counterparts in terms of content accuracy (WER). This suggests that the coarser temporal resolution of the Qwen-TTS-Tokenizer-12Hz allows the autoregressive model to better model long-term dependencies for stable speech generation.3): Scaling the model size from 0.6B to 1.7B yields consistent gains. Specifically, after post-training, the **Qwen3-TTS-12Hz-1.7B** variant achieves state-of-the-art performance on the *test-en* set with a WER of 1.24, surpassing strong baselines like CosyVoice 3 and Seed-TTS.
+We conduct a comparative analysis of Qwen3-TTS against leading state-of-the-art zero-shot TTS systems. Table 5 reports the Word Error Rate (WER) as the primary metric for content consistency. The results highlight several key findings. 1): Qwen3-TTS delivers robust performance across languages, attributed to the diverse acoustic data seen during pretraining and continual pretraining. 2): We observe that the 12Hz variants consistently outperform the 25Hz counterparts in terms of content accuracy (WER). This suggests that the coarser temporal resolution of the Qwen-TTS-Tokenizer-12Hz allows the autoregressive model to better model long-term dependencies for stable speech generation. 3): Scaling the model size from 0.6B to 1.7B yields consistent gains. Specifically, after post-training, the **Qwen3-TTS-12Hz-1.7B** variant achieves state-of-the-art performance on the *test-en* set with a WER of 1.24, surpassing strong baselines like CosyVoice 3 and Seed-TTS.
 
 <table>
 <caption>Table 5: <strong>Zero-shot speech generation on the Seed-TTS test set. Performance is measured by Word Error Rate (WER, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math>), where lower is better. The best results are highlighted in bold.</strong></caption>
@@ -202,17 +202,7 @@ We conduct a comparative analysis of Qwen3-TTS against leading state-of-the-art 
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 5: <strong>Zero-shot speech generation on the Seed-TTS test set. Performance is measured by Word Error Rate (WER, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math>), where lower is better. The best results are highlighted in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>SEED</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>test-zh</em> | <em>test-en</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><strong>SEED</strong><br><em>test-zh</em> | <em>test-en</em></td>
 <td style="text-align: left;">Seed-TTS [31]</td>
 <td style="text-align: left;">1.12 | 2.25</td>
 </tr>
@@ -367,17 +357,7 @@ We assess the instruction-following capabilities of Qwen3-TTS using the Instruct
 <td style="text-align: left;">RP (↑)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 8: <strong>Controllable speech generation on InstructTTSEval. Performance is measured by Attribute Perception and Synthesis accuracy (APS), Description–Speech Consistency (DSD), and Response Precision (RP). The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><em>Target</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Speaker</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;"><em>Target</em><br><em>Speaker</em></td>
 <td style="text-align: left;">Gemini-flash</td>
 <td style="text-align: left;">88.2</td>
 <td style="text-align: left;"><strong>90.9</strong></td>
@@ -427,17 +407,7 @@ We assess the instruction-following capabilities of Qwen3-TTS using the Instruct
 <td style="text-align: left;">54.8</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 8: <strong>Controllable speech generation on InstructTTSEval. Performance is measured by Attribute Perception and Synthesis accuracy (APS), Description–Speech Consistency (DSD), and Response Precision (RP). The highest scores are shown in bold.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: left;"><em>Voice</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Design</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;"><em>Voice</em><br><em>Design</em></td>
 <td style="text-align: left;">Qwen3TTS-12Hz-1.7B-VD</td>
 <td style="text-align: left;"><strong>85.2</strong></td>
 <td style="text-align: left;"><strong>81.1</strong></td>
@@ -551,7 +521,7 @@ Table 9: **Target-Speaker Multilingual Speech Generation on the TTS multilingual
 
 ### 4.2.6 Evaluation of Long Speech Generation
 
-Long-form synthesis presents unique challenges, often prone to issues like repetition, omission, or prosodic discontinuity. We evaluate this capability on a curated internal dataset comprising 100 texts in both Chinese and English, with lengths varying from 200 to 2000 words. Following the methodology of Seed-TTS Eval \[31\], we use Qwen3-ASR for transcription due to its high accuracy in long-form recognition. We compare the fine-tuned Qwen3-TTS(Aiden Voice) against open-source baselines, including Higgs-Audio-v2, VibeVoice, and VoxCPM. As detailed in Table 10, Qwen3-TTS-25Hz-1.7B achieves the lowest WER across both languages (1.533 for *long-zh* and 1.571 for *long-en*). This demonstrates remarkable consistency compared to VibeVoice, which exhibits significant degradation in Chinese generation (WER \> 22). Unlike chunk-based systems such as Higgs-Audio-v2 that suffer from boundary artifacts, Qwen3-TTS generates seamless audio with consistent prosody throughout the entire duration. Notably, the 25Hz variant outperforms the 12Hz variant in this task, suggesting that semantic tokens may be more beneficial for maintaining stability over extended sequences.
+Long-form synthesis presents unique challenges, often prone to issues like repetition, omission, or prosodic discontinuity. We evaluate this capability on a curated internal dataset comprising 100 texts in both Chinese and English, with lengths varying from 200 to 2000 words. Following the methodology of Seed-TTS Eval [31], we use Qwen3-ASR for transcription due to its high accuracy in long-form recognition. We compare the fine-tuned Qwen3-TTS (Aiden Voice) against open-source baselines, including Higgs-Audio-v2, VibeVoice, and VoxCPM. As detailed in Table 10, Qwen3-TTS-25Hz-1.7B achieves the lowest WER across both languages (1.533 for *long-zh* and 1.571 for *long-en*). This demonstrates remarkable consistency compared to VibeVoice, which exhibits significant degradation in Chinese generation (WER > 22). Unlike chunk-based systems such as Higgs-Audio-v2 that suffer from boundary artifacts, Qwen3-TTS generates seamless audio with consistent prosody throughout the entire duration. Notably, the 25Hz variant outperforms the 12Hz variant in this task, suggesting that semantic tokens may be more beneficial for maintaining stability over extended sequences.
 
 <table>
 <caption>Table 10: <strong>Long speech generation results. Performance is measured by Word Error Rate (WER, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math>). The best results are highlighted in bold.</strong></caption>
@@ -569,14 +539,7 @@ Long-form synthesis presents unique challenges, often prone to issues like repet
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 10: <strong>Long speech generation results. Performance is measured by Word Error Rate (WER, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math>). The best results are highlighted in bold.</strong></caption>
-<tbody>
-<tr>
 <td style="text-align: center;"><em>long-zh</em>|<em>long-en</em></td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: left;">Higgs-Audio-v2 (chunk) [14]</td>
 <td style="text-align: left;">5.505 | 6.917</td>
 </tr>
@@ -611,9 +574,9 @@ Qwen3-TTS unifies diverse speech generation tasks—ranging from zero-shot cloni
 
 # 6 Authors
 
-**Core Contributors:** Hangrui Hu, Xinfa Zhu, Ting He, Dake Guo, Bin Zhang, Xiong Wang, Zhifang Guo, Ziyue Jiang, Hongkun Hao, Zishan Guo, Xinyu Zhang, Pei Zhang, Baosong Yang, Jin Xu$^{\dag}$, Jingren Zhou, Junyang Lin$^{\dag}$
+**Core Contributors:** Hangrui Hu, Xinfa Zhu, Ting He, Dake Guo, Bin Zhang, Xiong Wang, Zhifang Guo, Ziyue Jiang, Hongkun Hao, Zishan Guo, Xinyu Zhang, Pei Zhang, Baosong Yang, Jin Xu<sup>†</sup>, Jingren Zhou, Junyang Lin<sup>†</sup>
 
-**Contributors[^1]** Yunfei Chu, Daren Chen, Jiayi Leng, Zheng Li, Yuanjun Lv, Linhan Ma, Ziyang Ma, Xian Shi, Hao Su, Xuechun Wang, Yongqi Wang, Yuezhang Wang, Yuxuan Wang, Zhenglin Wang, Lei Xie, Kangxiang Xia, Qize Yang, Xian Yang, Jianwei Zhang, Guangdong Zhou, Jialong Zuo
+**Contributors<sup>1</sup>** Yunfei Chu, Daren Chen, Jiayi Leng, Zheng Li, Yuanjun Lv, Linhan Ma, Ziyang Ma, Xian Shi, Hao Su, Xuechun Wang, Yongqi Wang, Yuezhang Wang, Yuxuan Wang, Zhenglin Wang, Lei Xie, Kangxiang Xia, Qize Yang, Xian Yang, Jianwei Zhang, Guangdong Zhou, Jialong Zuo
 
 ## References
 
@@ -671,7 +634,7 @@ Qwen3-TTS unifies diverse speech generation tasks—ranging from zero-shot cloni
 
 [27] Yichong Leng, Zhifang Guo, Kai Shen, Zeqian Ju, Xu Tan, Eric Liu, Yufei Liu, Dongchao Yang, Kaitao Song, Lei He, et al. Prompttts 2: Describing and generating voices with text prompt. In *The Twelfth International Conference on Learning Representations*.
 
-[28] Jin Xu, Zhifang Guo, Jinzheng He, Hangrui Hu, Ting He, Shuai Bai, Keqin Chen, Jialin Wang, Yang Fan, Kai Dang, et al. Qwen2. 5-omni technical report. , 2025.
+[28] Jin Xu, Zhifang Guo, Jinzheng He, Hangrui Hu, Ting He, Shuai Bai, Keqin Chen, Jialin Wang, Yang Fan, Kai Dang, et al. Qwen2.5-Omni technical report. , 2025.
 
 [29] Rafael Rafailov, Archit Sharma, Eric Mitchell, Christopher D. Manning, Stefano Ermon, and Chelsea Finn. Direct preference optimization: Your language model is secretly a reward model. In *NeurIPS*, 2023.
 
@@ -703,4 +666,4 @@ Qwen3-TTS unifies diverse speech generation tasks—ranging from zero-shot cloni
 
 [43] Xin Zhang, Dong Zhang, Shimin Li, Yaqian Zhou, and Xipeng Qiu. Speechtokenizer: Unified speech tokenizer for speech large language models. , 2023.
 
-[^1]: Alphabetical order. $^{\dag}$Corresponding Authors.
+[^1]: Alphabetical order. <sup>†</sup>Corresponding Authors.

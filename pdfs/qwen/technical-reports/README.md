@@ -2,11 +2,12 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**44 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**45 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
 | 2026-12-11 | [Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model](https://arxiv.org/abs/2612.18943) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.18943) |
+| 2026-12-09 | [Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation](https://arxiv.org/abs/2612.15631) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.15631) |
 | 2026-10-20 | [Qwen-Audio-3.1-ASR Technical Report](https://arxiv.org/abs/2610.28711) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.28711) |
 | 2026-09-22 | [Qwen3.8-Omni: Towards Native Omni-Modal Agents](https://arxiv.org/abs/2609.25611) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2609.25611) |
 | 2026-09-07 | [Qwen-Audio-3.0-ASR Technical Report](https://arxiv.org/abs/2609.07549) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2609.07549) |

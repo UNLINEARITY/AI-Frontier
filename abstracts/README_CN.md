@@ -2,7 +2,7 @@
 
 [English](README.md) · [首页](../README_CN.md)
 
-**645 篇原文概要 · 630 张核心图片**
+**650 篇原文概要 · 630 张核心图片**
 
 ## OpenAI
 
@@ -60,6 +60,7 @@
 - [Sora System Card](openai/sora-system-card.md)
 - [Training language models to follow instructions with human feedback](openai/training-language-models-to-follow-instructions-with-human-feedback.md)
 - [Update to GPT-5 System Card: GPT-5.2](openai/update-to-gpt-5-system-card-gpt-5-2.md)
+- [GPT-Live-1.2 System Card](openai/gpt-live-1-2-system-card.md)
 
 ## Anthropic
 
@@ -203,6 +204,8 @@
 - [Veo 3.1](google/veo-3-1-model-card.md)
 - [Veo 3 Model Card](google/veo-3-model-card.md)
 - [WeatherNext 3: Increasing Resolution and Performance of Global Weather Models with Raw Observations](google/weathernext-3-technical-report.md)
+- [Gemini Helium Model Card](google/gemini-helium-model-card.md)
+- [Gemini Helium Safety & Security Report](google/gemini-helium-safety-and-security-report.md)
 
 ## Meta
 
@@ -450,6 +453,7 @@
 - [VACE: All-in-One Video Creation and Editing](qwen/wan-vace.md)
 - [Wan3.0 Video Generation API Reference](qwen/wan3-0-video-prime.md)
 - [WorldPM: Scaling Human Preference Modeling](qwen/worldpm.md)
+- [Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation](qwen/qwen-svg.md)
 
 ## Moonshot AI / Kimi
 
@@ -729,3 +733,4 @@
 - [Thinker: A vision-language foundation model for embodied intelligence](ubtech/thinker.md)
 - [Thinker: A vision-language foundation model for embodied intelligence](ubtech/thinker-4b-model-card.md)
 - [Thinker-WM: A Unified World Model with Shared Multimodal Backbone for Embodied Intelligence](ubtech/thinker-wm-technical-report.md)
+- [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](ubtech/thinker-rsi.md)

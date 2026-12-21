@@ -6,6 +6,9 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-08 | Qwen-Audio-3.1-Understanding 音频语言模型 — 阿里云百炼（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-understanding) |
 | 2026-12-04 | Qwen4-35B-A3B (official Hugging Face model card, Qwen org)（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| 2026-12-02 | 模型上新｜Qwen-Audio-3.1-Captioner 音频全信息打标模型上线（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://qwenaudio.github.io/blog/qwen-audio-3-1-captioner/) |
+| 2026-11-23 | Qwen-Audio-3.1-Live 实时语音对话 — 阿里云百炼（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live) |
 
 归档版本、文件校验值、抓取时间与版本更新时间见 [catalog.csv](../../../catalog.csv)。

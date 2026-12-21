@@ -16,6 +16,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-17 | Mistral 5. Nano and Flash (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://mistral.ai/news/mistral-5/) |
 | 2026-12-02 | [Crashtral: A Foundation Model for Full-Vehicle Crash Simulation](https://arxiv.org/abs/2612.04257) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.04257) |
 | 2026-12-01 | Voxtral Transcribe 3: Under the hood. (Pending) | [Technical Report](../../reports/technical-reports.md) | [Source](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/) |
 | 2026-11-30 | Mistral-Multimodal-Embed-1B Model Card (Clipstral / Mistral Multimodal Embed) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) |

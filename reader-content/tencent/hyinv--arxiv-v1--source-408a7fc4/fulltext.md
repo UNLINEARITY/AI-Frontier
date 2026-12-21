@@ -22,9 +22,9 @@ Figure 1: **HyInv designs sequences that fold like the input backbone, and does 
 
 # 1 Introduction
 
-Inverse folding designs amino-acid sequences that fold into a given backbone, and it underlies scaffold design, enzyme engineering and the construction of sequence libraries for screening. Screening needs many diverse candidates rather than one best sequence, so a model is useful in proportion to the diversity it offers at a given structural quality. ProteinMPNN made inverse folding routine \[3\], language-model-assisted and parallel decoders extended it \[7, 6, 16, 12\], and ProteinZero showed the value of reinforcement learning (RL) against a structure predictor \[13\]. The structural consistency of designed sequences can be evaluated using scTM, the TM-score \[14\] between their predicted structures and the input backbones. We use ESMFold2 \[5\] as the primary structure predictor. Evaluation at a single sampling temperature can obscure the trade-off between structural consistency and sequence diversity, so we compare models at comparable diversity.
+Inverse folding designs amino-acid sequences that fold into a given backbone, and it underlies scaffold design, enzyme engineering and the construction of sequence libraries for screening. Screening needs many diverse candidates rather than one best sequence, so a model is useful in proportion to the diversity it offers at a given structural quality. ProteinMPNN made inverse folding routine [3], language-model-assisted and parallel decoders extended it [7, 6, 16, 12], and ProteinZero showed the value of reinforcement learning (RL) against a structure predictor [13]. The structural consistency of designed sequences can be evaluated using scTM, the TM-score [14] between their predicted structures and the input backbones. We use ESMFold2 [5] as the primary structure predictor. Evaluation at a single sampling temperature can obscure the trade-off between structural consistency and sequence diversity, so we compare models at comparable diversity.
 
-We present HyInv, a 1.96-million-parameter message-passing graph network \[8, 3\] with an encoder–decoder architecture, trained by Hyra 2.0, the research agent developed by our team, in two stages: pretraining by maximizing sequence likelihood under a random residue decoding order on natural and predicted structures, and subsequent RL \[10\] primarily rewarded by predicted structural self-consistency on a pool of 50,000 backbones filtered against the benchmark datasets with a homology mask. At inference time, we introduce a draft-and-rewrite sampler that generates an initial sequence at a higher temperature and then refines it through groupwise resampling at a lower temperature, leading to a higher scTM while preserving diversity. An optimized implementation makes sampling fast enough to screen libraries in seconds.
+We present HyInv, a 1.96-million-parameter message-passing graph network [8, 3] with an encoder–decoder architecture, trained by Hyra 2.0, the research agent developed by our team, in two stages: pretraining by maximizing sequence likelihood under a random residue decoding order on natural and predicted structures, and subsequent RL [10] primarily rewarded by predicted structural self-consistency on a pool of 50,000 backbones filtered against the benchmark datasets with a homology mask. At inference time, we introduce a draft-and-rewrite sampler that generates an initial sequence at a higher temperature and then refines it through groupwise resampling at a lower temperature, leading to a higher scTM while preserving diversity. An optimized implementation makes sampling fast enough to screen libraries in seconds.
 
 Figure 1 summarizes the results. Averaged over the benchmark panels and structure predictors, HyInv has a higher scTM than each of the ten external baselines, at comparable or higher sequence diversity; the average margin is $+0.013$ over ProteinMPNN and $+0.008$ over ProteinZero V2 (Figure 1a, Section 5). Separate draft and rewrite temperatures raise scTM at equal diversity (Figure 1c). An optimized implementation designs 128 sequences for a 402-residue backbone in 50.6 ms, 52.1$\times$ faster than the reference sampler (Figure 1d), and the same default setting serves four single-chain design tasks (Figure 1b).
 
@@ -44,7 +44,7 @@ HyInv is a small graph network that maps a backbone to sequences, trained first 
 
 ## 2.1 Architecture
 
-HyInv follows the message-passing encoder–decoder of ProteinMPNN \[3, 8\] and has 1,957,573 parameters. The input is the N, C$\alpha$, C and O coordinates of $L$ residues. Each residue is connected to its 48 nearest neighbors, and edges carry rotation- and translation-invariant distance features. The encoder has 4 layers of width 128 and runs once per backbone; the decoder has 3 layers of the same width. At inference the model needs neither a protein language model, a structure predictor nor an alignment.
+HyInv follows the message-passing encoder–decoder of ProteinMPNN [3, 8] and has 1,957,573 parameters. The input is the N, C$\alpha$, C and O coordinates of $L$ residues. Each residue is connected to its 48 nearest neighbors, and edges carry rotation- and translation-invariant distance features. The encoder has 4 layers of width 128 and runs once per backbone; the decoder has 3 layers of the same width. At inference the model needs neither a protein language model, a structure predictor nor an alignment.
 
 The decoder takes a partially masked sequence as input and predicts amino acid distributions at masked positions, conditioned on the backbone and the observed sequence context. During sampling, the observed context consists of fixed or previously sampled amino acid identities supplied to the decoder at the current step. With a random order this is an ordinary autoregressive model, which is the objective of both training stages, and any partially masked sequence is a legal input, which is what the sampler of Section 3 uses. Fixed residues retain their specified amino acid identities and remain unmasked throughout sampling.
 
@@ -60,9 +60,9 @@ The network is trained from scratch on 627,945 sequences with structures, 76,787
 
 The RL stage rewards sequences whose predicted structure matches the input backbone. For a backbone $\bm{x}$ and a candidate sequence $\bm{a}$ the reward is $$\begin{equation}
 r(\bm{x},\bm{a})=0.95\,\mathrm{scTM}(\bm{x},\bm{a})+0.05\,s(\bm{x},\bm{a}),
-\end{equation}$$ where scTM comes from ESMFold2 \[5\] and $s\in[0,1]$ is a small stability-proxy term computed with fixed ProteinMPNN weights (Appendix C). Native sequence recovery is not rewarded. Boltz2 and Protenix2 are not part of the reward; they serve as independent predictors in the evaluation (Section 5).
+\end{equation}$$ where scTM comes from ESMFold2 [5] and $s\in[0,1]$ is a small stability-proxy term computed with fixed ProteinMPNN weights (Appendix C). Native sequence recovery is not rewarded. Boltz2 and Protenix2 are not part of the reward; they serve as independent predictors in the evaluation (Section 5).
 
-Each update samples 32 candidates for each of 256 backbones from the policy and scores them with ESMFold2. The advantage of a candidate is its reward minus the mean reward of the other candidates of the same backbone \[10\], with a KL penalty to the supervised checkpoint (Appendix C). The 50,000 training backbones were filtered against the benchmark panels with a same-source homology mask. The final checkpoint is update 640; on the development panel and with plain sampling, its scTM at equal diversity is higher than that of the supervised checkpoint by $+0.0133$ (Section 5.4).
+Each update samples 32 candidates for each of 256 backbones from the policy and scores them with ESMFold2. The advantage of a candidate is its reward minus the mean reward of the other candidates of the same backbone [10], with a KL penalty to the supervised checkpoint (Appendix C). The 50,000 training backbones were filtered against the benchmark panels with a same-source homology mask. The final checkpoint is update 640; on the development panel and with plain sampling, its scTM at equal diversity is higher than that of the supervised checkpoint by $+0.0133$ (Section 5.4).
 
 # 3 Sampling
 
@@ -100,7 +100,7 @@ All sequences evaluated in Section 5 come from the reference sampler, which the
 
 #### Panels.
 
-Five test panels: CATH4.3 test (1,882 chains), CATH4.2 test (1,120) \[8\], TS500 (500) and TS50 (50) \[6\], and RecentPDB, 121 chains from experimental structures of recent PDB entries (111 entries, 26,766 residues, lengths 42–978), all standard chains with complete backbones, screened for homology to PDB and CATH entries before 2025. ESMFold2 \[5\] folds every design; RecentPDB is also folded by Boltz2 \[1\] and Protenix2 \[9\], which are not used in training.
+Five test panels: CATH4.3 test (1,882 chains), CATH4.2 test (1,120) [8], TS500 (500) and TS50 (50) [6], and RecentPDB, 121 chains from experimental structures of recent PDB entries (111 entries, 26,766 residues, lengths 42–978), all standard chains with complete backbones, screened for homology to PDB and CATH entries before 2025. ESMFold2 [5] folds every design; RecentPDB is also folded by Boltz2 [1] and Protenix2 [9], which are not used in training.
 
 #### Metrics.
 
@@ -108,7 +108,7 @@ scTM, the TM-score between the predicted structure of a design and the input bac
 
 #### Baselines.
 
-Ten released models, each at its published single-temperature setting: ProteinMPNN and two grouped variants \[3\], ProteinZero V2 with ESM1 and ESM2 weights \[13\], PiFold \[6\], CMLM \[2\], LM-Design 650M \[16\], DPLM-2 3B \[12\] and LigandMPNN \[4\].
+Ten released models, each at its published single-temperature setting: ProteinMPNN and two grouped variants [3], ProteinZero V2 with ESM1 and ESM2 weights [13], PiFold [6], CMLM [2], LM-Design 650M [16], DPLM-2 3B [12] and LigandMPNN [4].
 
 #### HyInv.
 
@@ -241,17 +241,17 @@ Table 3: **Evaluation panels.**
 
 #### Folding and seeds.
 
-- ESMFold2 \[5\] runs with its fused backend, 3 recycling loops, 50 diffusion steps and one structure per sequence, in FP32 with TF32 off; the input is the designed sequence with sequence-derived templates only, and native coordinates enter only through TM-align. The accelerated folder of Appendix C serves only the RL reward.
+- ESMFold2 [5] runs with its fused backend, 3 recycling loops, 50 diffusion steps and one structure per sequence, in FP32 with TF32 off; the input is the designed sequence with sequence-derived templates only, and native coordinates enter only through TM-align. The accelerated folder of Appendix C serves only the RL reward.
 
 - scTM, recovery and diversity come from the scoring run; pLDDT, scRMSD and lDDT (Appendix B) come from a second fold of the same sequences with the confidence head on, whose scTM agrees with the scoring run to 0.0003 on average over 69 cells. The reported scTM is always the scoring value.
 
 - Fold seeds derive from the chain identifier on the development panel; on the public panels with $K=2$ designs per chain they are the seeds recorded with the baseline samples, so comparisons with baseline sequences share the folding randomness. For $K=4$ they are hashes of a base seed, the chain and the batch chunk.
 
-- Boltz2 \[1\] and Protenix2 \[9\] run on RecentPDB only, with the alignment built from the designed sequence by MMseqs2 \[11\] against UniRef50; these scores partly reflect resemblance to a natural family and serve as a robustness check.
+- Boltz2 [1] and Protenix2 [9] run on RecentPDB only, with the alignment built from the designed sequence by MMseqs2 [11] against UniRef50; these scores partly reflect resemblance to a natural family and serve as a robustness check.
 
 #### Scores.
 
-For a chain with valid-site set $\mathcal V$ and designs $a^{1},\dots,a^{K}$, scTM is the mean TM-align score \[15\] of the predicted against the native C$\alpha$ trace at $\mathcal V$, normalized by $|\mathcal V|$ and clipped at one, and the diversity is $$\begin{equation}
+For a chain with valid-site set $\mathcal V$ and designs $a^{1},\dots,a^{K}$, scTM is the mean TM-align score [15] of the predicted against the native C$\alpha$ trace at $\mathcal V$, normalized by $|\mathcal V|$ and clipped at one, and the diversity is $$\begin{equation}
 D \;=\; \frac{2}{K(K-1)}\sum_{j<k}\frac{1}{|\mathcal V|}\sum_{i\in\mathcal V}\mathbb 1\!\left[a^{j}_i\neq a^{k}_i\right].
 \end{equation}$$ Panel values are macro-averages over chains. Diversity is counted at valid sites for every method: baseline sequences carry X at invalid sites, and counting them as identical would lower their diversity (ProteinMPNN on CATH4.3 test: 0.290 at all sites, 0.314 at valid sites).
 
@@ -277,7 +277,7 @@ Two independent generate-and-fold runs of the same policy and sampler on the dev
 
 All quantities are measured on predicted structures and designed sequences; none is an experimental measurement. Panel-level values average the designs of a chain first and then the chains (Appendix A).
 
-TM-score \[14\] of the predicted structure of a design to the native backbone, computed on the C$\alpha$ trace at valid sites, normalized by the native length and clipped at one; higher is better. A failed fold is a gap in the average, not imputed. This is the primary quantity and the RL reward.
+TM-score [14] of the predicted structure of a design to the native backbone, computed on the C$\alpha$ trace at valid sites, normalized by the native length and clipped at one; higher is better. A failed fold is a gap in the average, not imputed. This is the primary quantity and the RL reward.
 
 Fraction of valid sites at which the design carries the native residue. It is descriptive, not an objective: it has weight zero in the reward and selects no checkpoint, and methods with high recovery tend to have low diversity and lower scTM.
 
@@ -316,14 +316,14 @@ Table 4: **Training configuration.**
 
 #### Reward and stability proxy.
 
-scTM is computed with ESMFold2 and TM-align as in Appendix A, normalized by the native valid length and clipped at one. The stability proxy $s$ is the bounded likelihood contrast of ProteinMPNN \[3\] with the weights of the ProteinMPNN baseline: with $\ell_X(a)$ the summed negative log-likelihood of sequence $a$ at the $N$ valid sites given the backbone, $\ell_0(a)$ the same with zeroed coordinates (all four terms sharing one tied random decoding order) and $a^{\star}$ the native sequence, $$\begin{equation}
+scTM is computed with ESMFold2 and TM-align as in Appendix A, normalized by the native valid length and clipped at one. The stability proxy $s$ is the bounded likelihood contrast of ProteinMPNN [3] with the weights of the ProteinMPNN baseline: with $\ell_X(a)$ the summed negative log-likelihood of sequence $a$ at the $N$ valid sites given the backbone, $\ell_0(a)$ the same with zeroed coordinates (all four terms sharing one tied random decoding order) and $a^{\star}$ the native sequence, $$\begin{equation}
 \Delta(a)=0.593\Big[\big(\ell_X(a)-\ell_0(a)\big)-\big(\ell_X(a^{\star})-\ell_0(a^{\star})\big)\Big],\qquad
 s(a)=\tfrac12-\tfrac12\tanh\!\frac{\Delta(a)}{0.593\,N\,0.5}\in(0,1).
 \end{equation}$$ The native sequence enters only as the reference of the contrast; recovery has weight zero. The term supplies five percent of the reward and is a model-derived proxy, not a stability measurement.
 
 #### RL objective.
 
-The advantage of a candidate $i$ of a backbone uses all $n=32$ candidates of that backbone \[10\], $$\begin{equation}
+The advantage of a candidate $i$ of a backbone uses all $n=32$ candidates of that backbone [10], $$\begin{equation}
 A_i=\frac{1}{0.1}\Bigl(r_i-\frac{1}{n-1}\sum_{j\neq i}r_j\Bigr),
 \end{equation}$$ which removes most of the dependence on how hard a backbone is, without a learned value network. With $\ell_i=\frac{1}{L_i}\sum_{t}\log\pi_\theta^{T_{\mathrm{RL}}}(a_{i,t}\mid c_{i,t})$ the length-normalized log-likelihood of candidate $i$ along its sampling order, $c_{i,t}=(\bm{x},\bm{a}_{i,<t})$ the sampled context and $L_i$ the number of valid positions, the loss of one backbone, with the advantage of Eq. (5), is $$\begin{equation}
 \mathcal L(\theta)=\frac1n\sum_{i=1}^{n}\Bigl[-A_i\,\ell_i+\beta\,\frac{1}{L_i}\sum_{t}\mathrm{KL}\bigl(\pi_\theta^{T_{\mathrm{RL}}}(\cdot\mid c_{i,t})\,\big\Vert\,\pi_{\mathrm{ref}}^{T_{\mathrm{RL}}}(\cdot\mid c_{i,t})\bigr)\Bigr],
@@ -351,7 +351,7 @@ Figure 13: **RL training on the development panel.** **a,** Monitoring scTM duri
 
 - The RL pool has 50,000 backbones (16,839 experimental, 33,161 predicted; mean length 254, range 48 to 512) under the same quality rules, with at most one predicted record per cascaded 50%-identity MMseqs2 cluster and at most two experimental records per cluster; candidates were drawn with weights that favor harder backbones.
 
-- The pool was filtered against the benchmark panels with a same-source homology mask built from MMseqs2 searches \[11\] of the candidate records against the benchmark sequences: a record is excluded if it is positive under the mask, and records are used only if that search queried them. The supervised corpus was filtered by exact-sequence removal and a homology filter.
+- The pool was filtered against the benchmark panels with a same-source homology mask built from MMseqs2 searches [11] of the candidate records against the benchmark sequences: a record is excluded if it is positive under the mask, and records are used only if that search queried them. The supervised corpus was filtered by exact-sequence removal and a homology filter.
 
 - We do not claim zero sequence overlap between the training data and the evaluation panels.
 

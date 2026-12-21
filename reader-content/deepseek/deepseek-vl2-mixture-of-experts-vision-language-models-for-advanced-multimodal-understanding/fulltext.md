@@ -10,24 +10,22 @@ arxiv_main_tex: main.tex
 ---
 # DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding
 
-Zhiyu Wu$^{*}$, Xiaokang Chen$^*$, Zizheng Pan$^*$, Xingchao Liu$^*$, Wen Liu$^{*, \dag}$, Damai Dai, Huazuo Gao, Yiyang Ma, Chengyue Wu, Bingxuan Wang, Zhenda Xie, Yu Wu, Kai Hu, Jiawei Wang, Yaofeng Sun, Yukun Li, Yishi Piao, Kang Guan, Aixin Liu, Xin Xie, Yuxiang You, Kai Dong, Xingkai Yu, Haowei Zhang, Liang Zhao, Yisong Wang, Chong Ruan$^\ddag$\
+Zhiyu Wu<sup>*</sup>, Xiaokang Chen<sup>*</sup>, Zizheng Pan<sup>*</sup>, Xingchao Liu<sup>*</sup>, Wen Liu<sup>*, †</sup>, Damai Dai, Huazuo Gao, Yiyang Ma, Chengyue Wu, Bingxuan Wang, Zhenda Xie, Yu Wu, Kai Hu, Jiawei Wang, Yaofeng Sun, Yukun Li, Yishi Piao, Kang Guan, Aixin Liu, Xin Xie, Yuxiang You, Kai Dong, Xingkai Yu, Haowei Zhang, Liang Zhao, Yisong Wang, Chong Ruan<sup>‡</sup>\
 DeepSeek-AI
 
 ![](images/febb11ab9a05175313ad37698d815899fd0199372ae6c54fac9680b9dc44c201.webp)
 
-Figure 1: **Average performance vs. activated parameters among different open-source models**. We average the accuracy of MMBench v1.1, MMStar, MMMU (Val), MathVista (TestMini), AI2D (Test), and OCRBench. The scores of OCRBench are divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math> to scale them to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>100</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0, 100]</annotation></semantics></math>.
-
-0.9
+Figure 1: **Average performance vs. activated parameters among different open-source models**. We average the accuracy of MMBench v1.1, MMStar, MMMU (Val), MathVista (TestMini), AI2D (Test), and OCRBench. The scores of OCRBench are divided by $10$ to scale them to $[0, 100]$.
 
 # 1 Introduction
 
-Large Vision-Language Models (VLMs) have emerged as a transformative force in artificial intelligence \[54, 59, 94, 63, 83, 15, 88\], extending the remarkable capabilities of Large Language Models (LLMs) to seamlessly process both visual and textual information. This advancement has dramatically expanded the potential for AI systems to tackle complex real-world applications that require multimodal understanding.
+Large Vision-Language Models (VLMs) have emerged as a transformative force in artificial intelligence [54, 59, 94, 63, 83, 15, 88], extending the remarkable capabilities of Large Language Models (LLMs) to seamlessly process both visual and textual information. This advancement has dramatically expanded the potential for AI systems to tackle complex real-world applications that require multimodal understanding.
 
-In this technical report, we present DeepSeek-VL2, a new series of open-source Vision-Language Models that leverages the Mixture-of-Experts (MoE) architecture to achieve substantial improvements in both performance and efficiency compared to its predecessor, DeepSeek-VL \[59\]. Our advancements center around three key aspects: (1) a dynamic, high-resolution vision encoding strategy that enhances visual understanding, (2) an optimized language model architecture that significantly improves both training and inference efficiency, and (3) a refined vision-language data construction pipeline that not only boosts overall performance but also extends model capabilities to new areas such as precise visual grounding.
+In this technical report, we present DeepSeek-VL2, a new series of open-source Vision-Language Models that leverages the Mixture-of-Experts (MoE) architecture to achieve substantial improvements in both performance and efficiency compared to its predecessor, DeepSeek-VL [59]. Our advancements center around three key aspects: (1) a dynamic, high-resolution vision encoding strategy that enhances visual understanding, (2) an optimized language model architecture that significantly improves both training and inference efficiency, and (3) a refined vision-language data construction pipeline that not only boosts overall performance but also extends model capabilities to new areas such as precise visual grounding.
 
 For the vision component, we introduce a dynamic tiling vision encoding strategy that efficiently processes high-resolution images of varying aspect ratios. This approach improves over DeepSeek-VL’s hybrid vision encoder, which extracted features from images at two fixed resolutions ($384 \times 384$ and $1024 \times 1024$). Our approach avoids the limitations of the old fixed-size encoder and excels in tasks requiring ultra-high resolution, including visual grounding, document/table/chart analysis, and detailed feature extraction, while maintaining a manageable number of visual tokens. Drawing inspiration from established slicing-tile methods, our system dynamically segments high-resolution inputs into local tiles, processes each tile through a shared vision transformer, and seamlessly integrates the extracted features within the language model. This design preserves the advantages of vision transformers with local attention, enabling rich feature extraction without the quadratic computational scaling typically associated with increasing image resolutions.
 
-For the language component, we leverage DeepSeek language models \[20, 53\], featuring the Multi-head Latent Attention (MLA) mechanism. MLA significantly reduces computational cost by compressing the Key-Value (KV) cache into a latent vector, resulting in faster inference and increased throughput capacity. We further enhance efficiency through the DeepSeekMoE framework \[20, 86\], which employs sparse computation techniques. Our model series adopt three MoE variants, 3B, 16B, and 27B. These LLMs have 0.57B, 2.4B, and 4.1B activated parameters respectively.
+For the language component, we leverage DeepSeek language models [20, 53], featuring the Multi-head Latent Attention (MLA) mechanism. MLA significantly reduces computational cost by compressing the Key-Value (KV) cache into a latent vector, resulting in faster inference and increased throughput capacity. We further enhance efficiency through the DeepSeekMoE framework [20, 86], which employs sparse computation techniques. Our model series adopt three MoE variants, 3B, 16B, and 27B. These LLMs have 0.57B, 2.4B, and 4.1B activated parameters respectively.
 
 We also greatly enhance our vision-language training data in terms of quality, quantity, and diversity. This comprehensive dataset enables better generalization and performance across a broad spectrum of tasks, including Visual Question Answering (VQA), Optical Character Recognition (OCR), document/table/chart understanding, visual reasoning, and general chatbot applications. The improved training data has also enabled new abilities such as visual grounding and Graphical User Interface (GUI) perception.
 
@@ -39,11 +37,11 @@ Figure 2: **Overview of DeepSeek-VL2**. The overall structure is a llava-style a
 
 # 2 Model Architecture
 
-DeepSeek-VL2 consists of three core modules: (1) a vision encoder, (2) a vision-language adaptor, and (3) a Mixture-of-Experts language model. Building upon the decoder-only LLaVA-style \[54\] architecture of its predecessor, DeepSeek-VL2 introduces two major advancements: a dynamic tiling strategy and a DeepSeekMOE \[20, 86\] language model featuring Multi-head Latent Attention \[53\]. These innovations enable more efficient processing of both high-resolution visual inputs and text data.
+DeepSeek-VL2 consists of three core modules: (1) a vision encoder, (2) a vision-language adaptor, and (3) a Mixture-of-Experts language model. Building upon the decoder-only LLaVA-style [54] architecture of its predecessor, DeepSeek-VL2 introduces two major advancements: a dynamic tiling strategy and a DeepSeekMOE [20, 86] language model featuring Multi-head Latent Attention [53]. These innovations enable more efficient processing of both high-resolution visual inputs and text data.
 
-**Dynamic Tiling Strategy.** The original DeepSeek-VL employed a hybrid vision encoder combining SigLIP \[106\] for coarse-grained feature extraction at $384 \times 384$ resolution and SAM-B \[35\] for fine-grained feature extraction at $1024 \times 1024$ resolution. While this fusion approach generated rich visual representations suitable for various vision-language tasks, it was limited by the fixed $1024 \times 1024$ resolution constraint. This limitation is particularly challenging for processing images with larger resolutions and extreme aspect ratios, such as those found in InfographicVQA \[67\], dense OCR, and detailed visual grounding tasks.
+**Dynamic Tiling Strategy.** The original DeepSeek-VL employed a hybrid vision encoder combining SigLIP [106] for coarse-grained feature extraction at $384 \times 384$ resolution and SAM-B [35] for fine-grained feature extraction at $1024 \times 1024$ resolution. While this fusion approach generated rich visual representations suitable for various vision-language tasks, it was limited by the fixed $1024 \times 1024$ resolution constraint. This limitation is particularly challenging for processing images with larger resolutions and extreme aspect ratios, such as those found in InfographicVQA [67], dense OCR, and detailed visual grounding tasks.
 
-Inspired by recent advances in VLMs \[55, 21, 16\], we implement a dynamic tiling strategy by splitting a high-resolution image into tiles. This approach enables the efficient processing of different high-resolution images with varying aspect ratios using a single SigLIP-SO400M-384 vision encoder \[106\]. The pre-trained SigLIP operates at a base resolution of $384 \times 384$. To accommodate different aspect ratios, we define a set of candidate resolutions: $C_R = \{(m \cdot 384, n \cdot 384)~\mid~m \in \mathbb{N}, n \in \mathbb{N},1\le m,n,mn\le9\}$, where $m:n$ represents the aspect ratio. For an input image of size $(H, W)$, we calculate the padding area required for resizing[^1] it to each candidate resolution in $C_R$. We select the resolution $(m_i \cdot 384, n_i \cdot 384)$ that minimizes the padding area. The resized image is then divided into $m_i \times n_i$ local tiles of $384 \times 384$ pixels, plus one global thumbnail tile. The SigLIP-SO400M-384 vision encoder processes all $(1+ m_i \times n_i)$ tiles, yielding $27 \times 27 = 729$ visual embeddings of $1152$ dimensions per tile. For computational efficiency and context length management, we disable the dynamic tiling strategy when processing multiple $(>2)$ images.
+Inspired by recent advances in VLMs [55, 21, 16], we implement a dynamic tiling strategy by splitting a high-resolution image into tiles. This approach enables the efficient processing of different high-resolution images with varying aspect ratios using a single SigLIP-SO400M-384 vision encoder [106]. The pre-trained SigLIP operates at a base resolution of $384 \times 384$. To accommodate different aspect ratios, we define a set of candidate resolutions: $C_R = \{(m \cdot 384, n \cdot 384)~\mid~m \in \mathbb{N}, n \in \mathbb{N},1\le m,n,mn\le9\}$, where $m:n$ represents the aspect ratio. For an input image of size $(H, W)$, we calculate the padding area required for resizing[^1] it to each candidate resolution in $C_R$. We select the resolution $(m_i \cdot 384, n_i \cdot 384)$ that minimizes the padding area. The resized image is then divided into $m_i \times n_i$ local tiles of $384 \times 384$ pixels, plus one global thumbnail tile. The SigLIP-SO400M-384 vision encoder processes all $(1+ m_i \times n_i)$ tiles, yielding $27 \times 27 = 729$ visual embeddings of $1152$ dimensions per tile. For computational efficiency and context length management, we disable the dynamic tiling strategy when processing multiple $(>2)$ images.
 
 ![](images/1ffadb042cebce35383c5d3681a6f5ec6628784d0cbbc236ae9a4d31dbaf972c.webp)
 
@@ -51,7 +49,7 @@ Figure 3: **Illustration of dynamic tiling strategy in DeepSeek-VL2**. By dividi
 
 **Vision-Language Adaptor.** Following visual tile processing, we implement a $2 \times 2$ pixel shuffle operation to compress each tile’s visual tokens from $27 \times 27$ to $14 \times 14=196$ tokens. We then introduce three special tokens when processing the $(1 + m_i \times n_i)$ tiles. For the global thumbnail tile ($14 \times 14$), we add 14 `<tile_newline>` tokens to the end of each row, resulting in a total number of $14 \times 15 = 210$ tokens. For the $m_i \times n_i$ local tiles, which are arranged in a 2D grid of shape $(m_i \cdot 14, n_i \cdot 14)$, we append $m_i \cdot 14$ `<tile_newline>` tokens at the end of the final column to indicate the end of a row of all the local tiles. Additionally, a `<view_separator>` token is inserted between the global thumbnail tile and the local tiles. The complete visual sequence contains $210 + 1 + m_i \cdot 14 \times (n_i \cdot 14 + 1)$ visual tokens, which are subsequently projected into the language model’s embedding space using a two-layer multilayer perceptron (MLP). A visual illustration of our dynamic tiling strategy is shown in Figure 3.
 
-**DeepSeekMoE LLM.** Our language model is based on DeepSeekMoE \[20, 86\], which incorporates the Multi-head Latent Attention mechanism \[53\]. MLA enhances inference efficiency by compressing the Key-Value cache into a latent vector, enabling increased throughput capacity. The model also incorporates a MoE architecture \[20\] allowing for efficient inference through sparse computation. During MoE training, we introduce a global bias term \[86\] for each expert to cost-effectively improve load balancing between experts. DeepSeek-VL2 comes in three variants with the following model sizes: 1.0B, 2.8B and 4.5B. Complete architectural specifications can be found in Table 1.
+**DeepSeekMoE LLM.** Our language model is based on DeepSeekMoE [20, 86], which incorporates the Multi-head Latent Attention mechanism [53]. MLA enhances inference efficiency by compressing the Key-Value cache into a latent vector, enabling increased throughput capacity. The model also incorporates a MoE architecture [20] allowing for efficient inference through sparse computation. During MoE training, we introduce a global bias term [86] for each expert to cost-effectively improve load balancing between experts. DeepSeek-VL2 comes in three variants with the following model sizes: 1.0B, 2.8B and 4.5B. Complete architectural specifications can be found in Table 1.
 
 |  |  |  |  |
 |:---|:--:|:--:|:--:|
@@ -76,41 +74,41 @@ We build a comprehensive Vision-Language dataset from diverse sources for DeepSe
 
 ## 3.1 Vision-Language Alignment Data
 
-The alignment stage focuses on training the MLP connector to bridge the pretrained visual encoder and the LLM. For this initial warmup phase, we utilize ShareGPT4V \[12\], a dataset containing approximately 1.2M caption and conversation samples.
+The alignment stage focuses on training the MLP connector to bridge the pretrained visual encoder and the LLM. For this initial warmup phase, we utilize ShareGPT4V [12], a dataset containing approximately 1.2M caption and conversation samples.
 
 ## 3.2 Vision-Language Pretraining Data
 
-Following DeepSeek-VL \[59\], our pretraining data combines vision-language (VL) and text-only data to maintain a balance between VL capabilities and text-only performance. For DeepSeek-VL2, we maintain a ratio of around 70% VL data to 30% text-only data, with the latter sourced directly from our base LLM pretraining corpus. In the following, we categorize the VL data into several groups and describe their details.
+Following DeepSeek-VL [59], our pretraining data combines vision-language (VL) and text-only data to maintain a balance between VL capabilities and text-only performance. For DeepSeek-VL2, we maintain a ratio of around 70% VL data to 30% text-only data, with the latter sourced directly from our base LLM pretraining corpus. In the following, we categorize the VL data into several groups and describe their details.
 
 #### Interleaved image-text data.
 
-Our data collection begins with several open-sourced datasets, including WIT \[79\], WikiHow \[38\], and 30% random samples from OBELICS \[41\]. This specific mixing ratio was determined through preliminary experiments with DeepSeek-VL2-Tiny. To enhance multilingual capabilities, we supplemented the predominantly English datasets with Chinese content extracted from Wanjuan \[29\]. Additionally, we developed an in-house collection to expand coverage of general real-world knowledge.
+Our data collection begins with several open-sourced datasets, including WIT [79], WikiHow [38], and 30% random samples from OBELICS [41]. This specific mixing ratio was determined through preliminary experiments with DeepSeek-VL2-Tiny. To enhance multilingual capabilities, we supplemented the predominantly English datasets with Chinese content extracted from Wanjuan [29]. Additionally, we developed an in-house collection to expand coverage of general real-world knowledge.
 
 #### Image captioning data.
 
-Image captions represent fundamental data in VLM training, providing direct alignment between visual and textual information. We initially leveraged diverse open-source datasets \[50, 78, 73, 51, 48, 82, 40, 36, 39, 8, 80, 37, 25, 28\]. However, our preliminary analysis revealed severe quality variations across these datasets, ranging from dense, accurate captions generated by advanced VLMs to problematic cases with brief descriptions, mismatched text pairs, or obvious hallucinations. To address these quality inconsistencies, we developed a comprehensive image captioning pipeline that considers: (1) OCR hints, (2) meta information (e.g., location, camera settings), and (3) relevant original captions as prompts. Using an in-house captioner, we recaption the images following prompting strategies similar to PixelProse \[78\], employing varied instructions to guide the VLM’s caption generation.
+Image captions represent fundamental data in VLM training, providing direct alignment between visual and textual information. We initially leveraged diverse open-source datasets [50, 78, 73, 51, 48, 82, 40, 36, 39, 8, 80, 37, 25, 28]. However, our preliminary analysis revealed severe quality variations across these datasets, ranging from dense, accurate captions generated by advanced VLMs to problematic cases with brief descriptions, mismatched text pairs, or obvious hallucinations. To address these quality inconsistencies, we developed a comprehensive image captioning pipeline that considers: (1) OCR hints, (2) meta information (e.g., location, camera settings), and (3) relevant original captions as prompts. Using an in-house captioner, we recaption the images following prompting strategies similar to PixelProse [78], employing varied instructions to guide the VLM’s caption generation.
 
-Despite the overall improvement in caption quality, we observed repetition issues in the large-scale annotation pipelines. To mitigate this, we implemented a quality control pipeline using DeepSeek Chat \[53\] to score all captions simply based on their writing quality. In practice, this approach is both efficient and effective in filtering out low-quality captions.
+Despite the overall improvement in caption quality, we observed repetition issues in the large-scale annotation pipelines. To mitigate this, we implemented a quality control pipeline using DeepSeek Chat [53] to score all captions simply based on their writing quality. In practice, this approach is both efficient and effective in filtering out low-quality captions.
 
 #### Optical character recognition data.
 
-To develop OCR capabilities, we used open-source datasets including LaTeX OCR \[7\] and 12M RenderedText \[93\]. We combined these datasets with an extensive in-house OCR dataset covering diverse document types. Currently, our in-house dataset mainly focuses on English and Chinese character recognition. We plan to expand to other languages in our future work.
+To develop OCR capabilities, we used open-source datasets including LaTeX OCR [7] and 12M RenderedText [93]. We combined these datasets with an extensive in-house OCR dataset covering diverse document types. Currently, our in-house dataset mainly focuses on English and Chinese character recognition. We plan to expand to other languages in our future work.
 
 #### Visual question-answering (QA) data.
 
 In our early exploration, we found general QA data clearly benefits model pretraining. Consequently, we developed a comprehensive visual QA dataset consisting of the following categories:
 
-- **General VQA.** We inherit the general VQA data from DeepSeek-VL. For more details, please refer to \[59\].
+- **General VQA.** We inherit the general VQA data from DeepSeek-VL. For more details, please refer to [59].
 
-- **Table, chart and document understanding.** We adopt PubTabNet \[112\], FinTabNet \[111\] and Docmatix \[42\] to enhance document comprehension capabilities.
+- **Table, chart and document understanding.** We adopt PubTabNet [112], FinTabNet [111] and Docmatix [42] to enhance document comprehension capabilities.
 
-- **Web-to-code and plot-to-Python generation.** We leverage Websight \[44\] for webpage-to-code abilities and Python plots obtained from public Jupyter notebooks, following DeepSeek-VL. We enhance this dataset by replicating a portion of Websight using DeepSeek V2.5. We also exploit Python plot codes generated by DeepSeek V2.5 to mitigate the noises in the plot-to-code data.
+- **Web-to-code and plot-to-Python generation.** We leverage Websight [44] for webpage-to-code abilities and Python plots obtained from public Jupyter notebooks, following DeepSeek-VL. We enhance this dataset by replicating a portion of Websight using DeepSeek V2.5. We also exploit Python plot codes generated by DeepSeek V2.5 to mitigate the noises in the plot-to-code data.
 
-- **QA with visual prompt.** We follow \[9\] to construct visual prompt understanding data by overlaying various visual indicators (arrows, boxes, circles, and scribbles) onto images from \[9, 89, 90\]. We then created QA pairs focusing on objects highlighted by these visual prompts.
+- **QA with visual prompt.** We follow [9] to construct visual prompt understanding data by overlaying various visual indicators (arrows, boxes, circles, and scribbles) onto images from [9, 89, 90]. We then created QA pairs focusing on objects highlighted by these visual prompts.
 
 #### Visual grounding data.
 
-We construct our visual grounding dataset from \[71, 75\]. For each image’s object detection annotations, we structure the data as follows:
+We construct our visual grounding dataset from [71, 75]. For each image’s object detection annotations, we structure the data as follows:
 
 - Prompt: `Locate <|ref|><query><|/ref|> in the given image.`
 
@@ -120,7 +118,7 @@ during training, the question prompts are randomly sampled from a candidate pool
 
 #### Grounded conversation data.
 
-We derived our grounded conversation dataset from \[71\], structured in the following format:
+We derived our grounded conversation dataset from [71], structured in the following format:
 
 - Prompt: `<|grounding|>Can you describe the content of the image?`
 
@@ -134,19 +132,19 @@ Our SFT data combines a diverse collection of open-sourced datasets with high-qu
 
 #### General visual question-answering.
 
-While public visual QA datasets are diverse \[74, 10, 43, 9, 27, 31, 47\], they often suffer from three main limitations: (1) short responses, (2) poor OCR quality, and (3) hallucinated content. To address these issues, we regenerate responses by jointly considering the original questions, images, and OCR information. Our experiments demonstrate that this approach produces more comprehensive and accurate results. During development, we observed that an early version of DeepSeek-VL2, particularly the Tiny variant, occasionally inserted English words inappropriately in Chinese responses. This issue was not present in our larger models, suggesting it stemmed from limited model capacity and an imbalance between English and Chinese data in the visual-language pretraining stage. To address this limitation in our smaller model, we developed an in-house Chinese QA dataset with diverse image descriptions and single/multi-round conversations. This dataset helps to mitigate the language mixing issue. Furthermore, we created an extra in-house dataset to complement real-world and cultural visual knowledge, including anime, memes, cuisine and art.
+While public visual QA datasets are diverse [74, 10, 43, 9, 27, 31, 47], they often suffer from three main limitations: (1) short responses, (2) poor OCR quality, and (3) hallucinated content. To address these issues, we regenerate responses by jointly considering the original questions, images, and OCR information. Our experiments demonstrate that this approach produces more comprehensive and accurate results. During development, we observed that an early version of DeepSeek-VL2, particularly the Tiny variant, occasionally inserted English words inappropriately in Chinese responses. This issue was not present in our larger models, suggesting it stemmed from limited model capacity and an imbalance between English and Chinese data in the visual-language pretraining stage. To address this limitation in our smaller model, we developed an in-house Chinese QA dataset with diverse image descriptions and single/multi-round conversations. This dataset helps to mitigate the language mixing issue. Furthermore, we created an extra in-house dataset to complement real-world and cultural visual knowledge, including anime, memes, cuisine and art.
 
 #### OCR and document understanding.
 
-Thanks to our advanced image captioning pipeline, DeepSeek-VL2 already demonstrates superior OCR capabilities compared to other state-of-the-art VLMs. Therefore, rather than further enhancing OCR performance during the SFT stage, we focused on cleaning existing open-source datasets \[43, 24, 92, 104, 66, 77, 31, 67\] by removing samples with poor OCR quality. For document understanding, we curated a diverse subset of document pages from our in-house data. We then generate multi-round conversational QA pairs specific to document comprehension. Early results indicate that this approach improves document-based interactions.
+Thanks to our advanced image captioning pipeline, DeepSeek-VL2 already demonstrates superior OCR capabilities compared to other state-of-the-art VLMs. Therefore, rather than further enhancing OCR performance during the SFT stage, we focused on cleaning existing open-source datasets [43, 24, 92, 104, 66, 77, 31, 67] by removing samples with poor OCR quality. For document understanding, we curated a diverse subset of document pages from our in-house data. We then generate multi-round conversational QA pairs specific to document comprehension. Early results indicate that this approach improves document-based interactions.
 
 #### Table and chart understanding.
 
-We enhanced table-based QA data by regenerating responses for all public datasets \[14, 49\] based on their original questions except Cauldron \[43\], which already exhibits high quality. Similar to our OCR capabilities developed during VL pretraining, our model demonstrated strong performance in chart understanding without requiring additional efforts.
+We enhanced table-based QA data by regenerating responses for all public datasets [14, 49] based on their original questions except Cauldron [43], which already exhibits high quality. Similar to our OCR capabilities developed during VL pretraining, our model demonstrated strong performance in chart understanding without requiring additional efforts.
 
 #### Reasoning, logic, and mathematics.
 
-We enhance public reasoning-focused datasets \[76, 43, 61, 17, 102, 109\] with more detailed reasoning processes and standardize response formats which puts the final answer at the end of the response. We observe that detailed responses are less effective when training smaller VLMs. In our exploration, DeepSeek-VL2-Tiny shows better performance with more concise responses.
+We enhance public reasoning-focused datasets [76, 43, 61, 17, 102, 109] with more detailed reasoning processes and standardize response formats which puts the final answer at the end of the response. We observe that detailed responses are less effective when training smaller VLMs. In our exploration, DeepSeek-VL2-Tiny shows better performance with more concise responses.
 
 #### Textbook and academic questions.
 
@@ -158,7 +156,7 @@ We expand our in-house dataset for web code and Python plot code beyond what was
 
 #### Visual grounding.
 
-We develop our visual grounding dataset using data from \[85, 64, 101, 2, 110, 23\]. To boost model capabilities, we translate query phrases into Chinese and create additional negative samples. We also add in-context visual grounding data, where the task involves locating objects of the same category across multiple images, given a reference object highlighted by a rectangle or ellipse in a reference image. The data format follows this structure:
+We develop our visual grounding dataset using data from [85, 64, 101, 2, 110, 23]. To boost model capabilities, we translate query phrases into Chinese and create additional negative samples. We also add in-context visual grounding data, where the task involves locating objects of the same category across multiple images, given a reference object highlighted by a rectangle or ellipse in a reference image. The data format follows this structure:
 
 - Prompt: `<|grounding|>The first image shows <object>.Please identify the object of the same category in the second image.`
 
@@ -168,19 +166,19 @@ In this format, `<|grounding|>`, `<|ref|>`, `<|/ref|>`, `<|det|>`, `<|/det|>` ar
 
 #### Grounded conversation.
 
-We construct our grounded conversation data using \[62, 72\] to further enhance the model’s capabilities established during the pretraining phase.
+We construct our grounded conversation data using [62, 72] to further enhance the model’s capabilities established during the pretraining phase.
 
 #### Text-Only datasets.
 
-To maintain the language ability of the model, we also use text-only instruction-tuning datasets \[98, 4, 18, 68, 91, 70, 84, 6, 19\] during the SFT stage.
+To maintain the language ability of the model, we also use text-only instruction-tuning datasets [98, 4, 18, 68, 91, 70, 84, 6, 19] during the SFT stage.
 
 # 4 Training Methodology
 
 ## 4.1 Training Pipelines
 
-DeepSeek-VL2 is trained through a three-stage pipeline: (1) an initial stage where we train the vision encoder and vision-language adaptor MLP while keeping the language model fixed, using image-text paired data detailed in Section 3.1, (2) a pretraining stage where we conduct vision-language pre-training using the data described in Section 3.2, and (3) a fine-tuning stage where we perform supervised fine-tuning with the data outlined in Section 3.3. In both the pretraining and fine-tuning stages, all model parameters, including the vision encoder, vision-language adaptor, and language model, are unlocked and trained simultaneously. Throughout all stages, we emphasize visual understanding capabilities and compute the next token prediction loss exclusively on the text tokens.
+DeepSeek-VL2 is trained through a three-stage pipeline: (1) an initial stage where we train the vision encoder and vision-language adaptor MLP while keeping the language model fixed, using image-text paired data detailed in Section 3.1, (2) a pretraining stage where we conduct vision-language pre-training using the data described in Section 3.2, and (3) a fine-tuning stage where we perform supervised fine-tuning with the data outlined in Section 3.3. In both the pretraining and fine-tuning stages, all model parameters, including the vision encoder, vision-language adaptor, and language model, are unlocked and trained simultaneously. Throughout all stages, we emphasize visual understanding capabilities and compute the next token prediction loss exclusively on the text tokens.
 
-**Vision-Language Alignment.** Building upon pre-trained language models (DeepSeekMoE 3B/16B/27B), our primary objective is to establish robust connections between visual features and language features. This alignment enables the pre-trained language model to effectively handle visual inputs. Unlike previous approaches \[54, 59\], which maintain fixed pretrained vision encoders and language models, we adapt the fixed-resolution vision encoder to accommodate dynamic high-resolution images. In this stage, we optimize both the vision encoder and vision-language adaptor while keeping the language model frozen.
+**Vision-Language Alignment.** Building upon pre-trained language models (DeepSeekMoE 3B/16B/27B), our primary objective is to establish robust connections between visual features and language features. This alignment enables the pre-trained language model to effectively handle visual inputs. Unlike previous approaches [54, 59], which maintain fixed pretrained vision encoders and language models, we adapt the fixed-resolution vision encoder to accommodate dynamic high-resolution images. In this stage, we optimize both the vision encoder and vision-language adaptor while keeping the language model frozen.
 
 |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -208,50 +206,50 @@ DeepSeek-VL2 is trained through a three-stage pipeline: (1) an initial stage whe
 
 Table 2: **Hyperparameters for training DeepSeek-VL2**. The Step LR Scheduler divides the learning rate by $\sqrt{10}$ at 50% and 75% of the total training steps.
 
-**Vision-Language Pre-training.** After establishing the vision-language alignment in the embedding space, we dedicate the majority of our computational resources to vision-language pre-training. This stage focuses on developing comprehensive joint vision-language knowledge across diverse tasks. We unfreeze all parameters, including the vision encoder, vision-language adaptor MLP, and DeepSeekMoE LLM, to enable full model optimization. Using approximately 800B image-text tokens (Section 3.2), this stage significantly enhances the model’s multimodal understanding capabilities while maintaining most of its language capabilities.
+**Vision-Language Pre-training.** After establishing the vision-language alignment in the embedding space, we dedicate the majority of our computational resources to vision-language pre-training. This stage focuses on developing comprehensive joint vision-language knowledge across diverse tasks. We unfreeze all parameters, including the vision encoder, vision-language adaptor MLP, and DeepSeekMoE LLM, to enable full model optimization. Using approximately 800B image-text tokens (Section 3.2), this stage significantly enhances the model’s multimodal understanding capabilities while maintaining most of its language capabilities.
 
-**Supervised Fine-Tuning.** In the final stage, we enhance the pre-trained model’s instruction-following and conversational capabilities through supervised fine-tuning. Using our in-house vision-language SFT data, we optimize all parameters while supervising only the answers and special tokens, masking both system and user prompts. To strengthen dialogue comprehension, we combine multimodal data with the pure text dialogue data from DeepSeek-V2 \[53\]. This approach ensures robust performance across diverse vision-language tasks, including dense image captioning, general VQA, OCR, table/chart/document/figure understanding, visual-to-code, visual reasoning, visual grounding, and language understanding, etc..
+**Supervised Fine-Tuning.** In the final stage, we enhance the pre-trained model’s instruction-following and conversational capabilities through supervised fine-tuning. Using our in-house vision-language SFT data, we optimize all parameters while supervising only the answers and special tokens, masking both system and user prompts. To strengthen dialogue comprehension, we combine multimodal data with the pure text dialogue data from DeepSeek-V2 [53]. This approach ensures robust performance across diverse vision-language tasks, including dense image captioning, general VQA, OCR, table/chart/document/figure understanding, visual-to-code, visual reasoning, visual grounding, and language understanding, etc..
 
 |  |  |  |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Model | \#Params (LLM) | \#Params (VE) | \#Params (Activated) | DocVQA | ChartQA | InfoVQA | TextVQA | OCRBench |
 |  |  |  |  | (test) | (test) | (test) | (val) |  |
 | **Closed Model** |  |  |  |  |  |  |  |  |
-| GPT-4V \[69\] | \- | \- | \- | 87.2 | 78.1 | 75.1 | 78.0 | 645 |
-| GPT-4o \[32\] | \- | \- | \- | 92.8 | 85.7 | 79.2 | 77.4 | 736 |
-| Claude 3.5 Sonnet \[5\] | \- | \- | \- | 95.2 | 90.8 | 74.1 | 74.1 | 788 |
-| Gemini-1.5-Pro \[81\] | \- | \- | \- | 93.1 | 87.2 | 80.1 | 78.7 | 754 |
+| GPT-4V [69] | \- | \- | \- | 87.2 | 78.1 | 75.1 | 78.0 | 645 |
+| GPT-4o [32] | \- | \- | \- | 92.8 | 85.7 | 79.2 | 77.4 | 736 |
+| Claude 3.5 Sonnet [5] | \- | \- | \- | 95.2 | 90.8 | 74.1 | 74.1 | 788 |
+| Gemini-1.5-Pro [81] | \- | \- | \- | 93.1 | 87.2 | 80.1 | 78.7 | 754 |
 | **Open-source Model (0.5B - 3B)** |  |  |  |  |  |  |  |  |
-| LLaVA-OV 0.5B \[45\] | 0.5B | 0.4B | 0.9B | 70.0 | 61.4 | 41.8 | \- | \- |
-| InternVL2-1B \[16\] | \- | \- | 0.9B | 81.7 | 72.9 | 50.9 | 70.5 | 754 |
-| MM 1.5-1B \[107\] | \- | \- | 1B | 81.0 | 67.2 | 50.5 | 72.5 | 605 |
+| LLaVA-OV 0.5B [45] | 0.5B | 0.4B | 0.9B | 70.0 | 61.4 | 41.8 | \- | \- |
+| InternVL2-1B [16] | \- | \- | 0.9B | 81.7 | 72.9 | 50.9 | 70.5 | 754 |
+| MM 1.5-1B [107] | \- | \- | 1B | 81.0 | 67.2 | 50.5 | 72.5 | 605 |
 | **DeepSeek-VL2-Tiny** | 0.6B$^\dag$ | 0.4B | 1.0B$^\dag$ | 88.9 | 81.0 | 66.1 | 80.7 | 809 |
-| MolmoE-1B \[22\] | 1.2B$^\dag$ | 0.3B | 1.5B$^\dag$ | 77.7 | 78.0 | 53.9 | 78.8 |  |
-| MiniCPM-V 2.0 \[99\] | 2.4B | 0.4B | 2.8B | 71.9 | \- | \- | 74.1 | 605 |
-| InternVL2-2B \[16\] | 1.9B | 0.3B | 2.2B | 86.9 | 76.2 | 58.9 | 73.4 | 784 |
-| Qwen2-VL-2B \[88\] | 1.5B | 0.7B | 2.2B | 90.1 | 73.5 | 65.5 | 79.7 | 794 |
-| MM 1.5-3B \[107\] | \- | \- | 3B | 87.7 | 74.2 | 58.5 | 76.5 | 657 |
+| MolmoE-1B [22] | 1.2B$^\dag$ | 0.3B | 1.5B$^\dag$ | 77.7 | 78.0 | 53.9 | 78.8 |  |
+| MiniCPM-V 2.0 [99] | 2.4B | 0.4B | 2.8B | 71.9 | \- | \- | 74.1 | 605 |
+| InternVL2-2B [16] | 1.9B | 0.3B | 2.2B | 86.9 | 76.2 | 58.9 | 73.4 | 784 |
+| Qwen2-VL-2B [88] | 1.5B | 0.7B | 2.2B | 90.1 | 73.5 | 65.5 | 79.7 | 794 |
+| MM 1.5-3B [107] | \- | \- | 3B | 87.7 | 74.2 | 58.5 | 76.5 | 657 |
 | **DeepSeek-VL2-Small** | 2.4B$^\dag$ | 0.4B | 2.8B$^\dag$ | 92.3 | 84.5 | 75.8 | 83.4 | 834 |
 | **Open-source Model (4B - 13B)** |  |  |  |  |  |  |  |  |
-| Phi-3.5-Vision \[1\] | 3.8B | 0.3B | 4.1B | 69.3 | 81.8 | 36.6 | 72.0 | 599 |
-| InternVL2-4B \[16\] | 3.8B | 0.3B | 4.1B | 89.2 | 81.5 | 67.0 | 74.4 | 788 |
-| Aria-MoE \[46\] | 3.9B$^\dag$ | 0.4B | 4.3B$^\dag$ | 92.6 | 86.4 | \- | 81.1 | \- |
-| MM 1.5-7B \[107\] | \- | \- | 7B | 88.1 | 78.6 | 59.5 | 76.5 | 635 |
-| LLaVA-OV 7B \[45\] | 7.6B | 0.4B | 8.0B | 87.5 | 80.0 | 68.8 | \- | \- |
-| Molmo-7B-O \[22\] | 7.3B | 0.3B | 7.6B | \- | 80.4 | 70.0 | 80.4 | \- |
-| MiniCPM-V2.6 \[99\] | 7.6B | 0.4B | 8.0B | 90.8 | 82.4 | \- | 80.1 | 852 (CoT) |
-| InternVL2-8B \[16\] | 7.7B | 0.3B | 8.0B | 91.6 | 83.3 | 74.8 | 77.4 | 794 |
-| Qwen2-VL-7B \[88\] | 7.6B | 0.7B | 8.3B | 94.5 | 83.0 | 76.5 | 84.3 | 845 |
-| Pixtral-12B \[3\] | 12.0B | 0.4B | 12.4B | 90.7 | 81.8 (CoT) | 50.8 | 75.7 |  |
-| DeepSeek-VL 7B \[59\] | 6.9B | 0.4B | 7.3B | \- | \- | \- | \- | 456 |
+| Phi-3.5-Vision [1] | 3.8B | 0.3B | 4.1B | 69.3 | 81.8 | 36.6 | 72.0 | 599 |
+| InternVL2-4B [16] | 3.8B | 0.3B | 4.1B | 89.2 | 81.5 | 67.0 | 74.4 | 788 |
+| Aria-MoE [46] | 3.9B$^\dag$ | 0.4B | 4.3B$^\dag$ | 92.6 | 86.4 | \- | 81.1 | \- |
+| MM 1.5-7B [107] | \- | \- | 7B | 88.1 | 78.6 | 59.5 | 76.5 | 635 |
+| LLaVA-OV 7B [45] | 7.6B | 0.4B | 8.0B | 87.5 | 80.0 | 68.8 | \- | \- |
+| Molmo-7B-O [22] | 7.3B | 0.3B | 7.6B | \- | 80.4 | 70.0 | 80.4 | \- |
+| MiniCPM-V2.6 [99] | 7.6B | 0.4B | 8.0B | 90.8 | 82.4 | \- | 80.1 | 852 (CoT) |
+| InternVL2-8B [16] | 7.7B | 0.3B | 8.0B | 91.6 | 83.3 | 74.8 | 77.4 | 794 |
+| Qwen2-VL-7B [88] | 7.6B | 0.7B | 8.3B | 94.5 | 83.0 | 76.5 | 84.3 | 845 |
+| Pixtral-12B [3] | 12.0B | 0.4B | 12.4B | 90.7 | 81.8 (CoT) | 50.8 | 75.7 |  |
+| DeepSeek-VL 7B [59] | 6.9B | 0.4B | 7.3B | \- | \- | \- | \- | 456 |
 | **DeepSeek-VL2** | 4.1B$^\dag$ | 0.4B | 4.5B$^\dag$ | 93.3 | 86.0 | 78.1 | 84.2 | 811 |
 |  |  |  |  |  |  |  |  |  |
 
-Table 3: **Comparison with state-of-the-art models on OCR-related multimodal benchmarks**. $^\dag$: activated parameters of MoE model.
+Table 3: **Comparison with state-of-the-art models on OCR-related multimodal benchmarks**. <sup>†</sup>: activated parameters of MoE model.
 
 ## 4.2 Hyperparameters and Infrastructures
 
-Detailed hyperparameters for DeepSeek-VL2 training are listed in Table 2. We conducted our training and evaluation using HAI-LLM \[30\], an efficient and lightweight platform designed for large models. A significant challenge in our pipeline parallel strategy arose from the vision encoder’s unique computational characteristics compared to LLM blocks. As the first component in the model pipeline, the vision encoder requires careful load balancing across GPUs to prevent pipeline bubbles and optimize GPU utilization. To address this, we implemented fine-grained layer division of the vision encoder within our pipeline parallel strategy. Moreover, we perform image tile load balancing across different data parallel ranks during the forward and backward processes to alleviate the imbalance in the number of image tiles caused by the dynamic resolution strategy. Our training process also incorporates tensor parallelism and expert parallelism approaches to achieve the highest efficiency. Since some data batches have only text data while others include image data, we introduce two different pipeline strategies for different kinds of data and switch between these two strategies on demand. The training of DeepSeek-VL2 was completed in 7/10/14 days using a cluster of 16/33/42 nodes, with each node equipped with 8 NVIDIA A100 GPUs.
+Detailed hyperparameters for DeepSeek-VL2 training are listed in Table 2. We conducted our training and evaluation using HAI-LLM [30], an efficient and lightweight platform designed for large models. A significant challenge in our pipeline parallel strategy arose from the vision encoder’s unique computational characteristics compared to LLM blocks. As the first component in the model pipeline, the vision encoder requires careful load balancing across GPUs to prevent pipeline bubbles and optimize GPU utilization. To address this, we implemented fine-grained layer division of the vision encoder within our pipeline parallel strategy. Moreover, we perform image tile load balancing across different data parallel ranks during the forward and backward processes to alleviate the imbalance in the number of image tiles caused by the dynamic resolution strategy. Our training process also incorporates tensor parallelism and expert parallelism approaches to achieve the highest efficiency. Since some data batches have only text data while others include image data, we introduce two different pipeline strategies for different kinds of data and switch between these two strategies on demand. The training of DeepSeek-VL2 was completed in 7/10/14 days using a cluster of 16/33/42 nodes, with each node equipped with 8 NVIDIA A100 GPUs.
 
 # 5 Evaluation
 
@@ -259,70 +257,70 @@ Detailed hyperparameters for DeepSeek-VL2 training are listed in Table 2. We co
 
 #### Benchmarks
 
-We perform a holistic evaluation of DeepSeek-VL2 across a collection of commonly used benchmarks, including DocVQA \[66\], ChartQA \[65\], InfoVQA [^2] \[67\], TextVQA \[77\], RealWorldQA \[95\], OCRBench \[57\], AI2D \[34\], MMMU \[105\], MMStar \[13\], MathVista \[60\], MME \[26\], MMBench, MMBench-V1.1 \[58\] and MMT-Bench \[100\]. These benchmarks span diverse tasks from document understanding and chart interpretation to real-world problem solving, enabling comprehensive evaluation of our model’s capabilities. To evaluate the grounding capability of our models, we test DeepSeek-VL2 on the RefCOCO, RefCOCO+ and RefCOCOg benchmarks \[33, 64\].
+We perform a holistic evaluation of DeepSeek-VL2 across a collection of commonly used benchmarks, including DocVQA [66], ChartQA [65], InfoVQA [^2] [67], TextVQA [77], RealWorldQA [95], OCRBench [57], AI2D [34], MMMU [105], MMStar [13], MathVista [60], MME [26], MMBench, MMBench-V1.1 [58] and MMT-Bench [100]. These benchmarks span diverse tasks from document understanding and chart interpretation to real-world problem solving, enabling comprehensive evaluation of our model’s capabilities. To evaluate the grounding capability of our models, we test DeepSeek-VL2 on the RefCOCO, RefCOCO+ and RefCOCOg benchmarks [33, 64].
 
 |  |  |  |  |  |  |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Model | \#Params | MMStar | AI2D | MMMU | MME | MMBench | MMBench | MMBench-V1.1 | MMT-Bench | RealWorldQA | MathVista |
 |  | (Activated) |  | (test) | (val) |  | (sum) | (en test) | (cn test) |  |  | (testmini) |
 | **Closed Model** |  |  |  |  |  |  |  |  |  |  |  |
-| GPT-4V \[69\] | \- | 56.0 | 89.4 | 63.1 | 1,927 | 81 | 80.2 | 80 | 64.3 | 61.4 | 58.1 |
-| GPT-4o \[32\] | \- | 63.9 | 94.2 | 69.1 | 2,329 | 83.4 | 82.1 | 82.2 | 65.5 | 75.4 | 63.8 |
-| Claude 3.5 Sonnet \[5\] | \- | 62.2 | 94.7 | 68.3 | 1,920 | 79.7 | 80.7 | 78.5 | \- | 60.1 | 67.7 |
-| Gemini-1.5-Pro \[81\] | \- | \- | 94.4 | 62.2 | \- | \- | \- | \- | 64.5 | 70.4 | 63.9 |
+| GPT-4V [69] | \- | 56.0 | 89.4 | 63.1 | 1,927 | 81 | 80.2 | 80 | 64.3 | 61.4 | 58.1 |
+| GPT-4o [32] | \- | 63.9 | 94.2 | 69.1 | 2,329 | 83.4 | 82.1 | 82.2 | 65.5 | 75.4 | 63.8 |
+| Claude 3.5 Sonnet [5] | \- | 62.2 | 94.7 | 68.3 | 1,920 | 79.7 | 80.7 | 78.5 | \- | 60.1 | 67.7 |
+| Gemini-1.5-Pro [81] | \- | \- | 94.4 | 62.2 | \- | \- | \- | \- | 64.5 | 70.4 | 63.9 |
 | **Open-source Model (0.5B - 3B)** |  |  |  |  |  |  |  |  |  |  |  |
-| LLaVA-OV 0.5B \[45\] | 0.9B | 37.7 | 57.1 | 31.4 | 1,478 | 61.6 | 55.5 | 59.6 | \- | 55.6 | 34.8 |
-| InternVL2-1B \[16\] | 0.9B | 45.7 | 64.1 | 35.4 | 1,794 | 65.4 | 60.7 | 61.6 | 49.5 | 50.3 | 37.7 |
-| MM 1.5-1B \[107\] | 1B | \- | 59.3 | 35.8 | 1,611 | \- | \- | \- | \- | 53.3 | 37.2 |
+| LLaVA-OV 0.5B [45] | 0.9B | 37.7 | 57.1 | 31.4 | 1,478 | 61.6 | 55.5 | 59.6 | \- | 55.6 | 34.8 |
+| InternVL2-1B [16] | 0.9B | 45.7 | 64.1 | 35.4 | 1,794 | 65.4 | 60.7 | 61.6 | 49.5 | 50.3 | 37.7 |
+| MM 1.5-1B [107] | 1B | \- | 59.3 | 35.8 | 1,611 | \- | \- | \- | \- | 53.3 | 37.2 |
 | **DeepSeek-VL2-Tiny** | 1.0B$^\dag$ | 45.9 | 71.6 | 40.7 | 1,915 | 73.3 | 69.2 | 68.3 | 53.2 | 64.2 | 53.6 |
-| MolmoE-1B \[22\] | 1.5B$^\dag$ | \- | 86.4\* | 34.9 | \- | \- | \- | \- | \- | 60.4 | 34 |
-| MiniCPM-V 2.0 \[99\] | 2.8B | \- | \- | 38.2 | 1,809 | 69.6 | 68.1 | \- | \- | \- | 38.7 |
-| InternVL2-2B \[16\] | 2.2B | 49.8 | 74.1 | 36.3 | 1,877 | 73.2 | 70.9 | 69.6 | 50.4 | 57.3 | 46.3 |
-| Qwen2-VL-2B \[88\] | 2.2B | 48 | 74.4 | 41.1 | 1,872 | 74.9 | 73.5 | 72.2 | 54.5 | 62.9 | 47.8 |
-| MM 1.5-3B \[107\] | 3B | \- | 65.7 | 37.1 | 1,798 | \- | \- | \- | \- | 56.9 | 44.4 |
+| MolmoE-1B [22] | 1.5B$^\dag$ | \- | 86.4\* | 34.9 | \- | \- | \- | \- | \- | 60.4 | 34 |
+| MiniCPM-V 2.0 [99] | 2.8B | \- | \- | 38.2 | 1,809 | 69.6 | 68.1 | \- | \- | \- | 38.7 |
+| InternVL2-2B [16] | 2.2B | 49.8 | 74.1 | 36.3 | 1,877 | 73.2 | 70.9 | 69.6 | 50.4 | 57.3 | 46.3 |
+| Qwen2-VL-2B [88] | 2.2B | 48 | 74.4 | 41.1 | 1,872 | 74.9 | 73.5 | 72.2 | 54.5 | 62.9 | 47.8 |
+| MM 1.5-3B [107] | 3B | \- | 65.7 | 37.1 | 1,798 | \- | \- | \- | \- | 56.9 | 44.4 |
 | **DeepSeek-VL2-Small** | 2.8B$^\dag$ | 57.0 | 80.0 | 48.0 | 2,123 | 82.3 | 80.3 | 79.3 | 62.9 | 65.4 | 60.7 |
 | **Open-source Model (4B - 13B)** |  |  |  |  |  |  |  |  |  |  |  |
-| Phi-3.5-Vision \[1\] | 4.1B | 47.5 | 78.1 | 43 | \- | 76 | 66.1 | 72.1 | 53.6 | 53.6 | 43.9 |
-| InternVL2-4B \[16\] | 4.1B | 54.3 | 78.9 | 47.9 | 2,060 | 78.6 | 73.9 | 75.8 | 55.7 | 60.7 | 58.6 |
-| Aria-MoE \[46\] | 4.3B$^\dag$ | \- | \- | 54.9 | \- | \- | \- | \- | \- | \- | 66.1 |
-| MM 1.5-7B \[107\] | 7B | \- | 72.2 | 41.8 | 1,861 | \- | \- | \- | \- | 62.5 | 47.6 |
-| LLaVA-OV 7B \[45\] | 8.0B | \- | 81.4 | 48.8 | 1,998 | 80.8 | \- | \- | \- | 66.3 | 63.2 |
-| Molmo-7B-O \[22\] | 7.6B$^\dag$ | \- | 90.7\* | 39.3 | \- | \- | \- | \- | \- | 67.5 | 44.5 |
-| MiniCPM-V2.6 \[99\] | 8.0B | 57.5 | 82.1 | 49.8 (CoT) | 2,348 (CoT) | 81.5 | 79.3 | 78.0 | 60.8 | 65.0 | 60.6 |
-| InternVL2-8B \[16\] | 8.0B | 61.5 | 83.8 | 51.8 | 2,210 | 81.7 | 81.2 | 79.4 | 60.0 | 64.4 | 58.3 |
-| Qwen2-VL-7B \[88\] | 8.3B | 60.7 | 83 | 54.1 | 2,327 | 83 | 80.5 | 80.7 | 63.7 | 70.1 | 58.2 |
-| Pixtral-12B \[3\] | 12.4B | \- | \- | 52.5 (CoT) | \- | \- | \- | \- | \- | 65.4 | 58 (CoT) |
-| DeepSeek-VL 7B \[59\] | 7.3B | \- | \- | 36.6 | \- | 73.2 | \- | \- | \- | \- | \- |
+| Phi-3.5-Vision [1] | 4.1B | 47.5 | 78.1 | 43 | \- | 76 | 66.1 | 72.1 | 53.6 | 53.6 | 43.9 |
+| InternVL2-4B [16] | 4.1B | 54.3 | 78.9 | 47.9 | 2,060 | 78.6 | 73.9 | 75.8 | 55.7 | 60.7 | 58.6 |
+| Aria-MoE [46] | 4.3B$^\dag$ | \- | \- | 54.9 | \- | \- | \- | \- | \- | \- | 66.1 |
+| MM 1.5-7B [107] | 7B | \- | 72.2 | 41.8 | 1,861 | \- | \- | \- | \- | 62.5 | 47.6 |
+| LLaVA-OV 7B [45] | 8.0B | \- | 81.4 | 48.8 | 1,998 | 80.8 | \- | \- | \- | 66.3 | 63.2 |
+| Molmo-7B-O [22] | 7.6B$^\dag$ | \- | 90.7\* | 39.3 | \- | \- | \- | \- | \- | 67.5 | 44.5 |
+| MiniCPM-V2.6 [99] | 8.0B | 57.5 | 82.1 | 49.8 (CoT) | 2,348 (CoT) | 81.5 | 79.3 | 78.0 | 60.8 | 65.0 | 60.6 |
+| InternVL2-8B [16] | 8.0B | 61.5 | 83.8 | 51.8 | 2,210 | 81.7 | 81.2 | 79.4 | 60.0 | 64.4 | 58.3 |
+| Qwen2-VL-7B [88] | 8.3B | 60.7 | 83 | 54.1 | 2,327 | 83 | 80.5 | 80.7 | 63.7 | 70.1 | 58.2 |
+| Pixtral-12B [3] | 12.4B | \- | \- | 52.5 (CoT) | \- | \- | \- | \- | \- | 65.4 | 58 (CoT) |
+| DeepSeek-VL 7B [59] | 7.3B | \- | \- | 36.6 | \- | 73.2 | \- | \- | \- | \- | \- |
 | **DeepSeek-VL2** | 4.5B$^\dag$ | 61.3 | 81.4 | 51.1 | 2,253 | 83.1 | 79.6 | 79.2 | 63.6 | 68.4 | 62.8 |
 |  |  |  |  |  |  |  |  |  |  |  |  |
 
-Table 4: **Comparison with state-of-the-art models on general QA and math-related multimodal benchmarks**. $^\dag$: activated parameters of MoE model. \*: evaluated in a different setting.
+Table 4: **Comparison with state-of-the-art models on general QA and math-related multimodal benchmarks**. <sup>†</sup>: activated parameters of MoE model. *: evaluated in a different setting.
 
 |  |  |  |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Model | RefCOCO | RefCOCO+ | RefCOCOg |  |  |  |  |  |
 |   | val | testA | testB | val | testA | testB | val | test |
 | **Vision Model** |  |  |  |  |  |  |  |  |
-| Grounding DINO-Tiny \[56\] | 89.2 | 91.9 | 86.0 | 81.1 | 87.4 | 74.7 | 85.2 | 84.9 |
-| Grounding DINO-Largey \[56\] | 90.6 | 93.2 | 88.2 | 82.8 | 89.0 | 75.9 | 86.1 | 87.0 |
-| UNINEXT-H \[52\] | 92.6 | 94.3 | 91.5 | 85.2 | 89.6 | 79.8 | 88.7 | 89.4 |
+| Grounding DINO-Tiny [56] | 89.2 | 91.9 | 86.0 | 81.1 | 87.4 | 74.7 | 85.2 | 84.9 |
+| Grounding DINO-Largey [56] | 90.6 | 93.2 | 88.2 | 82.8 | 89.0 | 75.9 | 86.1 | 87.0 |
+| UNINEXT-H [52] | 92.6 | 94.3 | 91.5 | 85.2 | 89.6 | 79.8 | 88.7 | 89.4 |
 | **VLM + Task-Specific Fine-Tuning** |  |  |  |  |  |  |  |  |
-| ONE-PEACE \[87\] | 92.6 | 94.2 | 89.3 | 88.8 | 92.2 | 83.2 | 89.2 | 89.3 |
-| mPLUG-2 \[97\] | 90.1 | 92.8 | 86.1 | \- | \- | 86.1 | 84.7 | 85.1 |
-| Florence-2-B \[96\] | 92.6 | 94.8 | 91.5 | 86.8 | 91.7 | 82.2 | 89.8 | 82.2 |
-| Florence-2-L \[96\] | 93.4 | 95.3 | 92.0 | 88.3 | 92.9 | 83.6 | 91.2 | 91.7 |
+| ONE-PEACE [87] | 92.6 | 94.2 | 89.3 | 88.8 | 92.2 | 83.2 | 89.2 | 89.3 |
+| mPLUG-2 [97] | 90.1 | 92.8 | 86.1 | \- | \- | 86.1 | 84.7 | 85.1 |
+| Florence-2-B [96] | 92.6 | 94.8 | 91.5 | 86.8 | 91.7 | 82.2 | 89.8 | 82.2 |
+| Florence-2-L [96] | 93.4 | 95.3 | 92.0 | 88.3 | 92.9 | 83.6 | 91.2 | 91.7 |
 | **Open-source VLM (0.5B - 3B)** |  |  |  |  |  |  |  |  |
-| InternVL2-1B \[16\] | 83.6 | 88.7 | 79.8 | 76.0 | 83.6 | 67.7 | 80.2 | 79.9 |
+| InternVL2-1B [16] | 83.6 | 88.7 | 79.8 | 76.0 | 83.6 | 67.7 | 80.2 | 79.9 |
 | **DeepSeek-VL2-Tiny** | 84.7 | 87.8 | 78.4 | 75.9 | 83.9 | 67.4 | 73.8 | 83.9 |
-| InternVL2‑2B \[16\] | 82.3 | 88.2 | 75.9 | 73.5 | 82.8 | 63.3 | 77.6 | 78.3 |
+| InternVL2‑2B [16] | 82.3 | 88.2 | 75.9 | 73.5 | 82.8 | 63.3 | 77.6 | 78.3 |
 | **DeepSeek-VL2-Small** | 93.9 | 95.3 | 91.3 | 89.4 | 92.9 | 84.8 | 92.6 | 92.6 |
 | **Open-source VLM (4B - 9B)** |  |  |  |  |  |  |  |  |
-| Shikra-7B \[11\] | 87.0 | 90.6 | 80.2 | 81.6 | 87.4 | 72.1 | 82.3 | 82.2 |
-| TextHawk2-7B \[103\] | 91.9 | 93.0 | 87.6 | 86.2 | 90.0 | 80.4 | 88.2 | 88.1 |
-| Ferret-v2-7B \[108\] | 92.8 | 94.7 | 88.7 | 87.4 | 92.8 | 79.3 | 89.4 | 89.3 |
-| InternVL2-8B \[16\] | 87.1 | 91.1 | 80.7 | 79.8 | 87.9 | 71.4 | 82.7 | 82.7 |
-| MM1.5-7B \[107\] | \- | 92.5 | 86.7 | \- | 88.7 | 77.8 | \- | 87.1 |
-| Qwen2-VL-7B \[88\] | 91.7 | 93.6 | 87.3 | 85.8 | 90.5 | 79.5 | 87.3 | 87.8 |
+| Shikra-7B [11] | 87.0 | 90.6 | 80.2 | 81.6 | 87.4 | 72.1 | 82.3 | 82.2 |
+| TextHawk2-7B [103] | 91.9 | 93.0 | 87.6 | 86.2 | 90.0 | 80.4 | 88.2 | 88.1 |
+| Ferret-v2-7B [108] | 92.8 | 94.7 | 88.7 | 87.4 | 92.8 | 79.3 | 89.4 | 89.3 |
+| InternVL2-8B [16] | 87.1 | 91.1 | 80.7 | 79.8 | 87.9 | 71.4 | 82.7 | 82.7 |
+| MM1.5-7B [107] | \- | 92.5 | 86.7 | \- | 88.7 | 77.8 | \- | 87.1 |
+| Qwen2-VL-7B [88] | 91.7 | 93.6 | 87.3 | 85.8 | 90.5 | 79.5 | 87.3 | 87.8 |
 | **DeepSeek-VL2** | 95.1 | 96.7 | 92.7 | 91.2 | 94.9 | 87.4 | 92.8 | 92.9 |
 |  |  |  |  |  |  |  |  |  |
 
@@ -330,7 +328,7 @@ Table 5: **Comparison with state-of-the-art models on visual grounding benchmark
 
 #### Comparison with the state-of-the-arts
 
-On the multimodal understanding benchmarks, we compare DeepSeek-VL2 with state-of-the-art models, including LLaVA-OV \[45\], InternVL2 \[15\], DeepSeek-VL \[59\], Qwen2-VL \[88\], Phi-3.5-Vision \[1\], Molmo \[22\], Pixtral \[3\], MM1.5 \[107\] and Aria-MoE \[46\]. The results are reported in Table 3 and 4. Benefited from our MoE architecture, DeepSeek-VL2 achieves similar or better performance with fewer activated parameters. On the grounding benchmarks, we compare DeepSeek-VL2 with Groudning DINO \[56\], UNINEXT \[52\], ONE-PEACE \[87\], mPLUG-2 \[97\], Florence-2 \[96\], InternVL2 \[16\], Shikra \[11\], TextHawk2 \[103\], Ferret-v2 \[108\], MM1.5 \[107\] and Qwen2 \[88\]. Our models outperforms the other VLMs at similar scales.
+On the multimodal understanding benchmarks, we compare DeepSeek-VL2 with state-of-the-art models, including LLaVA-OV [45], InternVL2 [15], DeepSeek-VL [59], Qwen2-VL [88], Phi-3.5-Vision [1], Molmo [22], Pixtral [3], MM1.5 [107] and Aria-MoE [46]. The results are reported in Table 3 and 4. Benefited from our MoE architecture, DeepSeek-VL2 achieves similar or better performance with fewer activated parameters. On the grounding benchmarks, we compare DeepSeek-VL2 with Groudning DINO [56], UNINEXT [52], ONE-PEACE [87], mPLUG-2 [97], Florence-2 [96], InternVL2 [16], Shikra [11], TextHawk2 [103], Ferret-v2 [108], MM1.5 [107] and Qwen2 [88]. Our models outperforms the other VLMs at similar scales.
 
 ![](images/89a8476f09008735261a6d46d2c7ab4cdce01a8c1ada71a88c34ec6aaac16b59.webp)
 
@@ -354,15 +352,15 @@ In this section, we demonstrate different capabilities of DeepSeek-VL2, ranging 
 
 #### General visual question answering.
 
-Benefited from our new VL pretraining dataset and diverse SFT data. DeepSeek-VL2 demonstrated significantly improved ability on general visual question answering, as shown in Figure 4. Overall, this model excels at dense image description and it is able to recognize common landmarks, general visual knowledge, and rich-texts in both English and Chinese. It also performs favorably on chart understanding with accurate attributes recognition. Furthermore, we show the improved meme understanding of DeepSeek-VL2 in Figure 5, where it can describe the correct context and explain the humor with meaningful cultural background.
+Benefited from our new VL pretraining dataset and diverse SFT data. DeepSeek-VL2 demonstrated significantly improved ability on general visual question answering, as shown in Figure 4. Overall, this model excels at dense image description and it is able to recognize common landmarks, general visual knowledge, and rich-texts in both English and Chinese. It also performs favorably on chart understanding with accurate attributes recognition. Furthermore, we show the improved meme understanding of DeepSeek-VL2 in Figure 5, where it can describe the correct context and explain the humor with meaningful cultural background.
 
 #### Multi-image conversation.
 
-DeepSeek-VL2 demonstrated improved ability on multi-image conversation, as shown in Figure 6. Our model can analyze the associations and differences among multiple images, while also enabling simple reasoning by integrating the content of several images. For example, it can think about how to prepare a dish based on images of certain ingredients.
+DeepSeek-VL2 demonstrated improved ability on multi-image conversation, as shown in Figure 6. Our model can analyze the associations and differences among multiple images, while also enabling simple reasoning by integrating the content of several images. For example, it can think about how to prepare a dish based on images of certain ingredients.
 
 #### Visual storytelling.
 
-In Figure 7, we show DeepSeek-VL2 is able to write a creative story given a few images. The story writing is backed by its strong general visual capabilities such as landmark recognition and OCR, as highlight in green texts. In addition, since the story writing ability is originally from the text-only DeepSeek Chat model, which is already aligned with good safety, we do not observe significant harmful and NSFW output from DeepSeek-VL2 during our internal testing. However, it is worth noting that creative storytelling in real-world scenarios demands more diverse genres (*e*.*g*., horror, comedy, action) and varied plot types (*e*.*g*., happy or tragic endings), which may inherently conflict with the safety requirements in LLM/VLM research. We aim to explore solutions to broaden the scope of storytelling while considering these challenges.
+In Figure 7, we show DeepSeek-VL2 is able to write a creative story given a few images. The story writing is backed by its strong general visual capabilities such as landmark recognition and OCR, as highlight in green texts. In addition, since the story writing ability is originally from the text-only DeepSeek Chat model, which is already aligned with good safety, we do not observe significant harmful and NSFW output from DeepSeek-VL2 during our internal testing. However, it is worth noting that creative storytelling in real-world scenarios demands more diverse genres (*e.g.*, horror, comedy, action) and varied plot types (*e.g.*, happy or tragic endings), which may inherently conflict with the safety requirements in LLM/VLM research. We aim to explore solutions to broaden the scope of storytelling while considering these challenges.
 
 ![](images/3e2db91f2b731fcfc2435aec6a4d76826ebd2df4b88c739164a6d5c2ffcebbca.webp)
 
@@ -378,11 +376,11 @@ Figure 10: **In-context visual grounding with DeepSeek-VL2**. Given one image, e
 
 #### Visual grounding.
 
-Visual grounding is a new ability we bring to DeepSeek-VL2. In Figure 8, we show the general grounding ability of DeepSeek-VL2. Interestingly, although the majority of images in our training set come from natural scenes, and the referring expressions are object category names or specific descriptions of objects, we find that the model is capable of generalizing to other scenarios (such as memes and animes), and has the ability to recognize certain celebrities and abstract concepts. Furthermore, we show DeepSeek-VL2 has in-context visual grounding ability in Figure 10. Given the first image, where an object is referred by the visual prompt, the model is able to locate the object of the same category in the second image. We also observe that the model has exhibited emergent abilities. Given an image and textual descriptions, the model can combine the information from the image and the text to identify the corresponding object in a second image. Examples are listed in the second and the third rows in Figure 10.
+Visual grounding is a new ability we bring to DeepSeek-VL2. In Figure 8, we show the general grounding ability of DeepSeek-VL2. Interestingly, although the majority of images in our training set come from natural scenes, and the referring expressions are object category names or specific descriptions of objects, we find that the model is capable of generalizing to other scenarios (such as memes and animes), and has the ability to recognize certain celebrities and abstract concepts. Furthermore, we show DeepSeek-VL2 has in-context visual grounding ability in Figure 10. Given the first image, where an object is referred by the visual prompt, the model is able to locate the object of the same category in the second image. We also observe that the model has exhibited emergent abilities. Given an image and textual descriptions, the model can combine the information from the image and the text to identify the corresponding object in a second image. Examples are listed in the second and the third rows in Figure 10.
 
 #### Grounding conversation.
 
-With the special token `<|grounding|>`, DeepSeek-VL2 can unleash its ability of grounded conversation, where it can refer to the key objects with accurate locations in its response, as demonstrated in Figure 9. This enables the model to interact better with the real world, thereby creating opportunities to play a greater role in fields such as embodied AI and computer/phone agents.
+With the special token `<|grounding|>`, DeepSeek-VL2 can unleash its ability of grounded conversation, where it can refer to the key objects with accurate locations in its response, as demonstrated in Figure 9. This enables the model to interact better with the real world, thereby creating opportunities to play a greater role in fields such as embodied AI and computer/phone agents.
 
 # 6 Conclusion
 
@@ -390,7 +388,7 @@ In this technical report, we introduce DeepSeek-VL2, an enhanced version of MoE-
 
 #### Limitations and Future Work
 
-While DeepSeek-VL2 demonstrates strong capabilities across various tasks, there are several areas for future improvements. Currently, DeepSeek-VL2’s context window only allows for a few images per chat session. We plan to extend the context window in our next version to enable richer multi-image interactions. Moreover, like other current VLMs, the model occasionally faces challenges with blurry images or unseen objects, presenting opportunities for improved robustness in future versions. Finally, while DeepSeek-VL2 excels in visual perception and recognition tasks, we aim to strengthen its reasoning capabilities. These identified areas guide our ongoing research directions as we continue to advance the model’s capabilities.
+While DeepSeek-VL2 demonstrates strong capabilities across various tasks, there are several areas for future improvements. Currently, DeepSeek-VL2’s context window only allows for a few images per chat session. We plan to extend the context window in our next version to enable richer multi-image interactions. Moreover, like other current VLMs, the model occasionally faces challenges with blurry images or unseen objects, presenting opportunities for improved robustness in future versions. Finally, while DeepSeek-VL2 excels in visual perception and recognition tasks, we aim to strengthen its reasoning capabilities. These identified areas guide our ongoing research directions as we continue to advance the model’s capabilities.
 
 ## References
 
@@ -442,7 +440,7 @@ While DeepSeek-VL2 demonstrates strong capabilities across various tasks, there
 
 [24] M. Diem, S. Fiel, F. Kleber, R. Sablatnig, J. M. Saavedra, D. Contreras, J. M. Barrios, and L. S. Oliveira. Icfhr 2014 competition on handwritten digit string recognition in challenging datasets (hdsrc 2014). In *2014 14th International Conference on Frontiers in Handwriting Recognition*, pages 779–784. IEEE, 2014.
 
-[25] B. Egan, A. Redden, XWAVE, and SilentAntagonist. , May 2024. URL <https://huggingface.co/datasets/ProGamerGov/synthetic-dataset-1m-dalle3-high-quality-captions>.
+[25] B. Egan, A. Redden, XWAVE, and SilentAntagonist. Synthetic dataset 1m dalle3 high-quality captions, May 2024. URL <https://huggingface.co/datasets/ProGamerGov/synthetic-dataset-1m-dalle3-high-quality-captions>.
 
 [26] C. Fu, P. Chen, Y. Shen, Y. Qin, M. Zhang, X. Lin, J. Yang, X. Zheng, K. Li, X. Sun, Y. Wu, and R. Ji. Mme: A comprehensive evaluation benchmark for multimodal large language models, 2024. URL <https://arxiv.org/abs/2306.13394>.
 
@@ -452,11 +450,11 @@ While DeepSeek-VL2 demonstrates strong capabilities across various tasks, there
 
 [29] C. He, Z. Jin, C. Xu, J. Qiu, B. Wang, W. Li, H. Yan, J. Wang, and D. Lin. Wanjuan: A comprehensive multimodal dataset for advancing english and chinese large models. *arXiv preprint arXiv:2308.10755*, 2023.
 
-[30] High-flyer. : Efficient and lightweight training tool for large models, 2023. URL <https://www.high-flyer.cn/en/blog/hai-llm>.
+[30] High-flyer. Hai-llm: Efficient and lightweight training tool for large models, 2023. URL <https://www.high-flyer.cn/en/blog/hai-llm>.
 
 [31] D. A. Hudson and C. D. Manning. Gqa: A new dataset for real-world visual reasoning and compositional question answering. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pages 6700–6709, 2019.
 
-[32] A. Hurst, A. Lerer, A. P. Goucher, A. Perelman, A. Ramesh, A. Clark, A. Ostrow, A. Welihinda, A. Hayes, A. Radford, et al. Gpt-4v(ision) system card. .
+[32] A. Hurst, A. Lerer, A. P. Goucher, A. Perelman, A. Ramesh, A. Clark, A. Ostrow, A. Welihinda, A. Hayes, A. Radford, et al. Gpt-4v(ision) system card.
 
 [33] S. Kazemzadeh, V. Ordonez, M. Matten, and T. Berg. Referitgame: Referring to objects in photographs of natural scenes. In *Proceedings of the 2014 conference on empirical methods in natural language processing (EMNLP)*, pages 787–798, 2014.
 
@@ -474,7 +472,7 @@ While DeepSeek-VL2 demonstrates strong capabilities across various tasks, there
 
 [40] LAION. Laion-aesthetics, 2023. URL <https://laion.ai/blog/laion-aesthetics>. Accessed: 2023-10-27.
 
-[41] H. Laurençon, L. Saulnier, L. Tronchon, S. Bekman, A. Singh, A. Lozhkov, T. Wang, S. Karamcheti, A. M. Rush, D. Kiela, M. Cord, and V. Sanh. an open web-scale filtered dataset of interleaved image-text documents. In *NeurIPS*, 2023.
+[41] H. Laurençon, L. Saulnier, L. Tronchon, S. Bekman, A. Singh, A. Lozhkov, T. Wang, S. Karamcheti, A. M. Rush, D. Kiela, M. Cord, and V. Sanh. Obelics: An open web-scale filtered dataset of interleaved image-text documents. In *NeurIPS*, 2023.
 
 [42] H. Laurençon, A. Marafioti, V. Sanh, and L. Tronchon. Building and better understanding vision-language models: insights and future directions., 2024.
 
@@ -564,7 +562,7 @@ While DeepSeek-VL2 demonstrates strong capabilities across various tasks, there
 
 [85] J. Wang, P. Zhang, T. Chu, Y. Cao, Y. Zhou, T. Wu, B. Wang, C. He, and D. Lin. V3det: Vast vocabulary visual detection dataset. In *Proceedings of the IEEE/CVF International Conference on Computer Vision*, pages 19844–19854, 2023.
 
-[86] L. Wang, H. Gao, C. Zhao, X. Sun, and D. Dai. Auxiliary-loss-free load balancing strategy for mixture-of-experts. *CoRR*, abs/2408.15664, 2024. . URL <https://doi.org/10.48550/arXiv.2408.15664>.
+[86] L. Wang, H. Gao, C. Zhao, X. Sun, and D. Dai. Auxiliary-loss-free load balancing strategy for mixture-of-experts. *CoRR*, abs/2408.15664, 2024. URL <https://doi.org/10.48550/arXiv.2408.15664>.
 
 [87] P. Wang, S. Wang, J. Lin, S. Bai, X. Zhou, J. Zhou, X. Wang, and C. Zhou. One-peace: Exploring one general representation model toward unlimited modalities. *arXiv preprint arXiv:2305.11172*, 2023.
 
@@ -582,7 +580,7 @@ While DeepSeek-VL2 demonstrates strong capabilities across various tasks, there
 
 [94] C. Wu, X. Chen, Z. Wu, Y. Ma, X. Liu, Z. Pan, W. Liu, Z. Xie, X. Yu, C. Ruan, et al. Janus: Decoupling visual encoding for unified multimodal understanding and generation. *arXiv preprint arXiv:2410.13848*, 2024.
 
-[95] xAI. Grok-1.5 vision preview. .
+[95] xAI. Grok-1.5 vision preview.
 
 [96] B. Xiao, H. Wu, W. Xu, X. Dai, H. Hu, Y. Lu, M. Zeng, C. Liu, and L. Yuan. Florence-2: Advancing a unified representation for a variety of vision tasks. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 4818–4829, 2024.
 
@@ -612,7 +610,7 @@ While DeepSeek-VL2 demonstrates strong capabilities across various tasks, there
 
 [109] R. Zhang, X. Wei, D. Jiang, Y. Zhang, Z. Guo, C. Tong, J. Liu, A. Zhou, B. Wei, S. Zhang, P. Gao, and H. Li. Mavis: Mathematical visual instruction tuning, 2024. URL <https://arxiv.org/abs/2407.08739>.
 
-[110] B. Zheng, B. Gou, J. Kil, H. Sun, and Y. Su. Gpt-4v(ision) is a generalist web agent, if grounded. . URL <https://openreview.net/forum?id=piecKJ2DlB>.
+[110] B. Zheng, B. Gou, J. Kil, H. Sun, and Y. Su. Gpt-4v(ision) is a generalist web agent, if grounded. URL <https://openreview.net/forum?id=piecKJ2DlB>.
 
 [111] X. Zheng, D. Burdick, L. Popa, P. Zhong, and N. X. R. Wang. Global table extractor (gte): A framework for joint table identification and cell structure recognition using visual context. *Winter Conference for Applications in Computer Vision (WACV)*, 2021.
 
@@ -620,4 +618,4 @@ While DeepSeek-VL2 demonstrates strong capabilities across various tasks, there
 
 [^1]: We first resize the original image until its long side matches the target resolution, then pad the other dimension while maintaining the original aspect ratio.
 
-[^2]: Given that InfoVQA contains images with extreme aspect ratios and excessively large images, we enlarge the candidate resolutions as $C_R = \{(m \cdot 384, n \cdot 384)~\mid~m \in \mathbb{N}, n \in \mathbb{N},1\le m,n,mn\le18\}$ when evaluating.
+[^2]: Given that InfoVQA contains images with extreme aspect ratios and excessively large images, we enlarge the candidate resolutions as $C_R = \{(m \cdot 384, n \cdot 384)~\mid~m \in \mathbb{N}, n \in \mathbb{N}, 1 \le m, n, mn \le 18\}$ when evaluating.

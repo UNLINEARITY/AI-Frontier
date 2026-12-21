@@ -5,7 +5,6 @@ source_url: https://microsoft.ai/models/mai-code-1-flash/
 source_sha256: 9caf4abe4c8eb6c3b5e1dfd5c61238e42139510bf4c5690d6115d9277f59e22f
 ocr_sha256: d6dd4056f3fd5aa2abb837da5e831b1e8f3be80b95907a01bc70c2ff1bab08e8
 ---
-
 # MAI-Code-1.1-Flash model card
 
 ## Model Summary
@@ -36,11 +35,11 @@ To be finalized
 
 ## Technical specs
 
-## Training cut-off date
+### Training cut-off date
 
 Pretraining cut-off date: December 2025
 
-## Supported languages
+### Supported languages
 
 English
 
@@ -50,7 +49,7 @@ MAI-Code-1.1-Flash was trained directly with the GitHub Copilot harness used in 
 
 ## Training disclosure
 
-## Training, testing and validation
+### Training, testing and validation
 
 MAI-Code-1.1-Flash was trained end to end by Microsoft on carefully curated data using Microsoft infrastructure and data pipelines. The development pipeline spans pre-training, mid-training, supervised fine-tuning, and reinforcement learning, starting from MAI-Thinking-1's compressed 5B-active-parameter mid-training checkpoint.
 
@@ -60,17 +59,17 @@ For testing and validation, MAI-Code-1.1-Flash was evaluated using both public b
 
 ## Distribution
 
-## Distribution channels
+### Distribution channels
 
 Available in GitHub Copilot for all clients.
 
 ## Responsible AI considerations
 
-## Safety techniques
+### Safety techniques
 
 Safety is addressed across the full training pipeline. During pre-training, harmful content is filtered out or demoted in the data mixture to reduce exposure during base model learning. In later training phases, including supervised fine-tuning and reinforcement learning, alignment techniques are applied to shape model behavior, reinforce safe and helpful responses, and discourage harmful, unsafe, or otherwise undesirable outputs.
 
-## Safety evaluations
+### Safety evaluations
 
 This model was evaluated for safety using a combination of cybersecurity benchmarks and secure coding assessments, including CyberBench, CyberSecEval, and SecRepo, to assess its ability to withstand real-world security threats, avoid introducing vulnerabilities, and align with secure coding standards. Additional safety evaluations were conducted through a structured release process using production model APIs with safety classifiers and filters applied. These layered methodologies help ensure the model meets rigorous safety and security requirements before deployment.
 
@@ -80,7 +79,7 @@ As with any large language model, AI-generated text and code from MAI-Code-1.1-F
 
 ## Acceptable use
 
-## Acceptable use policy
+### Acceptable use policy
 
 MAI-Code-1.1-Flash is intended for commercial use within GitHub Copilot and its supported clients. Use of the model is governed by the applicable GitHub Copilot terms of service and Microsoft's Enterprise AI Code of Conduct, including restrictions on generating harmful, unlawful, or otherwise prohibited content.
 

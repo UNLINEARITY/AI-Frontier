@@ -37,23 +37,23 @@ Figure 1: Performance of GLM-OCR on OmniDocBench v1.5.
 
 # 1 Introduction
 
-Document understanding is a core capability in modern information systems, supporting the extraction and structuring of knowledge from visually rich and layout-intensive documents such as financial reports, scientific articles, contracts, and invoices. Traditional OCR systems \[15, 1, 10\] mainly focus on plain text transcription and rely on multi-stage pipelines with handcrafted rules for layout parsing and downstream information extraction. While effective for simple scenarios, these approaches often struggle with complex layouts, diverse document formats, and real-world production requirements.
+Document understanding is a core capability in modern information systems, supporting the extraction and structuring of knowledge from visually rich and layout-intensive documents such as financial reports, scientific articles, contracts, and invoices. Traditional OCR systems [15, 1, 10] mainly focus on plain text transcription and rely on multi-stage pipelines with handcrafted rules for layout parsing and downstream information extraction. While effective for simple scenarios, these approaches often struggle with complex layouts, diverse document formats, and real-world production requirements.
 
-Recent multimodal large language models (MLLMs) \[14, 23, 32\] unify visual perception and language understanding within a single framework and significantly improve document understanding performance. However, their large model size and autoregressive decoding paradigm lead to high computational cost, slow inference, and substantial memory consumption, which makes large-scale deployment under high-concurrency or edge environments challenging.
+Recent multimodal large language models (MLLMs) [14, 23, 32] unify visual perception and language understanding within a single framework and significantly improve document understanding performance. However, their large model size and autoregressive decoding paradigm lead to high computational cost, slow inference, and substantial memory consumption, which makes large-scale deployment under high-concurrency or edge environments challenging.
 
 In practical production systems, document intelligence solutions must simultaneously provide: (1) strong performance on complex content such as tables, formulas, code, and seals, (2) high-throughput and low-latency inference, and (3) flexible integration and domain adaptation. GLM-OCR is developed to address these system-level requirements within a unified multimodal framework.
 
-**GLM-OCR** is a lightweight multimodal OCR model for comprehensive document understanding. Built on the GLM-V encoder–decoder framework \[23\], it combines a 0.4B-scale CogViT visual encoder trained in large-scale image–text data, a lightweight cross-modal connector and a 0.5B-scale GLM language decoder \[24\]. The entire model contains only 0.9B parameters, enabling high-throughput and low-latency inference while maintaining strong recognition performance.
+**GLM-OCR** is a lightweight multimodal OCR model for comprehensive document understanding. Built on the GLM-V encoder–decoder framework [23], it combines a 0.4B-scale CogViT visual encoder trained in large-scale image–text data, a lightweight cross-modal connector and a 0.5B-scale GLM language decoder [24]. The entire model contains only 0.9B parameters, enabling high-throughput and low-latency inference while maintaining strong recognition performance.
 
-Beyond architectural optimization, GLM-OCR also considers the mismatch between conventional autoregressive generation and the characteristics of OCR tasks. OCR is inherently a deterministic task with strong local dependencies and explicit structural supervision, where strictly autoregressive token-by-token decoding is inefficient. Therefore, we introduce Multi-Token Prediction (MTP) \[18\] into both training and inference. MTP enables the simultaneous prediction of multiple tokens, substantially improving training efficiency and decoding throughput while preserving recognition accuracy, and is particularly advantageous for long structured outputs such as tables. To control the additional memory overhead introduced by MTP, we further adopt a parameter-sharing scheme across the draft models, which substantially reduces the additional GPU memory overhead \[25\]. In practice, GLM-OCR is trained to predict ten tokens per step and generates 5.2 tokens per decoding step on average at inference time, bringing approximately 50% throughput improvement.
+Beyond architectural optimization, GLM-OCR also considers the mismatch between conventional autoregressive generation and the characteristics of OCR tasks. OCR is inherently a deterministic task with strong local dependencies and explicit structural supervision, where strictly autoregressive token-by-token decoding is inefficient. Therefore, we introduce Multi-Token Prediction (MTP) [18] into both training and inference. MTP enables the simultaneous prediction of multiple tokens, substantially improving training efficiency and decoding throughput while preserving recognition accuracy, and is particularly advantageous for long structured outputs such as tables. To control the additional memory overhead introduced by MTP, we further adopt a parameter-sharing scheme across the draft models, which substantially reduces the additional GPU memory overhead [25]. In practice, GLM-OCR is trained to predict ten tokens per step and generates 5.2 tokens per decoding step on average at inference time, bringing approximately 50% throughput improvement.
 
-At the system level, GLM-OCR adopts a two-stage pipeline consisting of layout analysis and parallel content recognition. The layout stage is powered by PP-DocLayout-V3 \[12\], which detects structured regions and enables parallel recognition across different document areas. This design improves both robustness and processing efficiency for complex real-world documents.
+At the system level, GLM-OCR adopts a two-stage pipeline consisting of layout analysis and parallel content recognition. The layout stage is powered by PP-DocLayout-V3 [12], which detects structured regions and enables parallel recognition across different document areas. This design improves both robustness and processing efficiency for complex real-world documents.
 
-**Results.** Figure 1 shows that GLM-OCR achieves 94.6 on OmniDocBench v1.5 \[9\], ranking first among all evaluated models despite its compact 0.9B size. Besides, GLM-OCR delivers strong performance across text recognition, formula recognition, table parsing, and key information extraction, reaching 94.0 on OCRBench (Text) \[7\] and 96.5 on UniMERNet \[16\], and achieving 85.2 on PubTabNet \[13\] and 86.0 on TEDS [^1]. It also performs competitively on information extraction benchmarks such as Nanonets-KIE and Handwritten-Forms \[3\], with performance comparable to significantly larger general multimodal models.
+**Results.** Figure 1 shows that GLM-OCR achieves 94.6 on OmniDocBench v1.5 [9], ranking first among all evaluated models despite its compact 0.9B size. Besides, GLM-OCR delivers strong performance across text recognition, formula recognition, table parsing, and key information extraction, reaching 94.0 on OCRBench (Text) [7] and 96.5 on UniMERNet [16], and achieving 85.2 on PubTabNet [13] and 86.0 on TEDS [^1]. It also performs competitively on information extraction benchmarks such as Nanonets-KIE and Handwritten-Forms [3], with performance comparable to significantly larger general multimodal models.
 
 In addition to public benchmarks, we evaluate GLM-OCR on six high-frequency real-world scenarios, including code document parsing, natural-scene table recognition, handwritten text recognition, multilingual OCR [^2], seal recognition, and receipt KIE. GLM-OCR consistently delivers strong results across all settings, achieving 91.5 on real-world table recognition, 90.5 on seal recognition, and 94.5 on receipt KIE. These results indicate that GLM-OCR generalizes beyond curated benchmarks and remains effective under practical production conditions.
 
-**Deployment and Finetuning.** GLM-OCR supports efficient inference with modern serving frameworks such as vLLM \[34\] [^3], SGLang [^4], and Ollama [^5], enabling deployment in both large-scale and resource-constrained edge scenarios. It also provides full finetuning support through LLaMA-Factory [^6], enabling rapid adaptation to domain-specific document understanding tasks [^7].
+**Deployment and Finetuning.** GLM-OCR supports efficient inference with modern serving frameworks such as vLLM [34] [^3], SGLang [^4], and Ollama [^5], enabling deployment in both large-scale and resource-constrained edge scenarios. It also provides full finetuning support through LLaMA-Factory [^6], enabling rapid adaptation to domain-specific document understanding tasks [^7].
 
 # 2 Methodology
 
@@ -137,7 +137,7 @@ In this stage, we fine-tune the model on curated OCR datasets covering text reco
 
 #### Stage 4: Reinforcement Learning (RL).
 
-The final stage applies GRPO \[33\] to improve structured output reliability and task-specific accuracy. Training samples are generated via rollout from the SFT model, evaluated automatically, and stratified by difficulty to construct a graded optimization set.
+The final stage applies GRPO [33] to improve structured output reliability and task-specific accuracy. Training samples are generated via rollout from the SFT model, evaluated automatically, and stratified by difficulty to construct a graded optimization set.
 
 The reward function is task-aware and integrates both accuracy-based metrics and structural validation signals. The design is summarized in Table 2.
 
@@ -187,33 +187,33 @@ A breakdown of sub-metrics indicates strong performance in table structure recov
 
 | **Model Type** | **Methods** | **Params** | **Overall**$\uparrow$ | **Text**$\downarrow$ , **Edit** | **Formula**$\uparrow$ , **CDM** | **Table**$\uparrow$ , **TEDS** | **Table**$\uparrow$ , **TEDS-S** | **Reading Order**$\downarrow$ , **Edit** |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| Pipeline Tools | Marker-1.8.2 \[4\] | \- | 71.30 | 0.206 | 76.66 | 57.88 | 71.17 | 0.250 |
-|  | Mineru2-pipeline \[5\] | \- | 75.51 | 0.209 | 76.55 | 70.90 | 79.11 | 0.225 |
-|  | PP-StructureV3 \[10\] | \- | 86.73 | 0.073 | 85.79 | 81.68 | 89.48 | 0.073 |
-| General VLMs | GPT-4o \[2\] | \- | 75.02 | 0.217 | 79.70 | 67.07 | 76.09 | 0.148 |
-|  | InternVL3-76B \[37\] | 76B | 80.33 | 0.131 | 83.42 | 70.64 | 77.74 | 0.113 |
-|  | InternVL3.5-241B \[35\] | 241B | 82.67 | 0.142 | 87.23 | 75.00 | 81.28 | 0.125 |
-|  | GPT-5.2 \[26\] | \- | 85.50 | 0.123 | 86.11 | 82.66 | 87.35 | 0.099 |
-|  | Qwen2.5-VL-72B \[17\] | 72B | 87.02 | 0.094 | 88.27 | 82.15 | 86.22 | 0.102 |
-|  | Gemini-2.5 Pro \[21\] | \- | 88.03 | 0.075 | 85.82 | 85.71 | 90.29 | 0.097 |
-|  | Qwen3-VL \[14\] | 235B | 89.15 | 0.069 | 88.14 | 86.21 | 90.55 | 0.068 |
-|  | Gemini-3 Pro \[22\] | \- | 90.33 | 0.065 | 89.18 | 88.28 | 90.29 | 0.071 |
-| Specialized VLMs | Dolphin \[20\] | 0.3B | 74.67 | 0.125 | 67.85 | 68.70 | 77.77 | 0.124 |
-|  | OCRFlux-3B \[8\] | 3B | 74.82 | 0.193 | 68.03 | 75.75 | 80.23 | 0.202 |
-|  | Mistral OCR \[29\] | \- | 78.83 | 0.164 | 82.84 | 70.03 | 78.04 | 0.144 |
-|  | POINTS-Reader \[28\] | 3B | 80.98 | 0.134 | 79.20 | 77.13 | 81.66 | 0.145 |
-|  | olmOCR-7B \[31\] | 7B | 81.79 | 0.096 | 86.04 | 68.92 | 74.77 | 0.121 |
-|  | Dolphin-1.5 \[20\] | 0.3B | 83.21 | 0.092 | 80.78 | 78.06 | 84.10 | 0.080 |
-|  | MinerU2-VLM \[5\] | 0.9B | 85.56 | 0.078 | 80.95 | 83.54 | 87.66 | 0.086 |
-|  | Nanonets-OCR-s \[6\] | 3B | 85.59 | 0.093 | 85.90 | 80.14 | 85.57 | 0.108 |
-|  | MonkeyOCR-pro-1.2B \[27\] | 1.9B | 86.96 | 0.084 | 85.02 | 84.24 | 89.02 | 0.130 |
-|  | Deepseek-OCR \[36\] | 3B | 87.01 | 0.073 | 83.37 | 84.97 | 88.80 | 0.086 |
-|  | MonkeyOCR-3B \[27\] | 3.7B | 87.13 | 0.075 | 87.45 | 81.39 | 85.92 | 0.129 |
-|  | dots.ocr \[19\] | 3B | 88.41 | 0.048 | 83.22 | 86.78 | 90.62 | 0.053 |
-|  | MonkeyOCR-pro-3B \[27\] | 3.7B | 88.85 | 0.075 | 87.25 | 86.78 | 90.63 | 0.128 |
-|  | MinerU2.5 \[30\] | 1.2B | 90.67 | 0.047 | 88.46 | 88.22 | 92.38 | 0.044 |
-|  | PaddleOCR-VL \[11\] | 0.9B | 92.86 | 0.035 | 91.22 | 90.89 | 94.76 | 0.043 |
-|  | PaddleOCR-VL-1.5 \[12\] | 0.9B | 94.50 | **0.035** | **94.21** | 92.76 | 95.79 | **0.042** |
+| Pipeline Tools | Marker-1.8.2 [4] | \- | 71.30 | 0.206 | 76.66 | 57.88 | 71.17 | 0.250 |
+|  | Mineru2-pipeline [5] | \- | 75.51 | 0.209 | 76.55 | 70.90 | 79.11 | 0.225 |
+|  | PP-StructureV3 [10] | \- | 86.73 | 0.073 | 85.79 | 81.68 | 89.48 | 0.073 |
+| General VLMs | GPT-4o [2] | \- | 75.02 | 0.217 | 79.70 | 67.07 | 76.09 | 0.148 |
+|  | InternVL3-76B [37] | 76B | 80.33 | 0.131 | 83.42 | 70.64 | 77.74 | 0.113 |
+|  | InternVL3.5-241B [35] | 241B | 82.67 | 0.142 | 87.23 | 75.00 | 81.28 | 0.125 |
+|  | GPT-5.2 [26] | \- | 85.50 | 0.123 | 86.11 | 82.66 | 87.35 | 0.099 |
+|  | Qwen2.5-VL-72B [17] | 72B | 87.02 | 0.094 | 88.27 | 82.15 | 86.22 | 0.102 |
+|  | Gemini-2.5 Pro [21] | \- | 88.03 | 0.075 | 85.82 | 85.71 | 90.29 | 0.097 |
+|  | Qwen3-VL [14] | 235B | 89.15 | 0.069 | 88.14 | 86.21 | 90.55 | 0.068 |
+|  | Gemini-3 Pro [22] | \- | 90.33 | 0.065 | 89.18 | 88.28 | 90.29 | 0.071 |
+| Specialized VLMs | Dolphin [20] | 0.3B | 74.67 | 0.125 | 67.85 | 68.70 | 77.77 | 0.124 |
+|  | OCRFlux-3B [8] | 3B | 74.82 | 0.193 | 68.03 | 75.75 | 80.23 | 0.202 |
+|  | Mistral OCR [29] | \- | 78.83 | 0.164 | 82.84 | 70.03 | 78.04 | 0.144 |
+|  | POINTS-Reader [28] | 3B | 80.98 | 0.134 | 79.20 | 77.13 | 81.66 | 0.145 |
+|  | olmOCR-7B [31] | 7B | 81.79 | 0.096 | 86.04 | 68.92 | 74.77 | 0.121 |
+|  | Dolphin-1.5 [20] | 0.3B | 83.21 | 0.092 | 80.78 | 78.06 | 84.10 | 0.080 |
+|  | MinerU2-VLM [5] | 0.9B | 85.56 | 0.078 | 80.95 | 83.54 | 87.66 | 0.086 |
+|  | Nanonets-OCR-s [6] | 3B | 85.59 | 0.093 | 85.90 | 80.14 | 85.57 | 0.108 |
+|  | MonkeyOCR-pro-1.2B [27] | 1.9B | 86.96 | 0.084 | 85.02 | 84.24 | 89.02 | 0.130 |
+|  | Deepseek-OCR [36] | 3B | 87.01 | 0.073 | 83.37 | 84.97 | 88.80 | 0.086 |
+|  | MonkeyOCR-3B [27] | 3.7B | 87.13 | 0.075 | 87.45 | 81.39 | 85.92 | 0.129 |
+|  | dots.ocr [19] | 3B | 88.41 | 0.048 | 83.22 | 86.78 | 90.62 | 0.053 |
+|  | MonkeyOCR-pro-3B [27] | 3.7B | 88.85 | 0.075 | 87.25 | 86.78 | 90.63 | 0.128 |
+|  | MinerU2.5 [30] | 1.2B | 90.67 | 0.047 | 88.46 | 88.22 | 92.38 | 0.044 |
+|  | PaddleOCR-VL [11] | 0.9B | 92.86 | 0.035 | 91.22 | 90.89 | 94.76 | 0.043 |
+|  | PaddleOCR-VL-1.5 [12] | 0.9B | 94.50 | **0.035** | **94.21** | 92.76 | 95.79 | **0.042** |
 |  | **GLM-OCR** | 0.9B | **94.62** | 0.040 | 93.90 | **93.96** | **96.39** | 0.044 |
 
 ## 3.2 In-House Benchmarks

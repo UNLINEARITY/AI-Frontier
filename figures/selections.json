@@ -394,14 +394,13 @@
   },
   {
     "id": "amazon:amazon-nova-2-5-sonic-service-card",
-    "vendor": "amazon",
-    "title": "Amazon Nova 2.5 Sonic AI Service Card",
-    "models": [
-      "Nova 2.5 Sonic"
-    ],
-    "source_pdf": "pdfs/amazon/system-cards/amazon-nova-2-5-sonic-service-card.pdf",
     "source_sha256": "b6b0c17f6fc82b3a7de64004288a52b8df116964ebd004d7b5f2adcede10e02e",
-    "figures": []
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "amazon:amazon-nova-2-overview",
@@ -4496,14 +4495,13 @@
   },
   {
     "id": "google:diffusiongemma-technical-report",
-    "vendor": "google",
-    "title": "DiffusionGemma Technical Report",
-    "models": [
-      "DiffusionGemma"
-    ],
-    "source_pdf": "pdfs/google/technical-reports/diffusiongemma-technical-report.pdf",
     "source_sha256": "9c8e0cef08271873ff0ce560e0c6149912ce5ce2fa056394de4feec205bb2064",
-    "figures": []
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "google:embeddinggemma-2",
@@ -4518,14 +4516,13 @@
   },
   {
     "id": "google:embeddinggemma-2-technical-report",
-    "vendor": "google",
-    "title": "EmbeddingGemma 2: Unified and Efficient Multimodal Representations",
-    "models": [
-      "EmbeddingGemma 2"
-    ],
-    "source_pdf": "pdfs/google/technical-reports/embeddinggemma-2-technical-report.pdf",
     "source_sha256": "4f1e6516b8a5e496b1ea7814e035d920a70c212e5aa8bf9146cd17c55db3cf20",
-    "figures": []
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "google:embeddinggemma-model-card",
@@ -5764,6 +5761,26 @@
     ]
   },
   {
+    "id": "google:gemini-helium-model-card",
+    "source_sha256": "d496a685081901ae3eca40e5fef0ca92e78dcebd86e684b77e4d52eeaaf9b276",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-21; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-21 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "google:gemini-helium-safety-and-security-report",
+    "source_sha256": "6bd88ff92a30bf3fa3431c02d311520052568a8b6f00d4f2ac493634ca492f8d",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-21; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-21 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
     "id": "google:gemini-omni-1-2-flash-model-card",
     "source_sha256": "a9e0417b3f941e529f86d2a91d0ee07e6482b3871579e350b1f54cb205a6d1e7",
     "status": "figure_review_pending",
@@ -6461,14 +6478,13 @@
   },
   {
     "id": "google:live-music-models",
-    "vendor": "google",
-    "title": "Live Music Models",
-    "models": [
-      "Live Music Models"
-    ],
-    "source_pdf": "pdfs/google/technical-reports/live-music-models.pdf",
     "source_sha256": "df87f8057f4c596e0abfdc39abcc3565a65351a95dd971f554b62f4f4be52211",
-    "figures": []
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "google:lyria-3-5-model-card",
@@ -7713,14 +7729,13 @@
   },
   {
     "id": "google:shieldgemma-2-technical-report",
-    "vendor": "google",
-    "title": "ShieldGemma 2: Robust and Tractable Image Content Moderation",
-    "models": [
-      "ShieldGemma 2"
-    ],
-    "source_pdf": "pdfs/google/technical-reports/shieldgemma-2-technical-report.pdf",
     "source_sha256": "9b2814da8cdabba956074172bbffd8caa66b2d96526d7e8dbe3e1ce46c10c8f9",
-    "figures": []
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "google:sima-2-technical-report",
@@ -9337,14 +9352,13 @@
   },
   {
     "id": "meta:muse-spark-1-2-evaluation-methodology",
-    "vendor": "meta",
-    "title": "Muse Spark 1.2 & Muse Code Evaluation Methodology",
-    "models": [
-      "Muse Spark 1.2 / Muse Code"
-    ],
-    "source_pdf": "pdfs/meta/technical-reports/muse-spark-1-2-evaluation-methodology.pdf",
     "source_sha256": "8e668e14be80221bbee03b72caca90b6b9aece7b12cd70187dc045e6e525e845",
-    "figures": []
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "meta:muse-spark-1-3",
@@ -9378,14 +9392,13 @@
   },
   {
     "id": "meta:muse-spark-1-3-evaluation-report",
-    "vendor": "meta",
-    "title": "Muse Spark 1.3 Evaluation Report",
-    "models": [
-      "Muse Spark 1.3"
-    ],
-    "source_pdf": "pdfs/meta/system-cards/muse-spark-1-3-evaluation-report.pdf",
     "source_sha256": "84df67c9f4610e574fd82f39227b0e6a266e6e1fd0e6ea21c3420f1661e0835e",
-    "figures": []
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "meta:muse-spark-open-evaluation-report",
@@ -12062,14 +12075,13 @@
   },
   {
     "id": "mistral:clipstral-technical-report",
-    "vendor": "mistral",
-    "title": "Clipstral: Image, Video, and Multilingual Text Embedder",
-    "models": [
-      "Mistral Multimodal Embed"
-    ],
-    "source_pdf": "pdfs/mistral/technical-reports/clipstral-technical-report.pdf",
     "source_sha256": "0c051b5c747a3a85d53bf58ef1d8f45b8acf3cb2be231ddef8e1a6b3e2bfc535",
-    "figures": []
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "mistral:codestral-embed-model-card",
@@ -14048,14 +14060,13 @@
   },
   {
     "id": "nvidia:nemotron-3-5-embed-and-rerank",
-    "vendor": "nvidia",
-    "title": "Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval",
-    "models": [
-      "Nemotron 3 Embed 1B / 8B"
-    ],
-    "source_pdf": "pdfs/nvidia/technical-reports/nemotron-3-5-embed-and-rerank.pdf",
     "source_sha256": "59eeb7f7b12008e82ac2f83915546a63e3c9bd7a5a5b8bb27fbda3bb4431170b",
-    "figures": []
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "nvidia:nemotron-3-5-lightning",
@@ -14179,14 +14190,13 @@
   },
   {
     "id": "nvidia:nemotron-3-5-transcribe-technical-report",
-    "vendor": "nvidia",
-    "title": "Nemotron 3.5 Transcribe Technical Report",
-    "models": [
-      "Nemotron 3.5 Transcribe 30B-A4B"
-    ],
-    "source_pdf": "pdfs/nvidia/technical-reports/nemotron-3-5-transcribe-technical-report.pdf",
     "source_sha256": "8ff2bad60f5deb87966e90602c19c3b1681acf1ebd4b19ab866bf3e44792fda7",
-    "figures": []
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "nvidia:nemotron-3-competitive-coding",
@@ -14569,14 +14579,13 @@
   },
   {
     "id": "nvidia:nemotron-labs-voicechat",
-    "vendor": "nvidia",
-    "title": "NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities",
-    "models": [
-      "NemotronLabs VoiceChat 11B"
-    ],
-    "source_pdf": "pdfs/nvidia/technical-reports/nemotron-labs-voicechat.pdf",
     "source_sha256": "35f086845afafda3d14fc372022b778f11749f040c3f95933a936763ef485f2d",
-    "figures": []
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "nvidia:nemotron-labs-voicechat-11b",
@@ -16504,6 +16513,16 @@
     "reviewed_at": null
   },
   {
+    "id": "openai:gpt-live-1-2-system-card",
+    "source_sha256": "91a6ce43df8144525d802f08e04749537ecd49df653c8505a96d4c37b1fd0c84",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-21; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-21 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
     "id": "openai:gpt-live-system-card",
     "source_sha256": "8a1bac366bbe4e7ac08fbd86614186b2743ae5253517ca06c902f3497115805d",
     "status": "reviewed_with_selected_figures",
@@ -18309,14 +18328,13 @@
   },
   {
     "id": "qwen:qwen-image-2-1-technical-report",
-    "vendor": "qwen",
-    "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
-    "models": [
-      "Qwen-Image-2.1"
-    ],
-    "source_pdf": "pdfs/qwen/technical-reports/qwen-image-2-1-technical-report.pdf",
     "source_sha256": "f1e9e77c6a7c36f8e630b2bb009e17d64cbae229f6fc8031122cdb83d3ab1f74",
-    "figures": []
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-15 without a recorded figure review; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-15 收录时未记录配图目检；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "qwen:qwen-image-3-0-pro",
@@ -18585,6 +18603,16 @@
     "figures": [],
     "reason_en": "25-page report; figure selection deferred to a page-level visual review.",
     "reason_cn": "25 页报告；图表选取留待逐页目视核对。"
+  },
+  {
+    "id": "qwen:qwen-svg",
+    "source_sha256": "0940edfa421622bd9fa4d2544a2e6cc96ab1bec8f1636fb38e3a6ecd0c13cbe7",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-21; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-21 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "qwen:qwen-technical-report",
@@ -21927,6 +21955,16 @@
     "source_pdf": null,
     "source_sha256": "7552ec370a5b92551624088c19025a5cb12a68bf4970ff2c0c6efb60a98c53de",
     "figures": []
+  },
+  {
+    "id": "ubtech:thinker-rsi",
+    "source_sha256": "56213448cd7541529b7c85a233142e32876df2b219b4c35318593e8209de8baf",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-21; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-21 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "ubtech:thinker-wm-technical-report",

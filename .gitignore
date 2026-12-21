@@ -25,3 +25,4 @@ node_modules/
 # Externalized reader WebP and curated figure PNG binaries (restorable via scripts/assets.py)
 reader-content/**/images/*.webp
 figures/**/*.png
+/.agents

@@ -22,11 +22,11 @@ In this report, we introduce Qwen3-ASR family, which includes two powerful all-i
 
 Figure 1: Qwen3-ASR family includes all-in-one ASR models with advantages in multilingual, noisy speech recognition, singing voice recognition and inference efficiency, so as to a novel multilingual speech forced alignment model for predicting timestamps of words or sentences in ASR results.
 
-In recent years, Automatic Speech Recognition (ASR) has transitioned from traditional end-to-end (E2E) paradigms, e.g., Transducer \[4\] and AED \[11, 12\] to the Large Audio-Language Model (LALM) paradigm. Compared with traditional ASR, this paradigm can take advantage of the language modeling capabilities and world knowledge of large language models. The model first forms a high-level understanding of the audio signal and then generates transcription conditioned on this understanding, rather than relying solely on bottom-up acoustic pattern matching. Under this paradigm, issues that are relatively challenging for conventional ASR models—such as long-form transcription, robustness to noise, world-knowledge and named-entity recognition, as well as multilingual and dialectal coverage, can be addressed more naturally.
+In recent years, Automatic Speech Recognition (ASR) has transitioned from traditional end-to-end (E2E) paradigms, e.g., Transducer [4] and AED [11, 12] to the Large Audio-Language Model (LALM) paradigm. Compared with traditional ASR, this paradigm can take advantage of the language modeling capabilities and world knowledge of large language models. The model first forms a high-level understanding of the audio signal and then generates transcription conditioned on this understanding, rather than relying solely on bottom-up acoustic pattern matching. Under this paradigm, issues that are relatively challenging for conventional ASR models-such as long-form transcription, robustness to noise, world-knowledge and named-entity recognition, as well as multilingual and dialectal coverage, can be addressed more naturally.
 
-In real-world deployments, ASR systems are often required to output timestamps alongside transcripts (e.g., for subtitle generation). Prior work typically performs timestamping as a post-processing step using techniques such as CTC or CIF \[2, 1, 20\]. We would like to highlight that an LALM-based approach can yield more accurate and faster timestamp prediction at arbitrary temporal granularities, and that, by leveraging the multilingual capacity of LALMs, a single unified model can provide timestamp alignment across diverse languages.
+In real-world deployments, ASR systems are often required to output timestamps alongside transcripts (e.g., for subtitle generation). Prior work typically performs timestamping as a post-processing step using techniques such as CTC or CIF [2, 1, 20]. We would like to highlight that an LALM-based approach can yield more accurate and faster timestamp prediction at arbitrary temporal granularities, and that, by leveraging the multilingual capacity of LALMs, a single unified model can provide timestamp alignment across diverse languages.
 
-In this report, we present the Qwen3-ASR family, including *Qwen3-ASR-1.7B* and *Qwen3-ASR-0.6B* - two all-in-one ASR models with language identification (LID) ability for 52 languages and dialects, and *Qwen3-ForcedAligner-0.6B* - the first lightweight LALM-based multilingual forced aligner supporting 11 languages and flexible timestamp prediction granularities. These models are posttrained from the strong foundation model of Qwen3-Omni \[18\]. For evaluating the performance of ASR models on benchmarks out of the open-sourced ones (ASR models at present have reached the limit of annotation errors on several test sets), we build a series of internal benchmarks covering more than complex acoustic environment, dialects, elders and kids speech and multilingual. Qwen3-ASR-1.7B achieves state-of-the-art (SOTA) performance among open-sourced ASR models and is competitive with the strongest proprietary commercial APIs. Qwen3-ASR-0.6B offers the best accuracy-model-size trade-off, making it a strong choice for on-device deployment. Qwen3-ForcedAligner-0.6B delivers highly accurate forced-alignment timestamps and inherits the key capabilities of Qwen3-ASR, including multilingual and long-form speech support, enabling scalable labeling of speech-transcript pairs.
+In this report, we present the Qwen3-ASR family, including *Qwen3-ASR-1.7B* and *Qwen3-ASR-0.6B* - two all-in-one ASR models with language identification (LID) ability for 52 languages and dialects, and *Qwen3-ForcedAligner-0.6B* - the first lightweight LALM-based multilingual forced aligner supporting 11 languages and flexible timestamp prediction granularities. These models are posttrained from the strong foundation model of Qwen3-Omni [18]. For evaluating the performance of ASR models on benchmarks out of the open-sourced ones (ASR models at present have reached the limit of annotation errors on several test sets), we build a series of internal benchmarks covering more than complex acoustic environment, dialects, elders and kids speech and multilingual. Qwen3-ASR-1.7B achieves state-of-the-art (SOTA) performance among open-sourced ASR models and is competitive with the strongest proprietary commercial APIs. Qwen3-ASR-0.6B offers the best accuracy-model-size trade-off, making it a strong choice for on-device deployment. Qwen3-ForcedAligner-0.6B delivers highly accurate forced-alignment timestamps and inherits the key capabilities of Qwen3-ASR, including multilingual and long-form speech support, enabling scalable labeling of speech-transcript pairs.
 
 The key features and contributions of the proposed Qwen3-ASR family models can be summarized as:
 
@@ -44,7 +44,7 @@ The key features and contributions of the proposed Qwen3-ASR family models can b
 
 Figure 2: Architecture of AuT (left) and the overview of Qwen3-ASR (right).
 
-Qwen3-ASR family models leverage Qwen3-Omni as a foundation model, which proved to obtain strong audio understanding ability \[5\]. Speech to recognize is first fed to AuT encoder, which is pretrained separately from Qwen3-Omni and Qwen3-ASR. As illustrated in Figure 2(left), AuT is an attention-encoder-decoder (AED) based ASR model which conducts 8 times downsampling to Fbank feature with 128 dimensions, yielding a 12.5Hz token rate audio encoder. We use a dynamic flash attention window size ranging from 1s to 8s, which allows Qwen3-ASR to perform both streaming inference with short chunks and offline inference with long queries. The architecture of models we are releasing is illustrated as Figure 2(right) and detailed as below: **Qwen3-ASR-1.7B** is built with Qwen3-1.7B, a projector, and an AuT encoder with 300M parameters and 1024 hidden size. This model demonstrates strong performance in multilingual and dialect speech recognition, so as well as robustness under complex acoustic environment and text patterns. **Qwen3-ASR-0.6B** is built with Qwen3-0.6B, a projector and an AuT encoder with 180M parameters and a hidden size of 896. We design this compact model to balance recognition accuracy and inference efficiency, while remaining highly competitive among sub-1B-parameter ASR models.
+Qwen3-ASR family models leverage Qwen3-Omni as a foundation model, which proved to obtain strong audio understanding ability [5]. Speech to recognize is first fed to AuT encoder, which is pretrained separately from Qwen3-Omni and Qwen3-ASR. As illustrated in Figure 2(left), AuT is an attention-encoder-decoder (AED) based ASR model which conducts 8 times downsampling to Fbank feature with 128 dimensions, yielding a 12.5Hz token rate audio encoder. We use a dynamic flash attention window size ranging from 1s to 8s, which allows Qwen3-ASR to perform both streaming inference with short chunks and offline inference with long queries. The architecture of models we are releasing is illustrated as Figure 2(right) and detailed as below: **Qwen3-ASR-1.7B** is built with Qwen3-1.7B, a projector, and an AuT encoder with 300M parameters and 1024 hidden size. This model demonstrates strong performance in multilingual and dialect speech recognition, so as well as robustness under complex acoustic environment and text patterns. **Qwen3-ASR-0.6B** is built with Qwen3-0.6B, a projector and an AuT encoder with 180M parameters and a hidden size of 896. We design this compact model to balance recognition accuracy and inference efficiency, while remaining highly competitive among sub-1B-parameter ASR models.
 
 ## 2.2 Training Strategies
 
@@ -52,7 +52,7 @@ The training process of Qwen3-ASR consists of AuT pretraining, Omni pretraining,
 
 1.  **AuT pretraining.** In this stage, we aim to obtain a pretrained encoder under the AED framework using large-scale labeled data. We leverage approximately 40 million hours of pseudo-labeled ASR data, where the majority is in Chinese and English. This pretrained encoder is shown to provide general and stable audio representations under dynamic attention window sizes.
 
-2.  **Omni pretraining.** We use the pretrained Qwen3-Omni model as the foundation model for ASR training. Omni pretraining is conducted on multi-task audio, vision, and text data. In this stage, both Qwen3-ASR-0.6B and Qwen3-ASR-1.7B are trained with 3 trillion tokens, acquiring multi-modal understanding capability. The detailed training pipeline follows \[5\].
+2.  **Omni pretraining.** We use the pretrained Qwen3-Omni model as the foundation model for ASR training. Omni pretraining is conducted on multi-task audio, vision, and text data. In this stage, both Qwen3-ASR-0.6B and Qwen3-ASR-1.7B are trained with 3 trillion tokens, acquiring multi-modal understanding capability. The detailed training pipeline follows [5].
 
 3.  **ASR supervised finetuning (SFT).** In the SFT stage, we perform style transfer on the ASR input/output format with a substantially smaller set of multilingual data that is disjoint from the pretraining corpus. Besides standard Chinese, English and multilingual ASR data, SFT stage also utilizes non-speech data, streaming-enhancement data and context biasing data. Specifically, we train the model to be an ASR-only model that does not follow natural-language instructions in the prompt, in order to mitigate instruction injection and instruction-following failures. The output of Qwen3-ASR has outputs in two types for the given audio, with and without recognizable human speech:
 
@@ -65,7 +65,7 @@ The training process of Qwen3-ASR consists of AuT pretraining, Omni pretraining,
 
     Meanwhile, the model learns to utilize the context tokens inside the system prompt as background knowledge, allowing users to obtain customized ASR results.
 
-4.  **ASR reinforcement learning (RL).** At the last stage, we use Group Sequence Policy Optimization (GSPO,  \[23\]) for further improving the quality of recognition. It turns out that RL plays an essential role in models’ noise robustness, transcription stability and ability to analyze difficult cases. The total data leveraged by RL stage is about 50k utterances including 35% Chinese and English data, 35% multilingual data and 30% functional data, which aims at improving transcribing stability in complex environments.
+4.  **ASR reinforcement learning (RL).** At the last stage, we use Group Sequence Policy Optimization (GSPO, [23]) for further improving the quality of recognition. It turns out that RL plays an essential role in models' noise robustness, transcription stability and ability to analyze difficult cases. The total data leveraged by RL stage is about 50k utterances including 35% Chinese and English data, 35% multilingual data and 30% functional data, which aims at improving transcribing stability in complex environments.
 
 ## 2.3 Features
 
@@ -135,7 +135,7 @@ Table 2: **Efficiency of Qwen3-ASR family models. Qwen3-ASR-0.6B and Qwen3-ASR-1
 
 ## 3.1 Overview
 
-Qwen3-ForcedAligner-0.6B aims to estimate the start and end timestamps of each word or character in a speech, given the corresponding transcript. Qwen3-ForcedAligner-0.6B reframes the forced alignment task within a slot-filling formulation. Specifically, given a speech and a transcript augmented with special tokens *\[time\]* that denote word-level or character-level start and end timestamp slots, Qwen3-ForcedAligner-0.6B directly predicts the corresponding discrete timestamp indices for each slot.
+Qwen3-ForcedAligner-0.6B aims to estimate the start and end timestamps of each word or character in a speech, given the corresponding transcript. Qwen3-ForcedAligner-0.6B reframes the forced alignment task within a slot-filling formulation. Specifically, given a speech and a transcript augmented with special tokens *[time]* that denote word-level or character-level start and end timestamp slots, Qwen3-ForcedAligner-0.6B directly predicts the corresponding discrete timestamp indices for each slot.
 
 The key features and contributions of Qwen3-ForcedAligner-0.6B can be summarized as:
 
@@ -151,13 +151,13 @@ The key features and contributions of Qwen3-ForcedAligner-0.6B can be summarized
 
 Figure 3: Illustration of Qwen3-ForcedAligner-0.6B. During training, randomly masked timestamp slots are dynamically inserted into the token sequence to represent word or character boundaries. The combined sequence is fed into Qwen3-0.6B LLM, and a timestamp prediction layer predicts the corresponding timestamp indices for each slot. Supervision is applied with cross‑entropy loss on synchronously aligned label and output sequences.
 
-As shown in Figure 3, Qwen3-ForcedAligner-0.6B employs a pretrained AuT encoder to process the input speech signal and obtain speech embeddings. The transcript is reformatted by appending start and end timestamp labels to each word or character, after which each timestamp label is replaced with a special token *\[time\]* and fed into the tokenizer. Moreover, the timestamp labels in the transcript are discretized into indices by dividing each timestamp value by the 80ms frame duration of the AuT encoder output. Speech and text embedding sequences are processed by the Qwen3-0.6B LLM, followed by a timestamp prediction linear layer that predicts timestamp indices for the entire input sequence. In this work, the maximum number of classes is 3,750, corresponding to support for speech inputs of up to 300s.
+As shown in Figure 3, Qwen3-ForcedAligner-0.6B employs a pretrained AuT encoder to process the input speech signal and obtain speech embeddings. The transcript is reformatted by appending start and end timestamp labels to each word or character, after which each timestamp label is replaced with a special token *[time]* and fed into the tokenizer. Moreover, the timestamp labels in the transcript are discretized into indices by dividing each timestamp value by the 80ms frame duration of the AuT encoder output. Speech and text embedding sequences are processed by the Qwen3-0.6B LLM, followed by a timestamp prediction linear layer that predicts timestamp indices for the entire input sequence. In this work, the maximum number of classes is 3,750, corresponding to support for speech inputs of up to 300s.
 
-The AuT encoder and the multilingual Qwen3-0.6B LLM jointly provide Qwen3-ForcedAligner-0.6B with multilingual and cross-lingual capabilities. Specifically, the AuT encoder, pretrained on a large-scale multilingual corpus, generates effective frame-level speech embeddings for multiple languages, while the multilingual Qwen3-0.6B LLM handles semantic information across different languages. In addition, the special token *\[time\]* and the timestamp prediction layer do not rely on language-specific phoneme sets or dictionaries. Details can be found in \[14\].
+The AuT encoder and the multilingual Qwen3-0.6B LLM jointly provide Qwen3-ForcedAligner-0.6B with multilingual and cross-lingual capabilities. Specifically, the AuT encoder, pretrained on a large-scale multilingual corpus, generates effective frame-level speech embeddings for multiple languages, while the multilingual Qwen3-0.6B LLM handles semantic information across different languages. In addition, the special token *[time]* and the timestamp prediction layer do not rely on language-specific phoneme sets or dictionaries. Details can be found in [14].
 
 ## 3.3 Training Strategies
 
-Training Qwen3-ForcedAligner-0.6B requires word-level or character-level timestamp labels for a large number of speech–transcript pairs. However, because manual annotation is prohibitively expensive, we use pseudo-timestamp labels generated by the Montreal forced aligner (MFA) \[15\], which is among the most accurate existing forced alignment methods. It is important to note that MFA pseudo-labels inherently contain noise and systematic shifts. Qwen3‑ForcedAligner does not simply replicate MFA outputs; instead, it distills and smooths these pseudo-labels, resulting in more stable timestamp predictions with reduced shift.
+Training Qwen3-ForcedAligner-0.6B requires word-level or character-level timestamp labels for a large number of speech-transcript pairs. However, because manual annotation is prohibitively expensive, we use pseudo-timestamp labels generated by the Montreal forced aligner (MFA) [15], which is among the most accurate existing forced alignment methods. It is important to note that MFA pseudo-labels inherently contain noise and systematic shifts. Qwen3-ForcedAligner does not simply replicate MFA outputs; instead, it distills and smooths these pseudo-labels, resulting in more stable timestamp predictions with reduced shift.
 
 LALMs typically use a training scheme in which the last token of the output sequence and the first token of the label sequence are removed, creating a one-position offset between the two sequences; the cross-entropy loss is then computed to implement the standard next-token prediction paradigm. However, this paradigm is not suitable for filling timestamp slots. Qwen3-ForcedAligner-0.6B employs causal training, keeping the output and label sequences non-shifted, which allows the model to explicitly recognize timestamp slots during training and predict the timestamp indices to fill them. Moreover, causal training enables Qwen3-ForcedAligner-0.6B to incorporate prior contextual information when predicting the timestamp for the current slot, ensuring global consistency in timestamp prediction. The cross-entropy loss is computed only in the timestamp slots, thereby focusing the training objective of Qwen3-ForcedAligner-0.6B on timestamp slot filling.
 
@@ -169,19 +169,19 @@ Since the token sequences remain non-shifted during training, users can insert s
 
 The speed benchmark for Qwen3-ForcedAligner is conducted with FlashAttention and bfloat16. Since the model is non-autoregressive, the inference speed difference between Transformers and vLLM is relatively small; therefore, all our benchmarks are run with Transformers. The results in Table 2 show that the model can maintain an RTF close to 0.001 even under high concurrency, i.e., it can process 1,000 seconds of audio per second.
 
-# 4 Experiments 
+# 4 Experiments
 
 ## 4.1 Evaluation Details
 
-**Baseline Systems**. To validate the Qwen3-ASR family, we conduct comparative evaluations against state-of-the-art (SOTA) closed-source ASR APIs and widely used open-source models. Specifically, we compare Qwen3-ASR with three leading proprietary services: GPT-4o-Transcribe \[10\], Gemini-2.5-Pro \[9\], and Doubao-ASR \[19\]. We further include several multilingual open-source baselines, namely Whisper-large-v3 \[12\], FunASR-MLT-Nano \[8\], and GLM-ASR-Nano \[21\]. Together, these baselines represent strong commercial systems and competitive open-source alternatives, enabling a comprehensive evaluation of Qwen3-ASR under representative real-world conditions.
+**Baseline Systems**. To validate the Qwen3-ASR family, we conduct comparative evaluations against state-of-the-art (SOTA) closed-source ASR APIs and widely used open-source models. Specifically, we compare Qwen3-ASR with three leading proprietary services: GPT-4o-Transcribe [10], Gemini-2.5-Pro [9], and Doubao-ASR [19]. We further include several multilingual open-source baselines, namely Whisper-large-v3 [12], FunASR-MLT-Nano [8], and GLM-ASR-Nano [21]. Together, these baselines represent strong commercial systems and competitive open-source alternatives, enabling a comprehensive evaluation of Qwen3-ASR under representative real-world conditions.
 
 **Benchmark Introduction**. We adopt a four-part evaluation protocol to measure the speech recognition performance of the proposed Qwen3-ASR series:
 
-1.  **Public benchmarks (English and Chinese).** We evaluate a broad set of public benchmarks \[6, 3, 22, 17, 7, 13\] and report the results separately for subsets of English, standard Mandarin and Chinese dialects, including two recently released benchmarks.
+1.  **Public benchmarks (English and Chinese).** We evaluate a broad set of public benchmarks [6, 3, 22, 17, 7, 13] and report the results separately for subsets of English, standard Mandarin and Chinese dialects, including two recently released benchmarks.
 
 2.  **Internal robustness suite.** We stress-test the model under challenging real-world conditions using a comprehensive in-house suite, covering English speech from multiple countries and accents (16 accent groups in total), 22 Chinese dialect varieties, and difficult scenarios including elderly and children’s speech, extremely low signal-to-noise (SNR) ratios, nonfluent and tongue-twister-like repetitive speech, and multi-speaker Chinese conversational speech. These settings enable a systematic assessment of robustness to accent/dialect variability and complex acoustic and linguistic conditions.
 
-3.  **Multilingual evaluation.** The model supports ASR for 30 languages. We evaluate on Common Voice, Fleurs, MLS, MLC-SLM \[16\], and an internally curated test set spanning 15 languages. The language inventory of each benchmark is specified in Section 2.3. Since Fleurs covers a particularly large and diverse set of languages, we additionally report results on progressively expanded language subsets grouped by language popularity and practical usage for a more fine-grained characterization. Meaning while, we evaluate the language identification performance on the multilingual open-source benchmarks.
+3.  **Multilingual evaluation.** The model supports ASR for 30 languages. We evaluate on Common Voice, Fleurs, MLS, MLC-SLM [16], and an internally curated test set spanning 15 languages. The language inventory of each benchmark is specified in Section 2.3. Since Fleurs covers a particularly large and diverse set of languages, we additionally report results on progressively expanded language subsets grouped by language popularity and practical usage for a more fine-grained characterization. Meaning while, we evaluate the language identification performance on the multilingual open-source benchmarks.
 
 4.  **Singing voice recognition.** We evaluate singing voice transcription on both public benchmarks and an internal test set. In the internal evaluation, we emphasize long-form transcription where an entire song is provided as a single input, to assess robustness to long-duration audio as well as the distinctive acoustic and rhythmic properties of singing.
 
@@ -189,9 +189,13 @@ The speed benchmark for Qwen3-ForcedAligner is conducted with FlashAttention and
 
 For language identification, we report **language identification accuracy**.
 
-For timestamp accuracy, Qwen3-ForcedAligner uses **Accumulated Average Shift** (AAS \[20\]), where lower values indicate more accurate timestamp predictions. AAS is defined as the mean absolute difference between predicted timestamps and reference timestamps over all timestamp slots in the evaluated datasets: $$\begin{equation}
-    \mathrm{AAS}=\frac{1}{N}\sum_{i=1}^{N}\left|\hat{n}_i-n_i\right|,
-\end{equation}$$ where $N$ is the total number of timestamp slots, $\hat{n}_i$ denotes the timestamp predicted by Qwen3-ForcedAligner for slot $i$, and $n_i$ is the corresponding reference timestamp obtained from Montreal Forced Aligner (MFA) or manual annotations.
+For timestamp accuracy, Qwen3-ForcedAligner uses **Accumulated Average Shift** (AAS [20]), where lower values indicate more accurate timestamp predictions. AAS is defined as the mean absolute difference between predicted timestamps and reference timestamps over all timestamp slots in the evaluated datasets:
+
+$$
+\mathrm{AAS}=\frac{1}{N}\sum_{i=1}^{N}\left|\hat{n}_i-n_i\right|,
+$$
+
+where $N$ is the total number of timestamp slots, $\hat{n}_i$ denotes the timestamp predicted by Qwen3-ForcedAligner for slot $i$, and $n_i$ is the corresponding reference timestamp obtained from Montreal Forced Aligner (MFA) or manual annotations.
 
 ## 4.2 English & Chinese ASR Performance
 
@@ -212,73 +216,13 @@ Overall, Table 3 highlights three key advantages of Qwen3-ASR: (i) strong cross
 <thead>
 <tr>
 <th style="text-align: center;"></th>
-<th style="text-align: left;"><table>
-<caption>Table 3: <strong>Evaluation on English, Mandarin Chinese, and a range of Chinese dialect benchmarks. For the commercial APIs and the open-source Whisper-large-v3 model, we obtained results by running inference on the test sets ourselves due to the absence of published numbers; for FunASR-MLT-Nano, we report the results from its official technical report. "N/A" denotes that we cannot get a reasonable result by the official API. "–" indicates that the corresponding benchmark result is not reported.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-4o</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Transcribe</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: <strong>Evaluation on English, Mandarin Chinese, and a range of Chinese dialect benchmarks. For the commercial APIs and the open-source Whisper-large-v3 model, we obtained results by running inference on the test sets ourselves due to the absence of published numbers; for FunASR-MLT-Nano, we report the results from its official technical report. "N/A" denotes that we cannot get a reasonable result by the official API. "–" indicates that the corresponding benchmark result is not reported.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>GPT-4o</strong><br><strong>-Transcribe</strong></th>
+<th style="text-align: center;"><strong>Gemini-2.5</strong><br><strong>-Pro</strong></th>
 <th style="text-align: center;"><strong>Doubao-ASR</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: <strong>Evaluation on English, Mandarin Chinese, and a range of Chinese dialect benchmarks. For the commercial APIs and the open-source Whisper-large-v3 model, we obtained results by running inference on the test sets ourselves due to the absence of published numbers; for FunASR-MLT-Nano, we report the results from its official technical report. "N/A" denotes that we cannot get a reasonable result by the official API. "–" indicates that the corresponding benchmark result is not reported.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Whisper</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-large-v3</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: <strong>Evaluation on English, Mandarin Chinese, and a range of Chinese dialect benchmarks. For the commercial APIs and the open-source Whisper-large-v3 model, we obtained results by running inference on the test sets ourselves due to the absence of published numbers; for FunASR-MLT-Nano, we report the results from its official technical report. "N/A" denotes that we cannot get a reasonable result by the official API. "–" indicates that the corresponding benchmark result is not reported.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Fun-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-MLT-Nano</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: <strong>Evaluation on English, Mandarin Chinese, and a range of Chinese dialect benchmarks. For the commercial APIs and the open-source Whisper-large-v3 model, we obtained results by running inference on the test sets ourselves due to the absence of published numbers; for FunASR-MLT-Nano, we report the results from its official technical report. "N/A" denotes that we cannot get a reasonable result by the official API. "–" indicates that the corresponding benchmark result is not reported.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-0.6B</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: <strong>Evaluation on English, Mandarin Chinese, and a range of Chinese dialect benchmarks. For the commercial APIs and the open-source Whisper-large-v3 model, we obtained results by running inference on the test sets ourselves due to the absence of published numbers; for FunASR-MLT-Nano, we report the results from its official technical report. "N/A" denotes that we cannot get a reasonable result by the official API. "–" indicates that the corresponding benchmark result is not reported.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-1.7B</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Whisper</strong><br><strong>-large-v3</strong></th>
+<th style="text-align: center;"><strong>Fun-ASR</strong><br><strong>-MLT-Nano</strong></th>
+<th style="text-align: center;"><strong>Qwen3-ASR</strong><br><strong>-0.6B</strong></th>
+<th style="text-align: center;"><strong>Qwen3-ASR</strong><br><strong>-1.7B</strong></th>
 <th style="text-align: center;"></th>
 <th style="text-align: center;"></th>
 </tr>
@@ -594,73 +538,13 @@ Overall, Table 3 highlights three key advantages of Qwen3-ASR: (i) strong cross
 <thead>
 <tr>
 <th style="text-align: center;"></th>
-<th style="text-align: left;"><table>
-<caption>Table 4: <strong>Evaluation on internal English and Chinese test sets covering multiple accents and dialects, as well as challenging acoustic conditions and difficult speaking scenarios.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-4o</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Transcribe</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Evaluation on internal English and Chinese test sets covering multiple accents and dialects, as well as challenging acoustic conditions and difficult speaking scenarios.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>GPT-4o</strong><br><strong>-Transcribe</strong></th>
+<th style="text-align: center;"><strong>Gemini-2.5</strong><br><strong>-Pro</strong></th>
 <th style="text-align: center;"><strong>Doubao-ASR</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Evaluation on internal English and Chinese test sets covering multiple accents and dialects, as well as challenging acoustic conditions and difficult speaking scenarios.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Whisper</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-large-v3</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Evaluation on internal English and Chinese test sets covering multiple accents and dialects, as well as challenging acoustic conditions and difficult speaking scenarios.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Fun-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-MLT-Nano</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Evaluation on internal English and Chinese test sets covering multiple accents and dialects, as well as challenging acoustic conditions and difficult speaking scenarios.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-0.6B</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: <strong>Evaluation on internal English and Chinese test sets covering multiple accents and dialects, as well as challenging acoustic conditions and difficult speaking scenarios.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-1.7B</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Whisper</strong><br><strong>-large-v3</strong></th>
+<th style="text-align: center;"><strong>Fun-ASR</strong><br><strong>-MLT-Nano</strong></th>
+<th style="text-align: center;"><strong>Qwen3-ASR</strong><br><strong>-0.6B</strong></th>
+<th style="text-align: center;"><strong>Qwen3-ASR</strong><br><strong>-1.7B</strong></th>
 <th style="text-align: center;"></th>
 </tr>
 </thead>
@@ -791,61 +675,11 @@ To further assess robustness in realistic deployment settings, we evaluate Qwen3
 <thead>
 <tr>
 <th style="text-align: center;"></th>
-<th style="text-align: left;"><table>
-<caption>Table 5: <strong>Evaluation of multilingual ASR systems on a comprehensive set of benchmark datasets.</strong> </caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GLM-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Nano-2512</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Evaluation of multilingual ASR systems on a comprehensive set of benchmark datasets.</strong> </caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Whisper</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-large-v3</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Evaluation of multilingual ASR systems on a comprehensive set of benchmark datasets.</strong> </caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Fun-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-MLT-Nano</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Evaluation of multilingual ASR systems on a comprehensive set of benchmark datasets.</strong> </caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-0.6B</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: <strong>Evaluation of multilingual ASR systems on a comprehensive set of benchmark datasets.</strong> </caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-1.7B</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>GLM-ASR</strong><br><strong>-Nano-2512</strong></th>
+<th style="text-align: center;"><strong>Whisper</strong><br><strong>-large-v3</strong></th>
+<th style="text-align: center;"><strong>Fun-ASR</strong><br><strong>-MLT-Nano</strong></th>
+<th style="text-align: center;"><strong>Qwen3-ASR</strong><br><strong>-0.6B</strong></th>
+<th style="text-align: center;"><strong>Qwen3-ASR</strong><br><strong>-1.7B</strong></th>
 <th style="text-align: center;"></th>
 </tr>
 </thead>
@@ -938,8 +772,8 @@ To further assess robustness in realistic deployment settings, we evaluate Qwen3
 *CommonVoice* includes 13 languages: {en, zh, yue, zh_TW, ar, de, es, fr, it, ja, ko, pt, ru}.\
 *MLC-SLM* includes 11 languages: {en, fr, de, it, pt, es, ja, ko, ru, th, vi}.\
 *Fleurs* includes 12 languages: {en, zh, yue, ar, de, es, fr, it, ja, ko, pt, ru }.\
-*Fleurs$^{\dagger}$* includes 8 additional languages beyond *Fleurs*: {hi, id, ms, nl, pl, th, tr, vi}.\
-*Fleurs$^{\dagger\dagger}$* includes 10 additional languages beyond *Fleurs$^{\dagger}$*: {cs, da, el, fa, fi, fil, hu, mk, ro, sv}.\
+*Fleurs<sup>†</sup>* includes 8 additional languages beyond *Fleurs*: {hi, id, ms, nl, pl, th, tr, vi}.\
+*Fleurs<sup>††</sup>* includes 10 additional languages beyond *Fleurs<sup>†</sup>*: {cs, da, el, fa, fi, fil, hu, mk, ro, sv}.\
 *News-Multilingual* includes 15 languages: {ar, de, es, fr, hi, id, it, ja, ko, nl, pl, pt, ru, th, vi}.
 
 In this part, we illustrate the multilingual ASR performance of the Qwen3-ASR series on a broad set of public benchmarks as well as our internal multilingual news evaluation (Table 5). Overall, Qwen3-ASR-1.7B achieves the best average performance on most test settings, showing strong generalization across languages and domains, while Qwen3-ASR-0.6B provides a competitive lightweight alternative.
@@ -960,7 +794,7 @@ Finally, on our internal News-Multilingual benchmark, Qwen3-ASR-1.7B achieves th
 
 Table 6: **Language identification accuracy (%) $\uparrow$ on open-source multilingual test sets.**
 
-**Language coverage:** The language sets follow Table 5. Here, Fleurs corresponds to Fleurs$^{\dagger\dagger}$ in Table 5 and covers 30 languages.
+**Language coverage:** The language sets follow Table 5. Here, Fleurs corresponds to Fleurs<sup>††</sup> in Table 5 and covers 30 languages.
 
 Following the output template in Section 2.2, Qwen3-ASR not only decodes speech into text, but also performs language identification (LID) via natural-language prompting before ASR decoding. In this section, we evaluate LID accuracy on 4 multilingual benchmarks: Fleurs (30 languages), MLS (9 languages), CommonVoice (13 languages), MLC-SLM (11 languages); the covered languages are detailed in Section 2.3. As shown in Table 6, we compare Qwen3-ASR-0.6B and Qwen3-ASR-1.7B with Whisper-large-v3, a strong multilingual ASR model with built-in LID capability. Both Qwen3-ASR models outperform Whisper-large-v3, demonstrating stable and effective language identification across these mainstream languages. Most remaining errors on Fleurs stem from confusion between Malay (ms) and Indonesian (id), two closely related languages with high acoustic similarity.
 
@@ -971,72 +805,12 @@ Following the output template in Section 2.2, Qwen3-ASR not only decodes speech
 <thead>
 <tr>
 <th style="text-align: center;"></th>
-<th style="text-align: left;"><table>
-<caption>Table 7: <strong>Singing-voice and song-transcription results. WER (%) is reported for singing-only benchmarks and long-form songs with background music. "N/A" indicates that the model does not support long-form song recognition due to the poor performance.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-4o</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Transcribe</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Singing-voice and song-transcription results. WER (%) is reported for singing-only benchmarks and long-form songs with background music. "N/A" indicates that the model does not support long-form song recognition due to the poor performance.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-2.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Singing-voice and song-transcription results. WER (%) is reported for singing-only benchmarks and long-form songs with background music. "N/A" indicates that the model does not support long-form song recognition due to the poor performance.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Doubao-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-1.0</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Singing-voice and song-transcription results. WER (%) is reported for singing-only benchmarks and long-form songs with background music. "N/A" indicates that the model does not support long-form song recognition due to the poor performance.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Whisper</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-large-v3</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Singing-voice and song-transcription results. WER (%) is reported for singing-only benchmarks and long-form songs with background music. "N/A" indicates that the model does not support long-form song recognition due to the poor performance.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Fun-ASR-MLT</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-Nano</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 7: <strong>Singing-voice and song-transcription results. WER (%) is reported for singing-only benchmarks and long-form songs with background music. "N/A" indicates that the model does not support long-form song recognition due to the poor performance.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-1.7B</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>GPT-4o</strong><br><strong>-Transcribe</strong></th>
+<th style="text-align: center;"><strong>Gemini-2.5</strong><br><strong>-Pro</strong></th>
+<th style="text-align: center;"><strong>Doubao-ASR</strong><br><strong>-1.0</strong></th>
+<th style="text-align: center;"><strong>Whisper</strong><br><strong>-large-v3</strong></th>
+<th style="text-align: center;"><strong>Fun-ASR-MLT</strong><br><strong>-Nano</strong></th>
+<th style="text-align: center;"><strong>Qwen3-ASR</strong><br><strong>-1.7B</strong></th>
 <th style="text-align: center;"></th>
 <th style="text-align: center;"></th>
 </tr>
@@ -1153,37 +927,37 @@ Table 8: **ASR performance of the two inference modes on three open-source bench
 |  | **Monotonic-Aligner** | **NFA** | **WhisperX** | **Qwen3-ForcedAligner-0.6B** |
 |:---|:--:|:--:|:--:|:--:|
 | ***MFA-Labeled Raw*** |  |  |  |  |
-| Chinese | 161.1 | 109.8 | \- | **33.1** |
-| English | \- | 107.5 | 92.1 | **37.5** |
-| French | \- | 100.7 | 145.3 | **41.7** |
-| German | \- | 122.7 | 165.1 | **46.5** |
-| Italian | \- | 142.7 | 155.5 | **75.5** |
-| Japanese | \- | \- | \- | **42.4** |
-| Korean | \- | \- | \- | **37.2** |
-| Portuguese | \- | \- | \- | **38.4** |
-| Russian | \- | 200.7 | \- | **40.2** |
-| Spanish | \- | 124.7 | 108.0 | **36.8** |
+| Chinese | 161.1 | 109.8 | - | **33.1** |
+| English | - | 107.5 | 92.1 | **37.5** |
+| French | - | 100.7 | 145.3 | **41.7** |
+| German | - | 122.7 | 165.1 | **46.5** |
+| Italian | - | 142.7 | 155.5 | **75.5** |
+| Japanese | - | - | - | **42.4** |
+| Korean | - | - | - | **37.2** |
+| Portuguese | - | - | - | **38.4** |
+| Russian | - | 200.7 | - | **40.2** |
+| Spanish | - | 124.7 | 108.0 | **36.8** |
 | ***Avg.*** | 161.1 | 129.8 | 133.2 | **42.9** |
 | ***MFA-Labeled Concat-300s*** |  |  |  |  |
-| Chinese | 1742.4 | 235.0 | \- | **36.5** |
-| English | \- | 226.7 | 227.2 | **58.6** |
-| French | \- | 230.6 | 2052.2 | **53.4** |
-| German | \- | 220.3 | 993.4 | **62.4** |
-| Italian | \- | 290.5 | 5719.4 | **81.6** |
-| Japanese | \- | \- | \- | **81.3** |
-| Korean | \- | \- | \- | **42.2** |
-| Portuguese | \- | \- | \- | **50.0** |
-| Russian | \- | 283.3 | \- | **43.0** |
-| Spanish | \- | 240.2 | 4549.9 | **39.6** |
-| Cross-lingual | \- | \- | \- | **34.2** |
+| Chinese | 1742.4 | 235.0 | - | **36.5** |
+| English | - | 226.7 | 227.2 | **58.6** |
+| French | - | 230.6 | 2052.2 | **53.4** |
+| German | - | 220.3 | 993.4 | **62.4** |
+| Italian | - | 290.5 | 5719.4 | **81.6** |
+| Japanese | - | - | - | **81.3** |
+| Korean | - | - | - | **42.2** |
+| Portuguese | - | - | - | **50.0** |
+| Russian | - | 283.3 | - | **43.0** |
+| Spanish | - | 240.2 | 4549.9 | **39.6** |
+| Cross-lingual | - | - | - | **34.2** |
 | ***Avg.*** | 1742.4 | 246.7 | 2708.4 | **52.9** |
 | ***Human-Labeled*** |  |  |  |  |
-| Raw | 49.9 | 88.6 | \- | **27.8** |
-| Raw-Noisy | 53.3 | 89.5 | \- | **41.8** |
-| Concat-60s | 51.1 | 86.7 | \- | **25.3** |
-| Concat-300s | 410.8 | 140.0 | \- | **24.8** |
-| Concat-Cross-lingual | \- | \- | \- | **42.5** |
-| ***Avg.*** | 141.3 | 101.2 | \- | **32.4** |
+| Raw | 49.9 | 88.6 | - | **27.8** |
+| Raw-Noisy | 53.3 | 89.5 | - | **41.8** |
+| Concat-60s | 51.1 | 86.7 | - | **25.3** |
+| Concat-300s | 410.8 | 140.0 | - | **24.8** |
+| Concat-Cross-lingual | - | - | - | **42.5** |
+| ***Avg.*** | 141.3 | 101.2 | - | **32.4** |
 
 Table 9: **Accumulated Average Shift (AAS, ms) $\downarrow$ of Qwen3-ForcedAligner-0.6B and competing forced-alignment methods on MFA-labeled and human-labeled test sets.**
 
@@ -1195,57 +969,57 @@ We present Qwen3-ASR, a model family comprising two automatic speech recognition
 
 # 6 Authors
 
-**Core Contributors:** Xian Shi, Xiong Wang, Zhifang Guo, Yongqi Wang, Pei Zhang, Xinyu Zhang, Zishan Guo, Hongkun Hao, Yu Xi, Baosong Yang, Jin Xu$^{\dag}$, Jingren Zhou, Junyang Lin$^{\dag}$
+**Core Contributors:** Xian Shi, Xiong Wang, Zhifang Guo, Yongqi Wang, Pei Zhang, Xinyu Zhang, Zishan Guo, Hongkun Hao, Yu Xi, Baosong Yang, Jin Xu<sup>†</sup>, Jingren Zhou, Junyang Lin<sup>†</sup>
 
 **Contributors**[^1]: Yunfei Chu, Daren Chen, Ting He, Hangrui Hu, Jiayi Leng, Zheng Li, Yuanjun Lv, Bingshen Mu, Hao Su, Xian Yang, Xuechun Wang, Yuezhang Wang, Zhenglin Wang, Lei Xie, Jianwei Zhang, Xinfa Zhu, Guangdong Zhou
 
 ## References
 
-[1] Elena Rastorgueva, Vitaly Lavrukhin, and Boris Ginsburg. . In *Proc. Interspeech*, pages 5257–5258, 2023.
+[1] Elena Rastorgueva, Vitaly Lavrukhin, and Boris Ginsburg. NeMo Forced Aligner and its application to word alignment for subtitle generation. In *Proc. Interspeech*, pages 5257–5258, 2023.
 
-[2] Ludwig Kürzinger, Dominik Winkelbauer, Lujun Li, Tobias Watzel, and Gerhard Rigoll. . In *Proc. Speech and Computer*, pages 267–278, 2020.
+[2] Ludwig Kürzinger, Dominik Winkelbauer, Lujun Li, Tobias Watzel, and Gerhard Rigoll. CTC-Segmentation of Large Corpora for German End-to-End Speech Recognition. In *Proc. Speech and Computer*, pages 267–278, 2020.
 
 [3] Rosana Ardila, Megan Branson, Kelly Davis, Michael Kohler, Josh Meyer, Michael Henretty, Reuben Morais, Lindsay Saunders, Francis Tyers, and Gregor Weber. Common voice: A massively-multilingual speech corpus. In *Proceedings of the twelfth language resources and evaluation conference*, pages 4218–4222, 2020.
 
-[4] Alex Graves. , 2012.
+[4] Alex Graves. Sequence Transduction with Recurrent Neural Networks, 2012.
 
-[5] Jin Xu, Zhifang Guo, Hangrui Hu, Yunfei Chu, Xiong Wang, Jinzheng He, Yuxuan Wang, Xian Shi, Ting He, Xinfa Zhu, Yuanjun Lv, Yongqi Wang, Dake Guo, He Wang, Linhan Ma, Pei Zhang, Xinyu Zhang, Hongkun Hao, Zishan Guo, Baosong Yang, Bin Zhang, Ziyang Ma, Xipin Wei, Shuai Bai, Keqin Chen, Xuejing Liu, Peng Wang, Mingkun Yang, Dayiheng Liu, Xingzhang Ren, Bo Zheng, Rui Men, Fan Zhou, Bowen Yu, Jianxin Yang, Le Yu, Jingren Zhou, and Junyang Lin. , 2025.
+[5] Jin Xu, Zhifang Guo, Hangrui Hu, Yunfei Chu, Xiong Wang, Jinzheng He, Yuxuan Wang, Xian Shi, Ting He, Xinfa Zhu, Yuanjun Lv, Yongqi Wang, Dake Guo, He Wang, Linhan Ma, Pei Zhang, Xinyu Zhang, Hongkun Hao, Zishan Guo, Baosong Yang, Bin Zhang, Ziyang Ma, Xipin Wei, Shuai Bai, Keqin Chen, Xuejing Liu, Peng Wang, Mingkun Yang, Dayiheng Liu, Xingzhang Ren, Bo Zheng, Rui Men, Fan Zhou, Bowen Yu, Jianxin Yang, Le Yu, Jingren Zhou, and Junyang Lin. Qwen3-Omni Technical Report, 2025.
 
 [6] Alexis Conneau, Min Ma, Simran Khanuja, Yu Zhang, Vera Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera, and Ankur Bapna. Fleurs: Few-shot learning evaluation of universal representations of speech. In *2022 IEEE Spoken Language Technology Workshop (SLT)*, pages 798–805. IEEE, 2023.
 
-[7] Yuhang Dai, Ziyu Zhang, Shuai Wang, Longhao Li, Zhao Guo, Tianlun Zuo, Shuiyuan Wang, Hongfei Xue, Chengyou Wang, Qing Wang, et al. Wenetspeech-chuan: A large-scale sichuanese corpus with rich annotation for dialectal speech processing. , 2025.
+[7] Yuhang Dai, Ziyu Zhang, Shuai Wang, Longhao Li, Zhao Guo, Tianlun Zuo, Shuiyuan Wang, Hongfei Xue, Chengyou Wang, Qing Wang, et al. Wenetspeech-chuan: A large-scale sichuanese corpus with rich annotation for dialectal speech processing. arXiv preprint arXiv:2509.18004, 2025.
 
-[8] Keyu An, Yanni Chen, Zhigao Chen, Chong Deng, Zhihao Du, Changfeng Gao, Zhifu Gao, Bo Gong, Xiangang Li, Yabin Li, Ying Liu, Xiang Lv, Yunjie Ji, Yiheng Jiang, Bin Ma, Haoneng Luo, Chongjia Ni, Zexu Pan, Yiping Peng, Zhendong Peng, Peiyao Wang, Hao Wang, Haoxu Wang, Wen Wang, Wupeng Wang, Yuzhong Wu, Biao Tian, Zhentao Tan, Nan Yang, Bin Yuan, Jieping Ye, Jixing Yu, Qinglin Zhang, Kun Zou, Han Zhao, Shengkui Zhao, Jingren Zhou, and Yanqiao Zhu. , 2025.
+[8] Keyu An, Yanni Chen, Zhigao Chen, Chong Deng, Zhihao Du, Changfeng Gao, Zhifu Gao, Bo Gong, Xiangang Li, Yabin Li, Ying Liu, Xiang Lv, Yunjie Ji, Yiheng Jiang, Bin Ma, Haoneng Luo, Chongjia Ni, Zexu Pan, Yiping Peng, Zhendong Peng, Peiyao Wang, Hao Wang, Haoxu Wang, Wen Wang, Wupeng Wang, Yuzhong Wu, Biao Tian, Zhentao Tan, Nan Yang, Bin Yuan, Jieping Ye, Jixing Yu, Qinglin Zhang, Kun Zou, Han Zhao, Shengkui Zhao, Jingren Zhou, and Yanqiao Zhu. Fun-ASR Technical Report, 2025.
 
-[9] Gheorghe Comanici, Eric Bieber, Mike Schaekermann, Ice Pasupat, Noveen Sachdeva, Inderjit Dhillon, Marcel Blistein, Ori Ram, Dan Zhang, Evan Rosen, et al. , 2025.
+[9] Gheorghe Comanici, Eric Bieber, Mike Schaekermann, Ice Pasupat, Noveen Sachdeva, Inderjit Dhillon, Marcel Blistein, Ori Ram, Dan Zhang, Evan Rosen, et al. Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities, 2025.
 
 [10] OpenAI. Hello GPT-4o, 2024.
 
-[11] William Chan, Navdeep Jaitly, Quoc V. Le, and Oriol Vinyals. . In *Proc. ICASSP*, pages 4960–4964. IEEE, 2016.
+[11] William Chan, Navdeep Jaitly, Quoc V. Le, and Oriol Vinyals. Listen, attend and spell: A neural network for large vocabulary conversational speech recognition. In *Proc. ICASSP*, pages 4960–4964. IEEE, 2016.
 
-[12] Alec Radford, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and Ilya Sutskever. . In *Proc. ICML*, pages 28492–28518, 2023.
+[12] Alec Radford, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and Ilya Sutskever. Robust Speech Recognition via Large-Scale Weak Supervision. In *Proc. ICML*, pages 28492–28518, 2023.
 
-[13] Longhao Li, Zhao Guo, Hongjie Chen, Yuhang Dai, Ziyu Zhang, Hongfei Xue, Tianlun Zuo, Chengyou Wang, Shuiyuan Wang, Jie Li, et al. Wenetspeech-yue: A large-scale cantonese speech corpus with multi-dimensional annotation. , 2025.
+[13] Longhao Li, Zhao Guo, Hongjie Chen, Yuhang Dai, Ziyu Zhang, Hongfei Xue, Tianlun Zuo, Chengyou Wang, Shuiyuan Wang, Jie Li, et al. Wenetspeech-yue: A large-scale cantonese speech corpus with multi-dimensional annotation. arXiv preprint arXiv:2509.03959, 2025.
 
-[14] Bingshen Mu, Xian Shi, Xiong Wang, Hexin Liu, Jin Xu, and Lei Xie. , 2026.
+[14] Bingshen Mu, Xian Shi, Xiong Wang, Hexin Liu, Jin Xu, and Lei Xie. LLM-ForcedAligner: A Non-Autoregressive and Accurate LLM-Based Forced Aligner for Multilingual and Long-Form Speech, 2026.
 
-[15] Michael McAuliffe, Michaela Socolof, Sarah Mihuc, Michael Wagner, and Morgan Sonderegger. . In *Proc. Interspeech*, pages 498–502, 2017.
+[15] Michael McAuliffe, Michaela Socolof, Sarah Mihuc, Michael Wagner, and Morgan Sonderegger. Montreal Forced Aligner: Trainable Text-Speech Alignment Using Kaldi. In *Proc. Interspeech*, pages 498–502, 2017.
 
-[16] Bingshen Mu, Pengcheng Guo, Zhaokai Sun, Shuai Wang, Hexin Liu, Mingchen Shao, Lei Xie, Eng Siong Chng, Longshuai Xiao, Qiangze Feng, and Daliang Wang. . In *Proc. ICASSP*, 2026.
+[16] Bingshen Mu, Pengcheng Guo, Zhaokai Sun, Shuai Wang, Hexin Liu, Mingchen Shao, Lei Xie, Eng Siong Chng, Longshuai Xiao, Qiangze Feng, and Daliang Wang. Summary on The Multilingual Conversational Speech Language Model Challenge: Datasets, Tasks, Baselines, and Methods. In *Proc. ICASSP*, 2026.
 
 [17] Vassil Panayotov, Guoguo Chen, Daniel Povey, and Sanjeev Khudanpur. Librispeech: an asr corpus based on public domain audio books. In *2015 IEEE international conference on acoustics, speech and signal processing (ICASSP)*, pages 5206–5210. IEEE, 2015.
 
-[18] Jin Xu, Zhifang Guo, Hangrui Hu, Yunfei Chu, Xiong Wang, Jinzheng He, Yuxuan Wang, Xian Shi, Ting He, Xinfa Zhu, Yuanjun Lv, Yongqi Wang, Dake Guo, He Wang, Linhan Ma, Pei Zhang, Xinyu Zhang, Hongkun Hao, Zishan Guo, Baosong Yang, Bin Zhang, Ziyang Ma, Xipin Wei, Shuai Bai, Keqin Chen, Xuejing Liu, Peng Wang, Mingkun Yang, Dayiheng Liu, Xingzhang Ren, Bo Zheng, Rui Men, Fan Zhou, Bowen Yu, Jianxin Yang, Le Yu, Jingren Zhou, and Junyang Lin. Qwen3-omni technical report. , abs/2509.17765, 2025.
+[18] Jin Xu, Zhifang Guo, Hangrui Hu, Yunfei Chu, Xiong Wang, Jinzheng He, Yuxuan Wang, Xian Shi, Ting He, Xinfa Zhu, Yuanjun Lv, Yongqi Wang, Dake Guo, He Wang, Linhan Ma, Pei Zhang, Xinyu Zhang, Hongkun Hao, Zishan Guo, Baosong Yang, Bin Zhang, Ziyang Ma, Xipin Wei, Shuai Bai, Keqin Chen, Xuejing Liu, Peng Wang, Mingkun Yang, Dayiheng Liu, Xingzhang Ren, Bo Zheng, Rui Men, Fan Zhou, Bowen Yu, Jianxin Yang, Le Yu, Jingren Zhou, and Junyang Lin. Qwen3-omni technical report. CoRR, abs/2509.17765, 2025.
 
-[19] Ye Bai, Jingping Chen, Jitong Chen, Wei Chen, Zhuo Chen, Chuang Ding, Linhao Dong, Qianqian Dong, Yujiao Du, Kepan Gao, Lu Gao, Yi Guo, Minglun Han, Ting Han, Wenchao Hu, Xinying Hu, Yuxiang Hu, Deyu Hua, Lu Huang, Mingkun Huang, Youjia Huang, Jishuo Jin, Fanliu Kong, Zongwei Lan, Tianyu Li, Xiaoyang Li, Zeyang Li, Zehua Lin, Rui Liu, Shouda Liu, Lu Lu, Yizhou Lu, Jingting Ma, Shengtao Ma, Yulin Pei, Chen Shen, Tian Tan, Xiaogang Tian, Ming Tu, Bo Wang, Hao Wang, Yuping Wang, Yuxuan Wang, Hanzhang Xia, Rui Xia, Shuangyi Xie, Hongmin Xu, Meng Yang, Bihong Zhang, Jun Zhang, Wanyi Zhang, Yang Zhang, Yawei Zhang, Yijie Zheng, and Ming Zou. , 2024.
+[19] Ye Bai, Jingping Chen, Jitong Chen, Wei Chen, Zhuo Chen, Chuang Ding, Linhao Dong, Qianqian Dong, Yujiao Du, Kepan Gao, Lu Gao, Yi Guo, Minglun Han, Ting Han, Wenchao Hu, Xinying Hu, Yuxiang Hu, Deyu Hua, Lu Huang, Mingkun Huang, Youjia Huang, Jishuo Jin, Fanliu Kong, Zongwei Lan, Tianyu Li, Xiaoyang Li, Zeyang Li, Zehua Lin, Rui Liu, Shouda Liu, Lu Lu, Yizhou Lu, Jingting Ma, Shengtao Ma, Yulin Pei, Chen Shen, Tian Tan, Xiaogang Tian, Ming Tu, Bo Wang, Hao Wang, Yuping Wang, Yuxuan Wang, Hanzhang Xia, Rui Xia, Shuangyi Xie, Hongmin Xu, Meng Yang, Bihong Zhang, Jun Zhang, Wanyi Zhang, Yang Zhang, Yawei Zhang, Yijie Zheng, and Ming Zou. Seed-ASR: Understanding Diverse Speech and Contexts with LLM-based Speech Recognition, 2024.
 
-[20] Xian Shi, Yanni Chen, Shiliang Zhang, and Zhijie Yan. . In *Proc. NCMMSC*, 2023.
+[20] Xian Shi, Yanni Chen, Shiliang Zhang, and Zhijie Yan. Achieving timestamp prediction while recognizing with non-autoregressive end-to-end ASR model. In *Proc. NCMMSC*, 2023.
 
 [21] Z.ai. Glm asr 2512. <https://docs.z.ai/guides/audio/glm-asr-2512>, 2025. Accessed: 2026-01-26.
 
 [22] Binbin Zhang, Hang Lv, Pengcheng Guo, Qijie Shao, Chao Yang, Lei Xie, Xin Xu, Hui Bu, Xiaoyu Chen, Chenchen Zeng, et al. Wenetspeech: A 10000+ hours multi-domain mandarin corpus for speech recognition. In *Proc. ICASSP*, pages 6182–6186, 2022.
 
-[23] Chujie Zheng, Shixuan Liu, Mingze Li, Xiong-Hui Chen, Bowen Yu, Chang Gao, Kai Dang, Yuqiong Liu, Rui Men, An Yang, Jingren Zhou, and Junyang Lin. , 2025.
+[23] Chujie Zheng, Shixuan Liu, Mingze Li, Xiong-Hui Chen, Bowen Yu, Chang Gao, Kai Dang, Yuqiong Liu, Rui Men, An Yang, Jingren Zhou, and Junyang Lin. Group Sequence Policy Optimization, 2025.
 
 # Appendix
 
@@ -1254,30 +1028,9 @@ We present Qwen3-ASR, a model family comprising two automatic speech recognition
 <thead>
 <tr>
 <th style="text-align: center;"></th>
-<th style="text-align: left;"><table>
-<caption>Table 1: <strong>Evaluation on English, Chinese and a range of Chinese dialect benchmarks. As a member of Qwen3-ASR family, Qwen3-ASR-Flash-1208 serves as an API and its results are for reference in the table.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR-0.6B</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 1: <strong>Evaluation on English, Chinese and a range of Chinese dialect benchmarks. As a member of Qwen3-ASR family, Qwen3-ASR-Flash-1208 serves as an API and its results are for reference in the table.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR-1.7B</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 1: <strong>Evaluation on English, Chinese and a range of Chinese dialect benchmarks. As a member of Qwen3-ASR family, Qwen3-ASR-Flash-1208 serves as an API and its results are for reference in the table.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR-Flash-1208</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Qwen3-ASR-0.6B</strong></th>
+<th style="text-align: center;"><strong>Qwen3-ASR-1.7B</strong></th>
+<th style="text-align: center;"><strong>Qwen3-ASR-Flash-1208</strong></th>
 <th style="text-align: center;"></th>
 </tr>
 </thead>
@@ -1460,46 +1213,14 @@ We present Qwen3-ASR, a model family comprising two automatic speech recognition
 </tbody>
 </table>
 
-0.49
-
 <table>
 <caption>Table 2b: <strong>Fleurs.</strong></caption>
 <thead>
 <tr>
 <th style="text-align: center;"></th>
-<th style="text-align: left;"><table>
-<caption>Table 2b: <strong>Fleurs.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-0.6B</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2b: <strong>Fleurs.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-1.7B</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2b: <strong>Fleurs.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><span><strong>Qwen3-ASR</strong></span></td>
-</tr>
-<tr>
-<td style="text-align: center;"><span><strong>-Flash-1208</strong></span></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Qwen3-ASR</strong><br><strong>-0.6B</strong></th>
+<th style="text-align: center;"><strong>Qwen3-ASR</strong><br><strong>-1.7B</strong></th>
+<th style="text-align: center;"><span><strong>Qwen3-ASR</strong></span><br><span><strong>-Flash-1208</strong></span></th>
 <th style="text-align: center;"></th>
 </tr>
 </thead>
@@ -1752,46 +1473,14 @@ We present Qwen3-ASR, a model family comprising two automatic speech recognition
 </tbody>
 </table>
 
-0.49
-
 <table>
 <caption>Table 2b: <strong>Fleurs.</strong></caption>
 <thead>
 <tr>
 <th style="text-align: center;"></th>
-<th style="text-align: left;"><table>
-<caption>Table 2b: <strong>Fleurs.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-0.6B</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2b: <strong>Fleurs.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Qwen3-ASR</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>-1.7B</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2b: <strong>Fleurs.</strong></caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><span><strong>Qwen3-ASR</strong></span></td>
-</tr>
-<tr>
-<td style="text-align: center;"><span><strong>-Flash-1208</strong></span></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;"><strong>Qwen3-ASR</strong><br><strong>-0.6B</strong></th>
+<th style="text-align: center;"><strong>Qwen3-ASR</strong><br><strong>-1.7B</strong></th>
+<th style="text-align: center;"><span><strong>Qwen3-ASR</strong></span><br><span><strong>-Flash-1208</strong></span></th>
 <th style="text-align: center;"></th>
 </tr>
 </thead>
@@ -2016,4 +1705,4 @@ We present Qwen3-ASR, a model family comprising two automatic speech recognition
 </tbody>
 </table>
 
-[^1]: Alphabetical order. $^{\dag}$Corresponding Authors.
+[^1]: Alphabetical order. <sup>†</sup>Corresponding Authors.

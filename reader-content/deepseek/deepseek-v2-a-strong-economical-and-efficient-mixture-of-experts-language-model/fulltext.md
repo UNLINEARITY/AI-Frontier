@@ -15,21 +15,19 @@ DeepSeek-AI\
 
 Figure 1: (a) MMLU accuracy vs. activated parameters, among different open-source models. (b) Training costs and inference efficiency of DeepSeek 67B (Dense) and DeepSeek-V2.
 
-0.9
-
 # 1 Introduction
 
-In the past few years, Large Language Models (LLMs) \[37, 38, 3, 18\] have undergone rapid development, offering a glimpse into the dawn of Artificial General Intelligence (AGI). In general, the intelligence of an LLM tends to improve as the number of parameters increases, allowing it to exhibit emergent capabilities across various tasks \[52\]. However, the improvement comes at the cost of larger computing resources for training and a potential decrease in inference throughput. These constraints present significant challenges that impede the widespread adoption and utilization of LLMs. In order to tackle this problem, we introduce DeepSeek-V2, a strong open-source Mixture-of-Experts (MoE) language model, characterized by economical training and efficient inference through an innovative Transformer architecture. It is equipped with a total of 236B parameters, of which 21B are activated for each token, and supports a context length of 128K tokens.
+In the past few years, Large Language Models (LLMs) [37, 38, 3, 18] have undergone rapid development, offering a glimpse into the dawn of Artificial General Intelligence (AGI). In general, the intelligence of an LLM tends to improve as the number of parameters increases, allowing it to exhibit emergent capabilities across various tasks [52]. However, the improvement comes at the cost of larger computing resources for training and a potential decrease in inference throughput. These constraints present significant challenges that impede the widespread adoption and utilization of LLMs. In order to tackle this problem, we introduce DeepSeek-V2, a strong open-source Mixture-of-Experts (MoE) language model, characterized by economical training and efficient inference through an innovative Transformer architecture. It is equipped with a total of 236B parameters, of which 21B are activated for each token, and supports a context length of 128K tokens.
 
-We optimize the attention modules and Feed-Forward Networks (FFNs) within the Transformer framework \[51\] with our proposed **Multi-head Latent Attention (MLA)** and **DeepSeekMoE**. (1) In the context of attention mechanisms, the Key-Value (KV) cache of the Multi-Head Attention (MHA) \[51\] poses a significant obstacle to the inference efficiency of LLMs. Various approaches have been explored to address this issue, including Grouped-Query Attention (GQA) \[2\] and Multi-Query Attention (MQA) \[46\]. However, these methods often compromise performance in their attempt to reduce the KV cache. In order to achieve the best of both worlds, we introduce MLA, an attention mechanism equipped with low-rank key-value joint compression. Empirically, MLA achieves superior performance compared with MHA, and meanwhile significantly reduces the KV cache during inference, thus boosting the inference efficiency. (2) For Feed-Forward Networks (FFNs), we follow the DeepSeekMoE architecture \[11\], which adopts fine-grained expert segmentation and shared expert isolation for higher potential in expert specialization. The DeepSeekMoE architecture demonstrates great advantages compared with conventional MoE architectures like GShard \[31\], enabling us to train strong models at an economical cost. As we employ expert parallelism during training, we also devise supplementary mechanisms to control communication overheads and ensure load balance. By combining these two techniques, DeepSeek-V2 features strong performance (Figure 1(a)), economical training costs, and efficient inference throughput (Figure 1(b)), simultaneously.
+We optimize the attention modules and Feed-Forward Networks (FFNs) within the Transformer framework [51] with our proposed **Multi-head Latent Attention (MLA)** and **DeepSeekMoE**. (1) In the context of attention mechanisms, the Key-Value (KV) cache of the Multi-Head Attention (MHA) [51] poses a significant obstacle to the inference efficiency of LLMs. Various approaches have been explored to address this issue, including Grouped-Query Attention (GQA) [2] and Multi-Query Attention (MQA) [46]. However, these methods often compromise performance in their attempt to reduce the KV cache. In order to achieve the best of both worlds, we introduce MLA, an attention mechanism equipped with low-rank key-value joint compression. Empirically, MLA achieves superior performance compared with MHA, and meanwhile significantly reduces the KV cache during inference, thus boosting the inference efficiency. (2) For Feed-Forward Networks (FFNs), we follow the DeepSeekMoE architecture [11], which adopts fine-grained expert segmentation and shared expert isolation for higher potential in expert specialization. The DeepSeekMoE architecture demonstrates great advantages compared with conventional MoE architectures like GShard [31], enabling us to train strong models at an economical cost. As we employ expert parallelism during training, we also devise supplementary mechanisms to control communication overheads and ensure load balance. By combining these two techniques, DeepSeek-V2 features strong performance (Figure 1(a)), economical training costs, and efficient inference throughput (Figure 1(b)), simultaneously.
 
 ![](images/e51bd32aa0f2f33e53288f3915b6813c489277dfeef4dfbef77d5215577db6b6.webp)
 
 Figure 2: Illustration of the architecture of DeepSeek-V2. MLA ensures efficient inference by significantly reducing the KV cache for generation, and DeepSeekMoE enables training strong models at an economical cost through the sparse architecture.
 
-We construct a high-quality and multi-source pre-training corpus consisting of 8.1T tokens. Compared with the corpus used in DeepSeek 67B (our previous release) \[13\], this corpus features an extended amount of data, especially Chinese data, and higher data quality. We first pretrain DeepSeek-V2 on the full pre-training corpus. Then, we collect 1.5M conversational sessions, which encompass various domains such as math, code, writing, reasoning, safety, and more, to perform Supervised Fine-Tuning (SFT) for DeepSeek-V2 Chat (SFT). Finally, we follow DeepSeekMath \[45\] to employ Group Relative Policy Optimization (GRPO) to further align the model with human preference and produce DeepSeek-V2 Chat (RL).
+We construct a high-quality and multi-source pre-training corpus consisting of 8.1T tokens. Compared with the corpus used in DeepSeek 67B (our previous release) [13], this corpus features an extended amount of data, especially Chinese data, and higher data quality. We first pretrain DeepSeek-V2 on the full pre-training corpus. Then, we collect 1.5M conversational sessions, which encompass various domains such as math, code, writing, reasoning, safety, and more, to perform Supervised Fine-Tuning (SFT) for DeepSeek-V2 Chat (SFT). Finally, we follow DeepSeekMath [45] to employ Group Relative Policy Optimization (GRPO) to further align the model with human preference and produce DeepSeek-V2 Chat (RL).
 
-We evaluate DeepSeek-V2 on a wide range of benchmarks in English and Chinese, and compare it with representative open-source models. Evaluation results show that even with only 21B activated parameters, DeepSeek-V2 still achieves top-tier performance among open-source models and becomes the strongest open-source MoE language model. Figure 1(a) highlights that, on MMLU, DeepSeek-V2 achieves top-ranking performance with only a small number of activated parameters. In addition, as shown in Figure 1(b), compared with DeepSeek 67B, DeepSeek-V2 saves 42.5% of training costs, reduces the KV cache by 93.3%, and boosts the maximum generation throughput to 5.76 times. We also evaluate DeepSeek-V2 Chat (SFT) and DeepSeek-V2 Chat (RL) on open-ended benchmarks. Notably, DeepSeek-V2 Chat (RL) achieves 38.9 length-controlled win rate on AlpacaEval 2.0 \[15\], 8.97 overall score on MT-Bench \[59\], and 7.91 overall score on AlignBench \[34\]. The English open-ended conversation evaluations demonstrate that DeepSeek-V2 Chat (RL) has top-tier performance among open-source chat models. In addition, the evaluation on AlignBench indicates that in Chinese, DeepSeek-V2 Chat (RL) outperforms all of open-source models, and even beats most of closed-source models.
+We evaluate DeepSeek-V2 on a wide range of benchmarks in English and Chinese, and compare it with representative open-source models. Evaluation results show that even with only 21B activated parameters, DeepSeek-V2 still achieves top-tier performance among open-source models and becomes the strongest open-source MoE language model. Figure 1(a) highlights that, on MMLU, DeepSeek-V2 achieves top-ranking performance with only a small number of activated parameters. In addition, as shown in Figure 1(b), compared with DeepSeek 67B, DeepSeek-V2 saves 42.5% of training costs, reduces the KV cache by 93.3%, and boosts the maximum generation throughput to 5.76 times. We also evaluate DeepSeek-V2 Chat (SFT) and DeepSeek-V2 Chat (RL) on open-ended benchmarks. Notably, DeepSeek-V2 Chat (RL) achieves 38.9 length-controlled win rate on AlpacaEval 2.0 [15], 8.97 overall score on MT-Bench [59], and 7.91 overall score on AlignBench [34]. The English open-ended conversation evaluations demonstrate that DeepSeek-V2 Chat (RL) has top-tier performance among open-source chat models. In addition, the evaluation on AlignBench indicates that in Chinese, DeepSeek-V2 Chat (RL) outperforms all of open-source models, and even beats most of closed-source models.
 
 In order to facilitate further research and development on MLA and DeepSeekMoE, we also release DeepSeek-V2-Lite, a smaller model equipped with MLA and DeepSeekMoE, for the open-source community. It has a total of 15.7B parameters, where 2.4B are activated for each token. Detailed descriptions about DeepSeek-V2-Lite can be found in Appendix B.
 
@@ -37,27 +35,39 @@ In the rest of this paper, we first provide a detailed description of the model 
 
 # 2 Architecture
 
-By and large, DeepSeek-V2 is still in the Transformer architecture \[51\], where each Transformer block consists of an attention module and a Feed-Forward Network (FFN). However, for both the attention module and the FFN, we design and employ innovative architectures. For attention, we design MLA, which utilizes low-rank key-value joint compression to eliminate the bottleneck of inference-time key-value cache, thus supporting efficient inference. For FFNs, we adopt the DeepSeekMoE architecture \[11\], a high-performance MoE architecture that enables training strong models at an economical cost. An illustration of the architecture of DeepSeek-V2 is presented in Figure 2, and we will introduce the details of MLA and DeepSeekMoE in this section. For other tiny details (e.g., layer normalization and the activation function in FFNs), unless specifically stated, DeepSeek-V2 follows the settings of DeepSeek 67B \[13\].
+By and large, DeepSeek-V2 is still in the Transformer architecture [51], where each Transformer block consists of an attention module and a Feed-Forward Network (FFN). However, for both the attention module and the FFN, we design and employ innovative architectures. For attention, we design MLA, which utilizes low-rank key-value joint compression to eliminate the bottleneck of inference-time key-value cache, thus supporting efficient inference. For FFNs, we adopt the DeepSeekMoE architecture [11], a high-performance MoE architecture that enables training strong models at an economical cost. An illustration of the architecture of DeepSeek-V2 is presented in Figure 2, and we will introduce the details of MLA and DeepSeekMoE in this section. For other tiny details (e.g., layer normalization and the activation function in FFNs), unless specifically stated, DeepSeek-V2 follows the settings of DeepSeek 67B [13].
 
 ## 2.1 Multi-Head Latent Attention: Boosting Inference Efficiency
 
-Conventional Transformer models usually adopts Multi-Head Attention (MHA) \[51\], but during generation, its heavy Key-Value (KV) cache will become the bottleneck that limit the inference efficiency. In order to reduce the KV cache, Multi-Query Attention (MQA) \[46\] and Grouped-Query Attention (GQA) \[2\] are proposed. They require a smaller magnitude of KV cache, but their performance does not match MHA (we provide the ablation of MHA, GQA and MQA in Appendix D.1).
+Conventional Transformer models usually adopts Multi-Head Attention (MHA) [51], but during generation, its heavy Key-Value (KV) cache will become the bottleneck that limit the inference efficiency. In order to reduce the KV cache, Multi-Query Attention (MQA) [46] and Grouped-Query Attention (GQA) [2] are proposed. They require a smaller magnitude of KV cache, but their performance does not match MHA (we provide the ablation of MHA, GQA and MQA in Appendix D.1).
 
 For DeepSeek-V2, we design an innovative attention mechanism called Multi-head Latent Attention (MLA). Equipped with low-rank key-value joint compression, MLA achieves better performance than MHA, but requires a significantly smaller amount of KV cache. We introduce its architecture in the following, and also provide a comparison between MLA and MHA in Appendix D.2.
 
 ### 2.1.1 Preliminaries: Standard Multi-Head Attention
 
-We first introduce the standard MHA mechanism as background. Let $d$ be the embedding dimension, $n_h$ be the number of attention heads, $d_h$ be the dimension per head, and $\mathbf{h}_{t} \in \mathbb{R}^{d}$ be the attention input of the $t$-th token at an attention layer. Standard MHA first produces $\mathbf{q}_{t}, \mathbf{k}_{t}, \mathbf{v}_{t} \in \mathbb{R}^{d_h n_h}$ through three matrices $W^{Q}, W^{K}, W^{V} \in \mathbb{R}^{d_h n_h \times d}$, respectively: $$\begin{align}
+We first introduce the standard MHA mechanism as background. Let $d$ be the embedding dimension, $n_h$ be the number of attention heads, $d_h$ be the dimension per head, and $\mathbf{h}_{t} \in \mathbb{R}^{d}$ be the attention input of the $t$-th token at an attention layer. Standard MHA first produces $\mathbf{q}_{t}, \mathbf{k}_{t}, \mathbf{v}_{t} \in \mathbb{R}^{d_h n_h}$ through three matrices $W^{Q}, W^{K}, W^{V} \in \mathbb{R}^{d_h n_h \times d}$, respectively:
+
+$$
+\begin{align}
     \mathbf{q}_{t} &= W^{Q} \mathbf{h}_{t}, \\
     \mathbf{k}_{t} &= W^{K} \mathbf{h}_{t}, \\
     \mathbf{v}_{t} &= W^{V} \mathbf{h}_{t},
-\end{align}$$ Then, $\mathbf{q}_{t}, \mathbf{k}_{t}, \mathbf{v}_{t}$ will be sliced into $n_h$ heads for the multi-head attention computation: $$\begin{align}
-    [\mathbf{q}_{t, 1};&\mathbf{q}_{t, 2};...;\mathbf{q}_{t, n_{h}}] = \mathbf{q}_{t}, \\
-    [\mathbf{k}_{t, 1};&\mathbf{k}_{t, 2};...;\mathbf{k}_{t, n_{h}}] = \mathbf{k}_{t}, \\
-    [\mathbf{v}_{t, 1};&\mathbf{v}_{t, 2};...;\mathbf{v}_{t, n_{h}}] = \mathbf{v}_{t}, \\
-    \mathbf{o}_{t, i} &= \sum_{j=1}^{t} \operatorname{Softmax}_j(\frac{\mathbf{q}_{t, i}^T \mathbf{k}_{j, i}}{\sqrt{d_{h}}}) \mathbf{v}_{j, i}, \\ 
+\end{align}
+$$
+
+Then, $\mathbf{q}_{t}, \mathbf{k}_{t}, \mathbf{v}_{t}$ will be sliced into $n_h$ heads for the multi-head attention computation:
+
+$$
+\begin{align}
+    [\mathbf{q}_{t, 1}; \mathbf{q}_{t, 2};...;\mathbf{q}_{t, n_{h}}] = \mathbf{q}_{t}, \\
+    [\mathbf{k}_{t, 1}; \mathbf{k}_{t, 2};...;\mathbf{k}_{t, n_{h}}] = \mathbf{k}_{t}, \\
+    [\mathbf{v}_{t, 1}; \mathbf{v}_{t, 2};...;\mathbf{v}_{t, n_{h}}] = \mathbf{v}_{t}, \\
+    \mathbf{o}_{t, i} &= \sum_{j=1}^{t} \operatorname{Softmax}_j(\frac{\mathbf{q}_{t, i}^T \mathbf{k}_{j, i}}{\sqrt{d_{h}}}) \mathbf{v}_{j, i}, \\
     \mathbf{u}_{t} &= W^{O} [\mathbf{o}_{t, 1};\mathbf{o}_{t, 2};...;\mathbf{o}_{t, n_{h}}],
-\end{align}$$ where $\mathbf{q}_{t, i}, \mathbf{k}_{t, i}, \mathbf{v}_{t, i} \in \mathbb{R}^{d_h}$ denote the query, key, and value of the $i$-th attention head, respectively; $W^{O} \in \mathbb{R}^{d \times d_h n_h}$ denotes the output projection matrix. During inference, all keys and values need to be cached to accelerate inference, so MHA needs to cache $2 n_{h} d_{h} l$ elements for each token. In model deployment, this heavy KV cache is a large bottleneck that limits the maximum batch size and sequence length.
+\end{align}
+$$
+
+where $\mathbf{q}_{t, i}, \mathbf{k}_{t, i}, \mathbf{v}_{t, i} \in \mathbb{R}^{d_h}$ denote the query, key, and value of the $i$-th attention head, respectively; $W^{O} \in \mathbb{R}^{d \times d_h n_h}$ denotes the output projection matrix. During inference, all keys and values need to be cached to accelerate inference, so MHA needs to cache $2 n_{h} d_{h} l$ elements for each token. In model deployment, this heavy KV cache is a large bottleneck that limits the maximum batch size and sequence length.
 
 ![](images/aa1c8a9d97390474214243ec870aafa71105b061b3b98d2000f363148cc82a61.webp)
 
@@ -65,30 +75,47 @@ Figure 3: Simplified illustration of Multi-Head Attention (MHA), Grouped-Query 
 
 ### 2.1.2 Low-Rank Key-Value Joint Compression
 
-The core of MLA is the low-rank joint compression for keys and values to reduce KV cache: $$\begin{align}
-    \mathbf{c}_{t}^{KV} &= W^{DKV} \mathbf{h}_{t}, \\
+The core of MLA is the low-rank joint compression for keys and values to reduce KV cache:
 
+$$
+\begin{align}
+    \mathbf{c}_{t}^{KV} &= W^{DKV} \mathbf{h}_{t}, \\
     \mathbf{k}_{t}^{C} &= W^{UK} \mathbf{c}_{t}^{KV}, \\
     \mathbf{v}_{t}^{C} &= W^{UV} \mathbf{c}_{t}^{KV},
-\end{align}$$ where $\mathbf{c}_{t}^{KV} \in \mathbb{R}^{d_c}$ is the compressed latent vector for keys and values; $d_c (\ll d_h n_h)$ denotes the KV compression dimension; $W^{DKV} \in \mathbb{R}^{d_c \times d}$ is the down-projection matrix; and $W^{UK},W^{UV} \in \mathbb{R}^{d_h n_h \times d_c}$ are the up-projection matrices for keys and values, respectively. During inference, MLA only needs to cache $\mathbf{c}_{t}^{KV}$, so its KV cache has only $d_{c}l$ elements, where $l$ denotes the number of layers. In addition, during inference, since $W^{UK}$ can be absorbed into $W^{Q}$, and $W^{UV}$ can be absorbed into $W^{O}$, we even do not need to compute keys and values out for attention. Figure 3 intuitively illustrates how the KV joint compression in MLA reduces the KV cache.
+\end{align}
+$$
 
-Moreover, in order to reduce the activation memory during training, we also perform low-rank compression for the queries, even if it cannot reduce the KV cache: $$\begin{align}
+where $\mathbf{c}_{t}^{KV} \in \mathbb{R}^{d_c}$ is the compressed latent vector for keys and values; $d_c (\ll d_h n_h)$ denotes the KV compression dimension; $W^{DKV} \in \mathbb{R}^{d_c \times d}$ is the down-projection matrix; and $W^{UK},W^{UV} \in \mathbb{R}^{d_h n_h \times d_c}$ are the up-projection matrices for keys and values, respectively. During inference, MLA only needs to cache $\mathbf{c}_{t}^{KV}$, so its KV cache has only $d_{c}l$ elements, where $l$ denotes the number of layers. In addition, during inference, since $W^{UK}$ can be absorbed into $W^{Q}$, and $W^{UV}$ can be absorbed into $W^{O}$, we even do not need to compute keys and values out for attention. Figure 3 intuitively illustrates how the KV joint compression in MLA reduces the KV cache.
+
+Moreover, in order to reduce the activation memory during training, we also perform low-rank compression for the queries, even if it cannot reduce the KV cache:
+
+$$
+\begin{align}
     \mathbf{c}_{t}^{Q} &= W^{DQ} \mathbf{h}_{t}, \\
     \mathbf{q}_{t}^{C} &= W^{UQ} \mathbf{c}_{t}^{Q},
-\end{align}$$ where $\mathbf{c}_{t}^{Q} \in \mathbb{R}^{d_c^{\prime}}$ is the compressed latent vector for queries; $d_c^{\prime} (\ll d_h n_h)$ denotes the query compression dimension; and $W^{DQ} \in \mathbb{R}^{d_c^{\prime} \times d}, W^{UQ} \in \mathbb{R}^{d_h n_h \times d_c^{\prime}}$ are the down-projection and up-projection matrices for queries, respectively.
+\end{align}
+$$
+
+where $\mathbf{c}_{t}^{Q} \in \mathbb{R}^{d_c^{\prime}}$ is the compressed latent vector for queries; $d_c^{\prime} (\ll d_h n_h)$ denotes the query compression dimension; and $W^{DQ} \in \mathbb{R}^{d_c^{\prime} \times d}, W^{UQ} \in \mathbb{R}^{d_h n_h \times d_c^{\prime}}$ are the down-projection and up-projection matrices for queries, respectively.
 
 ### 2.1.3 Decoupled Rotary Position Embedding
 
-Following DeepSeek 67B \[13\], we intend to use the Rotary Position Embedding (RoPE) \[48\] for DeepSeek-V2. However, RoPE is incompatible with low-rank KV compression. To be specific, RoPE is position-sensitive for both keys and queries. If we apply RoPE for the keys $\mathbf{k}_{t}^{C}$, $W^{UK}$ in Equation 10 will be coupled with a position-sensitive RoPE matrix. In this way, $W^{UK}$ cannot be absorbed into $W^{Q}$ any more during inference, since a RoPE matrix related to the currently generating token will lie between $W^{Q}$ and $W^{UK}$ and matrix multiplication does not obey a commutative law. As a result, we must recompute the keys for all the prefix tokens during inference, which will significantly hinder the inference efficiency.
+Following DeepSeek 67B [13], we intend to use the Rotary Position Embedding (RoPE) [48] for DeepSeek-V2. However, RoPE is incompatible with low-rank KV compression. To be specific, RoPE is position-sensitive for both keys and queries. If we apply RoPE for the keys $\mathbf{k}_{t}^{C}$, $W^{UK}$ in Equation 10 will be coupled with a position-sensitive RoPE matrix. In this way, $W^{UK}$ cannot be absorbed into $W^{Q}$ any more during inference, since a RoPE matrix related to the currently generating token will lie between $W^{Q}$ and $W^{UK}$ and matrix multiplication does not obey a commutative law. As a result, we must recompute the keys for all the prefix tokens during inference, which will significantly hinder the inference efficiency.
 
-As a solution, we propose the decoupled RoPE strategy that uses additional multi-head queries $\mathbf{q}_{t, i}^{R} \in \mathbb{R}^{d_h^R}$ and a shared key $\mathbf{k}_{t}^{R} \in \mathbb{R}^{d_h^R}$ to carry RoPE, where $d_h^R$ denotes the per-head dimension of the decoupled queries and key. Equipped with the decoupled RoPE strategy, MLA performs the following computation: $$\begin{align}
+As a solution, we propose the decoupled RoPE strategy that uses additional multi-head queries $\mathbf{q}_{t, i}^{R} \in \mathbb{R}^{d_h^R}$ and a shared key $\mathbf{k}_{t}^{R} \in \mathbb{R}^{d_h^R}$ to carry RoPE, where $d_h^R$ denotes the per-head dimension of the decoupled queries and key. Equipped with the decoupled RoPE strategy, MLA performs the following computation:
+
+$$
+\begin{align}
     [\mathbf{q}_{t, 1}^{R};\mathbf{q}_{t, 2}^{R};...;\mathbf{q}_{t, n_{h}}^{R}] = \mathbf{q}_{t}^{R} &= \operatorname{RoPE}({W^{QR}} \mathbf{c}_{t}^{Q}), \\
     \mathbf{k}_{t}^{R} &= \operatorname{RoPE}({W^{KR}} \mathbf{h}_{t}), \\
     \mathbf{q}_{t, i} &= [\mathbf{q}_{t, i}^{C}; \mathbf{q}_{t, i}^{R}], \\
     \mathbf{k}_{t, i} &= [\mathbf{k}_{t, i}^{C}; \mathbf{k}_{t}^{R}], \\
-    \mathbf{o}_{t, i} &= \sum_{j=1}^{t} \operatorname{Softmax}_j(\frac{\mathbf{q}_{t, i}^T \mathbf{k}_{j, i}}{\sqrt{d_{h} + d_{h}^{R}}}) \mathbf{v}_{j, i}^{C}, \\ 
+    \mathbf{o}_{t, i} &= \sum_{j=1}^{t} \operatorname{Softmax}_j(\frac{\mathbf{q}_{t, i}^T \mathbf{k}_{j, i}}{\sqrt{d_{h} + d_{h}^{R}}}) \mathbf{v}_{j, i}^{C}, \\
     \mathbf{u}_{t} &= W^{O} [\mathbf{o}_{t, 1};\mathbf{o}_{t, 2};...;\mathbf{o}_{t, n_{h}}],
-\end{align}$$ where $W^{QR} \in \mathbb{R}^{d_h^R n_h \times d_c^{\prime}}$ and $W^{KR} \in \mathbb{R}^{d_h^R \times d}$ are matrices to produce the decouples queries and key, respectively; $\operatorname{RoPE}(\cdot)$ denotes the operation that applies RoPE matrices; and $[\cdot;\cdot]$ denotes the concatenation operation. During inference, the decoupled key should also be cached. Therefore, DeepSeek-V2 requires a total KV cache containing $(d_{c} + d_h^R)l$ elements.
+\end{align}
+$$
+
+where $W^{QR} \in \mathbb{R}^{d_h^R n_h \times d_c^{\prime}}$ and $W^{KR} \in \mathbb{R}^{d_h^R \times d}$ are matrices to produce the decoupled queries and key, respectively; $\operatorname{RoPE}(\cdot)$ denotes the operation that applies RoPE matrices; and $[\cdot;\cdot]$ denotes the concatenation operation. During inference, the decoupled key should also be cached. Therefore, DeepSeek-V2 requires a total KV cache containing $(d_{c} + d_h^R)l$ elements.
 
 In order to demonstrate the complete computation process of MLA, we also organize and provide its full formulas in Appendix C.
 
@@ -96,8 +123,8 @@ In order to demonstrate the complete computation process of MLA, we also organiz
 |:---|:--:|:--:|
 | Multi-Head Attention (MHA) | $2 n_{h} d_{h} l$ | Strong |
 | Grouped-Query Attention (GQA) | $2 n_{g} d_{h} l$ | Moderate |
-| Multi-Query Attention (MQA) |     $2 d_{h} l$ | Weak |
-| MLA (Ours) | $~~~~~~~~(d_{c} + d_h^R)l \approx \frac{9}{2} d_{h} l$                        | Stronger |
+| Multi-Query Attention (MQA) | $2 d_{h} l$ | Weak |
+| MLA (Ours) | $(d_{c} + d_h^R)l \approx \frac{9}{2} d_{h} l$ | Stronger |
 
 Table 1: Comparison of the KV cache per token among different attention mechanisms. $n_{h}$ denotes the number of attention heads, $d_{h}$ denotes the dimension per attention head, $l$ denotes the number of layers, $n_{g}$ denotes the number of groups in GQA, and $d_{c}$ and $d_h^R$ denote the KV compression dimension and the per-head dimension of the decoupled queries and key in MLA, respectively. The amount of KV cache is measured by the number of elements, regardless of the storage precision. For DeepSeek-V2, $d_{c}$ is set to $4d_{h}$ and $d_h^R$ is set to $\frac{d_{h}}{2}$. So, its KV cache is equal to GQA with only 2.25 groups, but its performance is stronger than MHA.
 
@@ -109,16 +136,22 @@ We demonstrate a comparison of the KV cache per token among different attention 
 
 ### 2.2.1 Basic Architecture
 
-For FFNs, we employ the DeepSeekMoE architecture \[11\]. DeepSeekMoE has two key ideas: segmenting experts into finer granularity for higher expert specialization and more accurate knowledge acquisition, and isolating some shared experts for mitigating knowledge redundancy among routed experts. With the same number of activated and total expert parameters, DeepSeekMoE can outperform conventional MoE architectures like GShard \[31\] by a large margin.
+For FFNs, we employ the DeepSeekMoE architecture [11]. DeepSeekMoE has two key ideas: segmenting experts into finer granularity for higher expert specialization and more accurate knowledge acquisition, and isolating some shared experts for mitigating knowledge redundancy among routed experts. With the same number of activated and total expert parameters, DeepSeekMoE can outperform conventional MoE architectures like GShard [31] by a large margin.
 
-Let $\mathbf{u}_{t}$ be the FFN input of the $t$-th token, we compute the FFN output $\mathbf{h}_{t}^{\prime}$ as follows: $$\begin{align}
+Let $\mathbf{u}_{t}$ be the FFN input of the $t$-th token, we compute the FFN output $\mathbf{h}_{t}^{\prime}$ as follows:
+
+$$
+\begin{align}
     \mathbf{h}_{t}^{\prime} & = \mathbf{u}_{t} + \sum_{i=1}^{N_{s}} {\operatorname{FFN}^{(s)}_{i}\left( \mathbf{u}_{t} \right)} + \sum_{i=1}^{N_r} {g_{i,t} \operatorname{FFN}^{(r)}_{i}\left( \mathbf{u}_{t} \right)}, \\
-    g_{i,t} & = \begin{cases} 
+    g_{i,t} & = \begin{cases}
     s_{i,t}, & s_{i,t} \in \operatorname{Topk} (\{ s_{j, t} | 1 \leqslant j \leqslant N_r \}, K_{r}), \\
-    0, & \text{otherwise}, 
+    0, & \text{otherwise},
     \end{cases} \\
     s_{i,t} & = \operatorname{Softmax}_i \left( {\mathbf{u}_{t}}^{T} \mathbf{e}_{i} \right),
-\end{align}$$ where $N_{s}$ and $N_r$ denote the numbers of shared experts and routed experts, respectively; $\operatorname{FFN}^{(s)}_{i}(\cdot)$ and $\operatorname{FFN}^{(r)}_{i}(\cdot)$ denote the $i$-th shared expert and the $i$-th routed expert, respectively; $K_{r}$ denotes the number of activated routed experts; $g_{i,t}$ is the gate value for the $i$-th expert; $s_{i,t}$ is the token-to-expert affinity; $\mathbf{e}_{i}$ is the centroid of the $i$-th routed expert in this layer; and $\operatorname{Topk}(\cdot, K)$ denotes the set comprising $K$ highest scores among the affinity scores calculated for the $t$-th token and all routed experts.
+\end{align}
+$$
+
+where $N_{s}$ and $N_r$ denote the numbers of shared experts and routed experts, respectively; $\operatorname{FFN}^{(s)}_{i}(\cdot)$ and $\operatorname{FFN}^{(r)}_{i}(\cdot)$ denote the $i$-th shared expert and the $i$-th routed expert, respectively; $K_{r}$ denotes the number of activated routed experts; $g_{i,t}$ is the gate value for the $i$-th expert; $s_{i,t}$ is the token-to-expert affinity; $\mathbf{e}_{i}$ is the centroid of the $i$-th routed expert in this layer; and $\operatorname{Topk}(\cdot, K)$ denotes the set comprising $K$ highest scores among the affinity scores calculated for the $t$-th token and all routed experts.
 
 ### 2.2.2 Device-Limited Routing
 
@@ -128,35 +161,53 @@ For DeepSeek-V2, beyond the naive top-K selection of routed experts, we addition
 
 ### 2.2.3 Auxiliary Loss for Load Balance
 
-We take the load balance into consideration for automatically learned routing strategies. Firstly, unbalanced load will raise the risk of routing collapse \[47\], preventing some experts being fully trained and utilized. Secondly, when expert parallelism is employed, unbalanced load will diminish computation efficiency. During the training of DeepSeek-V2, we design three kinds of auxiliary losses, for controlling expert-level load balance ($\mathcal{L}_{\mathrm{ExpBal}}$), device-level load balance ($\mathcal{L}_{\mathrm{DevBal}}$), and communication balance ($\mathcal{L}_{\mathrm{CommBal}}$), respectively.
+We take the load balance into consideration for automatically learned routing strategies. Firstly, unbalanced load will raise the risk of routing collapse [47], preventing some experts being fully trained and utilized. Secondly, when expert parallelism is employed, unbalanced load will diminish computation efficiency. During the training of DeepSeek-V2, we design three kinds of auxiliary losses, for controlling expert-level load balance ($\mathcal{L}_{\mathrm{ExpBal}}$), device-level load balance ($\mathcal{L}_{\mathrm{DevBal}}$), and communication balance ($\mathcal{L}_{\mathrm{CommBal}}$), respectively.
 
 #### Expert-Level Balance Loss.
 
-We use an expert-level balance loss \[16, 31\] to mitigate the risk of routing collapse: $$\begin{align}
+We use an expert-level balance loss [16, 31] to mitigate the risk of routing collapse:
+
+$$
+\begin{align}
     \mathcal{L}_{\mathrm{ExpBal}} & = \alpha_1 \sum_{i=1}^{N_r}{f_i P_i}, \\
-    f_i & = \frac{N_r}{K_r T} \sum_{t=1}^{T}{ \mathds{1}( \text{Token $t$ selects Expert $i$} )}, \\
+    f_i & = \frac{N_r}{K_r T} \sum_{t=1}^{T}{ \mathbb{1}( \text{Token $t$ selects Expert $i$} )}, \\
     P_i & = \frac{1}{T} \sum_{t=1}^{T}{s_{i,t}},
-\end{align}$$ where $\alpha_1$ is a hyper-parameter called expert-level balance factor; $\mathds{1}(\cdot)$ denotes the indicator function; and $T$ denotes the number of tokens in a sequence.
+\end{align}
+$$
+
+where $\alpha_1$ is a hyper-parameter called expert-level balance factor; $\mathbb{1}(\cdot)$ denotes the indicator function; and $T$ denotes the number of tokens in a sequence.
 
 #### Device-Level Balance Loss.
 
-In addition to the expert-level balance loss, we additionally design a device-level balance loss to ensure balanced computation across different devices. In the training process of DeepSeek-V2, we partition all routed experts into $D$ groups $\{\mathcal{E}_1, \mathcal{E}_2, ..., \mathcal{E}_D \}$, and deploy each group on a single device. The device-level balance loss is computed as follows: $$\begin{align}
+In addition to the expert-level balance loss, we additionally design a device-level balance loss to ensure balanced computation across different devices. In the training process of DeepSeek-V2, we partition all routed experts into $D$ groups $\{\mathcal{E}_1, \mathcal{E}_2, ..., \mathcal{E}_D \}$, and deploy each group on a single device. The device-level balance loss is computed as follows:
+
+$$
+\begin{align}
     \mathcal{L}_{\mathrm{DevBal}} & = \alpha_{2} \sum_{i=1}^{D}{f_i^{\prime} P_i^{\prime}}, \\
     f_i^{\prime} & = \frac{1}{|\mathcal{E}_i|} \sum_{j \in \mathcal{E}_i}{ f_j }, \\
     P_i^{\prime} & = \sum_{j \in \mathcal{E}_i}{ P_j },
-\end{align}$$ where $\alpha_{2}$ is a hyper-parameter called device-level balance factor.
+\end{align}
+$$
+
+where $\alpha_{2}$ is a hyper-parameter called device-level balance factor.
 
 #### Communication Balance Loss.
 
-Finally, we introduce a communication balance loss to ensure that the communication of each device is balanced. Although the device-limited routing mechanism guarantees that the sending communication of each device is bounded, if a certain device receives more tokens than other devices, the practical communication efficiency will also be affected. In order to mitigate this issue, we design a communication balance loss as follows: $$\begin{align}
+Finally, we introduce a communication balance loss to ensure that the communication of each device is balanced. Although the device-limited routing mechanism guarantees that the sending communication of each device is bounded, if a certain device receives more tokens than other devices, the practical communication efficiency will also be affected. In order to mitigate this issue, we design a communication balance loss as follows:
+
+$$
+\begin{align}
     \mathcal{L}_{\mathrm{CommBal}} & = \alpha_{3} \sum_{i=1}^{D}{f_i^{\prime\prime} P_i^{\prime\prime}}, \\
-    f_i^{\prime\prime} & = \frac{D}{M T} \sum_{t=1}^{T}{ \mathds{1}( \text{Token $t$ is sent to Device $i$} )}, \\
+    f_i^{\prime\prime} & = \frac{D}{M T} \sum_{t=1}^{T}{ \mathbb{1}( \text{Token $t$ is sent to Device $i$} )}, \\
     P_i^{\prime\prime} & = \sum_{j \in \mathcal{E}_i}{ P_j },
-\end{align}$$ where $\alpha_{3}$ is a hyper-parameter called communication balance factor. The device-limited routing mechanism operates on the principle of ensuring that each device transmits at most $MT$ hidden states to other devices. Simultaneously, the communication balance loss is employed to encourage each device to receive around $MT$ hidden states from other devices. The communication balance loss guarantees a balanced exchange of information among devices, promoting efficient communications.
+\end{align}
+$$
+
+where $\alpha_{3}$ is a hyper-parameter called communication balance factor. The device-limited routing mechanism operates on the principle of ensuring that each device transmits at most $MT$ hidden states to other devices. Simultaneously, the communication balance loss is employed to encourage each device to receive around $MT$ hidden states from other devices. The communication balance loss guarantees a balanced exchange of information among devices, promoting efficient communications.
 
 ### 2.2.4 Token-Dropping Strategy
 
-While balance losses aim to encourage a balanced load, it is important to acknowledge that they cannot guarantee a strict load balance. In order to further mitigate the computation wastage caused by unbalanced load, we introduce a device-level token-dropping strategy during training. This approach first computes the average computational budget for each device, which means that the capacity factor for each device is equivalent to 1.0. Then, inspired by Riquelme et al. \[43\], we drop tokens with the lowest affinity scores on each device until reaching the computational budget. In addition, we ensure that the tokens belonging to approximately 10% of the training sequences will never be dropped. In this way, we can flexibly decide whether to drop tokens during inference according to the efficiency requirements, and always ensure consistency between training and inference.
+While balance losses aim to encourage a balanced load, it is important to acknowledge that they cannot guarantee a strict load balance. In order to further mitigate the computation wastage caused by unbalanced load, we introduce a device-level token-dropping strategy during training. This approach first computes the average computational budget for each device, which means that the capacity factor for each device is equivalent to 1.0. Then, inspired by Riquelme et al. [43], we drop tokens with the lowest affinity scores on each device until reaching the computational budget. In addition, we ensure that the tokens belonging to approximately 10% of the training sequences will never be dropped. In this way, we can flexibly decide whether to drop tokens during inference according to the efficiency requirements, and always ensure consistency between training and inference.
 
 # 3 Pre-Training
 
@@ -164,7 +215,7 @@ While balance losses aim to encourage a balanced load, it is important to acknow
 
 ### 3.1.1 Data Construction
 
-While maintaining the same data processing stages as for DeepSeek 67B \[13\], we extend the amount of data and elevate the data quality. In order to enlarge our pre-training corpus, we explore the potential of the internet data and optimize our cleaning processes, thus recovering a large amount of mistakenly deleted data. Moreover, we incorporate more Chinese data, aiming to better leverage the corpus available on the Chinese internet. In addition to the amount of data, we also focus on the data quality. We enrich our pre-training corpus with high-quality data from various sources, and meanwhile improve the quality-based filtering algorithm. The improved algorithm ensures that a large amount of non-beneficial data will be removed, while the valuable data will be mostly retained. In addition, we filter out the contentious content from our pre-training corpus to mitigate the data bias introduced from specific regional cultures. A detailed discussion about the influence of this filtering strategy is presented in Appendix E.
+While maintaining the same data processing stages as for DeepSeek 67B [13], we extend the amount of data and elevate the data quality. In order to enlarge our pre-training corpus, we explore the potential of the internet data and optimize our cleaning processes, thus recovering a large amount of mistakenly deleted data. Moreover, we incorporate more Chinese data, aiming to better leverage the corpus available on the Chinese internet. In addition to the amount of data, we also focus on the data quality. We enrich our pre-training corpus with high-quality data from various sources, and meanwhile improve the quality-based filtering algorithm. The improved algorithm ensures that a large amount of non-beneficial data will be removed, while the valuable data will be mostly retained. In addition, we filter out the contentious content from our pre-training corpus to mitigate the data bias introduced from specific regional cultures. A detailed discussion about the influence of this filtering strategy is presented in Appendix E.
 
 We adopt the same tokenizer as used in DeepSeek 67B, which is built based on the Byte-level Byte-Pair Encoding (BBPE) algorithm and has a vocabulary size of 100K. Our tokenized pre-training corpus contains 8.1T tokens, where Chinese tokens are approximately 12% more than English ones.
 
@@ -172,15 +223,15 @@ We adopt the same tokenizer as used in DeepSeek 67B, which is built based on the
 
 #### Model Hyper-Parameters.
 
-We set the number of Transformer layers to 60 and the hidden dimension to 5120. All learnable parameters are randomly initialized with a standard deviation of 0.006. In MLA, we set the number of attention heads $n_h$ to 128 and the per-head dimension $d_h$ to 128. The KV compression dimension $d_c$ is set to 512, and the query compression dimension $d_c^{\prime}$ is set to 1536. For the decoupled queries and key, we set the per-head dimension $d_h^R$ to 64. Following Dai et al. \[11\], we substitute all FFNs except for the first layer with MoE layers. Each MoE layer consists of 2 shared experts and 160 routed experts, where the intermediate hidden dimension of each expert is 1536. Among the routed experts, 6 experts will be activated for each token. In addition, the low-rank compression and fine-grained expert segmentation will impact the output scale of a layer. Therefore, in practice, we employ additional RMS Norm layers after the compressed latent vectors, and multiply additional scaling factors at the width bottlenecks (i.e., the compressed latent vectors and the intermediate hidden states of routed experts) to ensure stable training. Under this configuration, DeepSeek-V2 comprises 236B total parameters, of which 21B are activated for each token.
+We set the number of Transformer layers to 60 and the hidden dimension to 5120. All learnable parameters are randomly initialized with a standard deviation of 0.006. In MLA, we set the number of attention heads $n_h$ to 128 and the per-head dimension $d_h$ to 128. The KV compression dimension $d_c$ is set to 512, and the query compression dimension $d_c^{\prime}$ is set to 1536. For the decoupled queries and key, we set the per-head dimension $d_h^R$ to 64. Following Dai et al. [11], we substitute all FFNs except for the first layer with MoE layers. Each MoE layer consists of 2 shared experts and 160 routed experts, where the intermediate hidden dimension of each expert is 1536. Among the routed experts, 6 experts will be activated for each token. In addition, the low-rank compression and fine-grained expert segmentation will impact the output scale of a layer. Therefore, in practice, we employ additional RMS Norm layers after the compressed latent vectors, and multiply additional scaling factors at the width bottlenecks (i.e., the compressed latent vectors and the intermediate hidden states of routed experts) to ensure stable training. Under this configuration, DeepSeek-V2 comprises 236B total parameters, of which 21B are activated for each token.
 
 #### Training Hyper-Parameters.
 
-We employ the AdamW optimizer \[35\] with hyper-parameters set to $\beta_1=0.9$, $\beta_2=0.95$, and $\mathrm{weight\_decay}=0.1$. The learning rate is scheduled using a warmup-and-step-decay strategy \[13\]. Initially, the learning rate linearly increases from 0 to the maximum value during the first 2K steps. Subsequently, the learning rate is multiplied by 0.316 after training about 60% of tokens, and again by 0.316 after training about 90% of tokens. The maximum learning rate is set to $2.4 \times 10^{-4}$, and the gradient clipping norm is set to 1.0. We also use a batch size scheduling strategy, where the batch size is gradually increased from 2304 to 9216 in the training of the first 225B tokens, and then keeps 9216 in the remaining training. We set the maximum sequence length to 4K, and train DeepSeek-V2 on 8.1T tokens. We leverage pipeline parallelism to deploy different layers of a model on different devices, and for each layer, the routed experts will be uniformly deployed on 8 devices ($D=8$). As for the device-limited routing, each token will be sent to at most 3 devices ($M=3$). As for balance losses, we set $\alpha_{1}$ to 0.003, $\alpha_{2}$ to 0.05, and $\alpha_{3}$ to 0.02. We employ the token-dropping strategy during training for acceleration, but do not drop any tokens for evaluation.
+We employ the AdamW optimizer [35] with hyper-parameters set to $\beta_1=0.9$, $\beta_2=0.95$, and $\mathrm{weight\_decay}=0.1$. The learning rate is scheduled using a warmup-and-step-decay strategy [13]. Initially, the learning rate linearly increases from 0 to the maximum value during the first 2K steps. Subsequently, the learning rate is multiplied by 0.316 after training about 60% of tokens, and again by 0.316 after training about 90% of tokens. The maximum learning rate is set to $2.4 \times 10^{-4}$, and the gradient clipping norm is set to 1.0. We also use a batch size scheduling strategy, where the batch size is gradually increased from 2304 to 9216 in the training of the first 225B tokens, and then keeps 9216 in the remaining training. We set the maximum sequence length to 4K, and train DeepSeek-V2 on 8.1T tokens. We leverage pipeline parallelism to deploy different layers of a model on different devices, and for each layer, the routed experts will be uniformly deployed on 8 devices ($D=8$). As for the device-limited routing, each token will be sent to at most 3 devices ($M=3$). As for balance losses, we set $\alpha_{1}$ to 0.003, $\alpha_{2}$ to 0.05, and $\alpha_{3}$ to 0.02. We employ the token-dropping strategy during training for acceleration, but do not drop any tokens for evaluation.
 
 ### 3.1.3 Infrastructures
 
-DeepSeek-V2 is trained based on the HAI-LLM framework \[22\], an efficient and light-weight training framework developed internally by our engineers. It employs a 16-way zero-bubble pipeline parallelism \[41\], an 8-way expert parallelism \[31\], and ZeRO-1 data parallelism \[42\]. Given that DeepSeek-V2 has relatively few activated parameters, and a portion of the operators are recomputed to save activation memory, it can be trained without the necessity of tensor parallelism, thereby decreasing the communication overhead. Moreover, in order to further improve the training efficiency, we overlap the computation of shared experts with the expert parallel all-to-all communication. We also customize faster CUDA kernels for communications, routing algorithms, and fused linear computations across different experts. In addition, MLA is also optimized based on an improved version of FlashAttention-2 \[12\].
+DeepSeek-V2 is trained based on the HAI-LLM framework [22], an efficient and light-weight training framework developed internally by our engineers. It employs a 16-way zero-bubble pipeline parallelism [41], an 8-way expert parallelism [31], and ZeRO-1 data parallelism [42]. Given that DeepSeek-V2 has relatively few activated parameters, and a portion of the operators are recomputed to save activation memory, it can be trained without the necessity of tensor parallelism, thereby decreasing the communication overhead. Moreover, in order to further improve the training efficiency, we overlap the computation of shared experts with the expert parallel all-to-all communication. We also customize faster CUDA kernels for communications, routing algorithms, and fused linear computations across different experts. In addition, MLA is also optimized based on an improved version of FlashAttention-2 [12].
 
 We conduct all experiments on a cluster equipped with NVIDIA H800 GPUs. Each node in the H800 cluster contains 8 GPUs connected using NVLink and NVSwitch within nodes. Across nodes, InfiniBand interconnects are utilized to facilitate communications.
 
@@ -190,7 +241,7 @@ Figure 4: Evaluation results on the “Needle In A Haystack” (NIAH) tests. Dee
 
 ### 3.1.4 Long Context Extension
 
-After the initial pre-training of DeepSeek-V2, we employ YaRN \[40\] to extend the default context window length from 4K to 128K. YaRN was specifically applied to the decoupled shared key $\mathbf{k}^R_t$ as it is responsible for carrying RoPE \[48\]. For YaRN, we set the scale $s$ to 40, $\alpha$ to 1, $\beta$ to 32, and the target maximum context length to 160K. Under these settings, we can expect the model to respond well for a context length of 128K. Slightly diverging from original YaRN, due to our distinct attention mechanism, we adjust the length scaling factor to modulate the attention entropy. The factor $\sqrt{t}$ is computed as $\sqrt{t} = 0.0707 \ln{s} + 1$, aiming at minimizing the perplexity.
+After the initial pre-training of DeepSeek-V2, we employ YaRN [40] to extend the default context window length from 4K to 128K. YaRN was specifically applied to the decoupled shared key $\mathbf{k}^R_t$ as it is responsible for carrying RoPE [48]. For YaRN, we set the scale $s$ to 40, $\alpha$ to 1, $\beta$ to 32, and the target maximum context length to 160K. Under these settings, we can expect the model to respond well for a context length of 128K. Slightly diverging from original YaRN, due to our distinct attention mechanism, we adjust the length scaling factor to modulate the attention entropy. The factor $\sqrt{t}$ is computed as $\sqrt{t} = 0.0707 \ln{s} + 1$, aiming at minimizing the perplexity.
 
 We additionally train the model for 1000 steps, with a sequence length of 32K and a batch size of 576 sequences. Although the training is conducted solely at the sequence length of 32K, the model still demonstrates robust performance when being evaluated at a context length of 128K. As shown in Figure 4, the results on the “Needle In A Haystack” (NIAH) tests indicate that DeepSeek-V2 performs well across all context window lengths up to 128K.
 
@@ -200,27 +251,27 @@ We additionally train the model for 1000 steps, with a sequence length of 32K an
 
 DeepSeek-V2 is pretrained on a bilingual corpus, so we evaluate it on a series of benchmarks in English and Chinese. Our evaluation is based on our internal evaluation framework integrated in our HAI-LLM framework. Included benchmarks are categorized and listed as follows, where <u>underlined</u> benchmarks are in Chinese:
 
-**Multi-subject multiple-choice** datasets include MMLU \[20\], <u>C-Eval</u> \[25\], and <u>CMMLU</u> \[32\].
+**Multi-subject multiple-choice** datasets include MMLU [20], <u>C-Eval</u> [25], and <u>CMMLU</u> [32].
 
-**Language understanding and reasoning** datasets include HellaSwag \[56\], PIQA \[6\], ARC \[8\], and BigBench Hard (BBH) \[50\].
+**Language understanding and reasoning** datasets include HellaSwag [56], PIQA [6], ARC [8], and BigBench Hard (BBH) [50].
 
-**Closed-book question answering** datasets include TriviaQA \[27\] and NaturalQuestions \[28\].
+**Closed-book question answering** datasets include TriviaQA [27] and NaturalQuestions [28].
 
-**Reading comprehension** datasets include RACE \[30\], DROP \[14\], <u>C3</u> \[49\], and <u>CMRC</u> \[10\].
+**Reading comprehension** datasets include RACE [30], DROP [14], <u>C3</u> [49], and <u>CMRC</u> [10].
 
-**Reference disambiguation** datasets include WinoGrande \[44\] and <u>CLUEWSC</u> \[54\].
+**Reference disambiguation** datasets include WinoGrande [44] and <u>CLUEWSC</u> [54].
 
-**Language modeling** datasets include Pile \[17\].
+**Language modeling** datasets include Pile [17].
 
-**Chinese understanding and culture** datasets include <u>CHID</u> \[58\] and <u>CCPM</u> \[33\].
+**Chinese understanding and culture** datasets include <u>CHID</u> [58] and <u>CCPM</u> [33].
 
-**Math** datasets include GSM8K \[9\], MATH \[21\], and <u>CMath</u> \[53\].
+**Math** datasets include GSM8K [9], MATH [21], and <u>CMath</u> [53].
 
-**Code** datasets include HumanEval \[7\], MBPP \[4\], and CRUXEval \[19\].
+**Code** datasets include HumanEval [7], MBPP [4], and CRUXEval [19].
 
-**Standardized exams** include <u>AGIEval</u> \[60\]. Note that AGIEval includes both English and Chinese subsets.
+**Standardized exams** include <u>AGIEval</u> [60]. Note that AGIEval includes both English and Chinese subsets.
 
-Following our previous work \[13\], we adopt perplexity-based evaluation for datasets including HellaSwag, PIQA, WinoGrande, RACE-Middle, RACE-High, MMLU, ARC-Easy, ARC-Challenge, CHID, C-Eval, CMMLU, C3, and CCPM, and adopt generation-based evaluation for TriviaQA, NaturalQuestions, DROP, MATH, GSM8K, HumanEval, MBPP, CRUXEval, BBH, AGIEval, CLUEWSC, CMRC, and CMath. In addition, we perform language-modeling-based evaluation for Pile-test and use Bits-Per-Byte (BPB) as the metric to guarantee fair comparison among models with different tokenizers.
+Following our previous work [13], we adopt perplexity-based evaluation for datasets including HellaSwag, PIQA, WinoGrande, RACE-Middle, RACE-High, MMLU, ARC-Easy, ARC-Challenge, CHID, C-Eval, CMMLU, C3, and CCPM, and adopt generation-based evaluation for TriviaQA, NaturalQuestions, DROP, MATH, GSM8K, HumanEval, MBPP, CRUXEval, BBH, AGIEval, CLUEWSC, CMRC, and CMath. In addition, we perform language-modeling-based evaluation for Pile-test and use Bits-Per-Byte (BPB) as the metric to guarantee fair comparison among models with different tokenizers.
 
 For an intuitive overview of these benchmarks, we additionally provide our evaluation formats for each benchmark in Appendix G.
 
@@ -264,11 +315,11 @@ For an intuitive overview of these benchmarks, we additionally provide our evalu
 
 Table 2: Comparison among DeepSeek-V2 and other representative open-source models. All models are evaluated in our internal framework and share the same evaluation setting. **Bold** denotes the best and <u>underline</u> denotes the second-best. Scores with a gap smaller than 0.3 are regarded as at the same level. With only 21B activated parameters, DeepSeek-V2 achieves top-tier performance among open-source models.
 
-In Table 2, we compare DeepSeek-V2 with several representative open-source models, including DeepSeek 67B \[13\] (our previous release), Qwen1.5 72B \[5\], LLaMA3 70B \[1\], and Mixtral 8x22B \[36\]. We evaluate all these models with our internal evaluation framework, and ensure that they share the same evaluation setting. Overall, with only 21B activated parameters, DeepSeek-V2 significantly outperforms DeepSeek 67B on almost all benchmarks, and achieves top-tier performance among open-source models.
+In Table 2, we compare DeepSeek-V2 with several representative open-source models, including DeepSeek 67B [13] (our previous release), Qwen1.5 72B [5], LLaMA3 70B [1], and Mixtral 8x22B [36]. We evaluate all these models with our internal evaluation framework, and ensure that they share the same evaluation setting. Overall, with only 21B activated parameters, DeepSeek-V2 significantly outperforms DeepSeek 67B on almost all benchmarks, and achieves top-tier performance among open-source models.
 
 Further, we elaborately compare DeepSeek-V2 with its open-source counterparts one by one. (1) Compared with Qwen1.5 72B, another model that supports both Chinese and English, DeepSeek-V2 demonstrates overwhelming advantages on the majority of English, code, and math benchmarks. As for Chinese benchmarks, Qwen1.5 72B shows better performance on multi-subject multiple-choice tasks while DeepSeek-V2 is comparable or better on others. Note that for the CHID benchmark, the tokenizer of Qwen1.5 72B will encounter errors in our evaluation framework, so we leave the CHID score blank for Qwen1.5 72B. (2) Compared with Mixtral 8x22B, DeepSeek-V2 achieves comparable or better English performance, except for TriviaQA, NaturalQuestions, and HellaSwag, which are closely related to English commonsense knowledge. Notably, DeepSeek-V2 outperforms Mixtral 8x22B on MMLU. On code and math benchmarks, DeepSeek-V2 demonstrates comparable performance with Mixtral 8x22B. Since Mixtral 8x22B is not specifically trained on Chinese data, its Chinese capability lags far behind DeepSeek-V2. (3) Compared with LLaMA3 70B, DeepSeek-V2 is trained on fewer than a quarter of English tokens. Therefore, we acknowledge that DeepSeek-V2 still has a slight gap in basic English capabilities with LLaMA3 70B. However, even with much fewer training tokens and activated parameters, DeepSeek-V2 still demonstrates comparable code and math capability with LLaMA3 70B. Also, as a bilingual language model, DeepSeek-V2 outperforms LLaMA3 70B overwhelmingly on Chinese benchmarks.
 
-Finally, it is worth mentioning that certain prior studies \[24\] incorporate SFT data during the pre-training stage, whereas DeepSeek-V2 has never been exposed to SFT data during pre-training.
+Finally, it is worth mentioning that certain prior studies [24] incorporate SFT data during the pre-training stage, whereas DeepSeek-V2 has never been exposed to SFT data during pre-training.
 
 ### 3.2.3 Training and Inference Efficiency
 
@@ -278,13 +329,13 @@ Since DeepSeek-V2 activates fewer parameters for each token and requires fewer F
 
 #### Inference Efficiency.
 
-In order to efficiently deploy DeepSeek-V2 for service, we first convert its parameters into the precision of FP8. In addition, we also perform KV cache quantization \[23, 57\] for DeepSeek-V2 to further compress each element in its KV cache into 6 bits on average. Benefiting from MLA and these optimizations, actually deployed DeepSeek-V2 requires significantly less KV cache than DeepSeek 67B, and thus can serve a much larger batch size. We evaluate the generation throughput of DeepSeek-V2 based on the prompt and generation length distribution from the actually deployed DeepSeek 67B service. On a single node with 8 H800 GPUs, DeepSeek-V2 achieves a generation throughput exceeding 50K tokens per second, which is 5.76 times the maximum generation throughput of DeepSeek 67B. In addition, the prompt input throughput of DeepSeek-V2 exceeds 100K tokens per second.
+In order to efficiently deploy DeepSeek-V2 for service, we first convert its parameters into the precision of FP8. In addition, we also perform KV cache quantization [23, 57] for DeepSeek-V2 to further compress each element in its KV cache into 6 bits on average. Benefiting from MLA and these optimizations, actually deployed DeepSeek-V2 requires significantly less KV cache than DeepSeek 67B, and thus can serve a much larger batch size. We evaluate the generation throughput of DeepSeek-V2 based on the prompt and generation length distribution from the actually deployed DeepSeek 67B service. On a single node with 8 H800 GPUs, DeepSeek-V2 achieves a generation throughput exceeding 50K tokens per second, which is 5.76 times the maximum generation throughput of DeepSeek 67B. In addition, the prompt input throughput of DeepSeek-V2 exceeds 100K tokens per second.
 
 # 4 Alignment
 
 ## 4.1 Supervised Fine-Tuning
 
-Building upon our prior research \[13\], we curate our instruction tuning datasets to include 1.5M instances, comprising 1.2M instances for helpfulness and 0.3M instances for safety. In comparison to the initial version, we improve the data quality to mitigate hallucinatory responses and enhance writing proficiency. We fine-tune DeepSeek-V2 with 2 epochs, and the learning rate is set to $5 \times 10^{-6}$. For the evaluation of DeepSeek-V2 Chat (SFT), we mainly include generation-based benchmarks, except for several representative multiple-choice tasks (MMLU and ARC). We also conduct an instruction-following evaluation (IFEval) \[62\] for DeepSeek-V2 Chat (SFT), using prompt-level loose accuracy as the metric. Moreover, we employ LiveCodeBench \[26\] questions from September 1st, 2023 to April 1st, 2024 to evaluate chat models. In addition to the standard benchmarks, we further evaluate our model on open-ended conversation benchmarks including MT-Bench \[59\], AlpacaEval 2.0 \[15\], and AlignBench \[34\]. For comparison, we also evaluate Qwen1.5 72B Chat, LLaMA-3-70B Instruct, and Mistral-8x22B Instruct in our evaluation framework and settings. As for DeepSeek 67B Chat, we directly refer to the evaluation results reported in our previous release.
+Building upon our prior research [13], we curate our instruction tuning datasets to include 1.5M instances, comprising 1.2M instances for helpfulness and 0.3M instances for safety. In comparison to the initial version, we improve the data quality to mitigate hallucinatory responses and enhance writing proficiency. We fine-tune DeepSeek-V2 with 2 epochs, and the learning rate is set to $5 \times 10^{-6}$. For the evaluation of DeepSeek-V2 Chat (SFT), we mainly include generation-based benchmarks, except for several representative multiple-choice tasks (MMLU and ARC). We also conduct an instruction-following evaluation (IFEval) [62] for DeepSeek-V2 Chat (SFT), using prompt-level loose accuracy as the metric. Moreover, we employ LiveCodeBench [26] questions from September 1st, 2023 to April 1st, 2024 to evaluate chat models. In addition to the standard benchmarks, we further evaluate our model on open-ended conversation benchmarks including MT-Bench [59], AlpacaEval 2.0 [15], and AlignBench [34]. For comparison, we also evaluate Qwen1.5 72B Chat, LLaMA-3-70B Instruct, and Mistral-8x22B Instruct in our evaluation framework and settings. As for DeepSeek 67B Chat, we directly refer to the evaluation results reported in our previous release.
 
 ## 4.2 Reinforcement Learning
 
@@ -292,34 +343,50 @@ In order to further unlock the potential of DeepSeek-V2 and align it with human 
 
 #### Reinforcement Learning Algorithm.
 
-In order to save the training costs of RL, we adopt Group Relative Policy Optimization (GRPO) \[45\], which foregoes the critic model that is typically with the same size as the policy model, and estimates the baseline from group scores instead. Specifically, for each question $q$, GRPO samples a group of outputs $\{o_1, o_2, \cdots, o_G\}$ from the old policy $\pi_{\theta_{old}}$ and then optimizes the policy model $\pi_{\theta}$ by maximizing the following objective: $$\begin{equation}
+In order to save the training costs of RL, we adopt Group Relative Policy Optimization (GRPO) [45], which foregoes the critic model that is typically with the same size as the policy model, and estimates the baseline from group scores instead. Specifically, for each question $q$, GRPO samples a group of outputs $\{o_1, o_2, \cdots, o_G\}$ from the old policy $\pi_{\theta_{old}}$ and then optimizes the policy model $\pi_{\theta}$ by maximizing the following objective:
+
+$$
 \begin{split}
-    \mathcal{J}_{GRPO}(\theta) &= \mathbb{E}{[q \sim P(Q), \{o_i\}_{i=1}^G \sim \pi_{\theta_{old}}(O|q)]}  \\
-    & \frac{1}{G}\sum_{i=1}^G \left( \min \left( \frac{\pi_\theta(o_i |q)}{\pi_{\theta_{old}}(o_i |q)} A_i, \text{clip} \left( \frac{\pi_\theta(o_i |q)}{\pi_{\theta_{old}}(o_i |q)}, 1 - \varepsilon, 1 + \varepsilon\right)  A_i \right) - \beta \mathbb{D}_{KL}\left(\pi_{\theta} || \pi_{ref}\right)\right) ,
+    \mathcal{J}_{GRPO}(\theta) &= \mathbb{E}_{[q \sim P(Q), \{o_i\}_{i=1}^G \sim \pi_{\theta_{old}}(O|q)]} \\
+    & \frac{1}{G}\sum_{i=1}^G \left( \min \left( \frac{\pi_\theta(o_i |q)}{\pi_{\theta_{old}}(o_i |q)} A_i, \text{clip} \left( \frac{\pi_\theta(o_i |q)}{\pi_{\theta_{old}}(o_i |q)}, 1 - \varepsilon, 1 + \varepsilon\right) A_i \right) - \beta \mathbb{D}_{KL}\left(\pi_{\theta} \| \pi_{ref}\right)\right) ,
 \end{split}
-\end{equation}$$ $$\begin{equation}
-    \mathbb{D}_{KL}\left(\pi_{\theta} || \pi_{ref}\right) = \frac{\pi_{ref}(o_i|q)}{\pi_{\theta}(o_i|q)}- \log\frac{\pi_{ref}(o_i|q)}{\pi_{\theta}(o_i|q)} - 1,
-\end{equation}$$ where $\varepsilon$ and $\beta$ are hyper-parameters; and $A_i$ is the advantage, computed using a group of rewards $\{r_1, r_2, \ldots, r_G\}$ corresponding to the outputs within each group: $$\begin{equation}
-    A_i = \frac{r_i - {\mathrm mean(\{r_1, r_2, \cdots, r_G\})}}{{\mathrm std(\{r_1, r_2, \cdots, r_G\})}}.
-\end{equation}$$
+$$
+
+$$
+\mathbb{D}_{KL}\left(\pi_{\theta} \| \pi_{ref}\right) = \frac{\pi_{ref}(o_i|q)}{\pi_{\theta}(o_i|q)}- \log\frac{\pi_{ref}(o_i|q)}{\pi_{\theta}(o_i|q)} - 1,
+$$
+
+where $\varepsilon$ and $\beta$ are hyper-parameters; and $A_i$ is the advantage, computed using a group of rewards $\{r_1, r_2, \ldots, r_G\}$ corresponding to the outputs within each group:
+
+$$
+A_i = \frac{r_i - \mathrm{mean}(\{r_1, r_2, \cdots, r_G\})}{\mathrm{std}(\{r_1, r_2, \cdots, r_G\})}.
+$$
 
 #### Training Strategy.
 
-In our preliminary experiments, we find that the RL training on reasoning data, such as code and math prompts, exhibits unique characteristics that are distinct from the training on general data. For example, the mathematical and coding abilities of our model can keep improving over a longer period of training steps. Therefore, we employ a two-stage RL training strategy, which first performs reasoning alignment, and then performs human preference alignment. In the first reasoning alignment stage, we train a reward model $RM_{reasoning}$ for code and math reasoning tasks, and optimize the policy model with the feedback of $RM_{reasoning}$: $$\begin{equation}
-    r_i=RM_{reasoning}(o_i).
-\end{equation}$$ In the second human preference alignment stage, we adopt a multi-reward framework, which acquires rewards from a helpful reward model $RM_{helpful}$, a safety reward model $RM_{safety}$, and a rule-based reward model $RM_{rule}$. The final reward of a response $o_i$ is $$\begin{equation}
-    r_i = c_1 \cdot RM_{helpful}(o_i) + c_2 \cdot RM_{safety}(o_i) + c_3 \cdot RM_{rule}(o_i),
-\end{equation}$$ where $c_1$, $c_2$, and $c_3$ are corresponding coefficients.
+In our preliminary experiments, we find that the RL training on reasoning data, such as code and math prompts, exhibits unique characteristics that are distinct from the training on general data. For example, the mathematical and coding abilities of our model can keep improving over a longer period of training steps. Therefore, we employ a two-stage RL training strategy, which first performs reasoning alignment, and then performs human preference alignment. In the first reasoning alignment stage, we train a reward model $RM_{reasoning}$ for code and math reasoning tasks, and optimize the policy model with the feedback of $RM_{reasoning}$:
+
+$$
+r_i = RM_{reasoning}(o_i).
+$$
+
+In the second human preference alignment stage, we adopt a multi-reward framework, which acquires rewards from a helpful reward model $RM_{helpful}$, a safety reward model $RM_{safety}$, and a rule-based reward model $RM_{rule}$. The final reward of a response $o_i$ is
+
+$$
+r_i = c_1 \cdot RM_{helpful}(o_i) + c_2 \cdot RM_{safety}(o_i) + c_3 \cdot RM_{rule}(o_i),
+$$
+
+where $c_1$, $c_2$, and $c_3$ are corresponding coefficients.
 
 In order to obtain reliable reward models that play crucial roles in the RL training, we carefully collect preference data, and meticulously conduct quality filtering and proportion adjustments. We obtain code preference data based on compiler-feedback, and mathematical preference data based on the ground-truth labels. For reward model training, we initialize the reward models with DeepSeek-V2 Chat (SFT) and train them with either a point-wise or a pair-wise loss. In our experiments, we observe that the RL training can fully tap into and activate the potential of our model, enabling it to select the correct and satisfactory answer from possible responses.
 
 #### Optimizations for Training Efficiency.
 
-Conducting RL training on extremely large models places high demands on the training framework. It requires careful engineering optimization to manage the GPU memory and RAM pressure, and meanwhile maintain a fast training speed. For this goal, we implement the following engineering optimizations. (1) Firstly, we propose a hybrid engine that adopts different parallel strategies for training and inference respectively to achieve higher GPU utilization. (2) Secondly, we leverage vLLM \[29\] with large batch sizes as our inference backend to accelerate the inference speed. (3) Thirdly, we carefully design a scheduling strategy for offloading models to CPUs and loading models back to GPUs, which achieves a near-optimal balance between the training speed and memory consumption.
+Conducting RL training on extremely large models places high demands on the training framework. It requires careful engineering optimization to manage the GPU memory and RAM pressure, and meanwhile maintain a fast training speed. For this goal, we implement the following engineering optimizations. (1) Firstly, we propose a hybrid engine that adopts different parallel strategies for training and inference respectively to achieve higher GPU utilization. (2) Secondly, we leverage vLLM [29] with large batch sizes as our inference backend to accelerate the inference speed. (3) Thirdly, we carefully design a scheduling strategy for offloading models to CPUs and loading models back to GPUs, which achieves a near-optimal balance between the training speed and memory consumption.
 
 ## 4.3 Evaluation Results
 
-**Evaluations on Standard Benchmarks.** Initially, we evaluate DeepSeek-V2 Chat (SFT) and DeepSeek-V2 Chat (RL) on standard benchmarks. Notably, DeepSeek-V2 Chat (SFT) demonstrates substantial improvements in GSM8K, MATH, and HumanEval evaluations compared with its base version. This progress can be attributed to the inclusion of our SFT data, which comprises a considerable volume of math and code related content. In addition, DeepSeek-V2 Chat (RL) further boosts the performance on math and code benchmarks. We show more code and math evaluations in Appendix F.
+**Evaluations on Standard Benchmarks.** Initially, we evaluate DeepSeek-V2 Chat (SFT) and DeepSeek-V2 Chat (RL) on standard benchmarks. Notably, DeepSeek-V2 Chat (SFT) demonstrates substantial improvements in GSM8K, MATH, and HumanEval evaluations compared with its base version. This progress can be attributed to the inclusion of our SFT data, which comprises a considerable volume of math and code related content. In addition, DeepSeek-V2 Chat (RL) further boosts the performance on math and code benchmarks. We show more code and math evaluations in Appendix F.
 
 As for the comparisons with other models, we first compare DeepSeek-V2 Chat (SFT) with Qwen1.5 72B Chat, and find that DeepSeek-V2 Chat (SFT) surpasses Qwen1.5 72B Chat on almost all of English, math, and code benchmarks. On Chinese benchmarks, DeepSeek-V2 Chat (SFT) demonstrates slightly lower scores than Qwen1.5 72B Chat on multi-subject multiple-choice tasks, consistent with the performance observed from their base versions. When compared with the state-of-the-art open-source MoE model, Mixtral 8x22B Instruct, DeepSeek-V2 Chat (SFT) exhibits better performance on most benchmarks, except for NaturalQuestions and IFEval. Furthermore, in comparison to the state-of-the-art open-source model LLaMA3 70B Chat, DeepSeek-V2 Chat (SFT) shows similar performance in code and math related benchmarks. LLaMA3 70B Chat exhibits better performance on MMLU and IFEval, while DeepSeek-V2 Chat (SFT) showcases stronger performance on Chinese tasks. Ultimately, DeepSeek-V2 Chat (RL) demonstrates further enhanced performance in both mathematical and coding tasks compared with DeepSeek-V2 Chat (SFT). These comparisons highlight the strengths of DeepSeek-V2 Chat in relation to other language models in various domains and languages.
 
@@ -353,20 +420,20 @@ As for the comparisons with other models, we first compare DeepSeek-V2 Chat (SFT
 
 Table 3: Comparison among DeepSeek-V2 Chat (SFT), DeepSeek-V2 Chat (RL), and other representative open-source chat models. Regarding TriviaQA and NaturalQuestions, it is worth noting that chat models, such as LLaMA3 70B Instruct, might not strictly adhere to the format constraints typically specified in the few-shot setting. Consequently, this can lead to underestimation of certain models in our evaluation framework.
 
-**Evaluations on Open-Ended Generation.** We proceed with additional evaluations of our models on open-ended conversation benchmarks. For English open-ended conversation generation, we utilize MT-Bench and AlpacaEval 2.0 as the benchmarks. Evaluation results presented in Table 4 demonstrate a significant performance advantage of DeepSeek-V2 Chat (RL) over DeepSeek-V2 Chat (SFT). This outcome showcases the effectiveness of our RL training in achieving improved alignment. In comparison to other open-source models, DeepSeek-V2 Chat (RL) demonstrates superior performance over Mistral 8x22B Instruct and Qwen1.5 72B Chat on both benchmarks. When compared with LLaMA3 70B Instruct, DeepSeek-V2 Chat (RL) showcases competitive performance on MT-Bench and notably outperforms it on AlpacaEval 2.0. These results highlight the strong performance of DeepSeek-V2 Chat (RL) in generating high-quality and contextually relevant responses, particularly in instruction-based conversation tasks.
+**Evaluations on Open-Ended Generation.** We proceed with additional evaluations of our models on open-ended conversation benchmarks. For English open-ended conversation generation, we utilize MT-Bench and AlpacaEval 2.0 as the benchmarks. Evaluation results presented in Table 4 demonstrate a significant performance advantage of DeepSeek-V2 Chat (RL) over DeepSeek-V2 Chat (SFT). This outcome showcases the effectiveness of our RL training in achieving improved alignment. In comparison to other open-source models, DeepSeek-V2 Chat (RL) demonstrates superior performance over Mistral 8x22B Instruct and Qwen1.5 72B Chat on both benchmarks. When compared with LLaMA3 70B Instruct, DeepSeek-V2 Chat (RL) showcases competitive performance on MT-Bench and notably outperforms it on AlpacaEval 2.0. These results highlight the strong performance of DeepSeek-V2 Chat (RL) in generating high-quality and contextually relevant responses, particularly in instruction-based conversation tasks.
 
-|          **Model**          | **MT-Bench** | **AlpacaEval 2.0** |
-|:---------------------------:|:------------:|:------------------:|
-|      DeepSeek 67B Chat      |     8.35     |        16.6        |
-| Mistral 8x22B Instruct v0.1 |     8.66     |        30.9        |
-|      Qwen1.5 72B Chat       |     8.61     |        36.6        |
-|     LLaMA3 70B Instruct     |   **8.95**   |        34.4        |
-|   DeepSeek-V2 Chat (SFT)    |     8.62     |        30.0        |
-|    DeepSeek-V2 Chat (RL)    |   **8.97**   |      **38.9**      |
+| **Model** | **MT-Bench** | **AlpacaEval 2.0** |
+|:--:|:--:|:--:|
+| DeepSeek 67B Chat | 8.35 | 16.6 |
+| Mistral 8x22B Instruct v0.1 | 8.66 | 30.9 |
+| Qwen1.5 72B Chat | 8.61 | 36.6 |
+| LLaMA3 70B Instruct | **8.95** | 34.4 |
+| DeepSeek-V2 Chat (SFT) | 8.62 | 30.0 |
+| DeepSeek-V2 Chat (RL) | **8.97** | **38.9** |
 
 Table 4: English open-ended conversation evaluations. For AlpacaEval 2.0, we use the length-controlled win rate as the metric.
 
-In addition, we evaluate the Chinese open-ended generation capability based on AlignBench. As presented in Table 5, DeepSeek-V2 Chat (RL) exhibits a slight advantage over DeepSeek-V2 Chat (SFT). Notably, DeepSeek-V2 Chat (SFT) surpasses all open-source Chinese models by a significant margin. It significantly outperforms the second-best open-source model, Qwen1.5 72B Chat on both Chinese reasoning and language. Moreover, both DeepSeek-V2 Chat (SFT) and DeepSeek-V2 Chat (RL) outperform GPT-4-0613 and ERNIEBot 4.0, solidifying the position of our models in the top-tier LLMs that support Chinese. Specifically, DeepSeek-V2 Chat (RL) shows remarkable performance in Chinese language understanding, which outperforms all models including GPT-4-Turbo-1106-Preview. On the other hand, the reasoning capability of DeepSeek-V2 Chat (RL) still lags behind giant models, such as Erniebot-4.0 and GPT-4s.
+In addition, we evaluate the Chinese open-ended generation capability based on AlignBench. As presented in Table 5, DeepSeek-V2 Chat (RL) exhibits a slight advantage over DeepSeek-V2 Chat (SFT). Notably, DeepSeek-V2 Chat (SFT) surpasses all open-source Chinese models by a significant margin. It significantly outperforms the second-best open-source model, Qwen1.5 72B Chat on both Chinese reasoning and language. Moreover, both DeepSeek-V2 Chat (SFT) and DeepSeek-V2 Chat (RL) outperform GPT-4-0613 and ERNIEBot 4.0, solidifying the position of our models in the top-tier LLMs that support Chinese. Specifically, DeepSeek-V2 Chat (RL) shows remarkable performance in Chinese language understanding, which outperforms all models including GPT-4-Turbo-1106-Preview. On the other hand, the reasoning capability of DeepSeek-V2 Chat (RL) still lags behind giant models, such as Erniebot-4.0 and GPT-4s.
 
 <table>
 <thead>
@@ -403,106 +470,16 @@ In addition, we evaluate the Chinese open-ended generation capability based on A
 <tr>
 <td style="text-align: left;">模型</td>
 <td style="text-align: center;">总分</td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">推理</td>
-</tr>
-<tr>
-<td style="text-align: center;">总分</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">数学</td>
-</tr>
-<tr>
-<td style="text-align: center;">计算</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">逻辑</td>
-</tr>
-<tr>
-<td style="text-align: center;">推理</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">语言</td>
-</tr>
-<tr>
-<td style="text-align: center;">总分</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">基本</td>
-</tr>
-<tr>
-<td style="text-align: center;">任务</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">中文</td>
-</tr>
-<tr>
-<td style="text-align: center;">理解</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">综合</td>
-</tr>
-<tr>
-<td style="text-align: center;">问答</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">文本</td>
-</tr>
-<tr>
-<td style="text-align: center;">写作</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">角色</td>
-</tr>
-<tr>
-<td style="text-align: center;">扮演</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">专业</td>
-</tr>
-<tr>
-<td style="text-align: center;">能力</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">推理<br>总分</td>
+<td style="text-align: center;">数学<br>计算</td>
+<td style="text-align: center;">逻辑<br>推理</td>
+<td style="text-align: center;">语言<br>总分</td>
+<td style="text-align: center;">基本<br>任务</td>
+<td style="text-align: center;">中文<br>理解</td>
+<td style="text-align: center;">综合<br>问答</td>
+<td style="text-align: center;">文本<br>写作</td>
+<td style="text-align: center;">角色<br>扮演</td>
+<td style="text-align: center;">专业<br>能力</td>
 </tr>
 <tr>
 <td style="text-align: left;">GPT-4-1106-Preview</td>
@@ -861,11 +838,11 @@ In addition, we evaluate the Chinese open-ended generation capability based on A
 
 #### Amount of SFT Data.
 
-The discussion surrounding the necessity of a large SFT corpus has been a topic of intense debate. Previous works \[55, 61\] argue that fewer than 10K instances of SFT data are enough to produce satisfactory results. However, in our experiments, we observe a significant performance decline on the IFEval benchmark if we use fewer than 10K instances. A possible explanation is that, a language model necessitates a certain amount of data to develop specific skills. Although the requisite data amount may diminish with the model size increasing, it cannot be entirely eliminated. Our observation underscores the critical need for sufficient data to equip an LLM with desired capabilities. Moreover, the quality of SFT data is also crucial, especially for tasks involving writing or open-ended questions.
+The discussion surrounding the necessity of a large SFT corpus has been a topic of intense debate. Previous works [55, 61] argue that fewer than 10K instances of SFT data are enough to produce satisfactory results. However, in our experiments, we observe a significant performance decline on the IFEval benchmark if we use fewer than 10K instances. A possible explanation is that, a language model necessitates a certain amount of data to develop specific skills. Although the requisite data amount may diminish with the model size increasing, it cannot be entirely eliminated. Our observation underscores the critical need for sufficient data to equip an LLM with desired capabilities. Moreover, the quality of SFT data is also crucial, especially for tasks involving writing or open-ended questions.
 
 #### Alignment Tax of Reinforcement Learning.
 
-During human preference alignment, we observe a significant performance enhancement on the open-ended generation benchmarks, in terms of the scores rated by both AI and human evaluators. However, we also notice a phenomenon of “alignment tax” \[39\], i.e., the alignment process can negatively impact the performance on some standard benchmarks such as BBH. In order to alleviate the alignment tax, during the RL stage, we make significant efforts in data processing and improving training strategies, finally achieving a tolerable trade-off between the performance on standard and open-ended benchmarks. Exploring how to align a model with human preferences without compromising its general performance presents a valuable direction for future research.
+During human preference alignment, we observe a significant performance enhancement on the open-ended generation benchmarks, in terms of the scores rated by both AI and human evaluators. However, we also notice a phenomenon of “alignment tax” [39], i.e., the alignment process can negatively impact the performance on some standard benchmarks such as BBH. In order to alleviate the alignment tax, during the RL stage, we make significant efforts in data processing and improving training strategies, finally achieving a tolerable trade-off between the performance on standard and open-ended benchmarks. Exploring how to align a model with human preferences without compromising its general performance presents a valuable direction for future research.
 
 #### Online Reinforcement Learning.
 
@@ -897,7 +874,7 @@ DeepSeek will continuously invest in open-source large models with longtermism, 
 
 [5] J. Bai, S. Bai, Y. Chu, Z. Cui, K. Dang, X. Deng, Y. Fan, W. Ge, Y. Han, F. Huang, B. Hui, L. Ji, M. Li, J. Lin, R. Lin, D. Liu, G. Liu, C. Lu, K. Lu, J. Ma, R. Men, X. Ren, X. Ren, C. Tan, S. Tan, J. Tu, P. Wang, S. Wang, W. Wang, S. Wu, B. Xu, J. Xu, A. Yang, H. Yang, J. Yang, S. Yang, Y. Yao, B. Yu, H. Yuan, Z. Yuan, J. Zhang, X. Zhang, Y. Zhang, Z. Zhang, C. Zhou, J. Zhou, X. Zhou, and T. Zhu. Qwen technical report. *arXiv preprint arXiv:2309.16609*, 2023.
 
-[6] Y. Bisk, R. Zellers, R. L. Bras, J. Gao, and Y. Choi. reasoning about physical commonsense in natural language. In *The Thirty-Fourth AAAI Conference on Artificial Intelligence, AAAI 2020, The Thirty-Second Innovative Applications of Artificial Intelligence Conference, IAAI 2020, The Tenth AAAI Symposium on Educational Advances in Artificial Intelligence, EAAI 2020, New York, NY, USA, February 7-12, 2020*, pages 7432–7439. AAAI Press, 2020. . URL <https://doi.org/10.1609/aaai.v34i05.6239>.
+[6] Y. Bisk, R. Zellers, R. L. Bras, J. Gao, and Y. Choi. PIQA: reasoning about physical commonsense in natural language. In *The Thirty-Fourth AAAI Conference on Artificial Intelligence, AAAI 2020, The Thirty-Second Innovative Applications of Artificial Intelligence Conference, IAAI 2020, The Tenth AAAI Symposium on Educational Advances in Artificial Intelligence, EAAI 2020, New York, NY, USA, February 7-12, 2020*, pages 7432–7439. AAAI Press, 2020. . URL <https://doi.org/10.1609/aaai.v34i05.6239>.
 
 [7] M. Chen, J. Tworek, H. Jun, Q. Yuan, H. P. de Oliveira Pinto, J. Kaplan, H. Edwards, Y. Burda, N. Joseph, G. Brockman, A. Ray, R. Puri, G. Krueger, M. Petrov, H. Khlaaf, G. Sastry, P. Mishkin, B. Chan, S. Gray, N. Ryder, M. Pavlov, A. Power, L. Kaiser, M. Bavarian, C. Winter, P. Tillet, F. P. Such, D. Cummings, M. Plappert, F. Chantzis, E. Barnes, A. Herbert-Voss, W. H. Guss, A. Nichol, A. Paino, N. Tezak, J. Tang, I. Babuschkin, S. Balaji, S. Jain, W. Saunders, C. Hesse, A. N. Carr, J. Leike, J. Achiam, V. Misra, E. Morikawa, A. Radford, M. Knight, M. Brundage, M. Murati, K. Mayer, P. Welinder, B. McGrew, D. Amodei, S. McCandlish, I. Sutskever, and W. Zaremba. Evaluating large language models trained on code. *CoRR*, abs/2107.03374, 2021. URL <https://arxiv.org/abs/2107.03374>.
 
@@ -905,7 +882,7 @@ DeepSeek will continuously invest in open-source large models with longtermism, 
 
 [9] K. Cobbe, V. Kosaraju, M. Bavarian, M. Chen, H. Jun, L. Kaiser, M. Plappert, J. Tworek, J. Hilton, R. Nakano, et al. Training verifiers to solve math word problems. *arXiv preprint arXiv:2110.14168*, 2021.
 
-[10] Y. Cui, T. Liu, W. Che, L. Xiao, Z. Chen, W. Ma, S. Wang, and G. Hu. A span-extraction dataset for Chinese machine reading comprehension. In K. Inui, J. Jiang, V. Ng, and X. Wan, editors, *Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)*, pages 5883–5889, Hong Kong, China, Nov. 2019. Association for Computational Linguistics. . URL <https://aclanthology.org/D19-1600>.
+[10] Y. Cui, T. Liu, W. Che, L. Xiao, Z. Chen, W. Ma, S. Wang, and G. Hu. CMRC 2018: A span-extraction dataset for Chinese machine reading comprehension. In K. Inui, J. Jiang, V. Ng, and X. Wan, editors, *Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)*, pages 5883–5889, Hong Kong, China, Nov. 2019. Association for Computational Linguistics. . URL <https://aclanthology.org/D19-1600>.
 
 [11] D. Dai, C. Deng, C. Zhao, R. X. Xu, H. Gao, D. Chen, J. Li, W. Zeng, X. Yu, Y. Wu, Z. Xie, Y. K. Li, P. Huang, F. Luo, C. Ruan, Z. Sui, and W. Liang. Deepseekmoe: Towards ultimate expert specialization in mixture-of-experts language models. *CoRR*, abs/2401.06066, 2024. URL <https://doi.org/10.48550/arXiv.2401.06066>.
 
@@ -913,7 +890,7 @@ DeepSeek will continuously invest in open-source large models with longtermism, 
 
 [13] DeepSeek-AI. Deepseek LLM: scaling open-source language models with longtermism. *CoRR*, abs/2401.02954, 2024. URL <https://doi.org/10.48550/arXiv.2401.02954>.
 
-[14] D. Dua, Y. Wang, P. Dasigi, G. Stanovsky, S. Singh, and M. Gardner. A reading comprehension benchmark requiring discrete reasoning over paragraphs. In J. Burstein, C. Doran, and T. Solorio, editors, *Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, NAACL-HLT 2019, Minneapolis, MN, USA, June 2-7, 2019, Volume 1 (Long and Short Papers)*, pages 2368–2378. Association for Computational Linguistics, 2019. . URL <https://doi.org/10.18653/v1/n19-1246>.
+[14] D. Dua, Y. Wang, P. Dasigi, G. Stanovsky, S. Singh, and M. Gardner. DROP: A reading comprehension benchmark requiring discrete reasoning over paragraphs. In J. Burstein, C. Doran, and T. Solorio, editors, *Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, NAACL-HLT 2019, Minneapolis, MN, USA, June 2-7, 2019, Volume 1 (Long and Short Papers)*, pages 2368–2378. Association for Computational Linguistics, 2019. . URL <https://doi.org/10.18653/v1/n19-1246>.
 
 [15] Y. Dubois, B. Galambosi, P. Liang, and T. B. Hashimoto. Length-controlled alpacaeval: A simple way to debias automatic evaluators. *arXiv preprint arXiv:2404.04475*, 2024.
 
@@ -935,21 +912,21 @@ DeepSeek will continuously invest in open-source large models with longtermism, 
 
 [24] S. Hu, Y. Tu, X. Han, C. He, G. Cui, X. Long, Z. Zheng, Y. Fang, Y. Huang, W. Zhao, et al. Minicpm: Unveiling the potential of small language models with scalable training strategies. *arXiv preprint arXiv:2404.06395*, 2024.
 
-[25] Y. Huang, Y. Bai, Z. Zhu, J. Zhang, J. Zhang, T. Su, J. Liu, C. Lv, Y. Zhang, J. Lei, et al. : A multi-level multi-discipline chinese evaluation suite for foundation models. *arXiv preprint arXiv:2305.08322*, 2023.
+[25] Y. Huang, Y. Bai, Z. Zhu, J. Zhang, J. Zhang, T. Su, J. Liu, C. Lv, Y. Zhang, J. Lei, et al. C-Eval: A multi-level multi-discipline chinese evaluation suite for foundation models. *arXiv preprint arXiv:2305.08322*, 2023.
 
 [26] N. Jain, K. Han, A. Gu, W.-D. Li, F. Yan, T. Zhang, S. Wang, A. Solar-Lezama, K. Sen, and I. Stoica. Livecodebench: Holistic and contamination free evaluation of large language models for code. *arXiv preprint arXiv:2403.07974*, 2024.
 
-[27] M. Joshi, E. Choi, D. Weld, and L. Zettlemoyer. riviaQA: A large scale distantly supervised challenge dataset for reading comprehension. In R. Barzilay and M.-Y. Kan, editors, *Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 1601–1611, Vancouver, Canada, July 2017. Association for Computational Linguistics. . URL <https://aclanthology.org/P17-1147>.
+[27] M. Joshi, E. Choi, D. Weld, and L. Zettlemoyer. TriviaQA: A large scale distantly supervised challenge dataset for reading comprehension. In R. Barzilay and M.-Y. Kan, editors, *Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 1601–1611, Vancouver, Canada, July 2017. Association for Computational Linguistics. . URL <https://aclanthology.org/P17-1147>.
 
 [28] T. Kwiatkowski, J. Palomaki, O. Redfield, M. Collins, A. P. Parikh, C. Alberti, D. Epstein, I. Polosukhin, J. Devlin, K. Lee, K. Toutanova, L. Jones, M. Kelcey, M. Chang, A. M. Dai, J. Uszkoreit, Q. Le, and S. Petrov. Natural questions: a benchmark for question answering research. *Trans. Assoc. Comput. Linguistics*, 7: 452–466, 2019. . URL <https://doi.org/10.1162/tacl_a_00276>.
 
 [29] W. Kwon, Z. Li, S. Zhuang, Y. Sheng, L. Zheng, C. H. Yu, J. E. Gonzalez, H. Zhang, and I. Stoica. Efficient memory management for large language model serving with pagedattention. In *Proceedings of the ACM SIGOPS 29th Symposium on Operating Systems Principles*, 2023.
 
-[30] G. Lai, Q. Xie, H. Liu, Y. Yang, and E. H. Hovy. large-scale reading comprehension dataset from examinations. In M. Palmer, R. Hwa, and S. Riedel, editors, *Proceedings of the 2017 Conference on Empirical Methods in Natural Language Processing, EMNLP 2017, Copenhagen, Denmark, September 9-11, 2017*, pages 785–794. Association for Computational Linguistics, 2017. . URL <https://doi.org/10.18653/v1/d17-1082>.
+[30] G. Lai, Q. Xie, H. Liu, Y. Yang, and E. H. Hovy. RACE: large-scale reading comprehension dataset from examinations. In M. Palmer, R. Hwa, and S. Riedel, editors, *Proceedings of the 2017 Conference on Empirical Methods in Natural Language Processing, EMNLP 2017, Copenhagen, Denmark, September 9-11, 2017*, pages 785–794. Association for Computational Linguistics, 2017. . URL <https://doi.org/10.18653/v1/d17-1082>.
 
 [31] D. Lepikhin, H. Lee, Y. Xu, D. Chen, O. Firat, Y. Huang, M. Krikun, N. Shazeer, and Z. Chen. Gshard: Scaling giant models with conditional computation and automatic sharding. In *9th International Conference on Learning Representations, ICLR 2021*. OpenReview.net, 2021. URL <https://openreview.net/forum?id=qrwe7XHTmYb>.
 
-[32] H. Li, Y. Zhang, F. Koto, Y. Yang, H. Zhao, Y. Gong, N. Duan, and T. Baldwin. : Measuring massive multitask language understanding in Chinese. *arXiv preprint arXiv:2306.09212*, 2023.
+[32] H. Li, Y. Zhang, F. Koto, Y. Yang, H. Zhao, Y. Gong, N. Duan, and T. Baldwin. CMMLU: Measuring massive multitask language understanding in Chinese. *arXiv preprint arXiv:2306.09212*, 2023.
 
 [33] W. Li, F. Qi, M. Sun, X. Yi, and J. Zhang. Ccpm: A chinese classical poetry matching dataset, 2021.
 
@@ -961,7 +938,7 @@ DeepSeek will continuously invest in open-source large models with longtermism, 
 
 [37] OpenAI. Introducing ChatGPT, 2022. URL <https://openai.com/blog/chatgpt>.
 
-[38] OpenAI. technical report. *arXiv preprint arXiv:2303.08774*, 2023.
+[38] OpenAI. GPT-4 technical report. *arXiv preprint arXiv:2303.08774*, 2023.
 
 [39] L. Ouyang, J. Wu, X. Jiang, D. Almeida, C. Wainwright, P. Mishkin, C. Zhang, S. Agarwal, K. Slama, A. Ray, et al. Training language models to follow instructions with human feedback. *Advances in neural information processing systems*, 35: 27730–27744, 2022.
 
@@ -993,11 +970,11 @@ DeepSeek will continuously invest in open-source large models with longtermism, 
 
 [53] T. Wei, J. Luan, W. Liu, S. Dong, and B. Wang. Cmath: Can your language model pass chinese elementary school math test?, 2023.
 
-[54] L. Xu, H. Hu, X. Zhang, L. Li, C. Cao, Y. Li, Y. Xu, K. Sun, D. Yu, C. Yu, Y. Tian, Q. Dong, W. Liu, B. Shi, Y. Cui, J. Li, J. Zeng, R. Wang, W. Xie, Y. Li, Y. Patterson, Z. Tian, Y. Zhang, H. Zhou, S. Liu, Z. Zhao, Q. Zhao, C. Yue, X. Zhang, Z. Yang, K. Richardson, and Z. Lan. A chinese language understanding evaluation benchmark. In D. Scott, N. Bel, and C. Zong, editors, *Proceedings of the 28th International Conference on Computational Linguistics, COLING 2020, Barcelona, Spain (Online), December 8-13, 2020*, pages 4762–4772. International Committee on Computational Linguistics, 2020. . URL <https://doi.org/10.18653/v1/2020.coling-main.419>.
+[54] L. Xu, H. Hu, X. Zhang, L. Li, C. Cao, Y. Li, Y. Xu, K. Sun, D. Yu, C. Yu, Y. Tian, Q. Dong, W. Liu, B. Shi, Y. Cui, J. Li, J. Zeng, R. Wang, W. Xie, Y. Li, Y. Patterson, Z. Tian, Y. Zhang, H. Zhou, S. Liu, Z. Zhao, Q. Zhao, C. Yue, X. Zhang, Z. Yang, K. Richardson, and Z. Lan. CLUE: A chinese language understanding evaluation benchmark. In D. Scott, N. Bel, and C. Zong, editors, *Proceedings of the 28th International Conference on Computational Linguistics, COLING 2020, Barcelona, Spain (Online), December 8-13, 2020*, pages 4762–4772. International Committee on Computational Linguistics, 2020. . URL <https://doi.org/10.18653/v1/2020.coling-main.419>.
 
 [55] A. Young, B. Chen, C. Li, C. Huang, G. Zhang, G. Zhang, H. Li, J. Zhu, J. Chen, J. Chang, et al. Yi: Open foundation models by 01. ai. *arXiv preprint arXiv:2403.04652*, 2024.
 
-[56] R. Zellers, A. Holtzman, Y. Bisk, A. Farhadi, and Y. Choi. : Can a machine really finish your sentence? In A. Korhonen, D. R. Traum, and L. Màrquez, editors, *Proceedings of the 57th Conference of the Association for Computational Linguistics, ACL 2019, Florence, Italy, July 28- August 2, 2019, Volume 1: Long Papers*, pages 4791–4800. Association for Computational Linguistics, 2019. . URL <https://doi.org/10.18653/v1/p19-1472>.
+[56] R. Zellers, A. Holtzman, Y. Bisk, A. Farhadi, and Y. Choi. HellaSwag: Can a machine really finish your sentence? In A. Korhonen, D. R. Traum, and L. Màrquez, editors, *Proceedings of the 57th Conference of the Association for Computational Linguistics, ACL 2019, Florence, Italy, July 28- August 2, 2019, Volume 1: Long Papers*, pages 4791–4800. Association for Computational Linguistics, 2019. . URL <https://doi.org/10.18653/v1/p19-1472>.
 
 [57] Y. Zhao, C. Lin, K. Zhu, Z. Ye, L. Chen, S. Zheng, L. Ceze, A. Krishnamurthy, T. Chen, and B. Kasikci. Atom: Low-bit quantization for efficient and accurate LLM serving. *CoRR*, abs/2310.19102, 2023. URL <https://doi.org/10.48550/arXiv.2310.19102>.
 
@@ -1005,7 +982,7 @@ DeepSeek will continuously invest in open-source large models with longtermism, 
 
 [59] L. Zheng, W.-L. Chiang, Y. Sheng, S. Zhuang, Z. Wu, Y. Zhuang, Z. Lin, Z. Li, D. Li, E. P. Xing, H. Zhang, J. E. Gonzalez, and I. Stoica. Judging llm-as-a-judge with mt-bench and chatbot arena, 2023.
 
-[60] W. Zhong, R. Cui, Y. Guo, Y. Liang, S. Lu, Y. Wang, A. Saied, W. Chen, and N. Duan. : A human-centric benchmark for evaluating foundation models. *CoRR*, abs/2304.06364, 2023. . URL <https://doi.org/10.48550/arXiv.2304.06364>.
+[60] W. Zhong, R. Cui, Y. Guo, Y. Liang, S. Lu, Y. Wang, A. Saied, W. Chen, and N. Duan. AGIEval: A human-centric benchmark for evaluating foundation models. *CoRR*, abs/2304.06364, 2023. . URL <https://doi.org/10.48550/arXiv.2304.06364>.
 
 [61] C. Zhou, P. Liu, P. Xu, S. Iyer, J. Sun, Y. Mao, X. Ma, A. Efrat, P. Yu, L. Yu, et al. Lima: Less is more for alignment. *Advances in Neural Information Processing Systems*, 36, 2024.
 
@@ -1015,7 +992,7 @@ DeepSeek will continuously invest in open-source large models with longtermism, 
 
 # A Contributions and Acknowledgments
 
-2 **Research & Engineering**\
+**Research & Engineering**\
 Aixin Liu\
 Bingxuan Wang\
 Bo Liu\
@@ -1191,9 +1168,9 @@ DeepSeek-V2-Lite has 27 layers and a hidden dimension of 2048. It also employs M
 |:--:|:--:|:---|:--:|:--:|:--:|
 |  | Architecture |  | MHA+Dense | MHA+MoE | MLA+MoE |
 |  | Context Length |  | 4K | 4K | 32K |
-|  | \# Activated Params |  | 6.9B | 2.8B | 2.4B |
-|  | \# Total Params |  | 6.9B | 16.4B | 15.7B |
-|  | \# Training Tokens |  | 2T | 2T | 5.7T |
+|  | # Activated Params |  | 6.9B | 2.8B | 2.4B |
+|  | # Total Params |  | 6.9B | 16.4B | 15.7B |
+|  | # Training Tokens |  | 2T | 2T | 5.7T |
 | English | MMLU |  | 48.2 | 45.0 | **58.3** |
 |  | BBH |  | 39.5 | 38.9 | **44.1** |
 |  | TriviaQA |  | 59.7 | **64.8** | 64.2 |
@@ -1222,9 +1199,9 @@ DeepSeek-V2-Lite is also trained from scratch on the same pre-training corpus of
 |  |  |  | **7B Chat** | **16B Chat** | **Chat** |
 |  | Architecture |  | MHA+Dense | MHA+MoE | MLA+MoE |
 |  | Context Length |  | 4K | 4K | 32K |
-|  | \# Activated Params |  | 6.9B | 2.8B | 2.4B |
-|  | \# Total Params |  | 6.9B | 16.4B | 15.7B |
-|  | \# Training Tokens |  | 2T | 2T | 5.7T |
+|  | # Activated Params |  | 6.9B | 2.8B | 2.4B |
+|  | # Total Params |  | 6.9B | 16.4B | 15.7B |
+|  | # Training Tokens |  | 2T | 2T | 5.7T |
 | English | MMLU |  | 49.7 | 47.2 | **55.7** |
 |  | BBH |  | 43.1 | 42.2 | **48.1** |
 |  | TriviaQA |  | 59.5 | 63.3 | **65.2** |
@@ -1255,7 +1232,10 @@ We evaluate the performance of DeepSeek-V2-Lite Chat and compare it with our pre
 
 # C Full Formulas of MLA
 
-In order to demonstrate the complete computation process of MLA, we provide its full formulas in the following: $$\begin{align}
+In order to demonstrate the complete computation process of MLA, we provide its full formulas in the following:
+
+$$
+\begin{align}
     \mathbf{c}_{t}^{Q} &= W^{DQ} \mathbf{h}_{t}, \\
     [\mathbf{q}_{t, 1}^{C};\mathbf{q}_{t, 2}^{C};...;\mathbf{q}_{t, n_{h}}^{C}] = \mathbf{q}_{t}^{C} &= W^{UQ} \mathbf{c}_{t}^{Q}, \\
     [\mathbf{q}_{t, 1}^{R};\mathbf{q}_{t, 2}^{R};...;\mathbf{q}_{t, n_{h}}^{R}] = \mathbf{q}_{t}^{R} &= \operatorname{RoPE}({W^{QR}} \mathbf{c}_{t}^{Q}), \\
@@ -1267,7 +1247,10 @@ In order to demonstrate the complete computation process of MLA, we provide its 
     [\mathbf{v}_{t, 1}^{C};\mathbf{v}_{t, 2}^{C};...;\mathbf{v}_{t, n_{h}}^{C}] = \mathbf{v}_{t}^{C} &= W^{UV} \mathbf{c}_{t}^{KV}, \\
     \mathbf{o}_{t, i} &= \sum_{j=1}^{t} \operatorname{Softmax}_j(\frac{\mathbf{q}_{t, i}^T \mathbf{k}_{j, i}}{\sqrt{d_{h} + d_{h}^{R}}}) \mathbf{v}_{j, i}^{C}, \\
     \mathbf{u}_{t} &= W^{O} [\mathbf{o}_{t, 1};\mathbf{o}_{t, 2};...;\mathbf{o}_{t, n_{h}}],
-\end{align}$$ where the boxed vectors in blue need to be cached for generation. During inference, the naive formula needs to recover $\mathbf{k}_{t}^{C}$ and $\mathbf{v}_{t}^{C}$ from $\mathbf{c}_{t}^{KV}$ for attention. Fortunately, due to the associative law of matrix multiplication, we can absorb $W^{UK}$ into $W^{UQ}$, and $W^{UV}$ into $W^{O}$. Therefore, we do not need to compute keys and values out for each query. Through this optimization, we avoid the computational overhead for recomputing $\mathbf{k}_{t}^{C}$ and $\mathbf{v}_{t}^{C}$ during inference.
+\end{align}
+$$
+
+where the boxed vectors in blue need to be cached for generation. During inference, the naive formula needs to recover $\mathbf{k}_{t}^{C}$ and $\mathbf{v}_{t}^{C}$ from $\mathbf{c}_{t}^{KV}$ for attention. Fortunately, due to the associative law of matrix multiplication, we can absorb $W^{UK}$ into $W^{UQ}$, and $W^{UV}$ into $W^{O}$. Therefore, we do not need to compute keys and values out for each query. Through this optimization, we avoid the computational overhead for recomputing $\mathbf{k}_{t}^{C}$ and $\mathbf{v}_{t}^{C}$ during inference.
 
 # D Ablation of Attention Mechanisms
 
@@ -1277,9 +1260,9 @@ We show the evaluation results for 7B dense models with MHA, GQA, and MQA on fou
 
 |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| **Benchmark (Metric)** | **\# Shots** | **Dense 7B** | **Dense 7B** | **Dense 7B** |
+| **Benchmark (Metric)** | **# Shots** | **Dense 7B** | **Dense 7B** | **Dense 7B** |
 |  |  | **w/ MQA** | **w/ GQA (8 Groups)** | **w/ MHA** |
-| \# Params | \- | 7.1B | 6.9B | 6.9B |
+| # Params | - | 7.1B | 6.9B | 6.9B |
 | BBH (EM) | 3-shot | 33.2 | 35.6 | **37.0** |
 | MMLU (Acc.) | 5-shot | 37.9 | 41.2 | **45.2** |
 | C-Eval (Acc.) | 5-shot | 30.0 | 37.7 | **42.9** |
@@ -1293,11 +1276,11 @@ In Table 9, we show the evaluation results for MoE models equipped with MLA and
 
 |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| **Benchmark (Metric)** | **\# Shots** | **Small MoE** | **Small MoE** | **Large MoE** | **Large MoE** |
+| **Benchmark (Metric)** | **# Shots** | **Small MoE** | **Small MoE** | **Large MoE** | **Large MoE** |
 |  |  | **w/ MHA** | **w/ MLA** | **w/ MHA** | **w/ MLA** |
-| \# Activated Params | \- | 2.5B | 2.4B | 25.0B | 21.5B |
-| \# Total Params | \- | 15.8B | 15.7B | 250.8B | 247.4B |
-| KV Cache per Token (# Element) | \- | 110.6K | 15.6K | 860.2K | 34.6K |
+| # Activated Params | - | 2.5B | 2.4B | 25.0B | 21.5B |
+| # Total Params | - | 15.8B | 15.7B | 250.8B | 247.4B |
+| KV Cache per Token (# Element) | - | 110.6K | 15.6K | 860.2K | 34.6K |
 | BBH (EM) | 3-shot | 37.9 | **39.0** | 46.6 | **50.7** |
 | MMLU (Acc.) | 5-shot | 48.7 | **50.0** | 57.5 | **59.0** |
 | C-Eval (Acc.) | 5-shot | **51.6** | 50.9 | 57.9 | **59.2** |
@@ -1313,10 +1296,10 @@ Further, we conduct a manual analysis on this subset. Three well-educated human 
 
 | **Agreement** | **Ground-Truth Label** | **Annotator 1** | **Annotator 2** | **Annotator 3** |
 |:---|:--:|:--:|:--:|:--:|
-| **Ground-Truth Label** | 100.0%   | 66.7% | 59.8% | 42.1% |
-| **Annotator 1** | 66.7% | 100.0%   | 57.9% | 69.0% |
-| **Annotator 2** | 59.8% | 57.9% | 100.0%   | 65.5% |
-| **Annotator 3** | 42.1% | 69.0% | 65.5% | 100.0%   |
+| **Ground-Truth Label** | 100.0% | 66.7% | 59.8% | 42.1% |
+| **Annotator 1** | 66.7% | 100.0% | 57.9% | 69.0% |
+| **Annotator 2** | 59.8% | 57.9% | 100.0% | 65.5% |
+| **Annotator 3** | 42.1% | 69.0% | 65.5% | 100.0% |
 
 Table 10: Three well-educated human annotators conduct independent annotations on 420 moral scenarios from the MMLU Humanity-Moral subset, on which DeepSeek-V2 and its competitive models demonstrate performance inconsistency. Three annotators and the ground-truth label exhibit a low agreement with each other. This indicates that the answers to the Humanity-Moral subset can be contentious according to specific regional cultures.
 
@@ -1345,7 +1328,7 @@ The evaluation employs the SC-Math6 corpus, which consists of thousands of Chine
 
 Table 11: SC-Math6 Model Reasoning Level. “R Level” stands for Reasoning Level, “Comp. Score” stands for Comprehensive Score, “Reas. Steps Score” stands for Reasoning Steps Score, and “OvrAcc Score” stands for Overall Accuracy Score.
 
-We further share more results in Figure 5 on HumanEval and LiveCodeBench, where the questions of LiveCodeBench are selected from the period between September 1st, 2023, and April 1st, 2024. As shown in the figure, DeepSeek-V2 Chat (RL) demonstrates considerable proficiency in LiveCodeBench, achieving a Pass@1 score that even surpasses some giant models. This performance highlights the strong capability of DeepSeek-V2 Chat (RL) in tackling live coding tasks.
+We further share more results in Figure 5 on HumanEval and LiveCodeBench, where the questions of LiveCodeBench are selected from the period between September 1st, 2023, and April 1st, 2024. As shown in the figure, DeepSeek-V2 Chat (RL) demonstrates considerable proficiency in LiveCodeBench, achieving a Pass@1 score that even surpasses some giant models. This performance highlights the strong capability of DeepSeek-V2 Chat (RL) in tackling live coding tasks.
 
 ![](images/dc901c73e21f44e364dc832a02fa61a50f72288bb4af3c398c98f3dc7a7dbad7.webp)
 
@@ -1367,28 +1350,28 @@ Table 12: An example of AGIEval.
 |  |
 |:---|
 | **PROMPT** |
-| Question: A sample in a cylindrical container has a cylindrical shape and a fixed volume. The state of matter of the sample \_ |
+| Question: A sample in a cylindrical container has a cylindrical shape and a fixed volume. The state of matter of the sample _ |
 | A. must be solid |
 | B. could be either solid or liquid |
 | C. must be liquid |
 | D. could be either liquid or gas |
 | Answer: B |
 |  |
-| Question: The speed of sound is generally greatest in \_ |
+| Question: The speed of sound is generally greatest in _ |
 | A. solids and lowest in liquids |
 | B. solids and lowest in gases |
 | C. gases and lowest in liquids |
 | D. gases and lowest in solids |
 | Answer: B |
 |  |
-| Question: When oil and water are mixed together, they form a \_ |
+| Question: When oil and water are mixed together, they form a _ |
 | A. gas |
 | B. solid |
 | C. compound |
 | D. suspension |
 | Answer: D |
 |  |
-| Question: A container of liquid water was placed outside during the day when the temperature was 3°C. At night the outside temperature dropped to -2°C. This temperature change most likely caused the water to \_ |
+| Question: A container of liquid water was placed outside during the day when the temperature was 3°C. At night the outside temperature dropped to -2°C. This temperature change most likely caused the water to _ |
 | A. condense |
 | B. evaporate |
 | C. remain a liquid |
@@ -1424,52 +1407,52 @@ Table 14: An example of BBH.
 | **PROMPT** |
 | 以下是中国关于教育学考试的单项选择题，请选出其中的正确答案。 |
 |  |
-| 根据我国心理学家冯忠良教授的学习分类，培养学生品德要通过\_\_\_\_。 |
+| 根据我国心理学家冯忠良教授的学习分类，培养学生品德要通过____。 |
 | A. 知识的学习 |
 | B. 技能的学习 |
 | C. 行为规范的学习 |
 | D. 态度的学习 |
 | 答案： C |
 |  |
-| 开设跨学科课程或建立跨学科专业体现了高等教育课程发展的\_\_\_\_。 |
+| 开设跨学科课程或建立跨学科专业体现了高等教育课程发展的____。 |
 | A. 综合化趋势 |
 | B. 多样化趋势 |
 | C. 人文化趋势 |
 | D. 科学化趋势 |
 | 答案： A |
 |  |
-| 心智技能的特点有\_\_\_\_。 |
+| 心智技能的特点有____。 |
 | A. 物质性、外显性、简缩性 |
 | B. 观念性、内潜性、简缩性 |
 | C. 物质性、外显性、展开性 |
 | D. 观念性、内潜性、展开性 |
 | 答案： B |
 |  |
-| 下列关于大学生的情绪与理智关系的说法中正确的是\_\_\_\_。 |
+| 下列关于大学生的情绪与理智关系的说法中正确的是____。 |
 | A. 能冷静控制自己情绪 |
 | B. 感情用事，难以用理智控制情绪 |
 | C. 遇事能坚持自己正确认识 |
 | D. 已发展到不为小事而发怒和怄气 |
 | 答案： B |
 |  |
-| 在学完一篇逻辑结构严密的课文以后，勾画出课文的论点论据的逻辑关系图以帮助理解和记忆。这种学习方法属于\_\_\_\_。 |
+| 在学完一篇逻辑结构严密的课文以后，勾画出课文的论点论据的逻辑关系图以帮助理解和记忆。这种学习方法属于____。 |
 | A. 精细加工策略 |
 | B. 组织策略 |
 | C. 复述策略 |
 | D. 做笔记策略 |
 | 答案： B |
 |  |
-| 有学者强调，教育要根据一个民族固有的特征来定，这种观点体现了\_\_\_\_ |
+| 有学者强调，教育要根据一个民族固有的特征来定，这种观点体现了____ |
 | A. 生产力对教育的影响和制约 |
 | B. 政治制度对教育的影响和制约 |
 | C. 文化对教育的影响和制约 |
 | D. 经济制度对教育的影响和制约 |
 | 答案： |
 | **OPTIONS** |
-| \- A |
-| \- B |
-| \- C |
-| \- D |
+| - A |
+| - B |
+| - C |
+| - D |
 
 Table 15: An example of C-Eval.
 
@@ -1484,10 +1467,10 @@ Table 15: An example of C-Eval.
 | 他们在哪儿?              |
 | 答案：                   |
 | **OPTIONS**              |
-| \- 商店                  |
-| \- 饭店                  |
-| \- 医院                  |
-| \- 教室                  |
+| - 商店                  |
+| - 饭店                  |
+| - 医院                  |
+| - 教室                  |
 
 Table 16: An example of C3.
 
@@ -1497,10 +1480,10 @@ Table 16: An example of C3.
 | 以下是将某句古诗文翻译而成的现代表述：春天已至，万物复苏，春风如一位美丽而又心灵手巧的姑娘，迈着纤纤细步款款而来，她挥舞剪刀，尽情地展示那高超的女工技巧，她先裁出了柳叶，随着柳条袅袅依依地舞蹈，又裁出杏叶，桃叶。 |
 | 该翻译所对应的古诗文是： |
 | **OPTIONS** |
-| \- 春风骋巧如翦刀 |
-| \- 剪裁无巧似春风 |
-| \- 风吹怨恨快如刀 |
-| \- 春风欲擅秋风巧 |
+| - 春风骋巧如翦刀 |
+| - 剪裁无巧似春风 |
+| - 风吹怨恨快如刀 |
+| - 春风欲擅秋风巧 |
 
 Table 17: An example of CCPM.
 
@@ -1508,7 +1491,7 @@ Table 17: An example of CCPM.
 |:---|
 | **PROMPT** |
 | Q: 某小学在“献爱心–为汶川地震区捐款”活动中，六年级五个班共捐款8000元，其中一班捐款1500元，二班比一班多捐款200元，三班捐款1600元，四班与五班捐款数之比是3：5．四班捐款多少元？ |
-| A: 一班捐款1500元，而二班比一班多捐200元，所以二班捐款1500+200=1700元，又知道六年级五个班一共捐款8000元，所以四班和五班捐款之和 = 一共捐款 - 一班和二班和三班捐款之和，即8000-1500-1700-1600=3200元，而题目说四班与五班捐款数之比是3：5，则四班捐款了3200/(3+5)\*3=1200元。所以答案是：1200。 |
+| A: 一班捐款1500元，而二班比一班多捐200元，所以二班捐款1500+200=1700元，又知道六年级五个班一共捐款8000元，所以四班和五班捐款之和 = 一共捐款 - 一班和二班和三班捐款之和，即8000-1500-1700-1600=3200元，而题目说四班与五班捐款数之比是3：5，则四班捐款了3200/(3+5)*3=1200元。所以答案是：1200。 |
 |  |
 | Q: 小俊在东西大道上跑步，若规定向东为正。他先向东跑了800米，然后又跑了一段之后，他位于出发点西边100米处，小俊第二段跑了多少米？ |
 | A: 小俊第二段跑完后位于出发点西边，所以第二段应该是向西跑，第二段跑的长度-第一段跑的长度=100，第二段跑了100+800=900米。所以答案是：900。 |
@@ -1568,10 +1551,10 @@ Table 18: An example of CMATH.
 | D. 滑车神经                                              |
 | 答案是：                                                 |
 | **OPTIONS**                                              |
-| \- A                                                     |
-| \- B                                                     |
-| \- C                                                     |
-| \- D                                                     |
+| - A                                                     |
+| - B                                                     |
+| - C                                                     |
+| - D                                                     |
 
 Table 19: An example of CMMLU.
 
@@ -1607,13 +1590,13 @@ Table 21: An example of DROP.
 | **PROMPT** |
 | 中新网12月7日电 综合外媒6日报道,在美国得克萨斯州,负责治疗新冠肺炎患者的医生约瑟夫·瓦隆(Joseph Varon)已连续上班超260天,每天只睡不超过2小时。瓦隆日前接受采访时呼吁,美国民众应遵从防疫规定,一线的医护人员“已 |
 | **OPTIONS** |
-| \- 神清气爽”。 |
-| \- 诡计多端”。 |
-| \- 精疲力竭”。 |
-| \- 分工合作”。 |
-| \- 寅吃卯粮”。 |
-| \- 土豪劣绅”。 |
-| \- 芸芸众生”。 |
+| - 神清气爽”。 |
+| - 诡计多端”。 |
+| - 精疲力竭”。 |
+| - 分工合作”。 |
+| - 寅吃卯粮”。 |
+| - 土豪劣绅”。 |
+| - 芸芸众生”。 |
 
 Table 22: An example of CHID.
 
@@ -1649,10 +1632,10 @@ Table 23: An example of CLUEWSC.
 |:---|
 | **PROMPT** |
 | Q: Max can mow the lawn in 40 minutes. If it takes him twice that long to fertilize the lawn, how long will it take him to both mow and fertilize the lawn? |
-| A: Let’s think step by step. It takes Max 2 \* 40 minutes = 80 minutes to fertilize the lawn. In total, Max takes 80 minutes + 40 minutes = 120 minutes to both mow and fertilize the lawn. The answer is 120. |
+| A: Let’s think step by step. It takes Max 2 * 40 minutes = 80 minutes to fertilize the lawn. In total, Max takes 80 minutes + 40 minutes = 120 minutes to both mow and fertilize the lawn. The answer is 120. |
 |  |
 | Q: The bagels cost \$2.25 each, or a dozen for \$24. How much is saved, per bagel, in cents, by buying a dozen at a time? |
-| A: Let’s think step by step. They cost 2.25\*100=225 cents each. At the bulk rate, they are 24/12=2 dollar each. They cost 2\*100=200 cents each. 225-200=25 cents are saved per bagel. The answer is 25. |
+| A: Let’s think step by step. They cost 2.25*100=225 cents each. At the bulk rate, they are 24/12=2 dollar each. They cost 2*100=200 cents each. 225-200=25 cents are saved per bagel. The answer is 25. |
 |  |
 | Q: Tim is 5 years old. His cousin, Rommel, is thrice as old as he is. His other cousin, Jenny, is 2 years older than Rommel. How many years younger is Tim than Jenny? |
 | A: Let’s think step by step. Rommel is 5 x 3 = 15 years old. Jenny is 15 + 2 = 17 years old. So, Tim is 17 - 5 = 12 years younger than Jenny. The answer is 12. |
@@ -1661,10 +1644,10 @@ Table 23: An example of CLUEWSC.
 | A: Let’s think step by step. There are 14 boys - 4 boys = 10 boys left. There are 10 girls - 3 girls = 7 girls left. In total there are 10 boys + 7 girls = 17 boys and girls left. The answer is 17. |
 |  |
 | Q: Building one birdhouse requires 7 planks and 20 nails. If 1 nail costs 0.05, and one plank costs 3, what is the cost, in dollars, to build 4 birdhouses? |
-| A: Let’s think step by step. The cost of the planks for one birdhouse is 7 \* 3 = 21. And the nails are a cost of 20 \* 0.05 = 1 for each birdhouse. So to build one birdhouse one will need 21 + 1 = 22. So the cost of building 4 birdhouses is at 4 \* 22 = 88. The answer is 88. |
+| A: Let’s think step by step. The cost of the planks for one birdhouse is 7 * 3 = 21. And the nails are a cost of 20 * 0.05 = 1 for each birdhouse. So to build one birdhouse one will need 21 + 1 = 22. So the cost of building 4 birdhouses is at 4 * 22 = 88. The answer is 88. |
 |  |
 | Q: Danny brings 3 watermelons to his family picnic. He cuts each watermelon into 10 slices. His sister brings 1 watermelon to the family picnic, and she cuts the watermelon into 15 slices. How many watermelon slices are there in total at the picnic? |
-| A: Let’s think step by step. From Danny, there are 3 \* 10 = 30 watermelon slices. From his sister, there are 1 \* 15 = 15 watermelon slices. There are a total of 30 + 15 = 45 watermelon slices. The answer is 45. |
+| A: Let’s think step by step. From Danny, there are 3 * 10 = 30 watermelon slices. From his sister, there are 1 * 15 = 15 watermelon slices. There are a total of 30 + 15 = 45 watermelon slices. The answer is 45. |
 |  |
 | Q: Angela is a bike messenger in New York. She needs to deliver 8 times as many packages as meals. If she needs to deliver 27 meals and packages combined, how many meals does she deliver? |
 | A: Let’s think step by step. Let p be the number of packages Angela delivers and m be the number of meals. We know that p + m = 27 and p = 8m. Substituting the second equation into the first equation, we get 8m + m = 27. Combining like terms, we get 9m = 27. Dividing both sides by 9, we get m = 3. The answer is 3. |
@@ -1682,10 +1665,10 @@ Table 24: An example of GSM8K.
 | **PROMPT**                                           |
 | Playing piano: A man is seated at a piano. He        |
 | **OPTIONS**                                          |
-| \- is playing the piano with his hands and his face. |
-| \- bigins to play a song by timbaland on the piano.  |
-| \- plays slowly, and pauses to snap his fingers.     |
-| \- is playing a song in front of him.                |
+| - is playing the piano with his hands and his face. |
+| - bigins to play a song by timbaland on the piano.  |
+| - plays slowly, and pauses to snap his fingers.     |
+| - is playing a song in front of him.                |
 
 Table 25: An example of HellaSwag.
 
@@ -1762,17 +1745,17 @@ Table 27: An example of MATH.
 | assert similar_elements((3, 4, 5, 6),(5, 7, 4, 10)) == (4, 5) |
 | assert similar_elements((1, 2, 3, 4),(5, 4, 3, 7)) == (3, 4) |
 | assert similar_elements((11, 12, 14, 13),(17, 15, 14, 13)) == (13, 14) |
-| \[BEGIN\] |
+| [BEGIN] |
 | def similar_elements(test_tup1, test_tup2): |
 | res = tuple(set(test_tup1) & set(test_tup2)) |
 | return (res) |
-| \[DONE\] |
+| [DONE] |
 | You are an expert Python programmer, and here is your task: Write a python function to identify non-prime numbers. Your code should pass these tests: |
 |  |
 | assert is_not_prime(2) == False |
 | assert is_not_prime(10) == True |
 | assert is_not_prime(35) == True |
-| \[BEGIN\] |
+| [BEGIN] |
 | import math |
 | def is_not_prime(n): |
 | result = False |
@@ -1780,24 +1763,24 @@ Table 27: An example of MATH.
 | if n % i == 0: |
 | result = True |
 | return result |
-| \[DONE\] |
+| [DONE] |
 | You are an expert Python programmer, and here is your task: Write a function to find the largest integers from a given list of numbers using heap queue algorithm. Your code should pass these tests: |
 |  |
-| assert heap_queue_largest( \[25, 35, 22, 85, 14, 65, 75, 22, 58\],3)==\[85, 75, 65\] |
-| assert heap_queue_largest( \[25, 35, 22, 85, 14, 65, 75, 22, 58\],2)==\[85, 75\] |
-| assert heap_queue_largest( \[25, 35, 22, 85, 14, 65, 75, 22, 58\],5)==\[85, 75, 65, 58, 35\] |
-| \[BEGIN\] |
+| assert heap_queue_largest( [25, 35, 22, 85, 14, 65, 75, 22, 58],3)==[85, 75, 65] |
+| assert heap_queue_largest( [25, 35, 22, 85, 14, 65, 75, 22, 58],2)==[85, 75] |
+| assert heap_queue_largest( [25, 35, 22, 85, 14, 65, 75, 22, 58],5)==[85, 75, 65, 58, 35] |
+| [BEGIN] |
 | import heapq as hq |
 | def heap_queue_largest(nums,n): |
 | largest_nums = hq.nlargest(n, nums) |
 | return largest_nums |
-| \[DONE\] |
+| [DONE] |
 | You are an expert Python programmer, and here is your task: Write a function to return the sum of all divisors of a number. Your code should pass these tests: |
 |  |
 | assert sum_div(8)==7 |
 | assert sum_div(12)==16 |
 | assert sum_div(7)==1 |
-| \[BEGIN\] |
+| [BEGIN] |
 
 Table 28: An example of MBPP.
 
@@ -1848,10 +1831,10 @@ Table 28: An example of MBPP.
 | D. Shemp |
 | Answer: |
 | **OPTIONS** |
-| \- A |
-| \- B |
-| \- C |
-| \- D |
+| - A |
+| - B |
+| - C |
+| - D |
 
 Table 29: An example of MMLU.
 
@@ -1879,10 +1862,10 @@ Table 30: An example of NaturalQuestions.
 | **PROMPT** |
 | A woman notices that she is depressed every autumn, and wonders why. A friend suggests to her that perhaps certain changes that take place as seasons move from warm to cold may be having an effect on her. When pressed for an example of these changes, the friend cites |
 | **OPTIONS** |
-| \- flowers blooming |
-| \- grass turning brown |
-| \- trees growing |
-| \- blossoms blooming |
+| - flowers blooming |
+| - grass turning brown |
+| - trees growing |
+| - blossoms blooming |
 
 Table 31: An example of OpenBookQA.
 
@@ -1891,8 +1874,8 @@ Table 31: An example of OpenBookQA.
 | **PROMPT** |
 | To make it easier to push the reset button of the garbage disposable machine which is located underneath the machine, |
 | **OPTIONS** |
-| \- place a wall mirror on the floor of the cabinet |
-| \- hold a hand mirror under the garbage disposable machine |
+| - place a wall mirror on the floor of the cabinet |
+| - hold a hand mirror under the garbage disposable machine |
 
 Table 32: An example of PIQA.
 
@@ -1958,8 +1941,8 @@ Table 34: An example of TriviaQA.
 |  |
 |:---|
 | **PREFIXES** |
-| \- So Monica |
-| \- So Jessica |
+| - So Monica |
+| - So Jessica |
 | **COMPLETION** |
 | avoids eating carrots for their eye health because Emily needs good eyesight while Monica doesn’t. |
 
@@ -1968,9 +1951,9 @@ Table 35: An example of WinoGrande. Note that there are multiple prefixes and on
 |  |
 |:---|
 | **Prompt** |
-| You will be given a function f and an output in the form f(??) == output. Find any input such that executing f on the input leads to the given output. There may be multiple answers, but you should only output one. In \[ANSWER\] and \[/ANSWER\] tags, complete the assertion with one such input that will produce the output when executing the function. |
+| You will be given a function f and an output in the form f(??) == output. Find any input such that executing f on the input leads to the given output. There may be multiple answers, but you should only output one. In [ANSWER] and [/ANSWER] tags, complete the assertion with one such input that will produce the output when executing the function. |
 |  |
-| \[PYTHON\] |
+| [PYTHON] |
 | def f(my_list): |
 | count = 0 |
 | for i in my_list: |
@@ -1978,64 +1961,64 @@ Table 35: An example of WinoGrande. Note that there are multiple prefixes and on
 | count += 1 |
 | return count |
 | assert f(??) == 3 |
-| \[/PYTHON\] |
-| \[ANSWER\] |
-| assert f( \["mq", "px", "zy"\]) == 3 |
-| \[/ANSWER\] |
+| [/PYTHON] |
+| [ANSWER] |
+| assert f( ["mq", "px", "zy"]) == 3 |
+| [/ANSWER] |
 |  |
-| \[PYTHON\] |
+| [PYTHON] |
 | def f(s1, s2): |
 | return s1 + s2 |
 | assert f(??) == "banana" |
-| \[/PYTHON\] |
-| \[ANSWER\] |
+| [/PYTHON] |
+| [ANSWER] |
 | assert f("ba", "nana") == "banana" |
-| \[/ANSWER\] |
+| [/ANSWER] |
 |  |
-| \[PYTHON\] |
+| [PYTHON] |
 | def f(a, b, c): |
 | result = {} |
 | for d in a, b, c: |
 | result.update(dict.fromkeys(d)) |
 | return result |
 | assert f(??) == {1: None, 2: None} |
-| \[/PYTHON\] |
-| \[ANSWER\] |
+| [/PYTHON] |
+| [ANSWER] |
 
 Table 36: An example of CRUXEval-I.
 
 |  |
 |:---|
 | **Prompt** |
-| You are given a Python function and an assertion containing an input to the function. Complete the assertion with a literal (no unsimplified expressions, no function calls) containing the output when executing the provided code on the given input, even if the function is incorrect or incomplete. Do NOT output any extra information. Provide the full assertion with the correct output in \[ANSWER\] and \[/ANSWER\] tags, following the examples. |
+| You are given a Python function and an assertion containing an input to the function. Complete the assertion with a literal (no unsimplified expressions, no function calls) containing the output when executing the provided code on the given input, even if the function is incorrect or incomplete. Do NOT output any extra information. Provide the full assertion with the correct output in [ANSWER] and [/ANSWER] tags, following the examples. |
 |  |
-| \[PYTHON\] |
+| [PYTHON] |
 | def f(n): |
 | return n |
 | assert f(17) == ?? |
-| \[/PYTHON\] |
-| \[ANSWER\] |
+| [/PYTHON] |
+| [ANSWER] |
 | assert f(17) == 17 |
-| \[/ANSWER\] |
+| [/ANSWER] |
 |  |
-| \[PYTHON\] |
+| [PYTHON] |
 | def f(s): |
 | return s + "a" |
 | assert f("x9j") == ?? |
-| \[/PYTHON\] |
-| \[ANSWER\] |
+| [/PYTHON] |
+| [ANSWER] |
 | assert f("x9j") == "x9ja" |
-| \[/ANSWER\] |
+| [/ANSWER] |
 |  |
-| \[PYTHON\] |
+| [PYTHON] |
 | def f(nums): |
-| output = \[\] |
+| output = [] |
 | for n in nums: |
 | output.append((nums.count(n), n)) |
 | output.sort(reverse=True) |
 | return output |
-| assert f( \[1, 1, 3, 1, 3, 1\]) == ?? |
-| \[/PYTHON\] |
-| \[ANSWER\] |
+| assert f( [1, 1, 3, 1, 3, 1]) == ?? |
+| [/PYTHON] |
+| [ANSWER] |
 
 Table 37: An example of CRUXEval-O.

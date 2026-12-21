@@ -5,7 +5,6 @@ source_url: https://microsoft.ai/models/mai-transcribe-2/
 source_sha256: 88eaab3cd6cffeb3793c835c1d24cbff2f30c88e931c970b0c61cf094c5d8987
 ocr_sha256: b03d5f27f66bc36cb1857579992254a2c63e731e84a5d16d9265ea6461f6dc47
 ---
-
 # MAI-Transcribe-2 Model Card
 
 Date: September 3, 2026
@@ -56,9 +55,7 @@ Even on common languages like English, there were notable improvements driven by
 
 ## Boosting transcription quality via keyword biasing
 
-Transcribing and formatting acronyms or names correctly is very challenging. MAI-Transcribe-2 features keyword biasing which allows users to improve transcription accuracy by informing the model about domain-specific terminology or names. By adding important terms and names to the model's keyword context, we
-
-ensure that the model detects them in the audio and transcribes them correctly.
+Transcribing and formatting acronyms or names correctly is very challenging. MAI-Transcribe-2 features keyword biasing which allows users to improve transcription accuracy by informing the model about domain-specific terminology or names. By adding important terms and names to the model's keyword context, we ensure that the model detects them in the audio and transcribes them correctly.
 
 ## Faster long-form transcription
 
@@ -72,7 +69,7 @@ Thanks to improvements on how the model handles long audios, it transcribes long
 
 ## Pricing
 
-MAI-Transcribe-2 will be priced at \$0.10 per hour as a limited-time offer.
+MAI-Transcribe-2 will be priced at $0.10 per hour as a limited-time offer.
 
 ## Input formats
 
@@ -82,9 +79,7 @@ Max file size: 300 MB / 2 hours.
 
 ## Supported languages
 
-Afrikaans, Arabic, Armenian, Assamese, Azerbaijani, Bengali, Bosnian, Bulgarian, Cantonese, Catalan, Chinese, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, Galician, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean,
-
-Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Nepali, Norwegian Bokmål, Odia, Persian (Farsi), Polish, Portuguese, Punjabi, Romanian, Russian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese.
+Afrikaans, Arabic, Armenian, Assamese, Azerbaijani, Bengali, Bosnian, Bulgarian, Cantonese, Catalan, Chinese, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, Galician, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Nepali, Norwegian Bokmål, Odia, Persian (Farsi), Polish, Portuguese, Punjabi, Romanian, Russian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese.
 
 Per-language word error rate
 
@@ -102,43 +97,43 @@ FLEURS test set, forced language · All 60 languages · The lowest score in each
 {
     "durationMilliseconds": 4000,
     "combinedPhrases": [
-    {
-    "text": "Gotcha.\nThat makes sense.\nDifferent classification.\nYeah, they they kind of..."
-    }
+        {
+            "text": "Gotcha.\nThat makes sense.\nDifferent classification.\nYeah, they they kind of..."
+        }
     ],
     "phrases": [
-    {
-    "speaker": 0,
-    "offsetMilliseconds": 80,
-    "durationMilliseconds": 339,
-    "text": "Gotcha.",
-    "locale": "en",
-    "confidence": 0
-    },
-    {
-    "speaker": 1,
-    "offsetMilliseconds": 800,
-    "durationMilliseconds": 460,
-    "text": "That makes sense.",
-    "locale": "en",
-    "confidence": 0
-    },
-    {
-    "speaker": 0,
-    "offsetMilliseconds": 1360,
-    "durationMilliseconds": 860,
-    "text": "Different classification.",
-    "locale": "en",
-    "confidence": 0
-    },
-    {
-    "speaker": 1,
-    "offsetMilliseconds": 2320,
-    "durationMilliseconds": 1200,
-    "text": "Yeah, they they kind of...",
-    "locale": "en",
-    "confidence": 0
-    }
+        {
+            "speaker": 0,
+            "offsetMilliseconds": 80,
+            "durationMilliseconds": 339,
+            "text": "Gotcha.",
+            "locale": "en",
+            "confidence": 0
+        },
+        {
+            "speaker": 1,
+            "offsetMilliseconds": 800,
+            "durationMilliseconds": 460,
+            "text": "That makes sense.",
+            "locale": "en",
+            "confidence": 0
+        },
+        {
+            "speaker": 0,
+            "offsetMilliseconds": 1360,
+            "durationMilliseconds": 860,
+            "text": "Different classification.",
+            "locale": "en",
+            "confidence": 0
+        },
+        {
+            "speaker": 1,
+            "offsetMilliseconds": 2320,
+            "durationMilliseconds": 1200,
+            "text": "Yeah, they they kind of...",
+            "locale": "en",
+            "confidence": 0
+        }
     ]
 }
 ```

@@ -40,19 +40,19 @@ We present *North Small Translate*, an open-weight, LLM-based machine translatio
 
 The landscape of machine translation (MT) has undergone a profound transformation in recent years, having almost fully transitioned to large language models (LLMs) that treat cross-lingual generation as a complex instruction-following task. The paradigm shift has unlocked unprecedented capabilities, allowing models to leverage broad contextual understanding, perform robust translation, and adapt translations to various requests.
 
-We introduce *North Small Translate* (submitted to the WMT General MT shared task as *Cohere CAT+*), our best-performing MT system built upon the same foundation as Cohere’s *Command A+* \[6\]. It is a sparse mixture-of-experts (MoE) transformer with 25 billion active parameters out of a total of 218 billion parameters.
+We introduce *North Small Translate* (submitted to the WMT General MT shared task as *Cohere CAT+*), our best-performing MT system built upon the same foundation as Cohere’s *Command A+* [6]. It is a sparse mixture-of-experts (MoE) transformer with 25 billion active parameters out of a total of 218 billion parameters.
 
 *North Small Translate* is built for efficiency. While most LLMs rely on test-time reasoning to achieve state-of-the-art performance, long reasoning traces introduce prohibitive latency and computational overhead for production-level translation. Model throughput is a primary target for practical MT deployment, so we explicitly trained *North Small Translate* as a non-reasoning model. For latency-insensitive applications, our optional *Agentic Translation* framework bridges the potential quality gap caused by the absence of intermediate reasoning steps.
 
 *North Small Translate* achieves top-tier translation quality through five distinct training steps: (i) Coarse SFT to establish general non-MT instruction-following capabilities and extend the base model’s language coverage; (ii) Fine-grained SFT using highly curated synthetic datasets to improve core MT quality and adjacent tasks like error detection and post-editing; followed by three steps focusing primarily on human-aligned translation quality: (iii) DPO; (iv) Online RL using an LLM-as-a-judge reward; and (v) a minimal final DPO with reduced learning rate to resolve edge-case regressions introduced in RL.
 
-We participate in the WMT 2026 General MT shared task \[18\], Terminology shared task \[3\], and Automated MT Evaluation shared tasks with our model under name *Cohere CAT+*. We focused our submission on a clean performance without relying on any specialized search heuristics or inference tricks such as Minimum Bayes Risk decoding \[10\]. Neither did we use the Agentic translation.[^1] One domain for General MT contains videos as sources, we used *Cohere Transcribe*[^2] to obtain textual transcripts for English videos, while relying on the official provided transcripts for Chinese and Czech source data.
+We participate in the WMT 2026 General MT shared task [18], Terminology shared task [3], and Automated MT Evaluation shared tasks with our model under name *Cohere CAT+*. We focused our submission on a clean performance without relying on any specialized search heuristics or inference tricks such as Minimum Bayes Risk decoding [10]. Neither did we use the Agentic translation.[^1] One domain for General MT contains videos as sources, we used *Cohere Transcribe*[^2] to obtain textual transcripts for English videos, while relying on the official provided transcripts for Chinese and Czech source data.
 
 # 2 Training Details
 
 ## 2.1 Model Architecture
 
-Our model is built on top of Command A+ \[6\], a decoder-only sparse Mixture-of-Experts transformer \[35\] with 218B total parameters and 25B active.[^3]
+Our model is built on top of Command A+ [6], a decoder-only sparse Mixture-of-Experts transformer [35] with 218B total parameters and 25B active.[^3]
 
 The list of pre-training languages is:
 
@@ -60,17 +60,17 @@ The list of languages extended in post-training:
 
 ## 2.2 Training Approach
 
-We build on top of findings from our previous models and also our previous Command-A-Translate \[16\] which showcased the impact of Direct Preference Optimization (DPO) \[30\] training step on MT quality.
+We build on top of findings from our previous models and also our previous Command-A-Translate [16] which showcased the impact of Direct Preference Optimization (DPO) [30] training step on MT quality.
 
 We use five distinct training steps, each focused on a different aspect:
 
-1.  Initial coarse SFT: to cover general instruction-following capabilities, and extend language coverage from pretrained 35 languages to 50 languages. We fine-tune four different models, and merge them \[5\].
+1.  Initial coarse SFT: to cover general instruction-following capabilities, and extend language coverage from pretrained 35 languages to 50 languages. We fine-tune four different models, and merge them [5].
 
 2.  Fine-grained SFT: focusing on improving the MT quality using primarily synthetic datasets and also improving MT related tasks such as error detection, terminology or post-editing.
 
 3.  DPO: primarily focused on improving quality.
 
-4.  Online RL: online RL with GSPO \[36\] and LLM-as-a-Judge as the reward signal to polish performance and increase adequacy.
+4.  Online RL: online RL with GSPO [36] and LLM-as-a-Judge as the reward signal to polish performance and increase adequacy.
 
 5.  Light targeted DPO with reduced learning rate: for fixing remaining problems, especially a few introduced by the RL step.
 
@@ -96,9 +96,9 @@ For every training set, we checked that every translation pair was processed thr
 
 ### 2.3.1 Quality of Machine Translation
 
-A primary challenge in curating training corpora for top-performing MT systems is the sparsity of genuinely difficult source material, as we highlighted in Kocmi et al. \[16\]. After our initial coarse SFT stage, the model translates without major errors for more than 90% of our training documents. Consequently, randomly sampling source texts would yield a weak learning signal and fail to push the model’s quality boundaries.
+A primary challenge in curating training corpora for top-performing MT systems is the sparsity of genuinely difficult source material, as we highlighted in Kocmi et al. [16]. After our initial coarse SFT stage, the model translates without major errors for more than 90% of our training documents. Consequently, randomly sampling source texts would yield a weak learning signal and fail to push the model’s quality boundaries.
 
-We use difficulty sampling to focus our synthetic generation exclusively on problematic instances from which the model can learn. Building upon our previous work \[16\], we extend difficulty sampling by using the initial base model with minimal post-training itself as the baseline model and keep only documents where the model produces major errors, or its translation quality is lower than the human reference for parallel data. For each source document, we randomly pick a high-resource target language and translate it with an early stage model. The generated translation is then automatically evaluated for errors with a judge. For monolingual data, if the translation is largely error-free, the source segment is classified as “easy” and removed from the candidate pool. For parallel data, we check if the translation is better than the human reference to deem it “easy”. By aggressively filtering out easily translated segments, we distill a highly concentrated corpus of difficult texts. This ensures that our downstream generation of synthetic data is allocated to the documents where the model requires the most improvement.
+We use difficulty sampling to focus our synthetic generation exclusively on problematic instances from which the model can learn. Building upon our previous work [16], we extend difficulty sampling by using the initial base model with minimal post-training itself as the baseline model and keep only documents where the model produces major errors, or its translation quality is lower than the human reference for parallel data. For each source document, we randomly pick a high-resource target language and translate it with an early stage model. The generated translation is then automatically evaluated for errors with a judge. For monolingual data, if the translation is largely error-free, the source segment is classified as “easy” and removed from the candidate pool. For parallel data, we check if the translation is better than the human reference to deem it “easy”. By aggressively filtering out easily translated segments, we distill a highly concentrated corpus of difficult texts. This ensures that our downstream generation of synthetic data is allocated to the documents where the model requires the most improvement.
 
 To achieve top MT performance across all supported languages, we construct our training corpora using two distinct data synthesis and refinement strategies, which we call *Best-per-Language Forward Translation* and *Post-Edit Driven Preference Distillation*. Both approaches are designed to maximize the quality and diversity of the training signal without relying on human-annotated parallel data, which we use solely in the first stage of training.
 
@@ -144,23 +144,23 @@ We then back-translated each target-language sample, into English using our inte
 
 In order to tackle the idiom translation, we created multilingual synthetic datasets from existing English monolingual idiom datasets. The collected trainset contained 50k idiomatic sentences paired with annotated idioms or literal paraphrases.
 
-For samples with literal paraphrases, we took them as the source texts for translation and translated them from English into 35 languages using our internal MT model. We then scored each translation with a GEMBA-ESA \[20\] with a strong LLM as the judge. We retained only examples with a score of at least 70 points. For idioms without the literal paraphrases, we adopted a `best-of-N` approach where we translated each with a mix of several models and selecting the best candidate using the LLM judge. Furthermore, we followed the same approach as above. Finally, we took the top 10k candidates per language pair creating a dataset of 512k sentences.
+For samples with literal paraphrases, we took them as the source texts for translation and translated them from English into 35 languages using our internal MT model. We then scored each translation with a GEMBA-ESA [20] with a strong LLM as the judge. We retained only examples with a score of at least 70 points. For idioms without the literal paraphrases, we adopted a `best-of-N` approach where we translated each with a mix of several models and selecting the best candidate using the LLM judge. Furthermore, we followed the same approach as above. Finally, we took the top 10k candidates per language pair creating a dataset of 512k sentences.
 
 ### 2.3.6 Error Detection and Quality Estimation
 
-Error detection is the task of identifying erroneous spans in a given machine-translated text, while quality estimation assessing the quality of the translated text. Both are evaluated annually by the WMT Automatic Evaluation task \[22\].
+Error detection is the task of identifying erroneous spans in a given machine-translated text, while quality estimation assessing the quality of the translated text. Both are evaluated annually by the WMT Automatic Evaluation task [22].
 
 In our preliminary experiments, training on a fully human labels alone was only marginally better than the baseline, lagging far behind state-of-the-art models, which may be caused by inconsistency in the human annotations. We therefore focus on synthetic annotations of actual MT errors only, using a strong judge to assess error spans and scores.
 
-Inspired by Treviso et al. \[34\], we used an XML tag scheme to annotate the text. We designed a unified XML tag scheme that can represent both: ESA-style tags \[21\] encoding only severity (`<error severity="minor or major">`), and MQM-style tags \[23\] that additionally carry an error category and subcategory (`<error severity="..." category="accuracy/mistranslation">`).
+Inspired by Treviso et al. [34], we used an XML tag scheme to annotate the text. We designed a unified XML tag scheme that can represent both: ESA-style tags [21] encoding only severity (`<error severity="minor or major">`), and MQM-style tags [23] that additionally carry an error category and subcategory (`<error severity="..." category="accuracy/mistranslation">`).
 
 ### 2.3.7 Post-editing
 
 Post-editing is the process of improving existing translation to capture inaccuracies in fluency and adequacy. Typically, one provides a tuple containing the source and raw translation, and expects an improved translation from an oracle. The oracle can be a human or an automated translation system or model. In our setup, we use another capable judge LLM to be an oracle.
 
-WMT APE came up with the formulation for Automatic Post-editing, where people were given human post-edits of some unknown MT system and were allowed to train ML models that can perform similar fixes - when trained on supervised datasets comprising of the original translation, source text and the corrected output \[2, 4\]. As human-based post-edits are scarce and harder to scale, people have relied on synthetically generated edits made by LLMs  \[1, 15, 32\]. Furthermore, one can fine-tune the LLM to imbibe more faithful post-editing capabilities. We adopt this approach, and believe that the ability to post-edit responses at inference time a useful trait for translation models.
+WMT APE came up with the formulation for Automatic Post-editing, where people were given human post-edits of some unknown MT system and were allowed to train ML models that can perform similar fixes - when trained on supervised datasets comprising of the original translation, source text and the corrected output [2, 4]. As human-based post-edits are scarce and harder to scale, people have relied on synthetically generated edits made by LLMs  [1, 15, 32]. Furthermore, one can fine-tune the LLM to imbibe more faithful post-editing capabilities. We adopt this approach, and believe that the ability to post-edit responses at inference time a useful trait for translation models.
 
-We use post-editing both to refine training targets and to teach our model to repair drafts at inference-time. To generate our post-training dataset, we use a base internal MT system that produces an initial translation; which is then passed on to a stronger LLM that post-edits it. We score the draft and the revision with reference-free GEMBA-ESA \[20\] and keep the pair only when the post-edit improves the draft, restricting supervision to major quality gaps. Each retained example is packed in two instruction formats: a) *Blind* post-editing, that provides the source and the raw translation as input, and b) *Span-assisted* post-editing, which marks erroneous spans in the original translation with similar XML severity tags (major or minor), and provides this annotated translation together with the source as input \[23, 21\].
+We use post-editing both to refine training targets and to teach our model to repair drafts at inference-time. To generate our post-training dataset, we use a base internal MT system that produces an initial translation; which is then passed on to a stronger LLM that post-edits it. We score the draft and the revision with reference-free GEMBA-ESA [20] and keep the pair only when the post-edit improves the draft, restricting supervision to major quality gaps. Each retained example is packed in two instruction formats: a) *Blind* post-editing, that provides the source and the raw translation as input, and b) *Span-assisted* post-editing, which marks erroneous spans in the original translation with similar XML severity tags (major or minor), and provides this annotated translation together with the source as input [23, 21].
 
 ### 2.3.8 Instruction Diversity
 
@@ -181,7 +181,7 @@ To strengthen instruction adherence, we included a small preference dataset in t
 
 Table 3: Metric meta-evaluation comparing LLM-as-a-judge (with GPT 5.4) versus traditional metrics on internal human label translations
 
-Determining reliable evaluation metrics was crucial for our model development. We conducted a meta-evaluation using internal human annotations for 24k MT translated segments across 10 languages, applying the segment-level pairwise accuracy methodology introduced in Deutsch et al. \[9\]. As shown in Table 3, our results confirm the Lavie et al. \[22\]: LLM-as-a-Judge paradigms significantly outperform traditional string-based metrics like xComet or spBLEU. Consequently, we focused on LLM-as-a-judge across our work. Furthermore, we designed an updated variant of the GEMBA-ESA \[20\] prompt to evaluate fluency and adequacy separately before averaging the scores. This decoupled approach yields slightly higher correlation with human judgments while providing the analytical flexibility to diagnose translation accuracy and fluency independently, as well as individual error annotations. The full prompt that we used across the work with various judges is in Section A.
+Determining reliable evaluation metrics was crucial for our model development. We conducted a meta-evaluation using internal human annotations for 24k MT translated segments across 10 languages, applying the segment-level pairwise accuracy methodology introduced in Deutsch et al. [9]. As shown in Table 3, our results confirm the Lavie et al. [22]: LLM-as-a-Judge paradigms significantly outperform traditional string-based metrics like xComet or spBLEU. Consequently, we focused on LLM-as-a-judge across our work. Furthermore, we designed an updated variant of the GEMBA-ESA [20] prompt to evaluate fluency and adequacy separately before averaging the scores. This decoupled approach yields slightly higher correlation with human judgments while providing the analytical flexibility to diagnose translation accuracy and fluency independently, as well as individual error annotations. The full prompt that we used across the work with various judges is in Section A.
 
 ## 2.5 Agentic Translation
 
@@ -193,15 +193,15 @@ We analyze the performance of our model over MT capabilities and related tasks. 
 
 ## 3.1 Benchmark Models
 
-Next to our new model, we evaluate Cohere’s two previous models: Command A Translate \[16\] and general purpose Command A+ \[6\]. We compare them with a broad selection of top performing open-weight models below 1T total parameters: Google’s Gemma 4 31B \[11\]; Mistral Large 3 \[25\] and Mistral Medium 3.5 \[24\]; Alibaba’s Qwen3.5 397B \[28\] and Qwen3.6 27B \[29\]; Z.ai’s GLM-5.2 \[12\]; OpenAI’s GPT-OSS 120B \[27\]; NVIDIA’s Nemotron 3 Ultra \[26\]; Thinking Machines Lab’s Inkling-Small \[33\]; and Meta’s Muse Glimmer 30B \[7\]. In addition, we compare against two leading commercial translation services: Google Translate and DeepL’s NextGen.
+Next to our new model, we evaluate Cohere’s two previous models: Command A Translate [16] and general purpose Command A+ [6]. We compare them with a broad selection of top performing open-weight models below 1T total parameters: Google’s Gemma 4 31B [11]; Mistral Large 3 [25] and Mistral Medium 3.5 [24]; Alibaba’s Qwen3.5 397B [28] and Qwen3.6 27B [29]; Z.ai’s GLM-5.2 [12]; OpenAI’s GPT-OSS 120B [27]; NVIDIA’s Nemotron 3 Ultra [26]; Thinking Machines Lab’s Inkling-Small [33]; and Meta’s Muse Glimmer 30B [7]. In addition, we compare against two leading commercial translation services: Google Translate and DeepL’s NextGen.
 
 We keep the reasoning on for every model that supports reasoning capabilities: specifically, Command A+, Gemma 4 31B, Qwen3.5-397B, Qwen3.6-27B, GLM-5.2, GPT-OSS 120B, and Muse Glimmer 30B.
 
 ## 3.2 Machine Translation Capabilities
 
-Our core focus is MT quality across all supported languages. To honestly evaluate capabilities, we evaluate them on a testset released after we finished building the model: the WMT 2026 General MT test set \[18\]. This dataset contains four distinct domains and translation modes.
+Our core focus is MT quality across all supported languages. To honestly evaluate capabilities, we evaluate them on a testset released after we finished building the model: the WMT 2026 General MT test set [18]. This dataset contains four distinct domains and translation modes.
 
-Lavie et al. \[22\] showed that traditional evaluation techniques such as xComet \[13\] or MetricX \[14\] no longer correlate well with human evaluation and instead strong frontier models excel at evaluation. We observed the same on our internal evaluation described in Section 2.4. Thus, we use GPT-5.6 Sol judge without references for evaluation, which we ask to separately judge adequacy and fluency. As a final score we average both scores.
+Lavie et al. [22] showed that traditional evaluation techniques such as xComet [13] or MetricX [14] no longer correlate well with human evaluation and instead strong frontier models excel at evaluation. We observed the same on our internal evaluation described in Section 2.4. Thus, we use GPT-5.6 Sol judge without references for evaluation, which we ask to separately judge adequacy and fluency. As a final score we average both scores.
 
 WMT26 is a document-level test set, where number of documents differ for each domain. Building on the recommendation of the original test set, we weight each score by the number of segments in the document. This way each domain is roughly equally represented with about 180 segments.
 
@@ -228,21 +228,21 @@ Results are in Table 4. North Small Translate scores the top performance across 
 | Nemotron 3 Ultra 550B | 550B (55B) | 67.1 | 62.9 | 73.3 | 64.6 | 70.8 |
 | Qwen 3.6 27B | 27B (27B) | 61.9 | 59.9 | 64.9 | 59.9 | 65.0 |
 
-We supplement results with a well-known evaluation in the MT community: WMT24++ \[8\]. WMT24++ contains English to 55 human-translated languages and dialects. The original source text is from Kocmi et al. \[19\] and covers multiple domains. Each language pair contains 171 documents split into 998 mostly paragraph level segments. We use the prompt instruction from Deutsch et al. \[8\] and we evaluate with xComet-XL \[13\] a metric widely used for system rankings. The metric is a 3.5B parameter model fine-tuned on human judgment data.
+We supplement results with a well-known evaluation in the MT community: WMT24++ [8]. WMT24++ contains English to 55 human-translated languages and dialects. The original source text is from Kocmi et al. [19] and covers multiple domains. Each language pair contains 171 documents split into 998 mostly paragraph level segments. We use the prompt instruction from Deutsch et al. [8] and we evaluate with xComet-XL [13] a metric widely used for system rankings. The metric is a 3.5B parameter model fine-tuned on human judgment data.
 
 Table 1 shows that North Small Translate reaches near-top performance. That said, caution is needed; as discussed in the Section 3.6, WMT24++ is significantly easier than WMT26, and mostly “solved” with top-performing systems.
 
 ## 3.3 Long-Context Translation
 
-We evaluate long-context translation using a subset of the WMT25 General MT test set \[17\]. The English source long-context comprises of two documents with approximately 9,900 words divided into two sections. We concatenate them into a single source document, yielding one long-form evaluation instance. As part of the evaluation, we translate it into Egyptian Arabic, Czech, Estonian, Icelandic, Japanese, Korean, Russian, Simplified Chinese, and Ukrainian. The complete document is provided to the model in a single request.
+We evaluate long-context translation using a subset of the WMT25 General MT test set [17]. The English source long-context comprises of two documents with approximately 9,900 words divided into two sections. We concatenate them into a single source document, yielding one long-form evaluation instance. As part of the evaluation, we translate it into Egyptian Arabic, Czech, Estonian, Icelandic, Japanese, Korean, Russian, Simplified Chinese, and Ukrainian. The complete document is provided to the model in a single request.
 
-Translations are evaluated against the WMT25 references using the reference-based xCOMET-XL metric \[13\]. Since the metric is not able to evaluate full document, we divide the translations at segment boundaries. xCOMET-XL independently scores each aligned source–hypothesis–reference triple, and returns the arithmetic mean over the 85 segments.
+Translations are evaluated against the WMT25 references using the reference-based xCOMET-XL metric [13]. Since the metric is not able to evaluate full document, we divide the translations at segment boundaries. xCOMET-XL independently scores each aligned source–hypothesis–reference triple, and returns the arithmetic mean over the 85 segments.
 
 Table 1 shows that our model reachs second-best MT quality, outperformed only by DeepL.[^4]
 
 ## 3.4 Terminology Translation
 
-We evaluate glossary-conditioned translation using the WMT25 Terminology Translation Task \[31\]. We refer readers to that work for the dataset construction, domains, and official shared-task protocol. Our evaluation covers five translation directions: English to German, Spanish, Russian, and Traditional Chinese, and Traditional Chinese to English.
+We evaluate glossary-conditioned translation using the WMT25 Terminology Translation Task [31]. We refer readers to that work for the dataset construction, domains, and official shared-task protocol. Our evaluation covers five translation directions: English to German, Spanish, Russian, and Traditional Chinese, and Traditional Chinese to English.
 
 For the scoring we use only the proper-terminology condition setup. Each model receives the source text together with a source–target glossary and is instructed to apply the supplied terminology while returning only the translation.
 
@@ -262,9 +262,9 @@ For evaluation of structured translation, we tracked two areas - the quality of 
 
 ## 3.6 Quantifying Test Set Saturation
 
-To verify the headroom for improvement for popular WMT testsets, we ran a human evaluation using the same system and the ESA protocol \[21\]. Table 5 showx that for high-resource languages, the WMT24 testset is much easier than WMT26—nearly solved. This is especially problematic in combination with xComet where the score differences are more affected by the metric word preferences rather than the actual errors, which are getting rare. Furthermore, we observed that for the WMT 2026 the software domain is the easiest domain, while other domains remain considerably more challenging.
+To verify the headroom for improvement for popular WMT testsets, we ran a human evaluation using the same system and the ESA protocol [21]. Table 5 showx that for high-resource languages, the WMT24 testset is much easier than WMT26—nearly solved. This is especially problematic in combination with xComet where the score differences are more affected by the metric word preferences rather than the actual errors, which are getting rare. Furthermore, we observed that for the WMT 2026 the software domain is the easiest domain, while other domains remain considerably more challenging.
 
-These results should be interpreted with some caution. Although both evaluations were conducted using the Pearmut framework \[37\], they differ in certain evaluation details, most notably affecting the slider anchors. We argue, however, that these changes had minimal impact on the major error annotation, which remained comparable. A second difference is that each testset was evaluated in a different month, alongside a distinct set of systems, and by a slightly different pool of annotators. While the annotator pool could not be strictly controlled, we selected one system that was identical across both evaluations. Thus, the table shows the percentage of errors for this specific model across both setups. For context, this is a strong system that outperforms Command A+, though it underperforms North Small Translate.
+These results should be interpreted with some caution. Although both evaluations were conducted using the Pearmut framework [37], they differ in certain evaluation details, most notably affecting the slider anchors. We argue, however, that these changes had minimal impact on the major error annotation, which remained comparable. A second difference is that each testset was evaluated in a different month, alongside a distinct set of systems, and by a slightly different pool of annotators. While the annotator pool could not be strictly controlled, we selected one system that was identical across both evaluations. Thus, the table shows the percentage of errors for this specific model across both setups. For context, this is a strong system that outperforms Command A+, though it underperforms North Small Translate.
 
 | Language               |     WMT24 |     WMT26 |
 |:-----------------------|----------:|----------:|

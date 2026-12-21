@@ -18,7 +18,7 @@ Figure 1: Overall evaluation. Left: Text-to-Video; Right: Image-to-Video. Seedan
 
 # 1 Introduction
 
-With recent advances in diffusion models, the progress of video generation has been accelerated considerably. Leading open-source frameworks including Wan \[26\], Huanyuan Video \[15\], and CogVideoX \[30\], complemented by commercial systems such as Veo and Keling, have catalyzed broad academic and industrial adoption. However, current video generation foundation models still have critical challenges in balancing multidimensional requirements, particularly in prompt following, motion plausibility, and visual fidelity. To address these limitations, we present ***Seedance 1.0***, a foundational video generation model with native support bilingual (Chinese/English) video generation and multi-task versatility encompassing text-to-video synthesis and image-guided video generation. Seedance 1.0 integrates four key technical improvements:
+With recent advances in diffusion models, the progress of video generation has been accelerated considerably. Leading open-source frameworks including Wan [26], Huanyuan Video [15], and CogVideoX [30], complemented by commercial systems such as Veo and Keling, have catalyzed broad academic and industrial adoption. However, current video generation foundation models still have critical challenges in balancing multidimensional requirements, particularly in prompt following, motion plausibility, and visual fidelity. To address these limitations, we present ***Seedance 1.0***, a foundational video generation model with native support bilingual (Chinese/English) video generation and multi-task versatility encompassing text-to-video synthesis and image-guided video generation. Seedance 1.0 integrates four key technical improvements:
 
 - ***Multi-Source Data with Comprehensive Video Captioning.*** Through multi-stage, multi-perspective curation and dataset balancing, we construct a large-scale high-quality video dataset spanning diverse categories, styles, and sources. This enables a comprehensive learning of rich scenarios, topics, and action dynamics. Our precision video captioning system ensures accurate interpretation of user instructions while enabling fluent generation of complex video narratives.
 
@@ -44,17 +44,21 @@ Seedance 1.0 will be integrated into multiple platforms in June 2025, including 
 
 ## 2.1 Variational Autoencoder
 
-Variational autoencoders (VAEs) \[14\] are widely adopted in modern large-scale image and video generation models \[23\] to reduce the computation of the subsequent diffusion model and facilitate efficient training and inference. Typically, a variational auto-encoder is usually composed of an encoder and a decoder; the encoder compresses the raw redundant pixel information into a compact latent representation, while the decoder reconstructs the original input from these latent features. The quality of VAE reconstruction directly establishes an upper bound for the realism and clarity achievable by the generative process, whereas the distribution of latent representations significantly impacts the convergence behavior of subsequent Diffusion Transformers (DiT).
+Variational autoencoders (VAEs) [14] are widely adopted in modern large-scale image and video generation models [23] to reduce the computation of the subsequent diffusion model and facilitate efficient training and inference. Typically, a variational auto-encoder is usually composed of an encoder and a decoder; the encoder compresses the raw redundant pixel information into a compact latent representation, while the decoder reconstructs the original input from these latent features. The quality of VAE reconstruction directly establishes an upper bound for the realism and clarity achievable by the generative process, whereas the distribution of latent representations significantly impacts the convergence behavior of subsequent Diffusion Transformers (DiT).
 
-**Temporally-Causal Compression.** Following MAGVIT \[31\], we adopt a temporally causal convolutional architecture for both the encoder and decoder, allowing joint spatial-temporal compression of images and videos within latent space. To be more specific, the model transforms the input data from the RGB pixel space with shape $(T'+1, H', W', 3)$ into a continuous latent representation with shape $(T+1, H, W, C)$, where $(t, h, w, c)$ denotes time, height, width and channel dimensions with $r_t = \frac{T'}{T}$, $r_h = \frac{H'}{H}$, and $r_w = \frac{W'}{W}$ representing the downsample ratios along these three axes, respectively. Benefiting from the causal design, the VAE model can seamlessly process image input and output in the case of $T=T'=0$. The overall compression ratio is given by $$\begin{equation}
-    r = \frac{C \times T \times H \times W}{3 \times T' \times H' \times W'} = \frac{C}{3 \times r_t \times r_h \times r_w}.
-\end{equation}$$ In our practice, for the sake of training and inference efficiency and overall reconstruction and generation performance, we set $(r_t, r_h, r_w) = (4,16,16)$ and $C=48$. To accommodate the higher downsampling rate and pursue better generation performance, we remove the patchification operation on the DiT side, following the strategy adopted in DCAE \[3\].
+**Temporally-Causal Compression.** Following MAGVIT [31], we adopt a temporally causal convolutional architecture for both the encoder and decoder, allowing joint spatial-temporal compression of images and videos within latent space. To be more specific, the model transforms the input data from the RGB pixel space with shape $(T'+1, H', W', 3)$ into a continuous latent representation with shape $(T+1, H, W, C)$, where $(t, h, w, c)$ denotes time, height, width and channel dimensions with $r_t = \frac{T'}{T}$, $r_h = \frac{H'}{H}$, and $r_w = \frac{W'}{W}$ representing the downsample ratios along these three axes, respectively. Benefiting from the causal design, the VAE model can seamlessly process image input and output in the case of $T=T'=0$. The overall compression ratio is given by
 
-**VAE Training.** Our VAE is trained with $L1$ reconstruction loss, KL loss, LPIPS \[34\] perceptual loss and adversarial training loss. Adversarial training has shown to be effective in improving the quality of VAE reconstruction by enforcing finer supervision on local textures and detailed structures. Taking into account appearance and motion modeling simultaneously, we apply a hybrid discriminator with an architecture similar to that used in PatchGAN \[11\].
+$$
+r = \frac{C \times T \times H \times W}{3 \times T' \times H' \times W'} = \frac{C}{3 \times r_t \times r_h \times r_w}.
+$$
+
+In our practice, for the sake of training and inference efficiency and overall reconstruction and generation performance, we set $(r_t, r_h, r_w) = (4,16,16)$ and $C=48$. To accommodate the higher downsampling rate and pursue better generation performance, we remove the patchification operation on the DiT side, following the strategy adopted in DCAE [3].
+
+**VAE Training.** Our VAE is trained with $L1$ reconstruction loss, KL loss, LPIPS [34] perceptual loss and adversarial training loss. Adversarial training has shown to be effective in improving the quality of VAE reconstruction by enforcing finer supervision on local textures and detailed structures. Taking into account appearance and motion modeling simultaneously, we apply a hybrid discriminator with an architecture similar to that used in PatchGAN [11].
 
 ## 2.2 Diffusion Transformer
 
-With the visual tokens encoded by VAE and text tokens generated by a text encoder, we employ the transformer as our diffusion backbone \[20\], where a fine-tuned decoder-only LLM as the text encoder. The visual tokens are then concatenated with textual tokens and fed into the transformer blocks.
+With the visual tokens encoded by VAE and text tokens generated by a text encoder, we employ the transformer as our diffusion backbone [20], where a fine-tuned decoder-only LLM as the text encoder. The visual tokens are then concatenated with textual tokens and fed into the transformer blocks.
 
 **Decoupled Spatial and Temporal Layers.** Considering both training and inference efficiency, we build the diffusion transformer with decoupled spatial and temporal layers, where the spatial layers perform attention aggregation within each frame, while the temporal layers focus attention computation across frames. We perform window partition within each frame in the temporal layers, allowing for a global receptive field across the temporal dimension. In addition, textual tokens only participate in cross-modality interaction in spatial layers.
 
@@ -62,11 +66,11 @@ With the visual tokens encoded by VAE and text tokens generated by a text encode
 
 Figure 2: Our diffusion transformer architecture.
 
-**MMDiT Architecture.** For the transformer blocks, we follow the MMDiT design in Stable Diffusion 3 \[5\], where a multi-modality self-attention layer is applied exclusively in spatial layers to integrate both the visual and textual tokens, whereas a self-attention layer only processes the visual tokens in temporal layers. Considering the semantic differences between visual and textual tokens, we use two separate sets of weights including adaptive layer norm, QKV projection, and MLP, for the two modalities in spatial layers. To prevent training instability, the Q and K embeddings are normalized prior to the attention matrix calculation.
+**MMDiT Architecture.** For the transformer blocks, we follow the MMDiT design in Stable Diffusion 3 [5], where a multi-modality self-attention layer is applied exclusively in spatial layers to integrate both the visual and textual tokens, whereas a self-attention layer only processes the visual tokens in temporal layers. Considering the semantic differences between visual and textual tokens, we use two separate sets of weights including adaptive layer norm, QKV projection, and MLP, for the two modalities in spatial layers. To prevent training instability, the Q and K embeddings are normalized prior to the attention matrix calculation.
 
-**Multishot MM-RoPE.** In this paper, in addition to using 3D RoPE encoding for visual tokens, following Seaweed \[24\] and LCT \[9\], we add 3D Multi-modal RoPE (MM-RoPE) in the concatenated sequences by adding extra 1D positional encoding for textual tokens. The MM-RoPE also supports interleaved sequences of visual tokens and textual tokens, and can be extended to training video with multiple shots, where shots are organized in the temporal order of actions and each shot has its own detailed caption.
+**Multishot MM-RoPE.** In this paper, in addition to using 3D RoPE encoding for visual tokens, following Seaweed [24] and LCT [9], we add 3D Multi-modal RoPE (MM-RoPE) in the concatenated sequences by adding extra 1D positional encoding for textual tokens. The MM-RoPE also supports interleaved sequences of visual tokens and textual tokens, and can be extended to training video with multiple shots, where shots are organized in the temporal order of actions and each shot has its own detailed caption.
 
-**Unified Task Formulation.** To enable conditional video generation, we concatenate the noisy inputs with cleaned or zero-padded frames along the channel dimension, and use binary masks to indicate which frames are instructions to follow \[7\]. With this formulation, we can further unify different generation tasks such as text-to-image, text-to-video and image-to-video \[4\]. During the training process, we mix these tasks and adjust the proportion by controlling the conditional inputs.
+**Unified Task Formulation.** To enable conditional video generation, we concatenate the noisy inputs with cleaned or zero-padded frames along the channel dimension, and use binary masks to indicate which frames are instructions to follow [7]. With this formulation, we can further unify different generation tasks such as text-to-image, text-to-video and image-to-video [4]. During the training process, we mix these tasks and adjust the proportion by controlling the conditional inputs.
 
 ## 2.3 Diffusion Refiner
 
@@ -76,17 +80,17 @@ Take into account the training and inference efficiency, we employ a cascaded di
 
 ## 2.4 Prompt Engineering (PE)
 
-As described in Sec 3.2, texts used in DiT are form of dense video captions. Therefore, we need to employ a large language model to convert the user prompts into corresponding caption format. To achieve this, we initialize based on Qwen2.5-14B \[29\] and employ two stages to implement high-quality Prompt Engineering (PE): Supervised Fine-Tuning (SFT) and Reinforcement Learning (RL).
+As described in Sec 3.2, texts used in DiT are form of dense video captions. Therefore, we need to employ a large language model to convert the user prompts into corresponding caption format. To achieve this, we initialize based on Qwen2.5-14B [29] and employ two stages to implement high-quality Prompt Engineering (PE): Supervised Fine-Tuning (SFT) and Reinforcement Learning (RL).
 
 **Supervised Fine-Tuning.** In the SFT stage, we synthesize large amount of user prompts and their dense caption expression by manual annotation. We specially devide the image-to-video (i2v) and text-to-video (t2v) tasks, as they are different in user prompt styles. We then adpot a fully fine-tuning strategy to train the model on the annotated data to aquire basic rephrasing abilitity.
 
-**Reinforcement Learning.** However, due to the presence of model hallucinations, the results of the first SFT stage cannot guarantee that the semantics of the rewritten results fully meet the requirements of the user prompts. Therefore, we carefully collect a dataset of pairs with correct and incorrect rephrased results to perform the Direct Preference Optimization (DPO) \[21, 13\] training. In this stage, we used the Low-Rank Adaptation (LoRA) \[10\] fine-tuning strategy on the SFT model.
+**Reinforcement Learning.** However, due to the presence of model hallucinations, the results of the first SFT stage cannot guarantee that the semantics of the rewritten results fully meet the requirements of the user prompts. Therefore, we carefully collect a dataset of pairs with correct and incorrect rephrased results to perform the Direct Preference Optimization (DPO) [21, 13] training. In this stage, we used the Low-Rank Adaptation (LoRA) [10] fine-tuning strategy on the SFT model.
 
 After the above stages, our prompt engineering model has strong ability to understand user prompts and gives precise and high-quality rephrased results in video caption format, consistent with DiT training.
 
 # 3 Data
 
-The performance of video generation models is inextricably linked to the scale, diversity, and quality of the training data. While our broader training corpus incorporates both video and image datasets, with image data preparation following methodologies similar to Seedream \[8\], this section specifically details our rigorous approach to curating video data. We develop a systematic data processing workflow, illustrated in Fig. 3, to transform vast, heterogeneous raw video collections into a refined, high-quality, diverse, and safe dataset for training robust video generation models. This workflow is deployed as a robust, automated system optimized for high-throughput processing of massive data volumes.
+The performance of video generation models is inextricably linked to the scale, diversity, and quality of the training data. While our broader training corpus incorporates both video and image datasets, with image data preparation following methodologies similar to Seedream [8], this section specifically details our rigorous approach to curating video data. We develop a systematic data processing workflow, illustrated in Fig. 3, to transform vast, heterogeneous raw video collections into a refined, high-quality, diverse, and safe dataset for training robust video generation models. This workflow is deployed as a robust, automated system optimized for high-throughput processing of massive data volumes.
 
 ![](images/eba47b1ab0fa30182ff8fd7e3ab20d82083d469003ea0b67d545c0d8abca84da.webp)
 
@@ -116,7 +120,7 @@ Video captions largely affect the instruction-following capabilities of the vide
 
 **Caption Elements.** We define specific categories dynamic and static features respectively. dynamic features cover categories of motions, subjects or scenes changing and camera movements, while static features include appearances, aesthetics, styles, etc. We collect diverse data on such categories and conduct high-quality manual annotations for training. The trained caption model can accurately describe the critical content of complex and abstract video materials.
 
-**Model Training.** We train the caption model on the annotated data with Tarsier2 \[32\], a model with strong video understanding capabilities. The visual encoder is frozen and the language model is fully fine-tuned. We train on both Chinese and English data to acquire bilingual capabilities.
+**Model Training.** We train the caption model on the annotated data with Tarsier2 [32], a model with strong video understanding capabilities. The visual encoder is frozen and the language model is fully fine-tuned. We train on both Chinese and English data to acquire bilingual capabilities.
 
 During inference, we use our PE model described in Sec 2.4 to rephrase user prompts into detail video captions, in which the format is aligned with the training captions in content and structure.
 
@@ -126,7 +130,7 @@ During inference, we use our PE model described in Sec 2.4 to rephrase user pro
 
 Figure 4: Overview of our engineering infrastructure for data processing.
 
-***Engineering Infrastructure Overview.*** Our engineering infrastructure for data processing is illustrated in Fig. 4, which consists of three layers: at the top is the unified platform layer, automating human-in-the-loop workflows, managing tasks, visualizing data, and monitoring pipelines, etc.; in the middle is the computation framework layer, which employs BMF \[2\] and Ray \[19\] for heterogeneous computing across CPU/GPU/NPU architectures and optimizes resource allocation for both stable and elastic computing; at the bottom is the underlying resources layer, which leverages cloud infrastructure from ByteCloud (internal) and Volcengine (external).
+***Engineering Infrastructure Overview.*** Our engineering infrastructure for data processing is illustrated in Fig. 4, which consists of three layers: at the top is the unified platform layer, automating human-in-the-loop workflows, managing tasks, visualizing data, and monitoring pipelines, etc.; in the middle is the computation framework layer, which employs BMF [2] and Ray [19] for heterogeneous computing across CPU/GPU/NPU architectures and optimizes resource allocation for both stable and elastic computing; at the bottom is the underlying resources layer, which leverages cloud infrastructure from ByteCloud (internal) and Volcengine (external).
 
 ***Efficient Heterogeneous Computing.***
 
@@ -144,7 +148,7 @@ Figure 5: Overview of training and inference pipeline.
 
 **Diffusion Scheduling.** During training, we employ the flow matching framework with velocity prediction, and a training timestep is sampled from a logit-normal distribution. Considering that videos with higher resolution and longer duration require more noise to disrupt their signal, we then transform the training timestep with a resolution-aware shift, which increases the noise perturbation for videos with higher resolution and longer duration.
 
-**Progressive Training.** To enable higher data throughput and training efficiency, we initialize the model with sufficient low-resolution text-to-image ($256 px$) training and then progressively introduce video modalities with higher resolution and higher fps in following stages: (1) We conduct image-video joint training using $256 px$ images and video clips from 3 to 12 seconds ($12$ fps). (2) In the second stage, we increase the training resolution to $640 px$ while maintaining the same duration. (3) In the final stage, we train the models with $24$ fps video to further improve the video smoothness. During video pre-training, we also retain a small portion of text-to-image task to maintain semantic alignment and set the proportion of the image-to-video task to 20% to activate the ability to follow visual prompts.
+**Progressive Training.** To enable higher data throughput and training efficiency, we initialize the model with sufficient low-resolution text-to-image ($256$ px) training and then progressively introduce video modalities with higher resolution and higher fps in following stages: (1) We conduct image-video joint training using $256$ px images and video clips from 3 to 12 seconds ($12$ fps). (2) In the second stage, we increase the training resolution to $640$ px while maintaining the same duration. (3) In the final stage, we train the models with $24$ fps video to further improve the video smoothness. During video pre-training, we also retain a small portion of text-to-image task to maintain semantic alignment and set the proportion of the image-to-video task to 20% to activate the ability to follow visual prompts.
 
 ![](images/f2e777198010c4268df22728ba106f66ddb8eb55368e8043e55ab7b8082f49dd.webp)
 
@@ -152,7 +156,7 @@ Figure 6: Visualization during different post-training stages.
 
 ## 4.2 Continue Training (CT)
 
-As the image-to-video task constitutes only a small fraction of pre-training, the model’s potential in this area remains underexplored. To address this, we introduce the Continue Training (CT) phase focused on strengthening image-to-video generation after pre-training. In this phase, we increase the image-to-video ratio from $20\%$ to $40\%$ and further refine the training dataset to improve overall multitask performance.
+As the image-to-video task constitutes only a small fraction of pre-training, the model’s potential in this area remains underexplored. To address this, we introduce the Continue Training (CT) phase focused on strengthening image-to-video generation after pre-training. In this phase, we increase the image-to-video ratio from 20% to 40% and further refine the training dataset to improve overall multitask performance.
 
 **High-Quality Data Selection.** We select a subset of the pre-training data with higher aesthetic quality and richer motion dynamics by using a series of specialized evaluation models, including aesthetic scorer and motion evaluators based on optical flow. Since the first frame is always provided in the image-to-video task, we design two types of caption for training: (1) original long captions with detailed descriptions of both dynamic and static content, and (2) short captions that focus solely on motion dynamics by removing the static description corresponding to the first frame. This encourages stronger semantic alignment with the training objective.
 
@@ -178,11 +182,11 @@ Figure 7: The reward curves show that the values across diverse reward models al
 
 ### 4.4.2 Reward Model
 
-To comprehensively enhance model performance, we design a sophisticated reward system comprising three specialized reward models: Foundational Reward Model, Motion Reward Model, and Aesthetic Reward Model. These dimension-specific reward models, coupled with video-tailored RLHF optimization strategies, enable comprehensive improvements in multiple aspects of the model capabilities, as illustrated in Figure 7. Foundational reward model focuses on enhancing fundamental model capabilities, such as image-text alignment and structural stability. We employ a Vision-Language Model as the architecture of this reward model. Motion reward model helps to mitigate video artifacts while enhancing motion amplitude and vividness. Given that video aesthetics primarily derive from keyframes, we design the aesthetic reward model from image-space input inspired by Seedream \[6, 8\], with the data source modified to use keyframes from videos.
+To comprehensively enhance model performance, we design a sophisticated reward system comprising three specialized reward models: Foundational Reward Model, Motion Reward Model, and Aesthetic Reward Model. These dimension-specific reward models, coupled with video-tailored RLHF optimization strategies, enable comprehensive improvements in multiple aspects of the model capabilities, as illustrated in Figure 7. Foundational reward model focuses on enhancing fundamental model capabilities, such as image-text alignment and structural stability. We employ a Vision-Language Model as the architecture of this reward model. Motion reward model helps to mitigate video artifacts while enhancing motion amplitude and vividness. Given that video aesthetics primarily derive from keyframes, we design the aesthetic reward model from image-space input inspired by Seedream [6, 8], with the data source modified to use keyframes from videos.
 
 ### 4.4.3 Base Model Feedback Learning
 
-Reward feedback learning \[28, 33, 17, 18\] have been widely used in currnet diffusion models. In Seedance 1.0, we simulate the video inference pipeline during training, directly predict $x_0$ (generated clean video) when the Reward Model (RM) adequately assesses video quality. The optimization strategy directly maximizes the composite rewards from multiple RMs. Comparative experiments against DPO/PPO/GRPO demonstrate that our reward maximization approach is the most efficient and effective approach, comprehensively improving text-video alignment, motion quality, and aesthetics. Furthermore, we preform multi-round iterative learning between the diffusion model and RMs. This approach raises the performance bound of the RLHF process and is more stable and controllable than dynamic update of the RM.
+Reward feedback learning [28, 33, 17, 18] have been widely used in currnet diffusion models. In Seedance 1.0, we simulate the video inference pipeline during training, directly predict $x_0$ (generated clean video) when the Reward Model (RM) adequately assesses video quality. The optimization strategy directly maximizes the composite rewards from multiple RMs. Comparative experiments against DPO/PPO/GRPO demonstrate that our reward maximization approach is the most efficient and effective approach, comprehensively improving text-video alignment, motion quality, and aesthetics. Furthermore, we preform multi-round iterative learning between the diffusion model and RMs. This approach raises the performance bound of the RLHF process and is more stable and controllable than dynamic update of the RM.
 
 ### 4.4.4 Super-Resolution RLHF Framework
 
@@ -196,7 +200,7 @@ Figure 8: Visualization during different resolutions and RLHF process.
 
 ## 5.1 Model Acceleration
 
-**DiT Optimizations.** To accelerate DiT inference, we adopt diffusion distillation techniques to reduce the number of function evaluations (NFE) required for generation. We incorporate the Trajectory Segmented Consistency Distillation (TSCD) technique, originally introduced in HyperSD\[22\], which partitions the denoising trajectory into multiple segments and enforces consistency between predicted and target states across these segments. This allows the student model to learn an accurate approximation of the diffusion process with fewer steps. Using TSCD, our DiT model performs competitively with 4x acceleration, offering a strong balance between speed and fidelity. To push acceleration further, we incorporate Score Distillation from RayFlow\[25\], which aligns the student model’s predicted noise (i.e., score function) with that of the teacher using expected noise consistency. This approach supports trajectory-level optimization for each sample, enabling more stable and adaptive sampling even at low NFEs. It effectively improves generalization and reduces artifacts during fast generation. To improve visual quality, we extend the adversarial training strategy from APT\[16\] to a multi-step distillation setting, incorporating human preference data for supervision. A learned discriminator guides the student model toward outputs favored by human judgments, effectively mitigating artifacts from aggressive acceleration and enhancing perceptual realism.
+**DiT Optimizations.** To accelerate DiT inference, we adopt diffusion distillation techniques to reduce the number of function evaluations (NFE) required for generation. We incorporate the Trajectory Segmented Consistency Distillation (TSCD) technique, originally introduced in HyperSD[22], which partitions the denoising trajectory into multiple segments and enforces consistency between predicted and target states across these segments. This allows the student model to learn an accurate approximation of the diffusion process with fewer steps. Using TSCD, our DiT model performs competitively with 4x acceleration, offering a strong balance between speed and fidelity. To push acceleration further, we incorporate Score Distillation from RayFlow[25], which aligns the student model’s predicted noise (i.e., score function) with that of the teacher using expected noise consistency. This approach supports trajectory-level optimization for each sample, enabling more stable and adaptive sampling even at low NFEs. It effectively improves generalization and reduces artifacts during fast generation. To improve visual quality, we extend the adversarial training strategy from APT[16] to a multi-step distillation setting, incorporating human preference data for supervision. A learned discriminator guides the student model toward outputs favored by human judgments, effectively mitigating artifacts from aggressive acceleration and enhancing perceptual realism.
 
 Through the proposed distillation pipeline, our final distilled model achieves comparable results to the original model across four expert-evaluated dimensions: prompt alignment, motion quality, visual fidelity, and consistency with the source image.
 
@@ -206,9 +210,9 @@ Through the proposed distillation pipeline, our final distilled model achieves c
 
 **High-Performance Kernel.** Extensive kernel fusion efforts have been conducted on the model’s core modules, resulting in a cumulative 15% improvement in the model’s inference throughput.
 
-**Quantization and Sparse.** Building on the Seedream \[8\] technical solution, we have implemented fine-grained mixed-precision quantization tailored for Attention and Gemm operations. Moreover, our exploration revealed that the sparse attributes of DiTs exhibit hierarchical and blockified structures across and within various modalities. Expanding on the methodology established by AdaSpa \[27\], we have introduced a streamlined tuning solution focused on minimizing search stage overhead. Additionally, we have successfully integrated our optimized fine-grained Attention Quantization approach into this scheme. Numerous efforts have been dedicated to mitigating the impact of full quantization and sparsity on the quality of pixel-level generation. We have achieved an optimal balance between performance and efficiency.
+**Quantization and Sparse.** Building on the Seedream [8] technical solution, we have implemented fine-grained mixed-precision quantization tailored for Attention and Gemm operations. Moreover, our exploration revealed that the sparse attributes of DiTs exhibit hierarchical and blockified structures across and within various modalities. Expanding on the methodology established by AdaSpa [27], we have introduced a streamlined tuning solution focused on minimizing search stage overhead. Additionally, we have successfully integrated our optimized fine-grained Attention Quantization approach into this scheme. Numerous efforts have been dedicated to mitigating the impact of full quantization and sparsity on the quality of pixel-level generation. We have achieved an optimal balance between performance and efficiency.
 
-**Parallelism Strategy.** In order to decrease the allocated massive memory due to the long sequence in video generation schema. A customized adaptive hybrid parallel strategy has been proposed to effectively split the sequences. This approach integrates the concept of context parallelism to optimize communication processes, resulting in a reduction of communication overhead to a quarter of the level observed in Ulysses \[12\]. Simultaneously, we have further reduced end-to-end communication overhead by introducing FP8 communication.
+**Parallelism Strategy.** In order to decrease the allocated massive memory due to the long sequence in video generation schema. A customized adaptive hybrid parallel strategy has been proposed to effectively split the sequences. This approach integrates the concept of context parallelism to optimize communication processes, resulting in a reduction of communication overhead to a quarter of the level observed in Ulysses [12]. Simultaneously, we have further reduced end-to-end communication overhead by introducing FP8 communication.
 
 **Async Offloading Strategy.** Due to the extensive computational demands of attention coupled with the large model size. We developed an automated and adaptive AsyncOffloading strategy. We successfully solved the large model deployment problem on memory-limited devices with a performance drop of less than 2%.
 
@@ -226,11 +230,11 @@ To support efficient large-scale pre-training of long-context video models on th
 
 **High-Performance Kernel.** To fully utilize GPU hardware resources, we combined `torch.compile` with handcrafted CUDA kernels for performance-critical operators. We identified memory-bound operations and fuse them into single CUDA kernels to minimize redundant memory access, such as rotary position encoding (RoPE) and normalization. These fused kernels store intermediate results in registers or shared memory, significantly improving arithmetic intensity and reducing global memory traffic by over 90%.
 
-**Parallelism Strategy.** We adopted a hybrid parallelism strategy combining data parallelism and sequence parallelism to efficiently train long-context models on thousands of GPUs. Specifically, we employed Hybrid Sharded Data Parallelism (HSDP) \[35\] for memory-efficient weight sharding and mitigating performance degradation observed when scaling to over thousands of GPUs. For sequence parallelism, we followed the Ulysses \[12\] approach, sharding tokens across GPUs along the sequence and head dimensions to enable parallel processing of long video samples.
+**Parallelism Strategy.** We adopted a hybrid parallelism strategy combining data parallelism and sequence parallelism to efficiently train long-context models on thousands of GPUs. Specifically, we employed Hybrid Sharded Data Parallelism (HSDP) [35] for memory-efficient weight sharding and mitigating performance degradation observed when scaling to over thousands of GPUs. For sequence parallelism, we followed the Ulysses [12] approach, sharding tokens across GPUs along the sequence and head dimensions to enable parallel processing of long video samples.
 
-**Multi-Levels Activation Checkpointing.** Multi-Level Activation Checkpointing (MLAC) \[24\] policy is employed to reduce GPU memory pressure under negligible recomputation overhead during backpropagation. MLAC implements optimized asynchronous caching and prefetching mechanisms to maximize the overlap between memory transfers and forward/backward computation. We leveraged MLAC to prioritize offloading output tensors of the operators (ops) with the highest recomputation cost during model training, e.g., attention and FC2 layer in MLP module. Furthermore, MLAC was applied to offload input tensors of the activation checkpointing module to attain zero activation occupancy in GPU memory, which allows us to lower the degree of sequence parallelism and thereby reduce communication overhead.
+**Multi-Levels Activation Checkpointing.** Multi-Level Activation Checkpointing (MLAC) [24] policy is employed to reduce GPU memory pressure under negligible recomputation overhead during backpropagation. MLAC implements optimized asynchronous caching and prefetching mechanisms to maximize the overlap between memory transfers and forward/backward computation. We leveraged MLAC to prioritize offloading output tensors of the operators (ops) with the highest recomputation cost during model training, e.g., attention and FC2 layer in MLP module. Furthermore, MLAC was applied to offload input tensors of the activation checkpointing module to attain zero activation occupancy in GPU memory, which allows us to lower the degree of sequence parallelism and thereby reduce communication overhead.
 
-**Workload Balance.** Large-scale video pre-training often involves heterogeneous data types (e.g., long vs. short videos, varying resolution), which introduces significant computational imbalance across GPUs. To address this, we applied a runtime-aware workload balancing strategy \[24\], leveraging an additional all-to-all communication step to distribute workload evenly across GPUs. This balancing strategy is performed within each batch to maintain data consistency, and is asynchronously precomputed in the background to avoid stalling the main training loop. Our approach significantly reduced inter-GPU idle time and improves overall training throughput.
+**Workload Balance.** Large-scale video pre-training often involves heterogeneous data types (e.g., long vs. short videos, varying resolution), which introduces significant computational imbalance across GPUs. To address this, we applied a runtime-aware workload balancing strategy [24], leveraging an additional all-to-all communication step to distribute workload evenly across GPUs. This balancing strategy is performed within each batch to maintain data consistency, and is asynchronously precomputed in the background to avoid stalling the main training loop. Our approach significantly reduced inter-GPU idle time and improves overall training throughput.
 
 **Fault Tolerance.** In large-scale training jobs running on thousands of GPUs over extended periods, transient failures are inevitable. To ensure robustness, we integrated fault tolerance at multiple levels. First, we implemented periodic checkpointing of both model and optimizer states, with full support for FSDP-sharded weights. The states of the dataloader were also saved to ensure bitwise-exact resumption. Second, we conducted thorough machine health checks before launching each job to eliminate potential stragglers and faulty nodes. Third, we reduced model initialization overhead to maximize effective training time. For example, we utilized PyTorch’s meta tensor initialization to directly load model parameters, eliminating the time typically spent on standard initialization. Combined, these strategies enhanced training reliability and minimize the impact of hardware or software failures during prolonged distributed runs.
 
@@ -258,7 +262,7 @@ This section provides a comprehensive evaluation of Seedance 1.0, structured as 
 
 ## 8.1 Artificial Analysis Arena
 
-Artificial Analysis \[1\] has emerged as a widely recognized and trusted benchmarking platform, particularly in the domains of image and video generation. It offers an open arena in which various generative models are evaluated and scored by the public. Leveraging a large corpus of comparison results, the platform calculates Elo scores to reflect user preferences across different models. The Artificial Analysis Video Arena Leaderboard comprises two distinct tracks: text-to-video and image-to-video. Seedance 1.0 has participated in both categories. Some notable external competitors include Veo 3, Kling 2.0, Runway Gen4, OpenAI Sora, and Wan 2.1.
+Artificial Analysis [1] has emerged as a widely recognized and trusted benchmarking platform, particularly in the domains of image and video generation. It offers an open arena in which various generative models are evaluated and scored by the public. Leveraging a large corpus of comparison results, the platform calculates Elo scores to reflect user preferences across different models. The Artificial Analysis Video Arena Leaderboard comprises two distinct tracks: text-to-video and image-to-video. Seedance 1.0 has participated in both categories. Some notable external competitors include Veo 3, Kling 2.0, Runway Gen4, OpenAI Sora, and Wan 2.1.
 
 ![](images/c056d11e536793fd3749c1f9841513a57c1642afd9891d05ff8f493738581e6d.webp)
 
@@ -282,17 +286,17 @@ Figure 13: GSB Evaluation for Text-to-Video Task.
 
 To comprehensively evaluate video generation models across diverse scenarios, we proposed SeedVideoBench-1.0, a benchmark designed through systematic analysis of real-world user prompts. This benchmark encompasses a wide range of application scenarios, including special effects, e-commerce, and professional-generated content (PGC). Additionally, a detailed taxonomy has been developed to assess model capabilities. The following section demonstrates the classification of main label categories, using text-to-video as an example.
 
--  <u>*Subject*</u> It is essential to first evaluate the model’s ability to accurately generate primary entities, including humans, animals, natural scenes, consumer goods, and some virtual subjects.
+- *Subject* It is essential to first evaluate the model’s ability to accurately generate primary entities, including humans, animals, natural scenes, consumer goods, and some virtual subjects.
 
--  <u>*Subject Description*</u> The focus is on models’ ability to produce accurate representations of primary subjects. It includes subject quantity, entity attributes (e.g. appearance characteristics of human subjects, object properties of physical items), and spatial positioning.
+- *Subject Description* The focus is on models’ ability to produce accurate representations of primary subjects. It includes subject quantity, entity attributes (e.g. appearance characteristics of human subjects, object properties of physical items), and spatial positioning.
 
--  <u>*Action*</u> Action simulation and generation represent fundamental capabilities of video generation models, indicative of their proficiency in capturing real-world dynamics and underlying physical laws. This category assesses motion-related actions across multiple categories, including human activities, multi-entity interactions, animal locomotion, sports movements, natural phenomena (e.g., weather events, biological processes), physical principles (e.g., gravity, fluid dynamics), and creative or imaginative motion patterns.
+- *Action* Action simulation and generation represent fundamental capabilities of video generation models, indicative of their proficiency in capturing real-world dynamics and underlying physical laws. This category assesses motion-related actions across multiple categories, including human activities, multi-entity interactions, animal locomotion, sports movements, natural phenomena (e.g., weather events, biological processes), physical principles (e.g., gravity, fluid dynamics), and creative or imaginative motion patterns.
 
--  <u>*Action Description*</u> This category provides a finer-grained analysis of action generation, focusing on action number, movement direction, temporal sequencing, motion intensity, and expression of emotional states.
+- *Action Description* This category provides a finer-grained analysis of action generation, focusing on action number, movement direction, temporal sequencing, motion intensity, and expression of emotional states.
 
--  <u>*Camera*</u> The camera language component reflects a distinctive dimension of artistic expression in video generation, encompassing camera movements, shooting angles, shot size definition and variation, as well as transitions between multiple shots. SeedVideoBench-1.0 integrates a range of professional camera movements, including circular tracking shots, dolly-in shots, Hitchcock zooms, lateral pans, and follow shots.
+- *Camera* The camera language component reflects a distinctive dimension of artistic expression in video generation, encompassing camera movements, shooting angles, shot size definition and variation, as well as transitions between multiple shots. SeedVideoBench-1.0 integrates a range of professional camera movements, including circular tracking shots, dolly-in shots, Hitchcock zooms, lateral pans, and follow shots.
 
--  <u>*Aesthetic description*</u> Aesthetics evaluation is an essential component in assessing visual generation models. This part encompasses style consistency, compositional atmosphere, lighting and shadow dynamics, and other factors governing the overall aesthetic quality of the generated videos.
+- *Aesthetic description* Aesthetics evaluation is an essential component in assessing visual generation models. This part encompasses style consistency, compositional atmosphere, lighting and shadow dynamics, and other factors governing the overall aesthetic quality of the generated videos.
 
 The taxonomy for image-to-video is similar, with the addition of a labeling system for the first frame. For both text-to-video and image-to-video tasks, we construct 300 prompts each, uniformly distributed across the aforementioned categories. The quantity of prompts per category is designed to ensure sufficient discriminative and statistical confidence in the evaluation.
 
@@ -300,13 +304,13 @@ The taxonomy for image-to-video is similar, with the addition of a labeling syst
 
 In collaboration with film directors, we developed a set of specialized evaluation metrics for generated videos, enabling assessment from a professional perspective. Unlike public preference evaluations, which often emphasize aesthetic appeal while neglecting fine-grained distinctions in model capabilities, this framework is structured around four core dimensions.
 
--  <u>*Motion Quality*</u> Motion Quality is the first intuitive impression that generated videos bring to users. It includes multiple aspects such as structural accuracy, motion plausibility, motion stability, and motion vividness. Structural accuracy focuses on detecting structural anomalies in generated content, such as extra limbs, truncation, unnatural bending, or inhuman postures. Motion plausibility involves physical plausibility in trajectory and speed, adherence to physical laws and common sense, and the identification of unnaturally static subjects or those with insufficient movement amplitude. Separately, motion stability is evaluated to detect artifacts caused by subject or background dynamics, while motion vividness addresses the coherence and realism of action sequences, including macro-structural integrity and the aesthetic quality of camera motion.
+- *Motion Quality* Motion Quality is the first intuitive impression that generated videos bring to users. It includes multiple aspects such as structural accuracy, motion plausibility, motion stability, and motion vividness. Structural accuracy focuses on detecting structural anomalies in generated content, such as extra limbs, truncation, unnatural bending, or inhuman postures. Motion plausibility involves physical plausibility in trajectory and speed, adherence to physical laws and common sense, and the identification of unnaturally static subjects or those with insufficient movement amplitude. Separately, motion stability is evaluated to detect artifacts caused by subject or background dynamics, while motion vividness addresses the coherence and realism of action sequences, including macro-structural integrity and the aesthetic quality of camera motion.
 
--  <u>*Prompt Following*</u> Prompt Following represents a foundational capability of generative models, reflecting their ability to produce content aligned with human intent. This evaluation focuses on multiple dimensions, including action responsiveness, subject description fidelity, stylistic conformity, incorporation of auxiliary entities, temporal alignment of motion, camera behavior, and environmental depiction accuracy.
+- *Prompt Following* Prompt Following represents a foundational capability of generative models, reflecting their ability to produce content aligned with human intent. This evaluation focuses on multiple dimensions, including action responsiveness, subject description fidelity, stylistic conformity, incorporation of auxiliary entities, temporal alignment of motion, camera behavior, and environmental depiction accuracy.
 
--  <u>*Aesthetic Quality*</u> Evaluation of aesthetic appeal and visual quality in generated video emphasizes visual texture, perceptibility of AI sense, material detail fidelity, and the artistic expression of aesthetic intent.
+- *Aesthetic Quality* Evaluation of aesthetic appeal and visual quality in generated video emphasizes visual texture, perceptibility of AI sense, material detail fidelity, and the artistic expression of aesthetic intent.
 
--  <u>*Preservation*</u> Original image preservation, specific to image-to-video tasks, is assessed across multiple dimensions, including subject consistency, stylistic coherence, material fidelity, visual content alignment, and consistency in color and lighting.
+- *Preservation* Original image preservation, specific to image-to-video tasks, is assessed across multiple dimensions, including subject consistency, stylistic coherence, material fidelity, visual content alignment, and consistency in color and lighting.
 
 ![](images/4c66f2e608d3d58adc3642c0ff7bd9ee2d7f19ab7ec7b8fc9859218f1182306b.webp)
 
@@ -390,7 +394,7 @@ We have introduced Seedance 1.0, a native bilingual video generation foundation 
 
 [18] Jie Liu, Gongye Liu, Jiajun Liang, Ziyang Yuan, Xiaokun Liu, Mingwu Zheng, Xiele Wu, Qiulin Wang, Wenyu Qin, Menghan Xia, et al. Improving video generation with human feedback. *arXiv preprint arXiv:2501.13918*, 2025.
 
-[19] Philipp Moritz, Robert Nishihara, Stephanie Wang, Alexey Tumanov, Richard Liaw, Eric Liang, Melih Elibol, Zongheng Yang, William Paul, Michael I Jordan, et al. Ray: A distributed framework for emerging $\{$AI$\}$ applications. In *13th USENIX symposium on operating systems design and implementation (OSDI 18)*, pages 561–577, 2018.
+[19] Philipp Moritz, Robert Nishihara, Stephanie Wang, Alexey Tumanov, Richard Liaw, Eric Liang, Melih Elibol, Zongheng Yang, William Paul, Michael I Jordan, et al. Ray: A distributed framework for emerging {AI} applications. In *13th USENIX symposium on operating systems design and implementation (OSDI 18)*, pages 561–577, 2018.
 
 [20] William Peebles and Saining Xie. Scalable diffusion models with transformers. In *Proceedings of the IEEE/CVF international conference on computer vision*, pages 4195–4205, 2023.
 
@@ -428,104 +432,99 @@ We have introduced Seedance 1.0, a native bilingual video generation foundation 
 
 All contributors of Seedance are listed in alphabetical order by their last names.
 
-2 \
-\
-Yu Gao\
-Haoyuan Guo\
-Tuyen Hoang\
-Weilin Huang\
-Lu Jiang\
-Fangyuan Kong\
-Huixia Li\
-Jiashi Li\
-Liang Li\
-Xiaojie Li\
-Xunsong Li\
-Yifu Li\
-Shanchuan Lin\
-Zhijie Lin\
-Jiawei Liu\
-Shu Liu\
-Xiaonan Nie\
-Zhiwu Qing\
-Yuxi Ren\
-Li Sun\
-Zhi Tian\
-Rui Wang\
-Sen Wang\
-Guoqiang Wei\
-Guohong Wu\
-Jie Wu\
-Ruiqi Xia\
-Fei Xiao\
-Xuefeng Xiao\
-Jiangqiao Yan\
-Ceyuan Yang\
-Jianchao Yang\
-Runkai Yang\
-Tao Yang\
-Yihang Yang\
-Zilyu Ye\
-Xuejiao Zeng\
-Yan Zeng\
-Heng Zhang\
-Yang Zhao\
-Xiaozheng Zheng\
-Peihao Zhu\
-Jiaxin Zou\
-Feilong Zuo\
-\
-\
-\
-Sheng Bi\
-Hao Chen\
-Haoshen Chen\
-Haoxin Chen\
-Xiaoya Chen\
-Feng Cheng\
-Xuyan Chi\
-Xiaojing Dong\
-Junliang Fan\
-Jing Fang\
-Liangke Gui\
-Qiushan Guo\
-Bibo He\
-Ruoqing Hu\
-Siqi Jiang\
-Ashley Kim\
-Gen Li\
-Yiying Li\
-Haibin Lin\
-Feng Ling\
-Gaohong Liu\
-Zuxi Liu\
-Zhibei Ma\
-Yanghua Peng\
-Lei Shi\
-Zuquan Song\
-Renfei Sun\
-Qinlong Wang\
-Xuanda Wang\
-Xun Wang\
-Ye Wang\
-Meng Wei\
-Yawei Wen\
-Ruolan Wu\
-Xiaohu Wu\
-Yonghui Wu\
-Xin Xia\
-Tingshuai Yan\
-Zhouqike Yang\
-Ziyan Yang\
-Linxiao Yuan\
-Zhonghua Zhai\
-Manlin Zhang\
-Xinyan Zhang\
-Xinyu Zhang\
-Zixiang Zhang\
-Qi Zhao\
-Rui Zhu\
-Wenjia Zhu
+- Yu Gao
+- Haoyuan Guo
+- Tuyen Hoang
+- Weilin Huang
+- Lu Jiang
+- Fangyuan Kong
+- Huixia Li
+- Jiashi Li
+- Liang Li
+- Xiaojie Li
+- Xunsong Li
+- Yifu Li
+- Shanchuan Lin
+- Zhijie Lin
+- Jiawei Liu
+- Shu Liu
+- Xiaonan Nie
+- Zhiwu Qing
+- Yuxi Ren
+- Li Sun
+- Zhi Tian
+- Rui Wang
+- Sen Wang
+- Guoqiang Wei
+- Guohong Wu
+- Jie Wu
+- Ruiqi Xia
+- Fei Xiao
+- Xuefeng Xiao
+- Jiangqiao Yan
+- Ceyuan Yang
+- Jianchao Yang
+- Runkai Yang
+- Tao Yang
+- Yihang Yang
+- Zilyu Ye
+- Xuejiao Zeng
+- Yan Zeng
+- Heng Zhang
+- Yang Zhao
+- Xiaozheng Zheng
+- Peihao Zhu
+- Jiaxin Zou
+- Feilong Zuo
+- Sheng Bi
+- Hao Chen
+- Haoshen Chen
+- Haoxin Chen
+- Xiaoya Chen
+- Feng Cheng
+- Xuyan Chi
+- Xiaojing Dong
+- Junliang Fan
+- Jing Fang
+- Liangke Gui
+- Qiushan Guo
+- Bibo He
+- Ruoqing Hu
+- Siqi Jiang
+- Ashley Kim
+- Gen Li
+- Yiying Li
+- Haibin Lin
+- Feng Ling
+- Gaohong Liu
+- Zuxi Liu
+- Zhibei Ma
+- Yanghua Peng
+- Lei Shi
+- Zuquan Song
+- Renfei Sun
+- Qinlong Wang
+- Xuanda Wang
+- Xun Wang
+- Ye Wang
+- Meng Wei
+- Yawei Wen
+- Ruolan Wu
+- Xiaohu Wu
+- Yonghui Wu
+- Xin Xia
+- Tingshuai Yan
+- Zhouqike Yang
+- Ziyan Yang
+- Linxiao Yuan
+- Zhonghua Zhai
+- Manlin Zhang
+- Xinyan Zhang
+- Xinyu Zhang
+- Zixiang Zhang
+- Qi Zhao
+- Rui Zhu
+- Wenjia Zhu
 
 [^1]: https://www.doubao.com/chat/create-video
 

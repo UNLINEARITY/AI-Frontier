@@ -20,17 +20,17 @@ Figure 1: PaliGemma’s architecture: a SigLIP image encoder feeds into a Gemma 
 
 PaliGemma is an open model, continuing the line of PaLI vision-language models in a combination with the Gemma family of language models.
 
-PaLI is a series of state-of-the-art vision-language models, starting with the first PaLI \[23\] showing promising scaling results up to 17 B, using classification pretrained ViT \[131\] and mT5 \[126\] language model. PaLI-X \[24\] and PaLM-E \[36\] then pushed this further, combining ViT-22 B \[29\] and a 32 B UL2 \[104\] language model or the 540 B PaLM \[28\] language model, respectively, and getting further increased performance on vision-language tasks, albeit saturating performance on standard image classification and retrieval tasks. Finally, PaLI-3 \[25\] demonstrates that through better pretraining with SigLIP \[133\] and more careful multimodal data curation, a 2 B vision and 3 B language model (i.e. / a 5 B vision-language model) matches the 10x larger PaLI-X and 100x larger PaLM-E across most benchmarks.
+PaLI is a series of state-of-the-art vision-language models, starting with the first PaLI [23] showing promising scaling results up to 17 B, using classification pretrained ViT [131] and mT5 [126] language model. PaLI-X [24] and PaLM-E [36] then pushed this further, combining ViT-22 B [29] and a 32 B UL2 [104] language model or the 540 B PaLM [28] language model, respectively, and getting further increased performance on vision-language tasks, albeit saturating performance on standard image classification and retrieval tasks. Finally, PaLI-3 [25] demonstrates that through better pretraining with SigLIP [133] and more careful multimodal data curation, a 2 B vision and 3 B language model (i.e. / a 5 B vision-language model) matches the 10x larger PaLI-X and 100x larger PaLM-E across most benchmarks.
 
-PaliGemma continues this trend, combining the 400 M SigLIP and the 2 B Gemma models \[82\] into a sub-3 B VLM that still maintains performance comparable to PaLI-X, PaLM-E, and PaLI-3.
+PaliGemma continues this trend, combining the 400 M SigLIP and the 2 B Gemma models [82] into a sub-3 B VLM that still maintains performance comparable to PaLI-X, PaLM-E, and PaLI-3.
 
-Gemma \[82\] is a family of auto-regressive decoder-only open large language models built from the same research and technology used to create the Gemini \[7\] models. The models come in different sizes (2 B, 7 B), both pretrained and instruction fine-tuned. PaliGemma uses the 2 B pretrained version.
+Gemma [82] is a family of auto-regressive decoder-only open large language models built from the same research and technology used to create the Gemini [7] models. The models come in different sizes (2 B, 7 B), both pretrained and instruction fine-tuned. PaliGemma uses the 2 B pretrained version.
 
 The main goal of our work is to provide a versatile base VLM. Hence, we show that it reaches state-of-the-art results not only on standard COCO captions, VQAv2, InfographicVQA and others, but also on more exotic Remote-Sensing VQA, TallyVQA, several video captioning and QA tasks, as well as referring expression *segmentation* (see full task list in Appendix B).
 
 # 2 Related work
 
-Over the course of the past few years, vision-language models have gained considerable importance in computer vision. The first generation, spearheaded by CLIP \[94\] and ALIGN \[49\] by scaling up ConVIRT \[135\] and VirTex \[32\], is an extension of large-scale classification pretraining \[55, 131\], to leverage all data from the web without the need for onerous human labeling, replacing a fixed and large set of classes by a caption embedding instead. The caption embeddings are mostly obtained using language encoders (similar to BERT \[33\]) and allow to open up the vocabulary of classification and retrieval tasks. The second generation, akin to T5 \[95\] in language, is a unification of captioning and question-answering tasks via generative encoder-decoder modeling \[27, 120, 138, 111\], often backed by the progress in generative language models. These were then further scaled up by, among others, Flamingo \[6\], BLIP-2 \[62\] and, PaLI \[23\]. Finally, most recent works \[87, 70, 7, 113\] perform an additional “instruction tuning” step that is intended to make the raw model more user-friendly. In addition to building systems, several recent more systematic studies \[81, 59, 107\] aim to find out what really matters in VLMs. PaliGemma is an open base VLM without instruction tuning, and this report answers a few more questions regarding what matters. More discussion in Appendix A.
+Over the course of the past few years, vision-language models have gained considerable importance in computer vision. The first generation, spearheaded by CLIP [94] and ALIGN [49] by scaling up ConVIRT [135] and VirTex [32], is an extension of large-scale classification pretraining [55, 131], to leverage all data from the web without the need for onerous human labeling, replacing a fixed and large set of classes by a caption embedding instead. The caption embeddings are mostly obtained using language encoders (similar to BERT [33]) and allow to open up the vocabulary of classification and retrieval tasks. The second generation, akin to T5 [95] in language, is a unification of captioning and question-answering tasks via generative encoder-decoder modeling [27, 120, 138, 111], often backed by the progress in generative language models. These were then further scaled up by, among others, Flamingo [6], BLIP-2 [62] and, PaLI [23]. Finally, most recent works [87, 70, 7, 113] perform an additional “instruction tuning” step that is intended to make the raw model more user-friendly. In addition to building systems, several recent more systematic studies [81, 59, 107] aim to find out what really matters in VLMs. PaliGemma is an open base VLM without instruction tuning, and this report answers a few more questions regarding what matters. More discussion in Appendix A.
 
 # 3 Model
 
@@ -38,7 +38,7 @@ In this section we present details about PaliGemma’s architecture and training
 
 At a high level, PaliGemma is a VLM, taking as input one or more images, and a textual description of the task (the prompt or question, which we often refer to as the `prefix`). PaliGemma then autoregressively generates a prediction in the form of a text string (the answer, which we often refer to as the `suffix`).
 
-This simple image+text in, text out API is flexible enough to cover many standard tasks, such as image classification, captioning, visual question-answering and dialogue. Additionally, as shown in the literature, by converting more complex structured outputs into “text”, this API can also cover more tasks such as: detection \[22\], instance segmentation \[25, 115\], panoptic segmentation, depth prediction, colorization, and many more \[56, 73, 139\]. This conversion can be hand-engineered and task-specific, such as done in pix2seq \[22\] for detection, or learned as is the case for segmentation \[56\] and dense output tasks in general.
+This simple image+text in, text out API is flexible enough to cover many standard tasks, such as image classification, captioning, visual question-answering and dialogue. Additionally, as shown in the literature, by converting more complex structured outputs into “text”, this API can also cover more tasks such as: detection [22], instance segmentation [25, 115], panoptic segmentation, depth prediction, colorization, and many more [56, 73, 139]. This conversion can be hand-engineered and task-specific, such as done in pix2seq [22] for detection, or learned as is the case for segmentation [56] and dense output tasks in general.
 
 During PaliGemma’s pretraining, we limit ourselves to “text” covering natural language, object detection, and instance segmentation, but this API remains versatile and the pretrained models can be finetuned for other output types.
 
@@ -46,13 +46,13 @@ During PaliGemma’s pretraining, we limit ourselves to “text” covering natu
 
 PaliGemma consists of three components:
 
-- An image encoder, for which we use a publicly available SigLIP \[133\] checkpoint, specifically the “shape optimized” \[5\] ViT-So400m image encoder. This model was contrastively pretrained at large scale via the sigmoid loss, and has shown state-of-the-art performance, especially for its small size.
+- An image encoder, for which we use a publicly available SigLIP [133] checkpoint, specifically the “shape optimized” [5] ViT-So400m image encoder. This model was contrastively pretrained at large scale via the sigmoid loss, and has shown state-of-the-art performance, especially for its small size.
 
-- A decoder-only language model, for which we use the publicly available Gemma-2B v1.0 \[82\] raw pretrained checkpoint, which strikes a great balance between performance and size. As we will show, this language model is good enough to match or surpass the performance of VLMs using much larger language models, including previous PaLIs.
+- A decoder-only language model, for which we use the publicly available Gemma-2B v1.0 [82] raw pretrained checkpoint, which strikes a great balance between performance and size. As we will show, this language model is good enough to match or surpass the performance of VLMs using much larger language models, including previous PaLIs.
 
 - A linear layer projecting SigLIP’s output tokens into the same dimensions as Gemma-2B’s vocab tokens, so they can be concatenated. In early experiments, we found that more complicated alternatives (e.g. / MLPs) do not provide a clear advantage, and hence decided to use the simplest option (Sec 5.5).
 
-The image is passed through the image encoder, which turns it into a sequence of $N_{\text{img}}$ tokens. The text is converted into $N_{\text{txt}}$ tokens using Gemma’s SentencePiece \[58\] tokenizer, and embedded with Gemma’s vocabulary embedding layer. The image tokens are projected with the (zero initialized) linear projection. Then the sequence of input tokens to the decoder is created as follows (and also as visible in Figure 2):
+The image is passed through the image encoder, which turns it into a sequence of $N_{\text{img}}$ tokens. The text is converted into $N_{\text{txt}}$ tokens using Gemma’s SentencePiece [58] tokenizer, and embedded with Gemma’s vocabulary embedding layer. The image tokens are projected with the (zero initialized) linear projection. Then the sequence of input tokens to the decoder is created as follows (and also as visible in Figure 2):
 
       tokens = [image tokens...,
                 BOS, prefix tokens..., SEP,
@@ -80,7 +80,7 @@ The training of PaliGemma follows the same steps as previous PaLI models, with o
 
 First, the unimodal components of the model are pretrained individually, in order to benefit from their well-studied and scaled training recipes. For PaliGemma specifically, we do not perform any custom unimodal pretraining, instead relying on existing publicly available checkpoints.
 
-Following PaLI-3’s strong experimental results, we use a SigLIP image encoder. While PaLI-3 (and others \[6, 26\]) use a large image model such as ViT-G, we use the much smaller but similarly strong “shape optimized” ViT-So400m model.
+Following PaLI-3’s strong experimental results, we use a SigLIP image encoder. While PaLI-3 (and others [6, 26]) use a large image model such as ViT-G, we use the much smaller but similarly strong “shape optimized” ViT-So400m model.
 
 PaLI traditionally uses an encoder-decoder language model; however all recently publicly released language models are decoder-only Transformers. We opt for the Gemma-2B model, which strikes a good balance between size and performance. Larger language models, such as the popular 7 B or 70 B sizes, are often significantly better at tasks like mathematical reasoning. However, PaLI-3 has shown that across a wide range of vision-language tasks, a well-trained small 5 B model (2 B vision + 3 B language) can attain the same performance as the much larger 55 B PaLI-X (22 B vision + 32 B language) and 562 B PaLM-E (22 B vision + 540 B language), including tasks such as ScienceQA. With PaliGemma we continue this push for smaller models and show that we can keep the same performance with less than 3 B total parameters.
 
@@ -88,9 +88,9 @@ PaLI traditionally uses an encoder-decoder language model; however all recently 
 
 In this stage, we combine the unimodal models as explained in Section 3.1 and train the whole model on a broad mixture of large-scale vision-language tasks. Contrary to most recent VLMs, our core goal is to train a base model that fine-tunes well to a wide range of tasks, not merely to align the modalities. Intuitively, we want a mix of tasks which force the model to acquire a broad range of “skills”, regardless of the task’s user (or benchmark) friendliness out of the box. More on this in Section 3.2.5.
 
-It is common practice, also followed by previous PaLI versions, to keep the image encoder frozen during the first multimodal pretraining stage. This is partially due to findings as in LiT \[132\] reporting multimodal tuning of pretrained image encoders degrading their representations. However, more recent work such as CapPa \[110\] and LocCa \[115\] have shown that captioning and other harder-to-learn tasks can provide valuable signal to image encoders, allowing them to learn spatial and relational understanding capabilities which contrastive models like CLIP or SigLIP typically lack. Hence, again in the spirit of learning more skills during pretraining, we depart from common practice and do not freeze the image encoder. However, the challenges outlined in LiT remain. In order to avoid destructive supervision signal from the initially unaligned language model, we use a slow linear warm-up for the image encoder’s learning-rate (Figure 3), which ensures that the image encoder’s quality is not deteriorated from the initially misaligned gradients coming through the LLM.
+It is common practice, also followed by previous PaLI versions, to keep the image encoder frozen during the first multimodal pretraining stage. This is partially due to findings as in LiT [132] reporting multimodal tuning of pretrained image encoders degrading their representations. However, more recent work such as CapPa [110] and LocCa [115] have shown that captioning and other harder-to-learn tasks can provide valuable signal to image encoders, allowing them to learn spatial and relational understanding capabilities which contrastive models like CLIP or SigLIP typically lack. Hence, again in the spirit of learning more skills during pretraining, we depart from common practice and do not freeze the image encoder. However, the challenges outlined in LiT remain. In order to avoid destructive supervision signal from the initially unaligned language model, we use a slow linear warm-up for the image encoder’s learning-rate (Figure 3), which ensures that the image encoder’s quality is not deteriorated from the initially misaligned gradients coming through the LLM.
 
-We train Stage1 at resolution 224px (hence, $N_\text{img}=256$ image tokens) and sequence length $N_\text{txt}=128$ for a total of 1 billion examples. While we provide an ablation in Section 5.1 showing that a 10x to 30x shorter Stage1 still provides good results on popular benchmarks, we wish to imbue as much visual knowledge to the base model as possible, and cover a broad set of concepts, cultures, and languages \[68, 17, 93, 92, 85, 37, 136\].
+We train Stage1 at resolution 224px (hence, $N_\text{img}=256$ image tokens) and sequence length $N_\text{txt}=128$ for a total of 1 billion examples. While we provide an ablation in Section 5.1 showing that a 10x to 30x shorter Stage1 still provides good results on popular benchmarks, we wish to imbue as much visual knowledge to the base model as possible, and cover a broad set of concepts, cultures, and languages [68, 17, 93, 92, 85, 37, 136].
 
 ### 3.2.3 Stage2: Resolution increase
 
@@ -100,13 +100,13 @@ Since stage1 took care of providing the model with a broad set of knowledge and 
 
 For simplicity, Stage2 consists of the exact same mixture of tasks and datasets as Stage1, but with significantly increased sampling of tasks that require high resolution. Additionally, these upweighted tasks all can be modified to provide much longer suffix sequence lengths. For instance, for OCR tasks, we can simply request the model to read *all* text on the image in left-to-right, top-to-bottom order. For detection and segmentation tasks, we can request the model to detect or segment *all* objects for which annotation is provided. Hence, we also increase the text sequence length to $N_\text{txt}=512$ tokens.
 
-While PaLI has always had this resolution increasing stage, and for image classification the importance of resolution is long known \[109, 55\], several recent works \[114, 121, 81\] have raised the importance of resolution in VLMs too. We add to this body of knowledge by providing several ablation studies regarding Stage2 in Section 5.7.
+While PaLI has always had this resolution increasing stage, and for image classification the importance of resolution is long known [109, 55], several recent works [114, 121, 81] have raised the importance of resolution in VLMs too. We add to this body of knowledge by providing several ablation studies regarding Stage2 in Section 5.7.
 
 ### 3.2.4 Stage3: Transfer
 
 The result of Stages 1 and 2 is a family of three PaliGemma checkpoints, at 224px, 448px, and 896px resolution, which are pre-equipped with broad visual knowledge. However, these checkpoints are not “user (or benchmark) friendly” as their pretraining has focused solely on density of learning signal, as opposed to usable interface.
 
-These base models need to be transferred to serve their intended final purpose. That could take the form of fine-tuning on a specific, specialized task, such as COCO Captions, Remote Sensing VQA, Video Captioning, or InfographicQA. Adapt to new inputs such as multiple images (NLVR2) or bounding boxes draw in the image (WidgetCap). Or it could take the form of instruction \[70\] or even chat \[46\] tuning.
+These base models need to be transferred to serve their intended final purpose. That could take the form of fine-tuning on a specific, specialized task, such as COCO Captions, Remote Sensing VQA, Video Captioning, or InfographicQA. Adapt to new inputs such as multiple images (NLVR2) or bounding boxes draw in the image (WidgetCap). Or it could take the form of instruction [70] or even chat [46] tuning.
 
 To show the effectiveness of the base models, we transfer them to a wide range of individual academic benchmarks, using a simple unified transfer recipe with few hyper-parameters. And to showcase the versatility beyond academic tasks, we also provide a “mix” transfer checkpoint, which transfers to a subset of these tasks at the same time, along with detailed captioning and long question-answering data. While this is not instruction tuning, it is a step in that direction.
 
@@ -134,7 +134,7 @@ The above are typical values we suggest exploring, with the recommended initial 
 
 ### 3.2.5 Pretraining task mixture
 
-Just like for previous PaLI models, the pretraining (Stage1 and Stage2) is designed to result in a model that transfers well, not necessarily a model that is usable out of the box (“0 shot”). The intuition here is that we want a mix of tasks which force the model to acquire a broad range of “skills”. We prefix each task with its unique prefix to avoid conflicting learning signals across skills \[14\]. At transfer time (Stage3), the model then merely needs to recognize which skill is useful for the task, and rewire itself to use that while following the output syntax and vocabulary of the task. In our experience, these can all be done relatively quickly and based on few examples (Section 6.3). We do not use any of our transfer datasets during pretraining, and furthermore remove all near-duplicates of their images from the pretraining datasets \[55\]. Largely following previous PaLI works, these are the pretraining tasks:
+Just like for previous PaLI models, the pretraining (Stage1 and Stage2) is designed to result in a model that transfers well, not necessarily a model that is usable out of the box (“0 shot”). The intuition here is that we want a mix of tasks which force the model to acquire a broad range of “skills”. We prefix each task with its unique prefix to avoid conflicting learning signals across skills [14]. At transfer time (Stage3), the model then merely needs to recognize which skill is useful for the task, and rewire itself to use that while following the output syntax and vocabulary of the task. In our experience, these can all be done relatively quickly and based on few examples (Section 6.3). We do not use any of our transfer datasets during pretraining, and furthermore remove all near-duplicates of their images from the pretraining datasets [55]. Largely following previous PaLI works, these are the pretraining tasks:
 
 `caption {lang}`\
 We include the simple captioning objective on various datasets, including WebLI in over 100 languages, and CC3M-35L. Previous PaLIs use an encoder-decoder language model with the SplitCap objective, however for PaliGemma with the decoder-only language model, plain captioning is a more informative and simpler objective.
@@ -143,27 +143,27 @@ We include the simple captioning objective on various datasets, including WebLI 
 Concatenation (in raster order) of all text on the image transcribed by a public OCR system. Potentially skipping random snippets of OCR in order to fit sequence length without biasing recognition towards the beginning of raster order.
 
 `answer en {question}`\
-Generated VQA on CC3M-35L following \[19\] with questions in 35 languages but English answers. Additionally, English-only object-centric questions on OpenImages following \[91\]:\
+Generated VQA on CC3M-35L following [19] with questions in 35 languages but English answers. Additionally, English-only object-centric questions on OpenImages following [91]:\
 listing: `What objects are in the image?`,\
 presence: `Is {thing} in the image?`,\
 multi-object presence: `Which of {thing}, {thing}... are in the image?`,\
 and newly, counting: `How many {thing}?`.
 
 `question {lang} {English answer}`\
-Generated VQG on CC3M-35L following \[19\] generating questions in 35 languages, for a given English answer.
+Generated VQG on CC3M-35L following [19] generating questions in 35 languages, for a given English answer.
 
 `detect {thing} ; {thing} ; ...`\
-Multi-object detection similar to Pix2Seq \[22\] on generated open-world data via pseudo-labeling as described in OWL-ViTv2 \[83\].
+Multi-object detection similar to Pix2Seq [22] on generated open-world data via pseudo-labeling as described in OWL-ViTv2 [83].
 
 `segment {thing} ; {thing} ; ...`\
-Multi-object instance segmentation as in PaLI-3 \[25\] on generated open-world data similar to OWL-ViTv2 \[83\] and SAM \[54\].
+Multi-object instance segmentation as in PaLI-3 [25] on generated open-world data similar to OWL-ViTv2 [83] and SAM [54].
 
 `caption <ymin><xmin><ymax><xmax>`\
-Grounded captioning of what is in the box, following LocCa \[115\]. The box is indicated by the same location tokens as used in detection and segmentation: normalized image coordinates binned to 1024 tokens.
+Grounded captioning of what is in the box, following LocCa [115]. The box is indicated by the same location tokens as used in detection and segmentation: normalized image coordinates binned to 1024 tokens.
 
 Notably distinct from the widely used LLaVa’s GPT-4 generated instruction following data, none of PaliGemma’s pretraining tasks is the output of a larger commercial VLM.
 
-Finally, we believe that it is important to detect and remove all images in our pretraining datasets which are near-duplicates of images in the transfer tasks we evaluate in this report \[55\], as well as a few more popular computer vision benchmarks. Doing so, we more accurately capture PaliGemma’s capability to transfer to new tasks.
+Finally, we believe that it is important to detect and remove all images in our pretraining datasets which are near-duplicates of images in the transfer tasks we evaluate in this report [55], as well as a few more popular computer vision benchmarks. Doing so, we more accurately capture PaliGemma’s capability to transfer to new tasks.
 
 ### 3.2.6 Other pretraining details
 
@@ -171,9 +171,9 @@ Finally, we believe that it is important to detect and remove all images in our 
 
 Figure 3: Learning-rate schedule across stages.
 
-Throughout pretraining, we use an "infinite" learning-rate schedule following \[131\], which provides a straightforward way of chaining several stages without decaying the learning-rate between them. Figure 3 shows the full schedule: pretraining is one continuous rsqrt curve for all stages. The transfer can then act as a cooldown, fully annealing the learning rate. We recommend transferring with a simple setup that tunes the full model using a cosine learning-rate schedule with a short linear warm-up and decaying to zero. This is not well represented by Figure 3 due to its comparatively short duration.
+Throughout pretraining, we use an "infinite" learning-rate schedule following [131], which provides a straightforward way of chaining several stages without decaying the learning-rate between them. Figure 3 shows the full schedule: pretraining is one continuous rsqrt curve for all stages. The transfer can then act as a cooldown, fully annealing the learning rate. We recommend transferring with a simple setup that tunes the full model using a cosine learning-rate schedule with a short linear warm-up and decaying to zero. This is not well represented by Figure 3 due to its comparatively short duration.
 
-The model was entirely trained in the open-source `big_vision` codebase \[12\] on Cloud TPUv5e \[38\]. However, some of the pretraining datasets remain private. During training, we partition data, as well as model parameters and optimizer state (Zero-DP style \[96\]) across all available devices using JAX \[16\] with GSPMD \[125\]. This fully-sharded data-parallel (FSDP \[137\]) sharding strategy is achieved by constructing global arrays and annotating the sharding accordingly, with the XLA compiler \[97\] taking care of the concrete implementation of the computation and communication between devices. We measured a model FLOPS utilization (MFU) of 55%, resulting in 5189 tokens/second/device. Model parameters and optimizer state are kept in float32 to guarantee stable training, but we verified that inference works just as well with bfloat16 model parameters.
+The model was entirely trained in the open-source `big_vision` codebase [12] on Cloud TPUv5e [38]. However, some of the pretraining datasets remain private. During training, we partition data, as well as model parameters and optimizer state (Zero-DP style [96]) across all available devices using JAX [16] with GSPMD [125]. This fully-sharded data-parallel (FSDP [137]) sharding strategy is achieved by constructing global arrays and annotating the sharding accordingly, with the XLA compiler [97] taking care of the concrete implementation of the computation and communication between devices. We measured a model FLOPS utilization (MFU) of 55%, resulting in 5189 tokens/second/device. Model parameters and optimizer state are kept in float32 to guarantee stable training, but we verified that inference works just as well with bfloat16 model parameters.
 
 One training run of the final PaliGemma model using TPUv5e-256 takes slightly less than 3 days for Stage1 and 15h for each Stage2. Stage1 sees slightly less than 350 B tokens, and both Stage2 combined about 90 B tokens. Transfers take between 20min and 10h on TPUv3-32, depending on the task.
 
@@ -256,7 +256,7 @@ We conduct diverse ablations to gain deeper understanding of what matters for tr
 
 Figure 4: Relative regret of transfers when varying the amount of pretraining during Stage 1. Per task plot in appendix K.1.
 
-With its 1 B examples seen, our multimodal pretraining (Stage1) is on the longer side, similar to BLIP-2 \[62\], InternVL \[26\], QwenVL \[10\], Idefics2 \[59\] (all around 1 B), but unlike ShareGPT4-v \[21\], Mini-Gemini \[65\], LLaVa \[70\] and its derivatives (around 1 M).
+With its 1 B examples seen, our multimodal pretraining (Stage1) is on the longer side, similar to BLIP-2 [62], InternVL [26], QwenVL [10], Idefics2 [59] (all around 1 B), but unlike ShareGPT4-v [21], Mini-Gemini [65], LLaVa [70] and its derivatives (around 1 M).
 
 To the best of our knowledge, the benefits from longer pretraining have not been studied in isolation. We run pretrainings of various shorter durations, all the way down to completely skipping Stage1, and show the impact in Figure 4, with a complete break-down across tasks in the Appendix K.1. For the case of skipping Stage1, we use the best transfer result when sweeping over three learning-rates for each task.
 
@@ -274,7 +274,7 @@ First, we investigate design choices for auto-regressive masking. PaliGemma uses
 
 Second, we apply the next-token-prediction loss on the `suffix` (the output) only. In principle, it can also be applied on the `prefix` tokens, once they are auto-regressively masked. This could provide more learning signal to the model by asking it to “guess the question” for example. Again, Figure 5 shows that while it works, doing so clearly reduces average performance.
 
-Finally, we eased the multi-task learning by using task-prefixes \[14\]. Figure 5 (middle) shows that after transfers, this choice of pretraining has no noticeable effect. However, it would be incorrect to conclude that it has no effect on the model’s training. Indeed, pretraining validation perplexities on three representative tasks of pretraining are shown in Figure 5 (right): when the `prefix` makes the task obvious, such as in VQA, a task-prefix has no effect. For tasks where the `prefix` does not perfectly disambiguate the exact task, however, the model (expectedly) does become noticeably more uncertain in its predictions without task-prefix.
+Finally, we eased the multi-task learning by using task-prefixes [14]. Figure 5 (middle) shows that after transfers, this choice of pretraining has no noticeable effect. However, it would be incorrect to conclude that it has no effect on the model’s training. Indeed, pretraining validation perplexities on three representative tasks of pretraining are shown in Figure 5 (right): when the `prefix` makes the task obvious, such as in VQA, a task-prefix has no effect. For tasks where the `prefix` does not perfectly disambiguate the exact task, however, the model (expectedly) does become noticeably more uncertain in its predictions without task-prefix.
 
 Overall, the prefix-LM with task-prefix and supervision only on the `suffix` tokens is an effective VLM pretraining objective.
 
@@ -284,15 +284,15 @@ Overall, the prefix-LM with task-prefix and supervision only on the `suffix` tok
 
 Figure 6: Initialization of new tokens matters. Left: distribution of embedding norms at init. Right: Top: initial loss is better with AvgEmb, but this changes after a few thousand steps. Bottom: the model pretrained with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">\sigma=0.02</annotation></semantics></math> inits transfers better to a task heavily using the new tokens.
 
-We add new tokens to Gemma’s vocabulary to support PaliGemma’s ability to perform more structured computer vision tasks. We add 1024 location tokens ( to ), which correspond to binned normalized image coordinates and are used in detection, referring expression, and grounded captioning tasks. We also add 128 VQVAE \[112\] tokenized single-object mask tokens \[86, 25\] ( to ) to support referring expression segmentation.
+We add new tokens to Gemma’s vocabulary to support PaliGemma’s ability to perform more structured computer vision tasks. We add 1024 location tokens ( to ), which correspond to binned normalized image coordinates and are used in detection, referring expression, and grounded captioning tasks. We also add 128 VQVAE [112] tokenized single-object mask tokens [86, 25] ( to ) to support referring expression segmentation.
 
-This poses the question of how to initialize the embeddings of these new tokens, given all other vocabulary tokens have already been trained as part of Gemma’s pretraining. One option is to use a standard small Gaussian noise initialization ($\sigma=0.02$, blue in Fig 6). However, \[42\] argues for matching the average of the pretrained embeddings plus small noise (AvgEmb, mauve in Fig 6). We compare these strategies in Figure 6 and see that, while the AvgEmb strategy significantly improves initial perplexity of tasks using the new tokens (top-right zoom-in, step 0), this gain vanishes after a thousand steps of training. The standard initialization strategy not only results in significantly better Stage1 perplexities at the end of pretraining (top-right, full plot), but also results in significantly better transfer of the model to tasks using these tokens, here RefCOCO segmentation MIoU (bottom right).
+This poses the question of how to initialize the embeddings of these new tokens, given all other vocabulary tokens have already been trained as part of Gemma’s pretraining. One option is to use a standard small Gaussian noise initialization ($\sigma=0.02$, blue in Fig 6). However, [42] argues for matching the average of the pretrained embeddings plus small noise (AvgEmb, mauve in Fig 6). We compare these strategies in Figure 6 and see that, while the AvgEmb strategy significantly improves initial perplexity of tasks using the new tokens (top-right zoom-in, step 0), this gain vanishes after a thousand steps of training. The standard initialization strategy not only results in significantly better Stage1 perplexities at the end of pretraining (top-right, full plot), but also results in significantly better transfer of the model to tasks using these tokens, here RefCOCO segmentation MIoU (bottom right).
 
 ## 5.4 To freeze or not to freeze?
 
-The current common wisdom in VLMs \[23, 24, 25, 60, 70, 52, 62, 66, 45\] is to keep the image encoder and sometimes the LLM frozen during multimodal pretraining (our Stage1). However, inspired by the positive results from CapPa \[110\] and LocCa \[115\] which show that pretraining an image encoder using captioning objectives essentially solves contrastive’s blind spot \[43\] to relation and localization, we pretrained PaliGemma with no frozen parts. We now ablate the effect of freezing or tuning various parts of the model during Stage1 in Figure 7, full per-task breakdown in Appendix K.3. Similar to concurrent works \[107, 81\], we find not freezing any part of the model is indeed advantageous. First, after transfers, there is no difference to keeping the image encoder frozen (left, TT and TF). Second, however, the validation perplexity (hence, predictability) of tasks requiring spatial understanding (right, green) is significantly improved.
+The current common wisdom in VLMs [23, 24, 25, 60, 70, 52, 62, 66, 45] is to keep the image encoder and sometimes the LLM frozen during multimodal pretraining (our Stage1). However, inspired by the positive results from CapPa [110] and LocCa [115] which show that pretraining an image encoder using captioning objectives essentially solves contrastive’s blind spot [43] to relation and localization, we pretrained PaliGemma with no frozen parts. We now ablate the effect of freezing or tuning various parts of the model during Stage1 in Figure 7, full per-task breakdown in Appendix K.3. Similar to concurrent works [107, 81], we find not freezing any part of the model is indeed advantageous. First, after transfers, there is no difference to keeping the image encoder frozen (left, TT and TF). Second, however, the validation perplexity (hence, predictability) of tasks requiring spatial understanding (right, green) is significantly improved.
 
-Further, we show that all other options that include freezing the language model \[111\] are significantly worse. Finally, resetting (and training, R) any part of the model hurts performance dramatically, confirming that Stage0 (i.e. / leveraging pre-trained components) is indeed crucial for attaining good results.
+Further, we show that all other options that include freezing the language model [111] are significantly worse. Finally, resetting (and training, R) any part of the model hurts performance dramatically, confirming that Stage0 (i.e. / leveraging pre-trained components) is indeed crucial for attaining good results.
 
 ![](images/241bc73b5b1d57e460ecea40c31c5fa1fc73e8cd24e7487068058d2e36415e94.webp)
 
@@ -300,7 +300,7 @@ Figure 7: Training setup for Stage1. Left: The more is frozen or reset, the more
 
 ## 5.5 Connector design
 
-Throughout our experiments we use a linear connector to map SigLiP output embeddings to the inputs of Gemma. Given that an MLP connector \[69\] is a popular choice in the VLM literature, we also ablate this choice.
+Throughout our experiments we use a linear connector to map SigLiP output embeddings to the inputs of Gemma. Given that an MLP connector [69] is a popular choice in the VLM literature, we also ablate this choice.
 
 We consider two connector choices: a linear connector and an MLP (1 hidden layer, with GeLU non-linearity). We also consider two Stage1 pretraining settings: tune all weights (TT), or freeze everything but the connector (FF). When tuning all weights, average transfer score is nearly identical for linear vs MLP, achieving $77.2$ and $77.1$ points respectively. In the “all-frozen” scenario, linear vs MLP achieve $70.7$ vs $69.7$. Surprisingly, we observe a small performance deterioration with the MLP connector.
 
@@ -312,13 +312,13 @@ Overall, we conclude that in our case, the linear connector seems preferable to 
 
 Figure 8: Not using a SigLiP image encoder at all and instead passing a linear projection of raw RGB patches to Gemma works, but is significantly less sample-efficient.
 
-Most VLMs follow the setup of having an image encoder, such as CLIP/SigLIP (most works) or VQGAN (the Chameleon line of work \[2, 3, 129, 105\]), to turn the image into soft tokens before passing them to the LLM. We are aware of only two works that attempt to simplify this overall setup by removing the image encoder entirely and passing raw image patches into a decoder-only LLM, namely Fuyu \[11\] and EVE \[34\]. Unfortunately, the former provides no training details or ablations. The latter, which is a concurrent work, provides some details about training and various ablations, but with mixed results.
+Most VLMs follow the setup of having an image encoder, such as CLIP/SigLIP (most works) or VQGAN (the Chameleon line of work [2, 3, 129, 105]), to turn the image into soft tokens before passing them to the LLM. We are aware of only two works that attempt to simplify this overall setup by removing the image encoder entirely and passing raw image patches into a decoder-only LLM, namely Fuyu [11] and EVE [34]. Unfortunately, the former provides no training details or ablations. The latter, which is a concurrent work, provides some details about training and various ablations, but with mixed results.
 
 Removing the SigLIP encoder in PaliGemma results in a model of the same unified decoder-only architecture. We run our Stage1 and transfers in this setting. Since the architecture significantly changed, we also re-tune the learning-rate of Stage1. Figure 8 (per-task breakdown in Appendix K.4) shows that while this architecture still significantly lags behind, the scaling with pretraining duration seems potentially promising. This is especially noteworthy considering that PaliGemma’s SigLIP encoder has seen 40 B image-text pairs during its Stage0 pre-training, while the Fuyu-style model sees images for the first time in the Stage1 pre-training shown here, and only sees up to 1 B of them in our experiment. This ablation confirms that such decoder-only VLMs might be a promising future direction towards simpler multimodal models, although they currently still suffer in training efficiency due to not being able to reuse vision components.
 
 ## 5.7 Image resolution
 
-Image resolution in VLMs is an important topic that has recently received increased attention \[81, 59, 107, 35, 121\]. PaliGemma uses a very simple approach to deal with resolution: Stage1 is pretrained at relatively low and economical 224px resolution, and short Stage2 then “upcycles” this checkpoint to higher resolutions (448px and 896px). Hence, the final PaliGemma model comes with three different checkpoints for three different resolutions.
+Image resolution in VLMs is an important topic that has recently received increased attention [81, 59, 107, 35, 121]. PaliGemma uses a very simple approach to deal with resolution: Stage1 is pretrained at relatively low and economical 224px resolution, and short Stage2 then “upcycles” this checkpoint to higher resolutions (448px and 896px). Hence, the final PaliGemma model comes with three different checkpoints for three different resolutions.
 
 In this section we justify our approach and the necessity for providing three separate checkpoints, and compare it to a recently popular “windowing” approach. For the ablation studies, we consider resolutions 224px and 448px, and restrict evaluation to single-image tasks where resolution has significant impact on performance according to Table 1, which we call “Resolution-sensitive” tasks.
 
@@ -342,11 +342,11 @@ PaliGemma provides one checkpoint per resolution. But is this really needed? Cou
 
 Figure 10 shows clearly that providing either only a 224 px or only a 448 px checkpoint would not be sufficient: Transferring the 448 px checkpoint at 224 px resolution (first bar, orange) leads to significantly worse results than using the 224 px checkpoint (second bar, zero), even though the latter had slightly less pretraining. Similarly, transferring the 224 px checkpoint at resolution 448 px (third bar, orange), while improving the results significantly, still lags far behind transferring the checkpoint whose native resolution is 448 px (last bar, green).
 
-Thus, in the absence of flexible-resolution modeling tricks such as FlexiViT \[13\] or NaViT \[30\], we recommend running extended pretraining for increasing resolution (Stage2) and providing separate checkpoints for all supported resolutions.
+Thus, in the absence of flexible-resolution modeling tricks such as FlexiViT [13] or NaViT [30], we recommend running extended pretraining for increasing resolution (Stage2) and providing separate checkpoints for all supported resolutions.
 
 ### 5.7.3 To resize or to window?
 
-Another recently common way of increasing input resolution is by “windowing” the models \[114, 121, 134\], i.e. / applying the same model on windows of the model’s native resolution from the higher-resolution image. We evaluate the simplest variant of this alternative: the 448 px resolution image is cut into four pieces, each one passed through the SigLIP image encoder separately. All four sets of 256 image embedding tokens are then concatenated and passed to Gemma. This is also related to using windowed attention in a ViT taking the full image \[64\]. We experimented with adding extra “window ID” position embeddings to indicate which window tokens come from, but this did not significantly change any of the results.
+Another recently common way of increasing input resolution is by “windowing” the models [114, 121, 134], i.e. / applying the same model on windows of the model’s native resolution from the higher-resolution image. We evaluate the simplest variant of this alternative: the 448 px resolution image is cut into four pieces, each one passed through the SigLIP image encoder separately. All four sets of 256 image embedding tokens are then concatenated and passed to Gemma. This is also related to using windowed attention in a ViT taking the full image [64]. We experimented with adding extra “window ID” position embeddings to indicate which window tokens come from, but this did not significantly change any of the results.
 
 The mauve bars in Figure 10 correspond to windowing settings. While overall the performance is worse than that of a native 448px model, the windowing approach can be a promising way of transferring a model to a higher resolution *when no higher-resolution checkpoint is made available*, and when running a Stage2-like continued pretraining is not feasible.
 
@@ -400,7 +400,7 @@ We also briefly discuss several small but interesting discoveries or we made, pr
 
 **Plain resize to square for segmentation.** We found simple resize to square ($224\times224$) to work just as well as popular aspect-ratio preserving zoom and crop augmentations. (Appendix C)
 
-**Counting: introducing CountBenchQA.** Due to skewed number distribution and varying image quality \[51\], we found TallyQA lacking in its ability to assess current VLM’s ability to count. This is why we introduce CountBenchQA, a VLM-ready version of the CountBench \[88\] dataset. (Appendix D).
+**Counting: introducing CountBenchQA.** Due to skewed number distribution and varying image quality [51], we found TallyQA lacking in its ability to assess current VLM’s ability to count. This is why we introduce CountBenchQA, a VLM-ready version of the CountBench [88] dataset. (Appendix D).
 
 **Issues in published WidgetCaps numbers.** We found issues in at least three previous work’s evaluation of WidgetCaps, rendering numerical comparisons invalid. (Appendix E).
 
@@ -843,11 +843,11 @@ Zoubin Ghahramani
 
 There are generally two ways to build vision-language models (VLMs): the first option is to connect a vision encoder to a large language model while the second option is to use a transformer decoder-only architecture to handle both vision and language modalities.
 
-It is popular to connect frozen image component and language component with lightweight adapters, e.g. linear or MLP projector, resampler \[48, 6\], Q-Former \[62\]. Flamingo \[6\] uses a perceiver-based \[48\] resampler to connect frozen vision and language models. Idefics2 \[59\] shows that the perceiver resampler works significantly better than a linear projector. BLIP2 \[62\] explores using trainable Q-Former \[62\] to align frozen vision and language models. They first train the Q-Former with frozen image model. Then attach the frozen image model and the Q-Former into frozen language model to continue the Q-Former training. LLaVA \[70\] opted to train a projection layer between frozen vision backbone and frozen language backbone, with GPT-4 generated small but high quality instruction-following data. Afterwards, they unfreeze the language backbone and finetune the projection layer and language model together. LLaVA-1.5 \[69\] extends this to MLP connector. Bunny \[41\] opted to use MLP connector for their models. Honeybee \[18\] introduced locality-enhanced projectors by using convolution and deformable attention, for better spatial understanding. MM1 \[81\] claimed that convolution adaptor \[18\] performs close to average pooling and attention pooling baselines. Cambrian-1 \[107\] performed a thorough study of vision encoders for VLMs, and proposed spatial vision aggregator to better integrate visual tokens. CogVLM \[118\] introduced additional trainable visual expert module in the attention and FFN layers of the frozen language model. This way, the language model is able to process visual tokens and language tokens with different experts, while keeping the same level of performance for text-only tasks. We performed an ablation study of linear and MLP vision-language connectors for PaliGemma in Section 5.5.
+It is popular to connect frozen image component and language component with lightweight adapters, e.g. linear or MLP projector, resampler [48, 6], Q-Former [62]. Flamingo [6] uses a perceiver-based [48] resampler to connect frozen vision and language models. Idefics2 [59] shows that the perceiver resampler works significantly better than a linear projector. BLIP2 [62] explores using trainable Q-Former [62] to align frozen vision and language models. They first train the Q-Former with frozen image model. Then attach the frozen image model and the Q-Former into frozen language model to continue the Q-Former training. LLaVA [70] opted to train a projection layer between frozen vision backbone and frozen language backbone, with GPT-4 generated small but high quality instruction-following data. Afterwards, they unfreeze the language backbone and finetune the projection layer and language model together. LLaVA-1.5 [69] extends this to MLP connector. Bunny [41] opted to use MLP connector for their models. Honeybee [18] introduced locality-enhanced projectors by using convolution and deformable attention, for better spatial understanding. MM1 [81] claimed that convolution adaptor [18] performs close to average pooling and attention pooling baselines. Cambrian-1 [107] performed a thorough study of vision encoders for VLMs, and proposed spatial vision aggregator to better integrate visual tokens. CogVLM [118] introduced additional trainable visual expert module in the attention and FFN layers of the frozen language model. This way, the language model is able to process visual tokens and language tokens with different experts, while keeping the same level of performance for text-only tasks. We performed an ablation study of linear and MLP vision-language connectors for PaliGemma in Section 5.5.
 
-There are also methods exploring training both the vision and language components, PaliGemma falls into this category. Many VLM systems  \[23, 24, 25, 26, 10\] follow a multi-stage training procedure, including a stage to train both vision and language components. PaLI line of work \[23, 24, 25\] gradually scales up the training resolution with different data mixtures in three stages. Florence2 \[122\] and LocCa \[115\] train vision-centric models by modeling very diverse tasks with a universal language interface. Unified-IO 2 \[72\] trains a single encoder-decoder multimodal model on an ensemble of 120 datasets. Kosmos \[45\] trains the language model and the last layer of a CLIP vision model. BLIP \[61\] proposed to dump COCO like pseudo captions on million scale web data, and then use filters to choose from original noisy captions and pseudo captions to improve the quality of vision-language training data. BEIT3 \[117\] treats image data and language data the same way as discrete tokens. The image data is tokenized by the tokenizer of BEIT2 \[89\]. Image, text, and image-text pairs are randomly masked and the model is trained to recover the randomly masked tokens. EMU2 \[103\] operates in the continuous visual embedding space and jointly modeling the visual embeddings and text embeddings with a language decoder. The visual embeddings could later be decoded back to image pixels or video clips.
+There are also methods exploring training both the vision and language components, PaliGemma falls into this category. Many VLM systems  [23, 24, 25, 26, 10] follow a multi-stage training procedure, including a stage to train both vision and language components. PaLI line of work [23, 24, 25] gradually scales up the training resolution with different data mixtures in three stages. Florence2 [122] and LocCa [115] train vision-centric models by modeling very diverse tasks with a universal language interface. Unified-IO 2 [72] trains a single encoder-decoder multimodal model on an ensemble of 120 datasets. Kosmos [45] trains the language model and the last layer of a CLIP vision model. BLIP [61] proposed to dump COCO like pseudo captions on million scale web data, and then use filters to choose from original noisy captions and pseudo captions to improve the quality of vision-language training data. BEIT3 [117] treats image data and language data the same way as discrete tokens. The image data is tokenized by the tokenizer of BEIT2 [89]. Image, text, and image-text pairs are randomly masked and the model is trained to recover the randomly masked tokens. EMU2 [103] operates in the continuous visual embedding space and jointly modeling the visual embeddings and text embeddings with a language decoder. The visual embeddings could later be decoded back to image pixels or video clips.
 
-In the category of decoder-only VLMs, Fuyu \[11\] proposed to use an vision encoder-free architecture, that employs a transformer decoder-only model to process both image and text inputs. The input image is first patchified and then linearly projected to a shared continuous embedding space as text tokens, so that the decoder-only model could process image and text tokens seamlessly. CM3 \[2, 3, 129\] and Chameleon \[105\] proposed to convert images into discrete tokens and then model them together with language in the token space with a shared transformer decoder model. Our work also shared promising early results of a Fuyu-style decoder-only setup following this line of work, by ablating the SigLIP vision encoder component from PaliGemma in Section 5.6.
+In the category of decoder-only VLMs, Fuyu [11] proposed to use an vision encoder-free architecture, that employs a transformer decoder-only model to process both image and text inputs. The input image is first patchified and then linearly projected to a shared continuous embedding space as text tokens, so that the decoder-only model could process image and text tokens seamlessly. CM3 [2, 3, 129] and Chameleon [105] proposed to convert images into discrete tokens and then model them together with language in the token space with a shared transformer decoder model. Our work also shared promising early results of a Fuyu-style decoder-only setup following this line of work, by ablating the SigLIP vision encoder component from PaliGemma in Section 5.6.
 
 # B Tasks
 
@@ -954,7 +954,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $12413$ examples (train split). |
 |  | Metric: | Exact match accuracy (test split). |
-|  | Reference: | Aniruddha Kembhavi \[8\] |
+|  | Reference: | Aniruddha Kembhavi [8] |
 
 ## B.4 AOKVQA-DA: VQA using world knowledge (direct answer)
 
@@ -965,7 +965,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $18201$ examples (train+val splits). |
 |  | Metric: | Exact match accuracy (test server). |
-|  | Reference: | Schwenk et al. \[98\] |
+|  | Reference: | Schwenk et al. [98] |
 
 ## B.5 AOKVQA-MC: VQA using world knowledge (multiple choice)
 
@@ -976,7 +976,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $18201$ examples (train+val splits). |
 |  | Metric: | Accuracy (test server). |
-|  | Reference: | Schwenk et al. \[98\] |
+|  | Reference: | Schwenk et al. [98] |
 
 ## B.6 ChartQA: VQA about charts with logical reasoning
 
@@ -987,7 +987,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train | $30219$ examples (human+augmented train and validation splits). |
 |  | Metric: | Relaxed match accuracy. ChartQA-human (human test split), ChartQA-aug (augmented test split). |
-|  | Reference: | Masry et al. \[78\] |
+|  | Reference: | Masry et al. [78] |
 
 ## B.7 COCOcap: COCO image captioning task
 
@@ -998,7 +998,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $113287$ images each with 5 captions (train+restval splits). |
 |  | Metric: | CIDEr score (val split). |
-|  | Reference: | Lin et al. \[67\] |
+|  | Reference: | Lin et al. [67] |
 
 ## B.8 NoCaps: Novel object captioning
 
@@ -1009,7 +1009,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | Zero-shot evaluation of the model trained for COCOcap. |
 |  | Metric: | CIDEr score (val split). |
-|  | Reference: | Agrawal et al. \[4\] |
+|  | Reference: | Agrawal et al. [4] |
 
 ## B.9 COCO-35L: COCO captions translated in 35 languages
 
@@ -1020,7 +1020,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $113287$ images each with 5 captions in each of the 35 languages (train split). |
 |  | Metric: | Mean of CIDEr on each of the 35 languages (dev split). |
-|  | Reference: | Thapliyal et al. \[106\] |
+|  | Reference: | Thapliyal et al. [106] |
 |  | Note: | The original raw data comes pre-tokenized with sometimes odd punctuation. |
 
 ## B.10 XM3600: caption geographically-diverse images in 36 languages
@@ -1032,7 +1032,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | Zero-shot evaluation of the model trained for COCO-35L. |
 |  | Metric: | Mean of CIDEr on each of the 36 languages (dev split). |
-|  | Reference: | Thapliyal et al. \[106\] |
+|  | Reference: | Thapliyal et al. [106] |
 
 ## B.11 DocVQA: VQA on document images
 
@@ -1043,7 +1043,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $44812$ examples (train+val splits) |
 |  | Metric: | ANLS (test server). |
-|  | Reference: | Mathew et al. \[79\] |
+|  | Reference: | Mathew et al. [79] |
 
 ## B.12 GQA: VQA on image scene graphs
 
@@ -1054,7 +1054,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $1075062$ examples (train+val balanced splits). |
 |  | Metric: | Exact-match accuracy (testdev balanced split). |
-|  | Reference: | Hudson and Manning \[47\] |
+|  | Reference: | Hudson and Manning [47] |
 
 ## B.13 xGQA: Cross-lingual VQA
 
@@ -1065,7 +1065,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | Zero-shot evaluation of the model trained for GQA. |
 |  | Metric: | Exact-match accuracy (test zero-shot splits). |
-|  | Reference: | Pfeiffer et al. \[90\] |
+|  | Reference: | Pfeiffer et al. [90] |
 
 ## B.14 InfoVQA: VQA on infographics
 
@@ -1076,7 +1076,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $26747$ examples (train + val). |
 |  | Metric: | ANLS (test server). |
-|  | Reference: | Mathew et al. \[80\] |
+|  | Reference: | Mathew et al. [80] |
 
 ## B.15 MSRVTT-CAP: Open-domain short video captioning
 
@@ -1317,7 +1317,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $901717$ examples (train+val splits). |
 |  | Metric: | Exact match accuracy (test split). |
-|  | Reference: | Mishra et al. \[84\] |
+|  | Reference: | Mishra et al. [84] |
 
 ## B.21 OKVQA: Outside knowledge VQA
 
@@ -1328,7 +1328,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $9009$ examples (train split). |
 |  | Metric: | Exact match accuracy (val split). |
-|  | Reference: | Marino et al. \[77\] |
+|  | Reference: | Marino et al. [77] |
 
 ## B.22 RefCOCO_seg: Referring expression segmentation
 
@@ -1337,9 +1337,9 @@ We provide one training example for each transfer task, exactly as it reaches th
 | ![image](images/ea12fe5ca3ad750f2459fed93ecde728d031c4104017ae804433bd38abbbdba5.webp) | Prefix: | `"the giraffe on the right standing tall\n"` |
 |  | Suffix: | `"<loc0347><loc0553><loc0788><loc0749><seg093><seg106><seg114><seg078><seg064><seg012><seg031><seg055><seg050><seg012><seg083><seg118><seg084><seg078><seg127><seg121>"` |
 |  |  |  |
-|  | Train: | $24407$ examples: The combined training sets of RefCOCO, RefCOCO+, and RefCOCOg, *but with all val and test images removed*, see LocCa \[115\] for details. |
+|  | Train: | $24407$ examples: The combined training sets of RefCOCO, RefCOCO+, and RefCOCOg, *but with all val and test images removed*, see LocCa [115] for details. |
 |  | Metric: | mean intersection over union (mIoU) on all test splits. |
-|  | Reference: | RefCOCO and RefCOCO+: Yu et al. et al. \[128, 53\] and RefCOCOg:  Mao et al. \[76\]. |
+|  | Reference: | RefCOCO and RefCOCO+: Yu et al. et al. [128, 53] and RefCOCOg:  Mao et al. [76]. |
 
 ## B.23 RSVQA-hr: VQA for remote sensing (high res)
 
@@ -1350,7 +1350,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $432239$ examples (non-numeric train+val splits). |
 |  | Metric: | Mean accuracy across questions types (reported on test and test2 splits). |
-|  | Reference: | Lobry et al. \[71\] |
+|  | Reference: | Lobry et al. [71] |
 
 ## B.24 RSVQA-lr: VQA for remote sensing (low res)
 
@@ -1361,7 +1361,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $47173$ (non-numeric train+val splits). |
 |  | Metric: | Average accuracy across questions types (non-numeric test split). |
-|  | Reference: | Lobry et al. \[71\] |
+|  | Reference: | Lobry et al. [71] |
 
 ## B.25 SciCap: Captions for scientific figures
 
@@ -1372,7 +1372,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $120188$ examples (first sentence, no subfigure train+val splits). |
 |  | Metric: | CIDEr (first sentence, no subfigure test split). |
-|  | Reference: | Hsu et al. \[44\] |
+|  | Reference: | Hsu et al. [44] |
 
 ## B.26 ScienceQA: Science question answering
 
@@ -1383,7 +1383,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $8315$ examples (train+val splits). |
 |  | Metric: | Exact-match accuracy (test split). |
-|  | Reference: | Lu et al. \[74\] |
+|  | Reference: | Lu et al. [74] |
 
 ## B.27 Screen2Words: Mobile UI summarization
 
@@ -1394,7 +1394,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $18107$ (train+dev splits). |
 |  | Metric: | CIDEr (test split). |
-|  | Reference: | Wang et al. \[116\] |
+|  | Reference: | Wang et al. [116] |
 
 ## B.28 ST-VQA: Scene text VQA
 
@@ -1405,7 +1405,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $26074$ examples (train+val). |
 |  | Metric: | ANLS (test server). |
-|  | Reference: | Biten et al. \[15\] |
+|  | Reference: | Biten et al. [15] |
 
 ## B.29 TallyQA: Complex counting questions
 
@@ -1416,7 +1416,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $249318$ examples (train split). |
 |  | Metric: | Accuracy (test split) reported on simple and complex splits. |
-|  | Reference: | Acharya et al. \[1\] |
+|  | Reference: | Acharya et al. [1] |
 
 ## B.30 CountBenchQA: Evaluate counting in a structured, controlled way
 
@@ -1427,7 +1427,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | Zero-shot evaluation of the model trained for TallyQA. |
 |  | Metric: | Exact match (full test split). |
-|  | Reference: | Introduced in this report, based on Paiss et al. \[88\] |
+|  | Reference: | Introduced in this report, based on Paiss et al. [88] |
 
 ## B.31 TextCaps: Image captioning with reading comprehension
 
@@ -1438,7 +1438,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $21953$ examples (train split). |
 |  | Metric: | CIDEr (test split). |
-|  | Reference: | Sidorov et al. \[100\] |
+|  | Reference: | Sidorov et al. [100] |
 
 ## B.32 TextVQA: Visual reasoning based on text in images
 
@@ -1449,7 +1449,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $39602$ (train+val splits). |
 |  | Metric: | test server (test-std). |
-|  | Reference: | Singh et al. \[101\] |
+|  | Reference: | Singh et al. [101] |
 
 ## B.33 VATEX-CAP: Broad video captioning
 
@@ -1506,7 +1506,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $24842$ examples (train+val). |
 |  | Metric: | test server (test-std). |
-|  | Reference: | Gurari et al. \[40\] |
+|  | Reference: | Gurari et al. [40] |
 
 ## B.35 VQAV2: Visual Question Answering
 
@@ -1518,7 +1518,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  | Train: | $658111$ examples (train+validation) |
 |  | Metric: | `VQAV2`: test server (test-std). |
 |  |  | `VQAV2 (minival)`: computed on local split of 10k examples of the validation set. |
-|  | Reference: | Goyal et al. \[39\] |
+|  | Reference: | Goyal et al. [39] |
 
 ## B.36 MMVP: Hard questions about CLIP-blind image pairs
 
@@ -1529,7 +1529,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | Zero-shot evaluation of the model trained for VQAv2. |
 |  | Metric: | Paired accuracy. |
-|  | Reference: | Tong et al. \[108\] |
+|  | Reference: | Tong et al. [108] |
 
 ## B.37 POPE: Object presence as yes/no VQA (object hallucination)
 
@@ -1540,7 +1540,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | Zero-shot evaluation of the model trained for VQAv2. |
 |  | Metric: | Exact match with “yes” or “no”. The overall score is the average of accuracies on the `random`, `popular`, and `adversarial` splits, which all have the same size. |
-|  | Reference: | Yifan Li and Wen \[127\]. |
+|  | Reference: | Yifan Li and Wen [127]. |
 |  | Note: | Car, not cat. |
 
 ## B.38 Objaverse Multiview: view-consistent 3D object annotation
@@ -1552,7 +1552,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | Zero-shot evaluation of the model trained for VQAv2. |
 |  | Metric: | Cosine similarity according to Universal Sentence Encoder v4. |
-|  | Reference: | Kabra et al. \[50\] |
+|  | Reference: | Kabra et al. [50] |
 |  | Note: | Each image is seen individually, the final prediction is the score-weighted average. 44k objects, 1100 categories, 8 views rendered per object, 4 prompts per object view. |
 
 ## B.39 WidgetCap: Descriptions for Mobile User Interface Elements
@@ -1564,7 +1564,7 @@ We provide one training example for each transfer task, exactly as it reaches th
 |  |  |  |
 |  | Train: | $44704$ examples (train+dev splits). We annotate the widget to be captioned by overlaying a red bounding box in the image input. |
 |  | Metric: | CIDEr (test split). |
-|  | Reference: | Li et al. \[63\] |
+|  | Reference: | Li et al. [63] |
 
 # C Image augmentations for RefCOCO
 
@@ -1582,9 +1582,9 @@ Figure 14 shows that adding label-smoothing and dropout to the training not onl
 
 # D Introducing CountBenchQA
 
-TallyQA is the only dataset commonly used to evaluate counting, an important skill for VLMs. However, we found that it has two issues \[51\]: First, the ground-truth label distribution is highly skewed towards small counts (0, 1, 2). Second, while the dataset is large, the ground-truth labels themselves are rather noisy, and the validation and test splits have not undergone any further verification or clean-up.
+TallyQA is the only dataset commonly used to evaluate counting, an important skill for VLMs. However, we found that it has two issues [51]: First, the ground-truth label distribution is highly skewed towards small counts (0, 1, 2). Second, while the dataset is large, the ground-truth labels themselves are rather noisy, and the validation and test splits have not undergone any further verification or clean-up.
 
-The recently introduced CountBench \[88\] dataset of 540 images fixes both these shortcomings. Images and captions are taken from the LAION-400M image-text dataset and each caption mentions the main object class present in the image and specifies its count. The correspondence of images, counts and captions has been manually verified.
+The recently introduced CountBench [88] dataset of 540 images fixes both these shortcomings. Images and captions are taken from the LAION-400M image-text dataset and each caption mentions the main object class present in the image and specifies its count. The correspondence of images, counts and captions has been manually verified.
 
 There are 540 images in total with 60 images per count in \[2, 3, ... 10\]. There is no 0 or 1 count, the smallest count is 2. The data is not originally available in a VQA format but just as (image, caption, count) triplets. To construct CountbenchQA, we manually annotated the dataset with questions of the form `How many {object class} are there in the image?`, where we extracted the `{object class}` from the caption manually. where the object class was overly specific or difficult to understand we replaced them with simpler versions (e.g. / we changed “glass star christmas tree decorations” to "stars", and “founders of Kappa Sigma” to “people”.) There are only 3 exceptions deviating from the above template (these were needed to ensure correctness of the answer in ambiguous cases) and these are:
 
@@ -1602,7 +1602,7 @@ Out of the 540 images, several are not available anymore; the parquet file provi
 
 We have found that at least two prior works reporting results on WidgetCaps do so wrongly. First, previous PaLI numbers (PaLI-X: 153.0, PaLI-3: 159.8) are reported on the validation set while implying they are test-set results. This makes comparison with test-set numbers such as our 148.4 invalid. However, a re-run of our transfers in a comparable setting (training on `train`, evaluating on `dev`) achieves a validation set CIDEr of 140.2 at $224\,$px and 155.2 at $448\,$px resolution, placing it firmly between PaLI-X and PaLI-3 at much smaller model size and resolution.
 
-Furthermore, ScreenAI \[9\] had a mistake in the CIDEr computation for WidgetCap, using only a single out of the five provided ground-truth captions. Re-computing their CIDEr score using all five ground-truth captions changes the score from the 167 originally reported in the paper to 156.4, which is close to PaliGemma’s 148.4.
+Furthermore, ScreenAI [9] had a mistake in the CIDEr computation for WidgetCap, using only a single out of the five provided ground-truth captions. Re-computing their CIDEr score using all five ground-truth captions changes the score from the 167 originally reported in the paper to 156.4, which is close to PaliGemma’s 148.4.
 
 # F Image annotations work as well as prompts
 
@@ -1628,11 +1628,11 @@ Figure 15: One representative example of PaliGemma’s predictions across the di
 
 Table 3: Results of various Objaverse captioning methods. The mean, standard deviation, and standard error of the mean are computed across the 44 k examples, after the per-example aggregation.
 
-Objaverse \[31\] is an internet-scale collection of 800 k diverse but noisily or unannotated 3D models. They were uploaded by 100 k artists to the Sketchfab platform. A subset of 44 k objects called Objaverse-LVIS is accompanied by human-verified categories. These can be used to validate object class predictions. This amounts to only 5% of examples with human-verified labels in a restricted subset of categories.
+Objaverse [31] is an internet-scale collection of 800 k diverse but noisily or unannotated 3D models. They were uploaded by 100 k artists to the Sketchfab platform. A subset of 44 k objects called Objaverse-LVIS is accompanied by human-verified categories. These can be used to validate object class predictions. This amounts to only 5% of examples with human-verified labels in a restricted subset of categories.
 
 A compelling use of VLMs is to infer the type of each Objaverse object in an open-vocabulary setting, providing multiple views of each object to the model. Furthermore, this is an interesting evaluation benchmark for VLMs: the images come from a more specialized distribution of 3D renders (often untextured), and the query of object type is something we should expect a VLM to handle well.
 
-The previously most popular method, CAP3D \[75\], is an ad-hoc combination of BLIP2, CLIP, and GPT4, where GPT4 summarizes annotations created by BLIP2 and CLIP. Given access to log-probabilities, \[50\] show that the aggregating the predictions of each view informed by their log-probabilities (`ScoreAgg`), largely outperforms CAP3D while being significantly simpler. See \[50\] for more details on the exact setup.
+The previously most popular method, CAP3D [75], is an ad-hoc combination of BLIP2, CLIP, and GPT4, where GPT4 summarizes annotations created by BLIP2 and CLIP. Given access to log-probabilities, [50] show that the aggregating the predictions of each view informed by their log-probabilities (`ScoreAgg`), largely outperforms CAP3D while being significantly simpler. See [50] for more details on the exact setup.
 
 We additionally evaluate PaLI-3, and the open-weight PaliGemma base and VQAv2 fine-tune. We use four VQA prompts to probe for the type of each object: (i) “What is this?” (ii) “What type of object is this?” (iii) “What is in the image?” (iv) “Describe the object in the image”. This produces four sets of five sampled responses per view, which are aggregated using ScoreAgg to produce a final prediction. The results are summarized in Table 3 and show that PaliGemma has clear 3D object understanding out of the box, and the VQAv2 fine-tune performs even better. Finally, we also show a representative example of raw predictions in Figure 15; a banana for s(c)ale, if you will.
 
@@ -1699,7 +1699,7 @@ See table 5 for inference measurements using the code from `big_vision`.
 |  |  | 64 | 739 | 9.4 | 44348 | 6835 | 39.4 | 6.4 | 1.85 | 0.98 |
 |  |  | 512 | 6348 | 34.9 | 41297 | 14677 | 36.7 | 13.1 | 6.54 | 2.41 |
 
-Table 5: Inference measurements on a TPUv3 \[38\] with 8 devices (4 chips), prefilling 512 tokens, cache sized 640 tokens. Even though FSDP sharding \[137\] is very efficient at training time (Section 3.2.6), at inference time it has the downside that each device needs process at least one single example and needs to read all model parameters. It reduces the memory requirements but it still processes one single example as slow as using a single device with a larger memory. Megatron-style sharding \[99\] on the other hand shards both the parameters *and* the activations, and can make use of multiple accelerators in parallel to process a single example and significantly reduce the total number of memory reads per device.
+Table 5: Inference measurements on a TPUv3 [38] with 8 devices (4 chips), prefilling 512 tokens, cache sized 640 tokens. Even though FSDP sharding [137] is very efficient at training time (Section 3.2.6), at inference time it has the downside that each device needs process at least one single example and needs to read all model parameters. It reduces the memory requirements but it still processes one single example as slow as using a single device with a larger memory. Megatron-style sharding [99] on the other hand shards both the parameters *and* the activations, and can make use of multiple accelerators in parallel to process a single example and significantly reduce the total number of memory reads per device.
 
 # J Hyper-parameters
 

@@ -20,11 +20,11 @@ Generating long-duration, high-definition, and rhythmically synchronized dance v
 
 # 1 Introduction
 
-Recent advances in diffusion-based video generation have significantly elevated the visual fidelity and motion realism of short-form content. However, current state-of-the-art models, such as Wan \[29\], HunyuanVideo \[33\], and Seedance \[23\], remain fundamentally constrained to temporal windows of 5-15 seconds. This limitation stems from the quadratic computational complexity of self-attention mechanisms over long sequences and the inherent difficulty in maintaining long-range temporal coherence without catastrophic forgetting. While existing systems attempt to extend generation duration through segment-wise stitching or sliding-window denoising strategies, these approaches frequently introduce visible artifacts, including temporal drift \[35, 7\], scene inconsistency, and progressive identity degradation as the video length increases.
+Recent advances in diffusion-based video generation have significantly elevated the visual fidelity and motion realism of short-form content. However, current state-of-the-art models, such as Wan [29], HunyuanVideo [33], and Seedance [23], remain fundamentally constrained to temporal windows of 5-15 seconds. This limitation stems from the quadratic computational complexity of self-attention mechanisms over long sequences and the inherent difficulty in maintaining long-range temporal coherence without catastrophic forgetting. While existing systems attempt to extend generation duration through segment-wise stitching or sliding-window denoising strategies, these approaches frequently introduce visible artifacts, including temporal drift [35, 7], scene inconsistency, and progressive identity degradation as the video length increases.
 
-Within the specific domain of music-to-dance generation, research has predominantly evolved along two distinct paradigms, each facing significant limitations. The first, known as the *music-to-motion* pipeline, involves predicting 3D skeletal trajectories from audio inputs followed by a separate rendering stage \[27, 16, 15, 25, 11, 19, 31, 30, 18\]. While this decoupled approach offers explicit control over pose dynamics, it is inherently constrained by the brevity of generated clips (typically under 20 seconds) and often suffers from rendering artifacts and insufficient motion richness. Conversely, the second paradigm employs *end-to-end* methods \[36, 31\] that inherit the temporal constraints of general video diffusion systems. These approaches struggle to generate coherent long sequences, frequently exhibiting identity flickering, degraded spatial resolution, and repetitive motion patterns due to an inadequate modeling of long-horizon rhythmic structures.
+Within the specific domain of music-to-dance generation, research has predominantly evolved along two distinct paradigms, each facing significant limitations. The first, known as the *music-to-motion* pipeline, involves predicting 3D skeletal trajectories from audio inputs followed by a separate rendering stage [27, 16, 15, 25, 11, 19, 31, 30, 18]. While this decoupled approach offers explicit control over pose dynamics, it is inherently constrained by the brevity of generated clips (typically under 20 seconds) and often suffers from rendering artifacts and insufficient motion richness. Conversely, the second paradigm employs *end-to-end* methods [36, 31] that inherit the temporal constraints of general video diffusion systems. These approaches struggle to generate coherent long sequences, frequently exhibiting identity flickering, degraded spatial resolution, and repetitive motion patterns due to an inadequate modeling of long-horizon rhythmic structures.
 
-Addressing this core objective requires establishing a robust mapping between the auditory modality and the visual modality, demanding models that can capture fine-grained cross-modal correlations—aligning rhythm, tempo, and emotional cues with complex spatiotemporal kinematic patterns—while preserving high-fidelity visual details. Although early approaches were hindered by scalability issues and poor synchronization over extended sequences \[27, 16, 15, 25, 11, 19, 31, 30, 18, 36\], recent innovations have begun to overcome these bottlenecks through novel architectural designs. For instance, X-Dancer \[3\] leverages 2D pose tokens within a unified transformer-diffusion framework to enhance expressive synthesis without the errors associated with 3D estimation, while MusicInfuser \[9\] pioneers the adaptation of text-to-video backbones with specialized music-video cross-attention modules, marking a critical step toward end-to-end music-to-dance generation. Consequently, the synthesis of *long-duration, high-resolution, and temporally coherent* dance videos that remain strictly synchronized with complex musical compositions remains a significant open challenge.
+Addressing this core objective requires establishing a robust mapping between the auditory modality and the visual modality, demanding models that can capture fine-grained cross-modal correlations—aligning rhythm, tempo, and emotional cues with complex spatiotemporal kinematic patterns—while preserving high-fidelity visual details. Although early approaches were hindered by scalability issues and poor synchronization over extended sequences [27, 16, 15, 25, 11, 19, 31, 30, 18, 36], recent innovations have begun to overcome these bottlenecks through novel architectural designs. For instance, X-Dancer [3] leverages 2D pose tokens within a unified transformer-diffusion framework to enhance expressive synthesis without the errors associated with 3D estimation, while MusicInfuser [9] pioneers the adaptation of text-to-video backbones with specialized music-video cross-attention modules, marking a critical step toward end-to-end music-to-dance generation. Consequently, the synthesis of *long-duration, high-resolution, and temporally coherent* dance videos that remain strictly synchronized with complex musical compositions remains a significant open challenge.
 
 To address the challenges of temporal discontinuity, low-resolution, and limited duration in existing music-to-dance generation, we propose a hierarchical framework that decouples global motion planning from local refinement. By leveraging global musical context to guide long-term rhythm, our approach effectively eliminates jitter and ensures coherent choreography over extended sequences. By implementing dynamic frame rate adaptation, we generate keyframe sequences that align with various music durations. To improve visual fidelity during rapid movements, we use an optical flow-based loss function combined with motion-speed control, allowing stable minute-scale synthesis at 720p/30fps across five dance genres.
 
@@ -46,11 +46,11 @@ This framework decouples motion synthesis from appearance rendering, enabling pr
 
 ### 2.1.1 3D Skeleton Sequence Generation.
 
-Research initially focused on mapping audio to 3D joint rotations using Transformers or VAEs. For solo dance, seminal works include EDGE \[27\] and LODGE \[16\], which leverage motion priors and hierarchical latents for diversity and coherence. Bailando \[25\] employs reinforcement learning to ensure physical plausibility, while Beat-It \[11\] and POPDG \[19\] refine beat synchronization and stylistic consistency. Extending to group scenarios, AIOZ-GDANCE \[14\] models inter-dancer spatial interactions, and Duolando \[24\] utilizes dual-stream architectures to coordinate individual dynamics with collective formations.
+Research initially focused on mapping audio to 3D joint rotations using Transformers or VAEs. For solo dance, seminal works include EDGE [27] and LODGE [16], which leverage motion priors and hierarchical latents for diversity and coherence. Bailando [25] employs reinforcement learning to ensure physical plausibility, while Beat-It [11] and POPDG [19] refine beat synchronization and stylistic consistency. Extending to group scenarios, AIOZ-GDANCE [14] models inter-dancer spatial interactions, and Duolando [24] utilizes dual-stream architectures to coordinate individual dynamics with collective formations.
 
 ### 2.1.2 Integrated Rendering Pipelines.
 
-Recent studies integrate motion synthesis with neural renderers to produce complete videos. Video Motion Graphs \[18\] pioneered clip retrieval for smooth transitions. X-Dancer \[3\] combines high-fidelity motion generation with photorealistic neural rendering, while ChoreoMuse \[30\] introduces style transfer capabilities during rendering.
+Recent studies integrate motion synthesis with neural renderers to produce complete videos. Video Motion Graphs [18] pioneered clip retrieval for smooth transitions. X-Dancer [3] combines high-fidelity motion generation with photorealistic neural rendering, while ChoreoMuse [30] introduces style transfer capabilities during rendering.
 
 ## 2.2 End-to-End Paradigm: Direct Video Generation.
 
@@ -58,11 +58,11 @@ Leveraging large-scale video diffusion models, this paradigm generates dance vid
 
 ### 2.2.1 Foundational Video Generation Technologies.
 
-Direct synthesis relies on advancements in general and audio-driven video generation. Models like Wan \[29\], Hunyuan \[33\], and Seedance \[23\] demonstrate strong capabilities in coherent, high-resolution synthesis from text or dance-specific data. KlingAvatar 2.0 \[26\] and Wan-S2V \[7\] excel in maintaining character identity. To address long-term consistency, FramePack \[35\] and TempoMaster \[20\] introduce advanced temporal attention mechanisms. Furthermore, OmniHuman1.5 \[13\], VideoJAM \[2\], and STG \[12\] focus on anatomical correctness and spatiotemporal optimization to reduce flickering and enhance structural integrity.
+Direct synthesis relies on advancements in general and audio-driven video generation. Models like Wan [29], Hunyuan [33], and Seedance [23] demonstrate strong capabilities in coherent, high-resolution synthesis from text or dance-specific data. KlingAvatar 2.0 [26] and Wan-S2V [7] excel in maintaining character identity. To address long-term consistency, FramePack [35] and TempoMaster [20] introduce advanced temporal attention mechanisms. Furthermore, OmniHuman1.5 [13], VideoJAM [2], and STG [12] focus on anatomical correctness and spatiotemporal optimization to reduce flickering and enhance structural integrity.
 
 ### 2.2.2 Direct Music-to-Dance Methods.
 
-Building on these foundations, specialized methods directly map music to video. MusicInfuser \[9\] integrates audio embeddings deeply into the diffusion process for intrinsic rhythm alignment. MVAA \[36\] utilizes multi-view audio attention to synchronize complex rhythmic patterns with camera and dancer movements. Dance Any Beat \[31\] emphasizes zero-shot generalization across unseen genres. While these approaches offer streamlined pipelines ideal for creative applications, they currently face challenges in long-term and high-resolution dance video generation.
+Building on these foundations, specialized methods directly map music to video. MusicInfuser [9] integrates audio embeddings deeply into the diffusion process for intrinsic rhythm alignment. MVAA [36] utilizes multi-view audio attention to synchronize complex rhythmic patterns with camera and dancer movements. Dance Any Beat [31] emphasizes zero-shot generalization across unseen genres. While these approaches offer streamlined pipelines ideal for creative applications, they currently face challenges in long-term and high-resolution dance video generation.
 
 # 3 Method
 
@@ -72,9 +72,9 @@ Figure 1: Training Pipeline. Our training strategy focuses on optimizing the Dif
 
 ## 3.1 Model Architecture
 
-Our proposed framework, depicted in Fig. 1, is built upon the foundational architecture of Wan-I2V \[29\], which serves as the backbone for our music-to-dance generation pipeline.
+Our proposed framework, depicted in Fig. 1, is built upon the foundational architecture of Wan-I2V [29], which serves as the backbone for our music-to-dance generation pipeline.
 
-Our model employs a unified training framework that seamlessly integrates both global and local learning objectives within the same network. To achieve this unification, we construct the input tensor by concatenating a keyframe mask with the video latents encoded by the VAE encoder \[29\]. This mask serves as a dynamic control signal to distinguish between the two training phases:
+Our model employs a unified training framework that seamlessly integrates both global and local learning objectives within the same network. To achieve this unification, we construct the input tensor by concatenating a keyframe mask with the video latents encoded by the VAE encoder [29]. This mask serves as a dynamic control signal to distinguish between the two training phases:
 
 #### Global Phase.
 
@@ -82,40 +82,39 @@ To simulate long-term dependency modeling, the keyframe mask is initialized with
 
 #### Local Phase.
 
-To train the model on fine-grained interpolation and short-term dynamics, the keyframe mask indices are randomly selected from the sequence and set to one, while all other positions remain zero. This stochastic masking strategy compels the network to learn robust motion synthesis conditioned on sparse, arbitrary temporal anchors rather than just the starting frame.\
-This flexible masking mechanism allows the union training pipeline to effectively learn both holistic choreographic planning and detailed frame-to-frame continuity.
+To train the model on fine-grained interpolation and short-term dynamics, the keyframe mask indices are randomly selected from the sequence and set to one, while all other positions remain zero. This stochastic masking strategy compels the network to learn robust motion synthesis conditioned on sparse, arbitrary temporal anchors rather than just the starting frame. This flexible masking mechanism allows the union training pipeline to effectively learn both holistic choreographic planning and detailed frame-to-frame continuity.
 
-To enhance temporal adaptability, we implement a dynamic frame rate injection mechanism inspired by recent advancements in large-scale vision-language models \[1\]. Specifically, we integrate absolute time identifiers directly into the Rotary Positional Embedding (RoPE) \[8\] module, enabling the model to precisely contextualize frames regardless of variable sampling rates.
+To enhance temporal adaptability, we implement a dynamic frame rate injection mechanism inspired by recent advancements in large-scale vision-language models [1]. Specifically, we integrate absolute time identifiers directly into the Rotary Positional Embedding (RoPE) [8] module, enabling the model to precisely contextualize frames regardless of variable sampling rates.
 
-Regarding multimodal conditioning, we employ a dedicated lightweight music encoder \[15\] to extract latent acoustic features from the input music. These encoded musical representations are then seamlessly injected into the Diffusion Transformer (DiT) blocks by the Music block \[7\], facilitating robust audio-visual alignment and ensuring that the generated motion dynamics remain strictly synchronized with the rhythmic and structural nuances of the accompanying soundtrack.
+Regarding multimodal conditioning, we employ a dedicated lightweight music encoder [15] to extract latent acoustic features from the input music. These encoded musical representations are then seamlessly injected into the Diffusion Transformer (DiT) blocks by the Music block [7], facilitating robust audio-visual alignment and ensuring that the generated motion dynamics remain strictly synchronized with the rhythmic and structural nuances of the accompanying soundtrack.
 
 ## 3.2 Training Objective
 
-Our framework integrates three distinct modalities: music, text prompts, and keyframes. Building upon the training pipeline established by Wan-I2V \[29\], we adopt a Rectified Flow (RF) formulation \[5\] to model the generative process.
+Our framework integrates three distinct modalities: music, text prompts, and keyframes. Building upon the training pipeline established by Wan-I2V [29], we adopt a Rectified Flow (RF) formulation [5] to model the generative process.
 
 Given video latents $x_1$, Gaussian noise $x_0 \sim \mathcal{N}(0, I)$, and a timestep $t \in [0,1]$ sampled from a logit-normal distribution, we construct an intermediate latent $x_t$ via linear interpolation:
 
-$$\begin{equation}
-  x_t = t x_1 + (1 - t) x_0.
-\end{equation}$$
+$$
+x_t = t x_1 + (1 - t) x_0.
+$$
 
 The corresponding ground truth velocity field $v_t$ is defined as the derivative of the trajectory:
 
-$$\begin{equation}
-  v_t = \frac{dx_t}{dt} = x_1 - x_0.
-\end{equation}$$
+$$
+v_t = \frac{dx_t}{dt} = x_1 - x_0.
+$$
 
 The model is optimized to predict this velocity vector. Consequently, our objective function is formulated as the Mean Squared Error (MSE) between the predicted velocity and the ground truth:
 
-$$\begin{equation}
-  \mathcal{L} = \mathbb{E}_{x_0, x_1, c_{ref}, c_{txt}, f_m, t} \| (u(x_t, c_{ref}, c_{txt}, f_m, t; \theta) \odot w_{optical\_flow}  - v_t)\|^2,
-\end{equation}$$
+$$
+\mathcal{L} = \mathbb{E}_{x_0, x_1, c_{ref}, c_{txt}, f_m, t} \| (u(x_t, c_{ref}, c_{txt}, f_m, t; \theta) \odot w_{optical\_flow} - v_t)\|^2,
+$$
 
 where:
 
-- $c_{ref}$ denotes the visual conditioning features extracted from the reference image using CLIP \[22\].
+- $c_{ref}$ denotes the visual conditioning features extracted from the reference image using CLIP [22].
 
-- $c_{txt}$ represents the textual embedding sequence (512 tokens) encoded by umT5 \[4\].
+- $c_{txt}$ represents the textual embedding sequence (512 tokens) encoded by umT5 [4].
 
 - $f_m$ signifies the acoustic features derived from the input music via our training music encoder.
 
@@ -125,7 +124,7 @@ where:
 
 - $\odot$ denotes the element-wise multiplication.
 
-- $w_{optical\_flow}$ represents the optical flow latents encoded by the VAE \[29\] encoder corresponding to the input video.
+- $w_{optical\_flow}$ represents the optical flow latents encoded by the VAE [29] encoder corresponding to the input video.
 
 This formulation ensures that the model effectively learns to map the joint multimodal context to a coherent temporal evolution of video latents.
 
@@ -135,11 +134,11 @@ This formulation ensures that the model effectively learns to map the joint mult
 
 ### 4.1.1 Dataset.
 
-To facilitate high-resolution dance video generation, we curated a proprietary dataset of approximately 200 hours of high-quality video (minimum resolution of 720p at 30 fps), intentionally excluding datasets like AIST \[28\] and Finedance \[17\] due to their limitations in duration, resolution, and lack of raw high-definition video for synthesis tasks. Our dataset includes five dance genres—Chinese Classical, K-Pop, Latin, Tap, and Street dance—ensuring a nearly uniform temporal distribution to mitigate class imbalance.
+To facilitate high-resolution dance video generation, we curated a proprietary dataset of approximately 200 hours of high-quality video (minimum resolution of 720p at 30 fps), intentionally excluding datasets like AIST [28] and Finedance [17] due to their limitations in duration, resolution, and lack of raw high-definition video for synthesis tasks. Our dataset includes five dance genres—Chinese Classical, K-Pop, Latin, Tap, and Street dance—ensuring a nearly uniform temporal distribution to mitigate class imbalance.
 
-For training, we employed a data segmentation strategy, dividing raw videos into 5-second clips with a 50% overlap, enhancing short-term motion dynamics analysis. We also processed audio tracks using the Librosa library \[21\] for efficient feature extraction. To improve motion fidelity, we generated optical flow masks with SEA-RAFT \[32\], integrating them into the loss function to guide accurate motion synthesis.
+For training, we employed a data segmentation strategy, dividing raw videos into 5-second clips with a 50% overlap, enhancing short-term motion dynamics analysis. We also processed audio tracks using the Librosa library [21] for efficient feature extraction. To improve motion fidelity, we generated optical flow masks with SEA-RAFT [32], integrating them into the loss function to guide accurate motion synthesis.
 
-Additionally, we stratified the dataset based on kinematic velocity derived from the keypoints \[34\], categorizing motions into slow, medium, and high tiers (10% slow, 80% medium, 10% high) to encourage learning of realistic movement patterns while focusing on medium-speed motions, characteristic of fluid human dance.
+Additionally, we stratified the dataset based on kinematic velocity derived from the keypoints [34], categorizing motions into slow, medium, and high tiers (10% slow, 80% medium, 10% high) to encourage learning of realistic movement patterns while focusing on medium-speed motions, characteristic of fluid human dance.
 
 ### 4.1.2 Model Training Details.
 
@@ -147,15 +146,15 @@ We implement a two-stage training protocol to enhance computational efficiency a
 
 #### Low-Resolution Pre-training.
 
-In the initial phase, we pre-train the global and local components using videos resized to $320 \times 544$ pixels based on Wan-I2V \[29\], fitting within a single NVIDIA A100 (80GB) GPU’s memory constraints. This low-resolution model is trained on 128 A100 GPUs for 20,000 steps at a learning rate of $1 \times 10^{-5}$. The focus is on aligning human dance kinematics with musical rhythms before tackling high-frequency details, with optical flow loss applied only during local model training.
+In the initial phase, we pre-train the global and local components using videos resized to $320 \times 544$ pixels based on Wan-I2V [29], fitting within a single NVIDIA A100 (80GB) GPU’s memory constraints. This low-resolution model is trained on 128 A100 GPUs for 20,000 steps at a learning rate of $1 \times 10^{-5}$. The focus is on aligning human dance kinematics with musical rhythms before tackling high-frequency details, with optical flow loss applied only during local model training.
 
 #### High-Resolution Fine-tuning.
 
-Next, we fine-tune the pretrained weights using native 720p video data. To manage the memory overhead, we utilize USP \[6\] with a Ulysses degree and sequence parallelism degree of 8. This stage runs on 128 A100 GPUs for 4,000 steps, maintaining a learning rate of $1 \times 10^{-5}$. The result is a generative framework capable of producing high-fidelity, synchronized 720p dance videos.
+Next, we fine-tune the pretrained weights using native 720p video data. To manage the memory overhead, we utilize USP [6] with a Ulysses degree and sequence parallelism degree of 8. This stage runs on 128 A100 GPUs for 4,000 steps, maintaining a learning rate of $1 \times 10^{-5}$. The result is a generative framework capable of producing high-fidelity, synchronized 720p dance videos.
 
 #### Customize dancing via LoRA.
 
-We also introduce a lightweight adaptation mechanism for mimicking different dance styles based on 16 reference videos with identical choreography. Using Low-Rank Adaptation (LoRA) \[10\] with a rank of 32, we restrict training to 800 steps at a learning rate of $1 \times 10^{-4}$ to develop a specialized mimicry model quickly without losing the base model’s capabilities.
+We also introduce a lightweight adaptation mechanism for mimicking different dance styles based on 16 reference videos with identical choreography. Using Low-Rank Adaptation (LoRA) [10] with a rank of 32, we restrict training to 800 steps at a learning rate of $1 \times 10^{-4}$ to develop a specialized mimicry model quickly without losing the base model’s capabilities.
 
 ### 4.1.3 Model Inference Details.
 
@@ -197,7 +196,7 @@ By leveraging a hierarchical global-to-local architecture, we achieve high-defin
 
 ### 4.2.2 Customized Dance Generation.
 
-Our framework not only synthesizes dance videos based on input music but also generates specific choreographic motions using Low-Rank Adaptation (LoRA) \[10\]. As shown in Fig. 4, this method aligns generated sequences with human-curated motion templates. For instance, it successfully reproduces the unique kinematic characteristics of the "Spaghetti" dance, demonstrating LoRA’s effectiveness in fine-tuning motion control.
+Our framework not only synthesizes dance videos based on input music but also generates specific choreographic motions using Low-Rank Adaptation (LoRA) [10]. As shown in Fig. 4, this method aligns generated sequences with human-curated motion templates. For instance, it successfully reproduces the unique kinematic characteristics of the "Spaghetti" dance, demonstrating LoRA’s effectiveness in fine-tuning motion control.
 
 ![](images/48f0b2220d175f7008196b03a0ab6e26eb198b0c514e7bebafeeea6dc2863fd4.webp)
 
@@ -207,9 +206,9 @@ Figure 4: Customized Choreography. Leveraging Low-Rank Adaptation (LoRA), our fr
 
 ### 4.3.1 Quantitative Evaluation.
 
-In the music-to-dance generation field, much of the literature, including EDGE \[27\], LODGE++\[15\], focuses on synthesizing intermediate 3D representations rather than final video outputs. Therefore, our comparison is limited to end-to-end frameworks that directly synthesize videos, specifically X-Dancer \[3\] and MusicInfuser \[9\].
+In the music-to-dance generation field, much of the literature, including EDGE [27], LODGE++ [15], focuses on synthesizing intermediate 3D representations rather than final video outputs. Therefore, our comparison is limited to end-to-end frameworks that directly synthesize videos, specifically X-Dancer [3] and MusicInfuser [9].
 
-We followed the evaluation protocol from MusicInfuser \[9\], which measures performance in three key areas: Dance Quality, Video Quality, and Prompt Alignment.
+We followed the evaluation protocol from MusicInfuser [9], which measures performance in three key areas: Dance Quality, Video Quality, and Prompt Alignment.
 
 #### Dance Quality.
 
@@ -217,58 +216,58 @@ As detailed in Table 1, our method demonstrates superior performance over prior
 
 #### Video Quality.
 
-In terms of visual fidelity, our approach consistently outperforms baseline methods, achieving higher scores in imaging quality, aesthetic appeal, and temporal consistency. See more details in Table 1.
+In terms of visual fidelity, our approach consistently outperforms baseline methods, achieving higher scores in imaging quality, aesthetic appeal, and temporal consistency. See more details in Table 2.
 
 #### Prompt Alignment.
 
-Since X-Dancer \[3\] lacks native support for textual prompt conditioning, this specific metric was evaluated solely against MusicInfuser \[9\]. Our results indicate a marked improvement in style capture, creative interpretation, and overall user satisfaction, underscoring the enhanced controllability of our framework. The details are illustrated in Table 1.
+Since X-Dancer [3] lacks native support for textual prompt conditioning, this specific metric was evaluated solely against MusicInfuser [9]. Our results indicate a marked improvement in style capture, creative interpretation, and overall user satisfaction, underscoring the enhanced controllability of our framework. The details are illustrated in Table 3.
 
 |  |  |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | **Model** | **Modality** | **Style** | **Beat** | **Body** | **Movement** | **Choreography** | **Average** |
 |  |  | **Alignment** | **Alignment** | **Representation** | **Realism** | **Complexity** |  |
-| MusicInfuser \[9\] | A+T | 7.43 | 7.26 | 4.76 | 6.89 | 4.80 | 6.23 |
-| X-Dancer \[3\] | A+I | 6.55 | 6.78 | 6.23 | 6.11 | 4.63 | 6.06 |
+| MusicInfuser [9] | A+T | 7.43 | 7.26 | 4.76 | 6.89 | 4.80 | 6.23 |
+| X-Dancer [3] | A+I | 6.55 | 6.78 | 6.23 | 6.11 | 4.63 | 6.06 |
 | Wan-Dancer(Ours) | A+T+I | **8.33** | **8.73** | **9.01** | **9.23** | **6.98** | **8.46** |
 
-Table 1: Prompt alignment metrics comparing different models.
+Table 1: Dance quality metrics comparing different models. A, I, and T denote audio, image, and text input modalities, respectively.
 
 |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | **Model** | **Modality** | **Imaging** | **Aesthetic** | **Overall** | **Average** |
 |  |  | **Quality** | **Quality** | **Consistency** |  |
-| MusicInfuser \[9\] | A+T | 5.03 | 4.74 | 5.88 | 5.22 |
-| X-Dancer \[3\] | A+I | 5.23 | 6.05 | 7.48 | 6.23 |
+| MusicInfuser [9] | A+T | 5.03 | 4.74 | 5.88 | 5.22 |
+| X-Dancer [3] | A+I | 5.23 | 6.05 | 7.48 | 6.23 |
 | Wan-Dancer(Ours) | A+T+I | **6.84** | **7.91** | **7.63** | **7.46** |
 
-Table 1: Prompt alignment metrics comparing different models.
+Table 2: Video quality metrics comparing different models.
 
 |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|
 | **Model** | **Style** | **Creative** | **Overall** | **Average** |
 |  | **Capture** | **Interpretation** | **Satisfaction** |  |
-| MusicInfuser \[9\] | 5.03 | 7.48 | 7.33 | 6.61 |
+| MusicInfuser [9] | 5.03 | 7.48 | 7.33 | 6.61 |
 | Wan-Dancer(Ours) | **9.14** | **8.73** | **9.21** | **9.03** |
 
-Table 1: Prompt alignment metrics comparing different models.
+Table 3: Prompt alignment metrics comparing different models.
 
 ### 4.3.2 Qualitative Comparisons.
 
 ![](images/264202acec60d0f24390b335e623a94a51a1d1cd00e8b5bba28bfd3e657a9170.webp)
 
-Figure 5a: Comparison with X-Dancer [3]. Our approach yields markedly sharper reconstructions of complex anatomical regions, particularly hands and facial features, which often suffer from blurring or distortion in X-Dancer.
+Figure 5a: Comparison with X-Dancer [3]. Our approach yields markedly sharper reconstructions of complex anatomical regions, particularly hands and facial features, which often suffer from blurring or distortion in X-Dancer.
 
 ![](images/d71eb8844ef63c8da8c64726e7baa07b79745d2ba88fd4c2bb974a09e8f1bdd9.webp)
 
-Figure 5b: Comparison with MusicInfuser [9]. Unlike MusicInfuser, which is limited to short temporal windows, our framework generates minute-long dance videos with sustained coherence. It also delivers higher spatial resolution, with sharper facial and hand details where baselines often blur, and achieves stronger semantic alignment, ensuring motions strictly follow the text prompts while staying rhythmically synchronized with the audio.
+Figure 5b: Comparison with MusicInfuser [9]. Unlike MusicInfuser, which is limited to short temporal windows, our framework generates minute-long dance videos with sustained coherence. It also delivers higher spatial resolution, with sharper facial and hand details where baselines often blur, and achieves stronger semantic alignment, ensuring motions strictly follow the text prompts while staying rhythmically synchronized with the audio.
 
 Figure 5: Comparison with X-Dancer [3] and MusicInfuser [9].
 
-We conducted a comprehensive qualitative evaluation comparing our framework against two SOTA baselines: X-Dancer \[3\] and MusicInfuser \[9\].
+We conducted a comprehensive qualitative evaluation comparing our framework against two SOTA baselines: X-Dancer [3] and MusicInfuser [9].
 
-In comparison with X-Dancer \[3\] (Fig. 5), our method excels in visual fidelity, controllability, and temporal coherence. X-Dancer often shows structural artifacts in facial and hand features, while our approach maintains anatomical integrity. Without textual conditioning, X-Dancer’s style generation is limited, whereas our framework effectively synthesizes five dance genres based on specific prompts. Additionally, X-Dancer relies on short, disjointed clips, causing noticeable temporal discontinuities, while our model utilizes global music representations for seamless long-term coherence.
+In comparison with X-Dancer [3] (Fig. 5), our method excels in visual fidelity, controllability, and temporal coherence. X-Dancer often shows structural artifacts in facial and hand features, while our approach maintains anatomical integrity. Without textual conditioning, X-Dancer’s style generation is limited, whereas our framework effectively synthesizes five dance genres based on specific prompts. Additionally, X-Dancer relies on short, disjointed clips, causing noticeable temporal discontinuities, while our model utilizes global music representations for seamless long-term coherence.
 
-When compared to MusicInfuser \[9\] (Fig. 5), our method stands out in temporal scalability and spatial resolution. MusicInfuser can only generate short 5-second segments and often provides blurred or indistinct details. In contrast, our method captures intricate details with exceptional clarity and aligns movements accurately with specified dance styles, while MusicInfuser struggles with stylistic consistency, resulting in generic outputs.
+When compared to MusicInfuser [9] (Fig. 5), our method stands out in temporal scalability and spatial resolution. MusicInfuser can only generate short 5-second segments and often provides blurred or indistinct details. In contrast, our method captures intricate details with exceptional clarity and aligns movements accurately with specified dance styles, while MusicInfuser struggles with stylistic consistency, resulting in generic outputs.
 
 ### 4.3.3 Ablation Studies.
 
@@ -286,19 +285,19 @@ To rigorously evaluate the efficacy of our proposed architecture, we conducted a
 
 #### Long-Term Temporal Coherence.
 
-Our global-to-local strategy enhances minute-scale video synthesis by using holistic musical context to guide temporal evolution. Relying solely on local processing fails to maintain choreographic continuity over longer durations, leading to disjointed segments and significant semantic drift due to error accumulation. As shown in Fig. 6, naive clip concatenation leads to drastic deviations in subject appearance. In contrast, our framework demonstrates that strong long-term modeling is essential for coherent extended dance performances, preserving motion fluidity and consistent identity.
+Our global-to-local strategy enhances minute-scale video synthesis by using holistic musical context to guide temporal evolution. Relying solely on local processing fails to maintain choreographic continuity over longer durations, leading to disjointed segments and significant semantic drift due to error accumulation. As shown in Fig. 6, naive clip concatenation leads to drastic deviations in subject appearance. In contrast, our framework demonstrates that strong long-term modeling is essential for coherent extended dance performances, preserving motion fluidity and consistent identity.
 
 #### Optical Flow Loss Weighting.
 
-Integrating optical flow constraints from SEA-RAFT \[32\] greatly improves spatial consistency and edge fidelity. Fig. 6 shows that excluding this weighted loss results in blurred boundaries and structural distortions during rapid motion. These findings emphasize the necessity of motion guidance in the objective function to retain anatomical integrity during dynamic dance maneuvers.
+Integrating optical flow constraints from SEA-RAFT [32] greatly improves spatial consistency and edge fidelity. Fig. 6 shows that excluding this weighted loss results in blurred boundaries and structural distortions during rapid motion. These findings emphasize the necessity of motion guidance in the objective function to retain anatomical integrity during dynamic dance maneuvers.
 
 #### Dynamic Frame Rate Injection.
 
-This module adjusts the frame rate according to the music sequence’s total duration, integrating this into the Rotary Positional Embedding (RoPE) mechanism \[8\]. As illustrated in Fig. 7, this adaptive strategy modulates the temporal density between frames, allowing for a range from high (15 fps) to low (3 fps) sampling. This flexibility is vital for generating an optimal number of frames during Local Keyframe Generation, aligning temporal resolution with musical context to maintain fluidity and consistency.
+This module adjusts the frame rate according to the music sequence’s total duration, integrating this into the Rotary Positional Embedding (RoPE) mechanism [8]. As illustrated in Fig. 7, this adaptive strategy modulates the temporal density between frames, allowing for a range from high (15 fps) to low (3 fps) sampling. This flexibility is vital for generating an optimal number of frames during Local Keyframe Generation, aligning temporal resolution with musical context to maintain fluidity and consistency.
 
 #### Motion Speed Stratification.
 
-By categorizing training samples into slow, medium, and high-velocity tiers, we prioritized learning naturalistic medium-speed dynamics. Our framework allows precise control over motion dynamics during inference through textual prompts. Fig. 7 shows that medium-speed generation strikes the best balance between choreographic rhythm and visual fidelity, while slow or fast sequences are prone to artifacts and inconsistencies. This skewed training data distribution supports superior model convergence and robustness for naturalistic dance movements.
+By categorizing training samples into slow, medium, and high-velocity tiers, we prioritized learning naturalistic medium-speed dynamics. Our framework allows precise control over motion dynamics during inference through textual prompts. Fig. 7 shows that medium-speed generation strikes the best balance between choreographic rhythm and visual fidelity, while slow or fast sequences are prone to artifacts and inconsistencies. This skewed training data distribution supports superior model convergence and robustness for naturalistic dance movements.
 
 Collectively, these results validate that each component plays a distinct and synergistic role in achieving high-fidelity, temporally consistent, and stylistically accurate dance video generation.
 
@@ -314,7 +313,7 @@ Figure 7: Comparisons for dynamic frame rate adaptation and motion speed.
 
 ### 4.3.4 Diversity.
 
-To evaluate the generative diversity of our framework, we conducted an empirical analysis in three phases: (1) fixing a reference image while varying the input music; (2) maintaining the same music while changing the reference image; and (3) keeping both constant while varying the noise seed. As shown in Fig. 8, our model effectively synthesizes coherent dance videos with distinct motion patterns across all scenarios. These results highlight the framework’s ability to decouple and recombine multimodal inputs, achieving high variability in choreographic output while maintaining temporal consistency and visual fidelity.
+To evaluate the generative diversity of our framework, we conducted an empirical analysis in three phases: (1) fixing a reference image while varying the input music; (2) maintaining the same music while changing the reference image; and (3) keeping both constant while varying the noise seed. As shown in Fig. 8, our model effectively synthesizes coherent dance videos with distinct motion patterns across all scenarios. These results highlight the framework’s ability to decouple and recombine multimodal inputs, achieving high variability in choreographic output while maintaining temporal consistency and visual fidelity.
 
 ![](images/5830578c17443cb8c3f684b9ae9f12f9ce81db96e7dee8fcfa2561b0607bc2b3.webp)
 
@@ -358,17 +357,17 @@ Our research focuses on advancing human image animation techniques and disavows 
 
 [4] Chung, H.W., Constant, N., Garcia, X., Roberts, A., Tay, Y., Narang, S., Firat, O.: Unimax: Fairer and more effective language sampling for large-scale multilingual pretraining. arXiv preprint arXiv:2304.09151 (2023)
 
-[5] Esser, P., Kulal, S., Blattmann, A., Entezari, R., Müller, J., Saini, H., Levi, Y., Lorenz, D., Sauer, A., Boesel, F., et al.: Scaling rectified flow transformers for high-resolution image synthesis. In: Forty-first international conference on machine learning (2024)
+[5] Esser, P., Kulal, S., Blattmann, A., Entezari, R., Müller, J., Saini, H., Levi, Y., Lorenz, D., Sauer, A., Boesel, F., et al.: Scaling rectified flow transformers for high-resolution image synthesis. In: Forty-first international conference on machine learning (2024)
 
 [6] Fang, J., Zhao, S.: Usp: A unified sequence parallelism approach for long context generative ai. arXiv preprint arXiv:2405.07719 (2024)
 
-[7] Gao, X., Hu, L., Hu, S., Huang, M., Ji, C., Meng, D., Qi, J., Qiao, P., Shen, Z., Song, Y., et al.: Wan-s2v: Audio-driven cinematic video generation. arXiv preprint arXiv:2508.18621 (2025)
+[7] Gao, X., Hu, L., Hu, S., Huang, M., Ji, C., Meng, D., Qi, J., Qiao, P., Shen, Z., Song, Y., et al.: Wan-s2v: Audio-driven cinematic video generation. arXiv preprint arXiv:2508.18621 (2025)
 
 [8] Heo, B., Park, S., Han, D., Yun, S.: Rotary position embedding for vision transformer. In: European Conference on Computer Vision. pp. 289–305. Springer (2024)
 
 [9] Hong, S., Kemelmacher-Shlizerman, I., Curless, B., Seitz, S.M.: Musicinfuser: Making video diffusion listen and dance. arXiv preprint arXiv:2503.14505 (2025)
 
-[10] Hu, E.J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., Chen, W., et al.: Lora: Low-rank adaptation of large language models. Iclr **1**(2),  3 (2022)
+[10] Hu, E.J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., Chen, W., et al.: Lora: Low-rank adaptation of large language models. Iclr **1**(2), 3 (2022)
 
 [11] Huang, Z., Xu, X., Xu, C., Zhang, H., Zheng, C., Qin, J., He, S.: Beat-it: Beat-synchronized multi-condition 3d dance generation. In: European conference on computer vision. pp. 273–290. Springer (2024)
 
@@ -390,23 +389,23 @@ Our research focuses on advancing human image animation techniques and disavows 
 
 [20] Ma, Y., Liu, C., Wang, J., Liu, J., Huang, H., Wu, Z., Zhang, C., Li, X.: Tempomaster: Efficient long video generation via next-frame-rate prediction. arXiv preprint arXiv:2511.12578 (2025)
 
-[21] McFee, B., Raffel, C., Liang, D., Ellis, D.P., McVicar, M., Battenberg, E., Nieto, O., et al.: librosa: Audio and music signal analysis in python. SciPy **2015**(18-24),  7 (2015)
+[21] McFee, B., Raffel, C., Liang, D., Ellis, D.P., McVicar, M., Battenberg, E., Nieto, O., et al.: librosa: Audio and music signal analysis in python. SciPy **2015**(18-24), 7 (2015)
 
-[22] Radford, A., Kim, J.W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., et al.: Learning transferable visual models from natural language supervision. In: International conference on machine learning. pp. 8748–8763. PmLR (2021)
+[22] Radford, A., Kim, J.W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., et al.: Learning transferable visual models from natural language supervision. In: International conference on machine learning. pp. 8748–8763. PmLR (2021)
 
-[23] Seedance, T., Chen, H., Chen, S., Chen, X., Chen, Y., Chen, Y., Chen, Z., Cheng, F., Cheng, T., Cheng, X., et al.: Seedance 1.5 pro: A native audio-visual joint generation foundation model. arXiv preprint arXiv:2512.13507 (2025)
+[23] Seedance, T., Chen, H., Chen, S., Chen, X., Chen, Y., Chen, Y., Chen, Z., Cheng, F., Cheng, T., Cheng, X., et al.: Seedance 1.5 pro: A native audio-visual joint generation foundation model. arXiv preprint arXiv:2512.13507 (2025)
 
 [24] Siyao, L., Gu, T., Yang, Z., Lin, Z., Liu, Z., Ding, H., Yang, L., Loy, C.C.: Duolando: Follower gpt with off-policy reinforcement learning for dance accompaniment. arXiv preprint arXiv:2403.18811 (2024)
 
 [25] Siyao, L., Yu, W., Gu, T., Lin, C., Wang, Q., Qian, C., Loy, C.C., Liu, Z.: Bailando: 3d dance generation by actor-critic gpt with choreographic memory. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 11050–11059 (2022)
 
-[26] Team, K., Chen, J., Ding, Y., Fang, Z., Gai, K., Gao, Y., He, K., Hua, J., Jiang, B., Lao, M., et al.: Klingavatar 2.0 technical report. arXiv preprint arXiv:2512.13313 (2025)
+[26] Team, K., Chen, J., Ding, Y., Fang, Z., Gai, K., Gao, Y., He, K., Hua, J., Jiang, B., Lao, M., et al.: Klingavatar 2.0 technical report. arXiv preprint arXiv:2512.13313 (2025)
 
 [27] Tseng, J., Castellon, R., Liu, K.: Edge: Editable dance generation from music. In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition. pp. 448–458 (2023)
 
-[28] Tsuchida, S., Fukayama, S., Hamasaki, M., Goto, M.: Aist dance video database: Multi-genre, multi-dancer, and multi-camera database for dance information processing. In: ISMIR. vol. 1, p. 6 (2019)
+[28] Tsuchida, S., Fukayama, S., Hamasaki, M., Goto, M.: Aist dance video database: Multi-genre, multi-dancer, and multi-camera database for dance information processing. In: ISMIR. vol. 1, p. 6 (2019)
 
-[29] Wan, T., Wang, A., Ai, B., Wen, B., Mao, C., Xie, C.W., Chen, D., Yu, F., Zhao, H., Yang, J., et al.: Wan: Open and advanced large-scale video generative models. arXiv preprint arXiv:2503.20314 (2025)
+[29] Wan, T., Wang, A., Ai, B., Wen, B., Mao, C., Xie, C.W., Chen, D., Yu, F., Zhao, H., Yang, J., et al.: Wan: Open and advanced large-scale video generative models. arXiv preprint arXiv:2503.20314 (2025)
 
 [30] Wang, X., Wang, H., Cai, W.: Choreomuse: Robust music-to-dance video generation with style transfer and beat-adherent motion. In: Proceedings of the 33rd ACM International Conference on Multimedia. pp. 7912–7921 (2025)
 
@@ -414,10 +413,10 @@ Our research focuses on advancing human image animation techniques and disavows 
 
 [32] Wang, Y., Lipson, L., Deng, J.: Sea-raft: Simple, efficient, accurate raft for optical flow. In: European Conference on Computer Vision. pp. 36–54. Springer (2024)
 
-[33] Wu, B., Zou, C., Li, C., Huang, D., Yang, F., Tan, H., Peng, J., Wu, J., Xiong, J., Jiang, J., et al.: Hunyuanvideo 1.5 technical report. arXiv preprint arXiv:2511.18870 (2025)
+[33] Wu, B., Zou, C., Li, C., Huang, D., Yang, F., Tan, H., Peng, J., Wu, J., Xiong, J., Jiang, J., et al.: Hunyuanvideo 1.5 technical report. arXiv preprint arXiv:2511.18870 (2025)
 
 [34] Xu, Y., Zhang, J., Zhang, Q., Tao, D.: Vitpose: Simple vision transformer baselines for human pose estimation. Advances in neural information processing systems **35**, 38571–38584 (2022)
 
 [35] Zhang, L., Cai, S., Li, M., Wetzstein, G., Agrawala, M.: Frame context packing and drift prevention in next-frame-prediction video diffusion models. arXiv preprint arXiv:2504.12626 (2025)
 
-[36] Zhang, X., Gong, D., Duan, Z., van den Hengel, A., Liu, L.: Let your video listen to your music!–beat-aligned, content-preserving video editing with arbitrary music. In: Proceedings of the 33rd ACM International Conference on Multimedia. pp. 12140–12149 (2025)
+[36] Zhang, X., Gong, D., Duan, Z., van den Hengel, A., Liu, L.: Let your video listen to your music!–beat-aligned, content-preserving video editing with arbitrary music. In: Proceedings of the 33rd ACM International Conference on Multimedia. pp. 12140–12149 (2025)

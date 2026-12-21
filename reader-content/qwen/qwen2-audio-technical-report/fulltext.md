@@ -10,12 +10,12 @@ arxiv_main_tex: arxiv.tex
 ---
 # Qwen2-Audio Technical Report
 
-Yunfei Chu$^*$$^{\dag}$ Jin Xu$^*$$^{\dag}$ Qian Yang$^*$ Haojie Wei\
+Yunfei Chu<sup>*†</sup> Jin Xu<sup>*†</sup> Qian Yang<sup>*</sup> Haojie Wei\
 Xipin Wei Zhifang Guo Yichong Leng Yuanjun Lv Jinzheng He\
-Junyang Lin Chang Zhou$^{\dag}$ Jingren Zhou\
-Qwen Team, Alibaba Group\
-\
-Code & Demo & Models:   <https://github.com/QwenLM/Qwen2-Audio>
+Junyang Lin Chang Zhou<sup>†</sup> Jingren Zhou\
+Qwen Team, Alibaba Group
+
+Code & Demo & Models:   <https://github.com/QwenLM/Qwen2-Audio>
 
 **Abstract**
 
@@ -23,13 +23,13 @@ We introduce the latest progress of Qwen-Audio, a large-scale audio-language mod
 
 ![](images/adbc65da17e9cbfb46041ba69f918fbebbaa9ee1d98ac93810fcbd86d6aecf59.webp)
 
-Figure 1: Performance of Qwen2-Audio, Qwen-Audio and previous top-tiers from LALMs such as SpeechT5 [2], SpeechNet [6], SpeechLLaMA [35], SALMONN [31], Whisper [26] Pengi [11], and SpeechVerse [10]. We demonstrate the test set results across the 10 datasets covering Automatic Speech Recognition (ASR), Speech-to-Text Translation (S2TT), Speech Emotion Recognition (SER), Vocal Sound Classification (VSC), and instruction-following benchmark  [37]. The results of ASR datasets, such as Librispeech and Aishell2 refer to 1 - WER%. The results of CoVoST2 is the average BLEU score of seven translation directions (en-de, de-en, en-zh, zh-en, es-en, fr-en and it-en). The results of the AIR-Bench chat benchmark encompass four dimensions: speech, sound, music, and mixed. Scores for each dimension are automatically assessed by GPT-4, with values ranging from 0 to 10. Qwen2-Audio achieves remarkable performance without requiring any task-specific fine-tuning, surpassing its counterparts.
+Figure 1: Performance of Qwen2-Audio, Qwen-Audio and previous top-tiers from LALMs such as SpeechT5 [2], SpeechNet [6], SpeechLLaMA [35], SALMONN [31], Whisper [26], Pengi [11], and SpeechVerse [10]. We demonstrate the test set results across the 10 datasets covering Automatic Speech Recognition (ASR), Speech-to-Text Translation (S2TT), Speech Emotion Recognition (SER), Vocal Sound Classification (VSC), and instruction-following benchmark [37]. The results of ASR datasets, such as Librispeech and Aishell2 refer to 1 - WER%. The results of CoVoST2 is the average BLEU score of seven translation directions (en-de, de-en, en-zh, zh-en, es-en, fr-en and it-en). The results of the AIR-Bench chat benchmark encompass four dimensions: speech, sound, music, and mixed. Scores for each dimension are automatically assessed by GPT-4, with values ranging from 0 to 10. Qwen2-Audio achieves remarkable performance without requiring any task-specific fine-tuning, surpassing its counterparts.
 
 # 1 Introduction
 
-Audio serves as a crucial medium for interaction and communication among humans and other living beings, carrying rich information content. A comprehensive understanding of various forms of audio signals is paramount to achieving Artificial General Intelligence (AGI). Recently, significant advancements have been made in the development of large audio-language models (LALMs) \[7, 10, 18, 31, 21\], demonstrating remarkable achievements in comprehending diverse speech signals, performing speech signal analysis, and complex reasoning.
+Audio serves as a crucial medium for interaction and communication among humans and other living beings, carrying rich information content. A comprehensive understanding of various forms of audio signals is paramount to achieving Artificial General Intelligence (AGI). Recently, significant advancements have been made in the development of large audio-language models (LALMs) [7, 10, 18, 31, 21], demonstrating remarkable achievements in comprehending diverse speech signals, performing speech signal analysis, and complex reasoning.
 
-In this report, we develop Qwen2-Audio, with a primary focus on enhancing its instruction-following capabilities. Qwen2-Audio is a Large Audio-Language Model (LALM) designed to process both audio and text inputs to generate textual outputs. Compared to previous models, Qwen2-Audio significantly scales up the training dataset. To reduce the gap between pre-training and post-training stages, we simplify the pre-training process by directly using natural language prompts for various data and tasks, as illustrated in figure 2. Following the practices in Large Language Models (LLMs) \[20, 25\], we further conduct instruction tuning and direct preference optimization to align the model’s outputs with human preferences.
+In this report, we develop Qwen2-Audio, with a primary focus on enhancing its instruction-following capabilities. Qwen2-Audio is a Large Audio-Language Model (LALM) designed to process both audio and text inputs to generate textual outputs. Compared to previous models, Qwen2-Audio significantly scales up the training dataset. To reduce the gap between pre-training and post-training stages, we simplify the pre-training process by directly using natural language prompts for various data and tasks, as illustrated in figure 2. Following the practices in Large Language Models (LLMs) [20, 25], we further conduct instruction tuning and direct preference optimization to align the model's outputs with human preferences.
 
 Qwen2-Audio operates in two distinct modes: Audio Analysis and Voice Chat. These two modes are differentiated by their functionality, but there is no need for users to distinguish between them during use. In the audio analysis mode, users can leverage Qwen2-Audio to analyze a diverse range of audio types, including speech, sound, music, or various mixed audio forms. Commands can be issued either through audio or text, and Qwen2-Audio will autonomously discern the command segments within the audio. Conversely, in voice chat mode, users can interact with Qwen2-Audio as if it were a conversational agent, engaging in unrestricted dialogue. Audio interaction is available, and users can switch to text interaction at any moment they choose. For instance, if a user inputs an audio clip where the initial part is the sound of typing on a keyboard, followed by the user asking "What is this sound?" in spoken language, Qwen2-Audio is expected to respond directly with "This is the sound of a keyboard."
 
@@ -43,15 +43,19 @@ Figure 2: The overview of three-stage training process of Qwen2-Audio.
 
 #### Model Architecture
 
-The training process of Qwen2-Audio is depicted in Figure 2, which contains an audio encoder and a large language model. Given the paired data $(\bm{a}, \bm{x})$, where the $\bm{a}$ and $\bm{x}$ denote the audio sequences and text sequences, the training objective is to maximize the next text token probability as $$\begin{equation}
-    \mathcal{P}_{\theta}(x_t|\bm{x}_{<t}, \text{Encoder}_{\phi}(\bm{a})),
-\end{equation}$$ conditioning on audio representations and previous text sequences $\bm{x}_{<t}$, where $\theta$ and $\phi$ denote the trainable parameters of the LLM and audio encoder respectively.
+The training process of Qwen2-Audio is depicted in Figure 2, which contains an audio encoder and a large language model. Given the paired data $(\bm{a}, \bm{x})$, where the $\bm{a}$ and $\bm{x}$ denote the audio sequences and text sequences, the training objective is to maximize the next text token probability as
 
-Different from Qwen-Audio, the initialization of the audio encoder of Qwen2-Audio is based on the Whisper-large-v3 model \[26\]. To preprocess the audio data, we resamples it to a frequency of 16kHz and converts the raw waveform into 128-channel mel-spectrogram using a window size of 25ms and a hop size of 10ms. Additionally, a pooling layer with a stride of two is incorporated to reduce the length of the audio representation. As a result, each frame of the encoder output approximately corresponds to a 40ms segment of the original audio signal. Qwen2-Audio still incorporates the large language model Qwen-7B \[4\] as its foundational component. The total parameters of Qwen2-Audio is 8.2B parameters.
+$$
+\mathcal{P}_{\theta}(x_t|\bm{x}_{<t}, \text{Encoder}_{\phi}(\bm{a})),
+$$
+
+conditioning on audio representations and previous text sequences $\bm{x}_{<t}$, where $\theta$ and $\phi$ denote the trainable parameters of the LLM and audio encoder respectively.
+
+Different from Qwen-Audio, the initialization of the audio encoder of Qwen2-Audio is based on the Whisper-large-v3 model [26]. To preprocess the audio data, we resamples it to a frequency of 16kHz and converts the raw waveform into 128-channel mel-spectrogram using a window size of 25ms and a hop size of 10ms. Additionally, a pooling layer with a stride of two is incorporated to reduce the length of the audio representation. As a result, each frame of the encoder output approximately corresponds to a 40ms segment of the original audio signal. Qwen2-Audio still incorporates the large language model Qwen-7B [4] as its foundational component. The total parameters of Qwen2-Audio is 8.2B parameters.
 
 #### Pre-training
 
-At the pre-training stage, we replace the hierarchical tags \[7\] with the natural language prompts. As shown in Figure 2. We find that using language prompts can improve better generalization ability and better instruction following ability.
+At the pre-training stage, we replace the hierarchical tags [7] with the natural language prompts. As shown in Figure 2. We find that using language prompts can improve better generalization ability and better instruction following ability.
 
 ![](images/059f9f3521b4c1454141778a4782fd16c76040b86da0ca95e6995f698d0e7312.webp)
 
@@ -75,9 +79,13 @@ For consistency and model uniformity, both interaction modes were jointly traine
 
 #### Direct Preference Optimization
 
-We employ DPO \[27\] to further optimize models to follow human preferences. By obtaining the dataset $\mathcal{D}$ with the triplet data $(\bm{x}, \bm{y_w}, \bm{y_l})$, where $\bm{x}$ is the input sequence with input audio, and $\bm{y_w}$ and $\bm{y_l}$ are the human-annotated good and bad responses respectively, we optimize the model $\mathcal{P}_\theta$ as follows: $$\begin{equation}
-    \mathcal{L}_{\text{DPO}}(\mathcal{P}_\theta; \mathcal{P}_{\text{ref}}) = -\mathbb{E}_{(\bm{x}, \bm{y_w}, \bm{y_l}) \sim \mathcal{D}} \left[ \log \sigma \left( \beta \log \frac{\mathcal{P}_\theta(\bm{y_w} \mid \bm{x})}{\mathcal{P}_{\text{ref}}(\bm{y_w} \mid \bm{x})} - \beta \log \frac{\mathcal{P}_\theta(\bm{y_l} \mid \bm{x})}{\mathcal{P}_{\text{ref}}(\bm{y_l} \mid \bm{x})} \right) \right],
-\end{equation}$$ where $\mathcal{P}_{\text{ref}}$ denotes the reference model initialized with $\mathcal{P}_\theta$, $\sigma$ represents sigmoid function and $\beta$ is a hyperparameter. Figure 2 illustrates the three-stage training process of Qwen2-Audio.
+We employ DPO [27] to further optimize models to follow human preferences. By obtaining the dataset $\mathcal{D}$ with the triplet data $(\bm{x}, \bm{y_w}, \bm{y_l})$, where $\bm{x}$ is the input sequence with input audio, and $\bm{y_w}$ and $\bm{y_l}$ are the human-annotated good and bad responses respectively, we optimize the model $\mathcal{P}_\theta$ as follows:
+
+$$
+\mathcal{L}_{\text{DPO}}(\mathcal{P}_\theta; \mathcal{P}_{\text{ref}}) = -\mathbb{E}_{(\bm{x}, \bm{y_w}, \bm{y_l}) \sim \mathcal{D}} \left[ \log \sigma \left( \beta \log \frac{\mathcal{P}_\theta(\bm{y_w} \mid \bm{x})}{\mathcal{P}_{\text{ref}}(\bm{y_w} \mid \bm{x})} - \beta \log \frac{\mathcal{P}_\theta(\bm{y_l} \mid \bm{x})}{\mathcal{P}_{\text{ref}}(\bm{y_l} \mid \bm{x})} \right) \right],
+$$
+
+where $\mathcal{P}_{\text{ref}}$ denotes the reference model initialized with $\mathcal{P}_\theta$, $\sigma$ represents sigmoid function and $\beta$ is a hyperparameter. Figure 2 illustrates the three-stage training process of Qwen2-Audio.
 
 <table>
 <caption>Table 3: Summary of Evaluation Benchmarks for Qwen2-Audio.</caption>
@@ -141,32 +149,9 @@ We employ DPO \[27\] to further optimize models to follow human preferences. By
 <td style="text-align: center;">ACC</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 3: Summary of Evaluation Benchmarks for Qwen2-Audio.</caption>
-<tbody>
-<tr>
 <td style="text-align: left;">AIR-Bench</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: center;">Chat-Benchmark-Speech</td>
-<td style="text-align: center;"><table>
-<caption>Table 3: Summary of Evaluation Benchmarks for Qwen2-Audio.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Fisher [8]</td>
-</tr>
-<tr>
-<td style="text-align: center;">SpokenWOZ [29]</td>
-</tr>
-<tr>
-<td style="text-align: center;">IEMOCAP [29]</td>
-</tr>
-<tr>
-<td style="text-align: center;">Common voice [3]</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Fisher [8]<br>SpokenWOZ [29]<br>IEMOCAP [29]<br>Common voice [3]</td>
 <td style="text-align: center;">dev | test</td>
 <td style="text-align: center;">GPT-4 Eval</td>
 </tr>
@@ -187,25 +172,13 @@ We employ DPO \[27\] to further optimize models to follow human preferences. By
 <tr>
 <td style="text-align: left;"><span>2-5</span></td>
 <td style="text-align: center;">Chat-Benchmark-Mixed-Audio</td>
-<td style="text-align: center;"><table>
-<caption>Table 3: Summary of Evaluation Benchmarks for Qwen2-Audio.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Common voice [3]</td>
-</tr>
-<tr>
-<td style="text-align: center;">AudioCaps [17]</td>
-</tr>
-<tr>
-<td style="text-align: center;">MusicCaps [1]</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Common voice [3]<br>AudioCaps [17]<br>MusicCaps [1]</td>
 <td style="text-align: center;">dev | test</td>
 <td style="text-align: center;">GPT-4 Eval</td>
 </tr>
 </tbody>
 </table>
+
 <hr />
 <ol>
 <li id="fn1">https://github.com/mjpost/sacrebleu↩︎</li>
@@ -238,20 +211,7 @@ In practice, we have found that many previous test datasets are highly limited a
 </tr>
 <tr>
 <td style="text-align: left;">ASR</td>
-<td style="text-align: center;"><table>
-<caption>Table 4: The results of Automatic Speech Recognition (ASR), Speech-to-Text Translation (S2TT), Speech Emotion Recognition (SER), Vocal Sound Classification (VSC), and AIR-Bench chat benchmark. Note that for Qwen2-Audio, the results for Fleurs are zero-shot, whereas the results for Common Voice are not zero-shot.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Librispeech</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>dev-clean</em> | <em>dev-other</em> |</td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>test-clean</em> | <em>test-other</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><strong>Librispeech</strong><br><em>dev-clean</em> | <em>dev-other</em> |<br><em>test-clean</em> | <em>test-other</em></td>
 <td style="text-align: center;">SpeechT5 [2]</td>
 <td style="text-align: center;">WER <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></td>
 <td style="text-align: center;">2.1 | 5.5 | 2.4 | 5.8</td>
@@ -300,17 +260,7 @@ In practice, we have found that many previous test datasets are highly limited a
 </tr>
 <tr>
 <td style="text-align: left;"><span>2-5</span></td>
-<td style="text-align: center;"><table>
-<caption>Table 4: The results of Automatic Speech Recognition (ASR), Speech-to-Text Translation (S2TT), Speech Emotion Recognition (SER), Vocal Sound Classification (VSC), and AIR-Bench chat benchmark. Note that for Qwen2-Audio, the results for Fleurs are zero-shot, whereas the results for Common Voice are not zero-shot.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Common Voice 15</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>en</em> | <em>zh</em> | <em>yue</em> | <em>fr</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><strong>Common Voice 15</strong><br><em>en</em> | <em>zh</em> | <em>yue</em> | <em>fr</em></td>
 <td style="text-align: center;">Whisper-large-v3 [26]</td>
 <td style="text-align: center;">WER <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></td>
 <td style="text-align: center;">9.3 | 12.8 | 10.9 | 10.8</td>
@@ -324,17 +274,7 @@ In practice, we have found that many previous test datasets are highly limited a
 </tr>
 <tr>
 <td style="text-align: left;"><span>2-5</span></td>
-<td style="text-align: center;"><table>
-<caption>Table 4: The results of Automatic Speech Recognition (ASR), Speech-to-Text Translation (S2TT), Speech Emotion Recognition (SER), Vocal Sound Classification (VSC), and AIR-Bench chat benchmark. Note that for Qwen2-Audio, the results for Fleurs are zero-shot, whereas the results for Common Voice are not zero-shot.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Fleurs</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>zh</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><strong>Fleurs</strong><br><em>zh</em></td>
 <td style="text-align: center;">Whisper-large-v3 [26]</td>
 <td style="text-align: center;">WER <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></td>
 <td style="text-align: center;">7.7</td>
@@ -348,17 +288,7 @@ In practice, we have found that many previous test datasets are highly limited a
 </tr>
 <tr>
 <td style="text-align: left;"><span>2-5</span></td>
-<td style="text-align: center;"><table>
-<caption>Table 4: The results of Automatic Speech Recognition (ASR), Speech-to-Text Translation (S2TT), Speech Emotion Recognition (SER), Vocal Sound Classification (VSC), and AIR-Bench chat benchmark. Note that for Qwen2-Audio, the results for Fleurs are zero-shot, whereas the results for Common Voice are not zero-shot.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Aishell2</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>Mic</em> | <em>iOS</em> | <em>Android</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><strong>Aishell2</strong><br><em>Mic</em> | <em>iOS</em> | <em>Android</em></td>
 <td style="text-align: center;">MMSpeech-base [39]</td>
 <td style="text-align: center;">WER <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></td>
 <td style="text-align: center;">4.5 | 3.9 | 4.0</td>
@@ -386,20 +316,7 @@ In practice, we have found that many previous test datasets are highly limited a
 </tr>
 <tr>
 <td style="text-align: left;">S2TT</td>
-<td style="text-align: center;"><table>
-<caption>Table 4: The results of Automatic Speech Recognition (ASR), Speech-to-Text Translation (S2TT), Speech Emotion Recognition (SER), Vocal Sound Classification (VSC), and AIR-Bench chat benchmark. Note that for Qwen2-Audio, the results for Fleurs are zero-shot, whereas the results for Common Voice are not zero-shot.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>CoVoST2</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>en-de</em> | <em>de-en</em> |</td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>en-zh</em> | <em>zh-en</em></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><strong>CoVoST2</strong><br><em>en-de</em> | <em>de-en</em> |<br><em>en-zh</em> | <em>zh-en</em></td>
 <td style="text-align: center;">SALMONN [31]</td>
 <td style="text-align: center;">BLEU <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↑</mo><annotation encoding="application/x-tex">\uparrow</annotation></semantics></math></td>
 <td style="text-align: center;">18.6 | - | 33.1 | -</td>
@@ -434,17 +351,7 @@ In practice, we have found that many previous test datasets are highly limited a
 </tr>
 <tr>
 <td style="text-align: left;"><span>2-5</span></td>
-<td style="text-align: center;"><table>
-<caption>Table 4: The results of Automatic Speech Recognition (ASR), Speech-to-Text Translation (S2TT), Speech Emotion Recognition (SER), Vocal Sound Classification (VSC), and AIR-Bench chat benchmark. Note that for Qwen2-Audio, the results for Fleurs are zero-shot, whereas the results for Common Voice are not zero-shot.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>CoVoST2</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>es-en</em> | <em>fr-en</em> | <em>it-en</em> |</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><strong>CoVoST2</strong><br><em>es-en</em> | <em>fr-en</em> | <em>it-en</em> |</td>
 <td style="text-align: center;">SpeechLLaMA [35]</td>
 <td style="text-align: center;">BLEU <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↑</mo><annotation encoding="application/x-tex">\uparrow</annotation></semantics></math></td>
 <td style="text-align: center;">27.9 | 25.2 | 25.9</td>
@@ -513,102 +420,20 @@ In practice, we have found that many previous test datasets are highly limited a
 <td style="text-align: center;"><strong>0.9392</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 4: The results of Automatic Speech Recognition (ASR), Speech-to-Text Translation (S2TT), Speech Emotion Recognition (SER), Vocal Sound Classification (VSC), and AIR-Bench chat benchmark. Note that for Qwen2-Audio, the results for Fleurs are zero-shot, whereas the results for Common Voice are not zero-shot.</caption>
-<tbody>
-<tr>
 <td style="text-align: left;">AIR-Bench</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 4: The results of Automatic Speech Recognition (ASR), Speech-to-Text Translation (S2TT), Speech Emotion Recognition (SER), Vocal Sound Classification (VSC), and AIR-Bench chat benchmark. Note that for Qwen2-Audio, the results for Fleurs are zero-shot, whereas the results for Common Voice are not zero-shot.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Chat Benchmark</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>Speech</em> | <em>Sound</em> |</td>
-</tr>
-<tr>
-<td style="text-align: center;"><em>Music</em> | <em>Mixed-Audio</em></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 4: The results of Automatic Speech Recognition (ASR), Speech-to-Text Translation (S2TT), Speech Emotion Recognition (SER), Vocal Sound Classification (VSC), and AIR-Bench chat benchmark. Note that for Qwen2-Audio, the results for Fleurs are zero-shot, whereas the results for Common Voice are not zero-shot.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">SALMONN [31]</td>
-</tr>
-<tr>
-<td style="text-align: center;">BLSP [33]</td>
-</tr>
-<tr>
-<td style="text-align: center;">Pandagpt [30]</td>
-</tr>
-<tr>
-<td style="text-align: center;">Macaw-LLM [19]</td>
-</tr>
-<tr>
-<td style="text-align: center;">SpeechGPT [38]</td>
-</tr>
-<tr>
-<td style="text-align: center;">Next-gpt [36]</td>
-</tr>
-<tr>
-<td style="text-align: center;">Qwen-Audio [7]</td>
-</tr>
-<tr>
-<td style="text-align: center;">Gemini-1.5-pro [28]</td>
-</tr>
-<tr>
-<td style="text-align: center;">Qwen2-Audio</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;"><strong>Chat Benchmark</strong><br><em>Speech</em> | <em>Sound</em> |<br><em>Music</em> | <em>Mixed-Audio</em></td>
+<td style="text-align: center;">SALMONN [31]<br>BLSP [33]<br>Pandagpt [30]<br>Macaw-LLM [19]<br>SpeechGPT [38]<br>Next-gpt [36]<br>Qwen-Audio [7]<br>Gemini-1.5-pro [28]<br>Qwen2-Audio</td>
 <td style="text-align: center;">GPT-4 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↑</mo><annotation encoding="application/x-tex">\uparrow</annotation></semantics></math></td>
-<td style="text-align: center;"><table>
-<caption>Table 4: The results of Automatic Speech Recognition (ASR), Speech-to-Text Translation (S2TT), Speech Emotion Recognition (SER), Vocal Sound Classification (VSC), and AIR-Bench chat benchmark. Note that for Qwen2-Audio, the results for Fleurs are zero-shot, whereas the results for Common Voice are not zero-shot.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">6.16 | 6.28 | 5.95 | 6.08</td>
-</tr>
-<tr>
-<td style="text-align: center;">6.17 | 5.55 | 5.08 | 5.33</td>
-</tr>
-<tr>
-<td style="text-align: center;">3.58 | 5.46 | 5.06 | 4.25</td>
-</tr>
-<tr>
-<td style="text-align: center;">0.97 | 1.01 | 0.91 | 1.01</td>
-</tr>
-<tr>
-<td style="text-align: center;">1.57 | 0.95 | 0.95 | 4.13</td>
-</tr>
-<tr>
-<td style="text-align: center;">3.86 | 4.76 | 4.18 | 4.13</td>
-</tr>
-<tr>
-<td style="text-align: center;">6.47 | 6.95 | 5.52 | 6.08</td>
-</tr>
-<tr>
-<td style="text-align: center;">6.97 | 5.49 | 5.06 | 5.27</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>7.18</strong> | <strong>6.99</strong> | <strong>6.79</strong> | <strong>6.77</strong></td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">6.16 | 6.28 | 5.95 | 6.08<br>6.17 | 5.55 | 5.08 | 5.33<br>3.58 | 5.46 | 5.06 | 4.25<br>0.97 | 1.01 | 0.91 | 1.01<br>1.57 | 0.95 | 0.95 | 4.13<br>3.86 | 4.76 | 4.18 | 4.13<br>6.47 | 6.95 | 5.52 | 6.08<br>6.97 | 5.49 | 5.06 | 5.27<br><strong>7.18</strong> | <strong>6.99</strong> | <strong>6.79</strong> | <strong>6.77</strong></td>
 </tr>
 </tbody>
 </table>
 
 ## 3.2 Main Results
 
-In this section, we present a comprehensive evaluation of the Qwen2-Audio model, assessing its performance across various tasks without any task-specific fine-tuning. We begin by examining its English Automatic Speech Recognition (ASR) results, as depicted in Table 4, where Qwen2-Audio exhibits superior performance compared to previous multi-task learning models. Specifically, it achieves a 1.6% and 3.6% WER on the librispeech test-clean and test-other datasets, respectively. Compared with Whisper-large-v3 on Fleurs zh subset, we achieve better results than Whisper-large-v3. One point to note is that Qwen2-Audio is not evaluated in a zero-shot manner on the Common Voice 15 dataset, whereas Whisper’s results are obtained in a zero-shot fashion. However, on the Fleurs dataset, both Qwen2-Audio and Whisper are evaluated in a zero-shot manner. Furthermore, we evaluate Qwen2-Audio’s speech translation performance on the CoVoST2 dataset. The results reveal that Qwen2-Audio outperforms the baselines by a substantial margin across all seven translation directions. For sound, we analyze the performance of Qwen2-Audio on SER, and VSC, as summarized in Table 4. Across these tasks, Qwen2-Audio consistently outperforms the baselines by a significant margin.
+In this section, we present a comprehensive evaluation of the Qwen2-Audio model, assessing its performance across various tasks without any task-specific fine-tuning. We begin by examining its English Automatic Speech Recognition (ASR) results, as depicted in Table 4, where Qwen2-Audio exhibits superior performance compared to previous multi-task learning models. Specifically, it achieves a 1.6% and 3.6% WER on the librispeech test-clean and test-other datasets, respectively. Compared with Whisper-large-v3 on Fleurs zh subset, we achieve better results than Whisper-large-v3. One point to note is that Qwen2-Audio is not evaluated in a zero-shot manner on the Common Voice 15 dataset, whereas Whisper’s results are obtained in a zero-shot fashion. However, on the Fleurs dataset, both Qwen2-Audio and Whisper are evaluated in a zero-shot manner. Furthermore, we evaluate Qwen2-Audio’s speech translation performance on the CoVoST2 dataset. The results reveal that Qwen2-Audio outperforms the baselines by a substantial margin across all seven translation directions. For sound, we analyze the performance of Qwen2-Audio on SER, and VSC, as summarized in Table 4. Across these tasks, Qwen2-Audio consistently outperforms the baselines by a significant margin.
 
-Lastly, to objectively evaluate the chat capabilities of Qwen2-Audio, we measured its performance on the chat benchmark of the AIR-Bench \[37\]. Note that since Gemini-1.5 \[28\][^1] cannot correctly return some test samples due to its SAFETY reasons during testing, the number of samples of Gemini-1.5 on AIR-Bench-chat has been reduced by about 1/5. As shown in table 4, Qwen2-Audio demonstrates state-of-the-art (SOTA) instruction-following capabilities across speech, sound music and mixed-Audio subsets. It shows substantial improvements compared to Qwen-Audio and significantly outperforms other LALMs.
+Lastly, to objectively evaluate the chat capabilities of Qwen2-Audio, we measured its performance on the chat benchmark of the AIR-Bench [37]. Note that since Gemini-1.5 \[28\][^1] cannot correctly return some test samples due to its SAFETY reasons during testing, the number of samples of Gemini-1.5 on AIR-Bench-chat has been reduced by about 1/5. As shown in table 4, Qwen2-Audio demonstrates state-of-the-art (SOTA) instruction-following capabilities across speech, sound music and mixed-Audio subsets. It shows substantial improvements compared to Qwen-Audio and significantly outperforms other LALMs.
 
 # 4 Cases
 

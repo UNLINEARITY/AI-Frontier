@@ -21,13 +21,13 @@ Hierarchical robot policies typically combine a vision-language model (VLM) for 
 
 # 1 Introduction
 
-Vision-language-action (VLA) models have emerged as a promising route toward general-purpose robot policies that map visual observations and language goals directly to actions \[24, 6\]. Yet long-horizon manipulation requires more than reactive control: a robot must track what has happened and what remains to be done, determine when an ongoing behavior has completed, and distill reusable knowledge from prior experience. This naturally motivates hierarchical architectures, where a high-frequency VLA serves as a reactive System 1 and a lower-frequency vision-language model (VLM) acts as a deliberative System 2 \[36, 18, 42, 35, 29\]. Such hierarchies provide a natural interface between fast motor control and slower reasoning, but also raise two practical questions: *when should the system think, and what should it remember during and across episodes?*
+Vision-language-action (VLA) models have emerged as a promising route toward general-purpose robot policies that map visual observations and language goals directly to actions [24, 6]. Yet long-horizon manipulation requires more than reactive control: a robot must track what has happened and what remains to be done, determine when an ongoing behavior has completed, and distill reusable knowledge from prior experience. This naturally motivates hierarchical architectures, where a high-frequency VLA serves as a reactive System 1 and a lower-frequency vision-language model (VLM) acts as a deliberative System 2 [36, 18, 42, 35, 29]. Such hierarchies provide a natural interface between fast motor control and slower reasoning, but also raise two practical questions: *when should the system think, and what should it remember during and across episodes?*
 
-Existing hierarchical systems remain largely *VLM-initiated*: System 2 generates a language subgoal, while System 1 passively executes it until the next high-level invocation. This handoff is typically governed by a fixed query frequency \[36, 35\], an external success detector \[23, 22\], or a VLM-predicted execution duration \[22\]. As a result, the low-level policy has limited ability to communicate its own execution progress or determine when further deliberation is needed. Meanwhile, repeatedly generating only the next command can bias System 2 toward shallow, reactive reasoning rather than maintaining a structured view of task progress and execution history, while also introducing redundant high-level queries. Beyond the current episode, cross-episode experience reuse remains comparatively underexplored. These limitations motivate a hierarchy that can both determine *when* deliberation is needed and preserve useful task knowledge within and across episodes.
+Existing hierarchical systems remain largely *VLM-initiated*: System 2 generates a language subgoal, while System 1 passively executes it until the next high-level invocation. This handoff is typically governed by a fixed query frequency [36, 35], an external success detector [23, 22], or a VLM-predicted execution duration [22]. As a result, the low-level policy has limited ability to communicate its own execution progress or determine when further deliberation is needed. Meanwhile, repeatedly generating only the next command can bias System 2 toward shallow, reactive reasoning rather than maintaining a structured view of task progress and execution history, while also introducing redundant high-level queries. Beyond the current episode, cross-episode experience reuse remains comparatively underexplored. These limitations motivate a hierarchy that can both determine *when* deliberation is needed and preserve useful task knowledge within and across episodes.
 
 We propose <span class="smallcaps">Mira</span> (**Mi**xed-Initiative **R**easoning and **A**ction), a hierarchical robot policy that couples mixed-initiative control with procedural memory. The central idea is intuitive: *System 1 predicts actions and helps decide when to think, while System 2 determines what to reason about and what to remember*. Within an episode, *Plan Mode* constructs an active procedural memory as a milestone-level task plan, while *Execution Mode* maintains and updates its progress and decomposes the active milestone into fine-grained subgoals. Meanwhile, System 1 jointly predicts robot actions and normalized execution progress, allowing its execution state to trigger further deliberation. Across episodes, *Summary Mode* narrates a demonstration and consolidates it into a compact task recipe, providing long-term procedural memory for future planning. MIRA therefore maintains procedural knowledge both online during execution and across repeated task experiences.
 
-To train these capabilities, we develop an automatic task segmentation and annotation pipeline that converts robot trajectories into milestone plans, fine-grained subgoals, narrations, progress supervision, and task recipes. We instantiate <span class="smallcaps">Mira</span> with $\pi_{0.5}$ \[6\] as System 1 and Qwen3-VL \[3\] as System 2. On RoboCasa365, the base <span class="smallcaps">Mira</span> system improves the $\pi_{0.5}$ baseline from 16.9% to 45.5% success, and lightweight language steering further raises performance to 53.7%. More importantly for memory-driven adaptation, on composite-unseen tasks, procedural memory extracted by System 2 from a single demonstration video improves one-shot success from 3.5% to 9.6%, and reaches 16.7% when combined with language steering, all without parameter updates. We further demonstrate the reusability of System 1 by integrating it into HexaShell \[16\], an agentic coding harness, achieving 87.9% success compared with its reported 85.6%, with System 1 executing 71.4% of all control steps.
+To train these capabilities, we develop an automatic task segmentation and annotation pipeline that converts robot trajectories into milestone plans, fine-grained subgoals, narrations, progress supervision, and task recipes. We instantiate <span class="smallcaps">Mira</span> with $\pi_{0.5}$ [6] as System 1 and Qwen3-VL [3] as System 2. On RoboCasa365, the base <span class="smallcaps">Mira</span> system improves the $\pi_{0.5}$ baseline from 16.9% to 45.5% success, and lightweight language steering further raises performance to 53.7%. More importantly for memory-driven adaptation, on composite-unseen tasks, procedural memory extracted by System 2 from a single demonstration video improves one-shot success from 3.5% to 9.6%, and reaches 16.7% when combined with language steering, all without parameter updates. We further demonstrate the reusability of System 1 by integrating it into HexaShell [16], an agentic coding harness, achieving 87.9% success compared with its reported 85.6%, with System 1 executing 71.4% of all control steps.
 
 In summary, our main contributions are:
 
@@ -45,19 +45,19 @@ Figure 1: **Overview of MIRA.** System 2 operates in three modes: *Plan Mode* g
 
 #### Hierarchical vision-language-action models.
 
-Large vision-language-action models (VLAs) map observations and instructions directly to robot actions across diverse tasks \[24, 6, 35, 11\]. Hierarchical approaches augment these policies with language-based reasoning. SayCan \[1\] selects skills using learned affordances, Inner Monologue \[23\] incorporates execution feedback into reasoning, and RT-H \[5\] introduces intermediate language motions. More recent methods pair VLM-based reasoning with low-level robot policies. RACER \[12\] guides waypoint-based control, Hi-Robot \[36\] generates language commands for $\pi_{0.5}$ and supports free-form human interaction, and RoboCerebra \[18\] monitors execution and revises subgoals. These systems largely follow a top-down hierarchy, where high-level reasoning determines what to execute and when to intervene.
+Large vision-language-action models (VLAs) map observations and instructions directly to robot actions across diverse tasks [24, 6, 35, 11]. Hierarchical approaches augment these policies with language-based reasoning. SayCan [1] selects skills using learned affordances, Inner Monologue [23] incorporates execution feedback into reasoning, and RT-H [5] introduces intermediate language motions. More recent methods pair VLM-based reasoning with low-level robot policies. RACER [12] guides waypoint-based control, Hi-Robot [36] generates language commands for $\pi_{0.5}$ and supports free-form human interaction, and RoboCerebra [18] monitors execution and revises subgoals. These systems largely follow a top-down hierarchy, where high-level reasoning determines what to execute and when to intervene.
 
 #### Mixed-initiative interaction.
 
-Mixed-initiative interaction has been extensively studied in dialogue systems, where either participant can take the initiative to guide task completion or resolve uncertainties  \[44, 2, 21, 43, 19, 20\]. Recent full-duplex dialogue systems further enable flexible turn-taking and interruption  \[27, 33, 38, 15, 49\]. Such bidirectional coordination between reasoning and action remains less explored in hierarchical robot control. Recent studies investigate adaptive reasoning through visual completion signals or action uncertainty  \[9, 47\], as well as completion- and progress-aware subtask transitions  \[46, 30\]. <span class="smallcaps">Mira</span> builds on these ideas by jointly predicting actions and execution progress, enabling the low-level policy to initiate high-level deliberation for execution assessment and plan revision.
+Mixed-initiative interaction has been extensively studied in dialogue systems, where either participant can take the initiative to guide task completion or resolve uncertainties  [44, 2, 21, 43, 19, 20]. Recent full-duplex dialogue systems further enable flexible turn-taking and interruption  [27, 33, 38, 15, 49]. Such bidirectional coordination between reasoning and action remains less explored in hierarchical robot control. Recent studies investigate adaptive reasoning through visual completion signals or action uncertainty  [9, 47], as well as completion- and progress-aware subtask transitions  [46, 30]. <span class="smallcaps">Mira</span> builds on these ideas by jointly predicting actions and execution progress, enabling the low-level policy to initiate high-level deliberation for execution assessment and plan revision.
 
 #### Memory and experience reuse.
 
-Robot memory supports both within-episode execution and cross-episode experience reuse  \[42, 10, 13, 14\]. MemoryVLA \[37\] maintains perceptual and cognitive memory banks, MemER \[40\] retrieves task-relevant keyframes, and MEM \[42\] combines short-term visual memory with long-term textual memory. RoboMME \[13\] benchmarks memory capabilities and provides memory-augmented $\pi_{0.5}$ baselines. For experience reuse, RICL \[39\] retrieves relevant demonstration segments, while ViVLA \[7\] and GEN-1.5 \[17\] condition action policies directly on demonstrations. <span class="smallcaps">Mira</span> maintains within-episode procedural memory through an evolving milestone plan and distills demonstrations into reusable language-based task recipes, enabling experience reuse through high-level reasoning without requiring the low-level policy to process demonstration videos or actions.
+Robot memory supports both within-episode execution and cross-episode experience reuse  [42, 10, 13, 14]. MemoryVLA [37] maintains perceptual and cognitive memory banks, MemER [40] retrieves task-relevant keyframes, and MEM [42] combines short-term visual memory with long-term textual memory. RoboMME [13] benchmarks memory capabilities and provides memory-augmented $\pi_{0.5}$ baselines. For experience reuse, RICL [39] retrieves relevant demonstration segments, while ViVLA [7] and GEN-1.5 [17] condition action policies directly on demonstrations. <span class="smallcaps">Mira</span> maintains within-episode procedural memory through an evolving milestone plan and distills demonstrations into reusable language-based task recipes, enabling experience reuse through high-level reasoning without requiring the low-level policy to process demonstration videos or actions.
 
 #### Trajectory segmentation and annotation.
 
-Training hierarchical policies requires decomposing demonstrations into semantically meaningful subtasks. MimicGen \[31\] identifies object-centric boundaries using task-specific signals, while UVD \[48\] detects boundaries through changes in pretrained visual representations. Recent methods provide richer semantic supervision. RoboAnnotatorX \[25\] annotates long-horizon demonstrations, RoboInter \[26\] provides dense intermediate representations, IVLR \[28\] augments UVD segments with interleaved reasoning traces, and Cortex \[34\] organizes annotations around executable skills. Our pipeline combines visual-semantic boundaries with gripper and end-effector motion cues, and leverages a pretrained VLM to refine segmentation and generate hierarchical annotations.
+Training hierarchical policies requires decomposing demonstrations into semantically meaningful subtasks. MimicGen [31] identifies object-centric boundaries using task-specific signals, while UVD [48] detects boundaries through changes in pretrained visual representations. Recent methods provide richer semantic supervision. RoboAnnotatorX [25] annotates long-horizon demonstrations, RoboInter [26] provides dense intermediate representations, IVLR [28] augments UVD segments with interleaved reasoning traces, and Cortex [34] organizes annotations around executable skills. Our pipeline combines visual-semantic boundaries with gripper and end-effector motion cues, and leverages a pretrained VLM to refine segmentation and generate hierarchical annotations.
 
 # 3 Hybrid Trajectory Segmentation and Annotation
 
@@ -65,7 +65,7 @@ Long-horizon manipulation tasks can be decomposed into a hierarchy of *milestone
 
 #### Candidate boundary detection.
 
-We identify candidate boundaries from three complementary sources. First, *coarse state boundaries* are detected at gripper opening and closing events of either arm, capturing transitions associated with grasping and releasing objects (). Second, *fine state boundaries* are identified from transitions between moving and near-stationary end-effector states within each coarse segment, capturing finer motion phases such as reaching, transport, and alignment (). Third, *semantic boundaries* are detected using UVD \[48\] within each coarse segment, capturing changes in visual representations that may not be apparent from robot-state signals alone (). We combine these boundaries and consolidate near-duplicates to produce an over-segmentation of each demonstration into short clips (). This stage favors boundary coverage over semantic precision, leaving potentially redundant boundaries for subsequent refinement.
+We identify candidate boundaries from three complementary sources. First, *coarse state boundaries* are detected at gripper opening and closing events of either arm, capturing transitions associated with grasping and releasing objects (). Second, *fine state boundaries* are identified from transitions between moving and near-stationary end-effector states within each coarse segment, capturing finer motion phases such as reaching, transport, and alignment (). Third, *semantic boundaries* are detected using UVD [48] within each coarse segment, capturing changes in visual representations that may not be apparent from robot-state signals alone (). We combine these boundaries and consolidate near-duplicates to produce an over-segmentation of each demonstration into short clips (). This stage favors boundary coverage over semantic precision, leaving potentially redundant boundaries for subsequent refinement.
 
 #### Semantic merging and annotation.
 
@@ -113,7 +113,7 @@ Beyond online task execution, Summary Mode converts demonstration videos into re
 
 ## 4.2 System 1: Progress-Aware VLA
 
-We instantiate System 1 by extending $\pi_{0.5}$ \[6\], which consists of a VLM expert for visual-language encoding and a flow-matching action expert for generating robot action chunks. As illustrated in Fig. 3, we retain the original architecture while modifying its inputs and outputs to support subgoal-conditioned control and progress prediction.
+We instantiate System 1 by extending $\pi_{0.5}$ [6], which consists of a VLM expert for visual-language encoding and a flow-matching action expert for generating robot action chunks. As illustrated in Fig. 3, we retain the original architecture while modifying its inputs and outputs to support subgoal-conditioned control and progress prediction.
 
 #### Subgoal-conditioned inputs.
 
@@ -181,7 +181,7 @@ Table 3: **System 2 ablations** (offline, held-out target-split data). Plan and
 
 ## 5.1 Annotation Quality
 
-We evaluate annotation quality through a Prolific [^1] study covering 30 episodes from RoboCOIN \[45\], LBM \[4\], and RoboCasa \[32\] (10 each). In total, 269 participants provided 3,447 responses, with three judgments per item (see Appendix A.1). We compare four strategies for preparing visual inputs for Gemini-3.1-Pro-based annotation. Uniform sampling selects up to 20 evenly spaced frames from each video, while weighted sampling selects keyframes based on gripper motion speed, sampling more densely during faster movements. UVD uses only visual-semantic boundaries to segment the video. Our method combines UVD boundaries with gripper open/close transitions and end-effector motion cues. Compared with these alternatives, our method produces the highest proportions of clean milestone plans (61% vs. 49-53%) and fully aligned subgoals (62% vs. 32-48%; Table 1), while reducing missing plan steps and extraneous subgoal actions.
+We evaluate annotation quality through a Prolific [^1] study covering 30 episodes from RoboCOIN [45], LBM [4], and RoboCasa [32] (10 each). In total, 269 participants provided 3,447 responses, with three judgments per item (see Appendix A.1). We compare four strategies for preparing visual inputs for Gemini-3.1-Pro-based annotation. Uniform sampling selects up to 20 evenly spaced frames from each video, while weighted sampling selects keyframes based on gripper motion speed, sampling more densely during faster movements. UVD uses only visual-semantic boundaries to segment the video. Our method combines UVD boundaries with gripper open/close transitions and end-effector motion cues. Compared with these alternatives, our method produces the highest proportions of clean milestone plans (61% vs. 49-53%) and fully aligned subgoals (62% vs. 32-48%; Table 1), while reducing missing plan steps and extraneous subgoal actions.
 
 ## 5.2 Model Selection and Experimental Setup
 
@@ -197,7 +197,7 @@ We compare Qwen3-VL-4B and Qwen3.5-4B under full fine-tuning and LoRA, using 1.1
 
 #### Full-scale training and evaluation.
 
-With both configurations selected, we then train the final <span class="smallcaps">Mira</span> system on the full RoboCasa365 pretraining split and evaluate it on the target split \[32\], comprising 50 tasks: 18 atomic-seen, 16 composite-seen, and 16 composite-unseen. We evaluate 30 episodes per task (1,500 in total) and report closed-loop success rates, comparing with the leaderboard results.
+With both configurations selected, we then train the final <span class="smallcaps">Mira</span> system on the full RoboCasa365 pretraining split and evaluate it on the target split [32], comprising 50 tasks: 18 atomic-seen, 16 composite-seen, and 16 composite-unseen. We evaluate 30 episodes per task (1,500 in total) and report closed-loop success rates, comparing with the leaderboard results.
 
 ## 5.3 RQ1: Closed-Loop Performance
 
@@ -207,10 +207,10 @@ As shown in Table 4, <span class="smallcaps">Mira</span> achieves 45.5% overall
 |:---|:--:|:--:|:--:|:--:|
 | Policy | Overall | Atomic-seen | Comp.-seen | Comp.-unseen |
 |  | \(50\) | \(18\) | \(16\) | \(16\) |
-| Xiaomi-Robotics-1 \[41\] | **57.4** | **80.2** | **57.1** | **32.1** |
-| ABot-M0.6 \[8\] | 46.6 | <u>79.4</u> | 48.3 | 7.9 |
-| ABot-M0.5 \[8\] | 40.3 | 75.6 | 37.7 | 3.3 |
-| $\pi_{0.5}$ \[6\] | 16.9 | 39.6 | 7.1 | 1.2 |
+| Xiaomi-Robotics-1 [41] | **57.4** | **80.2** | **57.1** | **32.1** |
+| ABot-M0.6 [8] | 46.6 | <u>79.4</u> | 48.3 | 7.9 |
+| ABot-M0.5 [8] | 40.3 | 75.6 | 37.7 | 3.3 |
+| $\pi_{0.5}$ [6] | 16.9 | 39.6 | 7.1 | 1.2 |
 | <span class="smallcaps">Mira</span> w/o anchor | 39.2 | 68.7 | 32.1 | 13.1 |
 | <span class="smallcaps">Mira</span> | 45.5 | 71.9 | 42.7 | 18.5 |
 | <span class="smallcaps">Mira</span> + steering | <u>53.7</u> | <u>79.4</u> | <u>54.4</u> | <u>24.0</u> |
@@ -254,14 +254,14 @@ As shown in Table 6, the recipe raises success from 3.5% to 9.6%, and language 
 
 | Method | Overall | Atomic-seen | Comp.-seen | Comp.-unseen |
 |:---|:--:|:--:|:--:|:--:|
-| HexaShell \[16\] | 85.6 | 91.1 | 85.0 | 80.0 |
+| HexaShell [16] | 85.6 | 91.1 | 85.0 | 80.0 |
 | <span class="smallcaps">Mira</span> S1 + harness | **87.9** | **93.7** | **85.8** | **83.3** |
 
 Table 7: **<span class="smallcaps">Mira</span>’s System 1 as a skill for an agentic harness.** Success rates (%) on RoboCasa365. The coding agent replaces System 2 and invokes System 1 through language subgoals. System 1 executes 71.4% of all control steps.
 
 ## 5.6 RQ4: System 1 as a Skill for an Agentic Harness
 
-We investigate whether <span class="smallcaps">Mira</span>’s System 1 can serve as a reusable skill for agentic harnesses, where a frontier VLM writes code to control robots through perception and motion APIs. We extend HexaShell \[16\] with a single `robot.s1()` API that executes language subgoals using the frozen System 1, without retraining. The wrapper supplies the remaining inputs of Eq. 1 and applies the progress-aware handoff of Sec. 4.3. The coding agent replaces System 2, delegating subgoals to System 1 whenever possible while using scripted primitives for challenging steps, failure recovery, and scene setup. Appendix G provides implementation details. Integrating System 1 improves success from HexaShell’s reported 85.6% to 87.9% (Table 7), with the largest gain on composite-unseen tasks (+3.3 percentage points). Notably, System 1 executes 71.4% of all control steps, demonstrating that its learned closed-loop control can be effectively reused by a different high-level reasoner through language subgoals.
+We investigate whether <span class="smallcaps">Mira</span>’s System 1 can serve as a reusable skill for agentic harnesses, where a frontier VLM writes code to control robots through perception and motion APIs. We extend HexaShell [16] with a single `robot.s1()` API that executes language subgoals using the frozen System 1, without retraining. The wrapper supplies the remaining inputs of Eq. 1 and applies the progress-aware handoff of Sec. 4.3. The coding agent replaces System 2, delegating subgoals to System 1 whenever possible while using scripted primitives for challenging steps, failure recovery, and scene setup. Appendix G provides implementation details. Integrating System 1 improves success from HexaShell’s reported 85.6% to 87.9% (Table 7), with the largest gain on composite-unseen tasks (+3.3 percentage points). Notably, System 1 executes 71.4% of all control steps, demonstrating that its learned closed-loop control can be effectively reused by a different high-level reasoner through language subgoals.
 
 # 6 Conclusion
 
@@ -381,7 +381,7 @@ Gripper open/close transitions define coarse boundaries $\mathcal{B}_{\mathrm{c}
 
 #### Semantic boundaries.
 
-To complement these kinematic cues, we apply Universal Visual Decomposer (UVD) \[48\] within each coarse segment to obtain semantic boundaries $\mathcal{B}_{\mathrm{s}}$. Taking the final frame as its initial goal, UVD searches backward for the earliest frame from which the visual-embedding distance to the goal decreases monotonically. It then adopts that frame as the next goal and repeats the search, producing boundaries based on visual features.
+To complement these kinematic cues, we apply Universal Visual Decomposer (UVD) [48] within each coarse segment to obtain semantic boundaries $\mathcal{B}_{\mathrm{s}}$. Taking the final frame as its initial goal, UVD searches backward for the earliest frame from which the visual-embedding distance to the goal decreases monotonically. It then adopts that frame as the next goal and repeats the search, producing boundaries based on visual features.
 
 #### Merging and labeling.
 
@@ -513,7 +513,7 @@ Language steering revises high-level plans and subgoals to correct execution. In
 
 # F Benchmark Details
 
-RoboCasa365 \[32\] simulates a Franka Panda arm mounted on an Omron mobile base in kitchen environments, with observations from left-shoulder, right-shoulder, and wrist cameras. We use two splits:
+RoboCasa365 [32] simulates a Franka Panda arm mounted on an Omron mobile base in kitchen environments, with observations from left-shoulder, right-shoulder, and wrist cameras. We use two splits:
 
 - **Pretraining split:** 300 tasks—65 atomic and 235 composite—with approximately 30k demonstrations totaling over 400 hours.
 
@@ -523,7 +523,7 @@ RoboCasa365 \[32\] simulates a Franka Panda arm mounted on an Omron mobile base
 
 ## G.1 Harness Integration
 
-We adapt HexaShell \[16\], an agentic harness in which a VLM coding agent writes Python to control a robot through perception and motion APIs. We add a single `robot.s1()` API that executes language subgoals with the frozen <span class="smallcaps">Mira</span> System 1, without retraining. The wrapper supplies the task goal, anchor observation, robot state, and execution metadata (Eq. 1), and returns control to the agent through the progress-aware handoff (Sec. 4.3).
+We adapt HexaShell [16], an agentic harness in which a VLM coding agent writes Python to control a robot through perception and motion APIs. We add a single `robot.s1()` API that executes language subgoals with the frozen <span class="smallcaps">Mira</span> System 1, without retraining. The wrapper supplies the task goal, anchor observation, robot state, and execution metadata (Eq. 1), and returns control to the agent through the progress-aware handoff (Sec. 4.3).
 
 The coding agent uses GPT-6-Astra and replaces System 2. Each turn contains four fields: `thought`, `judge`, `subgoal`, and `code`. The agent delegates subgoals to System 1 by default, but uses HexaShell’s motion primitives for unreliable steps, recovery, and scene setup. Task-specific guidance is derived from System 1’s training subgoals and development rollouts on learning and validation seeds, disjoint from evaluation.
 

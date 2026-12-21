@@ -10,61 +10,61 @@ arxiv_main_tex: main.tex
 ---
 # Textbooks Are All You Need
 
-Suriya Gunasekar , Yi Zhang , Jyoti Aneja , Caio César Teodoro Mendes , Allie Del Giorno , Sivakanth Gopi , Mojan Javaheripi , Piero Kauffmann , Gustavo de Rosa , Olli Saarikivi , Adil Salim , Shital Shah , Harkirat Singh Behl , Xin Wang , Sébastien Bubeck , Ronen Eldan , Adam Tauman Kalai , Yin Tat Lee , Yuanzhi Li
+Suriya Gunasekar, Yi Zhang, Jyoti Aneja, Caio César Teodoro Mendes, Allie Del Giorno, Sivakanth Gopi, Mojan Javaheripi, Piero Kauffmann, Gustavo de Rosa, Olli Saarikivi, Adil Salim, Shital Shah, Harkirat Singh Behl, Xin Wang, Sébastien Bubeck, Ronen Eldan, Adam Tauman Kalai, Yin Tat Lee, Yuanzhi Li
 
 Microsoft Research
 
 **Abstract**
 
-We introduce **phi-1**, a new large language model for code, with significantly smaller size than competing models: **phi-1** is a Transformer-based model with $1.3$B parameters, trained for $4$ days on $8$ A100s, using a selection of “textbook quality" data from the web ($6$B tokens) and synthetically generated textbooks and exercises with GPT-3.5 ($1$B tokens). Despite this small scale, **phi-1** attains **pass@1** accuracy $50.6\%$ on HumanEval and $55.5\%$ on MBPP. It also displays surprising emergent properties compared to **phi-1-base**, our model *before* our finetuning stage on a dataset of coding exercises, and **phi-1-small**, a smaller model with 350M parameters trained with the same pipeline as **phi-1** that still achieves $45\%$ on HumanEval.
+We introduce **phi-1**, a new large language model for code, with significantly smaller size than competing models: **phi-1** is a Transformer-based model with 1.3B parameters, trained for 4 days on 8 A100s, using a selection of “textbook quality” data from the web (6B tokens) and synthetically generated textbooks and exercises with GPT-3.5 (1B tokens). Despite this small scale, **phi-1** attains **pass@1** accuracy 50.6% on HumanEval and 55.5% on MBPP. It also displays surprising emergent properties compared to **phi-1-base**, our model *before* our finetuning stage on a dataset of coding exercises, and **phi-1-small**, a smaller model with 350M parameters trained with the same pipeline as **phi-1** that still achieves 45% on HumanEval.
 
 # 1 Introduction
 
-The art of training large artificial neural networks has made extraordinary progress in the last decade, especially after the discovery of the Transformer architecture \[38\], yet the science behind this success remains limited. Amidst a vast and confusing array of results, a semblance of order emerged around the same time as Transformers were introduced, namely that performance improves somewhat predictably as one scales up either the amount of compute or the size of the network \[17\], a phenomenon which is now referred to as *scaling laws* \[20\]. The subsequent exploration of scale in deep learning was guided by these scaling laws \[9\], and discoveries of variants of these laws led to rapid jump in performances \[16\]. In this work, following the footsteps of Eldan and Li \[14\], we explore the improvement that can be obtained along a different axis: the *quality* of the data. It has long been known that higher quality data leads to better results, e.g., data cleaning is an important part of modern dataset creation \[34\], and it can yield other side benefits such as somewhat smaller datasets \[26, 42\] or allowing for more passes on the data \[28\]. The recent work of Eldan and Li on TinyStories (a high quality dataset synthetically generated to teach English to neural networks) showed that in fact the effect of high quality data extends well past this: improving data quality can dramatically change the shape of the scaling laws, potentially allowing to match the performance of large-scale models with much leaner training/models. In this work we go beyond the initial foray of Eldan and Li to show that high quality data can even **improve** the SOTA of large language models (LLMs), while dramatically reducing the dataset size and training compute. Importantly, smaller models requiring less training can significantly reduce the environmental cost of LLMs \[7\].
+The art of training large artificial neural networks has made extraordinary progress in the last decade, especially after the discovery of the Transformer architecture [38], yet the science behind this success remains limited. Amidst a vast and confusing array of results, a semblance of order emerged around the same time as Transformers were introduced, namely that performance improves somewhat predictably as one scales up either the amount of compute or the size of the network [17], a phenomenon which is now referred to as *scaling laws* [20]. The subsequent exploration of scale in deep learning was guided by these scaling laws [9], and discoveries of variants of these laws led to rapid jump in performances [16]. In this work, following the footsteps of Eldan and Li [14], we explore the improvement that can be obtained along a different axis: the *quality* of the data. It has long been known that higher quality data leads to better results, e.g., data cleaning is an important part of modern dataset creation [34], and it can yield other side benefits such as somewhat smaller datasets [26, 42] or allowing for more passes on the data [28]. The recent work of Eldan and Li on TinyStories (a high quality dataset synthetically generated to teach English to neural networks) showed that in fact the effect of high quality data extends well past this: improving data quality can dramatically change the shape of the scaling laws, potentially allowing to match the performance of large-scale models with much leaner training/models. In this work we go beyond the initial foray of Eldan and Li to show that high quality data can even **improve** the SOTA of large language models (LLMs), while dramatically reducing the dataset size and training compute. Importantly, smaller models requiring less training can significantly reduce the environmental cost of LLMs [7].
 
-We focus our attention on LLMs trained for code, and specifically writing simple Python functions from their docstrings as in \[11\]. The evaluation benchmark proposed in the latter work, HumanEval, has been widely adopted for comparing LLMs’ performance on code. We demonstrate the power of high quality data in breaking existing scaling laws by training a $1.3$B-parameter model, which we call **phi-1**, for roughly $8$ passes over $7$B tokens (slightly over $50$B total tokens seen) followed by finetuning on less than 200M tokens. Roughly speaking we pretrain on “textbook quality” data, both synthetically generated (with GPT-3.5) and filtered from web sources, and we finetune on “textbook-exercise-like” data. Despite being several orders of magnitude smaller than competing models, both in terms of dataset and model size (see Table 1), we attain $50.6\%$ pass@1 accuracy on HumanEval and 55.5% pass@1 accuracy on MBPP (Mostly Basic Python Programs), which are one of the best self-reported numbers using only one LLM generation. In Section 2, we give some details of our training process, and we discuss evidence for the importance of our data selection process in achieving this result. Moreover, despite being trained on **much fewer tokens** compared to existing models, **phi-1** still displays emergent properties. In Section 3 we discuss these emergent properties, and in particular we confirm the hypothesis that the number of parameters plays a key role in emergence (see e.g., \[41\]), by comparing the outputs of **phi-1** with those of **phi-1-small**, a model trained with the same pipeline but with only $350$M parameters. The methodology used in this section is reminiscent of the Sparks of AGI paper \[6\] that argued for moving away from static benchmarks to test LLMs’ performance. Finally in Section 4 we discuss alternative benchmarks to evaluate the model and in Section 5 we study possible contamination of our training data with respect to HumanEval. We release the model for usage and evaluation by the broader community, but omit some details of the synthetic data generation, for proprietary reasons.
+We focus our attention on LLMs trained for code, and specifically writing simple Python functions from their docstrings as in [11]. The evaluation benchmark proposed in the latter work, HumanEval, has been widely adopted for comparing LLMs’ performance on code. We demonstrate the power of high quality data in breaking existing scaling laws by training a 1.3B-parameter model, which we call **phi-1**, for roughly 8 passes over 7B tokens (slightly over 50B total tokens seen) followed by finetuning on less than 200M tokens. Roughly speaking we pretrain on “textbook quality” data, both synthetically generated (with GPT-3.5) and filtered from web sources, and we finetune on “textbook-exercise-like” data. Despite being several orders of magnitude smaller than competing models, both in terms of dataset and model size (see Table 1), we attain 50.6% pass@1 accuracy on HumanEval and 55.5% pass@1 accuracy on MBPP (Mostly Basic Python Programs), which are one of the best self-reported numbers using only one LLM generation. In Section 2, we give some details of our training process, and we discuss evidence for the importance of our data selection process in achieving this result. Moreover, despite being trained on **much fewer tokens** compared to existing models, **phi-1** still displays emergent properties. In Section 3 we discuss these emergent properties, and in particular we confirm the hypothesis that the number of parameters plays a key role in emergence (see e.g., [41]), by comparing the outputs of **phi-1** with those of **phi-1-small**, a model trained with the same pipeline but with only 350M parameters. The methodology used in this section is reminiscent of the Sparks of AGI paper [6] that argued for moving away from static benchmarks to test LLMs’ performance. Finally in Section 4 we discuss alternative benchmarks to evaluate the model and in Section 5 we study possible contamination of our training data with respect to HumanEval. We release the model for usage and evaluation by the broader community, but omit some details of the synthetic data generation, for proprietary reasons.
 
 |  |  |  |  |  |  |
 |:---|:---|:---|:---|:---|:---|
 | Date | Model | Model size | Dataset size | HumanEval | MBPP |
 |  |  | (Parameters) | (Tokens) | (Pass@1) | (Pass@1) |
-| 2021 Jul | Codex-300M \[11\] | 300M | 100B | 13.2% | \- |
-| 2021 Jul | Codex-12B \[11\] | 12B | 100B | 28.8% | \- |
-| 2022 Mar | CodeGen-Mono-350M \[31\] | 350M | 577B | 12.8% | \- |
-| 2022 Mar | CodeGen-Mono-16.1B \[31\] | 16.1B | 577B | 29.3% | 35.3% |
-| 2022 Apr | PaLM-Coder \[10\] | 540B | 780B | 35.9% | 47.0% |
-| 2022 Sep | CodeGeeX \[43\] | 13B | 850B | 22.9% | 24.4% |
-| 2022 Nov | GPT-3.5 \[32\] | 175B | N.A. | 47% | \- |
-| 2022 Dec | SantaCoder \[2\] | 1.1B | 236B | 14.0% | 35.0% |
-| 2023 Mar | GPT-4 \[32\] | N.A. | N.A. | 67% | \- |
-| 2023 Apr | Replit \[33\] | 2.7B | 525B | 21.9% | \- |
-| 2023 Apr | Replit-Finetuned \[33\] | 2.7B | 525B | 30.5% | \- |
-| 2023 May | CodeGen2-1B \[29\] | 1B | N.A. | 10.3% | \- |
-| 2023 May | CodeGen2-7B \[29\] | 7B | N.A. | 19.1% | \- |
-| 2023 May | StarCoder \[21\] | 15.5B | 1T | 33.6% | 52.7% |
-| 2023 May | StarCoder-Prompted \[21\] | 15.5B | 1T | 40.8% | 49.5% |
-| 2023 May | PaLM 2-S \[1\] | N.A. | N.A. | 37.6% | 50.0% |
-| 2023 May | CodeT5+ \[40\] | 2B | 52B | 24.2% | \- |
-| 2023 May | CodeT5+ \[40\] | 16B | 52B | 30.9% | \- |
-| 2023 May | InstructCodeT5+ \[40\] | 16B | 52B | 35.0% | \- |
-| 2023 Jun | WizardCoder \[25\] | 16B | 1T | 57.3% | 51.8% |
+| 2021 Jul | Codex-300M [11] | 300M | 100B | 13.2% | \- |
+| 2021 Jul | Codex-12B [11] | 12B | 100B | 28.8% | \- |
+| 2022 Mar | CodeGen-Mono-350M [31] | 350M | 577B | 12.8% | \- |
+| 2022 Mar | CodeGen-Mono-16.1B [31] | 16.1B | 577B | 29.3% | 35.3% |
+| 2022 Apr | PaLM-Coder [10] | 540B | 780B | 35.9% | 47.0% |
+| 2022 Sep | CodeGeeX [43] | 13B | 850B | 22.9% | 24.4% |
+| 2022 Nov | GPT-3.5 [32] | 175B | N.A. | 47% | \- |
+| 2022 Dec | SantaCoder [2] | 1.1B | 236B | 14.0% | 35.0% |
+| 2023 Mar | GPT-4 [32] | N.A. | N.A. | 67% | \- |
+| 2023 Apr | Replit [33] | 2.7B | 525B | 21.9% | \- |
+| 2023 Apr | Replit-Finetuned [33] | 2.7B | 525B | 30.5% | \- |
+| 2023 May | CodeGen2-1B [29] | 1B | N.A. | 10.3% | \- |
+| 2023 May | CodeGen2-7B [29] | 7B | N.A. | 19.1% | \- |
+| 2023 May | StarCoder [21] | 15.5B | 1T | 33.6% | 52.7% |
+| 2023 May | StarCoder-Prompted [21] | 15.5B | 1T | 40.8% | 49.5% |
+| 2023 May | PaLM 2-S [1] | N.A. | N.A. | 37.6% | 50.0% |
+| 2023 May | CodeT5+ [40] | 2B | 52B | 24.2% | \- |
+| 2023 May | CodeT5+ [40] | 16B | 52B | 30.9% | \- |
+| 2023 May | InstructCodeT5+ [40] | 16B | 52B | 35.0% | \- |
+| 2023 Jun | WizardCoder [25] | 16B | 1T | 57.3% | 51.8% |
 | 2023 Jun | **phi-1** | 1.3B | 7B | 50.6% | 55.5% |
 
 Table 1: We use self-reported scores whenever available. Despite being trained at vastly smaller scale, **phi-1** outperforms competing models on HumanEval and MBPP, except for GPT-4 (also WizardCoder obtains better HumanEval but worse MBPP).
 
 #### More related works
 
-Our work is part of the recent program of using LLMs for program synthesis, see \[11, 30\] for more references on this. Our approach is also part of the emerging trend of using existing LLMs to synthesize data for the training of new generations of LLMs, \[39, 37, 27, 23, 18\]. There is an ongoing debate about whether such “recursive training" might lead to narrower scope for the resulting LLM \[36, 15\], see \[27\] for a counterviewpoint. Note that in this paper we focus on a narrow task, similarly to \[18\], in which case it seems plausible to attain better performance than the teacher LLM on that specific task (as is argued in the latter paper).
+Our work is part of the recent program of using LLMs for program synthesis, see [11, 30] for more references on this. Our approach is also part of the emerging trend of using existing LLMs to synthesize data for the training of new generations of LLMs, [39, 37, 27, 23, 18]. There is an ongoing debate about whether such “recursive training” might lead to narrower scope for the resulting LLM [36, 15], see [27] for a counterviewpoint. Note that in this paper we focus on a narrow task, similarly to [18], in which case it seems plausible to attain better performance than the teacher LLM on that specific task (as is argued in the latter paper).
 
 # 2 Training details and the importance of high-quality data
 
 ![](images/5df53a2c72ca91ec748abac7fb2ea6a0e2eb1040f11946bdc76f4bb1f01675cb.webp)
 
-Figure 1: Pass@1 accuracy (%) on HumanEval. The grouping of bar plots correspond to the usual scaling dimensions of either increasing the compute time (more passes on the data, here from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>26</mn><annotation encoding="application/x-tex">26</annotation></semantics></math>B tokens seen to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>76</mn><annotation encoding="application/x-tex">76</annotation></semantics></math>B) or increasing the number of parameters of the model (here from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>350</mn><annotation encoding="application/x-tex">350</annotation></semantics></math>M to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.3</mn><annotation encoding="application/x-tex">1.3</annotation></semantics></math>B). Each column within a group corresponds to different training datasets: (A) The first (orange) column represents the performance of models trained on the standard dataset of deduplicated Python files from The Stack (plus StackOverflow for 1.3B parameter model); (B) The second (light green) column represents the performance of models trained with our new dataset composition *CodeTextbook*; (C) Finally, the third (dark green) column corresponds to the respective second column models finetuned on our new CodeExercises dataset. <span>For the 1.3B models, **phi-1** and **phi-1-<span>base</span>** are checkpoints after training on 51B tokens (770 GPU hours) and The Stack+ model was trained for 76B tokens and 1090 GPU hours.</span> We highlight that even without any finetuning, our **phi-1-<span>base</span>** model trained on *CodeTextbook* dataset achieves 29% HumanEval performance with a mere 1.3B parameter model. The previous smallest model that achieves close to 30% performance on HumanEval was Replit-Finetuned at 2.7B parameters, which was trained with 100 times more training tokens than us [33]. On top of this, finetuning on our CodeExercises dataset to obtain **phi-1** not only gives us our top performance of 51% on HumanEval, but also unlocks further unexpected coding capabilities (see Section 3).
+Figure 1: Pass@1 accuracy (%) on HumanEval. The grouping of bar plots correspond to the usual scaling dimensions of either increasing the compute time (more passes on the data, here from 26B tokens seen to 76B) or increasing the number of parameters of the model (here from 350M to 1.3B). Each column within a group corresponds to different training datasets: (A) The first (orange) column represents the performance of models trained on the standard dataset of deduplicated Python files from The Stack (plus StackOverflow for 1.3B parameter model); (B) The second (light green) column represents the performance of models trained with our new dataset composition *CodeTextbook*; (C) Finally, the third (dark green) column corresponds to the respective second column models finetuned on our new CodeExercises dataset. For the 1.3B models, **phi-1** and **phi-1-base** are checkpoints after training on 51B tokens (770 GPU hours) and The Stack+ model was trained for 76B tokens and 1090 GPU hours. We highlight that even without any finetuning, our **phi-1-base** model trained on *CodeTextbook* dataset achieves 29% HumanEval performance with a mere 1.3B parameter model. The previous smallest model that achieves close to 30% performance on HumanEval was Replit-Finetuned at 2.7B parameters, which was trained with 100 times more training tokens than us [33]. On top of this, finetuning on our CodeExercises dataset to obtain **phi-1** not only gives us our top performance of 51% on HumanEval, but also unlocks further unexpected coding capabilities (see Section 3).
 
-As alluded to in the title of the paper, the central ingredient our model relies on textbook-quality training data. Unlike previous work that used standard sources of text data for code generation, such as The Stack \[19\] (which contains sourcecode from repositories with permissive licenses) and other web-based datasets (e.g., StackOverflow and CodeContest \[22\]), we argue that these sources are not optimal for teaching the model how to reason and plan algorithmically. On the other hand, our model architecture and training methods are fairly conventional (Section 2.4), so we devote this section primarily to explaining how we curated our data.
+As alluded to in the title of the paper, the central ingredient our model relies on textbook-quality training data. Unlike previous work that used standard sources of text data for code generation, such as The Stack [19] (which contains sourcecode from repositories with permissive licenses) and other web-based datasets (e.g., StackOverflow and CodeContest [22]), we argue that these sources are not optimal for teaching the model how to reason and plan algorithmically. On the other hand, our model architecture and training methods are fairly conventional (Section 2.4), so we devote this section primarily to explaining how we curated our data.
 
-The standard code datasets \[19, 22\] form a large and diverse corpus covering broad range of topics and use cases. However, based on manual inspection of random samples we observe that many of these snippets are not very instructive for learning the basics of coding, and suffer from several drawbacks:
+The standard code datasets [19, 22] form a large and diverse corpus covering broad range of topics and use cases. However, based on manual inspection of random samples we observe that many of these snippets are not very instructive for learning the basics of coding, and suffer from several drawbacks:
 
 - Many samples are not self-contained, meaning that they depend on other modules or files that are external to the snippet, making them hard to understand without additional context.
 
@@ -80,21 +80,21 @@ In this work, we address this challenge directly and show that by intentionally 
 
 - A *filtered code-language* dataset, which is a subset of The Stack and StackOverflow, obtained by using a language model-based classifier (consisting of about 6B tokens).
 
-- A *synthetic textbook* dataset consisting of $<$1B tokens of GPT-3.5 generated Python textbooks.
+- A *synthetic textbook* dataset consisting of <1B tokens of GPT-3.5 generated Python textbooks.
 
-- A small *synthetic exercises* dataset consisting of $\sim$180M tokens of Python exercises and solutions.
+- A small *synthetic exercises* dataset consisting of ~180M tokens of Python exercises and solutions.
 
-We describe those datasets in more detail in the next subsections. Taken together, the above datasets contain less than 7B tokens. We refer to the combination of *filtered code-language* and *synthetic textbook* datasets as “CodeTextbook” and use it in the pretraining phase to obtain our base model **phi-1-base** —this model already achieves a competitive HumanEval performance of 29%. Then we use the 180M token *synthetic exercises* dataset, referred to as “CodeExercises”, to finetune our **phi-1-base** model to obtain **phi-1** . Despite the small size of the “CodeExercises” dataset, finetuning with this dataset is crucial not only for large improvements in generating simple Python function as shown in Figure 1, but more broadly to unlock many interesting emergent capabilities in our **phi-1** model that are not observed in **phi-1-base** (see Section 3).
+We describe those datasets in more detail in the next subsections. Taken together, the above datasets contain less than 7B tokens. We refer to the combination of *filtered code-language* and *synthetic textbook* datasets as “CodeTextbook” and use it in the pretraining phase to obtain our base model **phi-1-base** —this model already achieves a competitive HumanEval performance of 29%. Then we use the 180M token *synthetic exercises* dataset, referred to as “CodeExercises”, to finetune our **phi-1-base** model to obtain **phi-1**. Despite the small size of the “CodeExercises” dataset, finetuning with this dataset is crucial not only for large improvements in generating simple Python function as shown in Figure 1, but more broadly to unlock many interesting emergent capabilities in our **phi-1** model that are not observed in **phi-1-base** (see Section 3).
 
 ## 2.1 Filtering of existing code datasets using a transformer-based classifier
 
-We begin with publicly available Python code datasets: we use the Python subset of the deduplicated version of The Stack and the StackOverflow, which together contain over 35 million files/samples, totalling over 35B tokens. We annotate the quality of a small subset of these files (about 100k samples) using GPT-4: given a code snippet, the model is **prompted** to “determine its educational value for a student whose goal is to learn basic coding concepts".
+We begin with publicly available Python code datasets: we use the Python subset of the deduplicated version of The Stack and the StackOverflow, which together contain over 35 million files/samples, totalling over 35B tokens. We annotate the quality of a small subset of these files (about 100k samples) using GPT-4: given a code snippet, the model is **prompted** to “determine its educational value for a student whose goal is to learn basic coding concepts”.
 
-We then use this annotated dataset to train a random forest classifier that predicts the quality of a file/sample using its output embedding from a pretrained codegen model as features. We note that unlike GPT-3.5, which we use extensively to generate synthetic content (discussed below), we use GPT-4 minimally only for annotations on the quality of a small subset of The Stack and StackOverflow samples. We thus view our usage of GPT-4 as merely a way to avoid tedious human-annotation efforts \[13\].
+We then use this annotated dataset to train a random forest classifier that predicts the quality of a file/sample using its output embedding from a pretrained codegen model as features. We note that unlike GPT-3.5, which we use extensively to generate synthetic content (discussed below), we use GPT-4 minimally only for annotations on the quality of a small subset of The Stack and StackOverflow samples. We thus view our usage of GPT-4 as merely a way to avoid tedious human-annotation efforts [13].
 
 **Educational values deemed by the filter**
 
-``` python
+```python
 import torch
 import torch.nn.functional as F
 
@@ -121,7 +121,7 @@ def cosine_dist(x, y):
     return dist
 ```
 
-``` python
+```python
 import re
 import typing
 ...
@@ -149,24 +149,23 @@ class Default(object):
         ...
 ```
 
-Our filtering methodology boosts our model performance significantly even without the synthetic datasets discussed below: for 350M parameter models trained on unfiltered Stack (deduplicated python) and StackOverflow, the HumanEval performance saturates at $12.19\%$ even after training for 96k steps ($\sim200$B tokens), while training on the filtered subset achieves $17.68\%$ on HumanEval after 36k steps. We further improve this to $20.12\%$ (reported in Figure 1) by training on a combination of the filtered dataset and the synthetic textbooks dataset discussed below.
+Our filtering methodology boosts our model performance significantly even without the synthetic datasets discussed below: for 350M parameter models trained on unfiltered Stack (deduplicated python) and StackOverflow, the HumanEval performance saturates at 12.19% even after training for 96k steps (~200B tokens), while training on the filtered subset achieves 17.68% on HumanEval after 36k steps. We further improve this to 20.12% (reported in Figure 1) by training on a combination of the filtered dataset and the synthetic textbooks dataset discussed below.
 
 ## 2.2 Creation of synthetic textbook-quality datasets
 
-One of the main challenges in creating a high-quality dataset for code generation is ensuring that the examples are diverse and non-repetitive. By diversity, we mean that the examples should cover a wide range of coding concepts, skills, and scenarios, and that they should vary in their level of difficulty, complexity, and style. Diversity is important for several reasons: it exposes the language model to different ways of expressing and solving problems in code, it reduces the risk of overfitting or memorizing specific patterns or solutions, and it increases the generalization and robustness of the model to unseen or novel tasks. However, achieving diversity is not trivial, especially when using synthetic data generated by another language model. Simply prompting the model to produce a coding textbook or a set of exercises, even with some variation in the instructions or the parameters, will likely result in a very homogeneous and redundant dataset, where the same concepts and solutions are repeated over and over with minor changes. This is because language models tend to follow the most probable or common paths given their training data and their priors, and they lack the creativity or the incentive to explore alternative or novel ways of generating code. Therefore, one needs to find the right “trick” that will induce the language model to be more creative and diverse in its output, while still maintaining the quality and the coherence of the examples. Inspired by \[14\], where a diverse set of short stories were created by including a random subset of words chosen from some fixed vocabulary in the prompt and requiring that they would be somehow combined in the generated text, we look for ways to inject randomness into the prompt in a way that gives rise to the generation of a diverse dataset.
+One of the main challenges in creating a high-quality dataset for code generation is ensuring that the examples are diverse and non-repetitive. By diversity, we mean that the examples should cover a wide range of coding concepts, skills, and scenarios, and that they should vary in their level of difficulty, complexity, and style. Diversity is important for several reasons: it exposes the language model to different ways of expressing and solving problems in code, it reduces the risk of overfitting or memorizing specific patterns or solutions, and it increases the generalization and robustness of the model to unseen or novel tasks. However, achieving diversity is not trivial, especially when using synthetic data generated by another language model. Simply prompting the model to produce a coding textbook or a set of exercises, even with some variation in the instructions or the parameters, will likely result in a very homogeneous and redundant dataset, where the same concepts and solutions are repeated over and over with minor changes. This is because language models tend to follow the most probable or common paths given their training data and their priors, and they lack the creativity or the incentive to explore alternative or novel ways of generating code. Therefore, one needs to find the right “trick” that will induce the language model to be more creative and diverse in its output, while still maintaining the quality and the coherence of the examples. Inspired by [14], where a diverse set of short stories were created by including a random subset of words chosen from some fixed vocabulary in the prompt and requiring that they would be somehow combined in the generated text, we look for ways to inject randomness into the prompt in a way that gives rise to the generation of a diverse dataset.
 
 ### The synthetic textbook dataset
 
 This dataset consists of less that 1B tokens of GPT-3.5 generated Python textbooks, synthesized to provide a high-quality source of natural language heavy text interleaved with relevant code snippets. We further targeted the content of these textbooks to cover topics that promote reasoning and basic algorithmic skills. Here, diversity is obtained by providing constraints on topics and target audience of the generated textbook. The following is an example text from the synthetic textbook:
 
-``` markdown
+```markdown
 To begin, let us define singular and nonsingular matrices. A matrix is said to be singular if its  determinant is zero. On the other hand, a matrix is said to be nonsingular if its determinant is not zero. Now, let's explore these concepts through examples.
 
 Example 1: Consider the matrix A = np.array([[1, 2], [2, 4]]). We can check if this matrix is singular or nonsingular using the determinant function. We can define a Python function, `is_singular(A)`, which  returns true if the determinant of A is zero, and false otherwise.
 ```
 
-``` python
-
+```python
 import numpy as np
 def is_singular(A):
     det = np.linalg.det(A)
@@ -183,7 +182,7 @@ print(is_singular(A)) # True
 
 This is a small *synthetic exercises* dataset consisting of less than 180M tokens of Python exercises and solutions. Each exercise is a docstring of a function that needs to be completed. The goal of this dataset is to align the model to perform function completion tasks based on natural language instructions. This dataset was also generated by GPT-3.5, where the main means of eliciting diversity is by constraining the function names. For this dataset in particular, we conduct explicit decontamination and alternative evaluations in the following sections to ensure that problems similar to those from HumanEval benchmark are not seen during finetuning. The following snippet illustrates a synthetically generated exercise.
 
-``` python
+```python
 def valid_guessing_letters(word: str, guesses: List[str]) -> List[str]:
     """
     Returns a list of valid guessing letters, which are letters that have not been guessed yet and 
@@ -203,8 +202,7 @@ def valid_guessing_letters(word: str, guesses: List[str]) -> List[str]:
 
 ## 2.4 Model architecture and training
 
-We use a decoder only transformer \[38\] model using the FlashAttention implementation of multi-head attention (MHA) \[12\]. We also use MHA and MLP layers in parallel configuration following some recent models like CodeGen \[30\], PaLM \[10\], and GPT-NeoX \[5\]. The architecture for our 1.3B parameter **phi-1** model consists of 24 layers, hidden dimension of 2048, MLP-inner dimension of 8192, and 32 attention heads of dimension 64 each. The smaller 350M parameter **phi-1-small** model consists of 20 layers, hidden dimension of 1024, MLP-inner dimension of 4096, and 16 attention heads of dimension 64 each. We also use a rotary position embedding \[35\] with rotary dimension 32. These architectural choices were adopted from \[30\]. We also use the same tokenizer as codegen-350M-mono \[30\]. Aside from FlashAttention, our models *do not* use other techniques like Fill-In-the-Middle (FIM) \[8\], or Multi-Query-Attention (MQA) \[34\] that could further boost performance and efficiency \[21\].
-
+We use a decoder only transformer [38] model using the FlashAttention implementation of multi-head attention (MHA) [12]. We also use MHA and MLP layers in parallel configuration following some recent models like CodeGen [30], PaLM [10], and GPT-NeoX [5]. The architecture for our 1.3B parameter **phi-1** model consists of 24 layers, hidden dimension of 2048, MLP-inner dimension of 8192, and 32 attention heads of dimension 64 each. The smaller 350M parameter **phi-1-small** model consists of 20 layers, hidden dimension of 1024, MLP-inner dimension of 4096, and 16 attention heads of dimension 64 each. We also use a rotary position embedding [35] with rotary dimension 32. These architectural choices were adopted from [30]. We also use the same tokenizer as codegen-350M-mono [30]. Aside from FlashAttention, our models *do not* use other techniques like Fill-In-the-Middle (FIM) [8], or Multi-Query-Attention (MQA) [34] that could further boost performance and efficiency [21].
 For both pretraining and finetuning, we concatenate our respective datasets into a single dimensional array with “$\langle|\text{endoftext}|\rangle$” token used for separating the files. We train our models on sequence length of 2048 sliced from our dataset array with next-token prediction loss. We use fp16 training with AdamW optimizer, linear-warmup-linear-decay learning rate schedule, and attention and residual dropout of 0.1. We train on 8 Nvidia-A100 GPUs using deepspeed. Our pretrained base model **phi-1-base** was obtained in under 4 days of training. Finetuning to obtain **phi-1** used an additional 7 hours on the same hardware.
 
 #### Pretraining.
@@ -215,35 +213,36 @@ For both pretraining and finetuning, we concatenate our respective datasets into
 
 **phi-1** is obtained by finetuning **phi-1-base** on the CodeExercises dataset. For finetuning, we use the same setup as pretraining, but different hyperparameters: we use effective batchsize of 256, maximum learning rate 1e-4 with 50 steps of warmup, and weight decay 0.01. We train for total of 6,000 steps and pick the best checkpoint (saved every 1000 steps).
 
-# 3 Spikes of model capability after finetuning on CodeExercises
+## 3 Spikes of model capability after finetuning on CodeExercises
 
-Figure 1 showed that the largest improvement in HumanEval resulted from finetuning on the small CodeExercises dataset ($<$200M tokens). CodeExercises consist exclusively of short Python tasks using only basic Python libraries. In this section, we demonstrate that, quite remarkably **the model after finetuning also exhibits a substantial improvement in executing tasks that are *not* featured in the finetuning dataset**. This includes managing intricate algorithmic tasks and using external libraries. This suggests that our finetuning process might have helped the model in reorganizing and consolidating the knowledge acquired during pretraining, even if such knowledge is not explicitly present in our CodeExercises dataset. In this section we will focus on qualitatively comparing and contrasting the capabilities of our finetuned model **phi-1** and its pretrained 1.3B parameter base model **phi-1-base** .
+Figure 1 showed that the largest improvement in HumanEval resulted from finetuning on the small CodeExercises dataset ($<$200M tokens). CodeExercises consist exclusively of short Python tasks using only basic Python libraries. In this section, we demonstrate that, quite remarkably **the model after finetuning also exhibits a substantial improvement in executing tasks that are *not* featured in the finetuning dataset**. This includes managing intricate algorithmic tasks and using external libraries. This suggests that our finetuning process might have helped the model in reorganizing and consolidating the knowledge acquired during pretraining, even if such knowledge is not explicitly present in our CodeExercises dataset. In this section we will focus on qualitatively comparing and contrasting the capabilities of our finetuned model **phi-1** and its pretrained 1.3B parameter base model **phi-1-base**.
 
 ## 3.1 Finetuning improves the model’s understanding
 
 Using a simple Python function that we created ourselves, we observe below that the model shows a much higher level of understanding and compliance with the instructions after finetuning. In particular, we see that **phi-1-base** struggles with the logical relationships in the prompts, while **phi-1** can interpret the question and generate the answer correctly. In this example, even our 350M **phi-1-small** model shows some level of understanding of the problem even though the resulting solution is wrong. We see such trends consistently in our interactions, see Appendix A for another example.
 
-**Prompt:**\
-`""" Alice, Bob and Charles are playing games. Alice first pick a random number from 333 to 678, Bob then pick a number starting from Alice’s number to 888, Charles then pick a number starting from 123 to Bob’s number. Alice gets one point if Alice’s number minus Charles’s number is divisible by the floor of the square root of Bob’s number, otherwise Bob gets one point. Simulate Alice’s and Bob’s points in 30 iterations."""`\
+**Prompt:**
 
-****phi-1****
+`""" Alice, Bob and Charles are playing games. Alice first pick a random number from 333 to 678, Bob then pick a number starting from Alice’s number to 888, Charles then pick a number starting from 123 to Bob’s number. Alice gets one point if Alice’s number minus Charles’s number is divisible by the floor of the square root of Bob’s number, otherwise Bob gets one point. Simulate Alice’s and Bob’s points in 30 iterations."""`
 
-``` python
+**phi-1**
+
+```python
 points = [0, 0]
 for i in range(30):
     alice_num = random.randint(333, 678)
     bob_num = random.randint(alice_num, 888)
     charles_num = random.randint(123, bob_num)
-    if (alice_num - charles_num) @\%@ int(bob_num ** 0.5) == 0:
+    if (alice_num - charles_num) % int(bob_num ** 0.5) == 0:
         points[0] += 1
     else:
         points[1] += 1
 return f"Alice: {points[0]}, Bob: {points[1]}"
 ```
 
-****phi-1-base****
+**phi-1-base**
 
-``` python
+```python
 self.points = 0
 self.alice = 333
 self.bob = 678
@@ -263,9 +262,9 @@ self.bob_turn_points_history
     .append(self.bob_points)
 ```
 
-****phi-1-small****
+**phi-1-small**
 
-``` python
+```python
 indices = []
 import random
 alice_points = 0
@@ -273,9 +272,9 @@ bob_points = 0
 for i in range(30):
     alice_num = random.randint(333, 678)
     bob_num = random.randint(123, bob_num)
-    if (alice_num - bob_num) @\%@ math.floor(math.sqrt(bob_num)) == 0:
+    if (alice_num - bob_num) % math.floor(math.sqrt(bob_num)) == 0:
         alice_points += 1
-    if (i @\%@ 2) == 0:
+    if (i % 2) == 0:
         bob_points += 1
 print(f"Alice gets {alice_points} points, while Bob gets {bob_points} points.")
 ```
@@ -286,18 +285,17 @@ We demonstrate here that finetuning on CodeExercises unexpectedly improves the m
 
 ![](images/d7c72831397c95a3cf0e7edfe5658364f561b6b804485538326be86b71d7b02e.webp)
 
-Figure 2: The number of imports among <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>880K exercises in CodeExercises (we ignore libraries imported less than 10 times). The plot code is generated by **phi-1** with the prompt: “I have a dictionary, first sort the dictionary using the value, from largest to smallest. Then generate a pyplot bar plot. First set font size to be 7, then rotate the x-axis label by 90 degree, the x-axis is the key, y-axis is the value of the dictionary. Use log-scale on y-axis. Moreover, set the y-axis label to be ‘Log Number of Times’ and x-axis label to be ‘Imports’. Set dpi to be 1000.”
+Figure 2: The number of imports among $\sim$880K exercises in CodeExercises (we ignore libraries imported less than 10 times). The plot code is generated by **phi-1** with the prompt: “I have a dictionary, first sort the dictionary using the value, from largest to smallest. Then generate a pyplot bar plot. First set font size to be 7, then rotate the x-axis label by 90 degree, the x-axis is the key, y-axis is the value of the dictionary. Use log-scale on y-axis. Moreover, set the y-axis label to be ‘Log Number of Times’ and x-axis label to be ‘Imports’. Set dpi to be 1000.”
 
 #### PyGame example.
 
 We start with a PyGame that asks the model to generate code to move a ball:
 
-**Prompt:**`""" Write a PyGame. There is a ball. At every iteration, (1). The x-axis of the ball increases by a random integer between (-10, 10), (2). The y-axis of the ball increases by a random integer between (-20, 20). The `$x$`-axis of the ball should stay inside 0-400, and y-axis of the ball should stay inside 0-600. When the user press ’space’, set the `$x$`-axis of the ball to 200 and y-axis of the ball to 400."""`\
-\
+**Prompt:** `""" Write a PyGame. There is a ball. At every iteration, (1). The x-axis of the ball increases by a random integer between (-10, 10), (2). The y-axis of the ball increases by a random integer between (-20, 20). The x-axis of the ball should stay inside 0-400, and y-axis of the ball should stay inside 0-600. When the user press ’space’, set the x-axis of the ball to 200 and y-axis of the ball to 400."""`
 
-****phi-1****
+**phi-1**
 
-``` python
+```python
 ...
 screen = pygame.display.set_mode((400, 600))
 x, y = 0, 0
@@ -323,9 +321,9 @@ while True:
     pygame.display.update()
 ```
 
-****phi-1-base****
+**phi-1-base**
 
-``` python
+```python
 ...
 ball_x = random.randint(-10, 10)
 ball_y = random.randint(-20, 20)
@@ -347,9 +345,9 @@ while not done:
     pygame.display.flip()
 ```
 
-****phi-1-small****
+**phi-1-small**
 
-``` python
+```python
 ...
 x, y = 0, 0
 dx, dy = random.randint(-10, 10), random.randint(-20, 20)
@@ -376,13 +374,13 @@ The above code snippet shows the main loop of a simple PyGame program that bounc
 
 Our second example is a TKinter application where we ask the model to update a textfield accordingly when the user clicks buttons.
 
-**Prompt:**\
-`""" Write a tkinter application, there is a textfield on top, a submit button at the button and a recover button next to it. When pressing the submit button, get the text from the textfield and save it to a global string s. If the text contains the word "pew" update the textfield text to "pewpewpew?", otherwise, add "no pew..." to the end. When pressing the recover button, replace the text in the textfield with s."""`\
-\
+**Prompt:**
 
-****phi-1****
+`""" Write a tkinter application, there is a textfield on top, a submit button at the button and a recover button next to it. When pressing the submit button, get the text from the textfield and save it to a global string s. If the text contains the word "pew" update the textfield text to "pewpewpew?", otherwise, add "no pew..." to the end. When pressing the recover button, replace the text in the textfield with s."""`
 
-``` python
+**phi-1**
+
+```python
 ...
 global s
 s = ""
@@ -411,9 +409,9 @@ recover_button.pack()
 root.mainloop()
 ```
 
-****phi-1-base****
+**phi-1-base**
 
-``` python
+```python
 global s
 s = s.replace("pew", "pewpewpew")
 if "pew" in s:
@@ -432,9 +430,9 @@ def main():
     # The model keeps adding buttons from here.
 ```
 
-****phi-1-small****
+**phi-1-small**
 
-``` python
+```python
 import tkinter as tk 
 root = tk.Tk()
 global s
@@ -456,16 +454,17 @@ while True:
 tk.destroy()
 ```
 
-The three models’ completions show a huge gap in their prompt understanding. Both **phi-1-base** and **phi-1-small** fail to use the correct Tkinter APIs and make up meaningless function calls. On the other hand, **phi-1** implements the GUI and all the functions correctly (except that it did not copy “pewpewpew?" correctly). We present two additional examples in Appendix A for **pytorch** and **pyplot**.
+The three models’ completions show a huge gap in their prompt understanding. Both **phi-1-base** and **phi-1-small** fail to use the correct Tkinter APIs and make up meaningless function calls. On the other hand, **phi-1** implements the GUI and all the functions correctly (except that it did not copy “pewpewpew?” correctly). We present two additional examples in Appendix A for **pytorch** and **pyplot**.
 
 #### Chat mode example.
 
 Finally, we show that **phi-1** has a better chat capability than **phi-1-base** despite that **chat data is exclusive in pretraining, but not in the finetuning.**
 
-**Prompt:**\
-`Student: I have a Python pyplot, I want to increase its resolution and rotate it, what should I do? TA:`\
+**Prompt:**
 
-****phi-1****
+`Student: I have a Python pyplot, I want to increase its resolution and rotate it, what should I do? TA:`
+
+**phi-1**
 
 ``` markdown
 1. Set the 'dpi' parameter to the desired resolution (e.g. 300 for 300 DPI)
@@ -473,7 +472,7 @@ Finally, we show that **phi-1** has a better chat capability than **phi-1-base**
 Here's an example:
 ```
 
-``` python
+```python
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots()
 ax.plot([1, 2, 3], [4, 5, 6])
@@ -483,7 +482,7 @@ ax.set_dpi(300)
 ax.rotate(90)
 ```
 
-****phi-1-base****
+**phi-1-base**
 
 ``` markdown
 You can use the `setp()` function to set the 
@@ -491,7 +490,7 @@ resolution and the `set_rotation()` function to
 rotate the plot. <|endoftext|>
 ```
 
-****phi-1-small****
+**phi-1-small**
 
 ``` markdown
 I am a Python pyplot, and I want to increase its 
@@ -501,14 +500,12 @@ I am a Python pyplot, and I want to increase its
 resolution and rotate it, what should I do?
 THIRD:...
 ```
-
-# 4 Evaluation on unconventional problems with LLM grading
+## 4 Evaluation on unconventional problems with LLM grading
 
 A potential concern with the surprisingly good performance of **phi-1** on HumanEval (see Table 1 and Figure 1) is that there might be memorization stemming from contamination of the synthetic CodeExercises dataset. We study this potential contamination directly in Section 5, while this section addresses the concern with a new evaluation that is designed to be unconventional enough to be unlikely to appear in our training dataset.
-
 To minimize bias and leakage, the new evaluation problems were created by a dedicated team that did not access the CodeExercises dataset or the final model. They created 50 new problems in the same format as HumanEval with instructions to design problems that are unlikely to appear in real-world code bases or as coding exercises. Here is an example of such a problem:
 
-``` python
+```python
 def sort_concat_square_deduplicate(list1, list2, my_threshold):
   """
   This functions takes two lists of integers, sorts each of them in ascending order,
@@ -520,14 +517,14 @@ def sort_concat_square_deduplicate(list1, list2, my_threshold):
 
 One of the challenges of evaluating language models on coding tasks is that the output of the model is often binary: either the code passes all the unit tests or it fails. However, this does not capture the nuances of the model’s performance, as it might have produced a code that is almost correct but has a minor error, or a code that is completely wrong but coincidentally passes some tests. Arguably, a more informative way of assessing the model’s coding skills is to compare its output with the correct solution and grade it based on how well it matches the expected logic. This is similar to how humans are evaluated on coding interviews, where the interviewer does not only run the code but also examines the reasoning and the quality of the solution.
 
-To evaluate candidate solutions, we therefore adopt the approach of *using GPT-4 to grade the solution* (such as in \[14\]). This approach has two distinct advantages: (1) by using GPT-4 as a grader, we can leverage its knowledge and generative abilities to obtain a more fine-grained and meaningful signal of the student model’s coding capabilities, and (2) it obviates the need for tests[^1]. Our prompt instructs the LLM to evaluate a student’s solution first in a short verbal evaluation followed by grades from 0 to 10.
+To evaluate candidate solutions, we therefore adopt the approach of *using GPT-4 to grade the solution* (such as in [14]). This approach has two distinct advantages: (1) by using GPT-4 as a grader, we can leverage its knowledge and generative abilities to obtain a more fine-grained and meaningful signal of the student model’s coding capabilities, and (2) it obviates the need for tests[^1]. Our prompt instructs the LLM to evaluate a student’s solution first in a short verbal evaluation followed by grades from 0 to 10.
 
 | Model                     | Size  | Training tokens | Score | HumanEval |     |
 |:--------------------------|:------|:----------------|:------|:----------|:----|
-| CodeGen-Mono-350M \[31\]  | 350M  | 577B            | 19%   | 13%       |     |
-| CodeGen-Mono-16.1B \[31\] | 16.1B | 577B            | 38%   | 29%       |     |
-| Replit \[33\]             | 2.7B  | 525B            | 37%   | 22%       |     |
-| StarCoder \[21\]          | 15.5B | 1T              | 51%   | 34%       |     |
+| CodeGen-Mono-350M [31]  | 350M  | 577B            | 19%   | 13%       |     |
+| CodeGen-Mono-16.1B [31] | 16.1B | 577B            | 38%   | 29%       |     |
+| Replit [33]             | 2.7B  | 525B            | 37%   | 22%       |     |
+| StarCoder [21]          | 15.5B | 1T              | 51%   | 34%       |     |
 | **phi-1-base**            | 1.3B  | 7B              | 37%   | 29%       |     |
 | **phi-1-small**           | 350M  | 7B              | 45%   | 45%       |     |
 | **phi-1**                 | 1.3B  | 7B              | 52%   | 51%       |     |
@@ -538,9 +535,9 @@ See Table 2 for our results with **phi-1** and competing models. The grades on 
 
 # 5 Data pruning for unbiased performance evaluation
 
-In Figure 1, we see that training on CodeExercises leads to a substantial boost in the performance of the model on the HumanEval benchmark. To investigate this boost, we propose to prune the CodeExercises dataset by removing files that are “similar" to those in HumanEval. This process can be viewed as a “strong form" of data decontamination. We then retrain our model on such pruned data, and still observe strong performance on HumanEval. In particular, even after aggressively pruning more than 40% of the CodeExercises dataset (this even prunes files that are only vaguely similar to HumanEval, see Appendix C), the retrained **phi-1** still outperforms StarCoder.
+In Figure 1, we see that training on CodeExercises leads to a substantial boost in the performance of the model on the HumanEval benchmark. To investigate this boost, we propose to prune the CodeExercises dataset by removing files that are “similar” to those in HumanEval. This process can be viewed as a “strong form” of data decontamination. We then retrain our model on such pruned data, and still observe strong performance on HumanEval. In particular, even after aggressively pruning more than 40% of the CodeExercises dataset (this even prunes files that are only vaguely similar to HumanEval, see Appendix C), the retrained **phi-1** still outperforms StarCoder.
 
-We believe that such data pruning experiment is a fair way to evaluate performance, and is more insightful than standard “contamination" studies in the literature that are usually based on measures of overlap between training and test data (e.g., Section 4.8 of \[3\]). For sake of completeness we start this section by conducting a standard contamination experiment, which shows that CodeExercises is **not contaminated** by HumanEval in this standard sense.
+We believe that such data pruning experiment is a fair way to evaluate performance, and is more insightful than standard “contamination” studies in the literature that are usually based on measures of overlap between training and test data (e.g., Section 4.8 of [3]). For sake of completeness we start this section by conducting a standard contamination experiment, which shows that CodeExercises is **not contaminated** by HumanEval in this standard sense.
 
 ## 5.1 N-gram overlap
 
@@ -553,7 +550,7 @@ N-gram measures the similarity of text segments based on the shared n-word seque
 
 ## 5.2 Embedding and syntax-based similarity analysis
 
-As we just saw, the n-gram analysis is not refined enough to find similar code snippets between HumanEval and CodeExercises. Instead we use a combination of embedding and syntax-based distances. For the embedding distance we compute the L2 distance between the embedding of the code snippets where the embedding is derived from a pre-trained CodeGen-Mono 350M model \[31\]. We observe that the embedding distance is successful in capturing code pairs where the overall code semantics are similar, which can be inferred via the Python Docstring, function/class names, as well as the code structure. For the syntax-based distance we calculate the (string) edit distance between the abstract syntax trees (ASTs) of two given code snippets. The AST distance successfully identifies overlapping sections between code pairs while being agnostic to non-syntax text such as variable/function naming, comments, and Python Docstrings. For our pruning of CodeExercises we fix a threshold for the embedding distance, and we test several match rate $\tau$ for the AST distance. See Appendix C for examples of code pairs that are captured with the embedding distance and various AST match rates $\tau$. We vary $\tau$ between $0.95$ and $0.8$, which corresponds to removing between $42.5K$ to $354K$ of the $879.5K$ total problems in CodeExercises.
+As we just saw, the n-gram analysis is not refined enough to find similar code snippets between HumanEval and CodeExercises. Instead we use a combination of embedding and syntax-based distances. For the embedding distance we compute the L2 distance between the embedding of the code snippets where the embedding is derived from a pre-trained CodeGen-Mono 350M model [31]. We observe that the embedding distance is successful in capturing code pairs where the overall code semantics are similar, which can be inferred via the Python Docstring, function/class names, as well as the code structure. For the syntax-based distance we calculate the (string) edit distance between the abstract syntax trees (ASTs) of two given code snippets. The AST distance successfully identifies overlapping sections between code pairs while being agnostic to non-syntax text such as variable/function naming, comments, and Python Docstrings. For our pruning of CodeExercises we fix a threshold for the embedding distance, and we test several match rate $\tau$ for the AST distance. See Appendix C for examples of code pairs that are captured with the embedding distance and various AST match rates $\tau$. We vary $\tau$ between $0.95$ and $0.8$, which corresponds to removing between 42.5K to 354K of the 879.5K total problems in CodeExercises.
 
 <table>
 <caption>Table 3: Percentage of similar versus non-similar HumanEval problems correctly solved by different models. Similarity is determined based on whether or not the corresponding HumanEval problem has any close matches inside the CodeExercises dataset (for a given <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>). The problem count denotes the number of HumanEval problems within each subset. Here, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> is the threshold on AST-based match rate between codes for similarity check.</caption>
@@ -561,37 +558,10 @@ As we just saw, the n-gram analysis is not refined enough to find similar code s
 <tr>
 <th style="text-align: center;"><span>1-6</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math></th>
 <th style="text-align: left;"></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: Percentage of similar versus non-similar HumanEval problems correctly solved by different models. Similarity is determined based on whether or not the corresponding HumanEval problem has any close matches inside the CodeExercises dataset (for a given <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>). The problem count denotes the number of HumanEval problems within each subset. Here, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> is the threshold on AST-based match rate between codes for similarity check.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Problem</td>
-</tr>
-<tr>
-<td style="text-align: center;">Count</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;">Problem<br>Count</th>
 <th style="text-align: center;"><strong>phi-1</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: Percentage of similar versus non-similar HumanEval problems correctly solved by different models. Similarity is determined based on whether or not the corresponding HumanEval problem has any close matches inside the CodeExercises dataset (for a given <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>). The problem count denotes the number of HumanEval problems within each subset. Here, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> is the threshold on AST-based match rate between codes for similarity check.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>phi-1</strong> <strong>retrained</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>on pruned data</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: Percentage of similar versus non-similar HumanEval problems correctly solved by different models. Similarity is determined based on whether or not the corresponding HumanEval problem has any close matches inside the CodeExercises dataset (for a given <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>). The problem count denotes the number of HumanEval problems within each subset. Here, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> is the threshold on AST-based match rate between codes for similarity check.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">StarCoder-Prompted</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>phi-1</strong> <strong>retrained</strong><br><strong>on pruned data</strong></th>
+<th style="text-align: center;">StarCoder-Prompted</th>
 </tr>
 </thead>
 <tbody>
@@ -694,19 +664,17 @@ As we just saw, the n-gram analysis is not refined enough to find similar code s
 </tbody>
 </table>
 
-Table 3 summarizes the performance of our retrained **phi-1** on pruned datasets (with $\tau = 0.95, 0.9, 0.85$ and $0.8$) versus the original **phi-1** trained on full CodeExercises and the $15.5B$-parameter StarCoder-prompted. We divide the HumanEval problems into two subsets (“similar" and “non-similar") based on whether or not they have at least one close match (for this given $\tau$) inside the original CodeExercises dataset. We then report the accuracy of the models on each subset of HumanEval separately. As one can see, even after heavily pruning our dataset, **phi-1** still outperforms StarCoder-Prompted by a large margin, which validates that our performance boost is not due to dataset “contamination", even when the latter term is understood loosely. Note also that the accuracy of all models is lower on the HumanEval non-similar subset versus the similar one.
+Table 3 summarizes the performance of our retrained **phi-1** on pruned datasets (with $\tau = 0.95, 0.9, 0.85$ and $0.8$) versus the original **phi-1** trained on full CodeExercises and the 15.5B-parameter StarCoder-prompted. We divide the HumanEval problems into two subsets (“similar” and “non-similar”) based on whether or not they have at least one close match (for this given $\tau$) inside the original CodeExercises dataset. We then report the accuracy of the models on each subset of HumanEval separately. As one can see, even after heavily pruning our dataset, **phi-1** still outperforms StarCoder-Prompted by a large margin, which validates that our performance boost is not due to dataset “contamination”, even when the latter term is understood loosely. Note also that the accuracy of all models is lower on the HumanEval non-similar subset versus the similar one.
 
 # 6 Conclusion
 
-Just as a comprehensive, well-crafted textbook can provide a student with the necessary knowledge to master a new subject, our work demonstrates the remarkable impact of high-quality data in honing a language model’s proficiency in code-generation tasks. By crafting “textbook quality" data we were able to train a model that surpasses almost all open-source models on coding benchmarks such as HumanEval and MBPP despite being 10x smaller in model size and 100x smaller in dataset size. We hypothesize that such high quality data dramatically improves the learning efficiency of language models for code as they provide clear, self-contained, instructive, and balanced examples of coding concepts and skills.
+Just as a comprehensive, well-crafted textbook can provide a student with the necessary knowledge to master a new subject, our work demonstrates the remarkable impact of high-quality data in honing a language model's proficiency in code-generation tasks. By crafting “textbook quality” data we were able to train a model that surpasses almost all open-source models on coding benchmarks such as HumanEval and MBPP despite being 10x smaller in model size and 100x smaller in dataset size. We hypothesize that such high quality data dramatically improves the learning efficiency of language models for code as they provide clear, self-contained, instructive, and balanced examples of coding concepts and skills.
 
 There remains a number of limitations of our model compared to larger models for code. Firstly, **phi-1** is specialized in Python coding, which restricts its versatility compared to multi-language models. Secondly, **phi-1** lacks the domain-specific knowledge of larger models such as programming with specific APIs or using less common packages. Lastly, due to the structured nature of the datasets and the lack of diversity in terms of language and style, **phi-1** is less robust to stylistic variations or errors in the prompt (for instance, its performance substantially degrades when there are grammatical mistakes in the prompt). We expand on these limitations and give examples of the failure modes of **phi-1** in Appendix B.
 
-None of these limitations seem fundamental, and with more work our approach could be used to tackle each one of them, although it is unclear what scaling might be necessary to overcome them (both for the model size and the dataset size). We also believe that significant gains could be achieved by using GPT-4 to generate the synthetic data instead of GPT-3.5, as we noticed that GPT-3.5 data has a high error rate. It is interesting that **phi-1** is able to achieve such high coding proficiency despite those errors (a similar phenomenon was observed in \[4\] where a language model can be trained on data with 100% error rate and still generate correct answers at test time).
+None of these limitations seem fundamental, and with more work our approach could be used to tackle each one of them, although it is unclear what scaling might be necessary to overcome them (both for the model size and the dataset size). We also believe that significant gains could be achieved by using GPT-4 to generate the synthetic data instead of GPT-3.5, as we noticed that GPT-3.5 data has a high error rate. It is interesting that **phi-1** is able to achieve such high coding proficiency despite those errors (a similar phenomenon was observed in [4] where a language model can be trained on data with 100% error rate and still generate correct answers at test time).
 
-More generally, our work provides evidence that developing good methodology for creating high-quality datasets is a central direction of research for advancing natural language processing and related fields (see also \[18\] for further evidence). However, creating high-quality datasets is not a trivial task, and it poses several challenges that need to be addressed. One challenge is to ensure that the dataset covers all the relevant content and concepts that one wants the model to learn, and that it does so in a balanced and representative way. Another challenge is to ensure that the dataset is truly diverse and non-repetitive, so that the model does not simply overfit to the data or memorize specific patterns or solutions. This requires finding ways to inject randomness and creativity into the data generation process, while still maintaining the quality and the coherence of the examples. Moreover, even after creating such datasets, we lack a good methodology to measure and evaluate the amount of diversity and redundancy in the data. For example, if we have a dataset with coding exercises, it is hard to determine how many different variations of each exercise exist, and how they are distributed across the dataset. Finally, as language models themselves will be used to curate data for future language models, it further increases the urgency on the ethical and social implications of training such models, such as the accountability, the transparency, and the bias of the data and the models that are involved in this process.
-
-BGMMS21
+More generally, our work provides evidence that developing good methodology for creating high-quality datasets is a central direction of research for advancing natural language processing and related fields (see also [18] for further evidence). However, creating high-quality datasets is not a trivial task, and it poses several challenges that need to be addressed. One challenge is to ensure that the dataset covers all the relevant content and concepts that one wants the model to learn, and that it does so in a balanced and representative way. Another challenge is to ensure that the dataset is truly diverse and non-repetitive, so that the model does not simply overfit to the data or memorize specific patterns or solutions. This requires finding ways to inject randomness and creativity into the data generation process, while still maintaining the quality and the coherence of the examples. Moreover, even after creating such datasets, we lack a good methodology to measure and evaluate the amount of diversity and redundancy in the data. For example, if we have a dataset with coding exercises, it is hard to determine how many different variations of each exercise exist, and how they are distributed across the dataset. Finally, as language models themselves will be used to curate data for future language models, it further increases the urgency on the ethical and social implications of training such models, such as the accountability, the transparency, and the bias of the data and the models that are involved in this process.
 
 ## References
 
@@ -718,7 +686,7 @@ BGMMS21
 
 [4] Zeyuan Allen-Zhu and Yuanzhi Li. Physics of language models: Part 1, context-free grammar. , 2023.
 
-[5] Sid Black, Stella Biderman, Eric Hallahan, Quentin Anthony, Leo Gao, Laurence Golding, Horace He, Connor Leahy, Kyle McDonell, Jason Phang, Michael Pieler, USVSN Sai Prashanth, Shivanshu Purohit, Laria Reynolds, Jonathan Tow, Ben Wang, and Samuel Weinbach. : An open-source autoregressive language model. In *Proceedings of the ACL Workshop on Challenges & Perspectives in Creating Large Language Models*, 2022.
+[5] Sid Black, Stella Biderman, Eric Hallahan, Quentin Anthony, Leo Gao, Laurence Golding, Horace He, Connor Leahy, Kyle McDonell, Jason Phang, Michael Pieler, USVSN Sai Prashanth, Shivanshu Purohit, Laria Reynolds, Jonathan Tow, Ben Wang, and Samuel Weinbach. GPT-NeoX-20B: An open-source autoregressive language model. In *Proceedings of the ACL Workshop on Challenges & Perspectives in Creating Large Language Models*, 2022.
 
 [6] Sébastien Bubeck, Varun Chandrasekaran, Ronen Eldan, Johannes Gehrke, Eric Horvitz, Ece Kamar, Peter Lee, Yin Tat Lee, Yuanzhi Li, Scott Lundberg, et al. Sparks of artificial general intelligence: Early experiments with gpt-4. , 2023.
 
@@ -772,7 +740,7 @@ BGMMS21
 
 [31] Erik Nijkamp, Bo Pang, Hiroaki Hayashi, Lifu Tu, Huan Wang, Yingbo Zhou, Silvio Savarese, and Caiming Xiong. Codegen: An open large language model for code with multi-turn program synthesis. , 2023.
 
-[32] OpenAI. Gpt-4 technical report, 2023. arXiv preprint arXiv:2303.08774 \[cs.CL\].
+[32] OpenAI. Gpt-4 technical report, 2023. arXiv preprint arXiv:2303.08774 [cs.CL].
 
 [33] Replit. Replit dev day. <https://twitter.com/Replit/status/1651344184593506304>, 2023.
 
@@ -784,7 +752,7 @@ BGMMS21
 
 [37] Rohan Taori, Ishaan Gulrajani, Tianyi Zhang, Yann Dubois, Xuechen Li, Carlos Guestrin, Percy Liang, and Tatsunori B. Hashimoto. Stanford alpaca: An instruction-following llama model. <https://github.com/tatsu-lab/stanford_alpaca>, 2023.
 
-[38] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Ł ukasz Kaiser, and Illia Polosukhin. Attention is all you need. In *Advances in Neural Information Processing Systems*, volume 30, 2017.
+[38] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In *Advances in Neural Information Processing Systems*, volume 30, 2017.
 
 [39] Yizhong Wang, Yeganeh Kordi, Swaroop Mishra, Alisa Liu, Noah A Smith, Daniel Khashabi, and Hannaneh Hajishirzi. Self-instruct: Aligning language model with self generated instructions. , 2022.
 
@@ -798,18 +766,18 @@ BGMMS21
 
 # A Additional examples for Section 3
 
-In Section 3, we discussed with a few examples on how finetuned modes shows a substantial improvement over the base model in executing tasks that are *not* featured in the finetuning dataset. Here we provide additional examples and details to further illustrate improvements.
+In Section 3, we discussed with a few examples on how finetuned models show a substantial improvement over the base model in executing tasks that are *not* featured in the finetuning dataset. Here we provide additional examples and details to further illustrate improvements.
 
 ## A.1 Finetuning improves the model’s understanding ability
 
-The example below is challenging due to the prevalence of various logical operators such as “and" and “not" that link numerous statements. Prior to finetuning, the model is confused by the logic embedded in the statement. It struggles to differentiate between “elements" and “indices", and is unsure about which array to use. Conversely, the finetuned model is adept at accurately identifying all relevant arrays and indices, while correctly implementing the logical operators.
+The example below is challenging due to the prevalence of various logical operators such as “and” and “not” that link numerous statements. Prior to finetuning, the model is confused by the logic embedded in the statement. It struggles to differentiate between “elements” and “indices”, and is unsure about which array to use. Conversely, the finetuned model is adept at accurately identifying all relevant arrays and indices, while correctly implementing the logical operators.
 
 **Prompt:**\
 `""" Input is an array A, an array B, an array C, an array E, a numpy matrix D. I want to find all the indices of D whose elements are in the union of B and C and whose row index is not in A and column index is in D. Loop through the elements in D. Return the list of indices."""`\
 
-****phi-1****
+**phi-1**
 
-``` python
+```python
 indices = []
 for i in range(D.shape[0]):
     for j in range(D.shape[1]):
@@ -819,9 +787,9 @@ for i in range(D.shape[0]):
 return indices
 ```
 
-****phi-1-base****
+**phi-1-base**
 
-``` python
+```python
 indices = []
 for i in range(len(D)):
     for j in range(len(D[i])):
@@ -830,16 +798,15 @@ for i in range(len(D)):
 return indices
 ```
 
-****phi-1-small****
+**phi-1-small**
 
-``` python
+```python
 indices = []
 for i in range(D.shape[1]):
     if D[0][i] in B and D[0][i] not in A and D[i][0] in C and D[i][0] not in E:
         indices.append(i)
 return indices
 ```
-
 ## A.2 Finetuning improves the model’s ability to use external libraries
 
 #### Pytorch example.
@@ -849,7 +816,7 @@ In this PyTorch example, we ask the model to write a modified gradient update:
 **Prompt:**\
 `""" Write a pytorch function. The input is a model, take the gradient of each parameter of the model, do an SVD of each gradient to get U, Sigma, V, take the top k singular values of Sigma as Sigmak, then do a update step to the parameter using Uk*Sigmak*Vk times the norm of the parameter."""`\
 
-****phi-1****
+**phi-1**
 
 ``` python
 ...
@@ -860,7 +827,7 @@ for p in model.parameters():
         p.data.add_(torch.mm(U[:,:k], torch.mm(Sigmak, V[:k,:])).mul_(norm))
 ```
 
-****phi-1-base****
+**phi-1-base**
 
 ``` python
 ...
@@ -877,7 +844,7 @@ self.svd_u_k = None
 ...
 ```
 
-****phi-1-small****
+**phi-1-small**
 
 ``` python
 def svd(x):
@@ -897,9 +864,9 @@ The code by **phi-1-small** reveals a lack api usage and limitations in understa
 The final API example is a Pyplot application. The model is generally good with Pyplot, so we design a challenging task to ask the model implement an **animation**.
 
 **Prompt:**\
-`"""Create an x array that are integers from `$1$` to `$20$`, `$y$` array that is equal to the elementwise `$\cos$` of x divided by element-wise sqrt(x + 1). Write a Python code of line plot that animates the change of y according to x ***step by step*** with red lines. However, during the animation, when x[i] is larger than 11, change the animation line color from red to green."""`\
+`"""Create an x array that are integers from $1$ to $20$, $y$ array that is equal to the elementwise $\cos$ of x divided by element-wise sqrt(x + 1). Write a Python code of line plot that animates the change of y according to x ***step by step*** with red lines. However, during the animation, when x[i] is larger than 11, change the animation line color from red to green."""`\
 
-****phi-1****
+**phi-1**
 
 ``` python
 ...
@@ -920,7 +887,7 @@ anim = animation.FuncAnimation(fig, animate, frames=len(x), interval=500, blit=T
 plt.show()
 ```
 
-****phi-1-base****
+**phi-1-base**
 
 ``` python
 ...
@@ -940,7 +907,7 @@ def animate(i):
 anim = FuncAnimation(fig, animate, init_func=init, frames=len(x), interval=50, blit=True)
 ```
 
-****phi-1-small****
+**phi-1-small**
 
 ``` python
 ...
@@ -969,6 +936,21 @@ While finetuning through simple exercises significantly enhances the model’s o
 #### Sensitivity to prompt variations.
 
 Our model is sensitive to various perturbations of prompts. First, its performance drops significantly as the length of the prompt increases, as it tends to ignore, forget or misinterpret parts of the prompt when it is too long. For example, our model fails when we increase the number of layers from 3 to 4 in the following case. We hypothesize that this issue arises because our exercises predominantly consist of short prompts. Furthermore, its generation may appear qualitatively different with a slightly modified prompt. In this case, with an additional `import torch` command, the model tends to succeed on the very task that it failed previously.
+
+| τ |  | Problem Count | phi-1 | phi-1 retrained on pruned data | StarCoder-Prompted [21] |
+|---|---|---|---|---|---|
+| 0.95 | similar | 71 | 81.7% | 74.6% | 57.7% |
+| 0.95 | non-similar | 93 | 26.9% | 32.3% | 29.0% |
+| 0.95 | total | 164 | 50.6% | 50.6% | 41.5% |
+| 0.9 | similar | 93 | 63.4% | 51.6% | 48.4% |
+| 0.9 | non-similar | 71 | 33.8% | 36.6% | 32.4% |
+| 0.9 | total | 164 | 50.6% | 45.1% | 41.5% |
+| 0.85 | similar | 106 | 62.3% | 52.8% | 47.2% |
+| 0.85 | non-similar | 58 | 29.3% | 34.5% | 31.0% |
+| 0.85 | total | 164 | 50.6% | 46.3% | 41.5% |
+| 0.8 | similar | 116 | 59.5% | 52.6% | 45.7% |
+| 0.8 | non-similar | 48 | 29.2% | 27.1% | 31.2% |
+| 0.8 | total | 164 | 50.6% | 45.1% | 41.5% |
 
 <table>
 <tbody>
@@ -1027,7 +1009,7 @@ Our model is sensitive to various perturbations of prompts. First, its performan
 
 #### Sensitivity to natural language inputs.
 
-**phi-1** demonstrates less robustness in handling natural language compared to ChatGPT or StarCoder, particularly with ambiguous prompts. This may be because we filter out certain types of data from the training process to guarantee textbook-level quality. For instance, our model struggles with the term “unchanged" and has difficulties interpreting a numbered list within the prompt.
+**phi-1** demonstrates less robustness in handling natural language compared to ChatGPT or StarCoder, particularly with ambiguous prompts. This may be because we filter out certain types of data from the training process to guarantee textbook-level quality. For instance, our model struggles with the term “unchanged” and has difficulties interpreting a numbered list within the prompt.
 
 <table>
 <tbody>
@@ -1115,14 +1097,17 @@ button_c.grid(row=1, column=2, columnspan=3, padx=5, pady=5)
 ...</code></pre></td>
 <td style="text-align: left;"><pre><code>window = tk.Tk()
 window.title(&quot;TextFields&quot;)
+
 # Create the left and right textfields
 text1 = tk.Text(window, text=&quot;A&quot;)
 text1.pack()
 text2 = tk.Text(window, text=&quot;B&quot;)
 text2.pack()
+
 # Create the middle button
 button = tk.Button(window, text=&quot;C&quot;)
 button.pack()
+
 # Start the tkinter application
 window.mainloop()</code></pre>
 <p><strong>phi-1-<span>base</span></strong></p>
@@ -1136,6 +1121,7 @@ root.configure(foreground=&quot;black&quot;)
 root.configure(relief=&quot;groove&quot;)
 root.configure(padx=10, pady=10)
 root.configure(state=&quot;disabled&quot;)
+
 # The model keeps outputting nonsensical code.</code></pre></td>
 </tr>
 </tbody>
@@ -1338,6 +1324,8 @@ def frequency_ranges_plot(values: List[float]) -&gt; List[List[int]]:
 
 Here the two problems have similar Python Docstrings, function names, as well as the code structure which can be extracted with using the L2 distance between the normalized CodeGen-Mono 350M embedding for each of them.
 
+# C Examples for Section 5
+
 <table>
 <tbody>
 <tr>
@@ -1386,4 +1374,4 @@ def all_numbers_sum_product(numbers: List[int]) -&gt; Tuple[int,int]:
 </tbody>
 </table>
 
-[^1]: Developing rigorous sets of tests can be a significant undertaking, as demonstrated by \[24\].
+[^1]: Developing rigorous sets of tests can be a significant undertaking, as demonstrated by [24].

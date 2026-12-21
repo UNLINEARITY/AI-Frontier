@@ -10,9 +10,9 @@ arxiv_main_tex: main.tex
 ---
 # VACE: All-in-One Video Creation and Editing
 
-Zeyinzi JiangZhen Han$^*$ Chaojie Mao$^*$ $^\dagger$ Jingfeng Zhang Yulin Pan Yu Liu\
-\
-Tongyi Lab, Alibaba Group\
+Zeyinzi Jiang Zhen Han<sup>*</sup> Chaojie Mao<sup>*</sup><sup>†</sup> Jingfeng Zhang Yulin Pan Yu Liu
+
+Tongyi Lab, Alibaba Group
 
 **Abstract**
 
@@ -20,21 +20,21 @@ Diffusion Transformer has demonstrated powerful capability and scalability in ge
 
 # 1 Introduction
 
-In recent years, the domain of visual generation tasks has witnessed remarkable advancements, driven in particular by the rapid evolution of diffusion models \[25, 57, 56, 24, 53, 48, 54\]. Beyond the early foundational pre-trained models for text-to-image \[16, 7, 33\] or text-to-video \[22, 64, 9\] generation in the field, there has been a proliferation of downstream tasks and applications, such as repainting \[3, 82\], editing \[42, 4, 75, 68, 70\], controllable generation \[76, 30\], frame reference generation \[73, 20\], and ID-referenced video synthesis \[47, 11, 74, 35\]. This array of developments highlights the dynamic and complex nature of the visual generation field. To enhance task flexibility and reduce the overhead associated with deploying multiple models, researchers have begun to focus on constructing unified model architectures \[63, 12\] (e.g. , ACE \[23, 41\] and OmniGen \[71\]), aiming to integrate different tasks into a single image model, facilitating the creation of various application workflows while maintaining simplicity in usage. In the field of video, due to the collaborative transformations in both temporal and spatial dimensions, leveraging a unified model can present endless possibilities for video creation. However, leveraging diverse input modalities and ensuring spatiotemporal consistency are still chanlleging for unified video generation and editing.
+In recent years, the domain of visual generation tasks has witnessed remarkable advancements, driven in particular by the rapid evolution of diffusion models [25, 57, 56, 24, 53, 48, 54]. Beyond the early foundational pre-trained models for text-to-image [16, 7, 33] or text-to-video [22, 64, 9] generation in the field, there has been a proliferation of downstream tasks and applications, such as repainting [3, 82], editing [42, 4, 75, 68, 70], controllable generation [76, 30], frame reference generation [73, 20], and ID-referenced video synthesis [47, 11, 74, 35]. This array of developments highlights the dynamic and complex nature of the visual generation field. To enhance task flexibility and reduce the overhead associated with deploying multiple models, researchers have begun to focus on constructing unified model architectures [63, 12] (e.g. , ACE [23, 41] and OmniGen [71]), aiming to integrate different tasks into a single image model, facilitating the creation of various application workflows while maintaining simplicity in usage. In the field of video, due to the collaborative transformations in both temporal and spatial dimensions, leveraging a unified model can present endless possibilities for video creation. However, leveraging diverse input modalities and ensuring spatiotemporal consistency are still chanlleging for unified video generation and editing.
 
-We propose **`VACE`**, an all-in-one model for video creation and editing that performs tasks including reference-to-video generation, video-to-video editing, masked video-to-video editing, and free composition of these tasks, as illustrated in  Fig. 1. On one hand, the aggregation of various capabilities reduces the costs of service deployment and user interaction. On the other hand, by combining the capabilities of different tasks within a single model, it addresses challenges faced by existing video generation models such as controllable generation of long videos, multi-condition and reference based generation, and continuous video editing, thereby empowering users with greater creativity. To achieve this, we utilize the current mainstream Diffusion Transformers (DiTs) structure as the foundational video framework and pre-trained text-to-video generation models \[22, 64\], which provides better basic capabilities and scalability for handling long video sequences. Specifically, `VACE` takes into account the needs of different tasks during its construction and designs a unified interface, dubbed the Video Condition Unit (VCU), which integrates multiple modalities such as images or videos for editing, references, and masks. Furthermore, to differentiate the visual modality information in editing and reference tasks, we introduce the concept decoupling strategy, enabling the model to understand what aspects need to be retained and what should be modified. Meanwhile, by employing a pluggable Context Adapter structure, concepts from different tasks (e.g. , the areas or ranges of editing or reference) are injected into the model through collaborative spatiotemporal representation, enabling it to possess the capability of adaptive processing for unified tasks.
+We propose **`VACE`**, an all-in-one model for video creation and editing that performs tasks including reference-to-video generation, video-to-video editing, masked video-to-video editing, and free composition of these tasks, as illustrated in  Fig. 1. On one hand, the aggregation of various capabilities reduces the costs of service deployment and user interaction. On the other hand, by combining the capabilities of different tasks within a single model, it addresses challenges faced by existing video generation models such as controllable generation of long videos, multi-condition and reference based generation, and continuous video editing, thereby empowering users with greater creativity. To achieve this, we utilize the current mainstream Diffusion Transformers (DiTs) structure as the foundational video framework and pre-trained text-to-video generation models [22, 64], which provides better basic capabilities and scalability for handling long video sequences. Specifically, `VACE` takes into account the needs of different tasks during its construction and designs a unified interface, dubbed the Video Condition Unit (VCU), which integrates multiple modalities such as images or videos for editing, references, and masks. Furthermore, to differentiate the visual modality information in editing and reference tasks, we introduce the concept decoupling strategy, enabling the model to understand what aspects need to be retained and what should be modified. Meanwhile, by employing a pluggable Context Adapter structure, concepts from different tasks (e.g. , the areas or ranges of editing or reference) are injected into the model through collaborative spatiotemporal representation, enabling it to possess the capability of adaptive processing for unified tasks.
 
 Due to the lack of existing multi-task benchmarks in video synthesis, we construct a dataset of 480 evaluation samples containing 12 different tasks, while evaluating the performance of the `VACE` unified model by comparing it with existing specialized models. Experimental results demonstrate that our framework exhibits sufficient competitiveness in both quantitative and qualitative analyses. To the best of our knowledge, we are the first all-in-one model based on the video DiT architecture that concurrently supports such a wide range of tasks. Notably, this innovative framework allows for the compositional expansion of base tasks, enabling the construction of scenarios such as long video re-rendering, which provides a versatile and efficient solution for video synthesis, opening new possibilities for user-side video content creation and editing.
 
 ![](images/4ce2288daf05479892ab89eaba77f9735e0b7c7807969c7957f9182e8ddd9df7.webp)
 
-Figure 2: **Task categories covered by <span>`VACE`</span>.** Four basic tasks can be combined to create a vast number of possibilities.
+Figure 2: **Task categories covered by `VACE`.** Four basic tasks can be combined to create a vast number of possibilities.
 
 # 2 Related Work
 
-**Visual Generation and Editing.** With the rapid development of image \[2, 58, 59, 16, 7, 18\] and video \[77, 73, 22, 32\] generation models, they are being used to create high-quality visual content and are widely applied in fields such as advertising, film special effects, game development, and animation production \[43, 45, 13, 55, 44\]. Meanwhile, to meet the diverse needs of visual media production and to enhance efficiency and quality, precise generation and editing methods have emerged. Models are required to perform generative creation based on multimodal inputs, such as depth, structure, pose, scene, and characters. According to the purposes of the input conditions, we can categorize them into two types: editing of the input and concept-guided re-creation. A significant portion of the work, such as ControlNet \[76\], ControlVideo, Composer \[26\], VideoComposer \[68\], and SCEdit \[30\], focuses on single-condition editing and multi-condition composite editing based on temporal and spatial alignment conditions. Additionally, some works that focus on interactive local editing scenarios, such as DragGAN \[46\] and MagicBrush \[75\]. Methods that guide generation based on semantic information from the input, such as Cone \[38\], Cone2 \[39\], InstantID \[67\], and PuLID \[21\], can achieve conceptual understanding of the input and inject it into the model for creative purposes.
+**Visual Generation and Editing.** With the rapid development of image [2, 58, 59, 16, 7, 18] and video [77, 73, 22, 32] generation models, they are being used to create high-quality visual content and are widely applied in fields such as advertising, film special effects, game development, and animation production [43, 45, 13, 55, 44]. Meanwhile, to meet the diverse needs of visual media production and to enhance efficiency and quality, precise generation and editing methods have emerged. Models are required to perform generative creation based on multimodal inputs, such as depth, structure, pose, scene, and characters. According to the purposes of the input conditions, we can categorize them into two types: editing of the input and concept-guided re-creation. A significant portion of the work, such as ControlNet [76], ControlVideo, Composer [26], VideoComposer [68], and SCEdit [30], focuses on single-condition editing and multi-condition composite editing based on temporal and spatial alignment conditions. Additionally, some works that focus on interactive local editing scenarios, such as DragGAN [46] and MagicBrush [75]. Methods that guide generation based on semantic information from the input, such as Cone [38], Cone2 [39], InstantID [67], and PuLID [21], can achieve conceptual understanding of the input and inject it into the model for creative purposes.
 
-**Task-unified Visual Generative Model.** As the complexity and diversity of user creations increase, relying solely on a single model or a complicated chain of multiple models can no longer provide a convenient and efficient path for implementing creative ideas. In image generation, a unified generation and editing framework has begun to emerge, allowing for more flexible creative approaches. Methods such as UltraEdit \[81\] and SEED-Data-Edit \[19\] provide general-purpose editing datasets, while techniques like InstructPix2Pix \[4\], MagicBrush \[61\], and CosXL \[60\] offer general instruction-based editing features. Additionally, methods like UniControl \[50\] and UNIC-Adapter \[15\] have unified controllable generation. Further advancements have led to the development of ACE \[23, 41\], OmniGen \[71\], OmniControl \[63\], and UniReal \[12\], which expand the scope of tasks by providing flexible controllable generation, local editing, and reference-guided generation. In the video domain, due to the increased difficulty of generation, approaches often manifest as single-task single-model frameworks, offering capabilities for editing or reference generation, as seen in Video-P2P \[37\], MagicEdit \[34\], MotionCtrl \[69\], Magic Mirror \[80\], and Phantom \[35\]. `VACE` aims to fill the gap for a unified model within the video domain, providing possibilities for complex creative scenarios.
+**Task-unified Visual Generative Model.** As the complexity and diversity of user creations increase, relying solely on a single model or a complicated chain of multiple models can no longer provide a convenient and efficient path for implementing creative ideas. In image generation, a unified generation and editing framework has begun to emerge, allowing for more flexible creative approaches. Methods such as UltraEdit [81] and SEED-Data-Edit [19] provide general-purpose editing datasets, while techniques like InstructPix2Pix [4], MagicBrush [61], and CosXL [60] offer general instruction-based editing features. Additionally, methods like UniControl [50] and UNIC-Adapter [15] have unified controllable generation. Further advancements have led to the development of ACE [23, 41], OmniGen [71], OmniControl [63], and UniReal [12], which expand the scope of tasks by providing flexible controllable generation, local editing, and reference-guided generation. In the video domain, due to the increased difficulty of generation, approaches often manifest as single-task single-model frameworks, offering capabilities for editing or reference generation, as seen in Video-P2P [37], MagicEdit [34], MotionCtrl [69], Magic Mirror [80], and Phantom [35]. `VACE` aims to fill the gap for a unified model within the video domain, providing possibilities for complex creative scenarios.
 
 # 3 Method
 
@@ -71,11 +71,15 @@ Table 1: The formal representation of frames ($F$s) and masks ($M$s) under the f
 
 ![](images/52821fa536da230a12f7571b22ac5db573e75f96bc09e21c5558f7772aad0f83.webp)
 
-Figure 3: **Overview of <span>`VACE`</span> Framework.** Frames and masks are tokenized through Concept Decoupling, Context Latent Encode and Context Embedder. To achieve training with VCU as input, we employ two strategies, (a) Fully Fine-tuning and (b) Context Adapter Tuning. The latter converges faster and supports pluggable features.
+Figure 3: **Overview of `VACE` Framework.** Frames and masks are tokenized through Concept Decoupling, Context Latent Encode and Context Embedder. To achieve training with VCU as input, we employ two strategies, (a) Fully Fine-tuning and (b) Context Adapter Tuning. The latter converges faster and supports pluggable features.
 
-We propose an input paradigm, Video Condition Unit (VCU) to unify diverse input conditions into textual input, frame sequence, and mask sequence. A VCU can be denoted as $$\begin{equation}
-   V=[T;F;M],
-\end{equation}$$ where $T$ is a text prompt, while $F$ and $M$ are sequences of context video frames $\{u_1,u_2,...,u_n\}$ and masks $\{m_1,m_2,...,m_n\}$ respectively. Here, $u$ is in RGB space, normalized to $[-1, 1]$ and $m$ is binary, in which “1"s and “0"s symbolize where to edit or not. $F$ and $M$ are aligned both in spatial size $h \times w$ and temporal size $n$. In T2V, no context frame or mask is required. To keep generality, we assign default value $0_{h \times w}$ to each $u$ denoting empty input, and set every $m$ to $1_{h \times w}$ meaning that all these 0-valued pixels are about to be re-generated. For R2V, additional reference frames $r_i$ are inserted in front of the default frame sequence, while all-zero masks $0_{h \times w}$ are inserted in front of the mask sequence. These all-zero masks mean that the corresponding frames should be kept unchanged. In V2V, context frame sequence is the input video frames and context mask is a sequence of $1_{h \times w}$. For MV2V, both context video and mask are required. The formal mathematical representations are shown in  Table 1.
+We propose an input paradigm, Video Condition Unit (VCU) to unify diverse input conditions into textual input, frame sequence, and mask sequence. A VCU can be denoted as
+
+$$
+V=[T;F;M],
+$$
+
+where $T$ is a text prompt, while $F$ and $M$ are sequences of context video frames $\{u_1,u_2,...,u_n\}$ and masks $\{m_1,m_2,...,m_n\}$ respectively. Here, $u$ is in RGB space, normalized to $[-1, 1]$ and $m$ is binary, in which “1"s and “0"s symbolize where to edit or not. $F$ and $M$ are aligned both in spatial size $h \times w$ and temporal size $n$. In T2V, no context frame or mask is required. To keep generality, we assign default value $0_{h \times w}$ to each $u$ denoting empty input, and set every $m$ to $1_{h \times w}$ meaning that all these 0-valued pixels are about to be re-generated. For R2V, additional reference frames $r_i$ are inserted in front of the default frame sequence, while all-zero masks $0_{h \times w}$ are inserted in front of the mask sequence. These all-zero masks mean that the corresponding frames should be kept unchanged. In V2V, context frame sequence is the input video frames and context mask is a sequence of $1_{h \times w}$. For MV2V, both context video and mask are required. The formal mathematical representations are shown in  Table 1.
 
 VCU can also support task composition. For example, the context frames of reference-inpainting task are $\{r_1, r_2,...,r_l, u_1,u_2,...,u_n\}$ and the context masks are $\{0_{h \times w}\} \times l + \{m_1,m_2,...,m_n\}$. In this case, users can modify $l$ objects in the video and regenerate based on the provided reference images. For another example, users only has a scribble image and wants to generate a video begining with the contents described by this scribble image, which is a scribble-based video extension task. The context frames are $\{u\}+\{0_{h \times w}\} \times (n-1)$ and the context masks are $\{1_{h \times w}\} \times n$. In this way, we can achieve multi-condition and reference control generation for long videos.
 
@@ -93,7 +97,7 @@ We restructure the DiT model for `VACE`, as shown in  Fig. 3, aiming to support
 
 ### 3.3.2 Fully Fine-Tuning and Context Adapter Tuning
 
-To achieve training with VCU as input, a simple methodology is fully fine-tuning the whole DiT model, as shown in  Fig. 3a. Context tokens are added together with noisy tokens $X$, and all the parameters in DiT and the newly introduced Context Embedder will be updated during training. To aviod fully fine-tuning and achieve faster convergence, as well as to establish a pluggable feature with the foundation model, we also propose another methodology processing the context token in a Res-Tuning \[29\] manner, as shown in  Fig. 3b. Particularly, we select and copy several Transformer Blocks from the original DiT, forming a distributed and cascade-type Context Blocks. The original DiT processes video tokens and text tokens, while the newly added Transformer Blocks processes context tokens and text tokens. The output of each Context Block is inserted back to the DiT blocks as an addictive signal, to assist the main branch in performing generation and editing tasks. In this manner, the parameters of DiT are frozen. Only the Context Embedder and Context Blocks are trainable.
+To achieve training with VCU as input, a simple methodology is fully fine-tuning the whole DiT model, as shown in  Fig. 3a. Context tokens are added together with noisy tokens $X$, and all the parameters in DiT and the newly introduced Context Embedder will be updated during training. To aviod fully fine-tuning and achieve faster convergence, as well as to establish a pluggable feature with the foundation model, we also propose another methodology processing the context token in a Res-Tuning [29] manner, as shown in  Fig. 3b. Particularly, we select and copy several Transformer Blocks from the original DiT, forming a distributed and cascade-type Context Blocks. The original DiT processes video tokens and text tokens, while the newly added Transformer Blocks processes context tokens and text tokens. The output of each Context Block is inserted back to the DiT blocks as an addictive signal, to assist the main branch in performing generation and editing tasks. In this manner, the parameters of DiT are frozen. Only the Context Embedder and Context Blocks are trainable.
 
 # 4 Datasets
 
@@ -531,13 +535,13 @@ To achieve training with VCU as input, a simple methodology is fully fine-tuning
 
 To obtain an all-in-one model, the diversity and complexity of the required data construction also increase. Existing common text-to-video and image-to-video tasks only require constructing pairs of text and video. However, for the tasks in `VACE`, the modalities need to be further expanded to include target videos, source videos, local masks, reference and more. To efficiently and rapidly acquire data for various tasks, it is imperative to maintain video quality while also conducting instance-level analysis and understanding of the video data.
 
-To achieve this, we first analyze the video data itself by performing shot slicing and preliminarily filtering out data based on resolution, aesthetic score, and motion amplitude. Next, we label the first frame of the video using RAM \[78\] and combine it with Grounding DINO \[36\] for detection, utilizing the localization results to perform secondary filtering on videos with target areas that are either too small or too large. Furthermore, we employ the propagate operation of SAM2 \[52\] for video segmentation to obtain instance-level information across the video. Leveraging the results of video segmentation, we filter instances in the temporal dimension by calculating the effective frame ratio based on the mask area threshold.
+To achieve this, we first analyze the video data itself by performing shot slicing and preliminarily filtering out data based on resolution, aesthetic score, and motion amplitude. Next, we label the first frame of the video using RAM [78] and combine it with Grounding DINO [36] for detection, utilizing the localization results to perform secondary filtering on videos with target areas that are either too small or too large. Furthermore, we employ the propagate operation of SAM2 [52] for video segmentation to obtain instance-level information across the video. Leveraging the results of video segmentation, we filter instances in the temporal dimension by calculating the effective frame ratio based on the mask area threshold.
 
-In the actual training process, the construction for different tasks also needs to be tailored according to the characteristics of each task: **1)** For some controllable video generation tasks, we pre-extract depth \[51\], scribble \[6\], pose \[5, 72\], and optical flow \[65\] from the filtered videos. For gray and layout tasks, we create data on the fly. **2)** For repainting tasks, random instances from the videos can be masked for inpainting, while the inverse of the mask enables the construction of outpainting data. Augmentation of the masks \[62\] allows for unconditional inpainting. **3)** In the case of extension tasks, we extract key frames such as the first frame, last frame, frames from both ends, random frames, and segments from both ends to support a wider variety of extension types. **4)** For reference tasks, we can extract several face or object instances from the videos and apply offline or online augmentation operations to create paired data. Notably, we randomly combine all the previously mentioned tasks for training to accommodate a broader range of model application scenarios. Additionally, for all operations involving masks, we perform arbitrary augmentation to satisfy various granular local generation requirements.
+In the actual training process, the construction for different tasks also needs to be tailored according to the characteristics of each task: **1)** For some controllable video generation tasks, we pre-extract depth [51], scribble [6], pose [5, 72], and optical flow [65] from the filtered videos. For gray and layout tasks, we create data on the fly. **2)** For repainting tasks, random instances from the videos can be masked for inpainting, while the inverse of the mask enables the construction of outpainting data. Augmentation of the masks [62] allows for unconditional inpainting. **3)** In the case of extension tasks, we extract key frames such as the first frame, last frame, frames from both ends, random frames, and segments from both ends to support a wider variety of extension types. **4)** For reference tasks, we can extract several face or object instances from the videos and apply offline or online augmentation operations to create paired data. Notably, we randomly combine all the previously mentioned tasks for training to accommodate a broader range of model application scenarios. Additionally, for all operations involving masks, we perform arbitrary augmentation to satisfy various granular local generation requirements.
 
 ## 4.2 VACE-Benchmark
 
-Significant progress has been made in the field of video generation. However, a scientific and thorough evaluation of the performance of these models remains an urgent issue that needs to be addressed. VBench \[27\] and VBench++ \[28\] have established a precise evaluation framework for text-to-video and image-to-video tasks through an extensive assessment suite and dimensional design. Nevertheless, as the video generation ecosystem continues to evolve, more derivative tasks have begun to emerge, such as video reference generation and video editing, for which a comprehensive benchmark is still lacking. To address this gap, we propose `VACE-Benchmark` to evaluate various downstream tasks related to video in a systematic manner.
+Significant progress has been made in the field of video generation. However, a scientific and thorough evaluation of the performance of these models remains an urgent issue that needs to be addressed. VBench [27] and VBench++ [28] have established a precise evaluation framework for text-to-video and image-to-video tasks through an extensive assessment suite and dimensional design. Nevertheless, as the video generation ecosystem continues to evolve, more derivative tasks have begun to emerge, such as video reference generation and video editing, for which a comprehensive benchmark is still lacking. To address this gap, we propose `VACE-Benchmark` to evaluate various downstream tasks related to video in a systematic manner.
 
 Starting from the data sources, we recognize that real videos and generated videos may exhibit different performance characteristics during evaluation. Thus, we collected a total of 240 high-quality videos categorized by their sources, encompassing various data types, including text-to-video, inpainting, outpainting, extension, grayscale, depth, scribble, pose, optical flow, layout, reference face, and reference object tasks, with an average of 20 samples for each task. The input modalities include input videos, masks, and reference, and we also provide the original videos to enable further processing by developers based on the specific characteristics of each task. Regarding the data prompts, we supply the original captions of the videos for quantitative assessment, as well as rewritten prompts tailored to the specific tasks to evaluate the models’ creativity.
 
@@ -547,19 +551,19 @@ Starting from the data sources, we recognize that real videos and generated vide
 
 ![](images/959eb7539cdcf62b521fe4f352b7455084f98133c5e7dd9a9da192d1b1aa9bc8.webp)
 
-Figure 4: **Visualization results of compositional tasks.** <span>`VACE`</span> creatively enables reference-, move-, animate-, swap-, and expand-anything.
+Figure 4: **Visualization results of compositional tasks.** `VACE` creatively enables reference-, move-, animate-, swap-, and expand-anything.
 
-**Implementation Details.** `VACE` is trained based on Diffusion Transformers for text-to-video generation at various scales. It utilizes LTX-Video-2B \[22\] for faster generation, while Wan-T2V-14B \[64\] is used specifically for higher-quality outputs, supporting resolutions of up to 720p. The training employs a phased approach. Initially, we focus on foundational tasks such as inpainting and extension, which are considered modal complementary to the pre-trained text-to-video models. This includes the incorporation of masks and the learning of contextual generation in both spatial and temporal dimensions. Next, from a task expansion perspective, we progressively transition from single input reference frames to multiple input reference frames and from single tasks to composite tasks. Finally, we fine-tune the model’s quality using higher-quality data and longer sequences. The input for model training accommodates arbitrary resolutions, dynamic durations, and variable frame rates to support diverse input needs of users.
+**Implementation Details.** `VACE` is trained based on Diffusion Transformers for text-to-video generation at various scales. It utilizes LTX-Video-2B [22] for faster generation, while Wan-T2V-14B [64] is used specifically for higher-quality outputs, supporting resolutions of up to 720p. The training employs a phased approach. Initially, we focus on foundational tasks such as inpainting and extension, which are considered modal complementary to the pre-trained text-to-video models. This includes the incorporation of masks and the learning of contextual generation in both spatial and temporal dimensions. Next, from a task expansion perspective, we progressively transition from single input reference frames to multiple input reference frames and from single tasks to composite tasks. Finally, we fine-tune the model's quality using higher-quality data and longer sequences. The input for model training accommodates arbitrary resolutions, dynamic durations, and variable frame rates to support diverse input needs of users.
 
-**Baselines.** Our goal is to achieve the unification of video creation and editing tasks, and currently, there is no comparable all-in-one video generation model available, which leads us to focus our evaluation on comparing our general model with proprietary task-specific models. Moreover, due to the numerous tasks involved and the lack of open-sourced methods for many of them, we conduct our comparisons on models that are available either offline or online. Specifically for the tasks, we compare the following: **1)** For the I2V task, we examine I2VGenXL \[77\], CogVideoX-I2V \[73\], and LTX-Video-I2V \[22\]; **2)** In the repainting task, we compare the ProPainter \[82\] for removal inpainting, while Follow-Your-Canvas \[8\] and M3DDM \[17\] are compared for outpainting; **3)** For controllable task, we use Control-A-Video \[10\], VideoComposer \[68\], and ControlVideo \[79\] under depth conditions, and compare Text2Video-Zero \[31\], ControlVideo \[79\], and Follow-Your-Pose \[40\] under pose conditions, as well as FLATTEN \[14\] under optical flow conditions; **4)** In reference generation, given the absence of open-sourced models, we compare commercial products Keling1.6 \[1\], Pika2.2 \[49\], and Vidu2.0 \[66\].
+**Baselines.** Our goal is to achieve the unification of video creation and editing tasks, and currently, there is no comparable all-in-one video generation model available, which leads us to focus our evaluation on comparing our general model with proprietary task-specific models. Moreover, due to the numerous tasks involved and the lack of open-sourced methods for many of them, we conduct our comparisons on models that are available either offline or online. Specifically for the tasks, we compare the following: **1)** For the I2V task, we examine I2VGenXL [77], CogVideoX-I2V [73], and LTX-Video-I2V [22]; **2)** In the repainting task, we compare the ProPainter [82] for removal inpainting, while Follow-Your-Canvas [8] and M3DDM [17] are compared for outpainting; **3)** For controllable task, we use Control-A-Video [10], VideoComposer [68], and ControlVideo [79] under depth conditions, and compare Text2Video-Zero [31], ControlVideo [79], and Follow-Your-Pose [40] under pose conditions, as well as FLATTEN [14] under optical flow conditions; **4)** In reference generation, given the absence of open-sourced models, we compare commercial products Keling1.6 [1], Pika2.2 [49], and Vidu2.0 [66].
 
-**Evaluation.** To comprehensively evaluate the performance of various tasks, we employ the `VACE-Benchmark` for assessment. Specifically, we divide the evaluation into automatic scoring and a user study for manual assessment. For the automatic scoring, we utilize select metrics from VBench \[27\] to assess video quality and video consistency, including eight indicators: aesthetic quality, background consistency, dynamic degree, imaging quality, motion smoothness, overall consistency, subject consistency, and temporal flickering. For the manual assessment, we utilize the mean opinion score (MOS) as our evaluation metric, focusing on three aspects: prompt following, temporal consistency, and video quality. In practice, we anonymize the generated data and randomly distribute it to different participants for scoring on a scale from 1 to 5.
+**Evaluation.** To comprehensively evaluate the performance of various tasks, we employ the `VACE-Benchmark` for assessment. Specifically, we divide the evaluation into automatic scoring and a user study for manual assessment. For the automatic scoring, we utilize select metrics from VBench [27] to assess video quality and video consistency, including eight indicators: aesthetic quality, background consistency, dynamic degree, imaging quality, motion smoothness, overall consistency, subject consistency, and temporal flickering. For the manual assessment, we utilize the mean opinion score (MOS) as our evaluation metric, focusing on three aspects: prompt following, temporal consistency, and video quality. In practice, we anonymize the generated data and randomly distribute it to different participants for scoring on a scale from 1 to 5.
 
 ## 5.2 Main Results
 
-**Quantitative Evaluation.** We compare `VACE` comprehensive model based on LTX-Video with task proprietary approaches on `VACE-Benchmark`. For certain tasks, we follow existing methods; for example, although we support generating based on any frame, we conduct comparisons using the first-frame reference approach from current open-source methods to ensure fairness. From  Table 2, we can seen that for the tasks of I2V, inpainting, outpainting, depth, pose, and optical flow, our method demonstrates better performance than other open-source methods across eight indicators of video quality and video consistency, with normalized average metrics showing superior results. Some competing methods can only generate at a resolution of 256, have very short generation durations, and exhibit instability in temporal coherence, resulting in poorer performance on automatic metric calculations. For the R2V task, there is still a certain gap in metrics compared to commercial models for a small-scale model that aims for fast generation, while being comparable to the metrics of Vidu 2.0. According to the results of human user studies, our method consistently performs better in evaluation metrics across multiple tasks, aligning well with user preferences.
+**Quantitative Evaluation.** We compare `VACE` comprehensive model based on LTX-Video with task proprietary approaches on `VACE-Benchmark`. For certain tasks, we follow existing methods; for example, although we support generating based on any frame, we conduct comparisons using the first-frame reference approach from current open-source methods to ensure fairness. From Table 2, we can seen that for the tasks of I2V, inpainting, outpainting, depth, pose, and optical flow, our method demonstrates better performance than other open-source methods across eight indicators of video quality and video consistency, with normalized average metrics showing superior results. Some competing methods can only generate at a resolution of 256, have very short generation durations, and exhibit instability in temporal coherence, resulting in poorer performance on automatic metric calculations. For the R2V task, there is still a certain gap in metrics compared to commercial models for a small-scale model that aims for fast generation, while being comparable to the metrics of Vidu 2.0. According to the results of human user studies, our method consistently performs better in evaluation metrics across multiple tasks, aligning well with user preferences.
 
-**Qualitative Results.** In  Fig. 1, we present the results of the `VACE` single model across various tasks. It is evident that the model achieves a high level of performance in video quality and temporal consistency. Furthermore, in composition tasks shown in  Fig. 4, our model showcases impressive abilities, effectively integrating different modalities and tasks to produce results that cannot be generated by existing single or multiple models, thereby demonstrating its strong potential in the fields of video generation and editing. For example, in the “Move Anything” case, by providing a single input image and a movement trajectory, we are able to precisely move the characters in the scene with specified direction while maintaining coherence and narrative consistency.
+**Qualitative Results.** In Fig. 1, we present the results of the `VACE` single model across various tasks. It is evident that the model achieves a high level of performance in video quality and temporal consistency. Furthermore, in composition tasks shown in Fig. 4, our model showcases impressive abilities, effectively integrating different modalities and tasks to produce results that cannot be generated by existing single or multiple models, thereby demonstrating its strong potential in the fields of video generation and editing. For example, in the "Move Anything" case, by providing a single input image and a movement trajectory, we are able to precisely move the characters in the scene with specified direction while maintaining coherence and narrative consistency.
 
 ## 5.3 Ablation Studies
 
@@ -583,11 +587,11 @@ Figure 5: **Ablation Studies** of the `VACE` regarding structures, hyperparamete
 
 To better understand the impact of different independent modules on a unified video generation framework, we conducted a series of systematic comparative experiments based on the LTX-Video model to achieve a better model structure and configuration. To accurately assess the different experimental settings, we sample 250 data points for each task as a validation set and calculate the training loss, reflecting the model’s training progress through the mean curve changes of different tasks.
 
-**Base Structure.** Text-guided image or video generation models only take noise as inference input. When extend to our unified input paradigm, VCU, we can conduct training using fully fine-tuning or by incorporating additional parameter fine-tuning. Specifically, as shown in  Fig. 5, we compare the concatenation of different inputs along the channel dimension and modify the input dimensions of the patchify projection layer to achieve the loading and fully fine-tuning of the pre-trained model. Additionally, we introduce some extra training parameters in the form of Res-Tuning \[29\], which serialize VCU in a bypass branch and inject information into the main branch. The results indicate that both methods yielded similar effects; however, since the additional parameter fine-tuning converge faster, we base our subsequent experiments on this approach. As shown in  Fig. 5, we further conduct hyperparameter experiments based on this structure, focusing on aspects such as weighting schemes, timestamp shifting, and p-zero.
+**Base Structure.** Text-guided image or video generation models only take noise as inference input. When extend to our unified input paradigm, VCU, we can conduct training using fully fine-tuning or by incorporating additional parameter fine-tuning. Specifically, as shown in Fig. 5, we compare the concatenation of different inputs along the channel dimension and modify the input dimensions of the patchify projection layer to achieve the loading and fully fine-tuning of the pre-trained model. Additionally, we introduce some extra training parameters in the form of Res-Tuning [29], which serialize VCU in a bypass branch and inject information into the main branch. The results indicate that both methods yielded similar effects; however, since the additional parameter fine-tuning converge faster, we base our subsequent experiments on this approach. As shown in Fig. 5, we further conduct hyperparameter experiments based on this structure, focusing on aspects such as weighting schemes, timestamp shifting, and p-zero.
 
-**Context Adapter.** Since the number of context blocks will significantly effect the model size and inference time consumption, we attempt to find an optimal number and distribution of context blocks. We begin with selecting continuous blocks at the input side and make comparisons between the first 1/4 blocks, 1/2 blocks, and all blocks. Inspired by the Res-Tuning \[29\] method, we also experiment with evenly distributing the injection blocks instead of selecting a continuous block series. As shown in  Fig. 5, we can see that when using the same number of blocks, the distributed arrangement of blocks outperforms the continuous arrangement in shallow blocks. Furthermore, a greater number of blocks generally yields better results, but due to the limited improvement in effectiveness and the constraints of training resources, we adopt a partially distributed arrangement of blocks.
+**Context Adapter.** Since the number of context blocks will significantly effect the model size and inference time consumption, we attempt to find an optimal number and distribution of context blocks. We begin with selecting continuous blocks at the input side and make comparisons between the first 1/4 blocks, 1/2 blocks, and all blocks. Inspired by the Res-Tuning [29] method, we also experiment with evenly distributing the injection blocks instead of selecting a continuous block series. As shown in Fig. 5, we can see that when using the same number of blocks, the distributed arrangement of blocks outperforms the continuous arrangement in shallow blocks. Furthermore, a greater number of blocks generally yields better results, but due to the limited improvement in effectiveness and the constraints of training resources, we adopt a partially distributed arrangement of blocks.
 
-**Concept Decouple.** During training, we introduce a Concept Decouple processing module to further disassemble the visual units, clarifying what content the model needs to learn to modify or retain. As shown in  Fig. 5, using this module result in a more significant reduction in loss.
+**Concept Decouple.** During training, we introduce a Concept Decouple processing module to further disassemble the visual units, clarifying what content the model needs to learn to modify or retain. As shown in Fig. 5, using this module result in a more significant reduction in loss.
 
 # 6 Conclusion
 
@@ -597,19 +601,19 @@ This paper introduces `VACE`, an all-in-one video generation and editing framewo
 
 ## References
 
-[1] KLING AI. , 2025.
+[1] KLING AI. KLING AI, https://klingai.com/, 2025.
 
-[2] Runway AI. , 2022.
+[2] Runway AI. Stable Diffusion v1.5 Model Card, https://huggingface.co/runwayml/stable-diffusion-v1-5, 2022.
 
-[3] Runway AI. , 2022.
+[3] Runway AI. Stable Diffusion Inpainting Model Card, https://huggingface.co/runwayml/stable-diffusion-inpainting, 2022.
 
-[4] Tim Brooks, Aleksander Holynski, and Alexei A. Efros. : Learning To Follow Image Editing Instructions. In *IEEE Conf. Comput. Vis. Pattern Recog.*, pages 18392–18402, 2023.
+[4] Tim Brooks, Aleksander Holynski, and Alexei A. Efros. InstructPix2Pix: Learning To Follow Image Editing Instructions. In *IEEE Conf. Comput. Vis. Pattern Recog.*, pages 18392-18402, 2023.
 
-[5] Zhe Cao, Gines Hidalgo, Tomas Simon, Shih-En Wei, and Yaser Sheikh. : Realtime Multi-Person 2D Pose Estimation Using Part Affinity Fields. *IEEE Trans. Pattern Anal. Mach. Intell.*, 43 (1): 172–186, 2021.
+[5] Zhe Cao, Gines Hidalgo, Tomas Simon, Shih-En Wei, and Yaser Sheikh. OpenPose: Realtime Multi-Person 2D Pose Estimation Using Part Affinity Fields. *IEEE Trans. Pattern Anal. Mach. Intell.*, 43 (1): 172-186, 2021.
 
-[6] Caroline Chan, Frédo Durand, and Phillip Isola. To Generate Line Drawings That Convey Geometry and Semantics. In *IEEE Conf. Comput. Vis. Pattern Recog.*, pages 7915–7925, 2022.
+[6] Caroline Chan, Frédo Durand, and Phillip Isola. Learning To Generate Line Drawings That Convey Geometry and Semantics. In *IEEE Conf. Comput. Vis. Pattern Recog.*, pages 7915-7925, 2022.
 
-[7] Junsong Chen, Jincheng Yu, Chongjian Ge, Lewei Yao, Enze Xie, Yue Wu, Zhongdao Wang, James Kwok, Ping Luo, Huchuan Lu, and Zhenguo Li. : Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis. *arXiv preprint arXiv:2310.00426*, 2023.
+[7] Junsong Chen, Jincheng Yu, Chongjian Ge, Lewei Yao, Enze Xie, Yue Wu, Zhongdao Wang, James Kwok, Ping Luo, Huchuan Lu, and Zhenguo Li. PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis. *arXiv preprint arXiv:2310.00426*, 2023.
 
 [8] Qihua Chen, Yue Ma, Hongfa Wang, Junkun Yuan, Wenzhe Zhao, Qi Tian, Hongmei Wang, Shaobo Min, Qifeng Chen, and Wei Liu. Follow-Your-Canvas: Higher-Resolution Video Outpainting with Extensive Content Generation. In *Assoc. Adv. Artif. Intell.*, 2025.
 
@@ -617,31 +621,31 @@ This paper introduces `VACE`, an all-in-one video generation and editing framewo
 
 [10] Weifeng Chen, Yatai Ji, Jie Wu, Hefeng Wu, Pan Xie, Jiashi Li, Xin Xia, Xuefeng Xiao, and Liang Lin. Control-A-Video: Controllable Text-to-Video Diffusion Models with Motion Prior and Reward Feedback Learning. *arXiv preprint arXiv:2305.13840*, 2023.
 
-[11] Xi Chen, Lianghua Huang, Yu Liu, Yujun Shen, Deli Zhao, and Hengshuang Zhao. : Zero-shot Object-level Image Customization. *arXiv preprint arXiv:2307.09481*, 2023.
+[11] Xi Chen, Lianghua Huang, Yu Liu, Yujun Shen, Deli Zhao, and Hengshuang Zhao. AnyDoor: Zero-shot Object-level Image Customization. *arXiv preprint arXiv:2307.09481*, 2023.
 
-[12] Xi Chen, Zhifei Zhang, He Zhang, Yuqian Zhou, Soo Ye Kim, Qing Liu, Yijun Li, Jianming Zhang, Nanxuan Zhao, Yilin Wang, Hui Ding, Zhe Lin, and Hengshuang Zhao. : Universal Image Generation and Editing via Learning Real-world Dynamics. *arXiv preprint arXiv:2412.07774*, 2024.
+[12] Xi Chen, Zhifei Zhang, He Zhang, Yuqian Zhou, Soo Ye Kim, Qing Liu, Yijun Li, Jianming Zhang, Nanxuan Zhao, Yilin Wang, Hui Ding, Zhe Lin, and Hengshuang Zhao. UniReal: Universal Image Generation and Editing via Learning Real-world Dynamics. *arXiv preprint arXiv:2412.07774*, 2024.
 
-[13] Alibaba Cloud. , 2023.
+[13] Alibaba Cloud. Tongyi Wanxiang, https://tongyi.aliyun.com/wanxiang, 2023.
 
-[14] Yuren Cong, Mengmeng Xu, Christian Simon, Shoufa Chen, Jiawei Ren, Yanping Xie, Juan-Manuel Perez-Rua, Bodo Rosenhahn, Tao Xiang, and Sen He. : Optical FLow-guided ATTENtion for consistent text-to-video editing. In *Int. Conf. Learn. Represent.*, 2024.
+[14] Yuren Cong, Mengmeng Xu, Christian Simon, Shoufa Chen, Jiawei Ren, Yanping Xie, Juan-Manuel Perez-Rua, Bodo Rosenhahn, Tao Xiang, and Sen He. FLATTEN: Optical FLow-guided ATTENtion for consistent text-to-video editing. In *Int. Conf. Learn. Represent.*, 2024.
 
-[15] Lunhao Duan, Shanshan Zhao, Wenjun Yan, Yinglun Li, Qing-Guo Chen, Zhao Xu, Weihua Luo, Kaifu Zhang, Mingming Gong, and Gui-Song Xia. : Unified Image-instruction Adapter with Multi-modal Transformer for Image Generation. *arXiv preprint arXiv:2412.18928*, 2024.
+[15] Lunhao Duan, Shanshan Zhao, Wenjun Yan, Yinglun Li, Qing-Guo Chen, Zhao Xu, Weihua Luo, Kaifu Zhang, Mingming Gong, and Gui-Song Xia. UNIC-Adapter: Unified Image-instruction Adapter with Multi-modal Transformer for Image Generation. *arXiv preprint arXiv:2412.18928*, 2024.
 
 [16] Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim Entezari, Jonas Müller, Harry Saini, Yam Levi, Dominik Lorenz, Axel Sauer, Frederic Boesel, Dustin Podell, Tim Dockhorn, Zion English, Kyle Lacey, Alex Goodwin, Yannik Marek, and Robin Rombach. Scaling Rectified Flow Transformers for High-Resolution Image Synthesis. In *Int. Conf. Mach. Learn.*, 2024.
 
 [17] Fanda Fan, Chaoxu Guo, Litong Gong, Biao Wang, Tiezheng Ge, Yuning Jiang, Chunjie Luo, and Jianfeng Zhan. Hierarchical Masked 3D Diffusion Model for Video Outpainting. In *ACM Int. Conf. Multimedia*, pages 7890–7900, 2023.
 
-[18] FLUX. , 2024.
+[18] FLUX. FLUX, https://blackforestlabs.ai/, 2024.
 
-[19] Yuying Ge, Sijie Zhao, Chen Li, Yixiao Ge, and Ying Shan. -Data-Edit Technical Report: A Hybrid Dataset for Instructional Image Editing. *arXiv preprint arXiv:2405.04007*, 2024.
+[19] Yuying Ge, Sijie Zhao, Chen Li, Yixiao Ge, and Ying Shan. SEED-Data-Edit Technical Report: A Hybrid Dataset for Instructional Image Editing. *arXiv preprint arXiv:2405.04007*, 2024.
 
-[20] Xun Guo, Mingwu Zheng, Liang Hou, Yuan Gao, Yufan Deng, Pengfei Wan, Di Zhang, Yufan Liu, Weiming Hu, Zhengjun Zha, Haibin Huang, and Chongyang Ma. : A General Image-to-Video Adapter for Diffusion Models. In *ACM SIGGRAPH*, pages 1–12, 2024.
+[20] Xun Guo, Mingwu Zheng, Liang Hou, Yuan Gao, Yufan Deng, Pengfei Wan, Di Zhang, Yufan Liu, Weiming Hu, Zhengjun Zha, Haibin Huang, and Chongyang Ma. I2V-Adapter: A General Image-to-Video Adapter for Diffusion Models. In *ACM SIGGRAPH*, pages 1-12, 2024.
 
-[21] Zinan Guo, Yanze Wu, Zhuowei Chen, Lang Chen, Peng Zhang, and Qian He. : Pure and Lightning ID Customization via Contrastive Alignment. In *Adv. Neural Inform. Process. Syst.*, 2024.
+[21] Zinan Guo, Yanze Wu, Zhuowei Chen, Lang Chen, Peng Zhang, and Qian He. PuLID: Pure and Lightning ID Customization via Contrastive Alignment. In *Adv. Neural Inform. Process. Syst.*, 2024.
 
-[22] Yoav HaCohen, Nisan Chiprut, Benny Brazowski, Daniel Shalem, Dudu Moshe, Eitan Richardson, Eran Levin, Guy Shiran, Nir Zabari, Ori Gordon, Poriya Panet, Sapir Weissbuch, Victor Kulikov, Yaki Bitterman, Zeev Melumian, and Ofir Bibi. : Realtime Video Latent Diffusion. *arXiv preprint arXiv:2501.00103*, 2025.
+[22] Yoav HaCohen, Nisan Chiprut, Benny Brazowski, Daniel Shalem, Dudu Moshe, Eitan Richardson, Eran Levin, Guy Shiran, Nir Zabari, Ori Gordon, Poriya Panet, Sapir Weissbuch, Victor Kulikov, Yaki Bitterman, Zeev Melumian, and Ofir Bibi. LTX-Video: Realtime Video Latent Diffusion. *arXiv preprint arXiv:2501.00103*, 2025.
 
-[23] Zhen Han, Zeyinzi Jiang, Yulin Pan, Jingfeng Zhang, Chaojie Mao, Chenwei Xie, Yu Liu, and Jingren Zhou. : All-round Creator and Editor Following Instructions via Diffusion Transformer. In *Int. Conf. Learn. Represent.*, 2025.
+[23] Zhen Han, Zeyinzi Jiang, Yulin Pan, Jingfeng Zhang, Chaojie Mao, Chenwei Xie, Yu Liu, and Jingren Zhou. ACE: All-round Creator and Editor Following Instructions via Diffusion Transformer. In *Int. Conf. Learn. Represent.*, 2025.
 
 [24] Jonathan Ho and Tim Salimans. Classifier-Free Diffusion Guidance. In *Adv. Neural Inform. Process. Syst.*, 2021.
 
@@ -649,21 +653,21 @@ This paper introduces `VACE`, an all-in-one video generation and editing framewo
 
 [26] Lianghua Huang, Di Chen, Yu Liu, Yujun Shen, Deli Zhao, and Jingren Zhou. Composer: Creative and Controllable Image Synthesis with Composable Conditions. In *Int. Conf. Mach. Learn.*, 2023.
 
-[27] Ziqi Huang, Yinan He, Jiashuo Yu, Fan Zhang, Chenyang Si, Yuming Jiang, Yuanhan Zhang, Tianxing Wu, Qingyang Jin, Nattapol Chanpaisit, Yaohui Wang, Xinyuan Chen, Limin Wang, Dahua Lin, Yu Qiao, and Ziwei Liu. : Comprehensive Benchmark Suite for Video Generative Models. In *IEEE Conf. Comput. Vis. Pattern Recog.*, pages 21807–21818, 2024.
+[27] Ziqi Huang, Yinan He, Jiashuo Yu, Fan Zhang, Chenyang Si, Yuming Jiang, Yuanhan Zhang, Tianxing Wu, Qingyang Jin, Nattapol Chanpaisit, Yaohui Wang, Xinyuan Chen, Limin Wang, Dahua Lin, Yu Qiao, and Ziwei Liu. VBench: Comprehensive Benchmark Suite for Video Generative Models. In *IEEE Conf. Comput. Vis. Pattern Recog.*, pages 21807-21818, 2024.
 
-[28] Ziqi Huang, Fan Zhang, Xiaojie Xu, Yinan He, Jiashuo Yu, Ziyue Dong, Qianli Ma, Nattapol Chanpaisit, Chenyang Si, Yuming Jiang, Yaohui Wang, Xinyuan Chen, Ying-Cong Chen, Limin Wang, Dahua Lin, Yu Qiao, and Ziwei Liu. ++: Comprehensive and Versatile Benchmark Suite for Video Generative Models. *arXiv preprint arXiv:2411.13503*, 2024.
+[28] Ziqi Huang, Fan Zhang, Xiaojie Xu, Yinan He, Jiashuo Yu, Ziyue Dong, Qianli Ma, Nattapol Chanpaisit, Chenyang Si, Yuming Jiang, Yaohui Wang, Xinyuan Chen, Ying-Cong Chen, Limin Wang, Dahua Lin, Yu Qiao, and Ziwei Liu. VBench++: Comprehensive and Versatile Benchmark Suite for Video Generative Models. *arXiv preprint arXiv:2411.13503*, 2024.
 
 [29] Zeyinzi Jiang, Chaojie Mao, Ziyuan Huang, Ao Ma, Yiliang Lv, Yujun Shen, Deli Zhao, and Jingren Zhou. Res-Tuning: A Flexible and Efficient Tuning Paradigm via Unbinding Tuner from Backbone. In *Adv. Neural Inform. Process. Syst.*, 2023.
 
-[30] Zeyinzi Jiang, Chaojie Mao, Yulin Pan, Zhen Han, and Jingfeng Zhang. : Efficient and Controllable Image Diffusion Generation via Skip Connection Editing. In *IEEE Conf. Comput. Vis. Pattern Recog.*, pages 8995–9004, 2024.
+[30] Zeyinzi Jiang, Chaojie Mao, Yulin Pan, Zhen Han, and Jingfeng Zhang. SCEdit: Efficient and Controllable Image Diffusion Generation via Skip Connection Editing. In *IEEE Conf. Comput. Vis. Pattern Recog.*, pages 8995-9004, 2024.
 
-[31] Levon Khachatryan, Andranik Movsisyan, Vahram Tadevosyan, Roberto Henschel, Zhangyang Wang, Shant Navasardyan, and Humphrey Shi. : Text-to-Image Diffusion Models are Zero-Shot Video Generators. In *Int. Conf. Comput. Vis.*, pages 15954–15964, 2023.
+[31] Levon Khachatryan, Andranik Movsisyan, Vahram Tadevosyan, Roberto Henschel, Zhangyang Wang, Shant Navasardyan, and Humphrey Shi. Text2Video-Zero: Text-to-Image Diffusion Models are Zero-Shot Video Generators. In *Int. Conf. Comput. Vis.*, pages 15954-15964, 2023.
 
-[32] Weijie Kong, Qi Tian, Zijian Zhang, Rox Min, Zuozhuo Dai, Jin Zhou, Jiangfeng Xiong, Xin Li, Bo Wu, Jianwei Zhang, Kathrina Wu, Qin Lin, Junkun Yuan, Yanxin Long, Aladdin Wang, Andong Wang, Changlin Li, Duojun Huang, Fang Yang, Hao Tan, Hongmei Wang, Jacob Song, Jiawang Bai, Jianbing Wu, Jinbao Xue, Joey Wang, Kai Wang, Mengyang Liu, Pengyu Li, Shuai Li, Weiyan Wang, Wenqing Yu, Xinchi Deng, Yang Li, Yi Chen, Yutao Cui, Yuanbo Peng, Zhentao Yu, Zhiyu He, Zhiyong Xu, Zixiang Zhou, Zunnan Xu, Yangyu Tao, Qinglin Lu, Songtao Liu, Dax Zhou, Hongfa Wang, Yong Yang, Di Wang, Yuhong Liu, Jie Jiang, and Caesar Zhong. : A Systematic Framework For Large Video Generative Models. *arXiv preprint arXiv:2412.03603*, 2024.
+[32] Weijie Kong, Qi Tian, Zijian Zhang, Rox Min, Zuozhuo Dai, Jin Zhou, Jiangfeng Xiong, Xin Li, Bo Wu, Jianwei Zhang, Kathrina Wu, Qin Lin, Junkun Yuan, Yanxin Long, Aladdin Wang, Andong Wang, Changlin Li, Duojun Huang, Fang Yang, Hao Tan, Hongmei Wang, Jacob Song, Jiawang Bai, Jianbing Wu, Jinbao Xue, Joey Wang, Kai Wang, Mengyang Liu, Pengyu Li, Shuai Li, Weiyan Wang, Wenqing Yu, Xinchi Deng, Yang Li, Yi Chen, Yutao Cui, Yuanbo Peng, Zhentao Yu, Zhiyu He, Zhiyong Xu, Zixiang Zhou, Zunnan Xu, Yangyu Tao, Qinglin Lu, Songtao Liu, Dax Zhou, Hongfa Wang, Yong Yang, Di Wang, Yuhong Liu, Jie Jiang, and Caesar Zhong. HunyuanVideo: A Systematic Framework For Large Video Generative Models. *arXiv preprint arXiv:2412.03603*, 2024.
 
 [33] Zhimin Li, Jianwei Zhang, Qin Lin, Jiangfeng Xiong, Yanxin Long, Xinchi Deng, Yingfang Zhang, Xingchao Liu, Minbin Huang, Zedong Xiao, et al. Hunyuan-DiT: A Powerful Multi-Resolution Diffusion Transformer with Fine-Grained Chinese Understanding. *arXiv preprint arXiv:2405.08748*, 2024.
 
-[34] Jun Hao Liew, Hanshu Yan, Jianfeng Zhang, Zhongcong Xu, and Jiashi Feng. : High-Fidelity and Temporally Coherent Video Editing. *arXiv preprint arXiv:2308.14749*, 2023.
+[34] Jun Hao Liew, Hanshu Yan, Jianfeng Zhang, Zhongcong Xu, and Jiashi Feng. MagicEdit: High-Fidelity and Temporally Coherent Video Editing. *arXiv preprint arXiv:2308.14749*, 2023.
 
 [35] Lijie Liu, Tianxiang Ma, Bingchuan Li, Zhuowei Chen, Jiawei Liu, Qian He, and Xinglong Wu. Phantom: Subject-consistent video generation via cross-modal alignment. *arXiv preprint arXiv:2502.11079*, 2025.
 
@@ -677,15 +681,15 @@ This paper introduces `VACE`, an all-in-one video generation and editing framewo
 
 [40] Yue Ma, Yingqing He, Xiaodong Cun, Xintao Wang, Siran Chen, Ying Shan, Xiu Li, and Qifeng Chen. Follow Your Pose: Pose-Guided Text-to-Video Generation using Pose-Free Videos. In *Assoc. Adv. Artif. Intell.*, 2024.
 
-[41] Chaojie Mao, Jingfeng Zhang, Yulin Pan, Zeyinzi Jiang, Zhen Han, Yu Liu, and Jingren Zhou. ++: Instruction-Based Image Creation and Editing via Context-Aware Content Filling. *arXiv preprint arXiv:2501.02487*, 2025.
+[41] Chaojie Mao, Jingfeng Zhang, Yulin Pan, Zeyinzi Jiang, Zhen Han, Yu Liu, and Jingren Zhou. ACE++: Instruction-Based Image Creation and Editing via Context-Aware Content Filling. *arXiv preprint arXiv:2501.02487*, 2025.
 
-[42] Chenlin Meng, Yutong He, Yang Song, Jiaming Song, Jiajun Wu, Jun-Yan Zhu, and Stefano Ermon. : Guided Image Synthesis and Editing with Stochastic Differential Equations. In *Int. Conf. Learn. Represent.*, 2021.
+[42] Chenlin Meng, Yutong He, Yang Song, Jiaming Song, Jiajun Wu, Jun-Yan Zhu, and Stefano Ermon. SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations. In *Int. Conf. Learn. Represent.*, 2021.
 
-[43] Midjourney. , 2023.
+[43] Midjourney. Midjourney, https://www.midjourney.com, 2023.
 
-[44] MiniMax. , 2024.
+[44] MiniMax. Hailuo AI Video, https://hailuoai.com/video, 2024.
 
-[45] OpenAI. , 2023.
+[45] OpenAI. DALL·E 3, https://openai.com/dall-e-3, 2023.
 
 [46] Xingang Pan, Ayush Tewari, Thomas Leimkühler, Lingjie Liu, Abhimitra Meka, and Christian Theobalt. Drag Your GAN: Interactive Point-based Manipulation on the Generative Image Manifold. In *ACM SIGGRAPH*, 2023.
 
@@ -693,73 +697,73 @@ This paper introduces `VACE`, an all-in-one video generation and editing framewo
 
 [48] William Peebles and Saining Xie. Scalable Diffusion Models with Transformers. In *Int. Conf. Comput. Vis.*, pages 4195–4305, 2023.
 
-[49] PiKa. , 2025.
+[49] PiKa. PiKa, https://pika.art/, 2025.
 
-[50] Can Qin, Shu Zhang, Ning Yu, Yihao Feng, Xinyi Yang, Yingbo Zhou, Huan Wang, Juan Carlos Niebles, Caiming Xiong, Silvio Savarese, Stefano Ermon, Yun Fu, and Ran Xu. : A Unified Diffusion Model for Controllable Visual Generation In the Wild. In *Adv. Neural Inform. Process. Syst.*, 2023.
+[50] Can Qin, Shu Zhang, Ning Yu, Yihao Feng, Xinyi Yang, Yingbo Zhou, Huan Wang, Juan Carlos Niebles, Caiming Xiong, Silvio Savarese, Stefano Ermon, Yun Fu, and Ran Xu. UniControl: A Unified Diffusion Model for Controllable Visual Generation In the Wild. In *Adv. Neural Inform. Process. Syst.*, 2023.
 
 [51] René Ranftl, Katrin Lasinger, David Hafner, Konrad Schindler, and Vladlen Koltun. Towards Robust Monocular Depth Estimation: Mixing Datasets for Zero-Shot Cross-Dataset Transfer. *IEEE Trans. Pattern Anal. Mach. Intell.*, pages 1623–1637, 2022.
 
-[52] Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman Rädle, Chloe Rolland, Laura Gustafson, Eric Mintun, Junting Pan, Kalyan Vasudev Alwala, Nicolas Carion, Chao-Yuan Wu, Ross Girshick, Piotr Dollár, and Christoph Feichtenhofer. 2: Segment Anything in Images and Videos. In *Int. Conf. Learn. Represent.*, 2025.
+[52] Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman Rädle, Chloe Rolland, Laura Gustafson, Eric Mintun, Junting Pan, Kalyan Vasudev Alwala, Nicolas Carion, Chao-Yuan Wu, Ross Girshick, Piotr Dollár, and Christoph Feichtenhofer. SAM 2: Segment Anything in Images and Videos. In *Int. Conf. Learn. Represent.*, 2025.
 
 [53] Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer. High-resolution image synthesis with latent diffusion models. In *IEEE Conf. Comput. Vis. Pattern Recog.*, pages 10684–10695, 2022.
 
 [54] Olaf Ronneberger, Philipp Fischer, and Thomas Brox. U-Net: Convolutional Networks for Biomedical Image Segmentation. *Med. Image Comput. Computer-Assisted Interv.*, 2015.
 
-[55] Runway. , 2025.
+[55] Runway. Gen-3, https://app.runwayml.com/video-tools, 2025.
 
 [56] Jiaming Song, Chenlin Meng, and Stefano Ermon. Denoising Diffusion Implicit Models. In *Int. Conf. Learn. Represent.*, 2021.
 
 [57] Yang Song, Jascha Sohl-Dickstein, Diederik P. Kingma, Abhishek Kumar, Stefano Ermon, and Ben Poole. Score-Based Generative Modeling through Stochastic Differential Equations. In *Int. Conf. Learn. Represent.*, 2021.
 
-[58] StabilityAI. , 2022.
+[58] StabilityAI. Stable Diffusion v2-1 Model Card, https://huggingface.co/stabilityai/stable-diffusion-2-1, 2022.
 
-[59] StabilityAI. , 2022.
+[59] StabilityAI. Stable Diffusion XL Model Card, https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0, 2022.
 
-[60] StabilityAI. , 2024.
+[60] StabilityAI. CosXL Model Card, https://huggingface.co/stabilityai/cosxl, 2024.
 
-[61] Ya Sheng Sun, Yifan Yang, Houwen Peng, Yifei Shen, Yuqing Yang, Han Hu, Lili Qiu, and Hideki Koike. : Learning Visual In-Context Instructions for Exemplar-Based Image Manipulation. In *Adv. Neural Inform. Process. Syst.*, 2023.
+[61] Ya Sheng Sun, Yifan Yang, Houwen Peng, Yifei Shen, Yuqing Yang, Han Hu, Lili Qiu, and Hideki Koike. ImageBrush: Learning Visual In-Context Instructions for Exemplar-Based Image Manipulation. In *Adv. Neural Inform. Process. Syst.*, 2023.
 
 [62] Roman Suvorov, Elizaveta Logacheva, Anton Mashikhin, Anastasia Remizova, Arsenii Ashukha, Aleksei Silvestrov, Naejin Kong, Harshith Goka, Kiwoong Park, and Victor Lempitsky. Resolution-Robust Large Mask Inpainting With Fourier Convolutions. In *IEEE Winter Conf. Appl. Comput. Vis.*, pages 2149–2159, 2022.
 
-[63] Zhenxiong Tan, Songhua Liu, Xingyi Yang, Qiaochu Xue, and Xinchao Wang. : Minimal and Universal Control for Diffusion Transformer. *arXiv preprint arXiv:2411.15098*, 2024.
+[63] Zhenxiong Tan, Songhua Liu, Xingyi Yang, Qiaochu Xue, and Xinchao Wang. OminiControl: Minimal and Universal Control for Diffusion Transformer. *arXiv preprint arXiv:2411.15098*, 2024.
 
-[64] Wan Team. Wan: Open and advanced large-scale video generative models. .
+[64] Wan Team. Wan: Open and advanced large-scale video generative models. 2025.
 
-[65] Zachary Teed and Jia Deng. : Recurrent All-Pairs Field Transforms for Optical Flow. In *Eur. Conf. Comput. Vis.*, pages 402–419, 2020.
+[65] Zachary Teed and Jia Deng. RAFT: Recurrent All-Pairs Field Transforms for Optical Flow. In *Eur. Conf. Comput. Vis.*, pages 402-419, 2020.
 
-[66] Vidu. , 2025.
+[66] Vidu. Vidu, https://www.vidu.cn/, 2025.
 
-[67] Qixun Wang, Xu Bai, Haofan Wang, Zekui Qin, and Anthony Chen. : Zero-shot Identity-Preserving Generation in Seconds. *arXiv preprint arXiv:2401.07519*, 2024.
+[67] Qixun Wang, Xu Bai, Haofan Wang, Zekui Qin, and Anthony Chen. InstantID: Zero-shot Identity-Preserving Generation in Seconds. *arXiv preprint arXiv:2401.07519*, 2024.
 
-[68] Xiang Wang, Hangjie Yuan, Shiwei Zhang, Dayou Chen, Jiuniu Wang, Yingya Zhang, Yujun Shen, Deli Zhao, and Jingren Zhou. : Compositional Video Synthesis with Motion Controllability. In *Adv. Neural Inform. Process. Syst.*, 2023.
+[68] Xiang Wang, Hangjie Yuan, Shiwei Zhang, Dayou Chen, Jiuniu Wang, Yingya Zhang, Yujun Shen, Deli Zhao, and Jingren Zhou. VideoComposer: Compositional Video Synthesis with Motion Controllability. In *Adv. Neural Inform. Process. Syst.*, 2023.
 
-[69] Zhouxia Wang, Ziyang Yuan, Xintao Wang, Tianshui Chen, Menghan Xia, Ping Luo, and Ying Shan. : A Unified and Flexible Motion Controller for Video Generation. In *ACM SIGGRAPH*, pages 1–11, 2024.
+[69] Zhouxia Wang, Ziyang Yuan, Xintao Wang, Tianshui Chen, Menghan Xia, Ping Luo, and Ying Shan. MotionCtrl: A Unified and Flexible Motion Controller for Video Generation. In *ACM SIGGRAPH*, pages 1-11, 2024.
 
-[70] Yujie Wei, Shiwei Zhang, Hangjie Yuan, Xiang Wang, Haonan Qiu, Rui Zhao, Yutong Feng, Feng Liu, Zhizhong Huang, Jiaxin Ye, Yingya Zhang, and Hongming Shan. : Zero-Shot Subject-Driven Video Customization with Precise Motion Control. *arXiv preprint arXiv:2410.13830*, 2024.
+[70] Yujie Wei, Shiwei Zhang, Hangjie Yuan, Xiang Wang, Haonan Qiu, Rui Zhao, Yutong Feng, Feng Liu, Zhizhong Huang, Jiaxin Ye, Yingya Zhang, and Hongming Shan. DreamVideo-2: Zero-Shot Subject-Driven Video Customization with Precise Motion Control. *arXiv preprint arXiv:2410.13830*, 2024.
 
-[71] Shitao Xiao, Yueze Wang, Junjie Zhou, Huaying Yuan, Xingrun Xing, Ruiran Yan, Chaofan Li, Shuting Wang, Tiejun Huang, and Zheng Liu. : Unified Image Generation. *arXiv preprint arXiv:2409.11340*, 2024.
+[71] Shitao Xiao, Yueze Wang, Junjie Zhou, Huaying Yuan, Xingrun Xing, Ruiran Yan, Chaofan Li, Shuting Wang, Tiejun Huang, and Zheng Liu. OmniGen: Unified Image Generation. *arXiv preprint arXiv:2409.11340*, 2024.
 
 [72] Zhendong Yang, Ailing Zeng, Chun Yuan, and Yu Li. Effective Whole-body Pose Estimation with Two-stages Distillation. In *Int. Conf. Comput. Vis.*, pages 4210–4220, 2023.
 
-[73] Zhuoyi Yang, Jiayan Teng, Wendi Zheng, Ming Ding, Shiyu Huang, Jiazheng Xu, Yuanming Yang, Wenyi Hong, Xiaohan Zhang, Guanyu Feng, Da Yin, Xiaotao Gu, Yuxuan Zhang, Weihan Wang, Yean Cheng, Ting Liu, Bin Xu, Yuxiao Dong, and Jie Tang. : Text-to-Video Diffusion Models with An Expert Transformer. In *Int. Conf. Learn. Represent.*, 2025.
+[73] Zhuoyi Yang, Jiayan Teng, Wendi Zheng, Ming Ding, Shiyu Huang, Jiazheng Xu, Yuanming Yang, Wenyi Hong, Xiaohan Zhang, Guanyu Feng, Da Yin, Xiaotao Gu, Yuxuan Zhang, Weihan Wang, Yean Cheng, Ting Liu, Bin Xu, Yuxiao Dong, and Jie Tang. CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer. In *Int. Conf. Learn. Represent.*, 2025.
 
 [74] Shenghai Yuan, Jinfa Huang, Xianyi He, Yunyuan Ge, Yujun Shi, Liuhan Chen, Jiebo Luo, and Li Yuan. Identity-Preserving Text-to-Video Generation by Frequency Decomposition. In *IEEE Conf. Comput. Vis. Pattern Recog.*, 2025.
 
-[75] Kai Zhang, Lingbo Mo, Wenhu Chen, Huan Sun, and Yu Su. : A Manually Annotated Dataset for Instruction-Guided Image Editing. In *Adv. Neural Inform. Process. Syst.*, 2023.
+[75] Kai Zhang, Lingbo Mo, Wenhu Chen, Huan Sun, and Yu Su. MagicBrush: A Manually Annotated Dataset for Instruction-Guided Image Editing. In *Adv. Neural Inform. Process. Syst.*, 2023.
 
 [76] Lvmin Zhang, Anyi Rao, and Maneesh Agrawala. Adding Conditional Control to Text-to-Image Diffusion Models. In *Int. Conf. Comput. Vis.*, pages 3836–3847, 2023.
 
-[77] Shiwei Zhang, Jiayu Wang, Yingya Zhang, Kang Zhao, Hangjie Yuan, Zhiwu Qin, Xiang Wang, Deli Zhao, and Jingren Zhou. : High-Quality Image-to-Video Synthesis via Cascaded Diffusion Models. *arXiv preprint arXiv:2311.04145*, 2023.
+[77] Shiwei Zhang, Jiayu Wang, Yingya Zhang, Kang Zhao, Hangjie Yuan, Zhiwu Qin, Xiang Wang, Deli Zhao, and Jingren Zhou. I2VGen-XL: High-Quality Image-to-Video Synthesis via Cascaded Diffusion Models. *arXiv preprint arXiv:2311.04145*, 2023.
 
 [78] Youcai Zhang, Xinyu Huang, Jinyu Ma, Zhaoyang Li, Zhaochuan Luo, Yanchun Xie, Yuzhuo Qin, Tong Luo, Yaqian Li, Shilong Liu, Yandong Guo, and Lei Zhang. Recognize Anything: A Strong Image Tagging Model. *arXiv preprint arXiv:2306.03514*, 2023.
 
-[79] Yabo Zhang, Yuxiang Wei, Dongsheng Jiang, Xiaopeng Zhang, Wangmeng Zuo, and Qi Tian. : Training-free Controllable Text-to-Video Generation. In *Int. Conf. Learn. Represent.*, 2024.
+[79] Yabo Zhang, Yuxiang Wei, Dongsheng Jiang, Xiaopeng Zhang, Wangmeng Zuo, and Qi Tian. ControlVideo: Training-free Controllable Text-to-Video Generation. In *Int. Conf. Learn. Represent.*, 2024.
 
 [80] Yuechen Zhang, Yaoyang Liu, Bin Xia, Bohao Peng, Zexin Yan, Eric Lo, and Jiaya Jia. Magic Mirror: ID-Preserved Video Generation in Video Diffusion Transformers. *arXiv preprint arXiv:2411.13503*, 2025.
 
-[81] Haozhe Zhao, Xiaojian Ma, Liang Chen, Shuzheng Si, Rujie Wu, Kaikai An, Peiyu Yu, Minjia Zhang, Qing Li, and Baobao Chang. : Instruction-based Fine-Grained Image Editing at Scale. *arXiv preprint arXiv:2407.05282v1*, 2024.
+[81] Haozhe Zhao, Xiaojian Ma, Liang Chen, Shuzheng Si, Rujie Wu, Kaikai An, Peiyu Yu, Minjia Zhang, Qing Li, and Baobao Chang. UltraEdit: Instruction-based Fine-Grained Image Editing at Scale. *arXiv preprint arXiv:2407.05282v1*, 2024.
 
-[82] Shangchen Zhou, Chongyi Li, Kelvin C. K. Chan, and Chen Change Loy. : Improving Propagation and Transformer for Video Inpainting. In *Int. Conf. Comput. Vis.*, pages 10477–10486, 2023.
+[82] Shangchen Zhou, Chongyi Li, Kelvin C. K. Chan, and Chen Change Loy. ProPainter: Improving Propagation and Transformer for Video Inpainting. In *Int. Conf. Comput. Vis.*, pages 10477-10486, 2023.
 
 In the supplementary material, we provide more implementation details (Sec. A) including the hyperparameters used in training and inference. Then, we showcase additional comparisons with existing methods and more qualitative results (Sec. B). Furthermore, we discuss the social impacts and limitations (Sec. C).
 
@@ -767,7 +771,7 @@ In the supplementary material, we provide more implementation details (Sec. A) i
 
 ## A.1 Hyperparameters
 
-In  Table 3, we provide an overview of the hyperparameters settings and conduct training based on the foundational text-to-video generation models of LTX-Video \[22\] and Wan-T2V \[64\]. The former allows for quick inference with limited resources; in an A100 single-card environment, without a dedicated acceleration strategy, it takes about 24 seconds to sample 40 steps for a video of approximately 5 seconds in duration. This meets the needs of general users for video processing. In contrast, Wan-T2V is a comprehensive performance video generation model that requires relatively more resources for training and inference, but it is capable of producing high-quality visuals and maintaining smooth temporal consistency.
+In Table 3, we provide an overview of the hyperparameters settings and conduct training based on the foundational text-to-video generation models of LTX-Video [22] and Wan-T2V [64]. The former allows for quick inference with limited resources; in an A100 single-card environment, without a dedicated acceleration strategy, it takes about 24 seconds to sample 40 steps for a video of approximately 5 seconds in duration. This meets the needs of general users for video processing. In contrast, Wan-T2V is a comprehensive performance video generation model that requires relatively more resources for training and inference, but it is capable of producing high-quality visuals and maintaining smooth temporal consistency.
 
 |  |  |  |
 |:---|:--:|:--:|
@@ -787,7 +791,7 @@ In  Table 3, we provide an overview of the hyperparameters settings and conduct
 | Sequence Length | 4992 | 75600 |
 | Num Layers | 28 | 40 |
 | Context Adapter | Res-Tuning | Res-Tuning |
-| Context Layers | \[ 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26 \] | \[0, 5, 10, 15, 20, 25, 30, 35\] |
+| Context Layers | \[ 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26 \] | [0, 5, 10, 15, 20, 25, 30, 35] |
 | Concept Decouple | Ture | True |
 | Pre-trained Model | LTX-Video-2b-v0.9 | Wan2.1-T2V-14B |
 | Sampler | Flow Euler | Flow Euler |
@@ -801,23 +805,23 @@ In  Table 3, we provide an overview of the hyperparameters settings and conduct
 
 ## B.1 More Visualization
 
-In  Fig. 6 and  Fig. 7, we present more qualitative results based on Wan-T2V, which include tasks such as outpainting, inpainting, extension, grayscale, depth, scribble, pose, layout, face reference, and object reference.
+In Fig. 6 and Fig. 7, we present more qualitative results based on Wan-T2V, which include tasks such as outpainting, inpainting, extension, grayscale, depth, scribble, pose, layout, face reference, and object reference.
 
 ![](images/f0fa437a7d7e4b738f7fe0047ea0f18a2bb46a6b5a2ea0e17d88f0cea80c0dad.webp)
 
-Figure 6: **More visualization results** of Wan-T2V-based <span>`VACE`</span> framework.
+Figure 6: **More visualization results** of Wan-T2V-based `VACE` framework.
 
 ![](images/18d292e72ced07ef65e5aca6300eb261d04f06f4837d0980c39c02474abb7b20.webp)
 
-Figure 7: **More visualization results** of Wan-T2V-based <span>`VACE`</span> framework.
+Figure 7: **More visualization results** of Wan-T2V-based `VACE` framework.
 
 ## B.2 Visualization Comparison
 
-In  Fig. 8, we present a visualization of the comparison of the `VACE` based on LTX-Video-2B \[22\] with others, including the extension task compared with I2VGenXL \[77\], CogVideoX \[73\], and LTX-Video-I2V \[22\]; the unconditional inpainting task compared with ProPainter \[82\]; the outpainting task with Follow-Your-Canvas \[8\] and M3DDM \[17\]; depth-controlled generation with Control-A-Video \[10\], VideoComposer \[68\], and ControlVideo \[79\]; pose-controlled generation with Text2Video-Zero \[31\], ControlVideo \[79\] and Follow-Your-Pose \[40\]; optical flow-controlled generation with FLATTEN \[14\]; and the reference task compared with commercially closed-source models Keling 1.6 \[1\], Pika 2.2 \[49\], and Vidu 2.0 \[66\].
+In Fig. 8, we present a visualization of the comparison of the `VACE` based on LTX-Video-2B [22] with others, including the extension task compared with I2VGenXL [77], CogVideoX [73], and LTX-Video-I2V [22]; the unconditional inpainting task compared with ProPainter [82]; the outpainting task with Follow-Your-Canvas [8] and M3DDM [17]; depth-controlled generation with Control-A-Video [10], VideoComposer [68], and ControlVideo [79]; pose-controlled generation with Text2Video-Zero [31], ControlVideo [79] and Follow-Your-Pose [40]; optical flow-controlled generation with FLATTEN [14]; and the reference task compared with commercially closed-source models Keling 1.6 [1], Pika 2.2 [49], and Vidu 2.0 [66].
 
 ![](images/60e34dcc29d01691e26b2ef982bd20f02d2dc864298fbac6d50d6723a732a91f.webp)
 
-Figure 8: **Qualitative comparisons** on various tasks based on LTX-Video-based <span>`VACE`</span> framework.
+Figure 8: **Qualitative comparisons** on various tasks based on LTX-Video-based `VACE` framework.
 
 # C Discussion
 

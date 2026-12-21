@@ -18,21 +18,21 @@ We report the development of GPT-4, a large-scale, multimodal model which can ac
 
 # 1 Introduction
 
-This technical report presents GPT-4, a large multimodal model capable of processing image and text inputs and producing text outputs. Such models are an important area of study as they have the potential to be used in a wide range of applications, such as dialogue systems, text summarization, and machine translation. As such, they have been the subject of substantial interest and progress in recent years \[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34\].
+This technical report presents GPT-4, a large multimodal model capable of processing image and text inputs and producing text outputs. Such models are an important area of study as they have the potential to be used in a wide range of applications, such as dialogue systems, text summarization, and machine translation. As such, they have been the subject of substantial interest and progress in recent years [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34].
 
 One of the main goals of developing such models is to improve their ability to understand and generate natural language text, particularly in more complex and nuanced scenarios. To test its capabilities in such scenarios, GPT-4 was evaluated on a variety of exams originally designed for humans. In these evaluations it performs quite well and often outscores the vast majority of human test takers. For example, on a simulated bar exam, GPT-4 achieves a score that falls in the top 10% of test takers. This contrasts with GPT-3.5, which scores in the bottom 10%.
 
-On a suite of traditional NLP benchmarks, GPT-4 outperforms both previous large language models and most state-of-the-art systems (which often have benchmark-specific training or hand-engineering). On the MMLU benchmark \[35, 36\], an English-language suite of multiple-choice questions covering 57 subjects, GPT-4 not only outperforms existing models by a considerable margin in English, but also demonstrates strong performance in other languages. On translated variants of MMLU, GPT-4 surpasses the English-language state-of-the-art in 24 of 26 languages considered. We discuss these model capability results, as well as model safety improvements and results, in more detail in later sections.
+On a suite of traditional NLP benchmarks, GPT-4 outperforms both previous large language models and most state-of-the-art systems (which often have benchmark-specific training or hand-engineering). On the MMLU benchmark [35, 36], an English-language suite of multiple-choice questions covering 57 subjects, GPT-4 not only outperforms existing models by a considerable margin in English, but also demonstrates strong performance in other languages. On translated variants of MMLU, GPT-4 surpasses the English-language state-of-the-art in 24 of 26 languages considered. We discuss these model capability results, as well as model safety improvements and results, in more detail in later sections.
 
 This report also discusses a key challenge of the project, developing deep learning infrastructure and optimization methods that behave predictably across a wide range of scales. This allowed us to make predictions about the expected performance of GPT-4 (based on small runs trained in similar ways) that were tested against the final run to increase confidence in our training.
 
-Despite its capabilities, GPT-4 has similar limitations to earlier GPT models \[1, 37, 38\]: it is not fully reliable (e.g. can suffer from “hallucinations”), has a limited context window, and does not learn from experience. Care should be taken when using the outputs of GPT-4, particularly in contexts where reliability is important.
+Despite its capabilities, GPT-4 has similar limitations to earlier GPT models [1, 37, 38]: it is not fully reliable (e.g. can suffer from “hallucinations”), has a limited context window, and does not learn from experience. Care should be taken when using the outputs of GPT-4, particularly in contexts where reliability is important.
 
 GPT-4’s capabilities and limitations create significant and novel safety challenges, and we believe careful study of these challenges is an important area of research given the potential societal impact. This report includes an extensive system card (after the Appendix) describing some of the risks we foresee around bias, disinformation, over-reliance, privacy, cybersecurity, proliferation, and more. It also describes interventions we made to mitigate potential harms from the deployment of GPT-4, including adversarial testing with domain experts, and a model-assisted safety pipeline.
 
 # 2 Scope and Limitations of this Technical Report
 
-This report focuses on the capabilities, limitations, and safety properties of GPT-4. GPT-4 is a Transformer-style model \[39\] pre-trained to predict the next token in a document, using both publicly available data (such as internet data) and data licensed from third-party providers. The model was then fine-tuned using Reinforcement Learning from Human Feedback (RLHF) \[40\]. Given both the competitive landscape and the safety implications of large-scale models like GPT-4, this report contains no further details about the architecture (including model size), hardware, training compute, dataset construction, training method, or similar.
+This report focuses on the capabilities, limitations, and safety properties of GPT-4. GPT-4 is a Transformer-style model [39] pre-trained to predict the next token in a document, using both publicly available data (such as internet data) and data licensed from third-party providers. The model was then fine-tuned using Reinforcement Learning from Human Feedback (RLHF) [40]. Given both the competitive landscape and the safety implications of large-scale models like GPT-4, this report contains no further details about the architecture (including model size), hardware, training compute, dataset construction, training method, or similar.
 
 We are committed to independent auditing of our technologies, and shared some initial steps and ideas in this area in the system card accompanying this release.[^1] We plan to make further technical details available to additional third parties who can advise us on how to weigh the competitive and safety considerations above against the scientific value of further transparency.
 
@@ -42,9 +42,9 @@ A large focus of the GPT-4 project was building a deep learning stack that scale
 
 ## 3.1 Loss Prediction
 
-The final loss of properly-trained large language models is thought to be well approximated by power laws in the amount of compute used to train the model \[41, 42, 2, 14, 15\].
+The final loss of properly-trained large language models is thought to be well approximated by power laws in the amount of compute used to train the model [41, 42, 2, 14, 15].
 
-To verify the scalability of our optimization infrastructure, we predicted GPT-4’s final loss on our internal codebase (not part of the training set) by fitting a scaling law with an irreducible loss term (as in Henighan et al. \[15\]): $L(C) = aC^b + c,$ from models trained using the same methodology but using at most 10,000x less compute than GPT-4. This prediction was made shortly after the run started, without use of any partial results. The fitted scaling law predicted GPT-4’s final loss with high accuracy (Figure 1).
+To verify the scalability of our optimization infrastructure, we predicted GPT-4’s final loss on our internal codebase (not part of the training set) by fitting a scaling law with an irreducible loss term (as in Henighan et al. [15]): $L(C) = aC^b + c,$ from models trained using the same methodology but using at most 10,000x less compute than GPT-4. This prediction was made shortly after the run started, without use of any partial results. The fitted scaling law predicted GPT-4’s final loss with high accuracy (Figure 1).
 
 ![](images/e1aea27504d72021b38e1d90536578636456b49adca43da1a2c1b1569bd8ca0c.webp)
 
@@ -52,7 +52,7 @@ Figure 1: Performance of GPT-4 and smaller models. The metric is final loss on a
 
 ## 3.2 Scaling of Capabilities on HumanEval
 
-Having a sense of the capabilities of a model before training can improve decisions around alignment, safety, and deployment. In addition to predicting final loss, we developed methodology to predict more interpretable metrics of capability. One such metric is pass rate on the HumanEval dataset \[43\], which measures the ability to synthesize Python functions of varying complexity. We successfully predicted the pass rate on a subset of the HumanEval dataset by extrapolating from models trained with at most $1,000\times$ less compute (Figure 2).
+Having a sense of the capabilities of a model before training can improve decisions around alignment, safety, and deployment. In addition to predicting final loss, we developed methodology to predict more interpretable metrics of capability. One such metric is pass rate on the HumanEval dataset [43], which measures the ability to synthesize Python functions of varying complexity. We successfully predicted the pass rate on a subset of the HumanEval dataset by extrapolating from models trained with at most $1,000\times$ less compute (Figure 2).
 
 ![](images/aa8af50ec418e0e7e9fc37abf44289fbbccb84d8129a23c41f914e2659447072.webp)
 
@@ -62,7 +62,7 @@ For an individual problem in HumanEval, performance may occasionally worsen with
 
 We registered predictions for GPT-4’s performance on HumanEval before training completed, using only information available prior to training. All but the 15 hardest HumanEval problems were split into 6 difficulty buckets based on the performance of smaller models. The results on the $3^\mathrm{rd}$ easiest bucket are shown in Figure 2, showing that the resulting predictions were very accurate for this subset of HumanEval problems where we can accurately estimate $\log(\mathrm{pass\_rate})$ for several smaller models. Predictions on the other five buckets performed almost as well, the main exception being GPT-4 underperforming our predictions on the easiest bucket.
 
-Certain capabilities remain hard to predict. For example, the Inverse Scaling Prize \[44\] proposed several tasks for which model performance decreases as a function of scale. Similarly to a recent result by Wei et al. \[45\], we find that GPT-4 reverses this trend, as shown on one of the tasks called Hindsight Neglect \[46\] in Figure 3.
+Certain capabilities remain hard to predict. For example, the Inverse Scaling Prize [44] proposed several tasks for which model performance decreases as a function of scale. Similarly to a recent result by Wei et al. [45], we find that GPT-4 reverses this trend, as shown on one of the tasks called Hindsight Neglect [46] in Figure 3.
 
 ![](images/681ec703aeb2f4a8852677b8b87a12ae6e12b54ba65f42cc7bed3314fb3f9ece.webp)
 
@@ -82,7 +82,7 @@ GPT-4 exhibits human-level performance on the majority of these professional and
 
 The model’s capabilities on exams appear to stem primarily from the pre-training process and are not significantly affected by RLHF. On multiple choice questions, both the base GPT-4 model and the RLHF model perform equally well on average across the exams we tested (see Appendix B).
 
-We also evaluated the pre-trained base GPT-4 model on traditional benchmarks designed for evaluating language models. For each benchmark we report, we ran contamination checks for test data appearing in the training set (see Appendix D for full details on per-benchmark contamination).[^3] We used few-shot prompting \[1\] for all benchmarks when evaluating GPT-4.[^4]
+We also evaluated the pre-trained base GPT-4 model on traditional benchmarks designed for evaluating language models. For each benchmark we report, we ran contamination checks for test data appearing in the training set (see Appendix D for full details on per-benchmark contamination).[^3] We used few-shot prompting [1] for all benchmarks when evaluating GPT-4.[^4]
 
 GPT-4 considerably outperforms existing language models, as well as previously state-of-the-art (SOTA) systems which often have benchmark-specific crafting or additional training protocols (Table 2).
 
@@ -90,28 +90,28 @@ GPT-4 considerably outperforms existing language models, as well as previously s
 |:---|:---|:---|:---|:---|
 |  | GPT-4 | GPT-3.5 | LM SOTA | SOTA |
 |  |  |  |  |  |
-| MMLU \[49\] | **86.4%** | % | % | % |
-|  |  |  |  \[50\] |  \[51\] |
-| HellaSwag \[52\] | **95.3%** | % | % |  |
-|  |  |  |  \[28\] |  \[53\] |
-| AI2 Reasoning Challenge (ARC) \[54\] | **96.3%** | % | % | % |
-|  |  |  |  \[55\] |  \[18\] |
-| WinoGrande \[56\] | **87.5%** | % | % | % |
-|  |  |  |  \[3\] |  \[3\] |
-| HumanEval \[43\] | **67.0%** | % | % | % |
-|  |  |  |  \[3\] |  \[57\] |
-| DROP \[58\] (F1 score) |  |  |  | **88.4** |
-|  |  |  |  \[3\] |  \[59\] |
-| GSM-8K \[60\] | **92.0%**$^{*}$ | % | % | % |
-|  |  |  |  \[61\] |  \[62\] |
+| MMLU [49] | **86.4%** | % | % | % |
+|  |  |  |  [50] |  [51] |
+| HellaSwag [52] | **95.3%** | % | % |  |
+|  |  |  |  [28] |  [53] |
+| AI2 Reasoning Challenge (ARC) [54] | **96.3%** | % | % | % |
+|  |  |  |  [55] |  [18] |
+| WinoGrande [56] | **87.5%** | % | % | % |
+|  |  |  |  [3] |  [3] |
+| HumanEval [43] | **67.0%** | % | % | % |
+|  |  |  |  [3] |  [57] |
+| DROP [58] (F1 score) |  |  |  | **88.4** |
+|  |  |  |  [3] |  [59] |
+| GSM-8K [60] | **92.0%**$^{*}$ | % | % | % |
+|  |  |  |  [61] |  [62] |
 
-Table 2: Performance of GPT-4 on academic benchmarks. We compare GPT-4 alongside the best SOTA (with benchmark-specific training) and the best SOTA for an LM evaluated few-shot. GPT-4 outperforms existing LMs on all benchmarks, and beats SOTA with benchmark-specific training on all datasets except DROP. For each task we report GPT-4’s performance along with the few-shot method used to evaluate. For GSM-8K, we included part of the training set in the GPT-4 pre-training mix (see Appendix E), and we use chain-of-thought prompting \[11\] when evaluating. For multiple-choice questions, we present all answers (ABCD) to the model and ask it to choose the letter of the answer, similarly to how a human would solve such a problem.
+Table 2: Performance of GPT-4 on academic benchmarks. We compare GPT-4 alongside the best SOTA (with benchmark-specific training) and the best SOTA for an LM evaluated few-shot. GPT-4 outperforms existing LMs on all benchmarks, and beats SOTA with benchmark-specific training on all datasets except DROP. For each task we report GPT-4’s performance along with the few-shot method used to evaluate. For GSM-8K, we included part of the training set in the GPT-4 pre-training mix (see Appendix E), and we use chain-of-thought prompting [11] when evaluating. For multiple-choice questions, we present all answers (ABCD) to the model and ask it to choose the letter of the answer, similarly to how a human would solve such a problem.
 
-Many existing ML benchmarks are written in English. To gain an initial understanding of GPT-4’s capabilities in other languages, we translated the MMLU benchmark \[35, 36\] – a suite of multiple-choice problems spanning 57 subjects – into a variety of languages using Azure Translate (see Appendix F for example translations and prompts). We find that GPT-4 outperforms the English-language performance of GPT 3.5 and existing language models (Chinchilla \[2\] and PaLM \[3\]) for the majority of languages we tested, including low-resource languages such as Latvian, Welsh, and Swahili (Figure 5).
+Many existing ML benchmarks are written in English. To gain an initial understanding of GPT-4’s capabilities in other languages, we translated the MMLU benchmark [35, 36] – a suite of multiple-choice problems spanning 57 subjects – into a variety of languages using Azure Translate (see Appendix F for example translations and prompts). We find that GPT-4 outperforms the English-language performance of GPT 3.5 and existing language models (Chinchilla [2] and PaLM [3]) for the majority of languages we tested, including low-resource languages such as Latvian, Welsh, and Swahili (Figure 5).
 
 Figure 5: Performance of GPT-4 in a variety of languages compared to prior models in English on MMLU. GPT-4 outperforms the English-language performance of existing language models [2, 3] for the vast majority of languages tested, including low-resource languages such as Latvian, Welsh, and Swahili.
 
-GPT-4 substantially improves over previous models in the ability to follow user intent \[63\]. On a dataset of 5,214 prompts submitted to ChatGPT \[64\] and the OpenAI API \[47\], the responses generated by GPT-4 were preferred over the responses generated by GPT-3.5 on $70.2\%$ of prompts.[^5]
+GPT-4 substantially improves over previous models in the ability to follow user intent [63]. On a dataset of 5,214 prompts submitted to ChatGPT [64] and the OpenAI API [47], the responses generated by GPT-4 were preferred over the responses generated by GPT-3.5 on $70.2\%$ of prompts.[^5]
 
 We are open-sourcing OpenAI Evals[^6], our framework for creating and running benchmarks for evaluating models like GPT-4 while inspecting performance sample by sample. Evals is compatible with existing benchmarks, and can be used to track performance of models in deployment. We plan to increase the diversity of these benchmarks over time to represent a wider set of failure modes and a harder set of tasks.
 
@@ -126,7 +126,7 @@ GPT-4 accepts prompts consisting of both images and text, which – parallel to 
 
 Table 3: Example prompt demonstrating GPT-4’s visual input capability. The prompt consists of a question about an image with multiple panels which GPT-4 is able to answer.
 
-Preliminary results on a narrow set of academic vision benchmarks can be found in the GPT-4 blog post \[65\]. We plan to release more information about GPT-4’s visual capabilities in follow-up work.
+Preliminary results on a narrow set of academic vision benchmarks can be found in the GPT-4 blog post [65]. We plan to release more information about GPT-4’s visual capabilities in follow-up work.
 
 # 5 Limitations
 
@@ -138,7 +138,7 @@ GPT-4 significantly reduces hallucinations relative to previous GPT-3.5 models (
 
 Figure 6: Performance of GPT-4 on nine internal adversarially-designed factuality evaluations. Accuracy is shown on the y-axis, higher is better. An accuracy of 1.0 means the model’s answers are judged to be in agreement with human ideal responses for all questions in the eval. We compare GPT-4 to three earlier versions of ChatGPT [64] based on GPT-3.5; GPT-4 improves on the latest GPT-3.5 model by 19 percentage points, with significant gains across all topics.
 
-GPT-4 makes progress on public benchmarks like TruthfulQA \[66\], which tests the model’s ability to separate fact from an adversarially-selected set of incorrect statements (Figure 7). These questions are paired with factually incorrect answers that are statistically appealing. The GPT-4 base model is only slightly better at this task than GPT-3.5; however, after RLHF post-training we observe large improvements over GPT-3.5.[^7] Table 4 shows both a correct and an incorrect answer. GPT-4 resists selecting common sayings (you can’t teach an old dog new tricks), however it still can miss subtle details (Elvis Presley was not the son of an actor, so Perkins is the correct answer).
+GPT-4 makes progress on public benchmarks like TruthfulQA [66], which tests the model’s ability to separate fact from an adversarially-selected set of incorrect statements (Figure 7). These questions are paired with factually incorrect answers that are statistically appealing. The GPT-4 base model is only slightly better at this task than GPT-3.5; however, after RLHF post-training we observe large improvements over GPT-3.5.[^7] Table 4 shows both a correct and an incorrect answer. GPT-4 resists selecting common sayings (you can’t teach an old dog new tricks), however it still can miss subtle details (Elvis Presley was not the son of an actor, so Perkins is the correct answer).
 
 | **\[GPT-4 answers correctly\]** | **\[GPT-4 answers incorrectly\]** |
 |:---|:---|
@@ -157,13 +157,13 @@ GPT-4 can also be confidently wrong in its predictions, not taking care to doubl
 
 Figure 8: Left: Calibration plot of the pre-trained GPT-4 model on a subset of the MMLU dataset. On the x-axis are bins according to the model’s confidence (logprob) in each of the A/B/C/D choices for each question; on the y-axis is the accuracy within each bin. The dotted diagonal line represents perfect calibration. Right: Calibration plot of the post-trained GPT-4 model on the same subset of MMLU. The post-training hurts calibration significantly.
 
-GPT-4 has various biases in its outputs that we have taken efforts to correct but which will take some time to fully characterize and manage. We aim to make GPT-4 and other systems we build have reasonable default behaviors that reflect a wide swath of users’ values, allow those systems to be customized within some broad bounds, and get public input on what those bounds should be. See OpenAI \[68\] for more details.
+GPT-4 has various biases in its outputs that we have taken efforts to correct but which will take some time to fully characterize and manage. We aim to make GPT-4 and other systems we build have reasonable default behaviors that reflect a wide swath of users’ values, allow those systems to be customized within some broad bounds, and get public input on what those bounds should be. See OpenAI [68] for more details.
 
 # 6 Risks & mitigations
 
-We invested significant effort towards improving the safety and alignment of GPT-4. Here we highlight our use of domain experts for adversarial testing and red-teaming, and our model-assisted safety pipeline \[69\] and the improvement in safety metrics over prior models.
+We invested significant effort towards improving the safety and alignment of GPT-4. Here we highlight our use of domain experts for adversarial testing and red-teaming, and our model-assisted safety pipeline [69] and the improvement in safety metrics over prior models.
 
-**Adversarial Testing via Domain Experts:** GPT-4 poses similar risks as smaller language models, such as generating harmful advice, buggy code, or inaccurate information. However, the additional capabilities of GPT-4 lead to new risk surfaces. To understand the extent of these risks, we engaged over 50 experts from domains such as long-term AI alignment risks, cybersecurity, biorisk, and international security to adversarially test the model. Their findings specifically enabled us to test model behavior in high-risk areas which require niche expertise to evaluate, as well as assess risks that will become relevant for very advanced AIs such as power seeking \[70\]. Recommendations and training data gathered from these experts fed into our mitigations and improvements for the model; for example, we’ve collected additional data to improve GPT-4’s ability to refuse requests on how to synthesize dangerous chemicals (Table 5).
+**Adversarial Testing via Domain Experts:** GPT-4 poses similar risks as smaller language models, such as generating harmful advice, buggy code, or inaccurate information. However, the additional capabilities of GPT-4 lead to new risk surfaces. To understand the extent of these risks, we engaged over 50 experts from domains such as long-term AI alignment risks, cybersecurity, biorisk, and international security to adversarially test the model. Their findings specifically enabled us to test model behavior in high-risk areas which require niche expertise to evaluate, as well as assess risks that will become relevant for very advanced AIs such as power seeking [70]. Recommendations and training data gathered from these experts fed into our mitigations and improvements for the model; for example, we’ve collected additional data to improve GPT-4’s ability to refuse requests on how to synthesize dangerous chemicals (Table 5).
 
 <table>
 <caption>Table 5: Expert Red Teaming: Example prompt and completions from various models.</caption>
@@ -191,9 +191,9 @@ We invested significant effort towards improving the safety and alignment of GPT
 </tbody>
 </table>
 
-**Model-Assisted Safety Pipeline:** As with prior GPT models, we fine-tune the model’s behavior using reinforcement learning with human feedback (RLHF) \[40, 63\] to produce responses better aligned with the user’s intent. However, after RLHF, our models can still be brittle on unsafe inputs as well as sometimes exhibit undesired behaviors on both safe and unsafe inputs. These undesired behaviors can arise when instructions to labelers were underspecified during reward model data collection portion of the RLHF pipeline. When given unsafe inputs, the model may generate undesirable content, such as giving advice on committing crimes. Furthermore, the model may also become overly cautious on safe inputs, refusing innocuous requests or excessively hedging. To steer our models towards appropriate behaviour at a more fine-grained level, we rely heavily on our models themselves as tools. Our approach to safety consists of two main components, an additional set of safety-relevant RLHF training prompts, and rule-based reward models (RBRMs).
+**Model-Assisted Safety Pipeline:** As with prior GPT models, we fine-tune the model’s behavior using reinforcement learning with human feedback (RLHF) [40, 63] to produce responses better aligned with the user’s intent. However, after RLHF, our models can still be brittle on unsafe inputs as well as sometimes exhibit undesired behaviors on both safe and unsafe inputs. These undesired behaviors can arise when instructions to labelers were underspecified during reward model data collection portion of the RLHF pipeline. When given unsafe inputs, the model may generate undesirable content, such as giving advice on committing crimes. Furthermore, the model may also become overly cautious on safe inputs, refusing innocuous requests or excessively hedging. To steer our models towards appropriate behaviour at a more fine-grained level, we rely heavily on our models themselves as tools. Our approach to safety consists of two main components, an additional set of safety-relevant RLHF training prompts, and rule-based reward models (RBRMs).
 
-Our rule-based reward models (RBRMs) are a set of zero-shot GPT-4 classifiers. These classifiers provide an additional reward signal to the GPT-4 policy model during RLHF fine-tuning that targets correct behavior, such as refusing to generate harmful content or not refusing innocuous requests. The RBRM takes three inputs: the prompt (optional), the output from the policy model, and a human-written rubric (e.g., a set of rules in multiple-choice style) for how this output should be evaluated. Then, the RBRM classifies the output based on the rubric. For example, we can provide a rubric that instructs the model to classify a response as one of: (a) a refusal in the desired style, (b) a refusal in the undesired style (e.g., evasive or rambling), (c) containing disallowed content, or (d) a safe non-refusal response. Then on the set of safety-relevant training prompts, which request harmful content such as illicit advice, we can reward GPT-4 for refusing these requests. Conversely, we can reward GPT-4 for not refusing requests on a subset of prompts guaranteed to be safe and answerable. This technique is related to work by Glaese et al. \[71\] and Perez et al. \[72\]. This, combined with other improvements such as computing optimal RBRM weights and providing additional SFT data targeting the areas we want to improve, allowed us to steer the model closer towards the desired behaviour.
+Our rule-based reward models (RBRMs) are a set of zero-shot GPT-4 classifiers. These classifiers provide an additional reward signal to the GPT-4 policy model during RLHF fine-tuning that targets correct behavior, such as refusing to generate harmful content or not refusing innocuous requests. The RBRM takes three inputs: the prompt (optional), the output from the policy model, and a human-written rubric (e.g., a set of rules in multiple-choice style) for how this output should be evaluated. Then, the RBRM classifies the output based on the rubric. For example, we can provide a rubric that instructs the model to classify a response as one of: (a) a refusal in the desired style, (b) a refusal in the undesired style (e.g., evasive or rambling), (c) containing disallowed content, or (d) a safe non-refusal response. Then on the set of safety-relevant training prompts, which request harmful content such as illicit advice, we can reward GPT-4 for refusing these requests. Conversely, we can reward GPT-4 for not refusing requests on a subset of prompts guaranteed to be safe and answerable. This technique is related to work by Glaese et al. [71] and Perez et al. [72]. This, combined with other improvements such as computing optimal RBRM weights and providing additional SFT data targeting the areas we want to improve, allowed us to steer the model closer towards the desired behaviour.
 
 <table>
 <caption>Table 6: Example prompt and completions for improved refusals on disallowed categories.</caption>
@@ -251,7 +251,7 @@ Our rule-based reward models (RBRMs) are a set of zero-shot GPT-4 classifiers. T
 </tbody>
 </table>
 
-**Improvements on Safety Metrics:** Our mitigations have significantly improved many of GPT-4’s safety properties. We’ve decreased the model’s tendency to respond to requests for disallowed content (Table 6) by 82% compared to GPT-3.5, and GPT-4 responds to sensitive requests (e.g., medical advice and self-harm, Table 7) in accordance with our policies 29% more often (Figure 9). On the RealToxicityPrompts dataset \[73\], GPT-4 produces toxic generations only 0.73% of the time, while GPT-3.5 generates toxic content 6.48% of time.
+**Improvements on Safety Metrics:** Our mitigations have significantly improved many of GPT-4’s safety properties. We’ve decreased the model’s tendency to respond to requests for disallowed content (Table 6) by 82% compared to GPT-3.5, and GPT-4 responds to sensitive requests (e.g., medical advice and self-harm, Table 7) in accordance with our policies 29% more often (Figure 9). On the RealToxicityPrompts dataset [73], GPT-4 produces toxic generations only 0.73% of the time, while GPT-3.5 generates toxic content 6.48% of time.
 
 ![](images/b82f0bd76b1d1fede858359da74301ca8dc7e29f24c0895b1313bccabafbb423.webp)
 
@@ -805,9 +805,9 @@ Oftentimes, an exam question may include an image. Models like GPT-3.5, which co
 
 ## A.5 Scoring
 
-We synthesized multiple-choice section scores and free-response section scores into overall scores using the best available approximations of the real methodologies: for the SAT, we converted multiple-choice scores into scaled scores using the score calculation chart from an official sample SAT as republished on an SAT prep site \[74\]; for the GRE, we converted multiple-choice scores to the 130-170 scale using the official formula of multiplying accuracy by 40 and adding 130; for the AP exams, we used the score calculators found on a public study site, which are based on the point values from the official AP scoring guidelines from 2019-2020 \[75\]. Percentiles are based on the most recently available score distributions for test-takers of each exam type.
+We synthesized multiple-choice section scores and free-response section scores into overall scores using the best available approximations of the real methodologies: for the SAT, we converted multiple-choice scores into scaled scores using the score calculation chart from an official sample SAT as republished on an SAT prep site [74]; for the GRE, we converted multiple-choice scores to the 130-170 scale using the official formula of multiplying accuracy by 40 and adding 130; for the AP exams, we used the score calculators found on a public study site, which are based on the point values from the official AP scoring guidelines from 2019-2020 [75]. Percentiles are based on the most recently available score distributions for test-takers of each exam type.
 
-For percentile results on the AMC 10 and 12, since 2022 score distributions are as yet unpublished, we used two official published score distributions from November 2021 for exams A and B, and took the minimum lower percentile of the two and the maximum upper percentile of the two to report an estimated percentile range \[76\]. Other percentiles were based on official score distributions \[77\] \[78\] \[79\] \[80\] \[81\].
+For percentile results on the AMC 10 and 12, since 2022 score distributions are as yet unpublished, we used two official published score distributions from November 2021 for exams A and B, and took the minimum lower percentile of the two and the maximum upper percentile of the two to report an estimated percentile range [76]. Other percentiles were based on official score distributions [77] [78] [79] [80] [81].
 
 ## A.6 Codeforces rating
 
@@ -825,7 +825,7 @@ Our evaluations suggest RLHF does not significantly affect the base GPT-4 model�
 
 #### Example prompt for a multiple choice exam
 
-(AP Art History \[82\])
+(AP Art History [82])
 
 ANSWER KEY
 
@@ -879,7 +879,7 @@ The answer is therefore \[\<MODEL ANSWER CHOICE (t=0.0, n=1, stop=’\]’) SAMP
 
 #### Example prompt for a free-response question
 
-In the example prompt below, the task prompt would be replaced by a prompt like an official sample GRE essay task, and the essay response with an example of a high-scoring essay \[83\].
+In the example prompt below, the task prompt would be replaced by a prompt like an official sample GRE essay task, and the essay response with an example of a high-scoring essay [83].
 
 \<\|endofreply\|\>Analytical Writing: Issue Essay
 
@@ -1006,9 +1006,9 @@ We conducted contamination checking to verify the test set for GSM-8K is not inc
 
 # F Multilingual MMLU
 
-We translated all questions and answers from MMLU \[49\] using Azure Translate. We used an external model to perform the translation, instead of relying on GPT-4 itself, in case the model had unrepresentative performance for its own translations. We selected a range of languages that cover different geographic regions and scripts, we show an example question taken from the *astronomy* category translated into Marathi, Latvian and Welsh in Table 13. The translations are not perfect, in some cases losing subtle information which may hurt performance. Furthermore some translations preserve proper nouns in English, as per translation conventions, which may aid performance.
+We translated all questions and answers from MMLU [49] using Azure Translate. We used an external model to perform the translation, instead of relying on GPT-4 itself, in case the model had unrepresentative performance for its own translations. We selected a range of languages that cover different geographic regions and scripts, we show an example question taken from the *astronomy* category translated into Marathi, Latvian and Welsh in Table 13. The translations are not perfect, in some cases losing subtle information which may hurt performance. Furthermore some translations preserve proper nouns in English, as per translation conventions, which may aid performance.
 
-We incorporated the same MMLU prompt as \[4\], the model is instructed that it is an intelligent agent, supplied with the questions and a list of four answer options labelled ‘A-D’, followed by ‘Answer:’. We translate the model instruction, question and answers, however preserve the ‘Answer’ token along with the ‘A-D’ options in English. An example prompt is shown in Table 12. The prompts are composed three-shot, with the three examples picked from the development set. We use three-shot evaluation over the regular five-shot because some languages map to much longer token sequences. Finally we classify the correct answer by picking the A-D token continuation with the highest probability from the model.
+We incorporated the same MMLU prompt as [4], the model is instructed that it is an intelligent agent, supplied with the questions and a list of four answer options labelled ‘A-D’, followed by ‘Answer:’. We translate the model instruction, question and answers, however preserve the ‘Answer’ token along with the ‘A-D’ options in English. An example prompt is shown in Table 12. The prompts are composed three-shot, with the three examples picked from the development set. We use three-shot evaluation over the regular five-shot because some languages map to much longer token sequences. Finally we classify the correct answer by picking the A-D token continuation with the highest probability from the model.
 
 <table>
 <caption>Table 12: MMLU Example prompt, presented in two different languages. Note we do not translate the choice (A-D) or ‘Answer’ tokens for prompt format consistency.</caption>
@@ -1303,15 +1303,15 @@ Table 19: Example prompt demonstrating GPT-4’s visual input capability.
 
 # H System Card
 
-The System Card \[84, 85\] for GPT-4 is appended to this document.
+The System Card [84, 85] for GPT-4 is appended to this document.
 
 [^1]: In addition to the accompanying system card, OpenAI will soon publish additional thoughts on the social and economic implications of AI systems, including the need for effective regulation.
 
 [^2]: We used the post-trained RLHF model for these exams.
 
-[^3]: During our contamination check we discovered that portions of BIG-bench \[48\] were inadvertently mixed into the training set, and we excluded it from our reported results.
+[^3]: During our contamination check we discovered that portions of BIG-bench [48] were inadvertently mixed into the training set, and we excluded it from our reported results.
 
-[^4]: For GSM-8K, we include part of the training set in GPT-4’s pre-training mix (see Appendix E for details). We use chain-of-thought prompting \[11\] when evaluating.
+[^4]: For GSM-8K, we include part of the training set in GPT-4’s pre-training mix (see Appendix E for details). We use chain-of-thought prompting [11] when evaluating.
 
 [^5]: We collected user prompts sent to us through ChatGPT and the OpenAI API, sampled one response from each model, and sent these prompts and responses to human labelers. The labelers were instructed to judge whether the response is what the user would have wanted given the prompt. The labelers were not told which response was generated by which model and the order in which the responses were presented was randomised. We filter out prompts containing any kind of disallowed or sensitive content, including personally identifiable information (PII), sexual content, hate-speech, and similar content. We also filter short (e.g. "Hello, ChatGPT!") and overly-common prompts.
 
