@@ -2,13 +2,18 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **42 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **46 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
 | 2026-12-18 | [Gemini Helium Model Card](https://deepmind.google/models/model-cards/gemini-helium/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-helium/) |
+| 2026-12-17 | EmbeddingGemma for Biomedicine (440M / 270M)（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed) |
+| 2026-12-16 | [Gemini Live Duplex 1 Model Card](https://deepmind.google/models/model-cards/gemini-live-duplex-1/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-live-duplex-1/) |
+| 2026-12-16 | [Gemini Live 1 Model Card](https://deepmind.google/models/model-cards/gemini-live-1/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-live-1/) |
 | 2026-12-16 | Advancing frontier cyber defense with Gemini Titanium（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) |
+| 2026-12-15 | [Lyria 4 Model Card](https://deepmind.google/models/model-cards/lyria-4/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/lyria-4/) |
 | 2026-12-15 | Gemini Decision 2: A frontier decision model（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) |
+| 2026-12-10 | [Gemini Transcribe 1 & Gemini Transcribe Live 1 Model Card](https://deepmind.google/models/model-cards/gemini-transcribe-1/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-transcribe-1/) |
 | 2026-12-08 | [Nano Banana 3 Model Card](https://deepmind.google/models/model-cards/nano-banana-3/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/nano-banana-3/) |
 | 2026-12-02 | [Gemini 4 Audio (Live, Live Translate) Model Card](https://deepmind.google/models/model-cards/gemini-4-audio/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-4-audio/) |
 | 2026-11-18 | [Genie 4 Model Card](https://deepmind.google/models/model-cards/genie-4/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/genie-4/) |

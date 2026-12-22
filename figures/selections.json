@@ -361,6 +361,16 @@
     "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
+    "id": "agibot:linkagent-1-0",
+    "source_sha256": "a5c01c9c07e20e5cd291bfb7db54c790fed48960665b30419035b955a12374dc",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
     "id": "amazon:amazon-ergo-1-0-model-card",
     "vendor": "amazon",
     "title": "Amazon Ergo-1.0 - Amazon Bedrock",
@@ -1504,6 +1514,16 @@
         ]
       }
     ]
+  },
+  {
+    "id": "anthropic:claude-opus-5-6-and-sonnet-5-6-system-card",
+    "source_sha256": "50da45ba20630f31cea1fb4860826e09deb7573fe7503f0b6537f0a16b38ec49",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "anthropic:claude-opus-5-system-card",
@@ -4377,6 +4397,16 @@
     "reason_cn": "选择性核对原始页面与准确裁切图，保留原生架构、概览、实验结果及完整图注，不宣称整篇逐页审查。"
   },
   {
+    "id": "google:cellgemma-technical-report",
+    "source_sha256": "2f2e085527f7a0a925aa0cc0222b9aecd1cfa3628cf0afda2b332fe3b2c801ff",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
     "id": "google:codegemma-model-card",
     "source_kind": "html",
     "source_sha256": "3aca6abaa39ddf0f3f90c5080c0cf8a7344314e80949be4129c7dcb09b3c624b",
@@ -5781,6 +5811,26 @@
     "reviewed_at": null
   },
   {
+    "id": "google:gemini-live-1-model-card",
+    "source_sha256": "b3572d6fe4bbb0207913cb7312cbe8264d8f1fdb945dc93541616bba7a509da7",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "google:gemini-live-duplex-1-model-card",
+    "source_sha256": "5f77f60cdd0a969df4c20e822e14d1f53eda280765241913680bc7e143076561",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
     "id": "google:gemini-omni-1-2-flash-model-card",
     "source_sha256": "a9e0417b3f941e529f86d2a91d0ee07e6482b3871579e350b1f54cb205a6d1e7",
     "status": "figure_review_pending",
@@ -6080,6 +6130,16 @@
     ],
     "reason_en": "Selected the source-native overview, model architecture or reported benchmark plot after inspecting the original page and full caption. Selective review, not an all-page audit.",
     "reason_cn": "核对原始页面和完整图注后选取原生概览、模型架构或评测结果图；属于选择性核查，不宣称逐页审阅。"
+  },
+  {
+    "id": "google:gemini-transcribe-1-model-card",
+    "source_sha256": "182ae7885177fe1b28048d16bc39d4ff77f9d1e866d3504fcb8e361460b2a8f3",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "google:gemma-1-model-card",
@@ -6515,6 +6575,16 @@
     "reason_en": "All pages were visually inspected. The card presents textual evaluation results but contains no suitable native figure, plot, or core results table.",
     "reason_cn": "已逐页检查全部页面。该模型卡以文字呈现评测结果，没有适合提取的原始图表或核心结果表。",
     "figures": []
+  },
+  {
+    "id": "google:lyria-4-model-card",
+    "source_sha256": "9a6acb95521daa69604a6d7f44fb7a34921e8bd3b6e237de001677f5a9e768c6",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "google:magenta-realtime-3-model-card",
@@ -16204,6 +16274,16 @@
     "reviewed_at": null
   },
   {
+    "id": "openai:gpt-6-2-cyber-system-card",
+    "source_sha256": "c9c00d0103ef95960ef6d7416dabb952156718bfa42f6a15edf784d38fa279a8",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
     "id": "openai:gpt-6-2-in-chatgpt-system-card",
     "source_sha256": "c220086c02fb803cb318e77c168792b82135646cdf63e15b3511340a6df3c63c",
     "status": "figure_review_pending",
@@ -16501,6 +16581,16 @@
     ],
     "reason_en": "Selective core-figure review of the listed physical source pages and exact crops; not a full-document page audit.",
     "reason_cn": "已选择性核对所列原始物理页及准确裁切图，不宣称对整份文档逐页审查。"
+  },
+  {
+    "id": "openai:gpt-ada-system-card-addendum",
+    "source_sha256": "639d4bb0a5b2733f3a1360b92b96e44deb0d53ddc66b1452d842c10c86e57c9f",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "openai:gpt-live-1-1-system-card",

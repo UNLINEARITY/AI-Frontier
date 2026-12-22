@@ -8,8 +8,8 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | Type | Reports |
 | --- | ---: |
-| [Technical Report](technical-reports/README.md) | 52 |
-| [Model Card](model-cards/README.md) | 42 |
+| [Technical Report](technical-reports/README.md) | 53 |
+| [Model Card](model-cards/README.md) | 46 |
 | [System Card](system-cards/README.md) | 5 |
 
 ## All reports
@@ -18,10 +18,16 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 | --- | --- | --- | --- |
 | 2026-12-18 | [Gemini Helium Safety & Security Report](https://deepmind.google/models/model-cards/gemini-helium/) | [System Card](../../reports/system-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-helium/) |
 | 2026-12-18 | [Gemini Helium Model Card](https://deepmind.google/models/model-cards/gemini-helium/) | [Model Card](../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-helium/) |
+| 2026-12-17 | EmbeddingGemma for Biomedicine (440M / 270M) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed) |
+| 2026-12-16 | [Gemini Live Duplex 1 Model Card](https://deepmind.google/models/model-cards/gemini-live-duplex-1/) | [Model Card](../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-live-duplex-1/) |
+| 2026-12-16 | [Gemini Live 1 Model Card](https://deepmind.google/models/model-cards/gemini-live-1/) | [Model Card](../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-live-1/) |
 | 2026-12-16 | Advancing frontier cyber defense with Gemini Titanium (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) |
+| 2026-12-15 | [Lyria 4 Model Card](https://deepmind.google/models/model-cards/lyria-4/) | [Model Card](../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/lyria-4/) |
 | 2026-12-15 | Gemini Decision 2: A frontier decision model (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) |
+| 2026-12-10 | [Gemini Transcribe 1 & Gemini Transcribe Live 1 Model Card](https://deepmind.google/models/model-cards/gemini-transcribe-1/) | [Model Card](../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-transcribe-1/) |
 | 2026-12-08 | [Nano Banana 3 Model Card](https://deepmind.google/models/model-cards/nano-banana-3/) | [Model Card](../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/nano-banana-3/) |
 | 2026-12-02 | [Gemini 4 Audio (Live, Live Translate) Model Card](https://deepmind.google/models/model-cards/gemini-4-audio/) | [Model Card](../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-audio/) |
+| 2026-12-01 | [Predicting Transcriptional Responses to Diverse Perturbations with CellGemma](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/) | [Technical Report](../../reports/technical-reports.md) | [Source](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/) |
 | 2026-11-24 | [Gemini 4 Neon Safety & Security Report](https://deepmind.google/models/model-cards/gemini-4-neon/) | [System Card](../../reports/system-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-neon/) |
 | 2026-11-18 | [Genie 4 Model Card](https://deepmind.google/models/model-cards/genie-4/) | [Model Card](../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/genie-4/) |
 | 2026-11-18 | [Gemini 4 Neon Model Card](https://deepmind.google/models/model-cards/gemini-4-neon/) | [Model Card](../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-neon/) |

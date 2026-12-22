@@ -18,6 +18,9 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 | --- | --- | --- | --- |
 | 2026-12-18 | Nemotron-Labs Cascade-3 model card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) |
 | 2026-12-15 | NVIDIA-Nemotron-3.5-Decision-8B-BF16 model card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) |
+| 2026-12-07 | Halos Safety Reasoner model card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/Halos-Safety-Reasoner) |
+| 2026-12-04 | NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 model card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16) |
+| 2026-12-02 | ASENA-VLN-4B model card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/asenavln-4b) |
 | 2026-12-01 | [Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval](https://arxiv.org/abs/2612.02850) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.02850) |
 | 2026-11-16 | [Nemotron 3.5 Bolt E4B 4GB: An Open and Efficient Small Language Model for Fast Conversational Agents](https://arxiv.org/abs/2611.20771) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.20771) |
 | 2026-11-04 | [Interactive World Simulation with Cosmos for Physical AI](https://arxiv.org/abs/2611.06627) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.06627) |

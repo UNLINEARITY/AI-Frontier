@@ -10,12 +10,14 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 | --- | ---: |
 | [Technical Report](technical-reports/README.md) | 9 |
 | [Model Card](model-cards/README.md) | 2 |
-| [System Card](system-cards/README.md) | 47 |
+| [System Card](system-cards/README.md) | 49 |
 
 ## All reports
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-21 | [GPT-6.2 Cyber System Card](https://deploymentsafety.openai.com/gpt-6-2-cyber) | [System Card](../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-6-2-cyber) |
+| 2026-12-21 | [Addendum to GPT-6.3 Astra System Card: GPT-Ada](https://deploymentsafety.openai.com/gpt-ada) | [System Card](../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-ada) |
 | 2026-12-18 | [GPT-Live-1.2 System Card](https://deploymentsafety.openai.com/gpt-live-1-2) | [System Card](../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-live-1-2) |
 | 2026-12-11 | [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) | [System Card](../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-6-3-astra) |
 | 2026-12-08 | [textGrain: Entropy-Calibrated Watermarking for Language Model Text (with 'Our approach to EU text provenance rules')](https://openai.com/index/eu-text-provenance/) | [Technical Report](../../reports/technical-reports.md) | [Source](https://openai.com/index/eu-text-provenance/) |

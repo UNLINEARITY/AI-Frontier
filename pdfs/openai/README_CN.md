@@ -10,12 +10,14 @@
 | --- | ---: |
 | [技术报告](technical-reports/README_CN.md) | 9 |
 | [模型卡](model-cards/README_CN.md) | 2 |
-| [系统卡](system-cards/README_CN.md) | 47 |
+| [系统卡](system-cards/README_CN.md) | 49 |
 
 ## 全部报告
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-21 | [GPT-6.2 Cyber System Card](https://deploymentsafety.openai.com/gpt-6-2-cyber) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-6-2-cyber) |
+| 2026-12-21 | [Addendum to GPT-6.3 Astra System Card: GPT-Ada](https://deploymentsafety.openai.com/gpt-ada) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-ada) |
 | 2026-12-18 | [GPT-Live-1.2 System Card](https://deploymentsafety.openai.com/gpt-live-1-2) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-live-1-2) |
 | 2026-12-11 | [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-6-3-astra) |
 | 2026-12-08 | [textGrain: Entropy-Calibrated Watermarking for Language Model Text (with 'Our approach to EU text provenance rules')](https://openai.com/index/eu-text-provenance/) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://openai.com/index/eu-text-provenance/) |

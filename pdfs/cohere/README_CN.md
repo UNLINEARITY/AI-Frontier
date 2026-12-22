@@ -16,6 +16,7 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-16 | Parse 5.1 (parse-v5.1)（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://docs.cohere.com/changelog/parse-v5-1) |
 | 2026-12-07 | [Cohere Transcribe 2.0: Robust Speech Recognition with Timestamps](https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07) |
 | 2026-12-07 | Cohere Transcribe 2.0 Nano Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) |
 | 2026-12-07 | Cohere Transcribe 2.0 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) |

@@ -2,10 +2,11 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**52 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**53 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-01 | [Predicting Transcriptional Responses to Diverse Perturbations with CellGemma](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/) |
 | 2026-10-27 | [EmbeddingGemma 2: Unified and Efficient Multimodal Representations](https://arxiv.org/abs/2610.37364) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.37364) |
 | 2026-09-03 | [WeatherNext 3: Increasing Resolution and Performance of Global Weather Models with Raw Observations](https://arxiv.org/abs/2609.03582) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2609.03582) |
 | 2026-07-31 | [DiffusionGemma Technical Report](https://arxiv.org/abs/2608.00146) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2608.00146) |

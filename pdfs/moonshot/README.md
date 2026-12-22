@@ -16,6 +16,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-22 | Kimi K3.2 Flash (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://www.kimi.com/blog/kimi-k3-2-flash) |
 | 2026-02-02 | [Kimi K2.5 Technical Report](https://github.com/MoonshotAI/Kimi-K2.5) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/MoonshotAI/Kimi-K2.5) |
 | 2025-10-30 | [Kimi Linear: An Expressive, Efficient Attention Architecture](https://github.com/MoonshotAI/Kimi-Linear) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/MoonshotAI/Kimi-Linear) |
 | 2025-09-27 | [Kimi-Dev: Agentless Training as Skill Prior for SWE-Agents](https://github.com/MoonshotAI/Kimi-Dev) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/MoonshotAI/Kimi-Dev) |

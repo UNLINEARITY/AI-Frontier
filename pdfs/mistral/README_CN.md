@@ -16,6 +16,7 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-21 | Voxtral 3.1 Audio Family (Public Preview)（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family) |
 | 2026-12-17 | Mistral 5. Nano and Flash（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://mistral.ai/news/mistral-5/) |
 | 2026-12-02 | [Crashtral: A Foundation Model for Full-Vehicle Crash Simulation](https://arxiv.org/abs/2612.04257) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2612.04257) |
 | 2026-12-01 | Voxtral Transcribe 3: Under the hood.（待补齐） | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/) |

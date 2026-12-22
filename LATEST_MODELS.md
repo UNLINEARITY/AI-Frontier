@@ -2,7 +2,7 @@
 
 [中文](LATEST_MODELS_CN.md) · [Home](README.md)
 
-Updated **2026-12-21**.
+Updated **2026-12-22**.
 
 Current flagships and important new models, with original reports and official introductions.
 
@@ -17,13 +17,14 @@ Current flagships and important new models, with original reports and official i
 | Category | Model | Read |
 | --- | --- | --- |
 | Language & coding / Vision / Speech & audio | GPT-6.3 Astra | [System Card](abstracts/openai/gpt-6-3-astra-system-card.md) · [Official](https://openai.com/index/introducing-gpt-6-3-astra/) |
+| Language & coding / Vision | GPT-Ada | [System Card](abstracts/openai/gpt-ada-system-card-addendum.md) · [Official](https://deploymentsafety.openai.com/gpt-ada) |
 | Image & 3D generation | ChatGPT Images 2.6 / GPT-Image-2.6 Sunburst / Flare | [System Card](abstracts/openai/chatgpt-images-2-6-system-card.md) · [Official](https://openai.com/index/introducing-images-2-6/) |
-| Speech & audio | GPT-Live-1.2 / GPT-Live-1.2 Quip | [System Card](https://deploymentsafety.openai.com/gpt-live-1-2) · [Official](https://deploymentsafety.openai.com/gpt-live-1-2) |
+| Speech & audio | GPT-Live-1.2 / GPT-Live-1.2 Quip | [System Card](abstracts/openai/gpt-live-1-2-system-card.md) · [Official](https://deploymentsafety.openai.com/gpt-live-1-2) |
 | Speech & audio | GPT-Transcribe / GPT-Live-Transcribe | [Read](abstracts/openai/gpt-transcribe-and-live-transcribe.md) · [Official](https://developers.openai.com/api/docs/changelog) |
 | Speech & audio | GPT-4o Mini TTS | [Read](abstracts/openai/gpt-4o-mini-tts.md) · [Official](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts) |
 | Language & coding | GPT-Realtime-Translate | [Read](abstracts/openai/gpt-realtime-translate.md) · [Official](https://developers.openai.com/api/docs/models/gpt-realtime-translate) |
 | Domain-specific | GPT-Rosalind-6 | [System Card](abstracts/openai/gpt-rosalind-6-system-card-addendum.md) · [Official](https://deploymentsafety.openai.com/gpt-rosalind-6) |
-| Domain-specific | GPT-6 Cyber | [System Card](abstracts/openai/gpt-6-cyber-system-card.md) · [Official](https://openai.com/index/introducing-gpt-6-cyber/) |
+| Domain-specific | GPT-6.2 Cyber | [System Card](abstracts/openai/gpt-6-2-cyber-system-card.md) · [Official](https://deploymentsafety.openai.com/gpt-6-2-cyber) |
 
 <a id="anthropic"></a>
 
@@ -37,6 +38,7 @@ Current flagships and important new models, with original reports and official i
 | Language & coding / Domain-specific | Claude Fable 5.1 / Mythos 5.1 | [System Card](abstracts/anthropic/claude-fable-5-1-and-mythos-5-1-system-card.md) · [Official](https://www.anthropic.com/claude-fable-and-mythos-5-1) |
 | Language & coding | Claude Sonnet 5.5 | [System Card](abstracts/anthropic/claude-sonnet-5-5-system-card.md) · [Official](https://www.anthropic.com/claude-sonnet-5-5) |
 | Language & coding / Vision | Claude Fable 5.2 / Claude Mythos 5.2 | [System Card](abstracts/anthropic/claude-fable-5-2-and-mythos-5-2-system-card.md) · [Official](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
+| Language & coding / Vision | Claude Opus 5.6 / Claude Sonnet 5.6 | [System Card](abstracts/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card.md) · [Official](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) |
 
 <a id="google"></a>
 
@@ -49,16 +51,15 @@ Current flagships and important new models, with original reports and official i
 | Language & coding / Vision | Gemini 3.8 Flash | [Model Card](abstracts/google/gemini-3-8-flash-model-card.md) · [Official](https://deepmind.google/models/gemini/flash/) |
 | Language & coding / Vision | Gemini 3.1 Pro | [Model Card](abstracts/google/gemini-3-1-pro-model-card.md) · [Official](https://deepmind.google/models/gemini/pro/) |
 | Language & coding / Vision | Gemma 4 | [Technical Report](abstracts/google/gemma-4-technical-report.md) · [Read](abstracts/google/gemma-4-model-card.md) · [Official](https://ai.google.dev/gemma/docs/core/model_card_4) |
-| Language & coding / Vision / Domain-specific | Gemini 4 Argon | [Model Card](abstracts/google/gemini-4-argon-model-card.md) · [System Card](abstracts/google/gemini-4-argon-safety-and-security-report.md) · [Official](https://deepmind.google/models/model-cards/gemini-4-argon/) |
 | Language & coding / Vision / Domain-specific | Gemini 4 Carbon / Hydrogen / Neon | [Gemini 4 Carbon Model Card](abstracts/google/gemini-4-carbon-model-card.md) · [Gemini 4 Hydrogen Model Card](abstracts/google/gemini-4-hydrogen-model-card.md) · [Gemini 4 Neon Model Card](abstracts/google/gemini-4-neon-model-card.md) · [Gemini 4 Carbon Safety & Security Report](abstracts/google/gemini-4-carbon-safety-and-security-report.md) · [Gemini 4 Hydrogen Safety & Security Report](abstracts/google/gemini-4-hydrogen-safety-and-security-report.md) · [Gemini 4 Neon Safety & Security Report](abstracts/google/gemini-4-neon-safety-and-security-report.md) · [Official](https://deepmind.google/models/model-cards/gemini-4-carbon/) |
-| Language & coding / Vision | Gemini Helium | [Model Card](https://deepmind.google/models/model-cards/gemini-helium/) · [System Card](https://deepmind.google/models/model-cards/gemini-helium/) · [Official](https://deepmind.google/models/model-cards/gemini-helium/) |
+| Language & coding / Vision | Gemini Helium | [Model Card](abstracts/google/gemini-helium-model-card.md) · [System Card](abstracts/google/gemini-helium-safety-and-security-report.md) · [Official](https://deepmind.google/models/model-cards/gemini-helium/) |
 | Image & 3D generation | Nano Banana 3 | [Model Card](abstracts/google/nano-banana-3-model-card.md) · [Official](https://deepmind.google/models/model-cards/nano-banana-3/) |
 | Video generation | Gemini Omni 1.2 Flash | [Model Card](abstracts/google/gemini-omni-1-2-flash-model-card.md) · [Official](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) |
-| Speech & audio | Gemini 4 Audio (Live, Live Translate) | [Model Card](abstracts/google/gemini-4-audio-model-card.md) · [Official](https://deepmind.google/models/model-cards/gemini-4-audio/) |
-| Speech & audio | Gemini 3.5 Audio: Translate, Transcribe, Transcribe Live | [Model Card](abstracts/google/gemini-3-5-audio-live-translate-transcribe-transcribe-live-model-card.md) · [Official](https://deepmind.google/models/model-cards/) |
+| Speech & audio | Gemini Live 1 / Gemini Live Duplex 1 | [Gemini Live 1 Model Card](abstracts/google/gemini-live-1-model-card.md) · [Gemini Live Duplex 1 Model Card](abstracts/google/gemini-live-duplex-1-model-card.md) · [Official](https://deepmind.google/models/model-cards/gemini-live-1/) |
+| Speech & audio | Gemini Transcribe 1 / Gemini Transcribe Live 1 | [Model Card](abstracts/google/gemini-transcribe-1-model-card.md) · [Official](https://deepmind.google/models/model-cards/gemini-transcribe-1/) |
 | Speech & audio | Gemini 3.8 Audio: Live, extended thinking, TTS | [Model Card](abstracts/google/gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card.md) · [Official](https://deepmind.google/models/model-cards/) |
 | Speech & audio | Lyria 3.5 | [Model Card](abstracts/google/lyria-3-5-model-card.md) · [Official](https://deepmind.google/models/model-cards/) |
-| Speech & audio | Magenta RealTime 3 | [Read](abstracts/google/magenta-realtime-3-model-card.md) · [Official](https://huggingface.co/google/magenta-realtime-3) |
+| Speech & audio | Lyria 4 | [Model Card](abstracts/google/lyria-4-model-card.md) · [Official](https://deepmind.google/models/model-cards/lyria-4/) |
 | Language & coding | TranslateGemma | [Technical Report](abstracts/google/translategemma-technical-report.md) · [Read](abstracts/google/translategemma-model-card.md) · [Official](https://ai.google.dev/gemma/docs/translategemma/model_card) |
 | Embeddings & retrieval | Gemini Embedding 2 | [Technical Report](abstracts/google/gemini-embedding-2.md) · [Official](https://ai.google.dev/gemini-api/docs/changelog) |
 | Embeddings & retrieval | EmbeddingGemma 2 | [Technical Report](abstracts/google/embeddinggemma-2-technical-report.md) · [Read](abstracts/google/embeddinggemma-2.md) · [Official](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
@@ -66,7 +67,7 @@ Current flagships and important new models, with original reports and official i
 | Robotics & embodied AI | SIMA 2 | [Technical Report](abstracts/google/sima-2-technical-report.md) · [Official](https://deepmind.google/blog/sima-2-an-agent-that-plays-reasons-and-learns-with-you-in-virtual-3d-worlds/) |
 | Robotics & embodied AI | Gemini Robotics 2 / ER 2 / On-Device 2 | [Gemini Robotics-ER 2 Model Card](abstracts/google/gemini-robotics-er-2-model-card.md) · [Gemini Robotics On-Device 2 Model Card](abstracts/google/gemini-robotics-on-device-2-model-card.md) · [Technical Report](abstracts/google/gemini-robotics-2-safety-evaluations.md) · [Official](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) |
 | World models & simulation | Genie 4 | [Model Card](abstracts/google/genie-4-model-card.md) · [Official](https://deepmind.google/models/model-cards/genie-4/) |
-| Domain-specific | WeatherNext 3 | [Technical Report](abstracts/google/weathernext-3-technical-report.md) · [Official](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-weathernext-3/) |
+| Domain-specific | CellGemma | [Technical Report](abstracts/google/cellgemma-technical-report.md) · [Official](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/) |
 | Domain-specific | MedGemma 2 26B A4B / E4B | [Official](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
 | Domain-specific | Gemini Titanium | [Official](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) |
 
@@ -82,8 +83,10 @@ Current flagships and important new models, with original reports and official i
 | Language & coding / Vision | Llama 4 Scout / Maverick | [Read](abstracts/meta/llama-4-scout-maverick.md) · [Official](https://www.llama.com/models/llama-4/) |
 | Language & coding / Vision | Muse Wonder / Wonder Full | [Model Card](abstracts/meta/muse-wonder-model-card.md) · [Read](abstracts/meta/muse-wonder.md) · [Official](https://research.meta.ai/blog/muse-wonder) |
 | Language & coding | Muse Spark Open | [System Card](abstracts/meta/muse-spark-open-evaluation-report.md) · [Read](abstracts/meta/muse-spark-open-model-card.md) · [Official](https://research.meta.ai/blog/muse-spark-open) |
+| Language & coding | Muse Glimmer 1.5 | [Official](https://research.meta.ai/blog/muse-glimmer-1-5) |
 | Vision | V-JEPA 2.1 | [Technical Report](abstracts/meta/v-jepa-2-1-technical-report.md) · [Official](https://github.com/facebookresearch/vjepa2) |
 | Image & 3D generation / Video generation | Muse Image 2 / Muse Video 2 | [Official](https://research.meta.ai/blog/muse-video2-and-image2) |
+| Speech & audio | Muse Realtime Voice | [Official](https://research.meta.ai/blog/muse-realtime-voice) |
 | Speech & audio | Muse Voice Transcribe | [Read](abstracts/meta/muse-voice-transcribe.md) · [Official](https://research.meta.ai/blog/introducing-muse-voice-transcribe) |
 | Speech & audio | GSLM2 | [Technical Report](abstracts/meta/gslm2.md) · [Official](https://arxiv.org/abs/2611.01143) |
 | Robotics & embodied AI / World models & simulation | RoboJEPA | [Technical Report](abstracts/meta/robojepa.md) · [Official](https://github.com/facebookresearch/robo_jepa) |
@@ -114,9 +117,7 @@ Current flagships and important new models, with original reports and official i
 | --- | --- | --- |
 | Language & coding / Vision | Mistral Large 4 | [Technical Report](abstracts/mistral/mistral-large-4-technical-report.md) · [Read](abstracts/mistral/mistral-large-4.md) · [Official](https://mistral.ai/news/mistral-large-4-oss/) |
 | Language & coding / Vision | Mistral 5 Flash (Preview) | [Official](https://mistral.ai/news/mistral-5/) |
-| Speech & audio | Voxtral Realtime | [Technical Report](abstracts/mistral/voxtral-realtime.md) · [Official](https://arxiv.org/abs/2602.11298) |
-| Speech & audio | Voxtral Transcribe 3 | [Read](abstracts/mistral/voxtral-transcribe-3-deep-dive.md) · [Official](https://mistral.ai/news/voxtral-3/) |
-| Speech & audio | Voxtral TTS | [Technical Report](abstracts/mistral/voxtral-tts.md) · [Official](https://arxiv.org/abs/2603.25551) |
+| Speech & audio | Voxtral 3.1 (Transcribe / Realtime Transcribe / TTS) | [Official](https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family) |
 | Vision | Mistral OCR 4.1 | [Read](abstracts/mistral/mistral-ocr-4-1-model-card.md) · [Official](https://docs.mistral.ai/models/ocr-4-1) |
 | Embeddings & retrieval | Codestral Embed | [Read](abstracts/mistral/codestral-embed-model-card.md) · [Official](https://docs.mistral.ai/models/codestral-embed-25-05) |
 | Robotics & embodied AI | Robostral Navigate | [Technical Report](abstracts/mistral/robostral-navigate.md) · [Official](https://arxiv.org/abs/2607.20785) |
@@ -289,7 +290,7 @@ Current flagships and important new models, with original reports and official i
 | Vision | North Micro Vision Instruct | [Read](abstracts/cohere/north-micro-vision-instruct-model-card.md) · [Official](https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct) |
 | Speech & audio | Cohere Transcribe 2 / Transcribe 2 Nano | [Technical Report](abstracts/cohere/cohere-transcribe-2-0-technical-report.md) · [Official](https://cohere.com/blog/transcribe-2) |
 | Language & coding | North Small Translate 1.0 | [Technical Report](abstracts/cohere/north-small-translate.md) · [Official](https://arxiv.org/abs/2609.13916) |
-| Vision | Parse 5 | [Read](abstracts/cohere/parse-5-model-card.md) · [Official](https://docs.cohere.com/docs/models) |
+| Vision | Parse 5.1 | [Official](https://docs.cohere.com/changelog/parse-v5-1) |
 | Embeddings & retrieval | Embed 5 (pro / fast) | [Official](https://docs.cohere.com/v2/changelog/embed-v5) |
 | Embeddings & retrieval | Rerank 5 (pro / fast) | [Read](abstracts/cohere/rerank-5.md) · [Official](https://docs.cohere.com/v2/changelog/rerank-v5) |
 
@@ -366,6 +367,7 @@ Current flagships and important new models, with original reports and official i
 | --- | --- | --- |
 | Robotics & embodied AI | GO-3 Preview | [Read](abstracts/agibot/go-3-preview.md) · [Official](https://www.agibot.com/news/newsroom/post-133) |
 | Robotics & embodied AI | GenieReasoner | [Technical Report](abstracts/agibot/genie-reasoner.md) · [Official](https://geniereasoner.github.io/GenieReasoner/) |
+| Robotics & embodied AI | LinkAgent 1.0 | [Technical Report](abstracts/agibot/linkagent-1-0.md) · [Official](https://arxiv.org/abs/2612.22771) |
 | World models & simulation | GE-Sim 2.0 | [Technical Report](abstracts/agibot/ge-sim-2-0.md) · [Official](https://arxiv.org/abs/2605.27491) |
 
 <a id="galaxea"></a>

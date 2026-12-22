@@ -2,7 +2,7 @@
 
 [中文](README_CN.md) · [Home](../README.md)
 
-**650 source overviews · 630 core figures**
+**659 source overviews · 630 core figures**
 
 ## OpenAI
 
@@ -61,6 +61,8 @@
 - [Training language models to follow instructions with human feedback](openai/training-language-models-to-follow-instructions-with-human-feedback.md)
 - [Update to GPT-5 System Card: GPT-5.2](openai/update-to-gpt-5-system-card-gpt-5-2.md)
 - [GPT-Live-1.2 System Card](openai/gpt-live-1-2-system-card.md)
+- [Addendum to GPT-6.3 Astra System Card: GPT-Ada](openai/gpt-ada-system-card-addendum.md)
+- [GPT-6.2 Cyber System Card](openai/gpt-6-2-cyber-system-card.md)
 
 ## Anthropic
 
@@ -86,6 +88,7 @@
 - [System Card: Claude Sonnet 5.5](anthropic/claude-sonnet-5-5-system-card.md)
 - [Claude Sonnet 5 System Card](anthropic/claude-sonnet-5-system-card.md)
 - [Mythos Preview System Card](anthropic/mythos-preview-system-card.md)
+- [Claude Opus 5.6 and Claude Sonnet 5.6 System Card](anthropic/claude-opus-5-6-and-sonnet-5-6-system-card.md)
 
 ## Google / DeepMind
 
@@ -206,6 +209,11 @@
 - [WeatherNext 3: Increasing Resolution and Performance of Global Weather Models with Raw Observations](google/weathernext-3-technical-report.md)
 - [Gemini Helium Model Card](google/gemini-helium-model-card.md)
 - [Gemini Helium Safety & Security Report](google/gemini-helium-safety-and-security-report.md)
+- [Gemini Live 1 Model Card](google/gemini-live-1-model-card.md)
+- [Gemini Live Duplex 1 Model Card](google/gemini-live-duplex-1-model-card.md)
+- [Lyria 4 Model Card](google/lyria-4-model-card.md)
+- [Gemini Transcribe 1 & Gemini Transcribe Live 1 Model Card](google/gemini-transcribe-1-model-card.md)
+- [Predicting Transcriptional Responses to Diverse Perturbations with CellGemma](google/cellgemma-technical-report.md)
 
 ## Meta
 
@@ -707,6 +715,7 @@
 - [Unified Embodied VLM Reasoning with Robotic Action via Autoregressive Discretized Pre-training](agibot/genie-reasoner.md)
 - [Genie Sim 3.0 : A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot](agibot/genie-sim-3-0.md)
 - [GO-3 Preview](agibot/go-3-preview.md)
+- [LinkAgent 1.0: Bridging Continuous Human-Robot Interaction and Long-Horizon Embodied Task Execution](agibot/linkagent-1-0.md)
 
 ## Galaxea AI
 

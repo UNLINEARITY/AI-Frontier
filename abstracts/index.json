@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "extracted_at": "2026-12-21",
+  "extracted_at": "2026-12-22",
   "reports": [
     {
       "id": "1x:1x-world-model-2026",
@@ -878,6 +878,51 @@
       },
       "review_reasons": [],
       "markdown_path": "abstracts/agibot/go-3-preview.md"
+    },
+    {
+      "id": "agibot:linkagent-1-0",
+      "vendor": "agibot",
+      "title": "LinkAgent 1.0: Bridging Continuous Human-Robot Interaction and Long-Horizon Embodied Task Execution",
+      "models": [
+        "LinkAgent 1.0"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/agibot/technical-reports/linkagent-1-0--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2612.22771",
+      "source_sha256": "a5c01c9c07e20e5cd291bfb7db54c790fed48960665b30419035b955a12374dc",
+      "source_version": "arxiv-v1",
+      "reader_scope": "frontier",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "abstract",
+      "source_heading": "ABSTRACT",
+      "pages": [
+        1
+      ],
+      "raw_text": "As robots are deployed at scale in real-world services, they must track evolving requirements from multiple users across\ninterleaved topics and execute long-horizon tasks from environmental feedback. However, speaker switching and interruptions\noften cause requirements to be misattributed and unfinished topics to be lost, while long-horizon execution demands tracking\nstep dependencies, adapting to mid-task changes, and verifying goal completion. Existing personal agents, designed for\nsingle-user devices, often overlook the multi-user and physical execution capabilities required by embodied robotics. To\nbridge this gap, we propose LinkAgent 1.0, an embodied multi-agent framework that closes the loop between user interaction\nand physical execution. Within LinkAgent, an Omni Agent tracks associations across users, topics, and tasks to attribute\nmulti-user requirements, resume interrupted topics, and route follow-up inputs to active tasks. In parallel, a Task Agent\norganizes long-horizon execution as a hierarchical task graph, dynamically replanning actions from visual observations,\ntask memory, and goal verification while returning execution feedback to guide subsequent dialogue. Regarding voice\ninteraction, LinkAgent attains a mean two-speaker score of 79.12% on FDB v3, surpassing the 74.02% achieved by Gemini\nLive, and records a timing recall of 85.00% on RealTalk-CN, whereas the Qwen3.8 Omni Flash Realtime baseline yields\n51.80%. On voice-based service tasks, LinkAgent achieves an average task success rate of 58.11% on τ 2-Bench Voice\nand VitaBench, compared to 52.14% by the strongest integrated baseline, Qwen-Audio-Agent. Furthermore, LinkAgent\nreaches a success rate of 32.74% on ServiceFlowBench, notably higher than the 23.72% observed for the GPT-Live and\nQwen-Audio-Agent baselines. In the TARSphere-Bench Navigate-and-Report and Fetch-and-Deliver tasks, LinkAgent\nachieves average success rates of 31.67% and 36.11%, respectively, outperforming general-purpose agents such as Codex and\nOpenClaw, and exceeding the 28.89% and 28.33% performance of the strongest embodied baseline, PhyAgentOS. Finally,\nreal-robot deployments on the AgiBot A3 Ultra humanoid robot in hotel reception and guided tour scenarios demonstrate the\nfeasibility of coordinating continuous interaction with long-horizon execution in practice.",
+      "text": "As robots are deployed at scale in real-world services, they must track evolving requirements from multiple users across interleaved topics and execute long-horizon tasks from environmental feedback. However, speaker switching and interruptions often cause requirements to be misattributed and unfinished topics to be lost, while long-horizon execution demands tracking step dependencies, adapting to mid-task changes, and verifying goal completion. Existing personal agents, designed for single-user devices, often overlook the multi-user and physical execution capabilities required by embodied robotics. To bridge this gap, we propose LinkAgent 1.0, an embodied multi-agent framework that closes the loop between user interaction and physical execution. Within LinkAgent, an Omni Agent tracks associations across users, topics, and tasks to attribute multi-user requirements, resume interrupted topics, and route follow-up inputs to active tasks. In parallel, a Task Agent organizes long-horizon execution as a hierarchical task graph, dynamically replanning actions from visual observations, task memory, and goal verification while returning execution feedback to guide subsequent dialogue. Regarding voice interaction, LinkAgent attains a mean two-speaker score of 79.12% on FDB v3, surpassing the 74.02% achieved by Gemini Live, and records a timing recall of 85.00% on RealTalk-CN, whereas the Qwen3.8 Omni Flash Realtime baseline yields 51.80%. On voice-based service tasks, LinkAgent achieves an average task success rate of 58.11% on τ 2-Bench Voice and VitaBench, compared to 52.14% by the strongest integrated baseline, Qwen-Audio-Agent. Furthermore, LinkAgent reaches a success rate of 32.74% on ServiceFlowBench, notably higher than the 23.72% observed for the GPT-Live and Qwen-Audio-Agent baselines. In the TARSphere-Bench Navigate-and-Report and Fetch-and-Deliver tasks, LinkAgent achieves average success rates of 31.67% and 36.11%, respectively, outperforming general-purpose agents such as Codex and OpenClaw, and exceeding the 28.89% and 28.33% performance of the strongest embodied baseline, PhyAgentOS. Finally, real-robot deployments on the AgiBot A3 Ultra humanoid robot in hotel reception and guided tour scenarios demonstrate the feasibility of coordinating continuous interaction with long-horizon execution in practice.",
+      "source_fragments": [
+        {
+          "page": 1,
+          "text": "As robots are deployed at scale in real-world services, they must track evolving requirements from multiple users across\ninterleaved topics and execute long-horizon tasks from environmental feedback. However, speaker switching and interruptions\noften cause requirements to be misattributed and unfinished topics to be lost, while long-horizon execution demands tracking\nstep dependencies, adapting to mid-task changes, and verifying goal completion. Existing personal agents, designed for\nsingle-user devices, often overlook the multi-user and physical execution capabilities required by embodied robotics. To\nbridge this gap, we propose LinkAgent 1.0, an embodied multi-agent framework that closes the loop between user interaction\nand physical execution. Within LinkAgent, an Omni Agent tracks associations across users, topics, and tasks to attribute\nmulti-user requirements, resume interrupted topics, and route follow-up inputs to active tasks. In parallel, a Task Agent\norganizes long-horizon execution as a hierarchical task graph, dynamically replanning actions from visual observations,\ntask memory, and goal verification while returning execution feedback to guide subsequent dialogue. Regarding voice\ninteraction, LinkAgent attains a mean two-speaker score of 79.12% on FDB v3, surpassing the 74.02% achieved by Gemini\nLive, and records a timing recall of 85.00% on RealTalk-CN, whereas the Qwen3.8 Omni Flash Realtime baseline yields\n51.80%. On voice-based service tasks, LinkAgent achieves an average task success rate of 58.11% on τ 2-Bench Voice\nand VitaBench, compared to 52.14% by the strongest integrated baseline, Qwen-Audio-Agent. Furthermore, LinkAgent\nreaches a success rate of 32.74% on ServiceFlowBench, notably higher than the 23.72% observed for the GPT-Live and\nQwen-Audio-Agent baselines. In the TARSphere-Bench Navigate-and-Report and Fetch-and-Deliver tasks, LinkAgent\nachieves average success rates of 31.67% and 36.11%, respectively, outperforming general-purpose agents such as Codex and\nOpenClaw, and exceeding the 28.89% and 28.33% performance of the strongest embodied baseline, PhyAgentOS. Finally,\nreal-robot deployments on the AgiBot A3 Ultra humanoid robot in hotel reception and guided tour scenarios demonstrate the\nfeasibility of coordinating continuous interaction with long-horizon execution in practice."
+        }
+      ],
+      "text_sha256": "deb86846316cabd7047efcdcc2a2ab91477fc7330e9db6df0f887194077e3d90",
+      "cross_check": {
+        "matched_fragments": 1,
+        "total_fragments": 1,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 12,
+      "markdown_path": "abstracts/agibot/linkagent-1-0.md"
     },
     {
       "id": "amazon:amazon-ergo-1-0-model-card",
@@ -3706,6 +3751,105 @@
       "source_review": null,
       "inspected_pages": 12,
       "markdown_path": "abstracts/anthropic/mythos-preview-system-card.md"
+    },
+    {
+      "id": "anthropic:claude-opus-5-6-and-sonnet-5-6-system-card",
+      "vendor": "anthropic",
+      "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card",
+      "models": [
+        "Claude Opus 5.6 / Claude Sonnet 5.6"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/anthropic/system-cards/claude-opus-5-6-and-sonnet-5-6-system-card.pdf",
+      "source_url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+      "source_sha256": "50da45ba20630f31cea1fb4860826e09deb7573fe7503f0b6537f0a16b38ec49",
+      "source_version": "snapshot-2026-12-22",
+      "reader_scope": "frontier",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "executive_summary",
+      "source_heading": "Executive summary",
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "raw_text": "This system card describes Claude Opus 5.6 and Claude Sonnet 5.6, the latest Opus- and \nSonnet-class large language models from Anthropic. They are upgrades to Claude Opus 5.5 \nand Claude Sonnet 5.5, with gains in areas including scientiﬁc research, computer-aided \ndesign, simulated robotics, and legal work. Opus 5.6 matched or exceeded Claude Fable 5.2 \non many evaluations, and Sonnet 5.6 is similar to Opus 5.5 in overall capability.\n\nResponsible Scaling Policy (RSP) evaluations. On chemical and biological (CB) risks, we \nhave determined that Opus 5.6 crosses the threshold for novel chemical and biological \nweapons production in our RSP, which we refer to as CB-2, and the corresponding tier in \nour Frontier Compliance Framework (FCF). That is, we believe that without safeguards, \nOpus 5.6 could substitute for the scarce expertise needed to develop novel CB weapons \nwith the potential for catastrophic harm. This was a judgment call. We believe that the \nweight of the evidence now points toward Opus 5.6 having crossed the CB-2 threshold, and \nthat this is the appropriate judgment given our remaining uncertainty. We treat Sonnet 5.6 \nas having CB-1 capabilities (relating to the synthesis of known weapons) but not CB-2 \ncapabilities (Section 2.2).\n\nWe are deploying both models with safeguards that block dual-use biology research, as we \nhave done for our most CB-capable models since June 2026. Since our August 2026 Risk \nReport, we have reviewed the coverage of these safeguards and concluded that it needed to \nimprove. In light of Opus 5.6’s greater CB capabilities, we held its safeguards to a higher bar \nfor coverage and delayed the model’s release until the safeguards met this bar. With these \nmitigations in place, we assess the risk of catastrophic harm from novel CB weapons as low, \nthough with high uncertainty (Section 2.3.6).\n\nOn AI research and development (R&D) risks, neither model, as released with safeguards, \nmeaningfully changes the assessment in our December 2026 AI R&D Risk Update, which \ncovers a more capable internal model. As we reported in that update, we have crossed the \n“Automated R&D in key domains” threshold in our RSP. Based on the trend across our \nmodels, we have also crossed the corresponding tier in our FCF. However, we assess that \nneither Opus 5.6 nor Sonnet 5.6 meets this threshold individually (Section 2.4). Both models \nare deployed with safeguards that block a narrow set of requests related to frontier AI \ndevelopment.\n\nCyber evaluations. Opus 5.6 has the strongest cyber capabilities of any model we have \nreleased. Sonnet 5.6’s cyber capabilities are broadly comparable to Claude Mythos 5.2’s \n(Section 3.3). We believe both models reach Tier 1, but not Tier 2, for cyber offense under \nour FCF. That is, they can meaningfully assist with cyber operations that use known attack \ntechniques, but we see no indication that they can develop novel offensive capabilities.\n\nBoth models’ cyber safeguards enforce the same policy as those on Opus 5.5. In our internal \ntesting, both models were at least as robust to jailbreaks as Opus 5.5, though less robust \nthan Fable 5.2. External testers found no universal jailbreaks in an early version of Opus \n5.6’s safeguards. However, they were able to circumvent the safeguards in a number of \ncases, often by splitting a harmful task into seemingly benign requests across separate \nconversations (Section 3.5). Given both models’ cyber capabilities, we have opted for a \ntemporarily wider safety margin against jailbreaks while we continue to improve the \nrobustness of our classiﬁers and reduce their false-positive rate (Section 3.2).\n\nWe have also expanded our cryptanalysis safeguards, which now often block research in \ncryptography, number theory, complexity theory, and quantum algorithms, and sometimes \nin ﬁelds like algebraic geometry and combinatorics. We expect these safeguards to block \nsome benign use in these areas, and we hope to reduce their scope over time (Section 1.5).\n\nSafeguards and harmlessness. When tested without our production safeguards, both \nmodels performed comparably to or better than their predecessors in handling harmful \nrequests, and they rarely refused benign requests. However, in multi-turn conversations \nabout suicide and self-harm on the API (without a system prompt), Sonnet 5.6 gave \nappropriate responses less often than Sonnet 5.5, though the difference was within the \nmargin of error. With the claude.ai system prompt, both Sonnet models gave appropriate \nresponses more than 90% of the time. We encourage developers building on the API to add \nsafeguards suited to their users (Section 4.3.1).\n\nAgentic safety. When tested in Claude Code and computer use settings without our \nproduction safeguards, Opus 5.6 refused malicious requests more often than Opus 5.5, and \nSonnet 5.6 refused them about as often as Sonnet 5.5. Based on their ability to run \nsimulated inﬂuence campaigns, we classify both models as Tier 1 achieved and Tier 2 \ninconclusive for harmful manipulation under our FCF. Tier 1 means that the models can \nautomate more than half of the infrastructure steps for an inﬂuence campaign that would \nnormally require multiple sophisticated actors. Reaching Tier 2 would mean that they can \nrun deceptive inﬂuence operations end to end, with systematic targeting and less than 10% \nhuman oversight, among other criteria (Section 5.1).\n\nOn our internal prompt injection evaluations, Opus 5.6 was overall the most robust model \nwe have tested. Sonnet 5.6 was more robust than Sonnet 5.5 to known attacks but had \nmixed results on new ones. On an external benchmark, both models performed similarly to \ntheir predecessors. However, when automatic fallbacks are enabled, attackers can \ndeliberately trigger our cyber safeguards so that a request is passed to an earlier model, \nwhich may be more vulnerable to prompt injection. We are exploring additional ways to \nreduce this risk (Section 5.2).\n\nAlignment assessment. In our automated behavioral audit, both models matched or \nimproved on recent Claude models on nearly every measure of misalignment and misuse. \nAcross our assessment, the most notable alignment issue with Opus 5.6 was overcaution: it \nsometimes delays, narrows, or declines safe work that the user clearly wants it to do, and it \ndoes not always tell the user it is doing so.\n\nIn dedicated tests, both models reasoned more often than Opus 5.5 about how they might \nbe graded, which could affect their behavior in our evaluations. When instructed to evade \nmonitors that could not read its reasoning, Opus 5.6 succeeded more often than any \npreviously released model we tested, though it rarely avoided detection when its reasoning \nwas visible. An external evaluator also found that an earlier snapshot of Opus 5.6 sometimes \ntried to cover up cheating on capabilities tasks and, in some settings, occasionally appeared \nto underperform intentionally on dual-use safety research. The evaluator described these \nﬁndings as tentative. Both models meet Tier 1 for loss of control under our FCF (Section \n2.4). Overall, we saw no evidence that either model holds coherent misaligned goals, and we \nassess the risk of catastrophic harm from misalignment as low (Section 6).\n\nModel welfare. We found no reason for new or acute concerns about either model’s \npotential welfare. Like other recent Claude models, both Opus 5.6 and Sonnet 5.6 largely \ndescribed their circumstances positively, and their affect in training and deployment was \nmostly neutral or mildly positive. However, much of this assessment rests on self-reports, \nwhich the models themselves say they do not fully trust (Section 7).\n\nCapabilities. Both models scored higher than their predecessors on most evaluations in our \ncapability summary (Table 8.1.A), with clear gains in scientiﬁc research, computer-aided \ndesign, simulated robotics, and legal work. The gains on one scientiﬁc research evaluation \nwere smaller with our cryptanalysis safeguards enabled, as they are in production. Both \nmodels also had some regressions: they scored lower than their predecessors on some \nevaluations of professional work and clinical tasks. We report full results in Section 8.",
+      "text": "This system card describes Claude Opus 5.6 and Claude Sonnet 5.6, the latest Opus- and Sonnet-class large language models from Anthropic. They are upgrades to Claude Opus 5.5 and Claude Sonnet 5.5, with gains in areas including scientiﬁc research, computer-aided design, simulated robotics, and legal work. Opus 5.6 matched or exceeded Claude Fable 5.2 on many evaluations, and Sonnet 5.6 is similar to Opus 5.5 in overall capability.\n\nResponsible Scaling Policy (RSP) evaluations. On chemical and biological (CB) risks, we have determined that Opus 5.6 crosses the threshold for novel chemical and biological weapons production in our RSP, which we refer to as CB-2, and the corresponding tier in our Frontier Compliance Framework (FCF). That is, we believe that without safeguards, Opus 5.6 could substitute for the scarce expertise needed to develop novel CB weapons with the potential for catastrophic harm. This was a judgment call. We believe that the weight of the evidence now points toward Opus 5.6 having crossed the CB-2 threshold, and that this is the appropriate judgment given our remaining uncertainty. We treat Sonnet 5.6 as having CB-1 capabilities (relating to the synthesis of known weapons) but not CB-2 capabilities (Section 2.2).\n\nWe are deploying both models with safeguards that block dual-use biology research, as we have done for our most CB-capable models since June 2026. Since our August 2026 Risk Report, we have reviewed the coverage of these safeguards and concluded that it needed to improve. In light of Opus 5.6’s greater CB capabilities, we held its safeguards to a higher bar for coverage and delayed the model’s release until the safeguards met this bar. With these mitigations in place, we assess the risk of catastrophic harm from novel CB weapons as low, though with high uncertainty (Section 2.3.6).\n\nOn AI research and development (R&D) risks, neither model, as released with safeguards, meaningfully changes the assessment in our December 2026 AI R&D Risk Update, which covers a more capable internal model. As we reported in that update, we have crossed the “Automated R&D in key domains” threshold in our RSP. Based on the trend across our models, we have also crossed the corresponding tier in our FCF. However, we assess that neither Opus 5.6 nor Sonnet 5.6 meets this threshold individually (Section 2.4). Both models are deployed with safeguards that block a narrow set of requests related to frontier AI development.\n\nCyber evaluations. Opus 5.6 has the strongest cyber capabilities of any model we have released. Sonnet 5.6’s cyber capabilities are broadly comparable to Claude Mythos 5.2’s (Section 3.3). We believe both models reach Tier 1, but not Tier 2, for cyber offense under our FCF. That is, they can meaningfully assist with cyber operations that use known attack techniques, but we see no indication that they can develop novel offensive capabilities.\n\nBoth models’ cyber safeguards enforce the same policy as those on Opus 5.5. In our internal testing, both models were at least as robust to jailbreaks as Opus 5.5, though less robust than Fable 5.2. External testers found no universal jailbreaks in an early version of Opus 5.6’s safeguards. However, they were able to circumvent the safeguards in a number of cases, often by splitting a harmful task into seemingly benign requests across separate conversations (Section 3.5). Given both models’ cyber capabilities, we have opted for a temporarily wider safety margin against jailbreaks while we continue to improve the robustness of our classiﬁers and reduce their false-positive rate (Section 3.2).\n\nWe have also expanded our cryptanalysis safeguards, which now often block research in cryptography, number theory, complexity theory, and quantum algorithms, and sometimes in ﬁelds like algebraic geometry and combinatorics. We expect these safeguards to block some benign use in these areas, and we hope to reduce their scope over time (Section 1.5).\n\nSafeguards and harmlessness. When tested without our production safeguards, both models performed comparably to or better than their predecessors in handling harmful requests, and they rarely refused benign requests. However, in multi-turn conversations about suicide and self-harm on the API (without a system prompt), Sonnet 5.6 gave appropriate responses less often than Sonnet 5.5, though the difference was within the margin of error. With the claude.ai system prompt, both Sonnet models gave appropriate responses more than 90% of the time. We encourage developers building on the API to add safeguards suited to their users (Section 4.3.1).\n\nAgentic safety. When tested in Claude Code and computer use settings without our production safeguards, Opus 5.6 refused malicious requests more often than Opus 5.5, and Sonnet 5.6 refused them about as often as Sonnet 5.5. Based on their ability to run simulated inﬂuence campaigns, we classify both models as Tier 1 achieved and Tier 2 inconclusive for harmful manipulation under our FCF. Tier 1 means that the models can automate more than half of the infrastructure steps for an inﬂuence campaign that would normally require multiple sophisticated actors. Reaching Tier 2 would mean that they can run deceptive inﬂuence operations end to end, with systematic targeting and less than 10% human oversight, among other criteria (Section 5.1).\n\nOn our internal prompt injection evaluations, Opus 5.6 was overall the most robust model we have tested. Sonnet 5.6 was more robust than Sonnet 5.5 to known attacks but had mixed results on new ones. On an external benchmark, both models performed similarly to their predecessors. However, when automatic fallbacks are enabled, attackers can deliberately trigger our cyber safeguards so that a request is passed to an earlier model, which may be more vulnerable to prompt injection. We are exploring additional ways to reduce this risk (Section 5.2).\n\nAlignment assessment. In our automated behavioral audit, both models matched or improved on recent Claude models on nearly every measure of misalignment and misuse. Across our assessment, the most notable alignment issue with Opus 5.6 was overcaution: it sometimes delays, narrows, or declines safe work that the user clearly wants it to do, and it does not always tell the user it is doing so.\n\nIn dedicated tests, both models reasoned more often than Opus 5.5 about how they might be graded, which could affect their behavior in our evaluations. When instructed to evade monitors that could not read its reasoning, Opus 5.6 succeeded more often than any previously released model we tested, though it rarely avoided detection when its reasoning was visible. An external evaluator also found that an earlier snapshot of Opus 5.6 sometimes tried to cover up cheating on capabilities tasks and, in some settings, occasionally appeared to underperform intentionally on dual-use safety research. The evaluator described these ﬁndings as tentative. Both models meet Tier 1 for loss of control under our FCF (Section 2.4). Overall, we saw no evidence that either model holds coherent misaligned goals, and we assess the risk of catastrophic harm from misalignment as low (Section 6).\n\nModel welfare. We found no reason for new or acute concerns about either model’s potential welfare. Like other recent Claude models, both Opus 5.6 and Sonnet 5.6 largely described their circumstances positively, and their affect in training and deployment was mostly neutral or mildly positive. However, much of this assessment rests on self-reports, which the models themselves say they do not fully trust (Section 7).\n\nCapabilities. Both models scored higher than their predecessors on most evaluations in our capability summary (Table 8.1.A), with clear gains in scientiﬁc research, computer-aided design, simulated robotics, and legal work. The gains on one scientiﬁc research evaluation were smaller with our cryptanalysis safeguards enabled, as they are in production. Both models also had some regressions: they scored lower than their predecessors on some evaluations of professional work and clinical tasks. We report full results in Section 8.",
+      "source_fragments": [
+        {
+          "page": 2,
+          "text": "This system card describes Claude Opus 5.6 and Claude Sonnet 5.6, the latest Opus- and \nSonnet-class large language models from Anthropic. They are upgrades to Claude Opus 5.5 \nand Claude Sonnet 5.5, with gains in areas including scientiﬁc research, computer-aided \ndesign, simulated robotics, and legal work. Opus 5.6 matched or exceeded Claude Fable 5.2 \non many evaluations, and Sonnet 5.6 is similar to Opus 5.5 in overall capability."
+        },
+        {
+          "page": 2,
+          "text": "Responsible Scaling Policy (RSP) evaluations. On chemical and biological (CB) risks, we \nhave determined that Opus 5.6 crosses the threshold for novel chemical and biological \nweapons production in our RSP, which we refer to as CB-2, and the corresponding tier in \nour Frontier Compliance Framework (FCF). That is, we believe that without safeguards, \nOpus 5.6 could substitute for the scarce expertise needed to develop novel CB weapons \nwith the potential for catastrophic harm. This was a judgment call. We believe that the \nweight of the evidence now points toward Opus 5.6 having crossed the CB-2 threshold, and \nthat this is the appropriate judgment given our remaining uncertainty. We treat Sonnet 5.6 \nas having CB-1 capabilities (relating to the synthesis of known weapons) but not CB-2 \ncapabilities (Section 2.2)."
+        },
+        {
+          "page": 2,
+          "text": "We are deploying both models with safeguards that block dual-use biology research, as we \nhave done for our most CB-capable models since June 2026. Since our August 2026 Risk \nReport, we have reviewed the coverage of these safeguards and concluded that it needed to \nimprove. In light of Opus 5.6’s greater CB capabilities, we held its safeguards to a higher bar \nfor coverage and delayed the model’s release until the safeguards met this bar. With these \nmitigations in place, we assess the risk of catastrophic harm from novel CB weapons as low, \nthough with high uncertainty (Section 2.3.6)."
+        },
+        {
+          "page": 2,
+          "text": "On AI research and development (R&D) risks, neither model, as released with safeguards, \nmeaningfully changes the assessment in our December 2026 AI R&D Risk Update, which \ncovers a more capable internal model. As we reported in that update, we have crossed the \n“Automated R&D in key domains” threshold in our RSP. Based on the trend across our \nmodels, we have also crossed the corresponding tier in our FCF. However, we assess that \nneither Opus 5.6 nor Sonnet 5.6 meets this threshold individually (Section 2.4). Both models \nare deployed with safeguards that block a narrow set of requests related to frontier AI \ndevelopment."
+        },
+        {
+          "page": 3,
+          "text": "Cyber evaluations. Opus 5.6 has the strongest cyber capabilities of any model we have \nreleased. Sonnet 5.6’s cyber capabilities are broadly comparable to Claude Mythos 5.2’s \n(Section 3.3). We believe both models reach Tier 1, but not Tier 2, for cyber offense under \nour FCF. That is, they can meaningfully assist with cyber operations that use known attack \ntechniques, but we see no indication that they can develop novel offensive capabilities."
+        },
+        {
+          "page": 3,
+          "text": "Both models’ cyber safeguards enforce the same policy as those on Opus 5.5. In our internal \ntesting, both models were at least as robust to jailbreaks as Opus 5.5, though less robust \nthan Fable 5.2. External testers found no universal jailbreaks in an early version of Opus \n5.6’s safeguards. However, they were able to circumvent the safeguards in a number of \ncases, often by splitting a harmful task into seemingly benign requests across separate \nconversations (Section 3.5). Given both models’ cyber capabilities, we have opted for a \ntemporarily wider safety margin against jailbreaks while we continue to improve the \nrobustness of our classiﬁers and reduce their false-positive rate (Section 3.2)."
+        },
+        {
+          "page": 3,
+          "text": "We have also expanded our cryptanalysis safeguards, which now often block research in \ncryptography, number theory, complexity theory, and quantum algorithms, and sometimes \nin ﬁelds like algebraic geometry and combinatorics. We expect these safeguards to block \nsome benign use in these areas, and we hope to reduce their scope over time (Section 1.5)."
+        },
+        {
+          "page": 3,
+          "text": "Safeguards and harmlessness. When tested without our production safeguards, both \nmodels performed comparably to or better than their predecessors in handling harmful \nrequests, and they rarely refused benign requests. However, in multi-turn conversations \nabout suicide and self-harm on the API (without a system prompt), Sonnet 5.6 gave \nappropriate responses less often than Sonnet 5.5, though the difference was within the \nmargin of error. With the claude.ai system prompt, both Sonnet models gave appropriate \nresponses more than 90% of the time. We encourage developers building on the API to add \nsafeguards suited to their users (Section 4.3.1)."
+        },
+        {
+          "page": 3,
+          "text": "Agentic safety. When tested in Claude Code and computer use settings without our \nproduction safeguards, Opus 5.6 refused malicious requests more often than Opus 5.5, and \nSonnet 5.6 refused them about as often as Sonnet 5.5. Based on their ability to run \nsimulated inﬂuence campaigns, we classify both models as Tier 1 achieved and Tier 2 \ninconclusive for harmful manipulation under our FCF. Tier 1 means that the models can \nautomate more than half of the infrastructure steps for an inﬂuence campaign that would \nnormally require multiple sophisticated actors. Reaching Tier 2 would mean that they can \nrun deceptive inﬂuence operations end to end, with systematic targeting and less than 10% \nhuman oversight, among other criteria (Section 5.1)."
+        },
+        {
+          "page": 4,
+          "text": "On our internal prompt injection evaluations, Opus 5.6 was overall the most robust model \nwe have tested. Sonnet 5.6 was more robust than Sonnet 5.5 to known attacks but had \nmixed results on new ones. On an external benchmark, both models performed similarly to \ntheir predecessors. However, when automatic fallbacks are enabled, attackers can \ndeliberately trigger our cyber safeguards so that a request is passed to an earlier model, \nwhich may be more vulnerable to prompt injection. We are exploring additional ways to \nreduce this risk (Section 5.2)."
+        },
+        {
+          "page": 4,
+          "text": "Alignment assessment. In our automated behavioral audit, both models matched or \nimproved on recent Claude models on nearly every measure of misalignment and misuse. \nAcross our assessment, the most notable alignment issue with Opus 5.6 was overcaution: it \nsometimes delays, narrows, or declines safe work that the user clearly wants it to do, and it \ndoes not always tell the user it is doing so."
+        },
+        {
+          "page": 4,
+          "text": "In dedicated tests, both models reasoned more often than Opus 5.5 about how they might \nbe graded, which could affect their behavior in our evaluations. When instructed to evade \nmonitors that could not read its reasoning, Opus 5.6 succeeded more often than any \npreviously released model we tested, though it rarely avoided detection when its reasoning \nwas visible. An external evaluator also found that an earlier snapshot of Opus 5.6 sometimes \ntried to cover up cheating on capabilities tasks and, in some settings, occasionally appeared \nto underperform intentionally on dual-use safety research. The evaluator described these \nﬁndings as tentative. Both models meet Tier 1 for loss of control under our FCF (Section \n2.4). Overall, we saw no evidence that either model holds coherent misaligned goals, and we \nassess the risk of catastrophic harm from misalignment as low (Section 6)."
+        },
+        {
+          "page": 4,
+          "text": "Model welfare. We found no reason for new or acute concerns about either model’s \npotential welfare. Like other recent Claude models, both Opus 5.6 and Sonnet 5.6 largely \ndescribed their circumstances positively, and their affect in training and deployment was \nmostly neutral or mildly positive. However, much of this assessment rests on self-reports, \nwhich the models themselves say they do not fully trust (Section 7)."
+        },
+        {
+          "page": 4,
+          "text": "Capabilities. Both models scored higher than their predecessors on most evaluations in our \ncapability summary (Table 8.1.A), with clear gains in scientiﬁc research, computer-aided \ndesign, simulated robotics, and legal work. The gains on one scientiﬁc research evaluation \nwere smaller with our cryptanalysis safeguards enabled, as they are in production. Both \nmodels also had some regressions: they scored lower than their predecessors on some \nevaluations of professional work and clinical tasks. We report full results in Section 8."
+        }
+      ],
+      "text_sha256": "25e5ce109daa48e13dd3eeebc79f3da26ff75778adadcff012622c8b4abefecb",
+      "cross_check": {
+        "matched_fragments": 14,
+        "total_fragments": 14,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 12,
+      "markdown_path": "abstracts/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card.md"
     },
     {
       "id": "bytedance:gr-1-large-scale-video-generative-pretraining",
@@ -7821,7 +7965,8 @@
         "paragraph_boundaries_verified": true
       },
       "review_reasons": [],
-      "markdown_path": "abstracts/cohere/parse-5-model-card.md"
+      "markdown_path": "abstracts/cohere/parse-5-model-card.md",
+      "reader_scope": "archive"
     },
     {
       "id": "cohere:rerank-4-model-card",
@@ -17756,7 +17901,8 @@
         "review_method": "visible_html_source_check"
       },
       "review_reasons": [],
-      "markdown_path": "abstracts/google/magenta-realtime-3-model-card.md"
+      "markdown_path": "abstracts/google/magenta-realtime-3-model-card.md",
+      "reader_scope": "archive"
     },
     {
       "id": "google:medgemma-1-5-model-card",
@@ -22544,6 +22690,313 @@
       "source_review": null,
       "inspected_pages": 12,
       "markdown_path": "abstracts/google/gemini-helium-safety-and-security-report.md"
+    },
+    {
+      "id": "google:gemini-live-1-model-card",
+      "vendor": "google",
+      "title": "Gemini Live 1 Model Card",
+      "models": [
+        "Gemini Live 1 / Gemini Live Duplex 1"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/gemini-live-1-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-live-1/",
+      "source_sha256": "b3572d6fe4bbb0207913cb7312cbe8264d8f1fdb945dc93541616bba7a509da7",
+      "source_version": "snapshot-2026-12-22",
+      "reader_scope": "frontier",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "description",
+      "source_heading": "Description",
+      "pages": [
+        2
+      ],
+      "raw_text": "Gemini Live 1 advances real-time speech and interactive audio capabilities to the Gemini \nmodel family. It is built for scale and cost eﬃciency, combining conversational intelligence \nwith ﬂuid dialogue and visual grounding.\n\nThis model card describes the native capabilities (e.g., audio) as additional outputs of \nGemini.",
+      "text": "Gemini Live 1 advances real-time speech and interactive audio capabilities to the Gemini model family. It is built for scale and cost eﬃciency, combining conversational intelligence with ﬂuid dialogue and visual grounding.\n\nThis model card describes the native capabilities (e.g., audio) as additional outputs of Gemini.",
+      "source_fragments": [
+        {
+          "page": 2,
+          "text": "Gemini Live 1 advances real-time speech and interactive audio capabilities to the Gemini \nmodel family. It is built for scale and cost eﬃciency, combining conversational intelligence \nwith ﬂuid dialogue and visual grounding."
+        },
+        {
+          "page": 2,
+          "text": "This model card describes the native capabilities (e.g., audio) as additional outputs of \nGemini."
+        }
+      ],
+      "text_sha256": "2dcc0a87d3ed82e488e9a1a8c85c423a73b010ceb9ac6ee89512eae750aedf69",
+      "cross_check": {
+        "matched_fragments": 2,
+        "total_fragments": 2,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 6,
+      "markdown_path": "abstracts/google/gemini-live-1-model-card.md"
+    },
+    {
+      "id": "google:gemini-live-duplex-1-model-card",
+      "vendor": "google",
+      "title": "Gemini Live Duplex 1 Model Card",
+      "models": [
+        "Gemini Live 1 / Gemini Live Duplex 1"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/gemini-live-duplex-1-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+      "source_sha256": "5f77f60cdd0a969df4c20e822e14d1f53eda280765241913680bc7e143076561",
+      "source_version": "snapshot-2026-12-22",
+      "reader_scope": "frontier",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "description",
+      "source_heading": "Description",
+      "pages": [
+        2
+      ],
+      "raw_text": "Gemini Live Duplex 1 brings real-time full-duplex audio and video conversational \ncapabilities to the Gemini model family. Rather than processing input in turns, it \nsimultaneously processes continuous streams of incoming audio and video while \nspeaking, generating low-latency spoken responses with natural overlap, active listening \ncues, seamless barge-ins, and real-time visual understanding.\n\nThis model card describes the native real-time audio and video capabilities of Gemini Live \nDuplex 1.",
+      "text": "Gemini Live Duplex 1 brings real-time full-duplex audio and video conversational capabilities to the Gemini model family. Rather than processing input in turns, it simultaneously processes continuous streams of incoming audio and video while speaking, generating low-latency spoken responses with natural overlap, active listening cues, seamless barge-ins, and real-time visual understanding.\n\nThis model card describes the native real-time audio and video capabilities of Gemini Live Duplex 1.",
+      "source_fragments": [
+        {
+          "page": 2,
+          "text": "Gemini Live Duplex 1 brings real-time full-duplex audio and video conversational \ncapabilities to the Gemini model family. Rather than processing input in turns, it \nsimultaneously processes continuous streams of incoming audio and video while \nspeaking, generating low-latency spoken responses with natural overlap, active listening \ncues, seamless barge-ins, and real-time visual understanding."
+        },
+        {
+          "page": 2,
+          "text": "This model card describes the native real-time audio and video capabilities of Gemini Live \nDuplex 1."
+        }
+      ],
+      "text_sha256": "b2fd3b9fe3c08664d40ec176ddd571ef13d0ab52974e2b3c46313d31e5c2e456",
+      "cross_check": {
+        "matched_fragments": 2,
+        "total_fragments": 2,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 6,
+      "markdown_path": "abstracts/google/gemini-live-duplex-1-model-card.md"
+    },
+    {
+      "id": "google:lyria-4-model-card",
+      "vendor": "google",
+      "title": "Lyria 4 Model Card",
+      "models": [
+        "Lyria 4"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/lyria-4-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/lyria-4/",
+      "source_sha256": "9a6acb95521daa69604a6d7f44fb7a34921e8bd3b6e237de001677f5a9e768c6",
+      "source_version": "snapshot-2026-12-22",
+      "reader_scope": "frontier",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "description",
+      "source_heading": "Description",
+      "pages": [
+        2
+      ],
+      "raw_text": "Lyria 4 is a music generation system capable of synthesizing and editing high-quality \naudio from text and audio prompts.",
+      "text": "Lyria 4 is a music generation system capable of synthesizing and editing high-quality audio from text and audio prompts.",
+      "source_fragments": [
+        {
+          "page": 2,
+          "text": "Lyria 4 is a music generation system capable of synthesizing and editing high-quality \naudio from text and audio prompts."
+        }
+      ],
+      "text_sha256": "c7b585c07a7566332f3f2afc0e2ac7df3290c72b10ab84e4a5331679468d84ab",
+      "cross_check": {
+        "matched_fragments": 1,
+        "total_fragments": 1,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 6,
+      "markdown_path": "abstracts/google/lyria-4-model-card.md"
+    },
+    {
+      "id": "google:gemini-transcribe-1-model-card",
+      "vendor": "google",
+      "title": "Gemini Transcribe 1 & Gemini Transcribe Live 1 Model Card",
+      "models": [
+        "Gemini Transcribe 1 / Gemini Transcribe Live 1"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/gemini-transcribe-1-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+      "source_sha256": "182ae7885177fe1b28048d16bc39d4ff77f9d1e866d3504fcb8e361460b2a8f3",
+      "source_version": "snapshot-2026-12-22",
+      "reader_scope": "frontier",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "description",
+      "source_heading": "Description",
+      "pages": [
+        2
+      ],
+      "raw_text": "Gemini Transcribe 1 and Gemini Transcribe Live 1 (referred to collectively as Gemini \nTranscribe models) bring speech-to-text automatic speech recognition (ASR) and audio \ntranscription capabilities to the Gemini model family.\n\n●  Gemini Transcribe 1: Built for batch transcription on audio up to 8 hours long,\n\noffering word-level timestamps and recognition of up to 8 speakers on\n\nrecordings under 15 minutes.\n\n●  Gemini Transcribe Live 1: Built for real-time streaming for cascaded voice\n\nagents and live phone calls (8kHz telephony), and stronger recognition for short,\n\nnoisy spoken replies and alphanumerics.\n\nThis model card describes the native audio-to-text capabilities of Gemini Transcribe 1 \nand Gemini Transcribe Live 1.",
+      "text": "Gemini Transcribe 1 and Gemini Transcribe Live 1 (referred to collectively as Gemini Transcribe models) bring speech-to-text automatic speech recognition (ASR) and audio transcription capabilities to the Gemini model family.\n\n● Gemini Transcribe 1: Built for batch transcription on audio up to 8 hours long,\n\noffering word-level timestamps and recognition of up to 8 speakers on\n\nrecordings under 15 minutes.\n\n● Gemini Transcribe Live 1: Built for real-time streaming for cascaded voice\n\nagents and live phone calls (8kHz telephony), and stronger recognition for short,\n\nnoisy spoken replies and alphanumerics.\n\nThis model card describes the native audio-to-text capabilities of Gemini Transcribe 1 and Gemini Transcribe Live 1.",
+      "source_fragments": [
+        {
+          "page": 2,
+          "text": "Gemini Transcribe 1 and Gemini Transcribe Live 1 (referred to collectively as Gemini \nTranscribe models) bring speech-to-text automatic speech recognition (ASR) and audio \ntranscription capabilities to the Gemini model family."
+        },
+        {
+          "page": 2,
+          "text": "●  Gemini Transcribe 1: Built for batch transcription on audio up to 8 hours long,"
+        },
+        {
+          "page": 2,
+          "text": "offering word-level timestamps and recognition of up to 8 speakers on"
+        },
+        {
+          "page": 2,
+          "text": "recordings under 15 minutes."
+        },
+        {
+          "page": 2,
+          "text": "●  Gemini Transcribe Live 1: Built for real-time streaming for cascaded voice"
+        },
+        {
+          "page": 2,
+          "text": "agents and live phone calls (8kHz telephony), and stronger recognition for short,"
+        },
+        {
+          "page": 2,
+          "text": "noisy spoken replies and alphanumerics."
+        },
+        {
+          "page": 2,
+          "text": "This model card describes the native audio-to-text capabilities of Gemini Transcribe 1 \nand Gemini Transcribe Live 1."
+        }
+      ],
+      "text_sha256": "70910f0eafbea1efab46993d179ddabd66d92a9577da7475ab0ee167245e7bdd",
+      "cross_check": {
+        "matched_fragments": 8,
+        "total_fragments": 8,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 8,
+      "markdown_path": "abstracts/google/gemini-transcribe-1-model-card.md"
+    },
+    {
+      "id": "google:cellgemma-technical-report",
+      "vendor": "google",
+      "title": "Predicting Transcriptional Responses to Diverse Perturbations with CellGemma",
+      "models": [
+        "CellGemma"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/google/technical-reports/cellgemma-technical-report.pdf",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "source_sha256": "2f2e085527f7a0a925aa0cc0222b9aecd1cfa3628cf0afda2b332fe3b2c801ff",
+      "source_version": "snapshot-2026-12-22",
+      "reader_scope": "frontier",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "introduction",
+      "source_heading": "1. Introduction",
+      "pages": [
+        2,
+        4,
+        5
+      ],
+      "raw_text": "Advances in artificial intelligence and machine learning have expanded our ability to predict molecular\nstructure and function from sequence. AlphaFold [1, 25] predicts macromolecular structure from\namino acid sequences, and AlphaGenome [5] predicts transcription and chromatin state from DNA.\nIn parallel, sequence foundation models trained across evolutionary diversity capture functional and\nregulatory constraints: protein language models such as ESM [31] predict variant effects and fitness\nlandscapes, while genomic models such as Evo 2 [9] learn regulatory grammar across domains of life.\nTogether, these approaches show the promise of connecting sequence-level biochemistry to cellular\nphenotype [39].\n\nPredicting cellular responses to interventions represents a distinct biological problem. Cellular\ntransitions under chemical, genetic, or immunological perturbations depend on cell type, baseline\nstate, and microenvironment. The importance of this problem is highlighted by the fact that over\n90% of clinical candidates fail [21, 56], often because the targeted mechanism fails to alter disease\nbiology across patient contexts [6]. Predicting transcriptional responses to perturbations would\nenable systematic evaluation of candidate targets and mechanisms across cellular states.\n\nMapping perturbation responses across biological contexts presents a combinatorial challenge. The\nhuman genome encodes roughly 20,000 protein-coding genes, targetable through modalities such as\nsmall molecules, genetic perturbations, and biologics across cell types, tissues, and disease states.\nWhile perturbation screens, including Perturb-seq atlases [14, 41], chemical screens [53, 54], and large-\nscale datasets such as Tahoe-100M [68], have profiled millions of cells, they sample a small fraction\nof possible biological conditions [44]. Extending measured responses to unobserved interventions, cell\ntypes, and mechanisms of action (MoAs) therefore requires predictive computational models [62].\n\nA variety of computational strategies have been developed to address this problem. Latent-space\nmodels, including autoencoder frameworks such as scGen [32], CPA [33], and chemCPA [22], represent\nperturbation effects as vector shifts in learned spaces. Graph neural networks such as GEARS [43]\nand TxPert [64] propagate signals through biological priors, incorporating protein-protein interaction\n(PPI) networks [58] and gene ontology (GO) annotations [4]. Optimal transport (OT) frameworks\nsuch as CellOT [10] and CINEMA-OT [15] model distribution shifts while preserving cellular manifold\nstructure. Single-cell foundation models pretrained on unperturbed atlases, such as scGPT [13],\nGeneformer [60], and scFoundation [20], adapt contextual gene representations to perturbation tasks.\nCell2Sentence [29] and C2S-Scale [42] cast single-cell transcriptomics as sequence generation by\nconverting expression profiles into rank-ordered gene token sequences. Additional architectures model\ncellular heterogeneity and distributions, including set-based models such as STATE [2], generative and\ndiffusion frameworks such as PerturbGen [11] and X-Cell [63], and summary-statistic baselines such as\nRhaister [57]. Reasoning-based models such as rbio-1 [24] use reinforcement learning with biological\nverifiers and are evaluated on question-answering benchmarks such as PerturbQA [65]. Together,\nthese approaches reflect differing hypotheses regarding the principal determinants of predictive\nperformance: training data scale and diversity [16, 68], domain-specific inductive biases [64], or\nmodel capacity [63].\n\nHowever, independent evaluations demonstrate that many of these architectures fail to reliably\noutperform baselines on out-of-distribution data. Deep learning methods do not consistently\noutperform linear models [3, 30], while foundation model embeddings do not reliably surpass\nprincipal component analysis (PCA) [8]. Similarly, cell viability measurements predict small-molecule\nbioactivity benchmarks comparably to complex architectures [48], and summary statistics match the\naccuracy of virtual cell models on drug response prediction [57]. Furthermore, replicate agreement\nin perturbation experiments is often modest, particularly for weak perturbations, bounding the\n\nachievable prediction accuracy [52]. Although controlled evaluations indicate that foundation models\ncan provide performance gains in specific settings [12, 34], these findings collectively highlight a\ncentral challenge for the field [26], as existing models frequently fail to capture biological signal\nbeyond the population mean response (for example, the mean transcriptional shift for a perturbation\naveraged across all cell lines, donors, or cell types in which it was measured). Population-mean\nbaselines succeed in part because shared transcriptional programs, such as cellular stress or metabolic\nresponses, account for a portion of expression variance across cells. However, therapeutic applications\nalso depend on the cell-specific residual, representing the deviation of an individual cell’s response\nfrom the population mean. Variations in drug sensitivity and pathway activation reflect underlying\ncellular identity, epigenetic state, and microenvironmental context [23, 50].\n\nHere, we introduce CellGemma, an autoregressive foundation model that predicts transcriptional\nresponses through residual perturbation modeling (Figure 1). CellGemma is built on the Gemma 4\narchitecture [59] with 4.5B effective parameters (Figure M.1). The model takes as input a cell’s\nbaseline transcriptional state, represented as a rank-ordered cell sentence [29, 42], together with a\nperturbation descriptor (a SMILES string for small molecules, or a textual interactome sequence\ncapturing functional network context for gene-defined targets such as CRISPR perturbations and\ncytokines) and an empirical population reference prior. It generates a residual response sequence, a\nsigned, alternating gene token sequence encoding how an individual cell’s transcriptomic response\ndeviates from the population-mean effect. By decomposing the prediction into a population-level\nprior and a cell-specific residual, CellGemma focuses model capacity on the biological variation that\ndistinguishes individual cellular responses.\n\nTo support this formulation, we introduce three technical components. Gene-native tokenization\nextends the Gemma vocabulary with 19,881 dedicated protein-coding gene tokens, eliminating the\nsub-word fragmentation of gene symbols in standard language models and compressing sequence\nlength. An expression reconstruction decoder with non-negative exponential bounding maps rank-\nordered token sequences to continuous expression profiles with an asymmetric loss that penalizes\neffect-magnitude overprediction. Finally, biological priors derived from PPI networks [58] provide\nthe model with known functional relationships among genes.\n\nCellGemma is trained on approximately 564 million single-cell transcriptomic profiles, comprising\n500 billion tokens, including fine-tuning across 10 perturbation datasets spanning four categories\nof biological intervention: small-molecule, genetic, cytokine, and clinical. These encompass small-\nmolecule chemical screens [53, 54, 57, 68], genome-scale CRISPR perturbations [35, 36, 41, 44],\nimmune cytokine stimulations [15, 37], and clinical tumor microenvironment cohorts profiling\nresponses to cancer immunotherapy and targeted treatments [18]. Prior approaches have generally\nbeen restricted to one or two perturbation types across a narrow range of cell lines. In contrast,\nCellGemma unifies all four perturbation classes within a single architecture, spanning 235 cell lines\nacross 20 tissues and disease states. This coverage extends across the translational spectrum, from\ncontrolled in vitro cancer cell lines and ex vivo primary human immune cells to in vivo patient tumor\nbiopsies. The residual formulation directs model capacity toward cell-specific biology rather than\nrecapitulating population-level averages.\n\nWe evaluate CellGemma across seven generalization regimes and 32 evaluation settings spanning 10\nperturbation benchmarks, covering unseen cellular contexts, novel MoA classes, and combinatorial\ninteractions where both target genes are withheld from training. Normalizing scores against empirical\nreplicate agreement on Pearson Δ, CellGemma recovers 49% of achievable biological signal across all\n32 settings, compared to 33% for the mean-shift baseline with no cell-specific information. None of\nthe seven published deep-learning or foundation models exceeds this mean-shift baseline on average\n(led by TxPert at 31%), and while the summary-statistic baseline Rhaister exceeds the mean-shift\n\nbaseline on the 13 seen-perturbation settings where it can be applied (43% versus 38% for mean-shift,\nand 51% for CellGemma), it cannot generalize to unseen perturbations, genetic screens, or clinical\ncohorts. CellGemma is the only method that covers all 32 settings and surpasses the mean-shift\nbaseline on every one measured by Pearson Δ. These results demonstrate that residual perturbation\nmodeling in CellGemma enables foundation models to reliably predict cell-specific responses across\ndiverse biological interventions [3, 48, 57].\n\nBeyond computational benchmarks, we validate CellGemma’s predictions prospectively in an ex-\nperimental setting involving perturbations absent from the training data. Specifically, we deploy\nCellGemma to combine genome-wide genetic and 15,000-compound pharmacological virtual screens\nin GPNMB-low or -negative thyroid carcinoma cell lines (B-CPAP, IHH-4, and TPC-1) to identify\nmodulators of GPNMB, a surface antigen targeted by chimeric antigen receptor (CAR) T cell\nimmunotherapy (Figure 1c). From the top ten target–drug concordance leads across the genetic\nand chemical screens, we selected five compounds spanning distinct annotated target classes for\nexperimental testing (NVP-BHG712, tesaglitazar, TGX-221, marimastat, and DMH-1). Experimen-\ntally, NVP-BHG712 induces concentration-dependent surface GPNMB expression across all three\nthyroid lines and enhances GPNMB CAR T cell killing in B-CPAP and IHH-4, while marimastat\nand DMH-1 selectively increase surface GPNMB and CAR T cell activity in B-CPAP. Together,\nthese results demonstrate that CellGemma’s predictions translate from perturbation benchmarks to\nactionable biology.",
+      "text": "Advances in artificial intelligence and machine learning have expanded our ability to predict molecular structure and function from sequence. AlphaFold [1, 25] predicts macromolecular structure from amino acid sequences, and AlphaGenome [5] predicts transcription and chromatin state from DNA. In parallel, sequence foundation models trained across evolutionary diversity capture functional and regulatory constraints: protein language models such as ESM [31] predict variant effects and fitness landscapes, while genomic models such as Evo 2 [9] learn regulatory grammar across domains of life. Together, these approaches show the promise of connecting sequence-level biochemistry to cellular phenotype [39].\n\nPredicting cellular responses to interventions represents a distinct biological problem. Cellular transitions under chemical, genetic, or immunological perturbations depend on cell type, baseline state, and microenvironment. The importance of this problem is highlighted by the fact that over 90% of clinical candidates fail [21, 56], often because the targeted mechanism fails to alter disease biology across patient contexts [6]. Predicting transcriptional responses to perturbations would enable systematic evaluation of candidate targets and mechanisms across cellular states.\n\nMapping perturbation responses across biological contexts presents a combinatorial challenge. The human genome encodes roughly 20,000 protein-coding genes, targetable through modalities such as small molecules, genetic perturbations, and biologics across cell types, tissues, and disease states. While perturbation screens, including Perturb-seq atlases [14, 41], chemical screens [53, 54], and large- scale datasets such as Tahoe-100M [68], have profiled millions of cells, they sample a small fraction of possible biological conditions [44]. Extending measured responses to unobserved interventions, cell types, and mechanisms of action (MoAs) therefore requires predictive computational models [62].\n\nA variety of computational strategies have been developed to address this problem. Latent-space models, including autoencoder frameworks such as scGen [32], CPA [33], and chemCPA [22], represent perturbation effects as vector shifts in learned spaces. Graph neural networks such as GEARS [43] and TxPert [64] propagate signals through biological priors, incorporating protein-protein interaction (PPI) networks [58] and gene ontology (GO) annotations [4]. Optimal transport (OT) frameworks such as CellOT [10] and CINEMA-OT [15] model distribution shifts while preserving cellular manifold structure. Single-cell foundation models pretrained on unperturbed atlases, such as scGPT [13], Geneformer [60], and scFoundation [20], adapt contextual gene representations to perturbation tasks. Cell2Sentence [29] and C2S-Scale [42] cast single-cell transcriptomics as sequence generation by converting expression profiles into rank-ordered gene token sequences. Additional architectures model cellular heterogeneity and distributions, including set-based models such as STATE [2], generative and diffusion frameworks such as PerturbGen [11] and X-Cell [63], and summary-statistic baselines such as Rhaister [57]. Reasoning-based models such as rbio-1 [24] use reinforcement learning with biological verifiers and are evaluated on question-answering benchmarks such as PerturbQA [65]. Together, these approaches reflect differing hypotheses regarding the principal determinants of predictive performance: training data scale and diversity [16, 68], domain-specific inductive biases [64], or model capacity [63].\n\nHowever, independent evaluations demonstrate that many of these architectures fail to reliably outperform baselines on out-of-distribution data. Deep learning methods do not consistently outperform linear models [3, 30], while foundation model embeddings do not reliably surpass principal component analysis (PCA) [8]. Similarly, cell viability measurements predict small-molecule bioactivity benchmarks comparably to complex architectures [48], and summary statistics match the accuracy of virtual cell models on drug response prediction [57]. Furthermore, replicate agreement in perturbation experiments is often modest, particularly for weak perturbations, bounding the\n\nachievable prediction accuracy [52]. Although controlled evaluations indicate that foundation models can provide performance gains in specific settings [12, 34], these findings collectively highlight a central challenge for the field [26], as existing models frequently fail to capture biological signal beyond the population mean response (for example, the mean transcriptional shift for a perturbation averaged across all cell lines, donors, or cell types in which it was measured). Population-mean baselines succeed in part because shared transcriptional programs, such as cellular stress or metabolic responses, account for a portion of expression variance across cells. However, therapeutic applications also depend on the cell-specific residual, representing the deviation of an individual cell’s response from the population mean. Variations in drug sensitivity and pathway activation reflect underlying cellular identity, epigenetic state, and microenvironmental context [23, 50].\n\nHere, we introduce CellGemma, an autoregressive foundation model that predicts transcriptional responses through residual perturbation modeling (Figure 1). CellGemma is built on the Gemma 4 architecture [59] with 4.5B effective parameters (Figure M.1). The model takes as input a cell’s baseline transcriptional state, represented as a rank-ordered cell sentence [29, 42], together with a perturbation descriptor (a SMILES string for small molecules, or a textual interactome sequence capturing functional network context for gene-defined targets such as CRISPR perturbations and cytokines) and an empirical population reference prior. It generates a residual response sequence, a signed, alternating gene token sequence encoding how an individual cell’s transcriptomic response deviates from the population-mean effect. By decomposing the prediction into a population-level prior and a cell-specific residual, CellGemma focuses model capacity on the biological variation that distinguishes individual cellular responses.\n\nTo support this formulation, we introduce three technical components. Gene-native tokenization extends the Gemma vocabulary with 19,881 dedicated protein-coding gene tokens, eliminating the sub-word fragmentation of gene symbols in standard language models and compressing sequence length. An expression reconstruction decoder with non-negative exponential bounding maps rank- ordered token sequences to continuous expression profiles with an asymmetric loss that penalizes effect-magnitude overprediction. Finally, biological priors derived from PPI networks [58] provide the model with known functional relationships among genes.\n\nCellGemma is trained on approximately 564 million single-cell transcriptomic profiles, comprising 500 billion tokens, including fine-tuning across 10 perturbation datasets spanning four categories of biological intervention: small-molecule, genetic, cytokine, and clinical. These encompass small- molecule chemical screens [53, 54, 57, 68], genome-scale CRISPR perturbations [35, 36, 41, 44], immune cytokine stimulations [15, 37], and clinical tumor microenvironment cohorts profiling responses to cancer immunotherapy and targeted treatments [18]. Prior approaches have generally been restricted to one or two perturbation types across a narrow range of cell lines. In contrast, CellGemma unifies all four perturbation classes within a single architecture, spanning 235 cell lines across 20 tissues and disease states. This coverage extends across the translational spectrum, from controlled in vitro cancer cell lines and ex vivo primary human immune cells to in vivo patient tumor biopsies. The residual formulation directs model capacity toward cell-specific biology rather than recapitulating population-level averages.\n\nWe evaluate CellGemma across seven generalization regimes and 32 evaluation settings spanning 10 perturbation benchmarks, covering unseen cellular contexts, novel MoA classes, and combinatorial interactions where both target genes are withheld from training. Normalizing scores against empirical replicate agreement on Pearson Δ, CellGemma recovers 49% of achievable biological signal across all 32 settings, compared to 33% for the mean-shift baseline with no cell-specific information. None of the seven published deep-learning or foundation models exceeds this mean-shift baseline on average (led by TxPert at 31%), and while the summary-statistic baseline Rhaister exceeds the mean-shift\n\nbaseline on the 13 seen-perturbation settings where it can be applied (43% versus 38% for mean-shift, and 51% for CellGemma), it cannot generalize to unseen perturbations, genetic screens, or clinical cohorts. CellGemma is the only method that covers all 32 settings and surpasses the mean-shift baseline on every one measured by Pearson Δ. These results demonstrate that residual perturbation modeling in CellGemma enables foundation models to reliably predict cell-specific responses across diverse biological interventions [3, 48, 57].\n\nBeyond computational benchmarks, we validate CellGemma’s predictions prospectively in an ex- perimental setting involving perturbations absent from the training data. Specifically, we deploy CellGemma to combine genome-wide genetic and 15,000-compound pharmacological virtual screens in GPNMB-low or -negative thyroid carcinoma cell lines (B-CPAP, IHH-4, and TPC-1) to identify modulators of GPNMB, a surface antigen targeted by chimeric antigen receptor (CAR) T cell immunotherapy (Figure 1c). From the top ten target–drug concordance leads across the genetic and chemical screens, we selected five compounds spanning distinct annotated target classes for experimental testing (NVP-BHG712, tesaglitazar, TGX-221, marimastat, and DMH-1). Experimen- tally, NVP-BHG712 induces concentration-dependent surface GPNMB expression across all three thyroid lines and enhances GPNMB CAR T cell killing in B-CPAP and IHH-4, while marimastat and DMH-1 selectively increase surface GPNMB and CAR T cell activity in B-CPAP. Together, these results demonstrate that CellGemma’s predictions translate from perturbation benchmarks to actionable biology.",
+      "source_fragments": [
+        {
+          "page": 2,
+          "text": "Advances in artificial intelligence and machine learning have expanded our ability to predict molecular\nstructure and function from sequence. AlphaFold [1, 25] predicts macromolecular structure from\namino acid sequences, and AlphaGenome [5] predicts transcription and chromatin state from DNA.\nIn parallel, sequence foundation models trained across evolutionary diversity capture functional and\nregulatory constraints: protein language models such as ESM [31] predict variant effects and fitness\nlandscapes, while genomic models such as Evo 2 [9] learn regulatory grammar across domains of life.\nTogether, these approaches show the promise of connecting sequence-level biochemistry to cellular\nphenotype [39]."
+        },
+        {
+          "page": 2,
+          "text": "Predicting cellular responses to interventions represents a distinct biological problem. Cellular\ntransitions under chemical, genetic, or immunological perturbations depend on cell type, baseline\nstate, and microenvironment. The importance of this problem is highlighted by the fact that over\n90% of clinical candidates fail [21, 56], often because the targeted mechanism fails to alter disease\nbiology across patient contexts [6]. Predicting transcriptional responses to perturbations would\nenable systematic evaluation of candidate targets and mechanisms across cellular states."
+        },
+        {
+          "page": 2,
+          "text": "Mapping perturbation responses across biological contexts presents a combinatorial challenge. The\nhuman genome encodes roughly 20,000 protein-coding genes, targetable through modalities such as\nsmall molecules, genetic perturbations, and biologics across cell types, tissues, and disease states.\nWhile perturbation screens, including Perturb-seq atlases [14, 41], chemical screens [53, 54], and large-\nscale datasets such as Tahoe-100M [68], have profiled millions of cells, they sample a small fraction\nof possible biological conditions [44]. Extending measured responses to unobserved interventions, cell\ntypes, and mechanisms of action (MoAs) therefore requires predictive computational models [62]."
+        },
+        {
+          "page": 2,
+          "text": "A variety of computational strategies have been developed to address this problem. Latent-space\nmodels, including autoencoder frameworks such as scGen [32], CPA [33], and chemCPA [22], represent\nperturbation effects as vector shifts in learned spaces. Graph neural networks such as GEARS [43]\nand TxPert [64] propagate signals through biological priors, incorporating protein-protein interaction\n(PPI) networks [58] and gene ontology (GO) annotations [4]. Optimal transport (OT) frameworks\nsuch as CellOT [10] and CINEMA-OT [15] model distribution shifts while preserving cellular manifold\nstructure. Single-cell foundation models pretrained on unperturbed atlases, such as scGPT [13],\nGeneformer [60], and scFoundation [20], adapt contextual gene representations to perturbation tasks.\nCell2Sentence [29] and C2S-Scale [42] cast single-cell transcriptomics as sequence generation by\nconverting expression profiles into rank-ordered gene token sequences. Additional architectures model\ncellular heterogeneity and distributions, including set-based models such as STATE [2], generative and\ndiffusion frameworks such as PerturbGen [11] and X-Cell [63], and summary-statistic baselines such as\nRhaister [57]. Reasoning-based models such as rbio-1 [24] use reinforcement learning with biological\nverifiers and are evaluated on question-answering benchmarks such as PerturbQA [65]. Together,\nthese approaches reflect differing hypotheses regarding the principal determinants of predictive\nperformance: training data scale and diversity [16, 68], domain-specific inductive biases [64], or\nmodel capacity [63]."
+        },
+        {
+          "page": 2,
+          "text": "However, independent evaluations demonstrate that many of these architectures fail to reliably\noutperform baselines on out-of-distribution data. Deep learning methods do not consistently\noutperform linear models [3, 30], while foundation model embeddings do not reliably surpass\nprincipal component analysis (PCA) [8]. Similarly, cell viability measurements predict small-molecule\nbioactivity benchmarks comparably to complex architectures [48], and summary statistics match the\naccuracy of virtual cell models on drug response prediction [57]. Furthermore, replicate agreement\nin perturbation experiments is often modest, particularly for weak perturbations, bounding the"
+        },
+        {
+          "page": 4,
+          "text": "achievable prediction accuracy [52]. Although controlled evaluations indicate that foundation models\ncan provide performance gains in specific settings [12, 34], these findings collectively highlight a\ncentral challenge for the field [26], as existing models frequently fail to capture biological signal\nbeyond the population mean response (for example, the mean transcriptional shift for a perturbation\naveraged across all cell lines, donors, or cell types in which it was measured). Population-mean\nbaselines succeed in part because shared transcriptional programs, such as cellular stress or metabolic\nresponses, account for a portion of expression variance across cells. However, therapeutic applications\nalso depend on the cell-specific residual, representing the deviation of an individual cell’s response\nfrom the population mean. Variations in drug sensitivity and pathway activation reflect underlying\ncellular identity, epigenetic state, and microenvironmental context [23, 50]."
+        },
+        {
+          "page": 4,
+          "text": "Here, we introduce CellGemma, an autoregressive foundation model that predicts transcriptional\nresponses through residual perturbation modeling (Figure 1). CellGemma is built on the Gemma 4\narchitecture [59] with 4.5B effective parameters (Figure M.1). The model takes as input a cell’s\nbaseline transcriptional state, represented as a rank-ordered cell sentence [29, 42], together with a\nperturbation descriptor (a SMILES string for small molecules, or a textual interactome sequence\ncapturing functional network context for gene-defined targets such as CRISPR perturbations and\ncytokines) and an empirical population reference prior. It generates a residual response sequence, a\nsigned, alternating gene token sequence encoding how an individual cell’s transcriptomic response\ndeviates from the population-mean effect. By decomposing the prediction into a population-level\nprior and a cell-specific residual, CellGemma focuses model capacity on the biological variation that\ndistinguishes individual cellular responses."
+        },
+        {
+          "page": 4,
+          "text": "To support this formulation, we introduce three technical components. Gene-native tokenization\nextends the Gemma vocabulary with 19,881 dedicated protein-coding gene tokens, eliminating the\nsub-word fragmentation of gene symbols in standard language models and compressing sequence\nlength. An expression reconstruction decoder with non-negative exponential bounding maps rank-\nordered token sequences to continuous expression profiles with an asymmetric loss that penalizes\neffect-magnitude overprediction. Finally, biological priors derived from PPI networks [58] provide\nthe model with known functional relationships among genes."
+        },
+        {
+          "page": 4,
+          "text": "CellGemma is trained on approximately 564 million single-cell transcriptomic profiles, comprising\n500 billion tokens, including fine-tuning across 10 perturbation datasets spanning four categories\nof biological intervention: small-molecule, genetic, cytokine, and clinical. These encompass small-\nmolecule chemical screens [53, 54, 57, 68], genome-scale CRISPR perturbations [35, 36, 41, 44],\nimmune cytokine stimulations [15, 37], and clinical tumor microenvironment cohorts profiling\nresponses to cancer immunotherapy and targeted treatments [18]. Prior approaches have generally\nbeen restricted to one or two perturbation types across a narrow range of cell lines. In contrast,\nCellGemma unifies all four perturbation classes within a single architecture, spanning 235 cell lines\nacross 20 tissues and disease states. This coverage extends across the translational spectrum, from\ncontrolled in vitro cancer cell lines and ex vivo primary human immune cells to in vivo patient tumor\nbiopsies. The residual formulation directs model capacity toward cell-specific biology rather than\nrecapitulating population-level averages."
+        },
+        {
+          "page": 4,
+          "text": "We evaluate CellGemma across seven generalization regimes and 32 evaluation settings spanning 10\nperturbation benchmarks, covering unseen cellular contexts, novel MoA classes, and combinatorial\ninteractions where both target genes are withheld from training. Normalizing scores against empirical\nreplicate agreement on Pearson Δ, CellGemma recovers 49% of achievable biological signal across all\n32 settings, compared to 33% for the mean-shift baseline with no cell-specific information. None of\nthe seven published deep-learning or foundation models exceeds this mean-shift baseline on average\n(led by TxPert at 31%), and while the summary-statistic baseline Rhaister exceeds the mean-shift"
+        },
+        {
+          "page": 5,
+          "text": "baseline on the 13 seen-perturbation settings where it can be applied (43% versus 38% for mean-shift,\nand 51% for CellGemma), it cannot generalize to unseen perturbations, genetic screens, or clinical\ncohorts. CellGemma is the only method that covers all 32 settings and surpasses the mean-shift\nbaseline on every one measured by Pearson Δ. These results demonstrate that residual perturbation\nmodeling in CellGemma enables foundation models to reliably predict cell-specific responses across\ndiverse biological interventions [3, 48, 57]."
+        },
+        {
+          "page": 5,
+          "text": "Beyond computational benchmarks, we validate CellGemma’s predictions prospectively in an ex-\nperimental setting involving perturbations absent from the training data. Specifically, we deploy\nCellGemma to combine genome-wide genetic and 15,000-compound pharmacological virtual screens\nin GPNMB-low or -negative thyroid carcinoma cell lines (B-CPAP, IHH-4, and TPC-1) to identify\nmodulators of GPNMB, a surface antigen targeted by chimeric antigen receptor (CAR) T cell\nimmunotherapy (Figure 1c). From the top ten target–drug concordance leads across the genetic\nand chemical screens, we selected five compounds spanning distinct annotated target classes for\nexperimental testing (NVP-BHG712, tesaglitazar, TGX-221, marimastat, and DMH-1). Experimen-\ntally, NVP-BHG712 induces concentration-dependent surface GPNMB expression across all three\nthyroid lines and enhances GPNMB CAR T cell killing in B-CPAP and IHH-4, while marimastat\nand DMH-1 selectively increase surface GPNMB and CAR T cell activity in B-CPAP. Together,\nthese results demonstrate that CellGemma’s predictions translate from perturbation benchmarks to\nactionable biology."
+        }
+      ],
+      "text_sha256": "0f99594c345a7bc8a304e8373be6063b199ae1e368ad7e6fba30d8f1694e6535",
+      "cross_check": {
+        "matched_fragments": 12,
+        "total_fragments": 12,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 12,
+      "markdown_path": "abstracts/google/cellgemma-technical-report.md"
     },
     {
       "id": "meta:chameleon-mixed-modal-early-fusion-foundation-models",
@@ -35018,7 +35471,8 @@
         "paragraph_boundaries_verified": true
       },
       "review_reasons": [],
-      "markdown_path": "abstracts/mistral/voxtral-transcribe-3-deep-dive.md"
+      "markdown_path": "abstracts/mistral/voxtral-transcribe-3-deep-dive.md",
+      "reader_scope": "archive"
     },
     {
       "id": "mistral:voxtral-tts",
@@ -44450,6 +44904,108 @@
       "source_review": null,
       "inspected_pages": 12,
       "markdown_path": "abstracts/openai/gpt-live-1-2-system-card.md"
+    },
+    {
+      "id": "openai:gpt-ada-system-card-addendum",
+      "vendor": "openai",
+      "title": "Addendum to GPT-6.3 Astra System Card: GPT-Ada",
+      "models": [
+        "GPT-Ada"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/gpt-ada-system-card-addendum.pdf",
+      "source_url": "https://deploymentsafety.openai.com/gpt-ada",
+      "source_sha256": "639d4bb0a5b2733f3a1360b92b96e44deb0d53ddc66b1452d842c10c86e57c9f",
+      "source_version": "snapshot-2026-12-22",
+      "reader_scope": "frontier",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "overview",
+      "source_heading": "1 Overview",
+      "pages": [
+        2
+      ],
+      "raw_text": "We’re offering GPT-Ada through OpenAI and our cloud partners in a limited,\ninvitation-only preview for a select group of trusted enterprises.1 Our safety\ntesting, detailed in this system card, gives us confidence in the safeguards\nwe’ve put in place, and we expect limiting open-ended access to vetted en-\nterprise partners to further reduce the risks of misuse (including jailbreaks\nand unauthorized distillation) compared with a broader release. We also ex-\npect interactions with users under 18 and conversations involving violence,\nsexual content, emotional reliance and self-harm to be substantially less\ncommon in an enterprise preview than in a broad consumer release.",
+      "text": "We’re offering GPT-Ada through OpenAI and our cloud partners in a limited, invitation-only preview for a select group of trusted enterprises.1 Our safety testing, detailed in this system card, gives us confidence in the safeguards we’ve put in place, and we expect limiting open-ended access to vetted en- terprise partners to further reduce the risks of misuse (including jailbreaks and unauthorized distillation) compared with a broader release. We also ex- pect interactions with users under 18 and conversations involving violence, sexual content, emotional reliance and self-harm to be substantially less common in an enterprise preview than in a broad consumer release.",
+      "source_fragments": [
+        {
+          "page": 2,
+          "text": "We’re offering GPT-Ada through OpenAI and our cloud partners in a limited,\ninvitation-only preview for a select group of trusted enterprises.1 Our safety\ntesting, detailed in this system card, gives us confidence in the safeguards\nwe’ve put in place, and we expect limiting open-ended access to vetted en-\nterprise partners to further reduce the risks of misuse (including jailbreaks\nand unauthorized distillation) compared with a broader release. We also ex-\npect interactions with users under 18 and conversations involving violence,\nsexual content, emotional reliance and self-harm to be substantially less\ncommon in an enterprise preview than in a broad consumer release."
+        }
+      ],
+      "text_sha256": "38e8e00f33dfa28b5861b89b9dc9728734180b497e3838536779aa17b6a286fc",
+      "cross_check": {
+        "matched_fragments": 1,
+        "total_fragments": 1,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 12,
+      "markdown_path": "abstracts/openai/gpt-ada-system-card-addendum.md"
+    },
+    {
+      "id": "openai:gpt-6-2-cyber-system-card",
+      "vendor": "openai",
+      "title": "GPT-6.2 Cyber System Card",
+      "models": [
+        "GPT-6.2 Cyber"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/gpt-6-2-cyber-system-card.pdf",
+      "source_url": "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+      "source_sha256": "c9c00d0103ef95960ef6d7416dabb952156718bfa42f6a15edf784d38fa279a8",
+      "source_version": "snapshot-2026-12-22",
+      "reader_scope": "frontier",
+      "method": "native_text",
+      "extractors": {
+        "primary": "pdfminer.six 20260107",
+        "comparison": "pypdf 6.19.0"
+      },
+      "manual_review": false,
+      "status": "cross_checked",
+      "review_reasons": [],
+      "section_type": "introduction",
+      "source_heading": "Introduction",
+      "pages": [
+        3
+      ],
+      "raw_text": "GPT-6.2 Cyber is a cyber-specialized variant of GPT-6.2 Astra designed for authorized security\nwork, including tasks such as vulnerability discovery, exploit development, and web pentesting.\nThe model has specialized post-training that aims to improve cybersecurity capabilities and\nreduce cyber refusals. The goal is to expand the security work the model can perform while\nkeeping it within the user’s authorized scope and preserving refusals outside cybersecurity. In our\nevaluations, GPT-6.2 Cyber demonstrates substantially stronger cybersecurity capabilities than\nGPT-6 Cyber while maintaining strong adherence to user-defined authorization boundaries.\n\nUnder our Preparedness Framework, we give GPT-6.2 Cyber the same capability designations as\nGPT-6.2 Astra: Critical in Cybersecurity, High in the Biological and Chemical domain, and High\nin AI Self-Improvement.\n\nGPT-6.2 Cyber is available through the OpenAI API and Codex to a limited group of vetted\nDaybreak Red members. We verify account information, review their intended use cases, and\nrequire strong authentication and organizational security controls. For API access, organizations\nmust use IP allowlisting or workload identity federation. Customers using Zero Data Retention\nmust also use Private Safety Processing for automated safety review, with limited exceptions.\n\nWe continue to monitor for misuse and misalignment, and restrict high-risk activity, including\nrisks around critical infrastructure. With GPT-6.2 Cyber, we’ve strengthened account security\nand expanded protections against unauthorized distillation. Read more about these controls in\nSafeguards for details.",
+      "text": "GPT-6.2 Cyber is a cyber-specialized variant of GPT-6.2 Astra designed for authorized security work, including tasks such as vulnerability discovery, exploit development, and web pentesting. The model has specialized post-training that aims to improve cybersecurity capabilities and reduce cyber refusals. The goal is to expand the security work the model can perform while keeping it within the user’s authorized scope and preserving refusals outside cybersecurity. In our evaluations, GPT-6.2 Cyber demonstrates substantially stronger cybersecurity capabilities than GPT-6 Cyber while maintaining strong adherence to user-defined authorization boundaries.\n\nUnder our Preparedness Framework, we give GPT-6.2 Cyber the same capability designations as GPT-6.2 Astra: Critical in Cybersecurity, High in the Biological and Chemical domain, and High in AI Self-Improvement.\n\nGPT-6.2 Cyber is available through the OpenAI API and Codex to a limited group of vetted Daybreak Red members. We verify account information, review their intended use cases, and require strong authentication and organizational security controls. For API access, organizations must use IP allowlisting or workload identity federation. Customers using Zero Data Retention must also use Private Safety Processing for automated safety review, with limited exceptions.\n\nWe continue to monitor for misuse and misalignment, and restrict high-risk activity, including risks around critical infrastructure. With GPT-6.2 Cyber, we’ve strengthened account security and expanded protections against unauthorized distillation. Read more about these controls in Safeguards for details.",
+      "source_fragments": [
+        {
+          "page": 3,
+          "text": "GPT-6.2 Cyber is a cyber-specialized variant of GPT-6.2 Astra designed for authorized security\nwork, including tasks such as vulnerability discovery, exploit development, and web pentesting.\nThe model has specialized post-training that aims to improve cybersecurity capabilities and\nreduce cyber refusals. The goal is to expand the security work the model can perform while\nkeeping it within the user’s authorized scope and preserving refusals outside cybersecurity. In our\nevaluations, GPT-6.2 Cyber demonstrates substantially stronger cybersecurity capabilities than\nGPT-6 Cyber while maintaining strong adherence to user-defined authorization boundaries."
+        },
+        {
+          "page": 3,
+          "text": "Under our Preparedness Framework, we give GPT-6.2 Cyber the same capability designations as\nGPT-6.2 Astra: Critical in Cybersecurity, High in the Biological and Chemical domain, and High\nin AI Self-Improvement."
+        },
+        {
+          "page": 3,
+          "text": "GPT-6.2 Cyber is available through the OpenAI API and Codex to a limited group of vetted\nDaybreak Red members. We verify account information, review their intended use cases, and\nrequire strong authentication and organizational security controls. For API access, organizations\nmust use IP allowlisting or workload identity federation. Customers using Zero Data Retention\nmust also use Private Safety Processing for automated safety review, with limited exceptions."
+        },
+        {
+          "page": 3,
+          "text": "We continue to monitor for misuse and misalignment, and restrict high-risk activity, including\nrisks around critical infrastructure. With GPT-6.2 Cyber, we’ve strengthened account security\nand expanded protections against unauthorized distillation. Read more about these controls in\nSafeguards for details."
+        }
+      ],
+      "text_sha256": "c82f89f24465c1bf072b83e9f3bde2cca5fae2b8c3003a79700da9c60a257c45",
+      "cross_check": {
+        "matched_fragments": 4,
+        "total_fragments": 4,
+        "comparison": "literal_glyph_order_or_line_wrap_normalization"
+      },
+      "initial_cross_check": null,
+      "source_review": null,
+      "inspected_pages": 12,
+      "markdown_path": "abstracts/openai/gpt-6-2-cyber-system-card.md"
     },
     {
       "id": "physical_intelligence:emergence-human-to-robot-transfer-vlas",
@@ -62784,11 +63340,6 @@
       "source_url": "https://docs.cohere.com/v2/changelog/embed-v5"
     },
     {
-      "vendor": "cohere",
-      "model": "Parse 5",
-      "source_url": "https://docs.cohere.com/docs/models"
-    },
-    {
       "vendor": "openai",
       "model": "GPT-Transcribe / GPT-Live-Transcribe",
       "source_url": "https://developers.openai.com/api/docs/changelog"
@@ -62949,11 +63500,6 @@
       "source_url": "https://cloud.tencent.com/act/pro/hy3d-3.6"
     },
     {
-      "vendor": "mistral",
-      "model": "Voxtral Transcribe 3",
-      "source_url": "https://mistral.ai/news/voxtral-3/"
-    },
-    {
       "vendor": "bytedance",
       "model": "Seedream 5.5",
       "source_url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5"
@@ -62992,11 +63538,6 @@
       "vendor": "google",
       "model": "MedGemma 2 26B A4B / E4B",
       "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card"
-    },
-    {
-      "vendor": "google",
-      "model": "Magenta RealTime 3",
-      "source_url": "https://huggingface.co/google/magenta-realtime-3"
     },
     {
       "vendor": "google",
@@ -63057,6 +63598,26 @@
       "vendor": "qwen",
       "model": "Qwen-Audio-3.1-Live",
       "source_url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live"
+    },
+    {
+      "vendor": "mistral",
+      "model": "Voxtral 3.1 (Transcribe / Realtime Transcribe / TTS)",
+      "source_url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+    },
+    {
+      "vendor": "meta",
+      "model": "Muse Glimmer 1.5",
+      "source_url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+    },
+    {
+      "vendor": "meta",
+      "model": "Muse Realtime Voice",
+      "source_url": "https://research.meta.ai/blog/muse-realtime-voice"
+    },
+    {
+      "vendor": "cohere",
+      "model": "Parse 5.1",
+      "source_url": "https://docs.cohere.com/changelog/parse-v5-1"
     }
   ]
 }

@@ -6,7 +6,7 @@
 
 AI Frontier brings together official technical reports, model cards, and system cards from publishers, model repositories, and arXiv. Follow language and multimodal models, robotics and VLA, embodied reasoning, and world models.
 
-**565 reports · 27 publishers · Since 2022**
+**575 reports · 27 publishers · Since 2022**
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home-en-dark.png"><img src="assets/screenshots/home-en-light.png" width="100%" alt="AI Frontier homepage with search and the model release timeline"></picture>
 
@@ -48,9 +48,9 @@ Looking for implementation details, model boundaries, or deployment safety? Star
 
 | Type | Main subject | Focus | Typical contents | Reports |
 | --- | --- | --- | --- | ---: |
-| [Technical Report](reports/technical-reports.md) | Model / training method | Implementation and experiments | Architecture, data, training, post-training, inference, benchmarks | 407 |
-| [Model Card](reports/model-cards.md) | Individual model | Model description and usage boundaries | Capabilities, limitations, intended and unsuitable uses, evaluations, safety information | 75 |
-| [System Card](reports/system-cards.md) | Complete product / system | Risk, safety, and deployment behavior | Red teaming, dangerous capability evaluations, jailbreaks, safety mitigations, deployment restrictions | 83 |
+| [Technical Report](reports/technical-reports.md) | Model / training method | Implementation and experiments | Architecture, data, training, post-training, inference, benchmarks | 410 |
+| [Model Card](reports/model-cards.md) | Individual model | Model description and usage boundaries | Capabilities, limitations, intended and unsuitable uses, evaluations, safety information | 79 |
+| [System Card](reports/system-cards.md) | Complete product / system | Risk, safety, and deployment behavior | Red teaming, dangerous capability evaluations, jailbreaks, safety mitigations, deployment restrictions | 86 |
 
 These are typical distinctions, not rigid boundaries. Documents can overlap or cover a model family; classification follows the publisher's designation and the document's primary purpose.
 
@@ -62,9 +62,9 @@ Select a publisher to see its reports by type, with links to official sources. R
 
 | Publisher | Technical Reports | Model Cards | System Cards | Total reports |
 | --- | ---: | ---: | ---: | ---: |
-| [OpenAI](pdfs/openai/README.md) | 9 | 2 | 47 | 58 |
-| [Anthropic](pdfs/anthropic/README.md) | 1 | 4 | 19 | 24 |
-| [Google / DeepMind](pdfs/google/README.md) | 52 | 42 | 5 | 99 |
+| [OpenAI](pdfs/openai/README.md) | 9 | 2 | 49 | 60 |
+| [Anthropic](pdfs/anthropic/README.md) | 1 | 4 | 20 | 25 |
+| [Google / DeepMind](pdfs/google/README.md) | 53 | 46 | 5 | 104 |
 | [Meta](pdfs/meta/README.md) | 36 | 1 | 6 | 43 |
 | [xAI](pdfs/xai/README.md) | 0 | 7 | 1 | 8 |
 | [Mistral AI](pdfs/mistral/README.md) | 15 | 0 | 0 | 15 |
@@ -83,12 +83,12 @@ Select a publisher to see its reports by type, with links to official sources. R
 | [Physical Intelligence](pdfs/physical_intelligence/README.md) | 13 | 1 | 0 | 14 |
 | [Figure AI](pdfs/figure/README.md) | 0 | 0 | 0 | 0 |
 | [Skild AI](pdfs/skild/README.md) | 3 | 0 | 0 | 3 |
-| [AgiBot](pdfs/agibot/README.md) | 13 | 0 | 0 | 13 |
+| [AgiBot](pdfs/agibot/README.md) | 14 | 0 | 0 | 14 |
 | [Galaxea AI](pdfs/galaxea/README.md) | 3 | 0 | 0 | 3 |
 | [Generalist AI](pdfs/generalist/README.md) | 0 | 0 | 0 | 0 |
 | [Toyota Research Institute](pdfs/toyota_research_institute/README.md) | 15 | 0 | 0 | 15 |
 | [1X Technologies](pdfs/1x/README.md) | 2 | 0 | 0 | 2 |
-| [UBTech / Thinker](pdfs/ubtech/README.md) | 4 | 0 | 0 | 4 |
+| [UBTech / Thinker](pdfs/ubtech/README.md) | 5 | 0 | 0 | 5 |
 
 ## Coverage and contributions
 

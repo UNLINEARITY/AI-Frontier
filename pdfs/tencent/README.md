@@ -17,6 +17,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
 | 2026-12-17 | Hy Image3.5 (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://hy.tencent.com/research/hy-image35) |
+| 2026-12-14 | LIVoice-Simul-4B model card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/tencent/LIVoice-Simul-4B) |
 | 2026-12-09 | Hy3D PolyGen 3.0 (3D topology model) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://cloud.tencent.com/act/pro/hy3d) |
 | 2026-12-08 | [Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations](https://arxiv.org/abs/2612.13810) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.13810) |
 | 2026-11-27 | Hy3D 3.6 (Pro / flash) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://cloud.tencent.com/act/pro/hy3d-3.6) |

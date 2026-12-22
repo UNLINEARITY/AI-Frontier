@@ -2,11 +2,13 @@
 
 [All reports](../README.md) · [Document types](../README.md#choose-the-right-document) · [Chinese](technical-reports_CN.md)
 
-**407 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
+**410 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Publisher | Report | Status | Official source |
 | --- | --- | --- | --- | --- |
 | 2026-12-16 | [Physical Intelligence](../pdfs/physical_intelligence/README.md) | π1: Action-native pre-training for long-horizon reasoning and dexterous control | failed | [Source](https://www.pi.website/blog/pi1) |
+| 2026-12-14 | [AgiBot](../pdfs/agibot/README.md) | [LinkAgent 1.0: Bridging Continuous Human-Robot Interaction and Long-Horizon Embodied Task Execution](https://arxiv.org/abs/2612.22771) | archived | [Source](https://arxiv.org/abs/2612.22771) |
+| 2026-12-11 | [UBTech / Thinker](../pdfs/ubtech/README.md) | [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) | archived | [Source](https://arxiv.org/abs/2612.18668) |
 | 2026-12-11 | [UBTech / Thinker](../pdfs/ubtech/README.md) | [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) | archived | [Source](https://arxiv.org/abs/2612.18668) |
 | 2026-12-11 | [Alibaba / Qwen / Wan](../pdfs/qwen/README.md) | [Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model](https://arxiv.org/abs/2612.18943) | archived | [Source](https://arxiv.org/abs/2612.18943) |
 | 2026-12-09 | [Meta](../pdfs/meta/README.md) | [Universal Brain Model: A unified architecture to scale with human brain activity](https://github.com/facebookresearch/universal-brain) | archived | [Source](https://github.com/facebookresearch/universal-brain) |
@@ -23,6 +25,7 @@
 | 2026-12-03 | [Toyota Research Institute](../pdfs/toyota_research_institute/README.md) | [UniKey: Keypoints as a Unified Interface for Scalable Data Generation and Policy Learning](https://arxiv.org/abs/2612.05265) | archived | [Source](https://arxiv.org/abs/2612.05265) |
 | 2026-12-02 | [Mistral AI](../pdfs/mistral/README.md) | [Crashtral: A Foundation Model for Full-Vehicle Crash Simulation](https://arxiv.org/abs/2612.04257) | archived | [Source](https://arxiv.org/abs/2612.04257) |
 | 2026-12-01 | [Mistral AI](../pdfs/mistral/README.md) | Voxtral Transcribe 3: Under the hood. | missing_pdf | [Source](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/) |
+| 2026-12-01 | [Google / DeepMind](../pdfs/google/README.md) | [Predicting Transcriptional Responses to Diverse Perturbations with CellGemma](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/) | archived | [Source](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/) |
 | 2026-12-01 | [NVIDIA](../pdfs/nvidia/README.md) | [Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval](https://arxiv.org/abs/2612.02850) | archived | [Source](https://arxiv.org/abs/2612.02850) |
 | 2026-11-30 | [Mistral AI](../pdfs/mistral/README.md) | [Clipstral: Image, Video, and Multilingual Text Embedder](https://arxiv.org/abs/2611.40240) | archived | [Source](https://arxiv.org/abs/2611.40240) |
 | 2026-11-29 | [StepFun](../pdfs/stepfun/README.md) | [Sleep-Time Training: From Deployment Experience to Persistent Agent Improvement](https://arxiv.org/abs/2611.39784) | archived | [Source](https://arxiv.org/abs/2611.39784) |

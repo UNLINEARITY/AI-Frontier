@@ -16,6 +16,7 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-22 | Kimi K3.2 Flash（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://www.kimi.com/blog/kimi-k3-2-flash) |
 | 2026-02-02 | [Kimi K2.5 Technical Report](https://github.com/MoonshotAI/Kimi-K2.5) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/MoonshotAI/Kimi-K2.5) |
 | 2025-10-30 | [Kimi Linear: An Expressive, Efficient Attention Architecture](https://github.com/MoonshotAI/Kimi-Linear) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/MoonshotAI/Kimi-Linear) |
 | 2025-09-27 | [Kimi-Dev: Agentless Training as Skill Prior for SWE-Agents](https://github.com/MoonshotAI/Kimi-Dev) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/MoonshotAI/Kimi-Dev) |

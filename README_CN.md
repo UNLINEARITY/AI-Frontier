@@ -6,7 +6,7 @@
 
 AI Frontier 汇集厂商官网、模型仓库和 arXiv 上的官方技术报告、模型卡与系统卡，覆盖语言与多模态模型、机器人与 VLA、具身推理和世界模型。
 
-**565 份报告 · 27 家厂商 · 2022 年起**
+**575 份报告 · 27 家厂商 · 2022 年起**
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home-cn-dark.png"><img src="assets/screenshots/home-cn-light.png" width="100%" alt="AI Frontier 首页搜索与模型发布时间线"></picture>
 
@@ -48,9 +48,9 @@ AI Frontier 汇集厂商官网、模型仓库和 arXiv 上的官方技术报告�
 
 | 类型 | 主要对象 | 重点 | 常见内容 | 报告数量 |
 | --- | --- | --- | --- | ---: |
-| [Technical Report](reports/technical-reports_CN.md) | 模型/训练方法 | 技术实现与实验 | 架构、数据、训练、后训练、推理、基准评测 | 407 |
-| [Model Card](reports/model-cards_CN.md) | 单个模型 | 模型说明与使用边界 | 能力、限制、适用场景、不适用场景、评测、安全信息 | 75 |
-| [System Card](reports/system-cards_CN.md) | 完整产品/系统 | 风险、安全、部署表现 | 红队测试、危险能力评估、越狱、风险缓解措施、部署限制 | 83 |
+| [Technical Report](reports/technical-reports_CN.md) | 模型/训练方法 | 技术实现与实验 | 架构、数据、训练、后训练、推理、基准评测 | 410 |
+| [Model Card](reports/model-cards_CN.md) | 单个模型 | 模型说明与使用边界 | 能力、限制、适用场景、不适用场景、评测、安全信息 | 79 |
+| [System Card](reports/system-cards_CN.md) | 完整产品/系统 | 风险、安全、部署表现 | 红队测试、危险能力评估、越狱、风险缓解措施、部署限制 | 86 |
 
 这是常见区分，文档内容可能交叉，也可能覆盖整个模型家族；分类以官方命名与文档主要用途为准。
 
@@ -62,9 +62,9 @@ AI Frontier 汇集厂商官网、模型仓库和 arXiv 上的官方技术报告�
 
 | 厂商 | 技术报告 | 模型卡 | 系统卡 | 报告总数 |
 | --- | ---: | ---: | ---: | ---: |
-| [OpenAI](pdfs/openai/README_CN.md) | 9 | 2 | 47 | 58 |
-| [Anthropic](pdfs/anthropic/README_CN.md) | 1 | 4 | 19 | 24 |
-| [Google / DeepMind](pdfs/google/README_CN.md) | 52 | 42 | 5 | 99 |
+| [OpenAI](pdfs/openai/README_CN.md) | 9 | 2 | 49 | 60 |
+| [Anthropic](pdfs/anthropic/README_CN.md) | 1 | 4 | 20 | 25 |
+| [Google / DeepMind](pdfs/google/README_CN.md) | 53 | 46 | 5 | 104 |
 | [Meta](pdfs/meta/README_CN.md) | 36 | 1 | 6 | 43 |
 | [xAI](pdfs/xai/README_CN.md) | 0 | 7 | 1 | 8 |
 | [Mistral AI](pdfs/mistral/README_CN.md) | 15 | 0 | 0 | 15 |
@@ -83,12 +83,12 @@ AI Frontier 汇集厂商官网、模型仓库和 arXiv 上的官方技术报告�
 | [Physical Intelligence](pdfs/physical_intelligence/README_CN.md) | 13 | 1 | 0 | 14 |
 | [Figure AI](pdfs/figure/README_CN.md) | 0 | 0 | 0 | 0 |
 | [Skild AI](pdfs/skild/README_CN.md) | 3 | 0 | 0 | 3 |
-| [AgiBot](pdfs/agibot/README_CN.md) | 13 | 0 | 0 | 13 |
+| [AgiBot](pdfs/agibot/README_CN.md) | 14 | 0 | 0 | 14 |
 | [Galaxea AI](pdfs/galaxea/README_CN.md) | 3 | 0 | 0 | 3 |
 | [Generalist AI](pdfs/generalist/README_CN.md) | 0 | 0 | 0 | 0 |
 | [Toyota Research Institute](pdfs/toyota_research_institute/README_CN.md) | 15 | 0 | 0 | 15 |
 | [1X Technologies](pdfs/1x/README_CN.md) | 2 | 0 | 0 | 2 |
-| [UBTech / Thinker](pdfs/ubtech/README_CN.md) | 4 | 0 | 0 | 4 |
+| [UBTech / Thinker](pdfs/ubtech/README_CN.md) | 5 | 0 | 0 | 5 |
 
 ## 收录范围与补充方式
 

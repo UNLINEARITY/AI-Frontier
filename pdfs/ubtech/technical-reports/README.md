@@ -2,10 +2,11 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**4 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**5 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-11 | [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.18668) |
 | 2026-12-11 | [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.18668) |
 | 2026-10-13 | [Thinker-WM: A Unified World Model with Shared Multimodal Backbone for Embodied Intelligence](https://arxiv.org/abs/2610.18447) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.18447) |
 | 2026-10-13 | [Thinker-WM: A Unified World Model with Shared Multimodal Backbone for Embodied Intelligence](https://arxiv.org/abs/2610.18447) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.18447) |

@@ -1978,7 +1978,8 @@
       },
       "assets": [],
       "figure_note_en": "Captured official page is prose/table content; no source-native figure selected.",
-      "figure_note_cn": "所核查官方页面为文字或表格，未选取原生配图。"
+      "figure_note_cn": "所核查官方页面为文字或表格，未选取原生配图。",
+      "reader_scope": "archive"
     },
     {
       "id": "cohere:rerank-4-model-card",
@@ -3466,7 +3467,8 @@
       },
       "assets": [],
       "figure_note_en": "The captured Hugging Face model card contains only the site logo and an organization avatar. Architecture, inputs, training, and limitations are described in text. The card says evaluation metrics and results will be shared in a forthcoming technical report. No static technical figure is present.",
-      "figure_note_cn": "所核查的 Hugging Face 模型卡仅有站点标志与组织头像。架构、输入、训练与局限以文字描述；页面写明评测指标与结果将见于即将发布的技术报告。没有可导出的静态技术图。"
+      "figure_note_cn": "所核查的 Hugging Face 模型卡仅有站点标志与组织头像。架构、输入、训练与局限以文字描述；页面写明评测指标与结果将见于即将发布的技术报告。没有可导出的静态技术图。",
+      "reader_scope": "archive"
     },
     {
       "id": "google:medgemma-1-5-model-card",
@@ -8482,7 +8484,8 @@
         }
       ],
       "figure_note_en": "",
-      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
     },
     {
       "id": "moonshot:kimi-k2-8-preview",

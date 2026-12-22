@@ -8,7 +8,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | Type | Reports |
 | --- | ---: |
-| [Technical Report](technical-reports/README.md) | 13 |
+| [Technical Report](technical-reports/README.md) | 14 |
 | [Model Card](model-cards/README.md) | 0 |
 | [System Card](system-cards/README.md) | 0 |
 
@@ -16,6 +16,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-14 | [LinkAgent 1.0: Bridging Continuous Human-Robot Interaction and Long-Horizon Embodied Task Execution](https://arxiv.org/abs/2612.22771) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.22771) |
 | 2026-11-11 | [Genie Sim Benchmark: Real-to-Sim Fidelity and Evaluation](https://arxiv.org/abs/2611.15020) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.15020) |
 | 2026-10-26 | [Rollback: Experience Backtracking in World Models for Policy Improvement](https://arxiv.org/abs/2610.36068) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.36068) |
 | 2026-10-19 | [Learning from Fleet Experience: Collective Experience Learning Across 96 Robots](https://arxiv.org/abs/2610.25736) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.25736) |

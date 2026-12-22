@@ -2,7 +2,7 @@
 
 [English](LATEST_MODELS.md) · [首页](README_CN.md)
 
-更新于 **2026-12-21**。
+更新于 **2026-12-22**。
 
 按厂商浏览当前旗舰与重要新模型，直达原始报告与官方介绍。
 
@@ -17,13 +17,14 @@
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
 | 语言与编程 / 视觉理解 / 语音与音频 | GPT-6.3 Astra | [System Card](abstracts/openai/gpt-6-3-astra-system-card.md) · [官方介绍](https://openai.com/index/introducing-gpt-6-3-astra/) |
+| 语言与编程 / 视觉理解 | GPT-Ada | [System Card](abstracts/openai/gpt-ada-system-card-addendum.md) · [官方介绍](https://deploymentsafety.openai.com/gpt-ada) |
 | 图像与 3D 生成 | ChatGPT Images 2.6 / GPT-Image-2.6 Sunburst / Flare | [System Card](abstracts/openai/chatgpt-images-2-6-system-card.md) · [官方介绍](https://openai.com/index/introducing-images-2-6/) |
-| 语音与音频 | GPT-Live-1.2 / GPT-Live-1.2 Quip | [System Card](https://deploymentsafety.openai.com/gpt-live-1-2) · [官方介绍](https://deploymentsafety.openai.com/gpt-live-1-2) |
+| 语音与音频 | GPT-Live-1.2 / GPT-Live-1.2 Quip | [System Card](abstracts/openai/gpt-live-1-2-system-card.md) · [官方介绍](https://deploymentsafety.openai.com/gpt-live-1-2) |
 | 语音与音频 | GPT-Transcribe / GPT-Live-Transcribe | [阅读](abstracts/openai/gpt-transcribe-and-live-transcribe.md) · [官方介绍](https://developers.openai.com/api/docs/changelog) |
 | 语音与音频 | GPT-4o Mini TTS | [阅读](abstracts/openai/gpt-4o-mini-tts.md) · [官方介绍](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts) |
 | 语言与编程 | GPT-Realtime-Translate | [阅读](abstracts/openai/gpt-realtime-translate.md) · [官方介绍](https://developers.openai.com/api/docs/models/gpt-realtime-translate) |
 | 专业领域模型 | GPT-Rosalind-6 | [System Card](abstracts/openai/gpt-rosalind-6-system-card-addendum.md) · [官方介绍](https://deploymentsafety.openai.com/gpt-rosalind-6) |
-| 专业领域模型 | GPT-6 Cyber | [System Card](abstracts/openai/gpt-6-cyber-system-card.md) · [官方介绍](https://openai.com/index/introducing-gpt-6-cyber/) |
+| 专业领域模型 | GPT-6.2 Cyber | [System Card](abstracts/openai/gpt-6-2-cyber-system-card.md) · [官方介绍](https://deploymentsafety.openai.com/gpt-6-2-cyber) |
 
 <a id="anthropic"></a>
 
@@ -37,6 +38,7 @@
 | 语言与编程 / 专业领域模型 | Claude Fable 5.1 / Mythos 5.1 | [System Card](abstracts/anthropic/claude-fable-5-1-and-mythos-5-1-system-card.md) · [官方介绍](https://www.anthropic.com/claude-fable-and-mythos-5-1) |
 | 语言与编程 | Claude Sonnet 5.5 | [System Card](abstracts/anthropic/claude-sonnet-5-5-system-card.md) · [官方介绍](https://www.anthropic.com/claude-sonnet-5-5) |
 | 语言与编程 / 视觉理解 | Claude Fable 5.2 / Claude Mythos 5.2 | [System Card](abstracts/anthropic/claude-fable-5-2-and-mythos-5-2-system-card.md) · [官方介绍](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
+| 语言与编程 / 视觉理解 | Claude Opus 5.6 / Claude Sonnet 5.6 | [System Card](abstracts/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card.md) · [官方介绍](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) |
 
 <a id="google"></a>
 
@@ -49,16 +51,15 @@
 | 语言与编程 / 视觉理解 | Gemini 3.8 Flash | [Model Card](abstracts/google/gemini-3-8-flash-model-card.md) · [官方介绍](https://deepmind.google/models/gemini/flash/) |
 | 语言与编程 / 视觉理解 | Gemini 3.1 Pro | [Model Card](abstracts/google/gemini-3-1-pro-model-card.md) · [官方介绍](https://deepmind.google/models/gemini/pro/) |
 | 语言与编程 / 视觉理解 | Gemma 4 | [Technical Report](abstracts/google/gemma-4-technical-report.md) · [阅读](abstracts/google/gemma-4-model-card.md) · [官方介绍](https://ai.google.dev/gemma/docs/core/model_card_4) |
-| 语言与编程 / 视觉理解 / 专业领域模型 | Gemini 4 Argon | [Model Card](abstracts/google/gemini-4-argon-model-card.md) · [System Card](abstracts/google/gemini-4-argon-safety-and-security-report.md) · [官方介绍](https://deepmind.google/models/model-cards/gemini-4-argon/) |
 | 语言与编程 / 视觉理解 / 专业领域模型 | Gemini 4 Carbon / Hydrogen / Neon | [Gemini 4 Carbon Model Card](abstracts/google/gemini-4-carbon-model-card.md) · [Gemini 4 Hydrogen Model Card](abstracts/google/gemini-4-hydrogen-model-card.md) · [Gemini 4 Neon Model Card](abstracts/google/gemini-4-neon-model-card.md) · [Gemini 4 Carbon Safety & Security Report](abstracts/google/gemini-4-carbon-safety-and-security-report.md) · [Gemini 4 Hydrogen Safety & Security Report](abstracts/google/gemini-4-hydrogen-safety-and-security-report.md) · [Gemini 4 Neon Safety & Security Report](abstracts/google/gemini-4-neon-safety-and-security-report.md) · [官方介绍](https://deepmind.google/models/model-cards/gemini-4-carbon/) |
-| 语言与编程 / 视觉理解 | Gemini Helium | [Model Card](https://deepmind.google/models/model-cards/gemini-helium/) · [System Card](https://deepmind.google/models/model-cards/gemini-helium/) · [官方介绍](https://deepmind.google/models/model-cards/gemini-helium/) |
+| 语言与编程 / 视觉理解 | Gemini Helium | [Model Card](abstracts/google/gemini-helium-model-card.md) · [System Card](abstracts/google/gemini-helium-safety-and-security-report.md) · [官方介绍](https://deepmind.google/models/model-cards/gemini-helium/) |
 | 图像与 3D 生成 | Nano Banana 3 | [Model Card](abstracts/google/nano-banana-3-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/nano-banana-3/) |
 | 视频生成 | Gemini Omni 1.2 Flash | [Model Card](abstracts/google/gemini-omni-1-2-flash-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) |
-| 语音与音频 | Gemini 4 Audio (Live, Live Translate) | [Model Card](abstracts/google/gemini-4-audio-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/gemini-4-audio/) |
-| 语音与音频 | Gemini 3.5 Audio: Translate, Transcribe, Transcribe Live | [Model Card](abstracts/google/gemini-3-5-audio-live-translate-transcribe-transcribe-live-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/) |
+| 语音与音频 | Gemini Live 1 / Gemini Live Duplex 1 | [Gemini Live 1 Model Card](abstracts/google/gemini-live-1-model-card.md) · [Gemini Live Duplex 1 Model Card](abstracts/google/gemini-live-duplex-1-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/gemini-live-1/) |
+| 语音与音频 | Gemini Transcribe 1 / Gemini Transcribe Live 1 | [Model Card](abstracts/google/gemini-transcribe-1-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/gemini-transcribe-1/) |
 | 语音与音频 | Gemini 3.8 Audio: Live, extended thinking, TTS | [Model Card](abstracts/google/gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/) |
 | 语音与音频 | Lyria 3.5 | [Model Card](abstracts/google/lyria-3-5-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/) |
-| 语音与音频 | Magenta RealTime 3 | [阅读](abstracts/google/magenta-realtime-3-model-card.md) · [官方介绍](https://huggingface.co/google/magenta-realtime-3) |
+| 语音与音频 | Lyria 4 | [Model Card](abstracts/google/lyria-4-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/lyria-4/) |
 | 语言与编程 | TranslateGemma | [Technical Report](abstracts/google/translategemma-technical-report.md) · [阅读](abstracts/google/translategemma-model-card.md) · [官方介绍](https://ai.google.dev/gemma/docs/translategemma/model_card) |
 | 表征与检索 | Gemini Embedding 2 | [Technical Report](abstracts/google/gemini-embedding-2.md) · [官方介绍](https://ai.google.dev/gemini-api/docs/changelog) |
 | 表征与检索 | EmbeddingGemma 2 | [Technical Report](abstracts/google/embeddinggemma-2-technical-report.md) · [阅读](abstracts/google/embeddinggemma-2.md) · [官方介绍](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
@@ -66,7 +67,7 @@
 | 机器人与具身智能 | SIMA 2 | [Technical Report](abstracts/google/sima-2-technical-report.md) · [官方介绍](https://deepmind.google/blog/sima-2-an-agent-that-plays-reasons-and-learns-with-you-in-virtual-3d-worlds/) |
 | 机器人与具身智能 | Gemini Robotics 2 / ER 2 / On-Device 2 | [Gemini Robotics-ER 2 Model Card](abstracts/google/gemini-robotics-er-2-model-card.md) · [Gemini Robotics On-Device 2 Model Card](abstracts/google/gemini-robotics-on-device-2-model-card.md) · [Technical Report](abstracts/google/gemini-robotics-2-safety-evaluations.md) · [官方介绍](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) |
 | 世界模型与仿真 | Genie 4 | [Model Card](abstracts/google/genie-4-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/genie-4/) |
-| 专业领域模型 | WeatherNext 3 | [Technical Report](abstracts/google/weathernext-3-technical-report.md) · [官方介绍](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-weathernext-3/) |
+| 专业领域模型 | CellGemma | [Technical Report](abstracts/google/cellgemma-technical-report.md) · [官方介绍](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/) |
 | 专业领域模型 | MedGemma 2 26B A4B / E4B | [官方介绍](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
 | 专业领域模型 | Gemini Titanium | [官方介绍](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) |
 
@@ -82,8 +83,10 @@
 | 语言与编程 / 视觉理解 | Llama 4 Scout / Maverick | [阅读](abstracts/meta/llama-4-scout-maverick.md) · [官方介绍](https://www.llama.com/models/llama-4/) |
 | 语言与编程 / 视觉理解 | Muse Wonder / Wonder Full | [Model Card](abstracts/meta/muse-wonder-model-card.md) · [阅读](abstracts/meta/muse-wonder.md) · [官方介绍](https://research.meta.ai/blog/muse-wonder) |
 | 语言与编程 | Muse Spark Open | [System Card](abstracts/meta/muse-spark-open-evaluation-report.md) · [阅读](abstracts/meta/muse-spark-open-model-card.md) · [官方介绍](https://research.meta.ai/blog/muse-spark-open) |
+| 语言与编程 | Muse Glimmer 1.5 | [官方介绍](https://research.meta.ai/blog/muse-glimmer-1-5) |
 | 视觉理解 | V-JEPA 2.1 | [Technical Report](abstracts/meta/v-jepa-2-1-technical-report.md) · [官方介绍](https://github.com/facebookresearch/vjepa2) |
 | 图像与 3D 生成 / 视频生成 | Muse Image 2 / Muse Video 2 | [官方介绍](https://research.meta.ai/blog/muse-video2-and-image2) |
+| 语音与音频 | Muse Realtime Voice | [官方介绍](https://research.meta.ai/blog/muse-realtime-voice) |
 | 语音与音频 | Muse Voice Transcribe | [阅读](abstracts/meta/muse-voice-transcribe.md) · [官方介绍](https://research.meta.ai/blog/introducing-muse-voice-transcribe) |
 | 语音与音频 | GSLM2 | [Technical Report](abstracts/meta/gslm2.md) · [官方介绍](https://arxiv.org/abs/2611.01143) |
 | 机器人与具身智能 / 世界模型与仿真 | RoboJEPA | [Technical Report](abstracts/meta/robojepa.md) · [官方介绍](https://github.com/facebookresearch/robo_jepa) |
@@ -114,9 +117,7 @@
 | --- | --- | --- |
 | 语言与编程 / 视觉理解 | Mistral Large 4 | [Technical Report](abstracts/mistral/mistral-large-4-technical-report.md) · [阅读](abstracts/mistral/mistral-large-4.md) · [官方介绍](https://mistral.ai/news/mistral-large-4-oss/) |
 | 语言与编程 / 视觉理解 | Mistral 5 Flash (Preview) | [官方介绍](https://mistral.ai/news/mistral-5/) |
-| 语音与音频 | Voxtral Realtime | [Technical Report](abstracts/mistral/voxtral-realtime.md) · [官方介绍](https://arxiv.org/abs/2602.11298) |
-| 语音与音频 | Voxtral Transcribe 3 | [阅读](abstracts/mistral/voxtral-transcribe-3-deep-dive.md) · [官方介绍](https://mistral.ai/news/voxtral-3/) |
-| 语音与音频 | Voxtral TTS | [Technical Report](abstracts/mistral/voxtral-tts.md) · [官方介绍](https://arxiv.org/abs/2603.25551) |
+| 语音与音频 | Voxtral 3.1 (Transcribe / Realtime Transcribe / TTS) | [官方介绍](https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family) |
 | 视觉理解 | Mistral OCR 4.1 | [阅读](abstracts/mistral/mistral-ocr-4-1-model-card.md) · [官方介绍](https://docs.mistral.ai/models/ocr-4-1) |
 | 表征与检索 | Codestral Embed | [阅读](abstracts/mistral/codestral-embed-model-card.md) · [官方介绍](https://docs.mistral.ai/models/codestral-embed-25-05) |
 | 机器人与具身智能 | Robostral Navigate | [Technical Report](abstracts/mistral/robostral-navigate.md) · [官方介绍](https://arxiv.org/abs/2607.20785) |
@@ -289,7 +290,7 @@
 | 视觉理解 | North Micro Vision Instruct | [阅读](abstracts/cohere/north-micro-vision-instruct-model-card.md) · [官方介绍](https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct) |
 | 语音与音频 | Cohere Transcribe 2 / Transcribe 2 Nano | [Technical Report](abstracts/cohere/cohere-transcribe-2-0-technical-report.md) · [官方介绍](https://cohere.com/blog/transcribe-2) |
 | 语言与编程 | North Small Translate 1.0 | [Technical Report](abstracts/cohere/north-small-translate.md) · [官方介绍](https://arxiv.org/abs/2609.13916) |
-| 视觉理解 | Parse 5 | [阅读](abstracts/cohere/parse-5-model-card.md) · [官方介绍](https://docs.cohere.com/docs/models) |
+| 视觉理解 | Parse 5.1 | [官方介绍](https://docs.cohere.com/changelog/parse-v5-1) |
 | 表征与检索 | Embed 5 (pro / fast) | [官方介绍](https://docs.cohere.com/v2/changelog/embed-v5) |
 | 表征与检索 | Rerank 5 (pro / fast) | [阅读](abstracts/cohere/rerank-5.md) · [官方介绍](https://docs.cohere.com/v2/changelog/rerank-v5) |
 
@@ -366,6 +367,7 @@
 | --- | --- | --- |
 | 机器人与具身智能 | GO-3 Preview | [阅读](abstracts/agibot/go-3-preview.md) · [官方介绍](https://www.agibot.com/news/newsroom/post-133) |
 | 机器人与具身智能 | GenieReasoner | [Technical Report](abstracts/agibot/genie-reasoner.md) · [官方介绍](https://geniereasoner.github.io/GenieReasoner/) |
+| 机器人与具身智能 | LinkAgent 1.0 | [Technical Report](abstracts/agibot/linkagent-1-0.md) · [官方介绍](https://arxiv.org/abs/2612.22771) |
 | 世界模型与仿真 | GE-Sim 2.0 | [Technical Report](abstracts/agibot/ge-sim-2-0.md) · [官方介绍](https://arxiv.org/abs/2605.27491) |
 
 <a id="galaxea"></a>

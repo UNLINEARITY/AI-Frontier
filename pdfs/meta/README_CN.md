@@ -16,6 +16,8 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-18 | Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://research.meta.ai/blog/muse-glimmer-1-5) |
+| 2026-12-17 | Introducing Muse Realtime Voice（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://research.meta.ai/blog/muse-realtime-voice) |
 | 2026-12-16 | Introducing Muse Video 2 and Muse Image 2（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://research.meta.ai/blog/muse-video2-and-image2) |
 | 2026-12-09 | [Universal Brain Model: A unified architecture to scale with human brain activity](https://github.com/facebookresearch/universal-brain) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/facebookresearch/universal-brain) |
 | 2026-12-09 | [Muse Spark Open Evaluation Report](https://research.meta.ai/static/muse-spark-open-evaluation-report) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://research.meta.ai/static/muse-spark-open-evaluation-report) |

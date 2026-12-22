@@ -16,6 +16,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-21 | Voxtral 3.1 Audio Family (Public Preview) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family) |
 | 2026-12-17 | Mistral 5. Nano and Flash (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://mistral.ai/news/mistral-5/) |
 | 2026-12-02 | [Crashtral: A Foundation Model for Full-Vehicle Crash Simulation](https://arxiv.org/abs/2612.04257) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.04257) |
 | 2026-12-01 | Voxtral Transcribe 3: Under the hood. (Pending) | [Technical Report](../../reports/technical-reports.md) | [Source](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/) |

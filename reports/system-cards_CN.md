@@ -2,10 +2,13 @@
 
 [首页](../README_CN.md) · [文档类型](../README_CN.md#按类型找报告) · [英文版](system-cards.md)
 
-已收录 **83 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **86 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 厂商 | 报告 | 状态 | 官方来源 |
 | --- | --- | --- | --- | --- |
+| 2026-12-21 | [OpenAI](../pdfs/openai/README_CN.md) | [GPT-6.2 Cyber System Card](https://deploymentsafety.openai.com/gpt-6-2-cyber) | 已归档 | [来源](https://deploymentsafety.openai.com/gpt-6-2-cyber) |
+| 2026-12-21 | [Anthropic](../pdfs/anthropic/README_CN.md) | [Claude Opus 5.6 and Claude Sonnet 5.6 System Card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) | 已归档 | [来源](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) |
+| 2026-12-21 | [OpenAI](../pdfs/openai/README_CN.md) | [Addendum to GPT-6.3 Astra System Card: GPT-Ada](https://deploymentsafety.openai.com/gpt-ada) | 已归档 | [来源](https://deploymentsafety.openai.com/gpt-ada) |
 | 2026-12-18 | [Google / DeepMind](../pdfs/google/README_CN.md) | [Gemini Helium Safety & Security Report](https://deepmind.google/models/model-cards/gemini-helium/) | 已归档 | [来源](https://deepmind.google/models/model-cards/gemini-helium/) |
 | 2026-12-18 | [OpenAI](../pdfs/openai/README_CN.md) | [GPT-Live-1.2 System Card](https://deploymentsafety.openai.com/gpt-live-1-2) | 已归档 | [来源](https://deploymentsafety.openai.com/gpt-live-1-2) |
 | 2026-12-11 | [OpenAI](../pdfs/openai/README_CN.md) | [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) | 已归档 | [来源](https://deploymentsafety.openai.com/gpt-6-3-astra) |

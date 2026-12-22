@@ -16,6 +16,8 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-04 | Sico-GUI model card (0.8B / 2B / 4B / 9B)（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/microsoft/Sico-GUI-9B) |
+| 2026-12-04 | Microsoft Aion 1.0 Instruct: Advancing local AI on Windows and expanding to GPU（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://devblogs.microsoft.com/foundry-on-windows/aion-instruct-local-ai-windows-gpu/) |
 | 2026-12-01 | [MAI-Transcribe-2.5 Model Card](https://microsoft.ai/news/mai-transcribe-2-5/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://microsoft.ai/news/mai-transcribe-2-5/) |
 | 2026-11-17 | [MAI-Image-2.7 Model Card](https://microsoft.ai/news/introducing-mai-image-2-7/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://microsoft.ai/news/introducing-mai-image-2-7/) |
 | 2026-11-17 | [MAI Code 2 and MAI Code 2 Flash Model Card](https://microsoft.ai/news/microsoft-ignite-2026/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://microsoft.ai/news/microsoft-ignite-2026/) |

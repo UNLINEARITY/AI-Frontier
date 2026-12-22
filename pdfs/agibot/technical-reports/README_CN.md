@@ -2,10 +2,11 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **13 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **14 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-14 | [LinkAgent 1.0: Bridging Continuous Human-Robot Interaction and Long-Horizon Embodied Task Execution](https://arxiv.org/abs/2612.22771) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2612.22771) |
 | 2026-11-11 | [Genie Sim Benchmark: Real-to-Sim Fidelity and Evaluation](https://arxiv.org/abs/2611.15020) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.15020) |
 | 2026-10-26 | [Rollback: Experience Backtracking in World Models for Policy Improvement](https://arxiv.org/abs/2610.36068) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.36068) |
 | 2026-10-19 | [Learning from Fleet Experience: Collective Experience Learning Across 96 Robots](https://arxiv.org/abs/2610.25736) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.25736) |

@@ -587,6 +587,24 @@
       ]
     },
     {
+      "id": "agibot:linkagent-1-0",
+      "vendor": "agibot",
+      "title": "LinkAgent 1.0: Bridging Continuous Human-Robot Interaction and Long-Horizon Embodied Task Execution",
+      "models": [
+        "LinkAgent 1.0"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/agibot/technical-reports/linkagent-1-0--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2612.22771",
+      "source_sha256": "a5c01c9c07e20e5cd291bfb7db54c790fed48960665b30419035b955a12374dc",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
       "id": "amazon:amazon-ergo-1-0-model-card",
       "vendor": "amazon",
       "title": "Amazon Ergo-1.0 - Amazon Bedrock",
@@ -2316,6 +2334,24 @@
           "png_sha256": "d78523bf71697e3da211c37037c306f2b2213a5ba4af206c941ef84ee9c68ea1"
         }
       ]
+    },
+    {
+      "id": "anthropic:claude-opus-5-6-and-sonnet-5-6-system-card",
+      "vendor": "anthropic",
+      "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card",
+      "models": [
+        "Claude Opus 5.6 / Claude Sonnet 5.6"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/anthropic/system-cards/claude-opus-5-6-and-sonnet-5-6-system-card.pdf",
+      "source_url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+      "source_sha256": "50da45ba20630f31cea1fb4860826e09deb7573fe7503f0b6537f0a16b38ec49",
+      "source_version": "snapshot-2026-12-22",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+      "figures": []
     },
     {
       "id": "anthropic:claude-opus-5-system-card",
@@ -7095,6 +7131,24 @@
       ]
     },
     {
+      "id": "google:cellgemma-technical-report",
+      "vendor": "google",
+      "title": "Predicting Transcriptional Responses to Diverse Perturbations with CellGemma",
+      "models": [
+        "CellGemma"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/google/technical-reports/cellgemma-technical-report.pdf",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "source_sha256": "2f2e085527f7a0a925aa0cc0222b9aecd1cfa3628cf0afda2b332fe3b2c801ff",
+      "source_version": "snapshot-2026-12-22",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
       "id": "google:codegemma-model-card",
       "vendor": "google",
       "title": "CodeGemma",
@@ -9443,6 +9497,42 @@
       "figures": []
     },
     {
+      "id": "google:gemini-live-1-model-card",
+      "vendor": "google",
+      "title": "Gemini Live 1 Model Card",
+      "models": [
+        "Gemini Live 1 / Gemini Live Duplex 1"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/gemini-live-1-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-live-1/",
+      "source_sha256": "b3572d6fe4bbb0207913cb7312cbe8264d8f1fdb945dc93541616bba7a509da7",
+      "source_version": "snapshot-2026-12-22",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "google:gemini-live-duplex-1-model-card",
+      "vendor": "google",
+      "title": "Gemini Live Duplex 1 Model Card",
+      "models": [
+        "Gemini Live 1 / Gemini Live Duplex 1"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/gemini-live-duplex-1-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+      "source_sha256": "5f77f60cdd0a969df4c20e822e14d1f53eda280765241913680bc7e143076561",
+      "source_version": "snapshot-2026-12-22",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
       "id": "google:gemini-omni-1-2-flash-model-card",
       "vendor": "google",
       "title": "Gemini Omni 1.2 Flash Model Card",
@@ -9917,6 +10007,24 @@
           "png_sha256": "e45388a02068efe1aacb6f636d3beb2c451a223143e11b60a4756b73aa90f96b"
         }
       ]
+    },
+    {
+      "id": "google:gemini-transcribe-1-model-card",
+      "vendor": "google",
+      "title": "Gemini Transcribe 1 & Gemini Transcribe Live 1 Model Card",
+      "models": [
+        "Gemini Transcribe 1 / Gemini Transcribe Live 1"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/gemini-transcribe-1-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+      "source_sha256": "182ae7885177fe1b28048d16bc39d4ff77f9d1e866d3504fcb8e361460b2a8f3",
+      "source_version": "snapshot-2026-12-22",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+      "figures": []
     },
     {
       "id": "google:gemma-1-model-card",
@@ -10620,6 +10728,24 @@
       ],
       "reason_en": "All pages were visually inspected. The card presents textual evaluation results but contains no suitable native figure, plot, or core results table.",
       "reason_cn": "已逐页检查全部页面。该模型卡以文字呈现评测结果，没有适合提取的原始图表或核心结果表。",
+      "figures": []
+    },
+    {
+      "id": "google:lyria-4-model-card",
+      "vendor": "google",
+      "title": "Lyria 4 Model Card",
+      "models": [
+        "Lyria 4"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/lyria-4-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/lyria-4/",
+      "source_sha256": "9a6acb95521daa69604a6d7f44fb7a34921e8bd3b6e237de001677f5a9e768c6",
+      "source_version": "snapshot-2026-12-22",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
       "figures": []
     },
     {
@@ -26000,6 +26126,24 @@
       "figures": []
     },
     {
+      "id": "openai:gpt-6-2-cyber-system-card",
+      "vendor": "openai",
+      "title": "GPT-6.2 Cyber System Card",
+      "models": [
+        "GPT-6.2 Cyber"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/gpt-6-2-cyber-system-card.pdf",
+      "source_url": "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+      "source_sha256": "c9c00d0103ef95960ef6d7416dabb952156718bfa42f6a15edf784d38fa279a8",
+      "source_version": "snapshot-2026-12-22",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
       "id": "openai:gpt-6-2-in-chatgpt-system-card",
       "vendor": "openai",
       "title": "GPT-6.2 in ChatGPT System Card",
@@ -26408,6 +26552,24 @@
           "png_sha256": "43927b0dac128de4fc592da9d4ce3bb282e9e0e66ff3892e1324b1bff890398e"
         }
       ]
+    },
+    {
+      "id": "openai:gpt-ada-system-card-addendum",
+      "vendor": "openai",
+      "title": "Addendum to GPT-6.3 Astra System Card: GPT-Ada",
+      "models": [
+        "GPT-Ada"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/gpt-ada-system-card-addendum.pdf",
+      "source_url": "https://deploymentsafety.openai.com/gpt-ada",
+      "source_sha256": "639d4bb0a5b2733f3a1360b92b96e44deb0d53ddc66b1452d842c10c86e57c9f",
+      "source_version": "snapshot-2026-12-22",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-22; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-22 收录；尚未进行配图目检。",
+      "figures": []
     },
     {
       "id": "openai:gpt-live-1-1-system-card",

@@ -19,6 +19,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 | 2026-12-16 | Doubao-Seedance-2.6 与 2.5 系列教程 (火山方舟) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6) |
 | 2026-12-16 | Doubao-Seed-World-1.0 实时交互世界模型 (火山方舟) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://docs.volcengine.com/docs/ark/seed-world-1-0) |
 | 2026-12-16 | Doubao-Seed-2.2-turbo (火山方舟模型详情) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://docs.volcengine.com/docs/ark/coze-seed-2-2-turbo) |
+| 2026-12-15 | Coze-2.2-Turbo (火山方舟模型详情) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=coze-2-2-turbo) |
 | 2026-12-14 | 细节更清晰，生成更可控｜Seed3D 3.0 正式发布 (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://seed.bytedance.com/zh/blog/seed3d-3-0) |
 | 2026-12-01 | 语音合成大模型 3.0 (Seed TTS 3.0) 概述 — 豆包语音 (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro) |
 | 2026-11-30 | Introducing Seed Audio 1.5: Audio Creation for Professional Production (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production) |

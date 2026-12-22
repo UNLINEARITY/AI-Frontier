@@ -16,6 +16,8 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-18 | Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://research.meta.ai/blog/muse-glimmer-1-5) |
+| 2026-12-17 | Introducing Muse Realtime Voice (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://research.meta.ai/blog/muse-realtime-voice) |
 | 2026-12-16 | Introducing Muse Video 2 and Muse Image 2 (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://research.meta.ai/blog/muse-video2-and-image2) |
 | 2026-12-09 | [Universal Brain Model: A unified architecture to scale with human brain activity](https://github.com/facebookresearch/universal-brain) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/facebookresearch/universal-brain) |
 | 2026-12-09 | [Muse Spark Open Evaluation Report](https://research.meta.ai/static/muse-spark-open-evaluation-report) | [System Card](../../reports/system-cards.md) | [Source](https://research.meta.ai/static/muse-spark-open-evaluation-report) |

@@ -6,6 +6,7 @@
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-16 | Parse 5.1 (parse-v5.1) (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://docs.cohere.com/changelog/parse-v5-1) |
 | 2026-12-07 | Cohere Transcribe 2.0 Nano Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) |
 | 2026-12-07 | Cohere Transcribe 2.0 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) |
 | Unknown | North Mini Code 1.0 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/CohereLabs/North-Mini-Code-1.0) |

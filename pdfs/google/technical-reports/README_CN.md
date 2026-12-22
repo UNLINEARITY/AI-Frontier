@@ -2,10 +2,11 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **52 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **53 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-01 | [Predicting Transcriptional Responses to Diverse Perturbations with CellGemma](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/) |
 | 2026-10-27 | [EmbeddingGemma 2: Unified and Efficient Multimodal Representations](https://arxiv.org/abs/2610.37364) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.37364) |
 | 2026-09-03 | [WeatherNext 3: Increasing Resolution and Performance of Global Weather Models with Raw Observations](https://arxiv.org/abs/2609.03582) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2609.03582) |
 | 2026-07-31 | [DiffusionGemma Technical Report](https://arxiv.org/abs/2608.00146) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2608.00146) |

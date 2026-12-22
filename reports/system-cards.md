@@ -2,10 +2,13 @@
 
 [All reports](../README.md) · [Document types](../README.md#choose-the-right-document) · [Chinese](system-cards_CN.md)
 
-**83 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
+**86 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Publisher | Report | Status | Official source |
 | --- | --- | --- | --- | --- |
+| 2026-12-21 | [OpenAI](../pdfs/openai/README.md) | [GPT-6.2 Cyber System Card](https://deploymentsafety.openai.com/gpt-6-2-cyber) | archived | [Source](https://deploymentsafety.openai.com/gpt-6-2-cyber) |
+| 2026-12-21 | [Anthropic](../pdfs/anthropic/README.md) | [Claude Opus 5.6 and Claude Sonnet 5.6 System Card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) | archived | [Source](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) |
+| 2026-12-21 | [OpenAI](../pdfs/openai/README.md) | [Addendum to GPT-6.3 Astra System Card: GPT-Ada](https://deploymentsafety.openai.com/gpt-ada) | archived | [Source](https://deploymentsafety.openai.com/gpt-ada) |
 | 2026-12-18 | [Google / DeepMind](../pdfs/google/README.md) | [Gemini Helium Safety & Security Report](https://deepmind.google/models/model-cards/gemini-helium/) | archived | [Source](https://deepmind.google/models/model-cards/gemini-helium/) |
 | 2026-12-18 | [OpenAI](../pdfs/openai/README.md) | [GPT-Live-1.2 System Card](https://deploymentsafety.openai.com/gpt-live-1-2) | archived | [Source](https://deploymentsafety.openai.com/gpt-live-1-2) |
 | 2026-12-11 | [OpenAI](../pdfs/openai/README.md) | [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) | archived | [Source](https://deploymentsafety.openai.com/gpt-6-3-astra) |
