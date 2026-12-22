@@ -18,6 +18,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from web_sources import validate_summary, validate_figures, verify_snapshot
+from milestone_events import milestone_events as resolve_milestones
 from textfold_sources import load_textfold_index, load_document
 from textfold_static import _READER_KEYS, _rebase_images
 from asset_lock import (DEFAULT_FIGURES_LOCK_PATH, DEFAULT_LOCK_PATH, find_locked_figure_url,
@@ -104,11 +105,24 @@ def validate(root, site=None, local_pdfs=False, assets_mode='local', assets_lock
             require(slot not in latest, f'Duplicate active latest slot: {slot}')
             latest[slot] = name
     rr_path = root / 'related-research.json'
+    history = load('model-history.json') if (root / 'model-history.json').exists() else {}
+    milestone_path = root / 'milestones.json'
+    if milestone_path.exists():
+        try:
+            events = resolve_milestones(history, coverage, vendors, load('milestones.json'))
+        except ValueError as error:
+            require(False, f'Invalid milestones.json: {error}')
+            events = []
+        require(len(events) >= 1, 'milestones.json must define at least one milestone')
+        for event in events:
+            require(len(event['summary_en']) <= 320 and len(event['summary_cn']) <= 260,
+                    f'Oversized milestone summary: {event["id"]}')
+            require(urlsplit(event['source_url']).scheme in {'https', 'http'},
+                    f'Unsafe milestone source: {event["id"]}')
     if rr_path.exists():
         rr = load('related-research.json')
         rr_entries = rr.get('entries')
         require(isinstance(rr_entries, list), 'related-research.json entries must be a list')
-        history = load('model-history.json') if (root / 'model-history.json').exists() else {}
         model_ids = {(m['vendor'], m['model'].casefold()) for m in coverage['models'] + history.get('models', [])}
         seen_rr = set()
         valid_kinds = {'method', 'benchmark', 'platform', 'product', 'research', 'foundational'}

@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-22",
+  "description": "Recognised turning points in frontier model history. Each entry frames an event, but its date and official link are read from the verified release record of the model it names.",
+  "milestones": [
+    {
+      "id": "chinchilla-compute-optimal",
+      "vendor": "google",
+      "model": "Chinchilla",
+      "kind": "paradigm",
+      "title_en": "Training compute shifted from parameters to data",
+      "title_cn": "训练算力从参数规模转向数据规模",
+      "summary_en": "Chinchilla beat larger models with 70B parameters trained on 1.4T tokens, showing that most earlier models were substantially under-trained. The ratio between parameters and data became a planning constraint rather than an afterthought.",
+      "summary_cn": "Chinchilla 以 700 亿参数、1.4 万亿 token 的训练配置击败了参数量更大的模型，说明此前的模型普遍训练不足。参数与数据的配比由此成为训练规划的前提条件。"
+    },
+    {
+      "id": "whisper-open-speech-baseline",
+      "vendor": "openai",
+      "model": "Whisper",
+      "kind": "ecosystem",
+      "title_en": "Speech recognition gained a reproducible open baseline",
+      "title_cn": "语音识别获得可复现的开放基线",
+      "summary_en": "Whisper released open multilingual weights trained on roughly 680,000 hours of audio, and became the default baseline for speech recognition work outside the major labs.",
+      "summary_cn": "Whisper 开放了在多语种音频上训练的多语言权重，训练数据约 68 万小时。它随后成为主要实验室之外语音识别工作的默认基线。"
+    },
+    {
+      "id": "llama-open-weights-route",
+      "vendor": "meta",
+      "model": "LLaMA",
+      "kind": "ecosystem",
+      "title_en": "Open weights became a distinct route",
+      "title_cn": "开放权重成为独立技术路线",
+      "summary_en": "LLaMA released 7B to 65B weights to researchers and, within months, became the common base of the open-weight ecosystem.",
+      "summary_cn": "LLaMA 以 70 亿至 650 亿参数向研究界开放权重，数月之内成为开放权重生态的通用底座。"
+    },
+    {
+      "id": "gpt-4-exam-evaluation",
+      "vendor": "openai",
+      "model": "GPT-4",
+      "kind": "frontier",
+      "title_en": "Professional exams replaced leaderboards",
+      "title_cn": "前沿评测转向标准化考试",
+      "summary_en": "GPT-4 demonstrated image input at launch and reported scores on the bar exam and comparable standardised tests, moving capability claims from benchmark leaderboards to reproducible professional exams.",
+      "summary_cn": "GPT-4 在发布时展示了图像输入，并以律师资格考试等标准化考试报告成绩。能力声明由此从榜单分数转向可复现的专业测试。"
+    },
+    {
+      "id": "llama-2-commercial-licence",
+      "vendor": "meta",
+      "model": "Llama 2",
+      "kind": "ecosystem",
+      "title_en": "Open weights became commercially deployable",
+      "title_cn": "开放权重具备商用条件",
+      "summary_en": "Llama 2 shipped under a commercial licence, turning open weights from a research artifact into a deployable product base.",
+      "summary_cn": "Llama 2 以可商用许可发布，开放权重由此从研究产物变为可直接部署的产品底座。"
+    },
+    {
+      "id": "rt-2-vision-language-action",
+      "vendor": "google",
+      "model": "RT-2",
+      "kind": "paradigm",
+      "title_en": "Robot actions began reusing vision-language pretraining",
+      "title_cn": "机器人动作开始复用视觉-语言预训练",
+      "summary_en": "RT-2 wired web-scale vision-language pretraining directly into robot action outputs, establishing the vision-language-action recipe.",
+      "summary_cn": "RT-2 把网络规模的视觉-语言预训练直接接入机器人动作输出，确立了视觉-语言-动作（VLA）这一技术路线。"
+    },
+    {
+      "id": "gpt-4v-image-understanding",
+      "vendor": "openai",
+      "model": "GPT-4V",
+      "kind": "frontier",
+      "title_en": "Image understanding became a shipped capability",
+      "title_cn": "图像理解成为可交付能力",
+      "summary_en": "GPT-4V moved image understanding from demonstration to shipped capability, and published a system card alongside the multimodal release.",
+      "summary_cn": "GPT-4V 把图像理解从演示推进到可交付的产品能力，并随多模态发布同步公开系统卡。"
+    },
+    {
+      "id": "mixtral-sparse-experts",
+      "vendor": "mistral",
+      "model": "Mixtral 8x7B",
+      "kind": "paradigm",
+      "title_en": "Sparse experts became the open default",
+      "title_cn": "稀疏专家架构成为开放模型主流",
+      "summary_en": "Mixtral 8x7B released sparse mixture-of-experts weights, after which MoE became the usual architecture for open models.",
+      "summary_cn": "Mixtral 8x7B 开放稀疏专家权重，此后 MoE 成为开放模型的主流架构选择。"
+    },
+    {
+      "id": "gemini-15-long-context",
+      "vendor": "google",
+      "model": "Gemini 1.5",
+      "kind": "frontier",
+      "title_en": "Context length became a core capability",
+      "title_cn": "上下文长度成为核心能力指标",
+      "summary_en": "Gemini 1.5 extended production context to one million tokens, making long context a headline capability rather than an engineering footnote.",
+      "summary_cn": "Gemini 1.5 把生产可用上下文扩展到一百万 token，长上下文由此成为发布时的核心指标，而不再是工程细节。"
+    },
+    {
+      "id": "sora-video-world-simulator",
+      "vendor": "openai",
+      "model": "Sora",
+      "kind": "frontier",
+      "title_en": "Video generation entered the world-model discussion",
+      "title_cn": "视频生成被纳入世界模型讨论",
+      "summary_en": "Sora framed video generation as a step toward world simulators, setting the scale and framing that later video models answered to.",
+      "summary_cn": "Sora 把视频生成表述为通向世界模拟器的一步，并为后续视频模型确立了规模与叙事参照。"
+    },
+    {
+      "id": "gpt-4o-end-to-end-omni",
+      "vendor": "openai",
+      "model": "GPT-4o",
+      "kind": "frontier",
+      "title_en": "One model replaced the multimodal pipeline",
+      "title_cn": "单一模型取代多模态串联管线",
+      "summary_en": "GPT-4o handled text, audio and vision end to end in one model with real-time speech, replacing the chained multimodal pipelines that earlier assistants relied on.",
+      "summary_cn": "GPT-4o 用单一模型端到端处理文本、音频与视觉，并支持实时语音，取代了此前助手依赖的串联式多模态管线。"
+    },
+    {
+      "id": "llama-31-open-frontier",
+      "vendor": "meta",
+      "model": "Llama 3.1",
+      "kind": "ecosystem",
+      "title_en": "Open weights first matched closed frontier models",
+      "title_cn": "开放权重首次对标闭源前沿",
+      "summary_en": "Llama 3.1 released 405B parameters under an open licence, the first open release positioned directly against closed frontier models.",
+      "summary_cn": "Llama 3.1 以开放许可发布 4050 亿参数版本，首次让开放权重直接对标闭源前沿模型。"
+    },
+    {
+      "id": "o1-inference-time-compute",
+      "vendor": "openai",
+      "model": "o1-preview",
+      "kind": "paradigm",
+      "title_en": "Inference-time compute became a second scaling dimension",
+      "title_cn": "推理时计算成为第二扩展维度",
+      "summary_en": "o1-preview turned longer internal reasoning into a shipped capability, adding test-time compute as a scaling dimension alongside pretraining.",
+      "summary_cn": "o1-preview 把更长的内部推理变成可交付的产品能力，推理时计算由此与预训练并列，成为第二条扩展维度。"
+    },
+    {
+      "id": "pi0-generalist-robot-policy",
+      "vendor": "physical_intelligence",
+      "model": "π0",
+      "kind": "paradigm",
+      "title_en": "Robot policies became generalist",
+      "title_cn": "机器人策略走向通用化",
+      "summary_en": "π0 trained a single vision-language-action policy across robot embodiments, moving robot learning from task-specific models to generalist policies.",
+      "summary_cn": "π0 用单一视觉-语言-动作策略跨机器人形态训练，机器人学习由此从专用模型转向通用策略。"
+    },
+    {
+      "id": "deepseek-v3-training-cost",
+      "vendor": "deepseek",
+      "model": "DeepSeek-V3",
+      "kind": "ecosystem",
+      "title_en": "Frontier training cost expectations were rewritten",
+      "title_cn": "前沿训练成本预期被改写",
+      "summary_en": "DeepSeek-V3 trained a 671B mixture-of-experts model for a fraction of comparable cost, changing what the field assumed a frontier run would require.",
+      "summary_cn": "DeepSeek-V3 以远低于同类模型的成本完成 6710 亿参数 MoE 训练，改变了外界对前沿训练投入的预期。"
+    },
+    {
+      "id": "deepseek-r1-open-reasoning",
+      "vendor": "deepseek",
+      "model": "DeepSeek-R1",
+      "kind": "paradigm",
+      "title_en": "Reasoning capability entered the open ecosystem",
+      "title_cn": "推理能力进入开放生态",
+      "summary_en": "DeepSeek-R1 released reasoning weights together with distillation recipes, putting test-time reasoning into open hands.",
+      "summary_cn": "DeepSeek-R1 同时开放推理权重与蒸馏方案，推理时计算由此进入开放生态。"
+    },
+    {
+      "id": "gemini-robotics-vla-generalist",
+      "vendor": "google",
+      "model": "Gemini Robotics",
+      "kind": "frontier",
+      "title_en": "A general multimodal model took over robot control",
+      "title_cn": "通用多模态模型接入机器人控制",
+      "summary_en": "Gemini Robotics brought a general multimodal model into robot control, extending vision-language-action work beyond single-task training.",
+      "summary_cn": "Gemini Robotics 把通用多模态模型接入机器人控制，视觉-语言-动作研究由此越出单任务训练。"
+    },
+    {
+      "id": "gr00t-n1-open-humanoid",
+      "vendor": "nvidia",
+      "model": "GR00T N1",
+      "kind": "ecosystem",
+      "title_en": "Humanoid robots gained a shared base model",
+      "title_cn": "人形机器人获得共享基础模型",
+      "summary_en": "GR00T N1 released open humanoid foundation weights, giving embodied research a shared base instead of one-off training per robot.",
+      "summary_cn": "GR00T N1 开放人形机器人基础模型权重，具身研究获得共享底座，不必为每台机器人单独训练。"
+    },
+    {
+      "id": "claude-opus-4-coding-agents",
+      "vendor": "anthropic",
+      "model": "Claude Opus 4",
+      "kind": "frontier",
+      "title_en": "Frontier work moved to long-horizon agents",
+      "title_cn": "前沿能力重心转向长程智能体",
+      "summary_en": "Claude Opus 4 was positioned for long-horizon coding agents, shifting frontier evaluation toward autonomous work measured in hours.",
+      "summary_cn": "Claude Opus 4 面向长程编码智能体定位，前沿评测随之转向可持续数小时的自主任务。"
+    },
+    {
+      "id": "kimi-k2-trillion-moe",
+      "vendor": "moonshot",
+      "model": "Kimi K2",
+      "kind": "ecosystem",
+      "title_en": "Open weights reached trillion-parameter scale",
+      "title_cn": "开放权重进入万亿参数级",
+      "summary_en": "Kimi K2 released a trillion-parameter mixture-of-experts model with agentic training, the largest open-weight release of its time.",
+      "summary_cn": "Kimi K2 发布万亿参数 MoE 模型与面向智能体的训练方案，是当时规模最大的开放权重发布。"
+    },
+    {
+      "id": "gpt-oss-openai-return",
+      "vendor": "openai",
+      "model": "gpt-oss-120b",
+      "kind": "ecosystem",
+      "title_en": "OpenAI restarted its open-weight line",
+      "title_cn": "OpenAI 重启开放权重路线",
+      "summary_en": "gpt-oss-120b marked OpenAI's return to open weights after years of closed releases, widening the open frontier tier.",
+      "summary_cn": "gpt-oss-120b 标志着 OpenAI 在多年闭源之后重回开放权重，开放前沿这一层级随之扩容。"
+    },
+    {
+      "id": "gpt-5-routed-system",
+      "vendor": "openai",
+      "model": "GPT-5",
+      "kind": "frontier",
+      "title_en": "A flagship shipped as a routed system",
+      "title_cn": "旗舰模型以路由系统交付",
+      "summary_en": "GPT-5 shipped as a routed system rather than a single model, making model routing part of the product rather than an inference detail.",
+      "summary_cn": "GPT-5 以路由系统而非单一模型交付，模型路由由此成为产品设计的一部分，而不只是推理侧的细节。"
+    },
+    {
+      "id": "gemini-3-generation",
+      "vendor": "google",
+      "model": "Gemini 3 Pro",
+      "kind": "frontier",
+      "title_en": "The Gemini 3 generation unfolded",
+      "title_cn": "Gemini 3 代际展开",
+      "summary_en": "Gemini 3 Pro opened the Gemini 3 generation, with Flash, image and live variants following within the same family.",
+      "summary_cn": "Gemini 3 Pro 开启 Gemini 3 代际，同代 Flash、图像与实时变体随后在同一家族内陆续展开。"
+    },
+    {
+      "id": "gemini-robotics-2-whole-body",
+      "vendor": "google",
+      "model": "Gemini Robotics 2",
+      "kind": "frontier",
+      "title_en": "Embodied models extended to whole-body control",
+      "title_cn": "具身模型扩展到全身控制",
+      "summary_en": "Gemini Robotics 2 extended embodied models from arm-level manipulation to whole-body control on humanoid platforms.",
+      "summary_cn": "Gemini Robotics 2 把具身模型从机械臂操作扩展到人形平台的全身控制。"
+    },
+    {
+      "id": "gpt-6-generation",
+      "vendor": "openai",
+      "model": "GPT-6 Astra",
+      "kind": "frontier",
+      "title_en": "GPT-6 superseded the GPT-5.x generation",
+      "title_cn": "GPT-6 代际接替 GPT-5.x",
+      "summary_en": "GPT-6 Astra opened the GPT-6 generation, succeeding the GPT-5.x line as the new flagship series.",
+      "summary_cn": "GPT-6 Astra 开启 GPT-6 代际，接替 GPT-5.x 成为新一代旗舰系列。"
+    },
+    {
+      "id": "instructgpt-rlhf",
+      "vendor": "openai",
+      "model": "InstructGPT",
+      "kind": "paradigm",
+      "title_en": "Instruction tuning became the alignment standard",
+      "title_cn": "指令微调成为对齐的标准方法",
+      "summary_en": "InstructGPT showed that a 1.3B model fine-tuned with human feedback produced outputs preferred over those of the 175B GPT-3. Reinforcement learning from human feedback became the working path from a base model to an aligned assistant.",
+      "summary_cn": "InstructGPT 证明经人类反馈微调的 13 亿参数模型，输出比 1750 亿参数的 GPT-3 更受偏好。基于人类反馈的强化学习由此成为从基座模型走向对齐助手的标准路径。"
+    },
+    {
+      "id": "dalle-2-text-to-image",
+      "vendor": "openai",
+      "model": "DALL-E 2",
+      "kind": "frontier",
+      "title_en": "Text-to-image generation became a product category",
+      "title_cn": "文生图成为独立产品品类",
+      "summary_en": "DALL·E 2 paired a CLIP image prior with a diffusion decoder to turn text prompts into photorealistic images. Its research preview opened text-to-image generation to broad experimentation.",
+      "summary_cn": "DALL·E 2 将 CLIP 图像先验与扩散解码器结合，按文字描述生成照片级图像。预览版发布后，文生图成为可被广泛尝试的生成能力。"
+    },
+    {
+      "id": "sam-promptable-segmentation",
+      "vendor": "meta",
+      "model": "SAM",
+      "kind": "paradigm",
+      "title_en": "Segmentation became a promptable foundation task",
+      "title_cn": "图像分割成为可提示的基础任务",
+      "summary_en": "Segment Anything introduced a promptable segmentation model trained on 11 million images and 1 billion masks, releasing both weights and dataset to turn segmentation into a foundation-model capability.",
+      "summary_cn": "Segment Anything 提出可提示的分割模型，基于 1100 万张图像、10 亿个掩码训练，并同时开放模型与数据集，图像分割由此成为基础模型能力。"
+    },
+    {
+      "id": "gemini-1-natively-multimodal",
+      "vendor": "google",
+      "model": "Gemini 1.0",
+      "kind": "frontier",
+      "title_en": "A frontier model was natively multimodal from pretraining",
+      "title_cn": "前沿模型自预训练阶段即为原生多模态",
+      "summary_en": "Gemini 1.0 was trained across text, images, audio and video from the start and launched in Ultra, Pro and Nano tiers. It reset expectations that multimodal models could be built as one model rather than stitched together.",
+      "summary_cn": "Gemini 1.0 自预训练起即联合处理文本、图像、音频与视频，并以 Ultra、Pro、Nano 三档发布，多模态由此从拼接转向单一模型的原生能力。"
+    },
+    {
+      "id": "claude-3-opus-tiered-family",
+      "vendor": "anthropic",
+      "model": "Claude 3 Opus",
+      "kind": "frontier",
+      "title_en": "The frontier split into three capability tiers",
+      "title_cn": "前沿模型按三档能力分层",
+      "summary_en": "Anthropic released Claude 3 as Opus, Sonnet and Haiku, each with vision and up to 200K context. Opus outperformed GPT-4 on most common benchmarks at launch, and the tiered family became a template for later releases.",
+      "summary_cn": "Anthropic 以 Opus、Sonnet、Haiku 三档发布 Claude 3，均支持图像输入与最高 20 万 token 上下文。Opus 发布时在多数常见基准上超过 GPT-4，三档家族随后成为前沿模型的常见结构。"
+    },
+    {
+      "id": "llama-3-open-catchup",
+      "vendor": "meta",
+      "model": "Llama 3",
+      "kind": "ecosystem",
+      "title_en": "Open weights closed the gap on chat models",
+      "title_cn": "开放权重缩小与闭源模型的差距",
+      "summary_en": "Llama 3 shipped 8B and 70B open-weight models trained on over 15 trillion tokens. The 70B instruction-tuned model landed near leading closed chat models, raising the baseline for open-weight assistants.",
+      "summary_cn": "Llama 3 以 8B 与 70B 开放权重发布，预训练数据超过 15 万亿 token；70B 指令模型的表现接近当时领先的闭源对话模型，开放权重助手的基准被明显抬高。"
+    },
+    {
+      "id": "deepseek-v2-efficient-attention",
+      "vendor": "deepseek",
+      "model": "DeepSeek-V2",
+      "kind": "paradigm",
+      "title_en": "Efficient attention reset inference costs",
+      "title_cn": "高效注意力机制重定推理成本",
+      "summary_en": "DeepSeek-V2 paired a 236B mixture-of-experts model with Multi-head Latent Attention, cutting inference cost sharply. Its API pricing pushed other Chinese labs to cut prices, making efficiency a competitive axis.",
+      "summary_cn": "DeepSeek-V2 以 2360 亿参数 MoE 结合 MLA 多头潜在注意力，大幅压缩推理成本；其 API 定价随后引发国内多家厂商降价，推理效率成为竞争主线。"
+    },
+    {
+      "id": "claude-35-sonnet-coding",
+      "vendor": "anthropic",
+      "model": "Claude 3.5 Sonnet",
+      "kind": "frontier",
+      "title_en": "Coding became the benchmark that defined the frontier",
+      "title_cn": "编码成为定义前沿能力的主基准",
+      "summary_en": "Claude 3.5 Sonnet beat Claude 3 Opus at roughly twice the speed and set new highs on coding benchmarks, while Artifacts made generated code and documents directly usable in the chat product.",
+      "summary_cn": "Claude 3.5 Sonnet 以约两倍于 Claude 3 Opus 的速度超过后者，并在编码基准上刷新成绩；Artifacts 让生成的代码与文档可直接在对话产品中使用。"
+    },
+    {
+      "id": "gemini-2-agentic",
+      "vendor": "google",
+      "model": "Gemini 2.0 Flash",
+      "kind": "frontier",
+      "title_en": "The agentic model era opened",
+      "title_cn": "智能体模型时代开启",
+      "summary_en": "Gemini 2.0 Flash shipped native tool use, real-time multimodal input and multimodal output, and Google framed the series as built for agentic systems rather than chat alone.",
+      "summary_cn": "Gemini 2.0 Flash 原生支持工具调用、实时多模态输入与多模态输出，Google 将其定位为面向智能体系统而非单纯对话的模型系列。"
+    },
+    {
+      "id": "claude-37-hybrid-reasoning",
+      "vendor": "anthropic",
+      "model": "Claude 3.7 Sonnet",
+      "kind": "paradigm",
+      "title_en": "Reasoning became a toggle inside one model",
+      "title_cn": "推理成为单一模型内的可切换模式",
+      "summary_en": "Claude 3.7 Sonnet launched as the first hybrid reasoning model, exposing extended thinking and fast answers through the same model, with the thinking budget set by the caller.",
+      "summary_cn": "Claude 3.7 Sonnet 作为首个混合推理模型发布，同一模型既可快速作答，也可开启扩展思考，推理预算由调用方设定。"
+    },
+    {
+      "id": "qwen3-open-hybrid-thinking",
+      "vendor": "qwen",
+      "model": "Qwen3",
+      "kind": "ecosystem",
+      "title_en": "Open models gained switchable thinking depth",
+      "title_cn": "开放模型支持可切换的思考深度",
+      "summary_en": "Qwen3 released dense and mixture-of-experts models from 0.6B to 235B under open licences, with a hybrid mode that switches a single model between reasoning and direct answers.",
+      "summary_cn": "Qwen3 以开放许可发布从 0.6B 到 235B 的稠密与 MoE 模型，并提供可在推理与直接作答之间切换的混合模式。"
+    },
+    {
+      "id": "veo-3-native-audio",
+      "vendor": "google",
+      "model": "Veo 3",
+      "kind": "frontier",
+      "title_en": "Video generation gained native audio",
+      "title_cn": "视频生成原生带上声音",
+      "summary_en": "Veo 3 generated video together with synchronized dialogue, ambient sound and sound effects from a single prompt, making audio a native output of video models.",
+      "summary_cn": "Veo 3 可由单条提示同时生成画面与同步的对白、环境声及音效，音频由此成为视频模型的原生输出。"
+    },
+    {
+      "id": "deepseek-v32-sparse-attention",
+      "vendor": "deepseek",
+      "model": "DeepSeek-V3.2",
+      "kind": "paradigm",
+      "title_en": "Sparse attention made long context affordable",
+      "title_cn": "稀疏注意力让长上下文更省算力",
+      "summary_en": "DeepSeek-V3.2 introduced DeepSeek Sparse Attention through continued training, cutting attention compute at long context while keeping reasoning and agentic performance.",
+      "summary_cn": "DeepSeek-V3.2 通过继续训练引入 DeepSeek 稀疏注意力（DSA），在保持推理与智能体表现的同时降低长上下文注意力的计算开销。"
+    },
+    {
+      "id": "deepseek-v4-million-context-moe",
+      "vendor": "deepseek",
+      "model": "DeepSeek-V4",
+      "kind": "frontier",
+      "title_en": "Mixture-of-experts reached 1.6T parameters with a million-token context",
+      "title_cn": "MoE 扩至 1.6 万亿参数与百万 token 上下文",
+      "summary_en": "DeepSeek-V4 Pro runs 1.6T parameters with 49B activated and a one-million-token context window, alongside a 284B Flash model, pushing long-context efficiency to a larger MoE scale.",
+      "summary_cn": "DeepSeek-V4 Pro 以 1.6 万亿总参数、49B 激活参数支持一百万 token 上下文，并同时推出 284B 的 Flash 版本，把高效长上下文 MoE 推向更大规模。"
+    },
+    {
+      "id": "cosmos-3-omnimodal-world-models",
+      "vendor": "nvidia",
+      "model": "Cosmos 3",
+      "kind": "paradigm",
+      "title_en": "World models became omnimodal",
+      "title_cn": "世界模型走向全模态",
+      "summary_en": "Cosmos 3 processed and generated language, image, video, audio and action sequences in one mixture-of-transformers architecture, merging world simulators and world-action models into a single framework for physical AI.",
+      "summary_cn": "Cosmos 3 以统一的混合 Transformer 架构联合处理并生成语言、图像、视频、音频与动作序列，将世界模拟器与世界-动作模型纳入同一物理 AI 框架。"
+    }
+  ]
+}

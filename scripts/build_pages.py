@@ -11,6 +11,7 @@ from urllib.parse import quote
 
 from build_readers import MARKS, build_readers, publisher_label, reader_path
 from archive_reports import DOCUMENT_TYPES, MODEL_CATEGORIES, VENDORS
+from milestone_events import milestone_events
 from model_groups import CATEGORY_GROUPS, TAG_TO_GROUP, model_groups
 from model_timeline import timeline_models
 from textfold_sources import load_textfold_index
@@ -27,11 +28,11 @@ ICON_FILES = ('favicon.svg', 'favicon-light.svg', 'favicon-dark.svg', 'favicon.i
 TYPE_LABELS_CN = {'technical_report': '技术报告', 'model_card': '模型卡', 'system_card': '系统卡'}
 SITE_ASSETS = (
     'explore.css', 'explore.mjs', 'curved-cloud.mjs', 'terms.mjs',
-    'style.css', 'app.js', 'models.js', 'reports.js', 'motion.js',
+    'style.css', 'app.js', 'models.js', 'reports.js', 'motion.js', 'milestones.css', 'milestones.js',
     'navigation.js', 'navigation-init.js', 'theme-init.js', 'shared.js',
     'search.js', 'reader.js', 'timeline-layout.js', 'timeline.js',
 )
-PAGE_TARGETS = frozenset({'home', 'models', 'reports'})
+PAGE_TARGETS = frozenset({'home', 'models', 'reports', 'milestones'})
 
 NOT_FOUND_PAGE = """<!doctype html>
 <html lang="en">
@@ -257,7 +258,8 @@ def write_robots(output):
 
 def write_sitemap(output, readers):
     locations = {f'{SITE_URL}/', f'{SITE_URL}/cn/', f'{SITE_URL}/models.html', f'{SITE_URL}/cn/models.html',
-                 f'{SITE_URL}/reports.html', f'{SITE_URL}/cn/reports.html'}
+                 f'{SITE_URL}/reports.html', f'{SITE_URL}/cn/reports.html',
+                 f'{SITE_URL}/milestones.html', f'{SITE_URL}/cn/milestones.html'}
     for summary in readers.values():
         path = quote(reader_path(summary), safe='/')
         locations.update({f'{SITE_URL}/{path}', f'{SITE_URL}/cn/{path}'})
@@ -344,6 +346,71 @@ def publisher_tiles(timeline, reports, labels, chinese, prefix):
                   f'<span class="tile-name">{escape(label.split(" / ")[0])}</span></span>'
                   f'{lab_count(report_count, model_count, chinese)}</a>')
     return tiles
+
+
+MILESTONE_KINDS = {
+    'paradigm': ('范式', 'Paradigm'),
+    'frontier': ('前沿', 'Frontier'),
+    'ecosystem': ('生态', 'Ecosystem'),
+}
+MILESTONE_KIND_ORDER = ('paradigm', 'frontier', 'ecosystem')
+MILESTONE_YEAR_MARK = ('<svg class="milestone-year-mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false">'
+                       '<path d="M8 1 C 8.7 5.1 9.4 5.8 14 6.2 C 9.4 6.9 8.7 7.5 8 15 '
+                       'C 7.3 7.5 6.6 6.9 2 6.2 C 6.6 5.8 7.3 5.1 8 1 Z"/></svg>')
+
+
+def milestone_controls(events, chinese):
+    """Kind filter and year jump for the milestone index."""
+    labels = [('all', '全部' if chinese else 'All')] + [
+        (kind, MILESTONE_KINDS[kind][0 if chinese else 1]) for kind in MILESTONE_KIND_ORDER
+    ]
+    buttons = ''.join(
+        f'<button type="button" data-milestone-kind="{kind}" '
+        f'aria-pressed="{"true" if kind == "all" else "false"}">{escape(label)}</button>'
+        for kind, label in labels)
+    years = []
+    for event in events:
+        year = event['release_date'][:4]
+        if not years or years[-1] != year:
+            years.append(year)
+    jump = ''.join(f'<a href="#milestones-{year}">{year}</a>' for year in years)
+    return (
+        '<div class="milestone-controls">'
+        f'<div class="segmented" role="group" aria-label="{"按类型筛选" if chinese else "Filter by kind"}">{buttons}</div>'
+        f'<nav class="milestone-jump" aria-label="{"按年份跳转" if chinese else "Jump to year"}">{jump}</nav>'
+        '</div>')
+
+
+def milestone_blocks(events, model_hrefs, chinese, prefix):
+    """Newest first, one section per year; each event keeps its verified release link."""
+    if not events:
+        return ('<p class="milestone-empty">' + ('暂无里程碑记录。' if chinese else 'No milestones recorded.') + '</p>')
+    blocks, index = [], 0
+    while index < len(events):
+        year = events[index]['release_date'][:4]
+        rows = []
+        while index < len(events) and events[index]['release_date'][:4] == year:
+            event = events[index]
+            index += 1
+            href = model_hrefs.get((event['vendor'], event['model'].casefold()), '')
+            mark = publisher_mark(event['vendor'], prefix, 'lazy')
+            model_link = (f'<a class="text-link milestone-model" href="{escape(href)}"{card_link_attributes(href)}>'
+                          f'{mark}{escape(event["model"])}{card_link_mark(href)}{card_link_hint(href, chinese)}</a>'
+                          if href else '')
+            source = (f'<a class="text-link" href="{escape(event["source_url"])}" target="_blank" rel="noopener">'
+                      f'{"官方来源" if chinese else "Official source"} <span aria-hidden="true">↗</span></a>')
+            rows.append(
+                f'<li class="milestone" data-kind="{event["kind"]}">'
+                f'<div class="milestone-when"><time datetime="{event["release_date"]}">{event["release_date"]}</time>'
+                f'<span class="milestone-kind">{escape(MILESTONE_KINDS[event["kind"]][0 if chinese else 1])}</span></div>'
+                f'<div class="milestone-body"><h3>{escape(event["title_cn" if chinese else "title_en"])}</h3>'
+                f'<p class="milestone-summary">{escape(event["summary_cn" if chinese else "summary_en"])}</p>'
+                f'<p class="milestone-links">{model_link}{source}</p></div></li>')
+        blocks.append(
+            f'<section class="milestone-year-group" id="milestones-{year}">'
+            f'<h2 class="milestone-year">{MILESTONE_YEAR_MARK}{year}</h2>'
+            f'<ol class="milestone-list">{"".join(rows)}</ol></section>')
+    return ''.join(blocks)
 
 
 def proof_table(reports, models, readers, chinese):
@@ -464,7 +531,7 @@ def resolve_only_targets(raw_targets, readers):
                 report_ids.append(rid)
                 seen_reports.add(rid)
         else:
-            raise ValueError(f'Unknown --only target {token!r}; expected vendor:slug, unique slug, or one of: home, models, reports, pages')
+            raise ValueError(f'Unknown --only target {token!r}; expected vendor:slug, unique slug, or one of: home, models, reports, milestones, pages')
     return page_targets, report_ids
 
 
@@ -519,6 +586,11 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
                                   if (ROOT / f'assets/vendors/{MARKS[model["vendor"]]}.svg').is_file() else '',
                                   href=model_target(model, documents, web_readers)))
     reader_nav = reader_sequence(timeline_data, readers)
+    milestone_file = ROOT / 'milestones.json'
+    milestone_data = json.loads(milestone_file.read_text()) if milestone_file.is_file() else {'milestones': []}
+    milestones = milestone_events(history, coverage, VENDORS, milestone_data,
+                                  [(entry['vendor'], entry['model'].casefold()) for entry in timeline_data])
+    milestone_hrefs = {(entry['vendor'], entry['model'].casefold()): entry['href'] for entry in timeline_data}
     figure_file = ROOT / 'figures/index.json'
     figure_reports = {r['id']: r for r in json.loads(figure_file.read_text())['reports']} if figure_file.exists() else {}
     reader_meta = build_reader_meta(timeline, coverage, history, readers)
@@ -591,6 +663,7 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
         template = (ROOT / 'site/template.html').read_text().replace('{{model_timeline}}', timeline_template)
         directory_template = (ROOT / 'site/models.html').read_text()
         reports_template = (ROOT / 'site/reports.html').read_text()
+        milestone_template = (ROOT / 'site/milestones.html').read_text()
         for chinese in (False, True):
             labels = {v: publisher_label(v, chinese) for v in VENDORS}
             prefix = '../' if chinese else ''
@@ -714,6 +787,7 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
                 'nav_timeline': '时间线' if chinese else 'Timeline',
                 'nav_labs': '厂商' if chinese else 'Publishers',
                 'nav_models': '模型' if chinese else 'Models',
+                'nav_milestones': '里程碑' if chinese else 'Milestones',
                 'nav_label': '主导航' if chinese else 'Main navigation',
                 'nav_explore_href': 'index.html#explore', 'nav_explore': '技术探索' if chinese else 'Explore',
                 'nav_publishers_href': '#publishers', 'nav_timeline_href': '#timeline', 'nav_reports_href': 'reports.html',
@@ -804,6 +878,31 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
                 for key, value in report_values.items():
                     report_page = report_page.replace('{{' + key + '}}', value)
                 (page_dir / 'reports.html').write_text(report_page, encoding='utf-8')
+            if 'milestones' in page_targets:
+                milestone_values = dict(
+                    values,
+                    page_title='里程碑 — AI Frontier' if chinese else 'Milestones — AI Frontier',
+                    description=(f'按时间由新到旧排列的 {len(milestones)} 个公认转折点，每条附官方来源。' if chinese else
+                                 f'{len(milestones)} recognised turning points, newest first, each with its official source.'),
+                    switch='../milestones.html' if chinese else 'cn/milestones.html',
+                    milestone_title='里程碑' if chinese else 'Milestones',
+                    milestone_updated=('更新于：' if chinese else 'Updated: ') + str(milestone_data.get('reviewed_at', '')),
+                    milestone_controls=milestone_controls(milestones, chinese),
+                    milestone_blocks=milestone_blocks(milestones, milestone_hrefs, chinese, prefix),
+                    nav_publishers_href='index.html#publishers', nav_timeline_href='models.html#timeline',
+                    nav_reports_href='reports.html', skip_href='#milestones')
+                milestone_header = template.split('<main>', 1)[0].replace('data-page="home"', 'data-page="milestones"')
+                milestone_header = milestone_header.replace('<script src="{{prefix}}app.js" defer></script>', '')
+                milestone_header = milestone_header.replace(
+                    '<script src="{{prefix}}timeline-layout.js" defer></script><script src="{{prefix}}timeline.js" defer></script>', '')
+                milestone_header = milestone_header.replace(
+                    '</head>',
+                    '<link rel="stylesheet" href="{{prefix}}milestones.css">'
+                    '<script src="{{prefix}}milestones.js" defer></script></head>')
+                milestone_page = milestone_template.replace('{{page_header}}', milestone_header).replace('{{page_footer}}', footer)
+                for key, value in milestone_values.items():
+                    milestone_page = milestone_page.replace('{{' + key + '}}', value)
+                (page_dir / 'milestones.html').write_text(milestone_page, encoding='utf-8')
     copy_site_assets(output)
     if not partial:
         (output / 'terms').mkdir(exist_ok=True)
@@ -843,7 +942,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / '.cache/pages')
     parser.add_argument('--assets-only', action='store_true', help='Only sync static CSS/JS/TextFold assets into output')
-    parser.add_argument('--only', action='append', default=[], help='Rebuild only specific target(s): vendor:slug, unique slug, home, models, reports, or pages')
+    parser.add_argument('--only', action='append', default=[], help='Rebuild only specific target(s): vendor:slug, unique slug, home, models, reports, milestones, or pages')
     parser.add_argument('--assets-mode', choices=('local', 'locked'), default='local',
                         help="Serve reader images from local copies or from the asset lock's recorded URLs")
     parser.add_argument('--assets-lock', type=Path, default=ROOT / DEFAULT_LOCK_PATH,

@@ -147,9 +147,10 @@ class ShellTests(unittest.TestCase):
             robots = (output / 'robots.txt').read_text()
             self.assertIn(f'Sitemap: {SITE_URL}/sitemap.xml', robots)
             sitemap = (output / 'sitemap.xml').read_text()
-            self.assertEqual(sitemap.count('<loc>'), 8)
+            self.assertEqual(sitemap.count('<loc>'), 10)
             for location in (f'{SITE_URL}/', f'{SITE_URL}/cn/', f'{SITE_URL}/abstracts/lab/model.html',
-                             f'{SITE_URL}/cn/abstracts/lab/model.html', f'{SITE_URL}/models.html', f'{SITE_URL}/cn/models.html', f'{SITE_URL}/reports.html', f'{SITE_URL}/cn/reports.html'):
+                             f'{SITE_URL}/cn/abstracts/lab/model.html', f'{SITE_URL}/models.html', f'{SITE_URL}/cn/models.html', f'{SITE_URL}/reports.html', f'{SITE_URL}/cn/reports.html',
+                             f'{SITE_URL}/milestones.html', f'{SITE_URL}/cn/milestones.html'):
                 self.assertIn(f'<loc>{location}</loc>', sitemap)
             page = (output / '404.html').read_text()
             self.assertNotIn('__SITE__', page)
@@ -245,7 +246,7 @@ class ShellTests(unittest.TestCase):
         self.assertEqual(pages, {'home'})
         self.assertEqual(reports, ['deepseek:deepseek-v4', 'openai:shared'])
         pages, reports = resolve_only_targets(['deepseek-v4', 'pages'], readers)
-        self.assertEqual(pages, {'home', 'models', 'reports'})
+        self.assertEqual(pages, {'home', 'models', 'reports', 'milestones'})
         self.assertEqual(reports, ['deepseek:deepseek-v4'])
         with self.assertRaisesRegex(ValueError, 'Ambiguous slug'):
             resolve_only_targets(['shared'], readers)
