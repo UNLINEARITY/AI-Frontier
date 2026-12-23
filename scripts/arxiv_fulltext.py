@@ -1669,11 +1669,17 @@ def convert_one(record, source, args, report):
         index['reports'].sort(key=lambda r: r['id'])
     for key in ('ocr_markdown', 'ocr_sha256', 'text_cleanup', 'table_image_fallbacks'):
         entry.pop(key, None)
-    entry['origin'] = 'arxiv'
+    # A re-conversion follows the catalog's current revision, so the index binding must follow it too.
+    entry.update(origin='arxiv', version=record.get('version', ''), source_pdf=record['source_pdf'],
+                 source_sha256=record['source_sha256'], source_url=record['source_url'], title=record['title'])
     entry['arxiv'] = {k: source.get(k) for k in ('arxiv_id', 'version', 'abs_url', 'eprint_url', 'eprint_sha256', 'license')}
     entry['arxiv']['main_tex'] = main
     entry['images'] = package_images({'vendor': vendor, 'slug': slug}, image_dir, source_dir, replacements, sizes)
     entry['document_path'] = fulltext.relative_to(ROOT).as_posix()
+    meta = dict(entry.get('doc_meta') or {})
+    meta.update(id=record['id'], title=record['title'], version=record.get('version', ''), abs_url=source['abs_url'],
+                html_url=source['abs_url'], source_sha256=record['source_sha256'], label=record['title'])
+    entry['doc_meta'] = meta
     try:
         doc = build_document(entry, fulltext)
     except Exception as error:  # noqa: BLE001

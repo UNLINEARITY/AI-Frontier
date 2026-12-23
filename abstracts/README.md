@@ -2,7 +2,7 @@
 
 [中文](README_CN.md) · [Home](../README.md)
 
-**659 source overviews · 630 core figures**
+**713 source overviews · 935 core figures**
 
 ## OpenAI
 
@@ -214,6 +214,13 @@
 - [Lyria 4 Model Card](google/lyria-4-model-card.md)
 - [Gemini Transcribe 1 & Gemini Transcribe Live 1 Model Card](google/gemini-transcribe-1-model-card.md)
 - [Predicting Transcriptional Responses to Diverse Perturbations with CellGemma](google/cellgemma-technical-report.md)
+- [Advancing frontier cyber defense with Gemini Titanium](google/gemini-titanium.md)
+- [Gemini Decisions API: Fast, calibrated multimodal decisions (Gemini Decision 1)](google/gemini-decision-1.md)
+- [Gemini Decision 2: A frontier decision model](google/gemini-decision-2.md)
+- [EmbeddingGemma for Biomedicine: open, specialized embeddings for health AI developers](google/embeddinggemma-biomed.md)
+- [EmbeddingGemma 2 Model Card](google/embeddinggemma-2-model-card.md)
+- [MedGemma 1 Model Card](google/medgemma-1-model-card.md)
+- [MedGemma 2 Model Card](google/medgemma-2-model-card.md)
 
 ## Meta
 
@@ -274,6 +281,16 @@
 - [Universal Brain Model: A unified architecture to scale with human brain activity](meta/universal-brain-model.md)
 - [V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning](meta/v-jepa-2-1-technical-report.md)
 - [Revisiting Feature Prediction for Learning Visual Representations from Video](meta/v-jepa-technical-report.md)
+- [Introducing Muse Video 2 and Muse Image 2](meta/muse-video-2-and-image-2.md)
+- [Introducing Muse Realtime Voice](meta/muse-realtime-voice.md)
+- [Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models](meta/muse-glimmer-1-5.md)
+- [Llama 2 Model Card](meta/llama2-model-card.md)
+- [Llama 3 Model Card](meta/llama3-model-card.md)
+- [Llama 3.1 Model Card](meta/llama3-1-model-card.md)
+- [Llama 3.2 Text and Quantized Model Card](meta/llama3-2-model-card.md)
+- [Llama 3.2 Vision Model Card](meta/llama3-2-vision-model-card.md)
+- [Llama 3.3 Model Card](meta/llama3-3-model-card.md)
+- [Llama 4 Model Card](meta/llama4-model-card.md)
 
 ## xAI
 
@@ -322,6 +339,10 @@
 - [Voxtral Realtime](mistral/voxtral-realtime.md)
 - [Voxtral Transcribe 3: Under the hood.](mistral/voxtral-transcribe-3-deep-dive.md)
 - [Voxtral TTS](mistral/voxtral-tts.md)
+- [Mistral 5. Nano and Flash](mistral/mistral-5-nano-and-flash.md)
+- [Voxtral 3.1 audio model family in Public Preview](mistral/voxtral-3-1.md)
+- [Voxtral Transcribe 3: Under the hood.](mistral/voxtral-transcribe-3.md)
+- [Mistral-Large-4-1T-A52B Model Card](mistral/mistral-large-4-1t-a52b-model-card.md)
 
 ## NVIDIA
 
@@ -369,6 +390,15 @@
 - [NVIDIA Nemotron 3 Nano Technical Report](nvidia/nvidia-nemotron-3-nano-technical-report.md)
 - [NVIDIA Nemotron Nano 2: An Accurate and Efficient Hybrid Mamba-Transformer Reasoning Model](nvidia/nvidia-nemotron-nano-2-an-accurate-and-efficient-hybrid-mamba-transformer-reasoning-model.md)
 - [NVIDIA Nemotron Nano V2 VL](nvidia/nvidia-nemotron-nano-v2-vl.md)
+- [Halos Safety Reasoner model card](nvidia/halos-safety-reasoner-model-card.md)
+- [NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 model card](nvidia/nemotron-3-5-bolt-e2b-model-card.md)
+- [Nemotron-Labs Cascade-3 model card](nvidia/nemotron-cascade-3.md)
+- [ASENA-VLN-4B model card](nvidia/asenavln-4b-model-card.md)
+- [NVIDIA-Nemotron-3.5-Decision-8B-BF16 model card](nvidia/nemotron-3-5-decision-8b-model-card.md)
+- [NVIDIA-Nemotron-3.5-Transcribe-30B-A4B model card](nvidia/nemotron-3-5-transcribe-30b-model-card.md)
+- [NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 model card](nvidia/nemotron-3-5-lightning-30b-model-card.md)
+- [NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 model card](nvidia/nemotron-3-5-super-vl-120b-model-card.md)
+- [NVIDIA Nemotron 3 Nano 30B A3B Model Card](nvidia/nemotron-3-nano-model-card.md)
 
 ## DeepSeek
 
@@ -462,6 +492,9 @@
 - [Wan3.0 Video Generation API Reference](qwen/wan3-0-video-prime.md)
 - [WorldPM: Scaling Human Preference Modeling](qwen/worldpm.md)
 - [Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation](qwen/qwen-svg.md)
+- [Introducing Qwen-Audio-3.1-Captioner for structured audio annotation](qwen/qwen-audio-3-1-captioner.md)
+- [Qwen-Audio-3.1-Live real-time full-duplex voice model](qwen/qwen-audio-3-1-live.md)
+- [Qwen-Audio-3.1-Understanding audio language model](qwen/qwen-audio-3-1-understanding.md)
 
 ## Moonshot AI / Kimi
 
@@ -476,6 +509,7 @@
 - [Kimi-VL Technical Report](moonshot/kimi-vl-technical-report.md)
 - [Kimina-Prover Preview: Towards Large Formal Reasoning Models with Reinforcement Learning](moonshot/kimina-prover-preview-towards-large-formal-reasoning-models-with-reinforcement-learning.md)
 - [Muon is Scalable for LLM Training](moonshot/muon-is-scalable-for-llm-training.md)
+- [Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work](moonshot/kimi-k3-2-flash.md)
 
 ## Z.ai / Zhipu AI
 
@@ -526,6 +560,8 @@
 - [MiniMax-Speech: Intrinsic Zero-Shot Text-to-Speech with a Learnable Speaker Encoder](minimax/minimax-speech.md)
 - [MiniMax Speech 2.8](minimax/minimax-speech-2-8.md)
 - [Towards Scalable Pre-training of Visual Tokenizers for Generation](minimax/vtp-visual-tokenizers.md)
+- [MiniMax-M2.1 Technical Report](minimax/minimax-m2-1-technical-report.md)
+- [MiniMax-Music3 Model Card](minimax/minimax-music3-model-card.md)
 
 ## StepFun
 
@@ -584,6 +620,10 @@
 - [WeVisDoc: From Coverage to Capability for Robust End-to-End Document Parsing](tencent/wevisdoc.md)
 - [WorldMirror: Universal 3D World Reconstruction with Any-Prior Prompting](tencent/worldmirror.md)
 - [WorldPlay: Towards Long-Term Geometric Consistency for Real-Time Interactive World Modeling](tencent/worldplay-technical-report.md)
+- [Hy3D PolyGen 3.0 (3D topology model)](tencent/hy3d-polygen-3-0.md)
+- [Hy3D 3.6 (Pro / flash)](tencent/hy3d-3-6.md)
+- [Hy-Image-3.5 模型详情 — 腾讯云 TokenHub](tencent/hy-image-3-5.md)
+- [LIVoice-Simul-4B model card](tencent/livoice-simul-4b-model-card.md)
 
 ## ByteDance / Seed
 
@@ -612,6 +652,13 @@
 - [Seedream 4.0: Toward Next-generation Multimodal Image Generation](bytedance/seedream-4.md)
 - [Seedream 5.0 Pro](bytedance/seedream-5-0-pro.md)
 - [More Realistic Images, More Stable Editing Across 100 Rounds | Introducing Seedream 5.5](bytedance/seedream-5-5.md)
+- [Dreamina-Seedance-2.6 and 2.5 series tutorial](bytedance/seedance-2-6.md)
+- [Introducing Seed3D 3.0: Finer Detail, More Control](bytedance/seed3d-3-0.md)
+- [Coze-2.2-Turbo (火山方舟模型详情)](bytedance/coze-2-2-turbo.md)
+- [Doubao-Seed-World-1.0 接入教程](bytedance/seed-world-1-0-preview.md)
+- [语音合成大模型 3.0 (Seed TTS 3.0) 概述 — 豆包语音](bytedance/seed-tts-3-0.md)
+- [Doubao-Seed-2.2-turbo (火山方舟模型详情)](bytedance/seed-2-2-turbo.md)
+- [Seed-OSS Technical Report](bytedance/seed-oss.md)
 
 ## Cohere
 
@@ -636,6 +683,7 @@
 - [Rerank 4](cohere/rerank-4-model-card.md)
 - [Rerank 5 (pro / fast)](cohere/rerank-5.md)
 - [Tiny Aya: Bridging Scale and Multilingual Depth](cohere/tiny-aya.md)
+- [Announcing Cohere Parse 5.1](cohere/parse-5-1.md)
 
 ## Microsoft / Phi / MAI
 
@@ -666,6 +714,8 @@
 - [Phi-Ground Tech Report: Advancing Perception in GUI Grounding](microsoft/phi-ground.md)
 - [Rho-alpha](microsoft/rho-alpha.md)
 - [Rho: A Foundation for Efficiently Adaptable VLA Models](microsoft/rho-technical-report.md)
+- [Sico-GUI model card (0.8B / 2B / 4B / 9B)](microsoft/sico-gui-model-card.md)
+- [Microsoft Aion 1.0 Instruct: Advancing local AI on Windows and expanding to GPU](microsoft/aion-1-0-instruct.md)
 
 ## Amazon / Nova
 
@@ -682,6 +732,7 @@
 - [Amazon Nova Multimodal Embeddings: Technical Report and Model Card](amazon/nova-multimodal-embeddings.md)
 - [Evaluating the Critical Risks of Amazon's Nova Premier under the Frontier Model Safety Framework](amazon/nova-premier-frontier-safety-report.md)
 - [Amazon Nova Sonic: Technical Report and Model Card](amazon/nova-sonic.md)
+- [Amazon Nova Premier Model Card](amazon/nova-premier-model-card.md)
 
 ## Physical Intelligence
 
@@ -707,6 +758,7 @@
 
 - [S1](skild/s1.md)
 - [Self-Improvement in the Physical World](skild/self-improvement-physical-world.md)
+- [Self-Improvement in the Physical World](skild/self-improvement-in-the-physical-world.md)
 
 ## AgiBot
 
@@ -736,6 +788,7 @@
 
 - [1X World Model | From Video to Action: A New Way Robots Learn](1x/1x-world-model-2026.md)
 - [1X World Model: Evaluating Bits, not Atoms](1x/1x-world-model-technical-report.md)
+- [1X World Model | From Video to Action: A New Way Robots Learn](1x/1x-world-model-from-video-to-action.md)
 
 ## UBTech / Thinker
 
@@ -743,3 +796,4 @@
 - [Thinker: A vision-language foundation model for embodied intelligence](ubtech/thinker-4b-model-card.md)
 - [Thinker-WM: A Unified World Model with Shared Multimodal Backbone for Embodied Intelligence](ubtech/thinker-wm-technical-report.md)
 - [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](ubtech/thinker-rsi.md)
+- [Thinker-WM model card (Hugging Face, official UBTECH-Robotics org)](ubtech/thinker-wm-model-card.md)

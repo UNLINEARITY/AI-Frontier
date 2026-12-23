@@ -11,3 +11,27 @@ cluster-level network overhead. Building on the hardware bottle- necks encounter
 CCS Concepts • Computer systems organization → Architectures.
 
 Keywords Large Language Model, Mixture-of-Experts, Deep Learning, FP8 Mixed-Precision Training, Multi-Plane Network, Co-Design
+
+![Figure 1](../../figures/deepseek/insights-into-deepseek-v3/figure-01.png)
+
+Figure 1: Basic architecture of DeepSeek-V3. Built upon DeepSeek-V2’s MLA and DeepSeekMoE, a Multi-Token Prediction Module and FP8 mixed-precision training are introduced to enhance inference and training efficiency. The figure indicates the precision used for computations in different parts of the architecture. All components take inputs and outputs in BF16.
+
+p. 3
+
+![Figure 2](../../figures/deepseek/insights-into-deepseek-v3/figure-02.png)
+
+Figure 2: H800 node interconnection.
+
+p. 7
+
+![Figure 3](../../figures/deepseek/insights-into-deepseek-v3/figure-03.png)
+
+Figure 3: Eight-plane two-layer fat-tree scale-out network: Each GPU and IB NIC pair belongs to one network plane. Cross-plane traffic must use another NIC and PCIe or NVLink for intra-node forwarding.
+
+p. 8
+
+![Figure 6](../../figures/deepseek/insights-into-deepseek-v3/figure-04.png)
+
+Figure 6: Latency comparison between MPFT and MRFT networks in NCCL all-to-all test under different message sizes, showing that their performance is nearly identical.
+
+p. 10

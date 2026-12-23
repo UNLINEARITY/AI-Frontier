@@ -9,3 +9,9 @@ When large vision-language models (VLMs) are applied in the field of robotics, t
 Index Terms—foundation model, vision language model, multi-
 
 modal, embodied intelligence, spatial Intelligence
+
+![Fig. 2](../../figures/ubtech/thinker/figure-01.png)
+
+Fig. 2. Our model supports images, videos, and complex language instructions. Video sequences, along with their last frames, are processed through a vision encoder and an adapter. All input tokens are subsequently concatenated and fed into the Thinker decoder.
+
+p. 3

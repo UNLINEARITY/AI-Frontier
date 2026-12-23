@@ -19,3 +19,27 @@ In summary, our main contributions are:
 – Stratified Embodied Architecture: We propose Hy-Embodied-Apexio-1.0, decoupling an on-demand cognition tier (Cognition-Sys2 and Cognition-Sys1) from an always-on PerAction core via top-down cached-goal delegation and event-driven bottom-up escalation, aligning computation with task timescales to resolve the responsiveness–cost trade-off. – Predictive PerAction Core: Within a shared-perception latent MoT backbone, we factorize goal-conditioned action and progress estimation from action-conditioned, goal-isolated consequence prediction, enabling reliable, goal-neutral anomaly and completion escalation across execution and standby.
 
 – Cross-Embodiment Model Family and Evaluation: We jointly pre-train three PerAction scales (0.47B–3.26B control- loop parameters, from scratch) with subgoal-cached Cognition-Sys1 encoders on up to 30.6k effective hours of robot and human data, and validate continuous real-world autonomy, cross-tier decoupling, and manipulation performance across real-robot and simulated benchmarks.
+
+![Fig. 2](../../figures/tencent/hy-embodied-apexio-1-0/figure-01.png)
+
+Fig. 2: Functional architecture and cross-tier information flow of Apexio. Expanding Figure 1 into explicit module interfaces across three tiers: an on-demand Cognition tier (Router, Cognition-Sys2 with Memory and optional Human / Agent Collaboration, and Cognition-Sys1), an always-on ≥15 Hz Perception–Action tier (goal-blind
+
+p. 6
+
+![Fig. 3](../../figures/tencent/hy-embodied-apexio-1-0/figure-02.png)
+
+Fig. 3: Hy-Embodied-Apexio-1.0 instantiation of the cognition tier and PerAction core. Concrete realization of Figure 2 detailing the token-level PerAction MoT core and its 1.0 interfaces. Top: The Trigger Router forwards direct instructions to Cognition-Sys1 or packages Event Context for Cognition-Sys2 (with Memory) to delegate a language Subgoal, which
+
+p. 7
+
+![Fig. 5](../../figures/tencent/hy-embodied-apexio-1-0/figure-03.png)
+
+Fig. 5: Event-driven, on-demand wake-up of Cognition-Sys2 on Tea-room-Dynamic. (a) Cognition-Sys2 calls (ticks) over one standard trial per method, with each track normalized to its own trial duration; each trial is the successful run whose call count is closest to the method’s median (27 calls for Apexio-1.0 vs. its 20-trial median of 28), and shading marks
+
+p. 14
+
+![Fig. 8](../../figures/tencent/hy-embodied-apexio-1-0/figure-04.png)
+
+Fig. 8: Real-robot subtasks on AgiBot G2. Each column shows the head-camera view of a successful Hy-Embodied-Apexio- 1.0 trial with its language instruction, with arrows sketching the commanded motion and dashed outlines marking target placements and the stain, above the success rates (%, ↑) over 40 trials per skill (20 daytime + 20 nighttime) under identical
+
+p. 19

@@ -9192,12 +9192,13 @@
     "document_type": "model_card",
     "published_date": "2026-12-17",
     "source_updated_date": "",
-    "source_url": "https://hy.tencent.com/research/hy-image35",
+    "source_url": "https://cloud.tencent.com/tokenhub/hy-image-v3.5",
     "pdf_url": "",
-    "notes": "Scoped review 2026-12-21: Tencent Hunyuan official research page for Hy Image3.5 (API id hy-image-v3.5): text-to-image, image-to-image, multi-turn editing, transparent output with alpha, consistent image sets and visual reference; up to 2K. Official release December 17, 2026 (preview September 22, 2026); available in Tencent apps and on Tencent Cloud TokenHub/MPS/VOD. Evidence: official page URL cited by multiple independent reports; official release date confirmed by Tencent Cloud documentation quoted in secondary coverage. Web page without a PDF.",
+    "notes": "Scoped review 2026-12-21: Tencent Hunyuan official research page for Hy Image3.5 (API id hy-image-v3.5): text-to-image, image-to-image, multi-turn editing, transparent output with alpha, consistent image sets and visual reference; up to 2K. Official release December 17, 2026 (preview September 22, 2026); available in Tencent apps and on Tencent Cloud TokenHub/MPS/VOD. Evidence: official page URL cited by multiple independent reports; official release date confirmed by Tencent Cloud documentation quoted in secondary coverage. Web page without a PDF. Updated 2026-12-22: reader capture taken from https://cloud.tencent.com/tokenhub/hy-image-v3.5 (official Tencent Cloud TokenHub model page with the model introduction; hy.tencent.com/research/hy-image35 is a client-rendered application kept as metadata_url).",
     "reading_models": [
       "Hy Image3.5"
-    ]
+    ],
+    "metadata_url": "https://hy.tencent.com/research/hy-image35"
   },
   {
     "vendor": "tencent",
@@ -9220,12 +9221,13 @@
     "document_type": "model_card",
     "published_date": "2026-12-14",
     "source_updated_date": "",
-    "source_url": "https://seed.bytedance.com/zh/blog/seed3d-3-0",
+    "source_url": "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control",
     "pdf_url": "",
-    "notes": "Scoped review 2026-12-21: Official ByteDance Seed post (2026-12-14) announcing Seed3D 3.0: selectable precision, controllable viewpoints and repairable parts for real production pipelines (English edition at seed.bytedance.com/blog/seed3d-3-0). Evidence: official page returned HTTP 200 with the post title and date; provider-extracted page text describes the model and the Seed3D 3.0 benchmark. Web article without a PDF.",
+    "notes": "Scoped review 2026-12-21: Official ByteDance Seed post (2026-12-14) announcing Seed3D 3.0: selectable precision, controllable viewpoints and repairable parts for real production pipelines (English edition at seed.bytedance.com/blog/seed3d-3-0). Evidence: official page returned HTTP 200 with the post title and date; provider-extracted page text describes the model and the Seed3D 3.0 benchmark. Web article without a PDF. Updated 2026-12-22: reader capture taken from https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control (the previously registered /zh/blog/seed3d-3-0 path renders a 404 in the site's router; the article's canonical slug is introducing-seed3d-3-0-finer-detail-more-control). Updated 2026-12-22: the reader capture uses the official English edition at https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control; the Chinese-language page is kept as metadata_url.",
     "reading_models": [
       "Seed3D 3.0"
-    ]
+    ],
+    "metadata_url": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control"
   },
   {
     "vendor": "bytedance",
@@ -9248,12 +9250,13 @@
     "document_type": "model_card",
     "published_date": "2026-12-16",
     "source_updated_date": "",
-    "source_url": "https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6",
+    "source_url": "https://docs.byteplus.com/en/docs/ModelArk/seedance-2-6",
     "pdf_url": "",
-    "notes": "Scoped review 2026-12-21: Volcano Engine Ark official documentation for Seedance 2.6 (model id doubao-seedance-2-6-261215; publicly available for online experience and API) and Seedance 2.6 flash (model page listed, API \"即将开放\"), released at the Volcano Engine FORCE conference on 2026-12-16: native 4K output, up to 30 s coherent clips, 30 reference images / 10 videos / 10 audio tracks, 11 languages. Evidence: provider-extracted docs page text (updated 2026-12-21). Web page without a PDF.",
+    "notes": "Scoped review 2026-12-21: Volcano Engine Ark official documentation for Seedance 2.6 (model id doubao-seedance-2-6-261215; publicly available for online experience and API) and Seedance 2.6 flash (model page listed, API \"即将开放\"), released at the Volcano Engine FORCE conference on 2026-12-16: native 4K output, up to 30 s coherent clips, 30 reference images / 10 videos / 10 audio tracks, 11 languages. Evidence: provider-extracted docs page text (updated 2026-12-21). Web page without a PDF. Updated 2026-12-22: the reader capture uses the official English edition at https://docs.byteplus.com/en/docs/ModelArk/seedance-2-6; the Chinese-language page is kept as metadata_url.",
     "reading_models": [
       "Seedance 2.6"
-    ]
+    ],
+    "metadata_url": "https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6"
   },
   {
     "vendor": "bytedance",
@@ -9290,12 +9293,13 @@
     "document_type": "model_card",
     "published_date": "2026-12-08",
     "source_updated_date": "",
-    "source_url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-understanding",
+    "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-understanding",
     "pdf_url": "",
-    "notes": "Scoped review 2026-12-21: Alibaba Cloud Model Studio official model page for qwen-audio-3.1-understanding (hosted audio language model combining speech recognition, speaker-attributed transcription and general audio understanding; text+audio in, text out, 64K context). Model Studio \"模型上架与更新\" changelog lists the model id under 2026-12-08. Evidence: provider-extracted changelog and model page text. Web page without a PDF.",
+    "notes": "Scoped review 2026-12-21: Alibaba Cloud Model Studio official model page for qwen-audio-3.1-understanding (hosted audio language model combining speech recognition, speaker-attributed transcription and general audio understanding; text+audio in, text out, 64K context). Model Studio \"模型上架与更新\" changelog lists the model id under 2026-12-08. Evidence: provider-extracted changelog and model page text. Web page without a PDF. Updated 2026-12-22: the reader capture uses the official English edition at https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-understanding; the Chinese-language page is kept as metadata_url.",
     "reading_models": [
       "Qwen-Audio-3.1-Understanding"
-    ]
+    ],
+    "metadata_url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-understanding"
   },
   {
     "vendor": "qwen",
@@ -9304,12 +9308,13 @@
     "document_type": "model_card",
     "published_date": "2026-12-02",
     "source_updated_date": "",
-    "source_url": "https://qwenaudio.github.io/blog/qwen-audio-3-1-captioner/",
+    "source_url": "https://qwenaudio.github.io/en/blog/qwen-audio-3-1-captioner/",
     "pdf_url": "",
-    "notes": "Scoped review 2026-12-21: Official Qwen Audio blog (2026-12-02) introducing Qwen-Audio-3.1-Captioner, an audio annotation model that labels speakers, speech, music, ambient sound and effects on a timeline, summarizes recordings and separates speaker/background tracks; available on Alibaba Cloud Model Studio, where the model id qwen-audio-3.1-captioner is listed under 2026-11-23 in the \"模型上架与更新\" changelog. Evidence: provider-extracted blog and changelog text. Web page without a PDF.",
+    "notes": "Scoped review 2026-12-21: Official Qwen Audio blog (2026-12-02) introducing Qwen-Audio-3.1-Captioner, an audio annotation model that labels speakers, speech, music, ambient sound and effects on a timeline, summarizes recordings and separates speaker/background tracks; available on Alibaba Cloud Model Studio, where the model id qwen-audio-3.1-captioner is listed under 2026-11-23 in the \"模型上架与更新\" changelog. Evidence: provider-extracted blog and changelog text. Web page without a PDF. Updated 2026-12-22: the reader capture uses the official English edition at https://qwenaudio.github.io/en/blog/qwen-audio-3-1-captioner/; the Chinese-language page is kept as metadata_url.",
     "reading_models": [
       "Qwen-Audio-3.1-Captioner"
-    ]
+    ],
+    "metadata_url": "https://qwenaudio.github.io/blog/qwen-audio-3-1-captioner/"
   },
   {
     "vendor": "qwen",
@@ -9318,12 +9323,13 @@
     "document_type": "model_card",
     "published_date": "2026-11-23",
     "source_updated_date": "",
-    "source_url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live",
+    "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live",
     "pdf_url": "",
-    "notes": "Scoped review 2026-12-21: Alibaba Cloud Model Studio official model page for qwen-audio-3.1-live (real-time voice conversation with background task handling); the model id is listed under 2026-11-23 in the \"模型上架与更新\" changelog. Evidence: provider-extracted changelog and model page text. Web page without a PDF.",
+    "notes": "Scoped review 2026-12-21: Alibaba Cloud Model Studio official model page for qwen-audio-3.1-live (real-time voice conversation with background task handling); the model id is listed under 2026-11-23 in the \"模型上架与更新\" changelog. Evidence: provider-extracted changelog and model page text. Web page without a PDF. Updated 2026-12-22: the reader capture uses the official English edition at https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live; the Chinese-language page is kept as metadata_url.",
     "reading_models": [
       "Qwen-Audio-3.1-Live"
-    ]
+    ],
+    "metadata_url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live"
   },
   {
     "vendor": "mistral",

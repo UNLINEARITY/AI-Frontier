@@ -21,3 +21,27 @@ Main contributions.
 • Efficient infrastructure. We develop custom kernels and the MagiSparse context-parallel training system to translate these algorithmic designs into end-to-end speedups. Our kernels maximize hardware utilization across training and inference, while MagiSparse hides KV communication behind computation for ultra-long contexts.
 
 • Validation at frontier scale. We deploy MSA2 in every attention layer of MiniMax-M4 (MiniMax, 2026c), a 2.74T-parameter MoE model, demonstrating that the design scales to frontier models.
+
+![Figure 1](../../figures/minimax/minimax-sparse-attention-2/figure-01.png)
+
+Figure 1 | Overview of MSA2. Left: 2-layer lookahead, where the Index Branch of layer 𝑛reads the pre-MoE hidden states 𝑋′ 𝑛−2. Middle: the Index Branch with Softmax Pool key compression and
+
+p. 1
+
+![Figure 8](../../figures/minimax/minimax-sparse-attention-2/figure-02.png)
+
+Figure 8 | Index-key compression via Softmax Pool and window-level KL training (𝐶= 4). (a) Within each 4-token window, AvgPool dilutes salient keys, whereas Softmax Pool uses a probe ˆ𝒒to preserve
+
+p. 20
+
+![Figure 13](../../figures/minimax/minimax-sparse-attention-2/figure-03.png)
+
+Figure 13 | Relative sparse attention kernel TFLOP/s across BF16 training and FP8 inference workloads for QSA, GLM DSA, DeepSeek-V4-Pro Compressed Sparse Attention (CSA), MSA, and MSA2 (MSA =
+
+p. 26
+
+![Figure 15](../../figures/minimax/minimax-sparse-attention-2/figure-04.png)
+
+Figure 15 | Communication–computation overlap between the Index Branch and Main Branch in MagiSparse: (a) forward pass overlapping index and Main KV exchanges with projections and index
+
+p. 29

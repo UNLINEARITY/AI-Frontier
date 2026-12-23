@@ -27,3 +27,27 @@ We evaluate CellGemma across seven generalization regimes and 32 evaluation sett
 baseline on the 13 seen-perturbation settings where it can be applied (43% versus 38% for mean-shift, and 51% for CellGemma), it cannot generalize to unseen perturbations, genetic screens, or clinical cohorts. CellGemma is the only method that covers all 32 settings and surpasses the mean-shift baseline on every one measured by Pearson Δ. These results demonstrate that residual perturbation modeling in CellGemma enables foundation models to reliably predict cell-specific responses across diverse biological interventions [3, 48, 57].
 
 Beyond computational benchmarks, we validate CellGemma’s predictions prospectively in an ex- perimental setting involving perturbations absent from the training data. Specifically, we deploy CellGemma to combine genome-wide genetic and 15,000-compound pharmacological virtual screens in GPNMB-low or -negative thyroid carcinoma cell lines (B-CPAP, IHH-4, and TPC-1) to identify modulators of GPNMB, a surface antigen targeted by chimeric antigen receptor (CAR) T cell immunotherapy (Figure 1c). From the top ten target–drug concordance leads across the genetic and chemical screens, we selected five compounds spanning distinct annotated target classes for experimental testing (NVP-BHG712, tesaglitazar, TGX-221, marimastat, and DMH-1). Experimen- tally, NVP-BHG712 induces concentration-dependent surface GPNMB expression across all three thyroid lines and enhances GPNMB CAR T cell killing in B-CPAP and IHH-4, while marimastat and DMH-1 selectively increase surface GPNMB and CAR T cell activity in B-CPAP. Together, these results demonstrate that CellGemma’s predictions translate from perturbation benchmarks to actionable biology.
+
+![Figure 1](../../figures/google/cellgemma-technical-report/figure-01.png)
+
+Figure 1 | Overview of CellGemma. (a) CellGemma receives a baseline cell sentence, a perturbation descriptor (a SMILES string for small molecules or a textual interactome sequence for genetic and cytokine targets), and biological priors. The model generates a signed residual response sequence of differentially
+
+p. 3
+
+![Figure 2](../../figures/google/cellgemma-technical-report/figure-02.png)
+
+Figure 2
+
+p. 7
+
+![Figure 3](../../figures/google/cellgemma-technical-report/figure-03.png)
+
+Figure 3 | CellGemma recovers biological signal that other methods do not resolve. (a) Each dot indicates a method’s Normalized Recovery averaged across applicable settings, scaled from zero (unperturbed control; predicting no change) to one (empirical upper bound). The dashed vertical line marks the mean-shift
+
+p. 8
+
+![Figure 5](../../figures/google/cellgemma-technical-report/figure-04.png)
+
+Figure 5 | Virtual genetic and pharmacological screens nominate GPNMB surface modulators in thyroid carcinoma. (a) Schematic illustrating the proposed rationale to use CellGemma-guided perturbations to increase cell-surface GPNMB expression and enhance susceptibility to GPNMB CAR T cell killing.
+
+p. 12

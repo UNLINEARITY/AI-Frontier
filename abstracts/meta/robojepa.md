@@ -17,3 +17,27 @@ Our central finding is that robotic world-model quality scales predictably with 
 We deploy RoboJEPA on real and simulated robots, planning toward a single goal image that defines the final state of the environment. Across two robot platforms, we perform planning in over 50,000 evaluation episodes. We keep the planning hyperparameters fixed for each robot, varying only the planning horizon for harder tasks. We perform planning on a set of real world manipulation tasks that include grasping, lifting, and pick-and-place. In simulation, our planning spans tasks of increasing difficulty from reaching to object pushing. We observe an improvement trend in the success rate on the real robot as we increase the model size. Qualitatively, we also observe that the behavior of the planning policies changes as the model grows: for example, in object-manipulation tasks, only models with 2B parameters or more keep the gripper closed after grasping to complete the task, while smaller models often accidentally open it, dropping the object.
 
 Finally, to support open research and reproducibility, we release all model checkpoints together with the training and robot-deployment code. To the best of our knowledge, this is the first work to establish compute- optimal scaling laws for action-conditioned robotic world models trained on large-scale, multi-embodiment real robot data, and the first scaling law for JEPA with verified extrapolation. We also train the largest JEPA predictor to date, at 8B parameters.
+
+![Figure 2](../../figures/meta/robojepa/figure-01.png)
+
+Figure 2 World-model imagination improves with scale. Decoded imagination rollouts on an AgiBot episode for RoboJEPA at 0.3B, 2B, and 8B parameters, compared against the ground-truth (GT) video (bottom row). Each row shows the same rollout sampled at equal-time steps; larger models track the true dynamics and preserve object and contact detail markedly better . All world models share the same encoder (V-JEPA 2.1-G) and decoder.
+
+p. 2
+
+![Figure 3](../../figures/meta/robojepa/figure-02.png)
+
+Figure 3 RoboJEPA training. The frozen V-JEPA 2.1 encoder f (Mur-Labadia et al., 2026) maps the input multiview frames x(1:V )
+
+p. 4
+
+![Figure 5](../../figures/meta/robojepa/figure-03.png)
+
+Figure 5 World-model scaling laws. Out-of-distribution forward-prediction L1 error versus training compute for Robo- JEPA models from 22M to 8B parameters (color), evaluated on a real-robot DROID holdout and simulated RoboCasa scenes.
+
+p. 8
+
+![Figure 10](../../figures/meta/robojepa/figure-04.png)
+
+Figure 10 Real-world deployment on DROID. Success rates across model sizes for three manipulation tasks; the dashed line shows their average.
+
+p. 12

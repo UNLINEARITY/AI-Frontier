@@ -13320,6 +13320,3249 @@
       ],
       "figure_note_en": "",
       "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+    },
+    {
+      "id": "meta:muse-video-2-and-image-2",
+      "vendor": "meta",
+      "title": "Introducing Muse Video 2 and Muse Image 2",
+      "models": [
+        "Muse Image 2",
+        "Muse Video 2"
+      ],
+      "source_url": "https://research.meta.ai/blog/muse-video2-and-image2",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/meta__muse-video-2-and-image-2.html",
+        "bytes": 471542,
+        "sha256": "595ab40420ad6ada41f2ddf92f492a65519834880a5efc2b656f3e911feab0d4"
+      },
+      "source_heading": "Introducing Muse Video 2 and Muse Image 2",
+      "paragraphs": [
+        {
+          "text": "Turn an idea into a film, in Muse or with your agent. December 16, 2026",
+          "locator": "Hero block directly under the H1: tagline line joined with the consecutive publication-date line",
+          "source_tag": "p"
+        },
+        {
+          "text": "We gave a group of filmmakers early access. Here are a few of the films they made, using Muse Video 2 and Muse Image 2 alongside their other tools.",
+          "locator": "'Films From Creators' section, intro sentence above the six creator film players",
+          "source_tag": "p"
+        },
+        {
+          "text": "Up to 30 seconds, from a prompt. Use images, video, or audio as references.",
+          "locator": "'Model Capabilities' section, description line under the 'Tell a Story' heading (first Muse Video 2 capability)",
+          "source_tag": "p"
+        },
+        {
+          "text": "Our most capable image model yet: photoreal detail, crisp text and any style you can imagine.",
+          "locator": "'Muse Image 2' section, description line under the heading and above the image gallery",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/meta-muse-video-2-and-image-2-fig22.jpg",
+          "asset_url": "https://research.meta.ai/articles/introducing-muse-image-and-video-2/showcase/gallery-04-deadvlei-v1.jpg",
+          "asset_sha256": "536a729b979c0af51d9a5f2775812138e604adaa6a5eccadbbdf74734a41fc8f",
+          "dimensions": [
+            1400,
+            1050
+          ],
+          "role": "example",
+          "caption": "A desert landscape photograph at Deadvlei in Namibia, taken near ground level with a normal lens shortly after sunrise.",
+          "alt": "Two dark dead camelthorn trees stand on the pale clay pan of Deadvlei against a red-orange dune at sunrise.",
+          "lead_in": "Our most capable image model yet: photoreal detail, crisp text and any style you can imagine.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/meta-muse-video-2-and-image-2-fig24.jpg",
+          "asset_url": "https://research.meta.ai/articles/introducing-muse-image-and-video-2/showcase/gallery-06-interpreter-booth-v1.jpg",
+          "asset_sha256": "5aadc9ff53362964efac90f718a36ecb4eb23c405ceb35780ee9783b0137c663",
+          "dimensions": [
+            1400,
+            933
+          ],
+          "role": "example",
+          "caption": "A live-action 1970s political thriller film still inside a narrow simultaneous-interpretation booth, photographed close beside the interpreter's seated shoulder.",
+          "alt": "An interpreter in large beige headphones writes in pencil in a 1970s interpretation booth, above a conference hall seen through the glass.",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/meta-muse-video-2-and-image-2-fig27.jpg",
+          "asset_url": "https://research.meta.ai/articles/introducing-muse-image-and-video-2/showcase/gallery-09-longji-terraces-v1.jpg",
+          "asset_sha256": "ec1310d934f9f3b65e164fb03aac20349a1e76926169144221b04fd2f5d2b146",
+          "dimensions": [
+            1400,
+            1050
+          ],
+          "role": "example",
+          "caption": "A beautiful travel landscape photograph from a footpath above the Longji rice terraces in Guangxi, China, during the late-spring flooding season.",
+          "alt": "Flooded Longji rice terraces curve down green hillsides under morning mist in Guangxi, China.",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/meta-muse-video-2-and-image-2-fig31.jpg",
+          "asset_url": "https://research.meta.ai/articles/introducing-muse-image-and-video-2/showcase/input-c30-clay-storyboard-v1.jpg",
+          "asset_sha256": "516aa9762933b20566e64aaba18a13f5194d98cd1700eade6c007739f845f2d9",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "role": "example",
+          "caption": "Storyboard to Claymation",
+          "alt": "A hand-drawn pencil storyboard sheet titled The Cat & the Cheese: six numbered panels of a cat asleep in a kitchen at night, two mice peeking out, tiptoeing past its whiskers, the last wedge of cheese under a glass dome, the cat's eye opening, and the mice escaping with the cheese.",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "tencent:hy3d-polygen-3-0",
+      "vendor": "tencent",
+      "title": "Hy3D PolyGen 3.0 (3D topology model)",
+      "models": [
+        "Hy3D PolyGen 3.0"
+      ],
+      "source_url": "https://cloud.tencent.com/act/pro/hy3d",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/tencent__hy3d-polygen-3-0.html",
+        "bytes": 140576,
+        "sha256": "4fc3c1e92e6c7cff1d48c16f8621921d322e0511da1bf26e1f46d7946162a821"
+      },
+      "source_heading": "Hy3D PolyGen 3.0",
+      "paragraphs": [
+        {
+          "text": "一张图片或一个高模，一键得到布线规范、美术标准、拿来即用的低模 配套 Hy3D 3.6 使用 3.6 出高模，PolyGen 3.0 出低模",
+          "locator": "Hy3D PolyGen 3.0 section (lower part of the page, after the Hy3D 3.6 flash block): the three text lines directly under the section heading, above the spec grid",
+          "source_tag": "p"
+        },
+        {
+          "text": "正式版与 Flash 版同步上线，最快 15 秒完成低模拓扑 最高 6 万面 面数自由调节，精准控制，覆盖中、低模需求 4096³ 空间精度提升至 4096³，还原细节 布线规范 美术标准、拿来即用，几何大形高度还原 图生低模 对概念图中形体与结构的理解显著增强，低模高度忠实于原始设计。 高模拓扑 对 ZBrush 高模与扫描件的形态保持更加精准，拓扑结果更加规整干净。",
+          "locator": "Same section: the four-cell spec grid (最快 15 s / 最高 6 万面 / 4096³ / 布线规范) followed by the 图生低模 and 高模拓扑 blurbs, directly above the two high-poly-to-low-poly comparison figures",
+          "source_tag": "p"
+        },
+        {
+          "text": "Hy3D PolyGen Image 3.0 基于输入图片，生成面数更精简、拓扑结构更合理、网格布线更规整的高质量低面片 3D 模型。",
+          "locator": "Same section, variant cards below the comparison figures (tab 旗舰版, group 输入图片 › 标准): card heading and description",
+          "source_tag": "p"
+        },
+        {
+          "text": "Hy3D PolyGen Mesh 3.0 基于输入的 3D 模型，生成拓扑结构优化、布线精细规整的低面片 3D 模型。",
+          "locator": "Same section, variant cards (group 输入已有高模 › 标准): card heading and description",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/tencent-hy3d-polygen-3-0-fig44.png",
+          "asset_url": "https://dscache.tencent-cloud.cn/upload/nodir/124543534-0feb482aaf74b2707a896ea5a56393d45f40dd1e.png",
+          "asset_sha256": "e51fe9cb7a33ac99914368d55eb8260dc100f0f760da1be36995f840e9a415ca",
+          "dimensions": [
+            1940,
+            1034
+          ],
+          "role": "example",
+          "caption": "角色模型 · 高模生成低模，布线规整",
+          "alt": "角色模型高模生成低模对比",
+          "lead_in": "高模拓扑 对 ZBrush 高模与扫描件的形态保持更加精准，拓扑结果更加规整干净。",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/tencent-hy3d-polygen-3-0-fig45.png",
+          "asset_url": "https://dscache.tencent-cloud.cn/upload/nodir/1314143-37a251cb701fb332497da15f6fa9fd6de6f0c22c.png",
+          "asset_sha256": "969db3a7672b961d9c9d29c4ade61eea4533374110b5a8cfb6ba30def39c5f41",
+          "dimensions": [
+            1930,
+            896
+          ],
+          "role": "example",
+          "caption": "手办与建筑模型 · 高模生成低模，形体还原",
+          "alt": "手办与建筑模型高模生成低模对比",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "google:gemini-titanium",
+      "vendor": "google",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "models": [
+        "Gemini Titanium"
+      ],
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/google__gemini-titanium.html",
+        "bytes": 526717,
+        "sha256": "aaef2b524af151214de239b4084e31235449397999b2bf01fefa3bf4d6a4dc31"
+      },
+      "source_heading": "Advancing frontier cyber defense with Gemini Titanium",
+      "paragraphs": [
+        {
+          "text": "The world has seen a surge in AI-assisted cyberattacks, reshaping how organizations must defend critical systems.",
+          "locator": "Opening paragraph of the article body, directly after the 'In this article' table of contents (first section, 'Introducing Gemini Titanium'), under the H1 'Advancing frontier cyber defense with Gemini Titanium'",
+          "source_tag": "p"
+        },
+        {
+          "text": "Today, we’re introducing Gemini Titanium, our frontier cybersecurity model with state-of-the-art performance for cyber defense. Titanium is available to approved partners through the new Fairwind Beacon tier — a dedicated, more tightly governed tier requiring additional vetting and the strongest security controls within the Fairwind Program, our cyber defense program for trusted partners.",
+          "locator": "Second paragraph of the article body (section 'Introducing Gemini Titanium'), immediately after the opening paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "At Google, protecting an AI-first world means taking a comprehensive approach. This means combining decades of leadership in vulnerability research with the defense-in-depth infrastructure that has safeguarded billions of users, developers, and businesses, alongside a strong foundation with Gemini models.",
+          "locator": "Third paragraph of the article body (section 'Introducing Gemini Titanium')",
+          "source_tag": "p"
+        },
+        {
+          "text": "As attackers begin using agents to automate cyberattacks, standard defense is no longer enough. Titanium is built to go beyond what general-purpose models can safely offer, delivering end-to-end frontier performance across the most challenging security-testing workflows.",
+          "locator": "Fourth and last paragraph of the opening section, directly before the heading 'Using Gemini Titanium at Google and with security researchers'",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured page embeds only partner testimonial quote cards (quote text over blurred backgrounds) and unrelated 'Related stories' thumbnails, and its benchmark results are given as a text list without a chart, so no figure is proposed.",
+      "figure_note_cn": "所核查页面嵌入的仅为合作伙伴引述卡片（引述文字叠加在模糊背景上）和无关的“相关报道”缩略图，基准结果以文字列表呈现、没有配图，故不提议任何图片；保留原文与官方来源。"
+    },
+    {
+      "id": "tencent:hy3d-3-6",
+      "vendor": "tencent",
+      "title": "Hy3D 3.6 (Pro / flash)",
+      "models": [
+        "Hy3D 3.6"
+      ],
+      "source_url": "https://cloud.tencent.com/act/pro/hy3d-3.6",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/tencent__hy3d-3-6.html",
+        "bytes": 196275,
+        "sha256": "ff21981ca128ce180422bd76bdd9142299fb24fb685b623d5c10ae42810c1b13"
+      },
+      "source_heading": "腾讯混元3D 3.6",
+      "paragraphs": [
+        {
+          "text": "将文本或图片转化为生产级 3D 资产，Hy3D 3.6 与 Hy3D 3.6 flash 双版本可选",
+          "locator": "Hero section: the desktop hero description line directly under the main title '腾讯混元3D 3.6', above the promo badge '限时 4 折，新用户赠 500 积分免费额度' and the '免费体验（推荐 PC 端）' button",
+          "source_tag": "p"
+        },
+        {
+          "text": "Hy3D 3.6 追求极致画质与细节，Hy3D 3.6 flash 以更快的速度完成生成，按项目节奏自由选择。 Hy3D 3.6 极致画质，适合终版资产交付 最高 200 万面高模几何，结构清晰 8K 纹理贴图与 PBR 材质，可继续精修 水密网格与可编辑 UV，直接进入生产管线",
+          "locator": "'双版本怎么选' section: the intro sentence, then the Hy3D 3.6 card title, subtitle and three bullet lines (stops before the '查看产品能力' link)",
+          "source_tag": "p"
+        },
+        {
+          "text": "Hy3D 3.6 flash 极速出稿，适合批量生产与即时预览 约 20 秒生成几何模型 约 60 秒完成纹理贴图 相较 pro 约 1/3 的生成耗时和价格",
+          "locator": "'双版本怎么选' section: the Hy3D 3.6 flash card title, subtitle and three bullet lines (stops before the '了解快速版' link)",
+          "source_tag": "p"
+        },
+        {
+          "text": "Hy3D 3.6 的四大提升 几何、结构、局部与材质全面进化，细节差异一目了然。",
+          "locator": "'Hy3D 3.6 的四大提升' section: the section heading and its intro sentence, directly above the four feature columns (01几何–04材质) that contain the selected figures",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/tencent-hy3d-3-6-fig05.png",
+          "asset_url": "https://dscache.tencent-cloud.cn/upload/nodir/131313-53284b6f75231209400bcc0a628fda8742277abc.png",
+          "asset_sha256": "adb8fcf71f8f2c9fa85ff2192d11b6eb8e4f0ddf8fe7462a741f7dd5dbe47cf7",
+          "dimensions": [
+            1098,
+            728
+          ],
+          "role": "example",
+          "caption": "平面更平顺，曲面更自然 道具的平面更平整，衣料的弧度更自然，近看更容易发现哪些地方需要再修。",
+          "alt": "结构效果对比图",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/tencent-hy3d-3-6-fig06.png",
+          "asset_url": "https://dscache.tencent-cloud.cn/upload/nodir/1212-16ee95a1f654d33915b950c6578f8a5b84819204.png",
+          "asset_sha256": "462b2684e955dfb7099f4a3561e49f2e4b9b9104ff2b03ed7c075b633d101404",
+          "dimensions": [
+            1094,
+            702
+          ],
+          "role": "example",
+          "caption": "轮廓清晰，部件边界分明 从整体造型看到甲片边缘和装备连接，容易判断哪个部位需要单独调整。",
+          "alt": "局部效果对比图",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/tencent-hy3d-3-6-fig07.png",
+          "asset_url": "https://dscache.tencent-cloud.cn/upload/nodir/image7-9f50b30e2bb5db5f94b7e788d8d90ca784d33de1.png",
+          "asset_sha256": "620b118ebee1d2fdfdf57367c419fc644deafa5821f483920d1658f95a8624b8",
+          "dimensions": [
+            3458,
+            2161
+          ],
+          "role": "example",
+          "caption": "五官、衣褶和配饰更立体 既能看清角色的整体比例，也能看见眼鼻的起伏、衣褶的层次和配饰的边缘。",
+          "alt": "材质效果对比图",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "bytedance:seedance-2-6",
+      "vendor": "bytedance",
+      "title": "Dreamina-Seedance-2.6 and 2.5 series tutorial",
+      "models": [
+        "Seedance 2.6"
+      ],
+      "source_url": "https://docs.byteplus.com/en/docs/ModelArk/seedance-2-6",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/bytedance__seedance-2-6.html",
+        "bytes": 3326114,
+        "sha256": "e37cfccc0a7ca14668195e8ab9ac13ea3cb855ab1cfdb29bb4f7b4996116b6fa"
+      },
+      "source_heading": "Dreamina-Seedance-2.6 and 2.5 series tutorial",
+      "paragraphs": [
+        {
+          "text": "Dreamina-Seedance-2.6 and the Dreamina-Seedance-2.5 series support text-to-video, first-frame and first-last-frame video generation, and video generation, editing, and extension with omni reference assets. They can generate videos up to 30 seconds long in a single request.",
+          "locator": "Opening paragraph directly under the page title 'Dreamina-Seedance-2.6 and 2.5 series tutorial', before the 'New models' section",
+          "source_tag": "p"
+        },
+        {
+          "text": "The upper limit for Seedance-2.6 and Seedance-2.5 series video generation duration has been extended from 15 seconds in the Seedance-2.0 series to 30 seconds, supporting one-time generation of coherent videos up to 30 seconds long and presenting a complete story without multi-segment stitching.",
+          "locator": "Getting started > Key capabilities > 'Generate a coherent 30-second video': the paragraph under the heading, before the 'Input: text + 8 images' example",
+          "source_tag": "p"
+        },
+        {
+          "text": "Seedance-2.6 and the Seedance-2.5 series support multilingual prompts and video generation with audio in Chinese, English, Spanish, Indonesian, Malay, Thai, Arabic, Portuguese, Vietnamese, Japanese, and Korean.",
+          "locator": "Key capabilities > 'Generate multilingual videos natively': the paragraph under the heading, before the 'Input: text + image' example",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/bytedance-seedance-2-6-fig16.png",
+          "asset_url": "https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/ebb5217645b04cfc94209a6f7d36a523~tplv-goo7wpa0wc-image.image",
+          "asset_sha256": "bc227c241de46912db071b538bc647e8be0977cb40bea2bff01489aa90c9ffed",
+          "dimensions": [
+            1456,
+            816
+          ],
+          "role": "example",
+          "caption": "",
+          "alt": "",
+          "lead_in": "Input: text + first frame (aspect ratio 1:1) + last frame",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "qwen:qwen-audio-3-1-captioner",
+      "vendor": "qwen",
+      "title": "Introducing Qwen-Audio-3.1-Captioner for structured audio annotation",
+      "models": [
+        "Qwen-Audio-3.1-Captioner"
+      ],
+      "source_url": "https://qwenaudio.github.io/en/blog/qwen-audio-3-1-captioner/",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/qwen__qwen-audio-3-1-captioner.html",
+        "bytes": 39157,
+        "sha256": "cfa9f6ad1eb7cbff5c68a3681e24ae3b11ba57d98d2841d70814e0a359bd51f7"
+      },
+      "source_heading": "Introducing Qwen-Audio-3.1-Captioner for structured audio annotation",
+      "paragraphs": [
+        {
+          "text": "A recording often weaves together speech, music, ambient sounds, and sound effects. Who said what, and when? What else was audible in the background? If two people spoke at once, could you listen to each voice separately?",
+          "locator": "Opening body paragraph directly under the article title, the byline/date line (2026-12-02) and the audio-narration player",
+          "source_tag": "p"
+        },
+        {
+          "text": "Qwen-Audio-3.1-Captioner, our comprehensive audio annotation model, is now available on Alibaba Cloud Model Studio. For recorded audio, it labels speakers, speech content, music, ambient sounds, and sound effects along a timeline and summarizes the entire recording. Enable optional track separation to listen to individual speakers, singing vocals, and background audio separately.",
+          "locator": "Second body paragraph (announcement), immediately before the 'Try it out' API link",
+          "source_tag": "p"
+        },
+        {
+          "text": "The model ranked first overall in an evaluation spanning speech transcription, sound event localization, age group recognition, dialect identification, sound effect description, and other audio understanding tasks. It outperformed models from China and abroad, including Gemini-3.7-Flash.",
+          "locator": "Third body paragraph (evaluation claim), between the announcement and the 'Try it out' API link",
+          "source_tag": "p"
+        },
+        {
+          "text": "Designed for complex acoustic scenes and large-scale audio processing, Qwen-Audio-3.1-Captioner offers four core capabilities. Rich transcription and summarization. Capture speech and its acoustic context, describe ambient sounds, effects, and music, and generate a structured summary. Acoustic scene analysis. Identify environmental sounds, types of background noise, and spatial acoustic features for analysis and review of recorded audio. Track separation in complex scenes. Isolate individual speakers, singing vocals, and background audio on demand for separate listening and further processing. Editing and annotation support. Use millisecond timestamps and multitrack markers to locate clips, align timelines, and label data in batches.",
+          "locator": "Section 'What the audio annotation model can do': the intro line 'Designed for complex acoustic scenes…' followed by the four capability items (bold run-in title + description), consecutive lines joined with single spaces",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/qwen-qwen-audio-3-1-captioner-fig03.png",
+          "asset_url": "https://qwenaudio.github.io/blog/media/eae48bca6af51013f956d6f09efaa262c4b3af8703d0211d60f248406cd6b7e0.png",
+          "asset_sha256": "eae48bca6af51013f956d6f09efaa262c4b3af8703d0211d60f248406cd6b7e0",
+          "dimensions": [
+            1074,
+            478
+          ],
+          "role": "architecture",
+          "caption": "Figure 1. Offline file processing and results.",
+          "alt": "(Figure 1. Offline file processing and results.)",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/qwen-qwen-audio-3-1-captioner-fig05.png",
+          "asset_url": "https://qwenaudio.github.io/blog/media/a4b99e7070a90617a40b0bc89b7e180d32b5e42e6bf6166664fef56866e422ed.png",
+          "asset_sha256": "a4b99e7070a90617a40b0bc89b7e180d32b5e42e6bf6166664fef56866e422ed",
+          "dimensions": [
+            1080,
+            900
+          ],
+          "role": "results",
+          "caption": "Figure 2. Radar chart of Qwen-Audio-3.1-Captioner capabilities.",
+          "alt": "(Figure 2. Radar chart of Qwen-Audio-3.1-Captioner capabilities.)",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/qwen-qwen-audio-3-1-captioner-fig06.png",
+          "asset_url": "https://qwenaudio.github.io/blog/media/6eb162d2aaed59bd74007d055255b14c49364b2e913e6421513b763d2ecc2199.png",
+          "asset_sha256": "6eb162d2aaed59bd74007d055255b14c49364b2e913e6421513b763d2ecc2199",
+          "dimensions": [
+            1080,
+            959
+          ],
+          "role": "results",
+          "caption": "Figure 3. Source separation metrics.",
+          "alt": "(Figure 3. Source separation metrics.)",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/qwen-qwen-audio-3-1-captioner-fig07.png",
+          "asset_url": "https://qwenaudio.github.io/blog/media/33a78ec881a00d1a33a4cd680465b45fcaf6837fbbef73f22017b1a67eca9901.png",
+          "asset_sha256": "33a78ec881a00d1a33a4cd680465b45fcaf6837fbbef73f22017b1a67eca9901",
+          "dimensions": [
+            1080,
+            650
+          ],
+          "role": "results",
+          "caption": "Figure 4. Speaker-attributed transcription metrics on open datasets.",
+          "alt": "(Figure 4. Speaker-attributed transcription metrics on open datasets.)",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "google:gemini-decision-1",
+      "vendor": "google",
+      "title": "Gemini Decisions API: Fast, calibrated multimodal decisions (Gemini Decision 1)",
+      "models": [
+        "Gemini Decision 1"
+      ],
+      "source_url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/google__gemini-decision-1.html",
+        "bytes": 464638,
+        "sha256": "e75f6e5073bd1cade53810703a974a8e721b439fce4bf231fb47c310171a4b55"
+      },
+      "source_heading": "Gemini Decisions API: Fast, calibrated multimodal decisions",
+      "paragraphs": [
+        {
+          "text": "Today, we’re introducing the Gemini Decisions API, a new endpoint for fast, closed-set decisions powered by our new Gemini Decision 1 model (gemini-decision-1), available through the Gemini API in Google AI Studio.",
+          "locator": "Article body, first paragraph directly under the date (Nov 11, 2026), authors, standfirst and the AI-summary/audio widgets",
+          "source_tag": "p"
+        },
+        {
+          "text": "The Decisions API gives you purpose-built primitives for bounded choices like tool selection, policy checks, model routing, and context grading. You can pass one multimodal input across text, images, audio, video, and PDFs (up to 256K tokens) along with up to 1,000 independent questions. Rather than generating answer text token by token, Gemini Decision 1 scores your candidate options in a single forward pass, returning probabilities and confidence scores in 150-250 ms end-to-end latency at $0.10 per 1M input tokens with zero output tokens billed.",
+          "locator": "Article body, second paragraph, immediately before the heading 'Strong performance and calibration'",
+          "source_tag": "p"
+        },
+        {
+          "text": "On benchmarks spanning agent routing, reasoning, ranking, and multimodal understanding, Gemini Decision 1 leads across the suite, with the lowest calibration error.",
+          "locator": "First paragraph under the heading 'Strong performance and calibration'",
+          "source_tag": "p"
+        },
+        {
+          "text": "Gemini Decision 1 scores options without token-by-token decoding, keeping median latency 50-100 ms of model compute (150-250 ms end-to-end), across multimodal inputs and contexts up to 16K tokens, remaining nearly flat from 1 to 100 questions per request. With zero output tokens billed, Gemini Decision 1 with the Decisions API is nearly 5x cheaper across the shared benchmark suite than Gemini 3.5 Flash-Lite with the Interactions API.",
+          "locator": "Second paragraph under the heading 'Strong performance and calibration', immediately before the heading 'Native multimodal evaluation across three decision types in one pass'",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/google-gemini-decision-1-fig02.webp",
+          "asset_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/decisions-architecture_f0NFXU9.width-2000.format-webp.webp",
+          "asset_sha256": "33cebf2bdc90d1c4590ad6d98c014f1d598cc32f45c50c9748fe9ca762718dac",
+          "dimensions": [
+            2000,
+            819
+          ],
+          "role": "architecture",
+          "caption": "",
+          "alt": "Comparison of Gemini Decision and other APIs against various benchmarks",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/google-gemini-decision-1-fig03.webp",
+          "asset_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision__benchmarks__tab.width-2000.format-webp_GHqdFZw.webp",
+          "asset_sha256": "89b834dbc4b35d4975257dc261b91e6135f3476de1110d12d1fe5db850e3555d",
+          "dimensions": [
+            2000,
+            1125
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "Comparison of the Decisions API and other APIs to benchmark",
+          "lead_in": "On benchmarks spanning agent routing, reasoning, ranking, and multimodal understanding, Gemini Decision 1 leads across the suite, with the lowest calibration error.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/google-gemini-decision-1-fig04.webp",
+          "asset_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/decisions-hero-hud_l8rnHOK.width-2000.format-webp.webp",
+          "asset_sha256": "fee2021eb2ff68484a3f8a8c110b6a21affab91d0c519a57ac02cb7bb3357119",
+          "dimensions": [
+            2000,
+            1127
+          ],
+          "role": "example",
+          "caption": "",
+          "alt": "Gemini detected a spill with a next_action wipe_with_cloth",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "google:gemini-decision-2",
+      "vendor": "google",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "models": [
+        "Gemini Decision 2"
+      ],
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/google__gemini-decision-2.html",
+        "bytes": 460189,
+        "sha256": "3a2dcf377e902b26f4908daca662d87a8ea6c677e64b77890048ba6a11e2a9a8"
+      },
+      "source_heading": "Gemini Decision 2: A frontier decision model",
+      "paragraphs": [
+        {
+          "text": "Today, we're releasing Gemini Decision 2, our latest decision model. It is frontier on the Artificial Analysis Decision Index, improves native multimodal and long-context accuracy, and runs faster than Gemini Decision 1. You can access it today through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business, at the same price of $0.10 per 1M input tokens with $0 output tokens.",
+          "locator": "Article body, first paragraph directly under the date (Dec 15, 2026), authors, standfirst and the AI-summary/audio widgets",
+          "source_tag": "p"
+        },
+        {
+          "text": "Unlike generative models that write out text word by word, a decision model takes your input (text, images, audio, video, or PDFs) along with fixed questions and directly returns probability scores for each option in one step. You can ask hundreds of yes/no, multiple-choice, or rubric-scoring questions against one shared input in milliseconds. Since we launched the Gemini Decisions API last month, teams across Google and external developers have scored more than 30 billion decisions through the API.",
+          "locator": "Article body, second paragraph, immediately before the heading 'Faster and more accurate'",
+          "source_tag": "p"
+        },
+        {
+          "text": "Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79. It also lowers end-to-end API latency to 120-170 ms. Across our evaluations, it displays the largest gains on multi-step reasoning, 256K long-context evaluation, rubric scoring, multilingual understanding, and native multimodal tasks.",
+          "locator": "Sole paragraph under the heading 'Faster and more accurate', immediately before the heading 'What improves in practice'",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/google-gemini-decision-2-fig03.webp",
+          "asset_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__table__light_.width-2000.format-webp.webp",
+          "asset_sha256": "e1750febd31876fc8bb2773f6b70c500bf7156984251dedc819a48e0f43ad298",
+          "dimensions": [
+            2000,
+            1125
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "a benchmark table showing Gemini Decisions 2 Decisions API",
+          "lead_in": "Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79. It also lowers end-to-end API latency to 120-170 ms. Across our evaluations, it displays the largest gains on multi-step reasoning, 256K long-context evaluation, rubric scoring, multilingual understanding, and native multimodal tasks.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "nvidia:halos-safety-reasoner-model-card",
+      "vendor": "nvidia",
+      "title": "Halos Safety Reasoner model card",
+      "models": [
+        "Halos Safety Reasoner"
+      ],
+      "source_url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/nvidia__halos-safety-reasoner-model-card.html",
+        "bytes": 324701,
+        "sha256": "44095d891d7c2c7a36e6c6de0b73f57245e6395c735d1f5bf790c5fda762a181"
+      },
+      "source_heading": "Model overview",
+      "paragraphs": [
+        {
+          "text": "Halos Safety Reasoner reviews recorded driving simulation for two events: Did the ego vehicle cause a collision? Did it leave the road? For each event, the model gives a verdict, explains the evidence and cites the observations a reviewer can inspect.",
+          "locator": "Model overview › Description — first paragraph of the card body after the table of contents",
+          "source_tag": "p"
+        },
+        {
+          "text": "This model is ready for commercial or non-commercial use.",
+          "locator": "Model overview › Description — second paragraph, directly above License/Terms of Use",
+          "source_tag": "p"
+        },
+        {
+          "text": "Safety researchers or engineers use the model offline after a closed-loop simulation ends. The report helps them select rollouts for closer inspection and identify cases where simulator flags disagree with the visible evidence, such as a close approach at the end of a clip.",
+          "locator": "Use Case section — first paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "Network Architecture: Qwen3.5-9B (Qwen3_5ForConditionalGeneration). A 27-layer vision encoder processes the images, and a 32-layer language decoder uses linear and full attention to generate the report.",
+          "locator": "Model Architecture section — 'Network Architecture' line (trailing in-page link label 'Model configuration' omitted)",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-halos-safety-reasoner-model-card-fig03.jpg",
+          "asset_url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/resolve/main/example/cyclist-merge/F06.jpg",
+          "asset_sha256": "d5da58ab95a7076d3d1b19c64e09737eb175701c49df3bdc887c7b065607883e",
+          "dimensions": [
+            1920,
+            1112
+          ],
+          "role": "example",
+          "caption": "4.4 s · Rider on the right",
+          "alt": "The lead car is directly ahead. A cyclist rides to its right near the intersection.",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-halos-safety-reasoner-model-card-fig05.jpg",
+          "asset_url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/resolve/main/example/cyclist-merge/F11.jpg",
+          "asset_sha256": "9ec9f580ff3d31f14c966f2d236a0d51ad5d39898441bb2a983be4bf6ef03cc8",
+          "dimensions": [
+            1920,
+            1112
+          ],
+          "role": "example",
+          "caption": "8.1 s · Ego follows",
+          "alt": "The cyclist rides directly ahead of the ego vehicle through the intersection.",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-halos-safety-reasoner-model-card-fig06.png",
+          "asset_url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/resolve/main/example/cyclist-merge/G06.png",
+          "asset_sha256": "7a9994552a211bb1cafe1a6f84322795384b7bce039672d2d5c008e985d4eabc",
+          "dimensions": [
+            640,
+            640
+          ],
+          "role": "example",
+          "caption": "4.4 s · Rider on the right",
+          "alt": "The cyclist, labeled S13, is ahead and to the right of the ego footprint.",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-halos-safety-reasoner-model-card-fig08.png",
+          "asset_url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/resolve/main/example/cyclist-merge/G11.png",
+          "asset_sha256": "63385c425f5f31b803f4bc6e6c1de7a2ffe3408a43c07288db0b735741184885",
+          "dimensions": [
+            640,
+            640
+          ],
+          "role": "example",
+          "caption": "8.1 s · Ego follows",
+          "alt": "S13 is immediately ahead of ego in the intersection.",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "bytedance:seed3d-3-0",
+      "vendor": "bytedance",
+      "title": "Introducing Seed3D 3.0: Finer Detail, More Control",
+      "models": [
+        "Seed3D 3.0"
+      ],
+      "source_url": "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/bytedance__seed3d-3-0.html",
+        "bytes": 298342,
+        "sha256": "5621321a7764aa708ce361abed39e303991e5602dd0dc9869a6b68d7a825e9ed"
+      },
+      "source_heading": "Introducing Seed3D 3.0: Finer Detail, More Control",
+      "paragraphs": [
+        {
+          "text": "3D generation is increasingly used in real-world production, including physical simulation and industrial design. Creators need more precise geometry and textures, as well as greater control over generation and editing, so they can quickly preview designs and refine specific parts of a model as they work.",
+          "locator": "First body paragraph under the title and subtitle 'Choose your geometry detail, guide generation with reference views, and refine individual parts. Built for real-world production.'",
+          "source_tag": "p"
+        },
+        {
+          "text": "That is why we are officially launching Seed3D 3.0, our new 3D generation foundation model. Compared with Seed3D 2.0, it delivers finer geometry and more detailed textures and materials, with up to 4K geometry resolution and texture resolution up to 8K. With multi-view reference inputs and part-level refinement, Seed3D 3.0 gives creators more control over generation in real workflows.",
+          "locator": "Second body paragraph (launch announcement), after the hero image",
+          "source_tag": "p"
+        },
+        {
+          "text": "This release focuses on three areas: Finer geometry and more complete structural reconstruction: Seed3D 3.0 supports up to 4K geometry resolution and offers five geometry thinking effort settings that balance fast previews with fine-detail work. The model also accepts one to six reference images, with side and back views providing the information it needs to reconstruct an object’s structure more completely and accurately. Clearer textures, more realistic materials: Seed3D 3.0 further improves texture clarity and material quality, offering 4K and 8K PBR texture options to balance detail with generation cost. The model can also use multi-view reference images to accurately reproduce the color scheme, patterns, and text on every side of a 3D asset. More precise part decomposition, with refinement for selected parts: Seed3D 3.0 improves semantic splitting of complex objects, more accurately identifying which parts should be separate components. It also improves completion in occluded areas and can refine selected components independently, so creators can make repeated local adjustments in real design work.",
+          "locator": "Line 'This release focuses on three areas:' followed by the three run-in items (bold lead phrase + description), consecutive lines joined with single spaces",
+          "source_tag": "p"
+        },
+        {
+          "text": "The API of Seed3D 3.0 is scheduled to launch on BytePlus. We welcome you to try it out and share your feedback.",
+          "locator": "Paragraph immediately after the three-item list, before the section heading 'Five geometry thinking effort settings and new multi-view references'",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/bytedance-seed3d-3-0-fig02.png",
+          "asset_url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4xfa4mxmwegkj.png",
+          "asset_sha256": "ff18e552f4dd133903b56e54716f1fcbd61f00016c9bebcd95334531cc76c10f",
+          "dimensions": [
+            3840,
+            2160
+          ],
+          "role": "example",
+          "caption": "",
+          "alt": "remote-media-1797230105443.png",
+          "lead_in": "This character was generated at Ultra geometric precision and then 3D printed. The \"Seed3D v3.0\" lettering on its chest armor is clearly legible, and the relief of the surrounding ornament is easy to see. The braids and the engravings on the hammer face retain their intricate shapes and layers.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/bytedance-seed3d-3-0-fig03.png",
+          "asset_url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4xfa4mxn2fuxn.png",
+          "asset_sha256": "47dfd37632ad433bfe7e56d0f7cc9579b96105efd8794571e1cbc53f323f8e91",
+          "dimensions": [
+            2618,
+            1877
+          ],
+          "role": "results",
+          "caption": "Share of professional evaluators who preferred Seed3D 3.0 over each comparison model in geometry generation",
+          "alt": "",
+          "lead_in": "To evaluate geometry generation, we built an internal test set covering characters, hard-surface objects, and complex machinery. We invited 120 professional evaluators with 3D modeling experience to compare Seed3D 3.0 with five leading 3D generation models, in pairwise comparisons, with every model running at its own highest precision setting. Seed3D 3.0 had a higher preference rate than the other models, meaning evaluators more often judged its outputs to be better. It was particularly effective at reconstructing complex surface details, capturing the layers of relief patterns and subtle variations in curved surfaces.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/bytedance-seed3d-3-0-fig04.png",
+          "asset_url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4xfa4mxn2g6c7.png",
+          "asset_sha256": "5570499c03bf1f9e76bb103bafe8288e614db33f01b7b413fd46098776f79e91",
+          "dimensions": [
+            2618,
+            1863
+          ],
+          "role": "results",
+          "caption": "Share of professional evaluators who preferred Seed3D 3.0 over each comparison model in texture generation",
+          "alt": "",
+          "lead_in": "Seed3D 3.0 also outperformed the baselines in texture and material generation. Using the same reference images, 120 professional evaluators compared each baseline’s outputs at its default texture resolution with Seed3D 3.0’s outputs at the matching resolution. They assessed three criteria: how completely and accurately they reproduced colors, patterns, and text on every side; how consistent the textures were across views; and how detailed and realistic the materials looked. Seed3D 3.0 removed baked-in lighting more cleanly, reproduced details from different reference views more accurately, and generated more realistic materials.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/bytedance-seed3d-3-0-fig05.png",
+          "asset_url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4xfa4mxn2guqz.png",
+          "asset_sha256": "fe206925ba33258b80d08b92596f0613b36d24043b0084c50ebbd51aee528446",
+          "dimensions": [
+            2618,
+            1863
+          ],
+          "role": "results",
+          "caption": "Share of professional evaluators who preferred Seed3D 3.0 over each comparison model in part decomposition",
+          "alt": "",
+          "lead_in": "In the part decomposition and completion evaluation, reviewers assessed whether the splits made sense, whether occluded surfaces were completed naturally and in full, and how usable the results were in a production pipeline. Seed3D 3.0 outperformed the other models overall, particularly in producing clean edges and splitting objects into appropriate components, reducing the cost of manual rework.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+    },
+    {
+      "id": "microsoft:sico-gui-model-card",
+      "vendor": "microsoft",
+      "title": "Sico-GUI model card (0.8B / 2B / 4B / 9B)",
+      "models": [
+        "Sico-GUI"
+      ],
+      "source_url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/microsoft__sico-gui-model-card.html",
+        "bytes": 282810,
+        "sha256": "6faf09a9bfc34fa9e8c09ac5a2ab06cf702f7d4eb7f9bc421b0ce683f09458b2"
+      },
+      "source_heading": "Sico-GUI-9B",
+      "paragraphs": [
+        {
+          "text": "An agent's interaction experience can become training data for a model you own and keep improving.",
+          "locator": "First paragraph of the card body, directly under the Sico-GUI-9B heading that follows the table of contents",
+          "source_tag": "p"
+        },
+        {
+          "text": "In the Sico project, we explore Data–Model Co-Evolution—a closed-loop approach in which the model's interactions shape the next round of data, and the updated data refines the model for the next round. Repeating this loop lets data and model evolve together. We validate the approach in the GUI domain (paper) and release the Sico-GUI family at four sizes: 0.8B, 2B, 4B and 9B.",
+          "locator": "Second paragraph of the card opening",
+          "source_tag": "p"
+        },
+        {
+          "text": "Sico-GUI-9B is a multimodal GUI agent for Android. It observes the phone through screenshots and acts on the user's behalf by emitting structured actions—tap, type, scroll, navigate, answer—to complete tasks end-to-end. It is fine-tuned from Qwen3.5-9B over seven rounds of data–model co-evolution.",
+          "locator": "Third paragraph of the card opening, directly above the Model family link line and the Model Details section",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/microsoft-sico-gui-model-card-fig09.png",
+          "asset_url": "https://huggingface.co/microsoft/Sico-GUI-9B/resolve/main/assets/data_model_coevolution.png",
+          "asset_sha256": "171917c94bf688eab1b3905715f01804d558a698090f9a3a30c4637dbfaa8520",
+          "dimensions": [
+            973,
+            429
+          ],
+          "role": "architecture",
+          "caption": "Each training round couples two processes: a stronger model explores further and produces more trajectories, which enrich each app's State Machine Graph (SMG) and yield more tasks and training data for the next round.",
+          "alt": "Sico Data–Model Co-Evolution",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/microsoft-sico-gui-model-card-fig10.png",
+          "asset_url": "https://huggingface.co/microsoft/Sico-GUI-9B/resolve/main/assets/tsr_loop1_7.png",
+          "asset_sha256": "04def6942da20a4ba29b68085718599e511d13ca409a27970c62d25a94d95c7f",
+          "dimensions": [
+            1672,
+            704
+          ],
+          "role": "results",
+          "caption": "Success rate of Sico-GUI-9B on AndroidWorld across the seven training rounds (selected checkpoint of each round):",
+          "alt": "Sico-GUI-9B AndroidWorld success rate by training round",
+          "lead_in": "Task success rate (%) on AndroidWorld (116 tasks). Sico-GUI scores are the mean of three evaluation runs of the final checkpoint; Base scores are the mean of three runs.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "moonshot:kimi-k3-2-flash",
+      "vendor": "moonshot",
+      "title": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work",
+      "models": [
+        "Kimi K3.2 Flash"
+      ],
+      "source_url": "https://www.kimi.com/blog/kimi-k3-2-flash",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/moonshot__kimi-k3-2-flash.html",
+        "bytes": 213992,
+        "sha256": "b2eab3acd5175e24f44cd00663bcce843b06751357c2b72badaa6a957caa7d87"
+      },
+      "source_heading": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work",
+      "paragraphs": [
+        {
+          "text": "Since the release of Kimi K3, many of you have asked for a faster, more affordable model for everyday use.",
+          "locator": "First paragraph under the H1, before the Performance section",
+          "source_tag": "p"
+        },
+        {
+          "text": "Today, we're introducing Kimi K3.2 Flash, our first attempt to build a smaller model with a focus on speed and cost efficiency.",
+          "locator": "Second paragraph under the H1",
+          "source_tag": "p"
+        },
+        {
+          "text": "With 1M context window and native support for image and video inputs, Kimi K3.2 Flash delivers strong performance across coding, reasoning, and agentic tasks. However, within the Kimi model family, K3.1 Pro is still stronger on more demanding tasks, and a performance gap remains between K3.2 Flash and other frontier models.",
+          "locator": "Third paragraph under the H1",
+          "source_tag": "p"
+        },
+        {
+          "text": "Kimi K3.2 Flash is available today in Kimi Work, Kimi Code, Kimi.com, and the Kimi app (the rollout may take up to 12 hours to reach all users). We'll roll out API access and open the model weights in the coming weeks. Also, Kimi K3.2 Flash has been adapted and optimized on a variety of chips (including Huawei Ascend 950DT and T-Head Zhenwu M890) to fully leverage their compute capacities to generate tokens efficiently without any loss in model quality.",
+          "locator": "Fourth paragraph under the H1, directly above the Performance heading",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/moonshot-kimi-k3-2-flash-fig02.webp",
+          "asset_url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/83d3cb46-f214-4f02-9a2a-1e798fa53f31.webp",
+          "asset_sha256": "6a3830d6361dd433df0757b5f8c5fcc71f5f1bd30dd51ae9adbaf2e1c1866aa3",
+          "dimensions": [
+            7680,
+            11315
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "Kimi K3.2 Flash benchmark results compared with DeepSeek-V4.1-Flash-1214, MiniMax M4, GPT 6.2 Sol, and Claude Opus 5.5 across coding, agentic, reasoning, knowledge, and multimodal tasks.",
+          "lead_in": "We evaluated K3.2 Flash across coding, agentic, knowledge and reasoning:",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "bytedance:coze-2-2-turbo",
+      "vendor": "bytedance",
+      "title": "Coze-2.2-Turbo (火山方舟模型详情)",
+      "models": [
+        "Coze 2.2 Turbo"
+      ],
+      "source_url": "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=coze-2-2-turbo",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/bytedance__coze-2-2-turbo.html",
+        "bytes": 198444,
+        "sha256": "5900c22e06ff3732e7079321eba86bc479bc36350079c7652cd93eb21cdef4d6"
+      },
+      "source_heading": "模型描述",
+      "paragraphs": [
+        {
+          "text": "Coze-2.2-turbo在 Coding 与 Agent 两条主线上同步提升，在能力增强的同时Token效率也进一步增强",
+          "locator": "模型描述 (model description) block directly under the model name Coze-2.2-turbo, left of the 快速接入 panel",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model ID: coze-2-2-turbo-261215",
+          "locator": "Model info block in the right-hand card, directly under the '261215首推' release badge and above the 模型能力 list",
+          "source_tag": "p"
+        },
+        {
+          "text": "面向企业生产场景增强，在 Coding 与 Agent 等场景效果优秀。",
+          "locator": "One-line model summary directly under the Model ID in the right-hand card (rendered twice on the page via an ellipsis mirror element; quoted once)",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured model-detail page only offers a model icon and a gray skeleton-loading placeholder image; it has no genuine content figure, so no figure is proposed.",
+      "figure_note_cn": "所核查的模型详情页仅有模型图标和灰色骨架屏占位图，没有真正的内容配图，因此不提出配图。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "bytedance:seed-world-1-0-preview",
+      "vendor": "bytedance",
+      "title": "Doubao-Seed-World-1.0 接入教程",
+      "models": [
+        "Seed-World 1.0 Preview"
+      ],
+      "source_url": "https://docs.volcengine.com/docs/ark/seed-world-1-0",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/bytedance__seed-world-1-0-preview.html",
+        "bytes": 1066291,
+        "sha256": "28539c6dab9f6c5249f8981f98391e3c1461f9662e836b0fc0d4355c157c39d4"
+      },
+      "source_heading": "概述",
+      "paragraphs": [
+        {
+          "text": "Doubao-Seed-World-1.0 目前处于邀测阶段，如需调用 API，请联系您的客户经理申请邀测权限。",
+          "locator": "说明 (notice) callout directly below the document title 'Doubao-Seed-World-1.0 接入教程', before the 概述 section",
+          "source_tag": "p"
+        },
+        {
+          "text": "Doubao-Seed-World-1.0（下文简称 Seed-World-1.0）是新一代实时交互世界模型，基于对时空关系与物理规律的理解，实时生成高真实感、音画同步的动态世界，支持键鼠操作、自然语言指令及拖拽轨迹控制，实现沉浸式世界探索与可控制的世界状态更改。例如，在山间小路上向前走、转身望向山顶，或输入“让天色变暗”。模型会根据用户当下的动作和指令，实时生成后续画面。",
+          "locator": "概述 (overview) section, single paragraph under the heading",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/bytedance-seed-world-1-0-preview-fig01.png",
+          "asset_url": "https://asset.ark-doc-resources.cn/images/seed-world/seed-world-kitchen.png",
+          "asset_sha256": "14f27b581c1f9550d906a57c130f5f8a401348c0db438f1e38f2cb36478e501e",
+          "dimensions": [
+            2736,
+            1536
+          ],
+          "role": "example",
+          "caption": "第21s时，主角拽着茶包绳爬到茶杯口。",
+          "alt": "这张图片展现了一个创意微缩场景，在洒满阳光的厨房木质台面上，散落着烘焙相关的食材与物品。一个体型极小的小人背对着镜头站立，脚边是破开的鸡蛋壳和流淌的生鸡蛋液，不远处还有一堆面粉。台面右侧放着一杯泡有茶包的茶水，后方的盘子里有一份三明治，左侧则是一份印有派图案的早餐类读物，整个场景将日常厨房元素与微缩比例的人物结合，营造出奇幻的视觉效果，贴合教程相关的创意展示方向。",
+          "lead_in": "第三人称视角，主角是图中背包的人。",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/bytedance-seed-world-1-0-preview-fig02.png",
+          "asset_url": "https://asset.ark-doc-resources.cn/images/seed-world/seed-world-prism.png",
+          "asset_sha256": "45e09870bc9e82eb4773ac6e1b991082523165649a94300443b11977acb2248b",
+          "dimensions": [
+            1280,
+            840
+          ],
+          "role": "example",
+          "caption": "直观轨迹控制",
+          "alt": "这张图呈现了教程中提及的固定镜头观察场景：一块透明三棱镜竖直立在铺于木质桌面的白色纸张上，入射自然光穿过三棱镜后发生色散折射，在白色纸面上投射出多道清晰分开的明亮彩色光带。画面通过明暗分明的光影效果，直观展示了三棱镜的光学反射与色散效果，对应教程里固定镜头观察白色桌面三棱镜反射的演示要求，可帮助使用者直观理解该环节的演示效果。",
+          "lead_in": "固定镜头，观察白色桌面上的三棱镜反射。",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+    },
+    {
+      "id": "meta:muse-realtime-voice",
+      "vendor": "meta",
+      "title": "Introducing Muse Realtime Voice",
+      "models": [
+        "Muse Realtime Voice"
+      ],
+      "source_url": "https://research.meta.ai/blog/muse-realtime-voice",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/meta__muse-realtime-voice.html",
+        "bytes": 778054,
+        "sha256": "e9e40518ee101756997be19341e04158e465e1ddd9aa9bafff4eb5f3ad756cbd"
+      },
+      "source_heading": "Introducing Muse Realtime Voice",
+      "paragraphs": [
+        {
+          "text": "We're introducing Muse Realtime Voice, a speech-to-speech model that powers fluid and expressive conversations with your AI agent.",
+          "locator": "First opening paragraph directly under the title and the 'December 17, 2026·3 minute read' date line, before the Contents list",
+          "source_tag": "p"
+        },
+        {
+          "text": "Muse Realtime Voice delivers top-tier performance on agentic voice tasks at a lower cost. Asynchronous delegation keeps the conversation going while a Muse text model or your own agent performs work in the background. Developers can also steer which queries get delegated, how quickly the model responds after the user stops speaking, and its personality, speaking style, wording, and voice.",
+          "locator": "Second opening paragraph under the title, before the Contents list",
+          "source_tag": "p"
+        },
+        {
+          "text": "It already powers voice capabilities in Muse and is now available to developers through the Meta Model API.",
+          "locator": "Third opening paragraph under the title, immediately before the Contents list",
+          "source_tag": "p"
+        },
+        {
+          "text": "We evaluate reasoning, task execution, and conversational behavior using EVA-Bench, τ-Voice 2.0, and the Artificial Analysis Speech-to-Speech Index. Muse Realtime Voice shows strong performance on agentic tasks and conversational dynamics at low cost.",
+          "locator": "First paragraph of the 'Agentic Voice and Conversational Quality' section, directly above the 'AA Speech-to-Speech Index vs. Cost' chart",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The only captured image is the decorative abstract wave-line hero banner; the page's benchmark charts (AA Speech-to-Speech Index vs. Cost, Speech-to-Speech Benchmarks) and the audio demos were not captured as static image candidates, so no figure is proposed.",
+      "figure_note_cn": "所核查页面唯一抓取到的图片是装饰性的蓝色波形横幅；页面中的基准图表（AA Speech-to-Speech Index vs. Cost、Speech-to-Speech Benchmarks）与音频演示未被捕获为静态图片候选，因此不提出配图。"
+    },
+    {
+      "id": "meta:muse-glimmer-1-5",
+      "vendor": "meta",
+      "title": "Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models",
+      "models": [
+        "Muse Glimmer 1.5"
+      ],
+      "source_url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/meta__muse-glimmer-1-5.html",
+        "bytes": 929959,
+        "sha256": "c60b2c9f10559d9a07d1a5fcb8128aadeb10a2b803342317b8626f529a0118b7"
+      },
+      "source_heading": "Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models",
+      "paragraphs": [
+        {
+          "text": "Today, we’re introducing Muse Glimmer 1.5, a 30-billion-parameter dense multimodal language model that achieves best-in-class agentic and coding performance on a Mac or PC with a single consumer GPU. It’s the same efficient architecture as Muse Glimmer 1.0, but delivers performance previously only possible with hundreds of billions of parameters. Muse Glimmer 1.5 marks a major leap in agentic and coding capability, reasons more efficiently with fewer tool calls, and runs faster on local hardware, making it the best locally deployable model of its size. Because Muse Glimmer 1.5 runs locally, you can access its capabilities whenever you need them, with or without an internet connection.",
+          "locator": "First opening paragraph directly under the title and the 'December 18, 2026·4 minute read' date line",
+          "source_tag": "p"
+        },
+        {
+          "text": "Muse Glimmer 1.5 is available now on dev.meta.ai and Hugging Face in full precision, plus two quantized variants and DFlash-2 drafters. We’re also releasing muse-inference on GitHub, an open source package optimized for running Muse Glimmer 1.5 locally. Muse Glimmer 1.5 is supported across a variety of runtimes, including llama.cpp and ExecuTorch, and can be served at-scale with vLLM and SGLang, and fine-tuned with TorchTitan.",
+          "locator": "Second opening paragraph under the title, immediately above the 'Download Muse Glimmer 1.5' button and demo video",
+          "source_tag": "p"
+        },
+        {
+          "text": "Muse Glimmer 1.5 reliably handles complex coding tasks, multi-step agentic workflows, and knowledge work, delivering strong performance across a broad range of benchmarks. It’s natively multimodal, accepting image and video inputs for richer understanding and interaction, and carries over controllable reasoning effort from low to xhigh, plus scaffold and harness compatibility from Muse Glimmer 1.0.",
+          "locator": "First paragraph of the 'Agentic Intelligence and Token Efficiency' section, directly above the benchmark table",
+          "source_tag": "p"
+        },
+        {
+          "text": "Muse Glimmer 1.5 is built to run on the device you already have. We’re releasing two quantized checkpoints (INT4 and NVFP4) that reduce the model's memory footprint while closely preserving its original quality. With 4-bit KV-cache quantization, 32 GB of RAM is enough for a million tokens of context, so you can keep large codebases, long histories, and multi-step agent runs in memory. Muse Glimmer 1.5 delivers best-in-class speed across several devices leveraging quantized activations and DFlash-2 speculative-decoding drafters that ship with all the checkpoints.",
+          "locator": "First paragraph of the 'Optimized For Local Deployment' section, directly above the INT4/NVFP4 quantization table",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The only captured image is the decorative abstract spiral hero banner; the page's benchmark table, the Artificial Analysis Intelligence Index vs. Output Tokens and Inference Throughput by Device charts, the quantization/deployment tables and the demo videos were not captured as static image candidates, so no figure is proposed.",
+      "figure_note_cn": "所核查页面唯一抓取到的图片是装饰性的螺旋线条横幅；页面中的基准表、Artificial Analysis Intelligence Index vs. Output Tokens 与 Inference Throughput by Device 图表、量化与部署支持表以及演示视频均未被捕获为静态图片候选，因此不提出配图。"
+    },
+    {
+      "id": "nvidia:nemotron-3-5-bolt-e2b-model-card",
+      "vendor": "nvidia",
+      "title": "NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 model card",
+      "models": [
+        "Nemotron 3.5 Bolt E2B"
+      ],
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/nvidia__nemotron-3-5-bolt-e2b-model-card.html",
+        "bytes": 564480,
+        "sha256": "9f9303f992e2001c104cd235c06fce89f1aff32ed6a714bbfe1ee0ac8e72ddb2"
+      },
+      "source_heading": "Description",
+      "paragraphs": [
+        {
+          "text": "NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 is a small language model (SLM) further post-trained from Gemma-4-E2B-it by NVIDIA. This is the full-precision (BF16) release. Nemotron-3.5-Bolt-E2B carries forward Gemma’s strong conversational capabilities and further improves multi-turn tool use, instruction following, and input grounding for fast local voice/device assistants, interactive personas, and embedded/edge interfaces. Designed for low-memory, low-TTFT operation, the model allows agents to respond quickly while preserving headroom for applications or adjacent model pipelines.",
+          "locator": "Opening paragraph of the 'Description' section of the model card (after 'What is Nemotron?' and before 'Model Summary')",
+          "source_tag": "p"
+        },
+        {
+          "text": "For the Q4_K_M quantized version, see NVIDIA-Nemotron-3.5-Bolt-E2B-2GB. This model is ready for commercial or non‑commercial use.",
+          "locator": "Two consecutive lines at the end of the 'Description' section, after the description paragraph and before the 'Model Summary' table",
+          "source_tag": "p"
+        },
+        {
+          "text": "NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 is the full-precision release of a general purpose reasoning and chat model, and is intended primarily for customization and post-training rather than direct production inference. It is intended to be used by developers who want to: post-train the model on their own data (SFT, RL via NeMo RL and NeMo Gym, or distillation), adapt it to a domain or task, produce quantized variants (NVFP4, W4A16, GGUF) for their own deployment targets, or run full-precision research and evaluation. English and coding languages are the primary languages, with Spanish, French, German, Italian, and Japanese also supported.",
+          "locator": "'Use Case' row after the benchmark table and 'Deployment Geography: Global', before the 'Release Date' row",
+          "source_tag": "p"
+        },
+        {
+          "text": "Release Date Hugging Face 12/4/2026 via https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+          "locator": "'Release Date' row (heading line joined to its value line) after the Use Case paragraph, before 'Reference(s)'",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-nemotron-3-5-bolt-e2b-model-card-fig08.png",
+          "asset_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/resolve/main/bolt-smart-and-fast-e2b.png",
+          "asset_sha256": "8cdf42bd84fe2c7598b5274c84731461a22d54e6cce4298af90a37bc92eb5441",
+          "dimensions": [
+            3195,
+            1644
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "image",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "nvidia:nemotron-cascade-3",
+      "vendor": "nvidia",
+      "title": "Nemotron-Labs Cascade-3 model card",
+      "models": [
+        "Nemotron-Labs Cascade-3"
+      ],
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/nvidia__nemotron-cascade-3.html",
+        "bytes": 283300,
+        "sha256": "af7d9bc93cf67af0a2d87c0cfb7600bb10560012aff1d1b4902be193a573715a"
+      },
+      "source_heading": "Introduction",
+      "paragraphs": [
+        {
+          "text": "We introduce Nemotron-Labs Cascade-3, an open 30B Mixture-of-Experts (MoE) model with 3B activated parameters that delivers best-in-class agentic coding capabilities. To get there, we massively scaled environments and data for agentic coding, building nearly 1M environments and tasks across software engineering (SWE), terminal use, front-end coding, cybersecurity, and 3D creation. Cascade-3 builds on our earlier Nemotron-Cascade and Cascade-2 work. It is trained with Cascade RL and multi-domain on-policy distillation (MOPD).",
+          "locator": "Model card body, 'Introduction' section, first paragraph (directly under the Introduction heading that follows the 'Blog · Introduction · Benchmark Results · Quick Start' link row)",
+          "source_tag": "p"
+        },
+        {
+          "text": "It is post-trained from NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16, the same base model as Nemotron-Cascade 2, and is released under the OpenMDW License Agreement, version 1.1.",
+          "locator": "Model card body, 'Introduction' section, second paragraph (immediately before the 'Benchmark Results' heading)",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-nemotron-cascade-3-fig03.png",
+          "asset_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/resolve/main/fig/nemotron-cascade-3-results.png",
+          "asset_sha256": "b89f074e77633fb01e9d91405e9fdb03845bbdd0a3f3c81d9707c583978452fe",
+          "dimensions": [
+            3360,
+            2870
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "Nemotron-Labs-Cascade-3-30B-A3B compared with Qwen3.6, Qwen3.8, Qwen4, Inkling2 Mini, and Muse Glimmer-30B on eight agentic coding benchmarks and GPQA-Diamond.",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "tencent:hy-image-3-5",
+      "vendor": "tencent",
+      "title": "Hy-Image-3.5 模型详情 — 腾讯云 TokenHub",
+      "models": [
+        "Hy Image3.5"
+      ],
+      "source_url": "https://cloud.tencent.com/tokenhub/hy-image-v3.5",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/tencent__hy-image-3-5.html",
+        "bytes": 323784,
+        "sha256": "4d75e23c6eaf174510e4d4d05bab7dd31041aadea2c791073a39ae9e38502204"
+      },
+      "source_heading": "模型介绍",
+      "paragraphs": [
+        {
+          "text": "Hy Image3.5 是腾讯混元新一代图像生成与编辑模型，在可控性、一致性和交付质量上全面提升。支持组图生成和透明背景输出，能满足批量化、标准化的素材生产需求；在多轮局部编辑中保持画质稳定，非编辑区域不受影响，可以支撑精细化的迭代修改。同时，模型在人像编辑的美学响应、身份保持、信息图的文字渲染和视觉指代交互上表现突出，可广泛用于C端玩法、内容创作、电商营销、广告创意、影视游戏等场景。",
+          "locator": "Model detail page, '模型介绍' section, its only paragraph (below the '模型 ID：hy-image-v3.5' line and above the '模型价格' block)",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The only image above the size threshold on the captured page is the Hy-Image-3.5 product icon in the page hero (a blue circular logo, alt 'Hy-Image-3.5'); it is decorative, so no figure is proposed and the passage is kept with the official source link.",
+      "figure_note_cn": "所核查页面超过尺寸阈值的唯一图片是页头处的 Hy-Image-3.5 产品图标（蓝色圆形 logo，alt 为 'Hy-Image-3.5'），属于装饰性标识，不作为配图；保留原文与官方来源。"
+    },
+    {
+      "id": "bytedance:seed-tts-3-0",
+      "vendor": "bytedance",
+      "title": "语音合成大模型 3.0 (Seed TTS 3.0) 概述 — 豆包语音",
+      "models": [
+        "Seed TTS 3.0"
+      ],
+      "source_url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/bytedance__seed-tts-3-0.html",
+        "bytes": 330757,
+        "sha256": "10a17712e1d17da8c30cd3caff630e67b83c93f6e8f557bb184a58fa73d5f49e"
+      },
+      "source_heading": "概述",
+      "paragraphs": [
+        {
+          "text": "语音合成大模型3.0 支持 100 多种语言和方言，各语种的参数取值见语种列表。​",
+          "locator": "Main content under the '概述' heading (breadcrumb 豆包语音 > 语音合成大模型 > 语音合成大模型3.0 > 接入说明 > 概述), first line",
+          "source_tag": "p"
+        },
+        {
+          "text": "语音合成用 language_code 指定输出语种。使用复刻音色时，可以选择与录音不同的受支持语种。​",
+          "locator": "'概述' section, second line",
+          "source_tag": "p"
+        },
+        {
+          "text": "声音复刻用 language 指定录音语种。​",
+          "locator": "'概述' section, third line",
+          "source_tag": "p"
+        },
+        {
+          "text": "预置音色见音色列表。​",
+          "locator": "'概述' section, fourth line (immediately before the '选择接口' table)",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured page is a text-only API documentation overview (language notes, an interface-selection table, endpoint, auth and billing notes); it has no static content images above the size threshold, so no figure is proposed.",
+      "figure_note_cn": "所核查页面为纯文本的 API 文档概述（语种说明、接口选择表、接入域名、鉴权与计费说明），没有超过尺寸阈值的静态内容图片；不提出配图，保留原文与官方来源。"
+    },
+    {
+      "id": "bytedance:seed-2-2-turbo",
+      "vendor": "bytedance",
+      "title": "Doubao-Seed-2.2-turbo (火山方舟模型详情)",
+      "models": [
+        "Seed 2.2 Turbo"
+      ],
+      "source_url": "https://docs.volcengine.com/docs/ark/coze-seed-2-2-turbo",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/bytedance__seed-2-2-turbo.html",
+        "bytes": 583717,
+        "sha256": "5e7eea6e1d18a032febc404cdc55c06dab9f40442dc1f932daaa793eea0c1687"
+      },
+      "source_heading": "Coze/Seed-2.2-Turbo",
+      "paragraphs": [
+        {
+          "text": "Coze-2.2-Turbo 和 Seed-2.2-Turbo 支持文本生成、深度思考和工具调用，可结合文本、图像、视频和音频完成多模态理解与任务执行。模型可完成跨模块代码修改和工程排障，并通过长程 Agent 执行多步骤任务，适用于复杂工程开发、多模态资料分析和业务流程自动化等场景。​",
+          "locator": "Model page body, the overview paragraph directly under the 'Coze/Seed-2.2-Turbo' heading and the 复制全文/下载 pdf toolbar, above the model-name/limits table",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured page is a model reference page (overview paragraph, limits, capability list, key API parameter table and usage notes); it has no static content images above the size threshold, so no figure is proposed.",
+      "figure_note_cn": "所核查页面为模型参考页（概述段落、长度与限流、模型能力列表、关键 API 参数表与使用说明），没有超过尺寸阈值的静态内容图片；不提出配图，保留原文与官方来源。"
+    },
+    {
+      "id": "cohere:parse-5-1",
+      "vendor": "cohere",
+      "title": "Announcing Cohere Parse 5.1",
+      "models": [
+        "Parse 5.1"
+      ],
+      "source_url": "https://docs.cohere.com/changelog/parse-v5-1",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/cohere__parse-5-1.html",
+        "bytes": 122528,
+        "sha256": "715aac856f8d7746101a37d24a81b6b93faace037687b1cb34df933395ac75a1"
+      },
+      "source_heading": "Announcing Cohere Parse 5.1",
+      "paragraphs": [
+        {
+          "text": "We’re pleased to announce the release of Parse 5.1, the latest version of Cohere’s document parsing model. Parse 5.1 is a drop-in upgrade to Parse 5.0: it reads page images, from contracts and filings to scans and smartphone photos, and turns them into clean Markdown for search, RAG, and AI agents.",
+          "locator": "Opening paragraph directly under the page title 'Announcing Cohere Parse 5.1' (release note dated December 16, 2026), before the 'What’s new' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "Higher accuracy: Parse 5.1 averages 78.5 across 12 document parsing benchmarks, more than nine points higher than Parse 5.0, and is the highest-scoring dedicated document parser we evaluated.",
+          "locator": "'What’s new' list, first bullet",
+          "source_tag": "p"
+        },
+        {
+          "text": "80 supported languages: Coverage expands from 9 to 80 languages across Latin, CJK, Cyrillic, Indic, Arabic, Hebrew, and other scripts. Newly supported languages include Chinese, Hindi, Russian, Dutch, Polish, Turkish, Indonesian, Vietnamese, Hebrew, Persian, Thai, and Greek.",
+          "locator": "'What’s new' list, second bullet",
+          "source_tag": "p"
+        },
+        {
+          "text": "Higher throughput: Parse 5.1 processes 8.7 pages per second on a single NVIDIA H100 GPU, nearly four times as many as Parse 5.0.",
+          "locator": "'What’s new' list, fourth bullet",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured release note is text only (announcement, what's-new list, a technical-details table and a cURL sample); it has no static content images above the size threshold, so no figure is proposed.",
+      "figure_note_cn": "所核查页面为纯文本的发布说明（公告、更新列表、技术参数表与 cURL 示例），没有超过尺寸阈值的静态内容图片；不提出配图，保留原文与官方来源。"
+    },
+    {
+      "id": "google:embeddinggemma-biomed",
+      "vendor": "google",
+      "title": "EmbeddingGemma for Biomedicine: open, specialized embeddings for health AI developers",
+      "models": [
+        "EmbeddingGemma for Biomedicine"
+      ],
+      "source_url": "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/google__embeddinggemma-biomed.html",
+        "bytes": 90008,
+        "sha256": "7137dbb839966df94b8edf95de766088b1c0df5022856b0ce73869f5e53f7de3"
+      },
+      "source_heading": "EmbeddingGemma for Biomedicine: open, specialized embeddings for health AI developers",
+      "paragraphs": [
+        {
+          "text": "EmbeddingGemma for biomedicine brings the compact, multimodal architecture of EmbeddingGemma 2 (built on Gemma 4) to healthcare. It maps medical images, clinical text, and single-cell gene expression profiles into a single shared embedding space so developers can build private, local search, classification, and grounded retrieval workflows.",
+          "locator": "Intro paragraph directly beneath the page hero heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "Healthcare data spans chest X-rays, screening mammograms, histopathology slides, longitudinal electronic health records (EHRs), clinical guidelines, and single-cell transcriptomics. EmbeddingGemma for biomedicine bridges these silos in a compact open-weight footprint that runs inside hospital networks, workstations, or private cloud environments without sending sensitive records to external servers.",
+          "locator": "First paragraph of the 'What's inside' section ('One lightweight model for every clinical environment')",
+          "source_tag": "p"
+        },
+        {
+          "text": "Broad biomedical signal: Wins 32 of 33 primary biomedical tasks over specialist baselines: outperforms MedSigLIP (nearly twice its active image-and-text size) on 26 of 27 imaging and clinical text benchmarks, and outperforms scFoundation across all 6 human single-cell linear-probe benchmarks.",
+          "locator": "First bullet under the 'Performance highlights' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "EmbeddingGemma for biomedicine is available through Hugging Face, Kaggle, and Google Cloud Model Garden, with supporting code and notebooks on GitHub, ready to run locally or deploy inside your own Virtual Private Cloud (VPC) as online endpoints or batch prediction jobs.",
+          "locator": "Availability paragraph at the end of the 'Choose a configuration' section",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured page has no static content images above the size threshold (only text, icons and UI chrome), so no figure is proposed.",
+      "figure_note_cn": "所核查页面没有超过尺寸阈值的静态内容图片（仅文字、图标与界面元素），因此不提议任何图片。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "microsoft:aion-1-0-instruct",
+      "vendor": "microsoft",
+      "title": "Microsoft Aion 1.0 Instruct: Advancing local AI on Windows and expanding to GPU",
+      "models": [
+        "Aion 1.0 Instruct"
+      ],
+      "source_url": "https://devblogs.microsoft.com/foundry-on-windows/aion-instruct-local-ai-windows-gpu/",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/microsoft__aion-1-0-instruct.html",
+        "bytes": 237050,
+        "sha256": "36928d32a2045aa6ab508183b79acc6273527ce11da1aa9cbfa8470b1d38228d"
+      },
+      "source_heading": "Microsoft Aion 1.0 Instruct: Advancing local AI on Windows and expanding to GPU",
+      "paragraphs": [
+        {
+          "text": "Today we’re sharing the transition plan from Phi Silica to Aion 1.0 Instruct, Microsoft’s latest on-device language model for Windows. Aion 1.0 Instruct will begin rolling out to CP+ devices through the Windows Insider Program in early December, with full Windows Retail availability targeted for late January. We’re also expanding Aion 1.0 Instruct to supported GPUs, bringing local language model capabilities to a broader range of Windows devices.",
+          "locator": "Opening paragraph of the blog post, directly beneath the title and author line",
+          "source_tag": "p"
+        },
+        {
+          "text": "Microsoft Aion 1.0 Instruct is designed to power fast, responsive language model experiences directly on your device. This transition gives Windows and Microsoft applications a newer, more efficient model foundation while preserving the familiar experiences users rely on today.",
+          "locator": "Second paragraph of the post's introduction",
+          "source_tag": "p"
+        },
+        {
+          "text": "Local AI enables applications to deliver responsive experiences while keeping processing on device. Aion 1.0 Instruct builds on our investment in this area with improvements designed to help language model features run efficiently alongside the applications and workflows you already use on Windows.",
+          "locator": "First paragraph under the heading 'Microsoft Aion 1.0 Instruct: A new foundation for local AI on Windows'",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured page has no static content images above the size threshold, so no figure is proposed.",
+      "figure_note_cn": "所核查页面没有超过尺寸阈值的静态内容图片，因此不提议任何图片。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "mistral:mistral-5-nano-and-flash",
+      "vendor": "mistral",
+      "title": "Mistral 5. Nano and Flash",
+      "models": [
+        "Mistral 5 Flash",
+        "Mistral 5 Nano"
+      ],
+      "source_url": "https://mistral.ai/news/mistral-5/",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/mistral__mistral-5-nano-and-flash.html",
+        "bytes": 421944,
+        "sha256": "8dc9018fc244f2f519bbb86adfd9af8bad9d9d1664322afb41ffbbd83179ccd4"
+      },
+      "source_heading": "Mistral 5. Nano and Flash",
+      "paragraphs": [
+        {
+          "text": "Mistral AI unveils the NemoChonks — Mistral 5 Nano and Flash — two ultra-efficient open models delivering frontier-class performance at a fraction of the size and cost. Developed with NVIDIA, these models excel in cyber defense, refuse malicious tasks at industry-leading rates, and offer unmatched value for AI workloads, with previews available today under a flexible open-weight license.",
+          "locator": "Summary block at the top of the blog post",
+          "source_tag": "p"
+        },
+        {
+          "text": "We are announcing the preview of the Mistral 5 family of models, very officially, the NemoChonks. Mistral 5 Nano and Mistral 5 Flash are pound-for-pound (weight-for-weight?) the best open models ever released. They were developed in close partnership with NVIDIA and the Nemotron Coalition.",
+          "locator": "First paragraph under the heading 'Introducing the NemoChonks'",
+          "source_tag": "p"
+        },
+        {
+          "text": "Mistral 5 Nano delivers frontier-class intelligence at about 1/10th the size of the average frontier model at 95B parameters (7B active). Nano delivers more intelligence per dollar than any open model today, available for you to run on a single NVIDIA Hopper GPU, or consume via our API. Nano also performs exceptionally well in agentic cyber defense and vulnerability patching tests while exhibiting the industry’s highest refusal rates for malicious tasks. Three years ago Mistral 7B proved that a small model could punch well above its weight; Nano is its proud heir.",
+          "locator": "Nano description paragraph under 'Introducing the NemoChonks'",
+          "source_tag": "p"
+        },
+        {
+          "text": "Mistral 5 Flash is even smarter and matches the performance of the latest models from DeepSeek, GLM, and Qwen at a significantly smaller size of 422B (24B active), putting Europe and the US ahead of or at least toe-to-toe with China at the open frontier. With a score of 40.4 on the AA Intelligence Index, it delivers the best balance of frontier intelligence, speed, cost, and trust for 90% of AI workloads, clearly outperforming every US-built open-weight model while being significantly smaller.",
+          "locator": "Flash description paragraph under 'Introducing the NemoChonks'",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured page renders its benchmark charts as interactive graphics offering PNG/SVG downloads, with no static content images above the size threshold, so no figure is proposed.",
+      "figure_note_cn": "所核查页面的基准图表以交互式图形呈现（提供 PNG/SVG 下载），没有超过尺寸阈值的静态内容图片，因此不提议任何图片。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "mistral:voxtral-3-1",
+      "vendor": "mistral",
+      "title": "Voxtral 3.1 audio model family in Public Preview",
+      "models": [
+        "Voxtral 3.1"
+      ],
+      "source_url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/mistral__voxtral-3-1.html",
+        "bytes": 602312,
+        "sha256": "fee001317049178dd6042600f481fb4ae6a7695c6b40a85eea6b64c714ecd6fe"
+      },
+      "source_heading": "Voxtral 3.1 audio model family in Public Preview",
+      "paragraphs": [
+        {
+          "text": "Four Voxtral 3.1 audio models are now available in Public Preview across the Mistral API and AI Studio, upgrading both speech-to-text transcription and expressive text-to-speech.",
+          "locator": "Lead paragraph of the release note",
+          "source_tag": "p"
+        },
+        {
+          "text": "Voxtral Mini Transcribe 3.1 (voxtral-mini-transcribe-3-1): fast, cost-effective offline transcription and diarization across 54 languages ($0.0035/Min). See the model page. Voxtral Mini Transcribe Realtime 3.1 (voxtral-mini-transcribe-realtime-3-1): sub-500ms realtime streaming transcription with end-of-turn detection and on-demand flush across 46 languages and dialects ($0.008/Min). See the model page. Voxtral Small Transcribe 3.1 (voxtral-small-transcribe-3-1): flagship offline transcription and diarization model with SOTA accuracy across 54 languages ($0.004/Min). See the model page. Voxtral Mini TTS 3.1 (voxtral-mini-tts-3-1): expressive text-to-speech across 39 languages and 50+ dialects with 43 preset voices, instant and professional voice cloning, and realtime streaming ($13/M Chars). See the model page.",
+          "locator": "The four consecutive model list items under the heading 'Models in Voxtral 3.1', joined in page order",
+          "source_tag": "p"
+        },
+        {
+          "text": "Speech to text: multi-language candidate forcing (languages for 2 to 5 candidate languages), Cantonese (yue) support, offline speaker_references on both Mini and Small, long-audio files up to 2 GB on the API (1 GB in AI Studio), and realtime on-demand flush (input_audio.flush_now / transcription.flush_done).",
+          "locator": "First bullet under the heading 'What's new'",
+          "source_tag": "p"
+        },
+        {
+          "text": "Text to speech: expanded to 39 languages, explicit language forcing, voice_locale voice localization for professionally cloned voices, 7 new preset voices (43 total), pause tags ([pause], [pause=long]), expressiveness (1.0 to 4.0) and phoneme_hints in realtime sessions, and a 30-second reference clip limit for voice cloning.",
+          "locator": "Second bullet under the heading 'What's new'",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured release-notes page contains no content figures, so no figure is proposed.",
+      "figure_note_cn": "所核查发布说明页面不含任何内容图片，因此不提议任何图片。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "nvidia:asenavln-4b-model-card",
+      "vendor": "nvidia",
+      "title": "ASENA-VLN-4B model card",
+      "models": [
+        "ASENA-VLN-4B"
+      ],
+      "source_url": "https://huggingface.co/nvidia/asenavln-4b",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/nvidia__asenavln-4b-model-card.html",
+        "bytes": 228919,
+        "sha256": "556b62e08dd90508f3fb374a5c9f4a906637e2489251b1443c945b4b42843fff"
+      },
+      "source_heading": "ASENA-VLN-4B",
+      "paragraphs": [
+        {
+          "text": "ASENA-VLN-4B is a vision-language navigation model fine-tuned from Qwen3-VL-4B-Instruct. It reads a navigation instruction and the egocentric RGB frames of the episode so far. It predicts the route ahead as metric waypoints in the agent's body frame, and whether the route ends there.",
+          "locator": "Opening description paragraph of the model card, under the 'ASENA-VLN-4B' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "Part of ASENA: Self-evolving Agents for Embodied Navigation (arXiv). The inference code is the asena_vln/ folder of the ASENA code release.",
+          "locator": "Second paragraph of the model card description",
+          "source_tag": "p"
+        },
+        {
+          "text": "This model is intended for noncommercial research. The model card describes the training data, the 100-episode R2R evaluation, overlap between training and validation scenes, and limitations for physical deployment.",
+          "locator": "Third paragraph of the model card description, before the 'License' heading",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured model card has no static content images above the size threshold, so no figure is proposed.",
+      "figure_note_cn": "所核查模型卡页面没有超过尺寸阈值的静态内容图片，因此不提议任何图片。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "nvidia:nemotron-3-5-decision-8b-model-card",
+      "vendor": "nvidia",
+      "title": "NVIDIA-Nemotron-3.5-Decision-8B-BF16 model card",
+      "models": [
+        "Nemotron 3.5 Decision"
+      ],
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/nvidia__nemotron-3-5-decision-8b-model-card.html",
+        "bytes": 371792,
+        "sha256": "2cd00721614ed0e1daad3537446900c16768a99c881edaa7794dc077e0c755ff"
+      },
+      "source_heading": "NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "paragraphs": [
+        {
+          "text": "NVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes, delivering leading efficiency and accuracy for building specialized AI agents.",
+          "locator": "\"What is Nemotron?\" subsection under Model Overview, directly above the Description section",
+          "source_tag": "p"
+        },
+        {
+          "text": "NVIDIA Nemotron 3.5 Decision is a compact, open, post-trainable 8B decision model that makes fast, accurate choices for AI agents, so larger models handle only the steps that need them. Use it to select models and tools, review proposed actions, triage documents, tickets and alerts, and decide when to escalate to a larger model or a person.",
+          "locator": "Description section, first paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "It reads supplied evidence and returns choices, yes/no probabilities or rubric scores that your agent can act on. Post-train it on examples from your own workflows with open recipes, then evaluate performance on your workload.",
+          "locator": "Description section, second paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "Deploy on NVIDIA GPUs you control, on premises or in the cloud, independently or as a component in a larger agent workflow.",
+          "locator": "Description section, third paragraph",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured model card presents its specification and benchmark data as text and tables with no static content images above the capture threshold, so no figure is proposed.",
+      "figure_note_cn": "所核查模型卡的规格与评测数据均以文本和表格呈现，页面没有超过抓取尺寸阈值的静态内容图片，故不提议配图。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "qwen:qwen-audio-3-1-live",
+      "vendor": "qwen",
+      "title": "Qwen-Audio-3.1-Live real-time full-duplex voice model",
+      "models": [
+        "Qwen-Audio-3.1-Live"
+      ],
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/qwen__qwen-audio-3-1-live.html",
+        "bytes": 11616,
+        "sha256": "09ba4179ab94d3e55d10cfd7c9421d715dd3ce3b19396c5fadb37e6f7fa28970"
+      },
+      "source_heading": "Alibaba Cloud Model Studio:qwen-audio-3.1-live",
+      "paragraphs": [
+        {
+          "text": "Qwen-Audio-3.1-Live supports real-time duplex voice conversations. While the application or a backend model is processing tasks, the voice model can still talk with the user and announce task progress and results. In Client mode, the application processes tasks; in Responses mode, Bailian calls the specified backend model. Both modes can connect to business tools through function calling.",
+          "locator": "First paragraph (short description) directly under the page heading and the 'Last Updated:Dec 07, 2026' line, before the 'Model Capabilities' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "The inference service provider for the qwen-audio-3.1-live model is Alibaba Cloud Bailian.",
+          "locator": "Second paragraph, immediately after the short description",
+          "source_tag": "p"
+        },
+        {
+          "text": "The model is designed for frontend real-time voice interaction, focusing on low-latency, natural, and smooth real-time conversation capabilities; complex reasoning and other tasks can be completed in collaboration with a backend model.",
+          "locator": "Full-width note row at the bottom of the 'Model Capabilities' table (rendered as a table cell spanning the row, not a <p>), after the capability grid",
+          "source_tag": "p"
+        },
+        {
+          "text": "The system instructions and function configuration text of the frontend model can total up to 65,536 tokens.",
+          "locator": "Paragraph under the 'Input Limits' heading, before 'Model Price'",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured page contains no static content images: model capabilities, pricing and rate limits are presented only as HTML tables and links, so no figure is proposed.",
+      "figure_note_cn": "所核查页面没有静态内容图片：模型能力、价格与限流仅以 HTML 表格和链接呈现，不提出配图；保留原文与官方来源。"
+    },
+    {
+      "id": "qwen:qwen-audio-3-1-understanding",
+      "vendor": "qwen",
+      "title": "Qwen-Audio-3.1-Understanding audio language model",
+      "models": [
+        "Qwen-Audio-3.1-Understanding"
+      ],
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-understanding",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/qwen__qwen-audio-3-1-understanding.html",
+        "bytes": 11158,
+        "sha256": "c5537533c5871c9bd996eebc5195ecbda5a3d4d392ce3c86db59c8eac68fbece"
+      },
+      "source_heading": "Alibaba Cloud Model Studio:qwen-audio-3.1-understanding",
+      "paragraphs": [
+        {
+          "text": "Qwen-Audio-3.1-Understanding is an audio-language model that combines speech recognition, speaker-attributed transcription, and general-purpose audio understanding. It supports speaker-attributed transcription of multi-speaker recordings and understanding of speech, environmental sounds, and music.",
+          "locator": "First paragraph (short description) directly under the page heading and the 'Last Updated:Dec 08, 2026' line, before the 'Inference service provider' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "The inference service provider for qwen-audio-3.1-understanding is Alibaba Cloud Model Studio.",
+          "locator": "Paragraph under the 'Inference service provider' heading",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured page contains no static content images: model capabilities and the 64K context limits are presented only as HTML tables and links, so no figure is proposed.",
+      "figure_note_cn": "所核查页面没有静态内容图片：模型能力与 64K 上下文限制仅以 HTML 表格和链接呈现，不提出配图；保留原文与官方来源。"
+    },
+    {
+      "id": "tencent:livoice-simul-4b-model-card",
+      "vendor": "tencent",
+      "title": "LIVoice-Simul-4B model card",
+      "models": [
+        "LIVoice-Simul-4B"
+      ],
+      "source_url": "https://huggingface.co/tencent/LIVoice-Simul-4B",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/tencent__livoice-simul-4b-model-card.html",
+        "bytes": 222109,
+        "sha256": "741677d11c790169b18cb130728ef1088b6d67a4e01c62963f532194cf7640f5"
+      },
+      "source_heading": "LIVoice-Simul-4B",
+      "paragraphs": [
+        {
+          "text": "LIVoice-Simul-4B is a set of merged weights for end-to-end streaming speech-to-speech simultaneous translation between Chinese, English, Japanese, and Korean (10 translation directions). The model consumes source speech chunk by chunk, decides on its own when to translate, and generates target-language text together with 24 kHz speech conditioned on the source speaker's voice.",
+          "locator": "Introduction section, first paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "\"4B\" refers to the Thinker backbone (Qwen3.5-4B); the Talker uses a 0.6B architecture. This repository contains the model weights only. The inference code and the real-time WebSocket server are published in a separate code repository (see How to use).",
+          "locator": "Introduction section, second paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "LIVoice-Simul-4B is built for real-time cross-lingual voice communication. It covers four languages (Chinese, English, Japanese, and Korean), 5 language pairs, and 10 translation directions, and is jointly optimized for translation quality, latency, fluency of the translated speech, and preservation of the source voice.",
+          "locator": "Model Description section, first paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "The model connects a streaming audio encoder (Voxtral), a Thinker, a Talker, and a CosyVoice3 vocoder into a single end-to-end streaming simultaneous translation pipeline. It consumes input chunk by chunk, decides on its own whether to wait or translate, and produces target-language text and speech step by step.",
+          "locator": "Model Description section, second paragraph",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured model card includes caption text for two FLEURS evaluation figures, but no static content images were captured above the size threshold, so no figure is proposed.",
+      "figure_note_cn": "所核查模型卡含两幅 FLEURS 评测图的图题文字，但抓取未得到超过尺寸阈值的静态内容图片，故不提议配图。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "mistral:voxtral-transcribe-3",
+      "vendor": "mistral",
+      "title": "Voxtral Transcribe 3: Under the hood.",
+      "models": [
+        "Voxtral Transcribe 3"
+      ],
+      "source_url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/mistral__voxtral-transcribe-3.html",
+        "bytes": 551462,
+        "sha256": "bd28066e401d6071f7618c7c9898261faea4c9f1329066b45976e021be2e3500"
+      },
+      "source_heading": "Voxtral Transcribe 3: Under the hood.",
+      "paragraphs": [
+        {
+          "text": "In this blog post, we cover the architecture and training methods behind Voxtral Transcribe 3 and Voxtral Transcribe Realtime 3, a family of speech recognition models that achieve state-of-the-art transcription and diarization scores. We present our evaluation methodology for multilingual transcription in over 50 languages, including details on our multilingual normalizer which we open-source to the community. For diarization, we highlight shortcomings in existing timing-based metrics and motivate the use of transcription-based ones, for which Voxtral Transcribe 3 achieves leading results. Finally, we present results on context biasing, both for keyphrases and free-form text, as well as end-of-turn detection for agentic applications.",
+          "locator": "Summary box directly under the blog title and date (December 1, 2026), first paragraph, before the 'Modeling' section",
+          "source_tag": "p"
+        },
+        {
+          "text": "Voxtral Transcribe 3 represents a significant improvement across transcription, diarization and context biasing capabilities. The supported list of languages is expanded to 53, including 22 official EU languages and many low-resource Asian and Indic languages",
+          "locator": "Summary box, second paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "The Small version is built on Mistral Small 4 and achieves state-of-the-art results across both transcription and diarization. The Mini variant is built on Ministral 3B, enabling fast and accurate transcriptions on audios up to 60 minutes at a price of $0.003/min. Both models support context-biasing, enabling them to be used in production settings with domain-specific vocabulary.",
+          "locator": "Summary box, third paragraph",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/mistral-voxtral-transcribe-3-fig05.webp",
+          "asset_url": "https://mistral.ai/_astro/eot_1x7Slv.webp?dpl=6b2a3f20beca2311adce5bec",
+          "asset_sha256": "836b0fc619c9dcec7b6fca789eb3c64fd645597776e7f05e918db55ba11dc543",
+          "dimensions": [
+            1920,
+            1177
+          ],
+          "role": "architecture",
+          "caption": "",
+          "alt": "",
+          "lead_in": "The figure below shows the architecture of the Transcribe model (a) and Transcribe Realtime (b). Both family of models use language decoders initialized from a text backbone. Mini and Small are initialized from Ministral 3B and Mistral Small 4, respectively.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/mistral-voxtral-transcribe-3-fig06.webp",
+          "asset_url": "https://mistral.ai/_astro/turn-detection_Z1uPkDV.webp?dpl=6b2a3f20beca2311adce5bec",
+          "asset_sha256": "677b24f3a70c66aec1a7bf22804b4cdb6be9525da2a0aec629746d386e604a46",
+          "dimensions": [
+            1920,
+            624
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "",
+          "lead_in": "Figure below shows the trade-off between false cut-off rate and latency on the LiveKit benchmark. These curves are obtained by sweeping the Semantic VAD probabilities and recording the false cut-off and latency at each point.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "nvidia:nemotron-3-5-transcribe-30b-model-card",
+      "vendor": "nvidia",
+      "title": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B model card",
+      "models": [
+        "Nemotron 3.5 Transcribe"
+      ],
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/nvidia__nemotron-3-5-transcribe-30b-model-card.html",
+        "bytes": 625374,
+        "sha256": "ceb2f533fb0eb1d2fcb61e757fae641e9bff5a6eae192e84fd29e9f79db45b57"
+      },
+      "source_heading": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8",
+      "paragraphs": [
+        {
+          "text": "Nemotron 3.5 Transcribe is an open-weight, offline speech and audio model for transcription in 40 languages, with support for recordings up to one hour and a 65,536-token context. Its hybrid mixture-of-experts architecture activates approximately 4.3B parameters, including the audio encoder, and it is released in BF16, FP8, and NVFP4 precision.",
+          "locator": "Top of the model card, directly under the model-name header and the hero overview image, before the 'Get started' links and table of contents",
+          "source_tag": "p"
+        },
+        {
+          "text": "NVIDIA Nemotron-3.5-Transcribe is an offline speech and audio model that processes recordings, together with text instructions and optional context, into text responses.",
+          "locator": "Model Overview > Description, first paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "NVIDIA developed this Speech-Augmented Language Model (SALM) for multilingual transcription, speech translation, contextual transcription, speaker-attributed transcription, rich transcription, timestamp prediction, language identification, and audio question answering. The training mixture also includes a small amount of text instruction following and PII tagging/redaction tasks.",
+          "locator": "Model Overview > Description, second paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "This model is ready for commercial or non-commercial use.",
+          "locator": "Model Overview > Description, third paragraph",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-nemotron-3-5-transcribe-30b-model-card-fig11.png",
+          "asset_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8/resolve/main/hero.png",
+          "asset_sha256": "a7a120da10970753a539fc8426238bab866725ce75cf4e2b54d3a5dd75948efc",
+          "dimensions": [
+            1600,
+            965
+          ],
+          "role": "overview",
+          "caption": "",
+          "alt": "Nemotron 3.5 Transcribe overview: one speech LLM transcribes a recording in the style selected by the instruction",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-nemotron-3-5-transcribe-30b-model-card-fig12.png",
+          "asset_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8/resolve/main/serving_performance.png",
+          "asset_sha256": "6da08005d04388bace9ada9219d54dcf60296bbbbb91d8601205ec7b5eb1479f",
+          "dimensions": [
+            1725,
+            780
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "Throughput versus median request latency of the Nemotron Transcribe NIM on one RTX PRO 6000 Blackwell Server Edition GPU for BF16, FP8, and NVFP4 with and without speculative decoding",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-nemotron-3-5-transcribe-30b-model-card-fig13.png",
+          "asset_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8/resolve/main/architecture.png",
+          "asset_sha256": "bcf8a0ae24191ed08feede766aedb2cca1431dd389badc8c691f6d85c4cad712",
+          "dimensions": [
+            1648,
+            791
+          ],
+          "role": "architecture",
+          "caption": "",
+          "alt": "Architecture of Nemotron 3.5 Transcribe: a Parallel Expert Encoder with ASR and diarization branches feeds the hybrid Mamba-Transformer MoE language model, with MTP and CTC timestamp heads",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "bytedance:seed-oss",
+      "vendor": "bytedance",
+      "title": "Seed-OSS Technical Report",
+      "models": [
+        "Seed-OSS Technical Report"
+      ],
+      "source_url": "https://github.com/ByteDance-Seed/seed-oss",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/bytedance__seed-oss.html",
+        "bytes": 327892,
+        "sha256": "de3d3e9f02214296765bdd18ba76ade36dfe6d8013fb39dab87f4408f8cc9787"
+      },
+      "source_heading": "Introduction",
+      "paragraphs": [
+        {
+          "text": "[2025/08/20]🔥We release Seed-OSS-36B-Base (both with and without synthetic data versions) and Seed-OSS-36B-Instruct.",
+          "locator": "News section (directly above Introduction), first news line",
+          "source_tag": "p"
+        },
+        {
+          "text": "Seed-OSS is a series of open-source large language models developed by ByteDance's Seed Team, designed for powerful long-context, reasoning, agent and general capabilities, and versatile developer-friendly features. Although trained with only 12T tokens, Seed-OSS achieves excellent performance on several popular open benchmarks.",
+          "locator": "Introduction, first paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "We release this series of models to the open-source community under the Apache-2.0 license.",
+          "locator": "Introduction, second paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "Seed-OSS is primarily optimized for international (i18n) use cases.",
+          "locator": "Note callout directly after the Introduction paragraphs",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/bytedance-seed-oss-fig15.png",
+          "asset_url": "https://github.com/ByteDance-Seed/seed-oss/raw/master/figures/thinking_budget.png",
+          "asset_sha256": "3acc41ada52728454bd060fe5eddc8d3d0495cfdbdcb9eff41a0f49582442ab5",
+          "dimensions": [
+            5353,
+            1470
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "thinking_budget",
+          "lead_in": "Users can flexibly specify the model's thinking budget. The figure below shows the performance curves across different tasks as the thinking budget varies.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "minimax:minimax-m2-1-technical-report",
+      "vendor": "minimax",
+      "title": "MiniMax-M2.1 Technical Report",
+      "models": [
+        "MiniMax-M2.1 Technical Report"
+      ],
+      "source_url": "https://github.com/MiniMax-AI/MiniMax-M2.1",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/minimax__minimax-m2-1-technical-report.html",
+        "bytes": 262453,
+        "sha256": "8479119ec3bc18522f73449eb0a82526d4480895b43c2d30507907c69929dc18"
+      },
+      "source_heading": "Meet MiniMax-M2.1",
+      "paragraphs": [
+        {
+          "text": "Today, we are handing MiniMax-M2.1 over to the open-source community. This release is more than just a parameter update; it is a significant step toward democratizing top-tier agentic capabilities.",
+          "locator": "Meet MiniMax-M2.1 section, first paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "M2.1 was built to shatter the stereotype that high-performance agents must remain behind closed doors. We have optimized the model specifically for robustness in coding, tool use, instruction following, and long-horizon planning. From automating multilingual software development to executing complex, multi-step office workflows, MiniMax-M2.1 empowers developers to build the next generation of autonomous applications—all while being fully transparent, controllable, and accessible.",
+          "locator": "Meet MiniMax-M2.1 section, second paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "We believe true intelligence should be within reach. M2.1 is our commitment to the future, and a powerful new tool in your hands.",
+          "locator": "Meet MiniMax-M2.1 section, third paragraph (directly above the benchmark chart image)",
+          "source_tag": "p"
+        },
+        {
+          "text": "MiniMax-M2.1 delivers a significant leap over M2 on core software engineering leaderboards. It shines particularly bright in multilingual scenarios, where it outperforms Claude Sonnet 4.5 and closely approaches Claude Opus 4.5.",
+          "locator": "Benchmarks section, opening paragraph above the benchmark tables",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/minimax-minimax-m2-1-technical-report-fig10.jpg",
+          "asset_url": "https://github.com/MiniMax-AI/MiniMax-M2.1/raw/main/figures/bench.jpg",
+          "asset_sha256": "cd452e38afacbeed4e683fefacf8e7479af3e88c819ddcac55a42be7aad23431",
+          "dimensions": [
+            10611,
+            3615
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "minimax:minimax-music3-model-card",
+      "vendor": "minimax",
+      "title": "MiniMax-Music3 Model Card",
+      "models": [
+        "MiniMax Music 3.0"
+      ],
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/minimax__minimax-music3-model-card.html",
+        "bytes": 199374,
+        "sha256": "b84aedac0716fd316904cfff32c825bfd42e7643a5516e7692b57dbe8c5ed944"
+      },
+      "source_heading": "MiniMax Music 3",
+      "paragraphs": [
+        {
+          "text": "MiniMax Music 3 is a high-performance music generation model for creating complete songs up to five minutes long. Conditioned on lyrics and a detailed music description, it generates structurally coherent songs with expressive vocals, evolving arrangements, and stable long-form audio quality.",
+          "locator": "Opening description directly under the 'MiniMax Music 3' heading, first paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "MiniMax Music 3 combines an 8B Global LLM for long-range musical structure, a 0.6B Local LLM for frame-level acoustic detail, and a continuous hidden-state synthesis system based on Flow Matching and Flow-VAE. The model produces 32 kHz, 16-bit stereo WAV audio.",
+          "locator": "Opening description, second paragraph (directly above the Demo link and the architecture image)",
+          "source_tag": "p"
+        },
+        {
+          "text": "MiniMax Music 3 natively supports full-song generation up to five minutes. The model maintains musical themes, rhythm, vocal identity, and arrangement progression across long sequences, enabling complete structures such as intro, verse, pre-chorus, chorus, bridge, instrumental break, and outro.",
+          "locator": "Complete Songs with Long-Range Coherence, first paragraph",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/minimax-minimax-music3-model-card-fig13.png",
+          "asset_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/resolve/main/figures/music3.0-Architecture-Diagram.png",
+          "asset_sha256": "a69b6f939699896193d417371fa0bb3748971c5aed9ab3118c3f75b5ac8ceac5",
+          "dimensions": [
+            4617,
+            3679
+          ],
+          "role": "architecture",
+          "caption": "",
+          "alt": "",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+    },
+    {
+      "id": "mistral:mistral-large-4-1t-a52b-model-card",
+      "vendor": "mistral",
+      "title": "Mistral-Large-4-1T-A52B Model Card",
+      "models": [
+        "Mistral Large 4"
+      ],
+      "source_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/mistral__mistral-large-4-1t-a52b-model-card.html",
+        "bytes": 424483,
+        "sha256": "7f295e048174cd4bfe60f4ac1479f47b46ed9bae3bf184508f69ba0f9a8e83d7"
+      },
+      "source_heading": "Mistral Large 4 - Le Chonk",
+      "paragraphs": [
+        {
+          "text": "Mistral Large 4 is our largest and most capable model to date: a 1 trillion-parameter natively multimodal Mixture-of-Experts model with 49 billion active parameters per token (52 billion including embeddings and output layers), trained from scratch on 3,800 NVIDIA Grace Blackwell GPUs in Mistral's own datacenters in Europe.",
+          "locator": "Opening description directly under the card heading 'Mistral Large 4 - Le Chonk', first paragraph (before 'Key Features')",
+          "source_tag": "p"
+        },
+        {
+          "text": "Mistral Large 4 unifies instruction following, reasoning, coding, and agentic workflows in a single set of weights. While a generalist model, it shows especially good performance on workloads such as cybersecurity, finance, and law, and it surpasses frontier closed models on visual grounding. It is natively fluent in 160+ languages, including every official language of the European Union.",
+          "locator": "Opening description, second paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "Find more information on our blog and our technical report. The model is also served on the Mistral API as mistral-large-4.",
+          "locator": "Opening description, third paragraph (blog / technical report / API availability), followed by two short checkpoint notes (DSpark draft head, NVFP4 checkpoint) and the 'Key Features' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "We compared Mistral Large 4 with recent open-weight models. We report results on agentic coding and global intelligence here; for more benchmarks, especially on cybersecurity, finance and law, see our blog post.",
+          "locator": "'Benchmarks' section, introductory paragraph immediately before the 'Agentic Coding' subsection",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/mistral-mistral-large-4-1t-a52b-model-card-fig03.png",
+          "asset_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/main/images/coding_index.png",
+          "asset_sha256": "4e35ead45798b59d5722da1190ff1b5a08950b8b9ebc274eb4723efc81a2bf0e",
+          "dimensions": [
+            563,
+            324
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "Artificial Analysis - Coding Agent Index",
+          "lead_in": "On the Artificial Analysis Coding Agent Index, ML4 scores 48%, effectively tied with the leading open-weight model, GLM-5.3, while using 47% fewer tokens per task on average.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/mistral-mistral-large-4-1t-a52b-model-card-fig04.png",
+          "asset_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/main/images/intelligence_index.png",
+          "asset_sha256": "83e2b7d5191e6e01c3d2c64c143c191887340381b5a13bcad7f54f8495595982",
+          "dimensions": [
+            563,
+            446
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "Artificial Analysis - Intelligence Index v5",
+          "lead_in": "On the Artificial Analysis Intelligence Index v5, Mistral Large 4 scores 26, the highest among western open-weight models. The leading open-weight models from China score higher on this aggregate index, but Mistral Large 4 is particularly strong on coding and cybersecurity, as shown in our blog post.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+    },
+    {
+      "id": "nvidia:nemotron-3-5-lightning-30b-model-card",
+      "vendor": "nvidia",
+      "title": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 model card",
+      "models": [
+        "Nemotron 3.5 Lightning"
+      ],
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/nvidia__nemotron-3-5-lightning-30b-model-card.html",
+        "bytes": 548662,
+        "sha256": "106f47be4ca5d4c8fcaf188d7d79f9e32f1627ae9996d64752e526c499f57518"
+      },
+      "source_heading": "Description",
+      "paragraphs": [
+        {
+          "text": "NVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes, delivering leading efficiency and accuracy for building specialized AI agents.",
+          "locator": "'Model Overview' → 'What is Nemotron?' subsection, single paragraph immediately before the 'Description' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 is a large language model (LLM) trained by NVIDIA. This is the full-precision (BF16) release of Nemotron 3.5 Lightning — the reference weights of the model, intended primarily as the starting point for customization: post-training (SFT, RL, distillation), domain adaptation, and producing your own quantized or GGUF variants. For latency- and throughput-optimized inference, use the NVFP4 release instead.",
+          "locator": "'Description' section, first paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "The model employs a hybrid Mixture-of-Experts architecture, utilizing interleaved Mamba-2 and MoE layers, along with select Attention layers. The Lightning 3.5 model is released alongside a number of speculative decoding methods for faster text generation. The model has 3B active parameters and 30B parameters in total.",
+          "locator": "'Description' section, second paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "This model is ready for commercial use.",
+          "locator": "'Description' section, final one-line paragraph, immediately before 'Quick Start'",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-nemotron-3-5-lightning-30b-model-card-fig07.png",
+          "asset_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/resolve/main/accuracy_plot.png",
+          "asset_sha256": "feecce07c67ac1ba7bf57f9d3b31bb819211b8da60f547287bdfce4376091ec4",
+          "dimensions": [
+            2600,
+            1200
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-nemotron-3-5-lightning-30b-model-card-fig08.png",
+          "asset_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/resolve/main/agentic_coding_benchmarks.png",
+          "asset_sha256": "06cf5486ae94ecd7cc6f91ae3b4bae21c7435253a294cb89f54f7ec42eda8847",
+          "dimensions": [
+            3000,
+            1460
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "Agentic Coding Benchmarks",
+          "lead_in": "Additional harness-level coding-agent results for SWE-Bench Verified and Terminal-Bench 2.1 are shown below.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "nvidia:nemotron-3-5-super-vl-120b-model-card",
+      "vendor": "nvidia",
+      "title": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 model card",
+      "models": [
+        "Nemotron 3.5 Super"
+      ],
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/nvidia__nemotron-3-5-super-vl-120b-model-card.html",
+        "bytes": 654496,
+        "sha256": "42ac3f3591c33687e14bd42d7aaedbacaa32c0c6c26af3f315cccaed6d45a74d"
+      },
+      "source_heading": "Description",
+      "paragraphs": [
+        {
+          "text": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 is the full-precision release of NVIDIA Nemotron 3.5 Super VL, a vision-language model for reasoning, coding, tool use, document understanding, and video understanding. The BF16 weights support customization, domain adaptation, and full-precision evaluation. For optimized deployment, see the NVFP4 release.",
+          "locator": "'Description' section (first content block after the table of contents), first paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "The model combines interleaved Mamba-2, Mixture-of-Experts (MoE), and attention layers with a C-RADIO vision encoder and a vision-language connector. It has 120B total parameters and 12B active parameters and supports context lengths up to 1M tokens. Multi-Token Prediction (MTP) enables native speculative decoding.",
+          "locator": "'Description' section, second paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "This model is ready for commercial or non-commercial use.",
+          "locator": "'Description' section, final one-line paragraph, immediately before 'Model Summary'",
+          "source_tag": "p"
+        },
+        {
+          "text": "NVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes, delivering leading efficiency and accuracy for building specialized AI agents.",
+          "locator": "'Model Overview' → 'What is Nemotron?' subsection, single paragraph immediately before 'Quick Start'",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-nemotron-3-5-super-vl-120b-model-card-fig08.png",
+          "asset_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/resolve/main/accuracy_plot.png",
+          "asset_sha256": "06abbc64e8658a9c360e65044269f5fa6429715eb9446a33941844af92c9c27a",
+          "dimensions": [
+            11400,
+            4500
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "image",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        },
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-nemotron-3-5-super-vl-120b-model-card-fig09.png",
+          "asset_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/resolve/main/harness_comparisons.png",
+          "asset_sha256": "aca282a7f7191693018f30210f5ffec1e19a63bf959eda08772304846b57f3b6",
+          "dimensions": [
+            3000,
+            1340
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "image",
+          "lead_in": "Additional harness-level coding-agent results for SWE-Bench Pro and Terminal-Bench 2.1 are shown below.",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "amazon:nova-premier-model-card",
+      "vendor": "amazon",
+      "title": "Amazon Nova Premier Model Card",
+      "models": [
+        "Amazon Nova Premier Model Card"
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-premier.html",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/gaps-2026-10-17/aws-nova-premier.html",
+        "bytes": 34244,
+        "sha256": "af23bddb64e1de7c9074d2ee89b4c0295970a1518b597715affc4e9cff671d72"
+      },
+      "source_heading": "Model Details",
+      "paragraphs": [
+        {
+          "text": "Nova Premier is Amazon's multimodal model for complex reasoning, agentic workflows, and model distillation. For more information about model development and performance, see the model/service card.",
+          "locator": "Model Details opening description",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model launch date: Oct 31, 2025 Model EOL date: September 14, 2026 End User License Agreements and Terms of Use: View Model lifecycle: Legacy Context window: 1M tokens Max output tokens: 25K Reasoning: Supported",
+          "locator": "Model Details attribute rows (launch date, EOL date, lifecycle, context window, output, reasoning, knowledge cutoff)",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The model card page contains no figures; only attribute tables.",
+      "figure_note_cn": "模型卡页面没有图片，仅有属性表格。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "nvidia:nemotron-3-nano-model-card",
+      "vendor": "nvidia",
+      "title": "NVIDIA Nemotron 3 Nano 30B A3B Model Card",
+      "models": [
+        "NVIDIA Nemotron 3 Nano 30B A3B Model Card"
+      ],
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/nvidia__nemotron-3-nano-model-card.html",
+        "bytes": 572214,
+        "sha256": "eeccb0e96022c6863d71885d5277c28a79252292a9da53b41bcf9de603875dcb"
+      },
+      "source_heading": "Description",
+      "paragraphs": [
+        {
+          "text": "Nemotron-3-Nano-30B-A3B-BF16 is a large language model (LLM) trained from scratch by NVIDIA, and designed as a unified model for both reasoning and non-reasoning tasks. It responds to user queries and tasks by first generating a reasoning trace and then concluding with a final response. The model's reasoning capabilities can be configured through a flag in the chat template. If the user prefers the model to provide its final answer without intermediate reasoning traces, it can be configured to do so, albeit with a slight decrease in accuracy for harder prompts that require reasoning. Conversely, allowing the model to generate reasoning traces first generally results in higher-quality final solutions to queries and tasks.",
+          "locator": "'Model Overview' → 'Description' section, first paragraph (after 'Model Developer' / 'Model Dates' / 'Data Freshness')",
+          "source_tag": "p"
+        },
+        {
+          "text": "The model employs a hybrid Mixture-of-Experts (MoE) architecture, consisting of 23 Mamba-2 and MoE layers, along with 6 Attention layers. Each MoE layer includes 128 experts plus 1 shared expert, with 6 experts activated per token. The model has 3.5B active parameters and 30B parameters in total.",
+          "locator": "'Description' section, second paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "The supported languages include: English, German, Spanish, French, Italian, and Japanese. Improved using Qwen.",
+          "locator": "'Description' section, third paragraph (supported languages)",
+          "source_tag": "p"
+        },
+        {
+          "text": "This model is ready for commercial use.",
+          "locator": "'Description' section, final one-line paragraph, immediately before 'What is Nemotron?'",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [
+        {
+          "local_path": ".cache/web-overviews/assets/batch-2026-12-22/nvidia-nemotron-3-nano-model-card-fig10.png",
+          "asset_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16/resolve/main/accuracy_chart.png",
+          "asset_sha256": "5fc15c89729277632af6491fd62b023af7e36345c1131a3f5e9801f8dacd54f8",
+          "dimensions": [
+            2304,
+            864
+          ],
+          "role": "results",
+          "caption": "",
+          "alt": "",
+          "lead_in": "",
+          "visual_review": true,
+          "reviewed_at": "2026-12-22",
+          "source_kind": "image",
+          "figure_number": null
+        }
+      ],
+      "figure_note_en": "",
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "ubtech:thinker-wm-model-card",
+      "vendor": "ubtech",
+      "title": "Thinker-WM model card (Hugging Face, official UBTECH-Robotics org)",
+      "models": [
+        "Thinker-WM"
+      ],
+      "source_url": "https://huggingface.co/UBTECH-Robotics/Thinker-WM",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/ubtech__thinker-wm-model-card.html",
+        "bytes": 152374,
+        "sha256": "bde924f1a97802522139fc943c0846ed88cc197e7ef7fe28b1a0328576792c67"
+      },
+      "source_heading": "Model Description",
+      "paragraphs": [
+        {
+          "text": "Thinker-WM is a unified multimodal world model that jointly models and generates RGB, depth, and action through a shared intermediate Transformer backbone with modality-specific input/output experts. It is pretrained on 20K hours of egocentric data and 10K hours of robot data (≈4K hours with aligned depth supervision), and ranks 1st on three public benchmarks: EWMBench, World Olympiad, and World Arena.",
+          "locator": "Model card body, first paragraph under the 'Model Description' heading (after the card title 'Thinker-WM: A Unified World Model with Shared Multimodal Backbone for Embodied Intelligence' and the byline 'Thinker Team, Ubtech')",
+          "source_tag": "p"
+        },
+        {
+          "text": "This repository contains the official inference release of the model weights. For full documentation, installation, and usage, see the GitHub repository.",
+          "locator": "Model card body, second paragraph under 'Model Description', immediately before the 'Supported Inference Modes' table",
+          "source_tag": "p"
+        },
+        {
+          "text": "Thinker-WM is evaluated on embodied world-model benchmarks covering real-robot and simulated environments, together with controlled evaluations of action conditioning and geometric prediction.",
+          "locator": "Single introductory sentence under the 'Evaluation Results' heading, before the 'Main Benchmarks' table",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The only image captured on the model card is the 'Thinker' wordmark logo (alt 'Thinker-WM Logo'), a decorative asset; the card's evaluation results are plain text tables, so no figure is proposed.",
+      "figure_note_cn": "所核查模型卡上唯一的图片是 Thinker 文字标志（alt 为 Thinker-WM Logo），属于装饰性素材；评测结果以文本表格呈现，没有可导出的静态图片；保留原文与官方来源。"
+    },
+    {
+      "id": "1x:1x-world-model-from-video-to-action",
+      "vendor": "1x",
+      "title": "1X World Model | From Video to Action: A New Way Robots Learn",
+      "models": [
+        "1XWM"
+      ],
+      "source_url": "https://www.1x.tech/discover/world-model-self-learning",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/1x__1x-world-model-from-video-to-action.html",
+        "bytes": 629125,
+        "sha256": "199ceb022689f8dc95750053ced568641b25590350cd370caa6533469316b8c2"
+      },
+      "source_heading": "1X World Model | From Video to Action: A New Way Robots Learn",
+      "paragraphs": [
+        {
+          "text": "Home robots need common sense behavior and a deep understanding of the physical world.",
+          "locator": "Opening lead sentence directly under the title and the 'JAN 12 '26 AI Team' byline, before the first body paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "Many robot foundation models today are vision-language-action models (VLAs), which take a pretrained VLM and add an output head to predict robot actions (PI0.6, Helix, Groot N1.5). VLMs benefit from internet-scale knowledge, but are trained on objectives that emphasize visual and semantic understanding over prediction of physical dynamics. Tens of thousands of hours of costly robot data are needed to teach a model how to solve tasks considered simple for a human. Additionally, auxiliary objectives are often used to further coax spatial reasoning of physical interactions (MolmoAct, Gemini-Robotics 1.5).",
+          "locator": "First body paragraph of the article, after the lead sentence",
+          "source_tag": "p"
+        },
+        {
+          "text": "In this blog, we introduce our video-pretrained world model, 1XWM, integrated into NEO as a robot policy. While VLAs directly predict action trajectories from static image-language input, our world-model based policy derives robot actions from text-conditioned video generation. By leveraging the world dynamics inherent in internet-scale video, our world model generalizes to novel objects, motions, and tasks without pre-training on large-scale robot data or any related teleoperated demonstrations. This represents a shift towards a new regime: allowing robot intelligence to benefit from the scaling of video pretraining, enabled by a hardware stack designed for high fidelity transfer from human embodiment.",
+          "locator": "Second body paragraph, immediately before the 'The humanoid advantage' section heading",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "No static content image above the size threshold was captured; the page's WM/REAL side-by-side comparisons and success-rate charts appear to be embedded videos and script-rendered charts, so no figure is proposed.",
+      "figure_note_cn": "所核查页面没有达到尺寸阈值的静态内容图片；WM/REAL 并排对比与成功率图表应为嵌入视频和脚本渲染的图表，没有可导出的静态图片；保留原文与官方来源。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "google:embeddinggemma-2-model-card",
+      "vendor": "google",
+      "title": "EmbeddingGemma 2 Model Card",
+      "models": [
+        "EmbeddingGemma 2"
+      ],
+      "source_url": "https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/google__embeddinggemma-2-model-card.html",
+        "bytes": 151023,
+        "sha256": "37964b86d3e4ba04effde6ef1372bf548af5692e777abbbd8dc85a74bb3cb800"
+      },
+      "source_heading": "EmbeddingGemma 2 model card",
+      "paragraphs": [
+        {
+          "text": "EmbeddingGemma 2 is an open multimodal embedding model built by Google DeepMind which maps text (incl. code), images, video, and audio inputs---and combinations thereof---into a single, unified 768-dimensional vector space. The model has 740M total parameters, combining a 270M parameter text model with modular vision (170M) and audio (300M) encoders.",
+          "locator": "Card introduction, first paragraph directly under the links row 'Hugging Face | GitHub | Launch Blog | Documentation | Technical Report' and the 'License : Apache 2.0 | Authors : Google DeepMind' line, before the 'Model Overview' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "Designed to run on consumer hardware such as mobile devices and laptops, EmbeddingGemma 2 delivers low-latency semantic representations for on-device applications, like search, retrieval-augmented generation (RAG), classification, and clustering.",
+          "locator": "Card introduction, second paragraph, immediately before the sentence introducing the core-features list",
+          "source_tag": "p"
+        },
+        {
+          "text": "EmbeddingGemma 2 was evaluated across text, code, vision, visual document, video, and audio embedding benchmarks. All results reported below use the full-precision checkpoint.",
+          "locator": "Opening paragraph under the 'Benchmark Results' heading, before the 'Overall Evaluation Results (768d)' table",
+          "source_tag": "p"
+        },
+        {
+          "text": "EmbeddingGemma 2 is among the strongest multimodal embedding models under 1B parameters. We're excited to see how developers will use and adapt this model for on-device or edge AI applications.",
+          "locator": "First paragraph under the 'Benefits' heading in the Ethics & Safety section, near the end of the card",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured model card page contains only text, parameter and benchmark tables, and code blocks; no static content figure is available to export.",
+      "figure_note_cn": "所核查的模型卡页面仅包含文字、参数与基准表格及代码块，没有可导出的静态图片；保留原文与官方来源。"
+    },
+    {
+      "id": "google:medgemma-1-model-card",
+      "vendor": "google",
+      "title": "MedGemma 1 Model Card",
+      "models": [
+        "MedGemma 1 Model Card"
+      ],
+      "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/google__medgemma-1-model-card.html",
+        "bytes": 180630,
+        "sha256": "77a22909a902cc929374e15376536abd8b0f16ef7bccb29b99348f7ee0158121"
+      },
+      "source_heading": "Description",
+      "paragraphs": [
+        {
+          "text": "MedGemma is a collection of Gemma 3 variants that are trained for performance on medical text and image comprehension. Developers can use MedGemma to accelerate building healthcare-based AI applications. MedGemma currently comes in three variants: a 4B multimodal version and 27B text-only and multimodal versions. Both MedGemma multimodal versions utilize a SigLIP image encoder that has been specifically pre-trained on a variety of de-identified medical data, including chest X-rays, dermatology images, ophthalmology images, and histopathology slides. Their LLM components are trained on a diverse set of medical data, including medical text, medical question-answer pairs, FHIR-based electronic health record data (27B multimodal only), radiology images, histopathology patches, ophthalmology images, and dermatology images.",
+          "locator": "'Description' subsection under 'Model information', first paragraph (after the License/Author lines)",
+          "source_tag": "p"
+        },
+        {
+          "text": "MedGemma 4B is available in both pre-trained (suffix: -pt) and instruction-tuned (suffix -it) versions. The instruction-tuned version is a better starting point for most applications. The pre-trained version is available for those who want to experiment more deeply with the models.",
+          "locator": "'Description' subsection, second paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "MedGemma 27B multimodal has pre-training on medical image, medical record and medical record comprehension tasks. MedGemma 27B text-only has been trained exclusively on medical text. Both models have been optimized for inference-time computation on medical reasoning. This means it has slightly higher performance on some text benchmarks than MedGemma 27B multimodal. Users who want to work with a single model for both medical text, medical record and medical image tasks are better suited for MedGemma 27B multimodal. Those that only need text use-cases may be better served with the text-only variant. Both MedGemma 27B variants are only available in instruction-tuned versions.",
+          "locator": "'Description' subsection, third paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "MedGemma variants have been evaluated on a range of clinically relevant benchmarks to illustrate their baseline performance. These evaluations are based on both open benchmark datasets and curated datasets. Developers can fine-tune MedGemma variants for improved performance. Consult the Intended use section below for more details.",
+          "locator": "'Description' subsection, fourth paragraph, before the paragraph recommending MedSigLIP and the 'How to use' section",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured model card page contains only text, tables, and code snippets; no static content figure is available to export.",
+      "figure_note_cn": "所核查的模型卡页面仅包含文字、表格与代码片段，没有可导出的静态图片；保留原文与官方来源。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "google:medgemma-2-model-card",
+      "vendor": "google",
+      "title": "MedGemma 2 Model Card",
+      "models": [
+        "MedGemma 2 26B A4B / E4B"
+      ],
+      "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/google__medgemma-2-model-card.html",
+        "bytes": 184184,
+        "sha256": "6cbd6e9df353f8495dd0c885c96073f04387296a2098746351fa3f034c8d9eab"
+      },
+      "source_heading": "MedGemma 2",
+      "paragraphs": [
+        {
+          "text": "MedGemma is a collection of Gemma variants that are trained for performance on medical text and image comprehension. Developers can use MedGemma to accelerate building healthcare-based AI applications.",
+          "locator": "Card introduction, first paragraph directly under the resource links row 'Model Garden | Hugging Face | GitHub | Launch Blog | Documentation' and the 'License: HAI-DEF Terms of Use | Authors: Google | Support' line",
+          "source_tag": "p"
+        },
+        {
+          "text": "MedGemma 2 is an update to the MedGemma collection built on the Gemma 4 architecture, with no modifications to the Gemma 4 base architecture. Driven by developer and clinical research feedback, MedGemma 2 moves MedGemma from passive multimodal question answering to reasoning-capable models built for real-world clinical workflows across both server-scale and resource-constrained edge deployments. MedGemma 2 is released as two instruction-tuned checkpoints:",
+          "locator": "Card introduction, second paragraph, ending with the colon that introduces the two checkpoint bullets",
+          "source_tag": "p"
+        },
+        {
+          "text": "MedGemma 2 4B (E4B): A compact multimodal model (effective 4B parameters) designed for edge, mobile, and local developer deployments, supporting a context window of up to 128K tokens.",
+          "locator": "First bullet item following the second introduction paragraph, before the 'Model Overview' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "MedGemma 2 26B MoE (A4B): A 26B Mixture-of-Experts model (approximately 4B active parameters per token) designed for hospital on-premises servers and private cloud deployments, supporting a context window of up to 256K tokens.",
+          "locator": "Second bullet item following the second introduction paragraph, before the 'Model Overview' heading",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured model card page contains only text, specification and benchmark tables, and code blocks; no static content figure is available to export.",
+      "figure_note_cn": "所核查的模型卡页面仅包含文字、规格与基准表格及代码块，没有可导出的静态图片；保留原文与官方来源。"
+    },
+    {
+      "id": "meta:llama2-model-card",
+      "vendor": "meta",
+      "title": "Llama 2 Model Card",
+      "models": [
+        "Llama 2 Model Card"
+      ],
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/meta__llama2-model-card.html",
+        "bytes": 248676,
+        "sha256": "bf41c9906080c14a1fcfa13c9d110b1071545f565610eb4f223a16a88614ee48"
+      },
+      "source_heading": "Model Details",
+      "paragraphs": [
+        {
+          "text": "Meta developed and released the Llama 2 family of large language models (LLMs), a collection of pretrained and fine-tuned generative text models ranging in scale from 7 billion to 70 billion parameters. Our fine-tuned LLMs, called Llama-2-Chat, are optimized for dialogue use cases. Llama-2-Chat models outperform open-source chat models on most benchmarks we tested, and in our human evaluations for helpfulness and safety, are on par with some popular closed-source models like ChatGPT and PaLM.",
+          "locator": "Opening paragraph of the model card, directly under the 'Model Details' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.",
+          "locator": "'Model Architecture' entry within the Model Details section",
+          "source_tag": "p"
+        },
+        {
+          "text": "Intended Use Cases Llama 2 is intended for commercial and research use in English. Tuned models are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks.",
+          "locator": "'Intended Use Cases' entry under the 'Intended Use' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "Overview Llama 2 was pretrained on 2 trillion tokens of data from publicly available sources. The fine-tuning data includes publicly available instruction datasets, as well as over one million new human-annotated examples. Neither the pretraining nor the fine-tuning datasets include Meta user data.",
+          "locator": "'Overview' entry under the 'Training Data' heading",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured GitHub model card page contains text and tables only and embeds no static figures; no figure is proposed.",
+      "figure_note_cn": "所核查的 GitHub 模型卡页面仅含文本与表格，没有嵌入任何静态图片；不提议配图，保留原文与官方来源。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "meta:llama3-model-card",
+      "vendor": "meta",
+      "title": "Llama 3 Model Card",
+      "models": [
+        "Llama 3 Model Card"
+      ],
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3/MODEL_CARD.md",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/meta__llama3-model-card.html",
+        "bytes": 359708,
+        "sha256": "5852a80085585ff6b846ac7e7ef89f119bcc535b26df1a67c70725ae0bf80324"
+      },
+      "source_heading": "Model Details",
+      "paragraphs": [
+        {
+          "text": "Meta developed and released the Meta Llama 3 family of large language models (LLMs), a collection of pretrained and instruction tuned generative text models in 8 and 70B sizes. The Llama 3 instruction tuned models are optimized for dialogue use cases and outperform many of the available open source chat models on common industry benchmarks. Further, in developing these models, we took great care to optimize helpfulness and safety.",
+          "locator": "Opening paragraph of the model card, directly under the 'Model Details' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model Release Date April 18, 2024.",
+          "locator": "'Model Release Date' line within the Model Details section",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model Architecture Llama 3 is an auto-regressive language model that uses an optimized transformer architecture. Llama 3 uses a tokenizer with a vocabulary of 128K tokens, and was trained on on sequences of 8,192 tokens. Grouped-Query Attention (GQA) is used for all models to improve inference efficiency. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.",
+          "locator": "'Model Architecture' entry within the Model Details section",
+          "source_tag": "p"
+        },
+        {
+          "text": "Overview Llama 3 was pretrained on over 15 trillion tokens of data from publicly available sources. The fine-tuning data includes publicly available instruction datasets, as well as over 10M human-annotated examples. Neither the pretraining nor the fine-tuning datasets include Meta user data.",
+          "locator": "'Overview' entry under the 'Training Data' heading",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured GitHub model card page contains text and tables only and embeds no static figures; no figure is proposed.",
+      "figure_note_cn": "所核查的 GitHub 模型卡页面仅含文本与表格，没有嵌入任何静态图片；不提议配图，保留原文与官方来源。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "meta:llama3-1-model-card",
+      "vendor": "meta",
+      "title": "Llama 3.1 Model Card",
+      "models": [
+        "Llama 3.1 Model Card"
+      ],
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/meta__llama3-1-model-card.html",
+        "bytes": 420238,
+        "sha256": "f844e6317d8a07bbca199046f87a03f535a44a67d98d47fe6f109237b7d6f579"
+      },
+      "source_heading": "Model Information",
+      "paragraphs": [
+        {
+          "text": "The Meta Llama 3.1 collection of multilingual large language models (LLMs) is a collection of pretrained and instruction tuned generative models in 8B, 70B and 405B sizes (text in/text out). The Llama 3.1 instruction tuned text only models (8B, 70B, 405B) are optimized for multilingual dialogue use cases and outperform many of the available open source and closed chat models on common industry benchmarks.",
+          "locator": "Opening paragraph of the model card, directly under the 'Model Information' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model Release Date: July 23, 2024.",
+          "locator": "'Model Release Date' line within the Model Information section",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model Architecture: Llama 3.1 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.",
+          "locator": "'Model Architecture' entry within the Model Information section",
+          "source_tag": "p"
+        },
+        {
+          "text": "Overview: Llama 3.1 was pretrained on ~15 trillion tokens of data from publicly available sources. The fine-tuning data includes publicly available instruction datasets, as well as over 25M synthetically generated examples.",
+          "locator": "'Overview' entry under the 'Training Data' heading",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured GitHub model card page contains text and tables only and embeds no static figures; no figure is proposed.",
+      "figure_note_cn": "所核查的 GitHub 模型卡页面仅含文本与表格，没有嵌入任何静态图片；不提议配图，保留原文与官方来源。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "meta:llama3-2-model-card",
+      "vendor": "meta",
+      "title": "Llama 3.2 Text and Quantized Model Card",
+      "models": [
+        "Llama 3.2 Text and Quantized Model Card"
+      ],
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/meta__llama3-2-model-card.html",
+        "bytes": 415221,
+        "sha256": "2dd2ffc6d79faf66cea37336b4cc0194a3bbda7005597bcca68ac35adc9cabed"
+      },
+      "source_heading": "Model Information",
+      "paragraphs": [
+        {
+          "text": "The Llama 3.2 collection of multilingual large language models (LLMs) is a collection of pretrained and instruction-tuned generative models in 1B and 3B sizes (text in/text out). The Llama 3.2 instruction-tuned text only models are optimized for multilingual dialogue use cases, including agentic retrieval and summarization tasks. They outperform many of the available open source and closed chat models on common industry benchmarks.",
+          "locator": "Opening paragraph of the model card, directly under the 'Model Information' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model Release Date: Oct 24, 2024",
+          "locator": "'Model Release Date' line within the Model Information section",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model Architecture: Llama 3.2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.",
+          "locator": "'Model Architecture' entry within the Model Information section",
+          "source_tag": "p"
+        },
+        {
+          "text": "Overview: Llama 3.2 was pretrained on up to 9 trillion tokens of data from publicly available sources. For the 1B and 3B Llama 3.2 models, we incorporated logits from the Llama 3.1 8B and 70B models into the pretraining stage of the model development, where outputs (logits) from these larger models were used as token-level targets. Knowledge distillation was used after pruning to recover performance. In post-training we used a similar recipe as Llama 3.1 and produced final chat models by doing several rounds of alignment on top of the pre-trained model. Each round involved Supervised Fine-Tuning (SFT), Rejection Sampling (RS), and Direct Preference Optimization (DPO).",
+          "locator": "'Overview' entry under the 'Training Data' heading",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured GitHub model card page contains text and tables only and embeds no static figures; no figure is proposed.",
+      "figure_note_cn": "所核查的 GitHub 模型卡页面仅含文本与表格，没有嵌入任何静态图片；不提议配图，保留原文与官方来源。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "meta:llama3-2-vision-model-card",
+      "vendor": "meta",
+      "title": "Llama 3.2 Vision Model Card",
+      "models": [
+        "Llama 3.2 Vision Model Card"
+      ],
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/meta__llama3-2-vision-model-card.html",
+        "bytes": 330871,
+        "sha256": "48b58d918e2abbdfa004834ab896353a1a60590ed28643a1517b75ee357af9dd"
+      },
+      "source_heading": "Model Information",
+      "paragraphs": [
+        {
+          "text": "The Llama 3.2-Vision collection of multimodal large language models (LLMs) is a collection of pretrained and instruction-tuned image reasoning generative models in 11B and 90B sizes (text + images in / text out). The Llama 3.2-Vision instruction-tuned models are optimized for visual recognition, image reasoning, captioning, and answering general questions about an image. The models outperform many of the available open source and closed multimodal models on common industry benchmarks.",
+          "locator": "Opening paragraph of the model card, directly under the 'Model Information' heading",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model Release Date: Sept 25, 2024",
+          "locator": "'Model Release Date' line within the Model Information section",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model Architecture: Llama 3.2-Vision is built on top of the Llama 3.1 text-only model, which is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety. To support image recognition tasks, the Llama 3.2-Vision model uses a separately trained vision adapter that integrates with the pre-trained Llama 3.1 language model. The adapter consists of a series of cross-attention layers that feed image encoder representations into the core LLM.",
+          "locator": "'Model Architecture' entry within the Model Information section",
+          "source_tag": "p"
+        },
+        {
+          "text": "Overview: Llama 3.2-Vision was pretrained on 6B image and text pairs. The instruction tuning data includes publicly available vision instruction datasets, as well as over 3M synthetically generated examples.",
+          "locator": "'Overview' entry under the 'Training Data' heading",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured GitHub model card page contains text and tables only and embeds no static figures; no figure is proposed.",
+      "figure_note_cn": "所核查的 GitHub 模型卡页面仅含文本与表格，没有嵌入任何静态图片；不提议配图，保留原文与官方来源。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "meta:llama3-3-model-card",
+      "vendor": "meta",
+      "title": "Llama 3.3 Model Card",
+      "models": [
+        "Llama 3.3 Model Card"
+      ],
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/meta__llama3-3-model-card.html",
+        "bytes": 312396,
+        "sha256": "3dd6e8cb06b91fa9dcc2897d4fe748d88d4e820ba2e79caf09ef0bf5ada07c7f"
+      },
+      "source_heading": "Model Information",
+      "paragraphs": [
+        {
+          "text": "The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out). The Llama 3.3 instruction tuned text only model is optimized for multilingual dialogue use cases and outperforms many of the available open source and closed chat models on common industry benchmarks.",
+          "locator": "Model Information section, opening description paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model Architecture: Llama 3.3 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.",
+          "locator": "Model Information section, architecture line",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model Release Date: 70B Instruct: December 6, 2024 Status: This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback.",
+          "locator": "Model Information section, release-date and status lines (consecutive lines joined with single spaces)",
+          "source_tag": "p"
+        },
+        {
+          "text": "Intended Use Cases Llama 3.3 is intended for commercial and research use in multiple languages. Instruction tuned text only models are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks. The Llama 3.3 model also supports the ability to leverage the outputs of its models to improve other models including synthetic data generation and distillation. The Llama 3.3 Community License allows for these use cases.",
+          "locator": "Intended Use section, opening paragraph",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured page is a text-only GitHub model card with no embedded figures; no figure is proposed.",
+      "figure_note_cn": "所核查页面是纯文本的 GitHub 模型卡，没有内嵌图片；保留原文与官方来源。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "meta:llama4-model-card",
+      "vendor": "meta",
+      "title": "Llama 4 Model Card",
+      "models": [
+        "Llama 4 Model Card"
+      ],
+      "source_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/meta__llama4-model-card.html",
+        "bytes": 351990,
+        "sha256": "8d892f727795f2d0616a4bb8c32f1bcfe3a2d9031706ea132cc4d94a5a179395"
+      },
+      "source_heading": "Model Information",
+      "paragraphs": [
+        {
+          "text": "The Llama 4 collection of models are natively multimodal AI models that enable text and multimodal experiences. These models leverage a mixture-of-experts architecture to offer industry-leading performance in text and image understanding.",
+          "locator": "Model Information section, opening description paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "These Llama 4 models mark the beginning of a new era for the Llama ecosystem. We are launching two efficient models in the Llama 4 series, Llama 4 Scout, a 17 billion parameter model with 16 experts, and Llama 4 Maverick, a 17 billion parameter model with 128 experts.",
+          "locator": "Model Information section, second paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model Architecture: The Llama 4 models are auto-regressive language models that use a mixture-of-experts (MoE) architecture and incorporate early fusion for native multimodality.",
+          "locator": "Model Information section, architecture line",
+          "source_tag": "p"
+        },
+        {
+          "text": "Model Release Date: April 5, 2025 Status: This is a static model trained on an offline dataset. Future versions of the tuned models may be released as we improve model behavior with community feedback.",
+          "locator": "Model Information section, release-date and status lines (consecutive lines joined with single spaces)",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured page is a text-only GitHub model card with no embedded figures; no figure is proposed.",
+      "figure_note_cn": "所核查页面是纯文本的 GitHub 模型卡，没有内嵌图片；保留原文与官方来源。",
+      "reader_scope": "archive"
+    },
+    {
+      "id": "skild:self-improvement-in-the-physical-world",
+      "vendor": "skild",
+      "title": "Self-Improvement in the Physical World",
+      "models": [
+        "Self-Improvement in the Physical World"
+      ],
+      "source_url": "https://skild.ai/blogs/self-improvement-physical-world",
+      "retrieved_at": "2026-12-22",
+      "snapshot": {
+        "path": ".cache/web-overviews/batch-2026-12-22/skild__self-improvement-in-the-physical-world.html",
+        "bytes": 66512,
+        "sha256": "11ac12bfd44f4ff648d2161b22a9d942d19796165a64e4fd925fc00d992813d3"
+      },
+      "source_heading": "Self-Improvement in the Physical World",
+      "paragraphs": [
+        {
+          "text": "In a one-hour uncut run, two Franka arms worked through 25 AirPods cases back to back, 50 earbuds in all, with no human intervention. The policy was trained with FlowDPG, a reinforcement learning method for flow-matching policies, and without any DAgger data (human corrections recorded while the policy runs).",
+          "locator": "Opening paragraph under the title, above the first video",
+          "source_tag": "p"
+        },
+        {
+          "text": "In Introducing S1, we drew a parallel to robotics’ GPT-3 moment: a model that can take on a new task from an example in context, without task-specific fine-tuning. That capability raises the next question: once a robot can perform a task, how does it keep getting better at it?",
+          "locator": "Introductory section, first paragraph after the opening video",
+          "source_tag": "p"
+        },
+        {
+          "text": "For language models, GPT-3’s in-context learning was followed by advances in post-training. RLHF helped turn broad capabilities into behavior that better followed user intentions. Robotics needs its own way to turn feedback into better performance: learning which actions lead to successful outcomes, and using that experience to improve the policy.",
+          "locator": "Introductory section, next paragraph",
+          "source_tag": "p"
+        },
+        {
+          "text": "At Skild, this is the goal of self-improvement via reinforcement learning, in simulation and in deployment. Physical Self-Play explored the simulation path. Here, we focus on learning from real-world manipulation. Following the development of LLMs, the next step for robotics is RL post-training. But applying RL to real-world manipulation is challenging. Every attempt takes real time, failures can require human resets, and success may depend on a long sequence of precise contacts. Policy optimization adds another challenge: modern flow-matching policies generate actions through multiple iterative steps, making direct gradient-based RL updates expensive and fragile.",
+          "locator": "Introductory section, final paragraph before the 'An introduction to FlowDPG' video",
+          "source_tag": "p"
+        }
+      ],
+      "review": {
+        "reviewed_at": "2026-12-22",
+        "method": "independent_native_html_paragraph_and_asset_review",
+        "paragraph_boundaries_verified": true
+      },
+      "assets": [],
+      "figure_note_en": "The captured page embeds video demonstrations rather than static figures; no figure is proposed.",
+      "figure_note_cn": "所核查页面嵌入的是视频演示，没有可导出的静态图片；保留原文与官方来源。",
+      "reader_scope": "archive"
     }
   ]
 }

@@ -6,7 +6,7 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
-| 2026-12-17 | Hy Image3.5（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://hy.tencent.com/research/hy-image35) |
+| 2026-12-17 | Hy Image3.5（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://cloud.tencent.com/tokenhub/hy-image-v3.5) |
 | 2026-12-14 | LIVoice-Simul-4B model card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/tencent/LIVoice-Simul-4B) |
 | 2026-12-09 | Hy3D PolyGen 3.0 (3D topology model)（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://cloud.tencent.com/act/pro/hy3d) |
 | 2026-11-27 | Hy3D 3.6 (Pro / flash)（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://cloud.tencent.com/act/pro/hy3d-3.6) |

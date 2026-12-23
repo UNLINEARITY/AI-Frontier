@@ -25,3 +25,27 @@ Our contributions can be summarized as:
 • We propose an efficient world caching scheme and auto- regressive video sampling approach, extending Voyager to world reconstruction and infinite world exploration.
 
 • We propose a scalable video data engine for camera and metric depth estimation, with over 100,000 training pairs prepared for the video diffusion model.
+
+![Fig. 1](../../figures/tencent/voyager/figure-01.png)
+
+Fig. 1. Voyager is a world-consistent video generation and reconstruction framework. Up: Voyager can generate 3D-consistent scene videos for world exploration following custom camera trajectories. Bottom: Voyager jointly generates aligned depth and RGB video for effective and direct 3D reconstruction.
+
+p. 1
+
+![Fig. 3](../../figures/tencent/voyager/figure-02.png)
+
+Fig. 3. Overview of Voyager: Given the input image and camera trajectories, we first render partial RGB images and depth maps for each viewpoint as the condition for video generation. Our world-consistent video diffusion model is trained to generate RGB-D frames simultaneously, thus supporting the direct reconstruction of the 3D world. The projected points are store in our world cache efficiently, which can be rendered as condition for the next round generation.
+
+p. 4
+
+![Fig. 4](../../figures/tencent/voyager/figure-03.png)
+
+Fig. 4. Qualitative results on video generation. Compared to the baselines, our model can generate a more reasonable unseen region and meanwhile preserve the content in the input view.
+
+p. 6
+
+![Fig. 5](../../figures/tencent/voyager/figure-04.png)
+
+Fig. 5. Qualitative results on Gaussian Splatting reconstruction. Our results present much more details than the compared baselines.
+
+p. 7

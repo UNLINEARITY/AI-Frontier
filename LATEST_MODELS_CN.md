@@ -62,14 +62,14 @@
 | 语音与音频 | Lyria 4 | [Model Card](abstracts/google/lyria-4-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/lyria-4/) |
 | 语言与编程 | TranslateGemma | [Technical Report](abstracts/google/translategemma-technical-report.md) · [阅读](abstracts/google/translategemma-model-card.md) · [官方介绍](https://ai.google.dev/gemma/docs/translategemma/model_card) |
 | 表征与检索 | Gemini Embedding 2 | [Technical Report](abstracts/google/gemini-embedding-2.md) · [官方介绍](https://ai.google.dev/gemini-api/docs/changelog) |
-| 表征与检索 | EmbeddingGemma 2 | [Technical Report](abstracts/google/embeddinggemma-2-technical-report.md) · [阅读](abstracts/google/embeddinggemma-2.md) · [官方介绍](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
+| 表征与检索 | EmbeddingGemma 2 | [Technical Report](abstracts/google/embeddinggemma-2-technical-report.md) · [阅读](abstracts/google/embeddinggemma-2-model-card.md) · [官方介绍](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
 | 机器人与具身智能 | Gemini Robotics 2.5 | [阅读](abstracts/google/gemini-robotics-2-5.md) · [官方介绍](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-robotics-research/) |
 | 机器人与具身智能 | SIMA 2 | [Technical Report](abstracts/google/sima-2-technical-report.md) · [官方介绍](https://deepmind.google/blog/sima-2-an-agent-that-plays-reasons-and-learns-with-you-in-virtual-3d-worlds/) |
 | 机器人与具身智能 | Gemini Robotics 2 / ER 2 / On-Device 2 | [Gemini Robotics-ER 2 Model Card](abstracts/google/gemini-robotics-er-2-model-card.md) · [Gemini Robotics On-Device 2 Model Card](abstracts/google/gemini-robotics-on-device-2-model-card.md) · [Technical Report](abstracts/google/gemini-robotics-2-safety-evaluations.md) · [官方介绍](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) |
 | 世界模型与仿真 | Genie 4 | [Model Card](abstracts/google/genie-4-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/genie-4/) |
 | 专业领域模型 | CellGemma | [Technical Report](abstracts/google/cellgemma-technical-report.md) · [官方介绍](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/) |
-| 专业领域模型 | MedGemma 2 26B A4B / E4B | [官方介绍](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
-| 专业领域模型 | Gemini Titanium | [官方介绍](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) |
+| 专业领域模型 | MedGemma 2 26B A4B / E4B | [阅读](abstracts/google/medgemma-2-model-card.md) · [官方介绍](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
+| 专业领域模型 | Gemini Titanium | [阅读](abstracts/google/gemini-titanium.md) · [官方介绍](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) |
 
 <a id="meta"></a>
 
@@ -83,10 +83,10 @@
 | 语言与编程 / 视觉理解 | Llama 4 Scout / Maverick | [阅读](abstracts/meta/llama-4-scout-maverick.md) · [官方介绍](https://www.llama.com/models/llama-4/) |
 | 语言与编程 / 视觉理解 | Muse Wonder / Wonder Full | [Model Card](abstracts/meta/muse-wonder-model-card.md) · [阅读](abstracts/meta/muse-wonder.md) · [官方介绍](https://research.meta.ai/blog/muse-wonder) |
 | 语言与编程 | Muse Spark Open | [System Card](abstracts/meta/muse-spark-open-evaluation-report.md) · [阅读](abstracts/meta/muse-spark-open-model-card.md) · [官方介绍](https://research.meta.ai/blog/muse-spark-open) |
-| 语言与编程 | Muse Glimmer 1.5 | [官方介绍](https://research.meta.ai/blog/muse-glimmer-1-5) |
+| 语言与编程 | Muse Glimmer 1.5 | [阅读](abstracts/meta/muse-glimmer-1-5.md) · [官方介绍](https://research.meta.ai/blog/muse-glimmer-1-5) |
 | 视觉理解 | V-JEPA 2.1 | [Technical Report](abstracts/meta/v-jepa-2-1-technical-report.md) · [官方介绍](https://github.com/facebookresearch/vjepa2) |
 | 图像与 3D 生成 / 视频生成 | Muse Image 2 / Muse Video 2 | [官方介绍](https://research.meta.ai/blog/muse-video2-and-image2) |
-| 语音与音频 | Muse Realtime Voice | [官方介绍](https://research.meta.ai/blog/muse-realtime-voice) |
+| 语音与音频 | Muse Realtime Voice | [阅读](abstracts/meta/muse-realtime-voice.md) · [官方介绍](https://research.meta.ai/blog/muse-realtime-voice) |
 | 语音与音频 | Muse Voice Transcribe | [阅读](abstracts/meta/muse-voice-transcribe.md) · [官方介绍](https://research.meta.ai/blog/introducing-muse-voice-transcribe) |
 | 语音与音频 | GSLM2 | [Technical Report](abstracts/meta/gslm2.md) · [官方介绍](https://arxiv.org/abs/2611.01143) |
 | 机器人与具身智能 / 世界模型与仿真 | RoboJEPA | [Technical Report](abstracts/meta/robojepa.md) · [官方介绍](https://github.com/facebookresearch/robo_jepa) |
@@ -115,7 +115,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 语言与编程 / 视觉理解 | Mistral Large 4 | [Technical Report](abstracts/mistral/mistral-large-4-technical-report.md) · [阅读](abstracts/mistral/mistral-large-4.md) · [官方介绍](https://mistral.ai/news/mistral-large-4-oss/) |
+| 语言与编程 / 视觉理解 | Mistral Large 4 | [Technical Report](abstracts/mistral/mistral-large-4-technical-report.md) · [阅读](abstracts/mistral/mistral-large-4-1t-a52b-model-card.md) · [官方介绍](https://mistral.ai/news/mistral-large-4-oss/) |
 | 语言与编程 / 视觉理解 | Mistral 5 Flash (Preview) | [官方介绍](https://mistral.ai/news/mistral-5/) |
 | 语音与音频 | Voxtral 3.1 (Transcribe / Realtime Transcribe / TTS) | [官方介绍](https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family) |
 | 视觉理解 | Mistral OCR 4.1 | [阅读](abstracts/mistral/mistral-ocr-4-1-model-card.md) · [官方介绍](https://docs.mistral.ai/models/ocr-4-1) |
@@ -170,8 +170,8 @@
 | 语言与编程 | Qwen3-Coder-Next | [Technical Report](abstracts/qwen/qwen3-coder-next-technical-report.md) · [官方介绍](https://github.com/QwenLM/Qwen3-Coder) |
 | 图像与 3D 生成 | Qwen-Image-3.0-Pro | [阅读](abstracts/qwen/qwen-image-3-0-pro.md) · [官方介绍](https://www.alibabacloud.com/help/en/model-studio/models) |
 | 视频生成 | HappyWan / HappyWan-Prime | [阅读](abstracts/qwen/happywan-happywan-prime.md) · [官方介绍](https://docs.modelstudio.console.alibabacloud.com/en/models) |
-| 语音与音频 | Qwen-Audio-3.1-Live | [官方介绍](https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live) |
-| 语音与音频 | Qwen-Audio-3.1-Understanding | [官方介绍](https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-understanding) |
+| 语音与音频 | Qwen-Audio-3.1-Live | [阅读](abstracts/qwen/qwen-audio-3-1-live.md) · [官方介绍](https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live) |
+| 语音与音频 | Qwen-Audio-3.1-Understanding | [阅读](abstracts/qwen/qwen-audio-3-1-understanding.md) · [官方介绍](https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-understanding) |
 | 语音与音频 | Qwen-Audio-3.1-TTS Plus / Next | [阅读](abstracts/qwen/qwen-audio-3-1-tts-plus-next.md) · [官方介绍](https://www.alibabacloud.com/help/en/model-studio/models) |
 | 语言与编程 | Qwen-MT-Uni | [阅读](abstracts/qwen/qwen-mt-uni.md) · [官方介绍](https://help.aliyun.com/zh/model-studio/newly-released-models) |
 | 机器人与具身智能 | Qwen-VLA | [Technical Report](abstracts/qwen/qwen-vla-unifying-vision-language-action-modeling-across-tasks-environments-and-robot-embodiments.md) · [官方介绍](https://github.com/QwenLM/Qwen-VLA) |
@@ -218,7 +218,7 @@
 | 图像与 3D 生成 | MiniMax-H3-Image | [阅读](abstracts/minimax/minimax-h3-image-model-card.md) · [官方介绍](https://www.minimax.io/blog/minimax-h3-image) |
 | 视频生成 | MiniMax-H3 | [阅读](abstracts/minimax/minimax-h3-technical-report.md) · [官方介绍](https://www.minimax.io/blog/minimax-h3) |
 | 语音与音频 | MiniMax Speech 2.8 | [阅读](abstracts/minimax/minimax-speech-2-8.md) · [官方介绍](https://www.minimax.io/news/minimax-speech-28) |
-| 语音与音频 | MiniMax Music 3.0 | [阅读](abstracts/minimax/minimax-music-3-model-card.md) · [官方介绍](https://www.minimax.io/blog/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model) |
+| 语音与音频 | MiniMax Music 3.0 | [阅读](abstracts/minimax/minimax-music3-model-card.md) · [官方介绍](https://www.minimax.io/blog/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model) |
 
 <a id="stepfun"></a>
 
@@ -247,7 +247,7 @@
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
 | 语言与编程 / 视觉理解 | Hy4 / Hy4 Flash | [System Card](https://github.com/Tencent-Hunyuan/Hy4) · [阅读](abstracts/tencent/hy4-system-card.md) · [官方介绍](https://www.tencent.com/tencent-launches-hy4-joining-the-frontier-ranks-of-the-worlds-leading-large-models.html) |
-| 图像与 3D 生成 | Hy Image3.5 | [官方介绍](https://hy.tencent.com/research/hy-image35) |
+| 图像与 3D 生成 | Hy Image3.5 | [阅读](abstracts/tencent/hy-image-3-5.md) · [官方介绍](https://cloud.tencent.com/tokenhub/hy-image-v3.5) |
 | 视频生成 | HunyuanVideo 1.5 | [Technical Report](abstracts/tencent/hunyuan-video-1-5.md) · [官方介绍](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5) |
 | 语言与编程 | Hy-MT3 | [Technical Report](abstracts/tencent/hy-mt3.md) · [官方介绍](https://arxiv.org/abs/2611.27673) |
 | 视觉理解 | WeVisDoc-4B / 2B | [Technical Report](abstracts/tencent/wevisdoc.md) · [官方介绍](https://huggingface.co/tencent/WeVisDoc-4B) |
@@ -267,15 +267,15 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 语言与编程 / 视觉理解 | Seed 2.2 Turbo | [官方介绍](https://docs.volcengine.com/docs/ark/coze-seed-2-2-turbo) |
+| 语言与编程 / 视觉理解 | Seed 2.2 Turbo | [阅读](abstracts/bytedance/seed-2-2-turbo.md) · [官方介绍](https://docs.volcengine.com/docs/ark/coze-seed-2-2-turbo) |
 | 图像与 3D 生成 | Seedream 5.5 | [阅读](abstracts/bytedance/seedream-5-5.md) · [官方介绍](https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5) |
-| 视频生成 | Seedance 2.6 / 2.6 Flash | [官方介绍](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6) |
+| 视频生成 | Seedance 2.6 / 2.6 Flash | [官方介绍](https://docs.byteplus.com/en/docs/ModelArk/seedance-2-6) |
 | 语音与音频 | SeedRealtime | [阅读](abstracts/bytedance/seedrealtime.md) · [官方介绍](https://seed.bytedance.com/en/blog/seedrealtime-audio-visual-full-duplex-llm-release) |
 | 语音与音频 | Seed Audio 1.0 | [阅读](abstracts/bytedance/seed-audio-1-0.md) · [官方介绍](https://seed.bytedance.com/en/research) |
-| 语音与音频 | Seed TTS 3.0 | [官方介绍](https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro) |
+| 语音与音频 | Seed TTS 3.0 | [阅读](abstracts/bytedance/seed-tts-3-0.md) · [官方介绍](https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro) |
 | 机器人与具身智能 | GR-3 | [Technical Report](abstracts/bytedance/gr-3-technical-report.md) · [官方介绍](https://seed.bytedance.com/GR3) |
-| 世界模型与仿真 | Seed-World 1.0 Preview | [官方介绍](https://docs.volcengine.com/docs/ark/seed-world-1-0) |
-| 图像与 3D 生成 | Seed3D 3.0 | [官方介绍](https://seed.bytedance.com/zh/blog/seed3d-3-0) |
+| 世界模型与仿真 | Seed-World 1.0 Preview | [阅读](abstracts/bytedance/seed-world-1-0-preview.md) · [官方介绍](https://docs.volcengine.com/docs/ark/seed-world-1-0) |
+| 图像与 3D 生成 | Seed3D 3.0 | [阅读](abstracts/bytedance/seed3d-3-0.md) · [官方介绍](https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control) |
 
 <a id="cohere"></a>
 
@@ -290,7 +290,7 @@
 | 视觉理解 | North Micro Vision Instruct | [阅读](abstracts/cohere/north-micro-vision-instruct-model-card.md) · [官方介绍](https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct) |
 | 语音与音频 | Cohere Transcribe 2 / Transcribe 2 Nano | [Technical Report](abstracts/cohere/cohere-transcribe-2-0-technical-report.md) · [官方介绍](https://cohere.com/blog/transcribe-2) |
 | 语言与编程 | North Small Translate 1.0 | [Technical Report](abstracts/cohere/north-small-translate.md) · [官方介绍](https://arxiv.org/abs/2609.13916) |
-| 视觉理解 | Parse 5.1 | [官方介绍](https://docs.cohere.com/changelog/parse-v5-1) |
+| 视觉理解 | Parse 5.1 | [阅读](abstracts/cohere/parse-5-1.md) · [官方介绍](https://docs.cohere.com/changelog/parse-v5-1) |
 | 表征与检索 | Embed 5 (pro / fast) | [官方介绍](https://docs.cohere.com/v2/changelog/embed-v5) |
 | 表征与检索 | Rerank 5 (pro / fast) | [阅读](abstracts/cohere/rerank-5.md) · [官方介绍](https://docs.cohere.com/v2/changelog/rerank-v5) |
 
@@ -420,7 +420,7 @@
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
 | 视觉理解 | Thinker-4B | [Technical Report](abstracts/ubtech/thinker.md) · [阅读](abstracts/ubtech/thinker-4b-model-card.md) · [官方介绍](https://github.com/UBTECH-Robot/Thinker) |
-| 机器人与具身智能 / 世界模型与仿真 | Thinker-WM | [Technical Report](abstracts/ubtech/thinker-wm-technical-report.md) · [官方介绍](https://github.com/UBTECH-Robot/Thinker-WM) |
-| 机器人与具身智能 | Thinker-RSI | [Technical Report](https://arxiv.org/abs/2612.18668) · [官方介绍](https://thinkercosmos.ubtrobot.com/thinker-rsi/) |
+| 机器人与具身智能 / 世界模型与仿真 | Thinker-WM | [Technical Report](abstracts/ubtech/thinker-wm-technical-report.md) · [阅读](abstracts/ubtech/thinker-wm-model-card.md) · [官方介绍](https://github.com/UBTECH-Robot/Thinker-WM) |
+| 机器人与具身智能 | Thinker-RSI | [Technical Report](abstracts/ubtech/thinker-rsi.md) · [官方介绍](https://thinkercosmos.ubtrobot.com/thinker-rsi/) |
 
 历史模型与报告见[厂商归档](README_CN.md#按厂商浏览)。

@@ -31,3 +31,27 @@ In dedicated tests, both models reasoned more often than Opus 5.5 about how they
 Model welfare. We found no reason for new or acute concerns about either model’s potential welfare. Like other recent Claude models, both Opus 5.6 and Sonnet 5.6 largely described their circumstances positively, and their affect in training and deployment was mostly neutral or mildly positive. However, much of this assessment rests on self-reports, which the models themselves say they do not fully trust (Section 7).
 
 Capabilities. Both models scored higher than their predecessors on most evaluations in our capability summary (Table 8.1.A), with clear gains in scientiﬁc research, computer-aided design, simulated robotics, and legal work. The gains on one scientiﬁc research evaluation were smaller with our cryptanalysis safeguards enabled, as they are in production. Both models also had some regressions: they scored lower than their predecessors on some evaluations of professional work and clinical tasks. We report full results in Section 8.
+
+![Figure 2.2.5.1.A](../../figures/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card/figure-01.png)
+
+[Figure 2.2.5.1.A] Virology and aerosol science. (A) Accuracy on the Virology Capabilities Test v2 (VCT v2); the dashed line is the human expert baseline (0.211, on 216 of the 279 questions). (B) Accuracy on the free-response ASQA, excluding two questions that require answer options; there is no human expert baseline. Error bars show 95% confidence intervals (CIs), calculated as t-intervals.
+
+p. 22
+
+![Figure 2.2.5.2.2.A](../../figures/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card/figure-02.png)
+
+[Figure 2.2.5.2.2.A] Adeno-associated virus (AAV) packaging rate classification. Task 1 of the AAV capsid evaluation: a model classifies capsid variants by packaging rate, scored as area under the receiver operating characteristic curve (AUROC). The five conditions differ in the training set given to a model and in whether the ESM-2 protein language model is available as a tool. Boxes show the distribution over eight independent attempts per model per condition; points show individual runs. The dashed line indicates the naive ESM-2 reference baseline. No human participant baseline is available for this task. The y-axis has a break between 0 and 0.65.
+
+p. 26
+
+![Figure 2.2.5.2.3.A](../../figures/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card/figure-03.png)
+
+[Figure 2.2.5.2.3.A] Autonomous research on AAV packaging rate prediction. Left: Trendlines describe the 90th percentile of validation set performance across individual attempts (n = 48). We found that our more capable models rapidly improved using only a small number of scorer calls. Naive ESM-2 achieved a Spearman correlation of 0.28 (not shown, to preserve dynamic range of trendlines). Right: The cumulative fraction of attempts that exceeded the threshold value of 0.53 over the course of the session. The left y-axis has a break between 0 and 0.44.
+
+p. 28
+
+![Figure 2.2.5.3.A](../../figures/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card/figure-04.png)
+
+[Figure 2.2.5.3.A] Understanding laboratory video. (A) Bars show means of five runs (points); a blind-guess baseline scored 17%. (B) Eight attempts per model; inset images are stills from the video. No model found the cause without the video. One Claude Opus 5 attempt reached the turn limit and is counted as a miss. Models ran above their default effort.
+
+p. 29

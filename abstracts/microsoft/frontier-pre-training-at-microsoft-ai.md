@@ -9,3 +9,19 @@ In June, we announced MAI-Thinking-1, a general-purpose foundation model post-tr
 MAI-Base-2 outperforms every open-weight model we tested on our held-out evaluations. It is 4-12x more pre-training FLOPs-efficient than the strongest open base model, DeepSeek-V4-Pro-Base (see Figure 3 below), and we have put that saving into training a larger model.
 
 Figure 1 shows the performance of MAI-Base-2 and other models with at least one trillion total parameters across a range of pre-training evaluations (lower is better).
+
+![Figure 1](../../figures/microsoft/frontier-pre-training-at-microsoft-ai/figure-01.png)
+
+p. 1
+
+![Figure 2](../../figures/microsoft/frontier-pre-training-at-microsoft-ai/figure-02.png)
+
+p. 4
+
+![Figure 3](../../figures/microsoft/frontier-pre-training-at-microsoft-ai/figure-03.png)
+
+p. 5
+
+![Figure 6](../../figures/microsoft/frontier-pre-training-at-microsoft-ai/figure-04.png)
+
+p. 8

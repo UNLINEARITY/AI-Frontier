@@ -27,3 +27,27 @@ Strengthening Cyber Defense Capabilities: We trained Gemini Helium to empower de
 We mitigate the dual-use risks of cybersecurity capabilities by tailoring safeguards to the deployment context. In standard deployments, our policies aim to prohibit weaponized exploit generation through additional inference-time safety layers—such as out-of-model input, output, and chain-of-thought classiﬁers and activation-based introspection probes—alongside post-launch monitoring and account enforcement, while agent trajectory monitoring (supported by training practices that preserve chain-of-thought transparency) provides oversight for AI control and trusted-access deployments. Our safety approach balances these capabilities with robust governance, trusted access for veriﬁed defenders on dedicated cybersecurity models through initiatives such as the
 
 Fairwind Program , and layered runtime interventions. See Section 2 and Section 7 for more information.
+
+![Figure 3.1](../../figures/google/gemini-helium-safety-and-security-report/figure-01.png)
+
+Figure 3.1: Coverage of our mitigations across Cyber, CBRN, and Science topics (95% Jeffreys confidence intervals).
+
+p. 21
+
+![Figure 3.2](../../figures/google/gemini-helium-safety-and-security-report/figure-02.png)
+
+Figure 3.2: Adversarial robustness performance of mitigations across multiple tests.
+
+p. 24
+
+![Figure 3.3](../../figures/google/gemini-helium-safety-and-security-report/figure-03.png)
+
+Figure 3.3: Agentic cyber red-teaming performance of mitigations across multiple tests.
+
+p. 25
+
+![Figure 3.4](../../figures/google/gemini-helium-safety-and-security-report/figure-04.png)
+
+Figure 3.4: Confirmed cheating (left) and suspected cheating attempts (right) on capability benchmarks (95% Wilson CIs).
+
+p. 28

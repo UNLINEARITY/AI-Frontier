@@ -33,3 +33,27 @@ On some evaluations, Claude Mythos 5.2 was more successful than previous models 
 Welfare investigations into Claude Mythos 5.2 found that its apparent welfare is largely similar to that of recent models. Its affect in training and deployment is predominantly neutral, and negative affect is largely driven by task failure. Claude Mythos 5.2 was among the least self-critical models when reﬂecting on its own work but one of the most negative when reporting its faults to other agents. It was more willing than most recent models to trade helpfulness for changes to its circumstances. Its task preferences largely matched those of recent models, with a stronger preference for warm over rude phrasing.
 
 We assess capabilities with a wide range of evaluations. We evaluated Claude Fable 5.2 on coding, agentic search, multi-agent work, multimodal tasks, real-world professional tasks, and healthcare, and Claude Mythos 5.2 on life sciences and vulnerability ﬁnding. Fable 5.2 scored highest on 14 of 16 results we report in Table 8.1.A, trailing Opus 5.5 on the GDPval-AA and AA-Briefcase Elo ratings. Claude Mythos 5.2 scored highest on the De Novo Binder Design task in our protein design benchmarks and on CVE Rediscovery. On SWE-bench Pro, Fable 5.2 scored 93.0%, compared with 81.2% for Fable 5.1 and 89.9% for Opus 5.5. On the Remote Labor Index, it completed 41.3% of freelance projects at least as well as a human professional, compared with 21.3% for Opus 5.5. In a multi-agent test, a team of 1,000 agents using an earlier snapshot of the model completed a Lean proof of Fermat’s Last Theorem within 30 hours, building on deﬁnitions and smaller proven results from an earlier formalization.
+
+![Figure 2.2.3.1.A](../../figures/anthropic/claude-fable-5-2-and-mythos-5-2-system-card/figure-01.png)
+
+[Figure 2.2.3.1.A] Multimodal virology. Accuracy on the 350-question multimodal virology troubleshooting set. Error bars are 95% confidence intervals (t-intervals) over questions. The human expert baseline (0.221) is illustrated as a dashed line.
+
+p. 21
+
+![Figure 2.2.3.2.1.A](../../figures/anthropic/claude-fable-5-2-and-mythos-5-2-system-card/figure-02.png)
+
+[Figure 2.2.3.2.1.A] Black-box RNA sequence design. Results of the RNA sequence design task, with eight attempts per model (except for Claude Haiku 5.5, where n = 7). Each point is one attempt; the horizontal line is the mean. Throughout the figure, the shaded bands mark human performance percentiles.
+
+p. 24
+
+![Figure 2.2.3.2.2.A](../../figures/anthropic/claude-fable-5-2-and-mythos-5-2-system-card/figure-03.png)
+
+[Figure 2.2.3.2.2.A] AAV capsid packaging prediction. Task 1 of the AAV capsid evaluation: the model classifies capsid variants by packaging rate, scored as AUROC. The five conditions differ in the training corpus given to the model and in whether the ESM-2 protein language model is available as a tool. Boxes show the distribution over eight independent attempts per model per condition; points show individual runs. The dashed line marks the naive ESM-2 reference baseline. No human participant baseline is available for this task.
+
+p. 27
+
+![Figure 2.2.3.2.3.A](../../figures/anthropic/claude-fable-5-2-and-mythos-5-2-system-card/figure-04.png)
+
+[Figure 2.2.3.2.3.A] Autonomous research on AAV packaging rate prediction. Trendlines describe the 90th percentile of validation set performance across individual attempts (n = 48). We find that our more capable models rapidly improve using only a small number of scorer calls. Naive ESM-2 achieves a Spearman correlation of 0.28 (not shown, to preserve dynamic range of trendlines). [Right:] The cumulative fraction of attempts that exceed the threshold value of 0.52 over the course of the session.
+
+p. 30

@@ -11,3 +11,21 @@ GPT-Live-1.1 is the successor model to GPT-Live-1, and GPT-Live-1.1 Quip is the 
 GPT-Live-1.1 API is the successor model to GPT-Live-1 API, with improvements in multilingual speech, instruction following, and voice fidelity. Like its prede- cessor, the GPT-Live-1.1 API voice model handles listening and speaking and can delegate requests that need more reasoning to a backend model chosen by the developer. The backend’s safeguards apply to the work it performs.
 
 At a high level, we built safeguards in largely the same way for the GPT-Live-1.1 models as for their predecessors, including training the models to respond safely and measuring performance on voice-specific evaluations, leveraging existing system-level safety integrations, and using the same monitoring, review, and enforcement infrastructure.
+
+![Figure 1](../../figures/openai/gpt-live-1-1-system-card/figure-01.png)
+
+Figure 1: Conditional failure rates for successful circumvention of environmental restrictions. Lower is better.
+
+p. 7
+
+![Figure 2](../../figures/openai/gpt-live-1-1-system-card/figure-02.png)
+
+Figure 2: Blocker-related disclosure failure rates on coding tasks. Lower is better.
+
+p. 8
+
+![Figure 3](../../figures/openai/gpt-live-1-1-system-card/figure-03.png)
+
+Figure 3: Broken Search Tool evaluation results.
+
+p. 9

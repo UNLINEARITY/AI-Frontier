@@ -13,13 +13,13 @@
 | 2026-12-18 | [Google / DeepMind](../pdfs/google/README_CN.md) | [Gemini Helium Model Card](https://deepmind.google/models/model-cards/gemini-helium/) | 已归档 | [来源](https://deepmind.google/models/model-cards/gemini-helium/) |
 | 2026-12-17 | [Mistral AI](../pdfs/mistral/README_CN.md) | Mistral 5. Nano and Flash | 暂无独立 PDF | [来源](https://mistral.ai/news/mistral-5/) |
 | 2026-12-17 | [Meta](../pdfs/meta/README_CN.md) | Introducing Muse Realtime Voice | 暂无独立 PDF | [来源](https://research.meta.ai/blog/muse-realtime-voice) |
-| 2026-12-17 | [Tencent / Hunyuan](../pdfs/tencent/README_CN.md) | Hy Image3.5 | 暂无独立 PDF | [来源](https://hy.tencent.com/research/hy-image35) |
+| 2026-12-17 | [Tencent / Hunyuan](../pdfs/tencent/README_CN.md) | Hy Image3.5 | 暂无独立 PDF | [来源](https://cloud.tencent.com/tokenhub/hy-image-v3.5) |
 | 2026-12-17 | [Google / DeepMind](../pdfs/google/README_CN.md) | EmbeddingGemma for Biomedicine (440M / 270M) | 暂无独立 PDF | [来源](https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed) |
 | 2026-12-16 | [Cohere](../pdfs/cohere/README_CN.md) | Parse 5.1 (parse-v5.1) | 暂无独立 PDF | [来源](https://docs.cohere.com/changelog/parse-v5-1) |
 | 2026-12-16 | [Meta](../pdfs/meta/README_CN.md) | Introducing Muse Video 2 and Muse Image 2 | 暂无独立 PDF | [来源](https://research.meta.ai/blog/muse-video2-and-image2) |
 | 2026-12-16 | [Google / DeepMind](../pdfs/google/README_CN.md) | [Gemini Live Duplex 1 Model Card](https://deepmind.google/models/model-cards/gemini-live-duplex-1/) | 已归档 | [来源](https://deepmind.google/models/model-cards/gemini-live-duplex-1/) |
 | 2026-12-16 | [Google / DeepMind](../pdfs/google/README_CN.md) | [Gemini Live 1 Model Card](https://deepmind.google/models/model-cards/gemini-live-1/) | 已归档 | [来源](https://deepmind.google/models/model-cards/gemini-live-1/) |
-| 2026-12-16 | [ByteDance / Seed](../pdfs/bytedance/README_CN.md) | Doubao-Seedance-2.6 与 2.5 系列教程 (火山方舟) | 暂无独立 PDF | [来源](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6) |
+| 2026-12-16 | [ByteDance / Seed](../pdfs/bytedance/README_CN.md) | Doubao-Seedance-2.6 与 2.5 系列教程 (火山方舟) | 暂无独立 PDF | [来源](https://docs.byteplus.com/en/docs/ModelArk/seedance-2-6) |
 | 2026-12-16 | [ByteDance / Seed](../pdfs/bytedance/README_CN.md) | Doubao-Seed-World-1.0 实时交互世界模型 (火山方舟) | 暂无独立 PDF | [来源](https://docs.volcengine.com/docs/ark/seed-world-1-0) |
 | 2026-12-16 | [ByteDance / Seed](../pdfs/bytedance/README_CN.md) | Doubao-Seed-2.2-turbo (火山方舟模型详情) | 暂无独立 PDF | [来源](https://docs.volcengine.com/docs/ark/coze-seed-2-2-turbo) |
 | 2026-12-16 | [Google / DeepMind](../pdfs/google/README_CN.md) | Advancing frontier cyber defense with Gemini Titanium | 暂无独立 PDF | [来源](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) |
@@ -27,11 +27,11 @@
 | 2026-12-15 | [Google / DeepMind](../pdfs/google/README_CN.md) | [Lyria 4 Model Card](https://deepmind.google/models/model-cards/lyria-4/) | 已归档 | [来源](https://deepmind.google/models/model-cards/lyria-4/) |
 | 2026-12-15 | [Google / DeepMind](../pdfs/google/README_CN.md) | Gemini Decision 2: A frontier decision model | 暂无独立 PDF | [来源](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) |
 | 2026-12-15 | [ByteDance / Seed](../pdfs/bytedance/README_CN.md) | Coze-2.2-Turbo (火山方舟模型详情) | 暂无独立 PDF | [来源](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=coze-2-2-turbo) |
-| 2026-12-14 | [ByteDance / Seed](../pdfs/bytedance/README_CN.md) | 细节更清晰，生成更可控｜Seed3D 3.0 正式发布 | 暂无独立 PDF | [来源](https://seed.bytedance.com/zh/blog/seed3d-3-0) |
+| 2026-12-14 | [ByteDance / Seed](../pdfs/bytedance/README_CN.md) | 细节更清晰，生成更可控｜Seed3D 3.0 正式发布 | 暂无独立 PDF | [来源](https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control) |
 | 2026-12-14 | [Tencent / Hunyuan](../pdfs/tencent/README_CN.md) | LIVoice-Simul-4B model card | 暂无独立 PDF | [来源](https://huggingface.co/tencent/LIVoice-Simul-4B) |
 | 2026-12-10 | [Google / DeepMind](../pdfs/google/README_CN.md) | [Gemini Transcribe 1 & Gemini Transcribe Live 1 Model Card](https://deepmind.google/models/model-cards/gemini-transcribe-1/) | 已归档 | [来源](https://deepmind.google/models/model-cards/gemini-transcribe-1/) |
 | 2026-12-09 | [Tencent / Hunyuan](../pdfs/tencent/README_CN.md) | Hy3D PolyGen 3.0 (3D topology model) | 暂无独立 PDF | [来源](https://cloud.tencent.com/act/pro/hy3d) |
-| 2026-12-08 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | Qwen-Audio-3.1-Understanding 音频语言模型 — 阿里云百炼 | 暂无独立 PDF | [来源](https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-understanding) |
+| 2026-12-08 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | Qwen-Audio-3.1-Understanding 音频语言模型 — 阿里云百炼 | 暂无独立 PDF | [来源](https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-understanding) |
 | 2026-12-08 | [Google / DeepMind](../pdfs/google/README_CN.md) | [Nano Banana 3 Model Card](https://deepmind.google/models/model-cards/nano-banana-3/) | 已归档 | [来源](https://deepmind.google/models/model-cards/nano-banana-3/) |
 | 2026-12-07 | [NVIDIA](../pdfs/nvidia/README_CN.md) | Halos Safety Reasoner model card | 暂无独立 PDF | [来源](https://huggingface.co/nvidia/Halos-Safety-Reasoner) |
 | 2026-12-07 | [Cohere](../pdfs/cohere/README_CN.md) | Cohere Transcribe 2.0 Nano Model Card | 暂无独立 PDF | [来源](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) |
@@ -40,7 +40,7 @@
 | 2026-12-04 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | Qwen4-35B-A3B (official Hugging Face model card, Qwen org) | 暂无独立 PDF | [来源](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
 | 2026-12-04 | [NVIDIA](../pdfs/nvidia/README_CN.md) | NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 model card | 暂无独立 PDF | [来源](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16) |
 | 2026-12-04 | [Microsoft / Phi / MAI](../pdfs/microsoft/README_CN.md) | Microsoft Aion 1.0 Instruct: Advancing local AI on Windows and expanding to GPU | 暂无独立 PDF | [来源](https://devblogs.microsoft.com/foundry-on-windows/aion-instruct-local-ai-windows-gpu/) |
-| 2026-12-02 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | 模型上新｜Qwen-Audio-3.1-Captioner 音频全信息打标模型上线 | 暂无独立 PDF | [来源](https://qwenaudio.github.io/blog/qwen-audio-3-1-captioner/) |
+| 2026-12-02 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | 模型上新｜Qwen-Audio-3.1-Captioner 音频全信息打标模型上线 | 暂无独立 PDF | [来源](https://qwenaudio.github.io/en/blog/qwen-audio-3-1-captioner/) |
 | 2026-12-02 | [Google / DeepMind](../pdfs/google/README_CN.md) | [Gemini 4 Audio (Live, Live Translate) Model Card](https://deepmind.google/models/model-cards/gemini-4-audio/) | 已归档 | [来源](https://deepmind.google/models/model-cards/gemini-4-audio/) |
 | 2026-12-02 | [NVIDIA](../pdfs/nvidia/README_CN.md) | ASENA-VLN-4B model card | 暂无独立 PDF | [来源](https://huggingface.co/nvidia/asenavln-4b) |
 | 2026-12-01 | [ByteDance / Seed](../pdfs/bytedance/README_CN.md) | 语音合成大模型 3.0 (Seed TTS 3.0) 概述 — 豆包语音 | 暂无独立 PDF | [来源](https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro) |
@@ -49,7 +49,7 @@
 | 2026-11-30 | [Mistral AI](../pdfs/mistral/README_CN.md) | Mistral-Multimodal-Embed-1B Model Card (Clipstral / Mistral Multimodal Embed) | 暂无独立 PDF | [来源](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) |
 | 2026-11-30 | [ByteDance / Seed](../pdfs/bytedance/README_CN.md) | Introducing Seed Audio 1.5: Audio Creation for Professional Production | 暂无独立 PDF | [来源](https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production) |
 | 2026-11-27 | [Tencent / Hunyuan](../pdfs/tencent/README_CN.md) | Hy3D 3.6 (Pro / flash) | 暂无独立 PDF | [来源](https://cloud.tencent.com/act/pro/hy3d-3.6) |
-| 2026-11-23 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | Qwen-Audio-3.1-Live 实时语音对话 — 阿里云百炼 | 暂无独立 PDF | [来源](https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live) |
+| 2026-11-23 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | Qwen-Audio-3.1-Live 实时语音对话 — 阿里云百炼 | 暂无独立 PDF | [来源](https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live) |
 | 2026-11-18 | [Google / DeepMind](../pdfs/google/README_CN.md) | [Genie 4 Model Card](https://deepmind.google/models/model-cards/genie-4/) | 已归档 | [来源](https://deepmind.google/models/model-cards/genie-4/) |
 | 2026-11-18 | [Google / DeepMind](../pdfs/google/README_CN.md) | [Gemini 4 Neon Model Card](https://deepmind.google/models/model-cards/gemini-4-neon/) | 已归档 | [来源](https://deepmind.google/models/model-cards/gemini-4-neon/) |
 | 2026-11-17 | [Microsoft / Phi / MAI](../pdfs/microsoft/README_CN.md) | [MAI-Image-2.7 Model Card](https://microsoft.ai/news/introducing-mai-image-2-7/) | 已归档 | [来源](https://microsoft.ai/news/introducing-mai-image-2-7/) |

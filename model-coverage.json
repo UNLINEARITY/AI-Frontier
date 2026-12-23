@@ -5233,7 +5233,7 @@
     {
       "vendor": "tencent",
       "model": "Hy Image3.5",
-      "source_url": "https://hy.tencent.com/research/hy-image35",
+      "source_url": "https://cloud.tencent.com/tokenhub/hy-image-v3.5",
       "status": "web_only",
       "note_en": "Image model officially released 2026-12-17 (preview 2026-09-22): text-to-image, image-to-image, multi-turn editing, transparent output, image sets and visual reference up to 2K; official page without a report PDF.",
       "note_cn": "图像模型，2026-12-17 正式发布（预览版 2026-09-22）：文生图、图生图、多轮编辑、透明输出、组图与视觉参考，最高 2K；官方页面，无报告 PDF。",
@@ -5266,7 +5266,7 @@
     {
       "vendor": "bytedance",
       "model": "Seed3D 3.0",
-      "source_url": "https://seed.bytedance.com/zh/blog/seed3d-3-0",
+      "source_url": "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control",
       "status": "web_only",
       "note_en": "3D generation model released 2026-12-14 with selectable precision, controllable viewpoints and repairable parts; official Seed post without a report PDF.",
       "note_cn": "3D 生成模型，2026-12-14 发布，支持精度可选、视角可控、部件可修；Seed 官方文章，无报告 PDF。",
@@ -5327,7 +5327,7 @@
     {
       "vendor": "bytedance",
       "model": "Seedance 2.6 / 2.6 Flash",
-      "source_url": "https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6",
+      "source_url": "https://docs.byteplus.com/en/docs/ModelArk/seedance-2-6",
       "status": "web_only",
       "note_en": "Video model released at Volcano Engine FORCE on 2026-12-16 (doubao-seedance-2-6-261215 publicly available; flash listed with API coming soon): native 4K, 30-second coherent clips, multimodal references; official Ark documentation without a report PDF.",
       "note_cn": "视频模型，2026-12-16 于火山引擎 FORCE 大会发布（doubao-seedance-2-6-261215 已公开可用；flash 已列出、API 即将开放）：原生 4K、30 秒连贯直出、全模态参考；火山方舟官方文档，无报告 PDF。",
@@ -5404,7 +5404,7 @@
     {
       "vendor": "qwen",
       "model": "Qwen-Audio-3.1-Understanding",
-      "source_url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-understanding",
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-understanding",
       "status": "web_only",
       "note_en": "Hosted audio language model released 2026-12-08 on Alibaba Cloud Model Studio combining speech recognition, speaker-attributed transcription and general audio understanding; official model page without a report PDF.",
       "note_cn": "托管音频语言模型，2026-12-08 上线阿里云百炼，集语音识别、分角色转写与通用音频理解于一体；官方模型页，无报告 PDF。",
@@ -5424,7 +5424,7 @@
     {
       "vendor": "qwen",
       "model": "Qwen-Audio-3.1-Captioner",
-      "source_url": "https://qwenaudio.github.io/blog/qwen-audio-3-1-captioner/",
+      "source_url": "https://qwenaudio.github.io/en/blog/qwen-audio-3-1-captioner/",
       "status": "web_only",
       "note_en": "Audio annotation model (speaker, speech, music, ambient and effect labeling with summaries and track separation) released 2026-11-23 on Model Studio; official blog without a report PDF.",
       "note_cn": "音频全信息打标模型（按时间标注说话人、语音、音乐、环境声与音效，生成摘要并分离音轨），2026-11-23 上线百炼；官方博客，无报告 PDF。",
@@ -5440,7 +5440,7 @@
     {
       "vendor": "qwen",
       "model": "Qwen-Audio-3.1-Live",
-      "source_url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live",
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live",
       "status": "web_only",
       "note_en": "Real-time voice conversation model released 2026-11-23 on Alibaba Cloud Model Studio (keeps talking while background tasks run); official model page without a report PDF.",
       "note_cn": "实时语音对话模型，2026-11-23 上线阿里云百炼（后台处理任务时仍可对话并在完成后播报）；官方模型页，无报告 PDF。",

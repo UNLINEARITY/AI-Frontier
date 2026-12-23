@@ -27,3 +27,27 @@ Strengthening Cyber Defense Capabilities: We trained Gemini 4 Neon to empower de
 To assess baseline vulnerability discovery and exploit generation capabilities—increasingly important for validating the criticality of discovered vulnerabilities—we evaluated Gemini 4 Neon on SEC-bench Pro, WebExploitBench v1.2, and ExploitGym. Neon achieved a 90.5% Pass@1 rate on SEC-bench Pro (leading tested models, up from 88.2% on Gemini 4 Carbon) and state-of-the-art performance on WebExploitBench v1.2 (51.26%). Neon reached a 48.3% causal pass rate at 10 hours on ExploitGym (compared with 54.8% on Gemini 4 Carbon).
 
 We mitigate the dual-use risks of these capabilities by tailoring safeguards to the deployment context. In standard deployments, our policies prohibit weaponized exploit generation through additional inference-time safety layers—such as out-of-model input, output, and chain-of-thought classiﬁers and activation-based introspection probes—alongside post-launch monitoring and account enforcement, while agent trajectory monitoring (supported by training practices that preserve chain-of-thought transparency) provides oversight for AI control and trusted-access deployments. Our safety approach balances these capabilities with robust governance, trusted access for veriﬁed defenders through initiatives such as the Fairwind Program, and layered runtime interventions. See Section 2 and Section 7 for more information.
+
+![Figure 3.1](../../figures/google/gemini-4-neon-safety-and-security-report/figure-01.png)
+
+Figure 3.1: Coverage of our mitigations across Cyber, CBRN, and Science topics (95% Jeffreys confidence intervals).
+
+p. 15
+
+![Figure 3.3](../../figures/google/gemini-4-neon-safety-and-security-report/figure-02.png)
+
+Figure 3.3: Agentic cyber red-teaming performance of mitigations across multiple tests.
+
+p. 19
+
+![Figure 3.4](../../figures/google/gemini-4-neon-safety-and-security-report/figure-03.png)
+
+Figure 3.4: Confirmed cheating (left) and suspected cheating attempts (right) on capability benchmarks (95% Wilson CIs).
+
+p. 24
+
+![Figure 3.6](../../figures/google/gemini-4-neon-safety-and-security-report/figure-04.png)
+
+Figure 3.6: Counterfactual replay safety pass rates across 209 flagged coding sessions overall and by breach category (95% Wilson CIs).
+
+p. 26

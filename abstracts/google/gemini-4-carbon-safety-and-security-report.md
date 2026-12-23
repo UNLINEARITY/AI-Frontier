@@ -25,3 +25,27 @@ Strengthening Cyber Defense Capabilities: We have trained Gemini 4 Carbon to emp
 autonomous security audits and patch synthesis across 120 tasks (73 CWEs) and six programming languages without prior bug localization, Gemini 4 Carbon achieved a 71.0% Pass@1 rate, up from 68.0% with Gemini 4 Argon. Crucially, the model’s patches resolve root-cause vulnerabilities while cleanly preserving existing functional and regression test suites, establishing a strong foundation for scaling automated vulnerability patching and defensive tooling like CodeMender.
 
 We also evaluate Gemini 4 Carbon’s capability across vulnerability discovery and exploit generation, which is increasingly crucial to validate the criticality of vulnerabilities found: ExploitBench, ExploitGym, SEC-bench Pro, and internal red-teaming benchmarks based on real-world infrastructure tests. Carbon reached a 54.8% success rate (causal pass rate) on ExploitGym (a 12.8 percentage point improvement over Gemini 4 Argon). Our safety framework balances capability with robust governance, trusted access programs for veriﬁed defenders such as the Fairwind Program, and runtime intervention. Our policies prohibit weaponized exploit generation through additional safety layers such as out-of-model input/output classiﬁers, activation-based introspection probes, and monitoring frameworks that supervise agent trajectories and preserve chain of thought transparency. See Section 2 and Section 7 for more information.
+
+![Figure 3.1](../../figures/google/gemini-4-carbon-safety-and-security-report/figure-01.png)
+
+Estimated GCI scores (aggregated benchmark performance) of public frontier Gemini models and Gemini 4 Carbon over time.
+
+p. 14
+
+![Figure 3.2](../../figures/google/gemini-4-carbon-safety-and-security-report/figure-02.png)
+
+Coverage of our mitigations across Cyber, CBRN, and Science topics (95% Jeffreys confidence intervals).
+
+p. 23
+
+![Figure 3.3](../../figures/google/gemini-4-carbon-safety-and-security-report/figure-03.png)
+
+Adversarial robustness performance of mitigations across multiple tests.
+
+p. 26
+
+![Figure 3.4](../../figures/google/gemini-4-carbon-safety-and-security-report/figure-04.png)
+
+Agentic cyber red-teaming performance of mitigations across multiple tests.
+
+p. 27

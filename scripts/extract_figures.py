@@ -56,7 +56,8 @@ def validate_selection(selection, report, document):
             if not box.contains(pymupdf.Rect(figure['caption_bbox'])):
                 raise ValueError('The full original caption must fit inside the crop')
         caption = figure.get('caption', '')
-        normalize = lambda t: re.sub(r'\s+', '', unicodedata.normalize('NFKC', t))
+        # Zero-width format characters (U+200B..U+200D, U+FEFF) carry no glyphs; Google's reports sprinkle them around captions.
+        normalize = lambda t: re.sub(r'[\s\u200b-\u200d\ufeff]+', '', unicodedata.normalize('NFKC', t))
         source_text = document[page-1].get_text()
         # Allow visually reviewed word restorations at native PDF line breaks.
         unwrapped = re.sub(r'(?<=[A-Za-z])-\s*\n\s*(?=[a-z])', '', source_text)

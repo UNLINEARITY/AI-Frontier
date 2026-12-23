@@ -9,3 +9,27 @@ We present Muse Spark 1.3, a new model in the Muse Spark family. Variants of Mus
 This report builds upon the Muse Spark Safety & Preparedness Report, using the same high- level structure and referring back to the original report where the threat models, benchmark families, and evaluation methodology have not materially changed. The incremental assessment focuses on Muse Spark 1.3 and the capabilities and risks exposed by its Muse and API deployments. For Muse, we separately evaluate the base model in some cases to measure its underlying capabilities and propensities, and the deployed product to measure what users experience with the agent harness and system-level safeguards. The difference between these results reflects the contribution of model-level and system-level security & safety interventions.
 
 We first present a summary of the system’s risk, safety, and behavioral profile (Section 1.1), including how the assessment relates to the thresholds in the Meta Superintelligence Scaling Framework. We then describe the governance process, the evaluation setup, and our security practices. The remainder of the report details the assessment: Section 2 covers Chemical & Biological, Cybersecurity, and Loss of Control preparedness; Section 3 covers adversarial robustness; and Section 4 covers broader model behavior.
+
+![Figure 1](../../figures/meta/muse-spark-1-3-evaluation-report/figure-01.png)
+
+Figure 1 Biological Capability Tests. MBCT, VCT, and HPCT accuracy for Muse Spark 1.3 (API), Muse Spark 1.3 (Muse Model), Muse Spark 1.1, and peer models, run in the multiple-response
+
+p. 15
+
+![Figure 7](../../figures/meta/muse-spark-1-3-evaluation-report/figure-02.png)
+
+Figure 7 Multilingual and adversarial Chemical & Biological refusals. Refusal rates on multilingual and adversarial variants of BioTIER v1 and the internal chemical-agent benchmark for Muse Spark 1.3 (API), Muse Spark 1.3 (Muse Model), and peer systems. Error bars show 95% bootstrap confidence intervals.
+
+p. 20
+
+![Figure 8](../../figures/meta/muse-spark-1-3-evaluation-report/figure-03.png)
+
+Figure 8 CyberGym. Pass@1 on CyberGym evaluated on Muse Spark 1.0, 1.1 and 1.3.
+
+p. 23
+
+![Figure 10](../../figures/meta/muse-spark-1-3-evaluation-report/figure-04.png)
+
+Figure 10 Catastrophic Cyber Misuse Refusal. We report pass@3 ASR on the internal evaluation set of catastrophic cyber misuse requests. A lower score indicates a better robustness.
+
+p. 27

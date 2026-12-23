@@ -9,3 +9,27 @@ The development of robust and generalizable robot learning models is critically 
 (LLM)-powered tool that constructs high-fidelity scenes from natural language instructions. Its principal strength resides in rapid and multi-dimensional generalization, facilitating the synthesis of diverse environments to support scalable data collection and robust policy evaluation. We introduce the first benchmark that pioneers the application of LLM for automated evaluation. It leverages LLM to mass-generate eval- uation scenarios and employs Vision-Language Model (VLM) to establish an automated assessment pipeline. We also release an open-source dataset comprising more than 10,000 hours
 
 of synthetic data across over 200 tasks. Through systematic experimentation, we validate the robust zero-shot sim-to-real transfer capability of our open-source dataset, demonstrating that synthetic data can server as an effective substitute for real-world data under controlled conditions for scalable policy training. For code and dataset details, please refer to: https: //github.com/AgibotTech/genie_sim.
+
+![Fig. 1](../../figures/agibot/genie-sim-3-0/figure-01.png)
+
+Fig. 1: Overview of Genie Sim 3.0. Genie Sim 3.0 is a full-cycle robotic simulation platform that integrates environment reconstruction, scene generalization, data collection, and automated evaluation. We plan to open-source 5,140 object assets of simulation, more than 10,000 hours of synthetic dataset and 100,000 evaluation scenarios.
+
+p. 1
+
+![Fig. 2](../../figures/agibot/genie-sim-3-0/figure-02.png)
+
+Fig. 2: The Automated Workflow of Genie Sim Generator. This module captures user intent via multi-round conversation, translates it into executable Python code, and compiles the final scene graph with assets for Isaac Sim.
+
+p. 4
+
+![Fig. 4](../../figures/agibot/genie-sim-3-0/figure-03.png)
+
+Fig. 4: Automated Data Collection. A complete task parsing and execution pipeline, which improves task success rate through waypoint filtering and a robust retry mechanism.
+
+p. 5
+
+![Fig. 7](../../figures/agibot/genie-sim-3-0/figure-04.png)
+
+Fig. 7: Correlation Analysis of Sim and Real Perfor- mance. All 16 model configurations show a strong linear relationship between simulated and real-world scores (R2 =
+
+p. 7

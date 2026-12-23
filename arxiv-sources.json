@@ -42938,22 +42938,22 @@
    "vendor": "stepfun",
    "slug": "step-audio-3-realtime",
    "title": "StepAudio 3 Realtime Technical Report",
-   "catalog_pdf": "pdfs/stepfun/technical-reports/step-audio-3-realtime--arxiv-v2.pdf",
-   "catalog_sha256": "bd8a58d49f1d01fa2a4413795953fc0bdaccd2bca4d8afe9a02e1b81ad682a6b",
+   "catalog_pdf": "pdfs/stepfun/technical-reports/step-audio-3-realtime--arxiv-v3.pdf",
+   "catalog_sha256": "2300810c35a368c386ee7f03d6b2c7450b3a37be91bf908b77a58715923a2c7e",
    "source_url": "https://arxiv.org/abs/2609.14005",
    "arxiv_id": "2609.14005",
-   "version": "v2",
-   "abs_url": "https://arxiv.org/abs/2609.14005v2",
-   "eprint_url": "https://arxiv.org/e-print/2609.14005v2",
+   "version": "v3",
+   "abs_url": "https://arxiv.org/abs/2609.14005v3",
+   "eprint_url": "https://arxiv.org/e-print/2609.14005v3",
    "error": null,
    "path": "arxiv-sources/stepfun/step-audio-3-realtime/e-print.tar.gz",
-   "eprint_sha256": "78470cd9b6d20d365b5d860cab5a73c770f12cd3e6b90ff0e6d1744637ee279a",
-   "eprint_bytes": 375922,
+   "eprint_sha256": "9e0e4be91495cf7fa792a24d81c91b7d36df32f166571ae4946aa8bca1399f31",
+   "eprint_bytes": 948377,
    "http_content_type": "application/gzip",
    "encoding": "gzip",
-   "retrieved_at": "2026-12-10T11:53:27+00:00",
+   "retrieved_at": "2026-12-22T11:37:29+00:00",
    "status": "latex",
-   "files": 23,
+   "files": 31,
    "documentclass_tex_files": [
     "main.tex"
    ],
@@ -42963,6 +42963,16 @@
      "path": "figures/adaptive-reasoning-flow.pdf",
      "bytes": 37925,
      "sha256": "27ed5cedf9e52d1a2c38f0073058cb313a8a917263021d0d6cc228781101c962"
+    },
+    {
+     "path": "figures/audio-understanding-data-construction.jpg",
+     "bytes": 144660,
+     "sha256": "62d04f6253daf605abca4f66378c9a805881f46df2e33fa3b5ceffede5a3a5a4"
+    },
+    {
+     "path": "figures/cost-performance-4panel-placeholder.pdf",
+     "bytes": 5909,
+     "sha256": "47d53e2a756b0c74d96dfff52ba7f2e6c9182137bdfa350ab27f00667c14536c"
     },
     {
      "path": "figures/data-audio-construction.pdf",
@@ -42980,9 +42990,19 @@
      "sha256": "eddb3e47099513aeea30fd62f5629ebd2543bd31f6a89514b32126ba190c2d82"
     },
     {
+     "path": "figures/multi-turn-dialogue-data-construction.jpg",
+     "bytes": 173695,
+     "sha256": "fcf3bb573d292f7c86eccfcc58d84e5a346de280a6c9eead2a9617f63123fc2c"
+    },
+    {
      "path": "figures/realtime-conversational-architecture.pdf",
      "bytes": 35636,
      "sha256": "5f7c9760de60f2e5574a9bcdfba7a24f9898ec14274a6f00b50951d3245a4a90"
+    },
+    {
+     "path": "figures/realtime-conversational-architecture.png",
+     "bytes": 163267,
+     "sha256": "8bda2c82f9cb27557d60a0c3107204e6d54eaad5b0c7291fc5b298737d18f6dc"
     },
     {
      "path": "figures/stepaudio3-realtime-main-results.pdf",
@@ -42998,6 +43018,11 @@
      "path": "figures/streaming-architecture.pdf",
      "bytes": 19161,
      "sha256": "c3b1e1c6a134dbedad4187da12141e25833d31edd6acbe7e7359eab88257bddd"
+    },
+    {
+     "path": "stepaudio3-realtime-main-results.pdf",
+     "bytes": 149221,
+     "sha256": "cd143f66adf324d1f7328d01322233e9d64918973e7029e5e77b048eb872b63e"
     }
    ],
    "warnings": [],
@@ -47160,20 +47185,20 @@
    "vendor": "ubtech",
    "slug": "thinker-wm-technical-report",
    "title": "Thinker-WM: A Unified World Model with Shared Multimodal Backbone for Embodied Intelligence",
-   "catalog_pdf": "pdfs/ubtech/technical-reports/thinker-wm-technical-report--arxiv-v1.pdf",
-   "catalog_sha256": "d8abce8faa2fd45c3b9d8afbdd76e235bf65804df272b6ecb5fe89aca657979f",
+   "catalog_pdf": "pdfs/ubtech/technical-reports/thinker-wm-technical-report--arxiv-v3.pdf",
+   "catalog_sha256": "e2e48b9d2c1313fa2dce7a856971f113df06c1f529551d58ba5669bcf7837869",
    "source_url": "https://arxiv.org/abs/2610.18447",
    "arxiv_id": "2610.18447",
-   "version": null,
-   "abs_url": "https://arxiv.org/abs/2610.18447",
-   "eprint_url": "https://arxiv.org/e-print/2610.18447",
+   "version": "v3",
+   "abs_url": "https://arxiv.org/abs/2610.18447v3",
+   "eprint_url": "https://arxiv.org/e-print/2610.18447v3",
    "error": null,
    "path": "arxiv-sources/ubtech/thinker-wm-technical-report/e-print.tar.gz",
    "eprint_sha256": "ed989786658e72f3bcff6e31f551d68ed298f91f0e748fad27d040877c7a936d",
    "eprint_bytes": 18054319,
    "http_content_type": "application/gzip",
    "encoding": "gzip",
-   "retrieved_at": "2026-12-10T12:04:11+00:00",
+   "retrieved_at": "2026-12-22T11:37:42+00:00",
    "status": "latex",
    "files": 42,
    "documentclass_tex_files": [
@@ -66564,6 +66589,344 @@
    ],
    "warnings": [],
    "license": "by/4.0"
+  },
+  {
+   "id": "agibot:linkagent-1-0",
+   "vendor": "agibot",
+   "slug": "linkagent-1-0",
+   "title": "LinkAgent 1.0: Bridging Continuous Human-Robot Interaction and Long-Horizon Embodied Task Execution",
+   "catalog_pdf": "pdfs/agibot/technical-reports/linkagent-1-0--arxiv-v1.pdf",
+   "catalog_sha256": "a5c01c9c07e20e5cd291bfb7db54c790fed48960665b30419035b955a12374dc",
+   "source_url": "https://arxiv.org/abs/2612.22771",
+   "arxiv_id": "2612.22771",
+   "version": "v1",
+   "abs_url": "https://arxiv.org/abs/2612.22771v1",
+   "eprint_url": "https://arxiv.org/e-print/2612.22771v1",
+   "error": null,
+   "path": "arxiv-sources/agibot/linkagent-1-0/e-print.tar.gz",
+   "eprint_sha256": "718bb255d24d924fa0eeec3e94d63e5fb1eba317fe6ed3cc83b93f43bf4d6389",
+   "eprint_bytes": 4764703,
+   "http_content_type": "application/gzip",
+   "encoding": "gzip",
+   "retrieved_at": "2026-12-22T11:32:26+00:00",
+   "status": "latex",
+   "source_dir": "arxiv-sources/agibot/linkagent-1-0/source",
+   "files": 37,
+   "documentclass_tex_files": [
+    "main.tex"
+   ],
+   "main_tex": null,
+   "figures": [
+    {
+     "path": "figures/agibot-logo.pdf",
+     "bytes": 297728,
+     "sha256": "7a559cc3eb07f025d52e9388999395b6cb1cd369aa1cc712b4a8ed9eb2abeb37"
+    },
+    {
+     "path": "figures/fig-continuous-interaction.pdf",
+     "bytes": 271451,
+     "sha256": "ea6c1e19c900689065abdf9503872961f6c1aab21d67476a84990d33a292e177"
+    },
+    {
+     "path": "figures/fig-fdb-results.pdf",
+     "bytes": 67131,
+     "sha256": "6fd653d949742422dc550532c1abd4997e7c90b9925bed10672b7f11c7cfdd6a"
+    },
+    {
+     "path": "figures/fig-hotel-deployment.pdf",
+     "bytes": 189068,
+     "sha256": "5a14e02faad73d2501699e40b2260ab0071d4c6fd3809bf568245e88a1e8b0cd"
+    },
+    {
+     "path": "figures/fig-overview.pdf",
+     "bytes": 864969,
+     "sha256": "a39eb5441324974b247492cd3412de89fa79a7e6a6df6ce361ee32b9a1afa53d"
+    },
+    {
+     "path": "figures/fig-service-results.pdf",
+     "bytes": 1413912,
+     "sha256": "58bbd34ad55a7ff7f6873adf5bf84c78decde1f2338eb208c004cc741659d9a1"
+    },
+    {
+     "path": "figures/fig-system-architecture.pdf",
+     "bytes": 573311,
+     "sha256": "f979379ee7d4f468cb43081ee56ad21e019b79844d0cc86b7d79d6caae03b938"
+    },
+    {
+     "path": "figures/fig-tarsphere-decisions-falls.pdf",
+     "bytes": 803545,
+     "sha256": "2f85e1675d71c44838fedc3ba60bc707ac1d0d5205cc2b2469aee951198bb20e"
+    },
+    {
+     "path": "figures/fig-tarsphere-results.pdf",
+     "bytes": 87356,
+     "sha256": "e61b7e9b95229530ffd97361d95f21cd8449c5f1fcb364bbc1762c3513d44ee8"
+    },
+    {
+     "path": "figures/fig-task-graph.pdf",
+     "bytes": 72345,
+     "sha256": "808ef06f42a28866b51c85a2b0a414f50f3eb6ab2174a6f20d24544f29fc4c3f"
+    },
+    {
+     "path": "figures/fig-topic-results.pdf",
+     "bytes": 74156,
+     "sha256": "d9e308878afcbd8e2f2e99b7c08646d44f882368c2627af6a81d219e47c3e905"
+    },
+    {
+     "path": "figures/fig-tour-deployment.pdf",
+     "bytes": 302695,
+     "sha256": "b10bc0d0be4fa7252f2358c9bd1b39e9ae88ff58f21590d56a025e501b729681"
+    }
+   ],
+   "warnings": [],
+   "license": "nonexclusive-distrib/1.0"
+  },
+  {
+   "id": "qwen:qwen-svg",
+   "vendor": "qwen",
+   "slug": "qwen-svg",
+   "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+   "catalog_pdf": "pdfs/qwen/technical-reports/qwen-svg--arxiv-v1.pdf",
+   "catalog_sha256": "0940edfa421622bd9fa4d2544a2e6cc96ab1bec8f1636fb38e3a6ecd0c13cbe7",
+   "source_url": "https://arxiv.org/abs/2612.15631",
+   "arxiv_id": "2612.15631",
+   "version": "v1",
+   "abs_url": "https://arxiv.org/abs/2612.15631v1",
+   "eprint_url": "https://arxiv.org/e-print/2612.15631v1",
+   "error": null,
+   "path": "arxiv-sources/qwen/qwen-svg/e-print.tar.gz",
+   "eprint_sha256": "254cfdb41a06591b560e994d8f6a3f748715e751f78daa759c519c00e6ff839e",
+   "eprint_bytes": 37660417,
+   "http_content_type": "application/gzip",
+   "encoding": "gzip",
+   "retrieved_at": "2026-12-22T11:32:43+00:00",
+   "status": "latex",
+   "source_dir": "arxiv-sources/qwen/qwen-svg/source",
+   "files": 27,
+   "documentclass_tex_files": [
+    "qwen_svg_draft.tex"
+   ],
+   "main_tex": null,
+   "figures": [
+    {
+     "path": "figures/01_text_to_lancode.pdf",
+     "bytes": 402568,
+     "sha256": "8ff0a0b4d403b9de190a97b9d77e40d56b217a2091a7c74aa47450a412e1397a"
+    },
+    {
+     "path": "figures/02_text_image_to_imgcode.pdf",
+     "bytes": 6409417,
+     "sha256": "bd4cfa92ad342569671f206445229172fdf2329520cd16830f86a4b0e3a7fb6f"
+    },
+    {
+     "path": "figures/03_text_to_imgcode.pdf",
+     "bytes": 1728646,
+     "sha256": "7f28a4b1c51f09953f82907402d3f7ecb04eac1f36feddf09ef0154455263028"
+    },
+    {
+     "path": "figures/04_text_image_to_vidcode.pdf",
+     "bytes": 5810161,
+     "sha256": "73a2091bbe82243b0bba39a8a306be45160bfa10927c94b92b167279fb2094c7"
+    },
+    {
+     "path": "figures/05_text_video_to_vidcode.pdf",
+     "bytes": 5685234,
+     "sha256": "4f220d67220a391a6e1b5d39015f0b86ec5a1bd47deda1f831ff32645c3f032b"
+    },
+    {
+     "path": "figures/06_text_image_to_vidcode_audcode.pdf",
+     "bytes": 6180433,
+     "sha256": "d03f29546347bc032326a88f83e920b4034d425ef56020bcca199b522f03564b"
+    },
+    {
+     "path": "figures/07_text_to_vidcode_audcode.pdf",
+     "bytes": 2729511,
+     "sha256": "d5868b417d873b1d36e1e557905c85001535697a4663ff29a1fd82fa311bc69f"
+    },
+    {
+     "path": "figures/AudioSVG_C_DCT_Leadership_English_v6.pdf",
+     "bytes": 655234,
+     "sha256": "f82e26aacaa02ae232b0957fe93690d2c224fcb1e283586251ab81e54633cd50"
+    },
+    {
+     "path": "figures/NaturalLanguage-to-CodeAudio.pdf",
+     "bytes": 442493,
+     "sha256": "a5be580826c6d3d4d925620286af3269693ca70619acacab6075097e40fcf660"
+    },
+    {
+     "path": "figures/NaturalLanguage-to-CodeVideo.pdf",
+     "bytes": 2715039,
+     "sha256": "56cffaa6cecaccb1a7ab5628f97ab97f3e602090bf1c2e054b8575280ba83c9e"
+    },
+    {
+     "path": "figures/language_method_two_column_v4.pdf",
+     "bytes": 277399,
+     "sha256": "5da7e7f66407fb892e7a618a6d1541bea8e0bf259d1a7e25b26e79855f683423"
+    },
+    {
+     "path": "figures/qwen_svg_abstract_teaser.pdf",
+     "bytes": 2983817,
+     "sha256": "bddd855b3eee461a050560c71b0ff7bcd81a7741247cfdfa74d53a712f9a9bfc"
+    },
+    {
+     "path": "figures/qwen_svg_basis_edits_v2.pdf",
+     "bytes": 243088,
+     "sha256": "21fd53c9c557644270aa9aedc4539616b9d9e02d8d068e75df723e1859902a80"
+    },
+    {
+     "path": "figures/qwen_svg_scene_overview_v15.pdf",
+     "bytes": 472000,
+     "sha256": "3edf1eaef8fc0dd1c472806c7d49e6f9bced724c743ebc20c1bf52bf7a2f812a"
+    },
+    {
+     "path": "figures/visual_image_page_v14.pdf",
+     "bytes": 1012334,
+     "sha256": "93bf63ff699b20301323fc68de598e0cc15b727c43dbe6daafbb4b1731f3ad51"
+    },
+    {
+     "path": "figures/visual_motion_page.pdf",
+     "bytes": 278869,
+     "sha256": "b2a1caddcef0d17d306d0a791a180e62b16ff44dcd3f19a32db89dbf00c713a9"
+    },
+    {
+     "path": "logo/qwen-logo.pdf",
+     "bytes": 217922,
+     "sha256": "108bccdb9e98d05cd3822b118b0beaffdd0138e7d1c5e4477c9817020906c937"
+    }
+   ],
+   "warnings": [],
+   "license": "by/4.0"
+  },
+  {
+   "id": "ubtech:thinker-rsi",
+   "vendor": "ubtech",
+   "slug": "thinker-rsi",
+   "title": "Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot",
+   "catalog_pdf": "pdfs/ubtech/technical-reports/thinker-rsi--arxiv-v4.pdf",
+   "catalog_sha256": "896e549ec50a0bd41bc138e04f4428c3d1d2ee0e14cc3eed330a55c4199d348a",
+   "source_url": "https://arxiv.org/abs/2612.18668",
+   "arxiv_id": "2612.18668",
+   "version": "v4",
+   "abs_url": "https://arxiv.org/abs/2612.18668v4",
+   "eprint_url": "https://arxiv.org/e-print/2612.18668v4",
+   "error": null,
+   "path": "arxiv-sources/ubtech/thinker-rsi/e-print.tar.gz",
+   "eprint_sha256": "eab9752dbd835d04cab1fee24b5e5b88cadba02b5ef492f307c69285e8053208",
+   "eprint_bytes": 26457283,
+   "http_content_type": "application/gzip",
+   "encoding": "gzip",
+   "retrieved_at": "2026-12-22T11:38:09+00:00",
+   "status": "latex",
+   "source_dir": "arxiv-sources/ubtech/thinker-rsi/source",
+   "files": 39,
+   "documentclass_tex_files": [
+    "main.tex"
+   ],
+   "main_tex": null,
+   "figures": [
+    {
+     "path": "figures/dexjoco_wym/fig_dexjoco_bimanual_unlock_ipad.pdf",
+     "bytes": 4440329,
+     "sha256": "350bb53d4da1d572351e8f8901f7fe188d671a5c4c95be4691008f13b186640f"
+    },
+    {
+     "path": "figures/dexjoco_wym/instruction-following-dexjoco.png",
+     "bytes": 2101569,
+     "sha256": "b1d1f42f3a0f8f737e0d3cb021967784901b55301613bead3d864bf551289919"
+    },
+    {
+     "path": "figures/mzh/c1-six-condition-errors-typography.pdf",
+     "bytes": 172084,
+     "sha256": "469e480f7a4ce153c88d4c66ff1b0fc0e9d9880108c3f9ef3060ee38c7ef3c2b"
+    },
+    {
+     "path": "figures/mzh/c1-walker.pdf",
+     "bytes": 1337416,
+     "sha256": "022647a5a4bcee21910491516880ed31bb3a74cd2a8540060b6fc11862c47491"
+    },
+    {
+     "path": "figures/thinker_logo.png",
+     "bytes": 20050,
+     "sha256": "c624835f56bc9b36ffda55492db19f99a8aa3d757c39d87c39e36ca284dac39f"
+    },
+    {
+     "path": "figures/ubtech-logo.pdf",
+     "bytes": 3149,
+     "sha256": "201a8be1e4a681dde4e1a67f72c3bfcf4eaaff221998ced8d9b8a948bac89632"
+    },
+    {
+     "path": "figures/wjy/fig_cruzr_s2_navigation_wam_recovery_unified_systems.pdf",
+     "bytes": 544595,
+     "sha256": "ed77c80387fa5254b5d1004039b840aeae971fb89f0ff4b09b311d187b3cd60d"
+    },
+    {
+     "path": "figures/wjy/fig_walker_c1_t1_occupied_placement_unified.pdf",
+     "bytes": 511326,
+     "sha256": "28f7cc1af0c9909030ce739e302a3ec7f4369e017355a8ed59f0f7da51bb6cd0"
+    },
+    {
+     "path": "figures/wjy/fig_walker_c1_t2_recovery_unified.pdf",
+     "bytes": 436417,
+     "sha256": "2918040ed2f29b54e676c8f207a9e5dfb6abbf770c5795c3bdaf8bd6065fb082"
+    },
+    {
+     "path": "figures/wjy/fig_walker_c1_t3_ordered_sequence_unified.pdf",
+     "bytes": 590329,
+     "sha256": "a1b1d06a93293bc6741939140d6c6913a552a13ba7c2d6c3938622d1a1d4f2a8"
+    },
+    {
+     "path": "figures/zxw/fig01-thinker-rsi-architecture.pdf",
+     "bytes": 903157,
+     "sha256": "597780c6f0a07be747abf4148b364acfb366847b19bf72738e0d3e034e8dd968"
+    },
+    {
+     "path": "figures/zxw/fig03-prediction.pdf",
+     "bytes": 744981,
+     "sha256": "12e3daf5ad4d1e747c6701822d5c62910681568ee021b03f2c6eaf6b91daf638"
+    },
+    {
+     "path": "figures/zxw/fig03-predictive-action-review.pdf",
+     "bytes": 830659,
+     "sha256": "8a57c37c7249a842cdfcd312062516db5f2c6950c16f2f0b875cd10bb68eed6b"
+    },
+    {
+     "path": "figures/zxw/fig04-harness-and-policy-rsi.pdf",
+     "bytes": 1214830,
+     "sha256": "08a3c03bfb8a2048697c5f01138c22efca75689c27ad31f1fd2557a198e51887"
+    },
+    {
+     "path": "figures/zxw/fig05-vla-subtask-annotations.pdf",
+     "bytes": 819884,
+     "sha256": "00b251f4c2e5e413b121a8182a96d30c03dc887ce1a742b686ba37a2e20db26d"
+    },
+    {
+     "path": "figures/zxw/fig06-loco-manipulation-harness-rsi.pdf",
+     "bytes": 2178489,
+     "sha256": "5abe1b0687761f3bfa0e85c132e568c4dd366f0550cec5207049e64ff288110b"
+    },
+    {
+     "path": "figures/zxw/fig09-prediction.pdf",
+     "bytes": 7930622,
+     "sha256": "5d2c13d93d67138c4af1d873f6ee5e9dcf1e8c438a07d54132ebbfbef0c5e85d"
+    },
+    {
+     "path": "figures/zxw/hmr-segment-reuse.pdf",
+     "bytes": 3238693,
+     "sha256": "2f325eaa844206201c51d93ca6f3b9a7e90b32f955ebf61fee7142ce6e95b573"
+    },
+    {
+     "path": "figures/zxw/robodojo-vla-fine-tuning-comparison.pdf",
+     "bytes": 1933453,
+     "sha256": "ae81ba400afc565b9e5e09dcc64c361899da8edfb4757bec2696554650334526"
+    },
+    {
+     "path": "figures/zxw/thinker-rsi-hmr-blue.pdf",
+     "bytes": 21644,
+     "sha256": "7c3c747bc3f9268fc3c1a0ffda9d752c3b3ec1e1307c9ed5faf23c61bb8097f8"
+    }
+   ],
+   "warnings": [],
+   "license": "by-nc-sa/4.0"
   }
  ]
 }

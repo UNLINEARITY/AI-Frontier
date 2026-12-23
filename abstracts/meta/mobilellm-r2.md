@@ -17,3 +17,27 @@ pre-training signals predict downstream learnability. We identify sampling lift,
 Building on this foundation, we jointly train on long-horizon reasoning and multi-turn agentic trajectories during SFT, enabling a compact model to accommodate distinct reasoning patterns. We further find that effective on-policy distillation (OPD) requires both structural and behavioral alignment during SFT, as interaction protocols and learned behavioral patterns persist in student rollouts. We establish this alignment through chat template adaptation and teacher rewriting of SFT solutions. For multi-turn agentic tasks, where student actions alter subsequent interaction states, we generalize teacher rewriting from initial prompts to student-induced intermediate states, allowing the teacher to complete the remaining interaction.
 
 We validate these findings end-to-end across both agentic and general reasoning capabilities. We use SWE- Bench Verified as our primary agentic benchmark, as it requires multi-turn planning, tool invocation, error recovery, and long-horizon state tracking, which are foundational capabilities for application-level agents. With only 1.2T pre-training tokens, roughly 30× fewer than Qwen3-1.7B (Yang et al., 2025), our 2.5B-parameter model achieves the highest accuracy on AIME’24 (59.4%), LiveCodeBench (47.3%), and SWE-Bench Verified (30.9%) among evaluated models up to 7.3B parameters, with a substantial 15.3-percentage-point lead on SWE-Bench Verified, as shown in Figure 1. Our training pipeline relies predominantly on publicly available data sources, with detailed data compositions provided in Tables 2, 3, and 7.
+
+![Figure 1](../../figures/meta/mobilellm-r2/figure-01.png)
+
+Figure 1 Performance comparison across reasoning, coding, and agentic benchmarks. With only 2.5B parameters and 1.2T pre-training tokens, MobileLLM-R2 outperforms OLMo-3-7B-Instruct (7.3B parameters, 5.9T pre-training tokens) on five of the six benchmarks shown, spanning mathematical reasoning, coding, and agentic tasks. Notably, MobileLLM-R2 achieves the highest accuracy on AIME’24, LiveCodeBench, SWE-Bench Verified, and Aider Polyglot among all evaluated models, surpassing the strongest baseline by 15.3 percentage points on SWE-Bench Verified. Full results are reported in Table 9.
+
+p. 2
+
+![Figure 2](../../figures/meta/mobilellm-r2/figure-02.png)
+
+Figure 2 Overall training pipeline of MobileLLM-R2.
+
+p. 3
+
+![Figure 3](../../figures/meta/mobilellm-r2/figure-03.png)
+
+Figure 3 Data curation pipeline. Stage 1 (mixture selection): automatic data mixing derives candidate mixtures over the data pool, which includes synthetic bridge data, by influence-based sample selection in simulated runs; candidates are ranked by zero-shot scores averaged within and then across capability categories, together with sampling lift, and the best becomes the final mixture w⋆ . Stage 2 (full-scale run): pre-training on w⋆ is monitored by a readiness predictor, fit once on post-trained checkpoints, to detect diminishing returns.
+
+p. 4
+
+![Figure 4](../../figures/meta/mobilellm-r2/figure-04.png)
+
+Figure 4 Sampling lift provides an early signal of post-training potential. Later in pre-training, pass @1 keeps improving while pass @16 saturates or declines, shrinking the sampling lift ∆16 = pass @16 − pass @1. This indicates that less solvable capability remains beyond the model’s most likely output. This shrinkage coincides with diminishing post-training gains: checkpoints with a plateauing ∆16 improve little after post-training. The data-improvement loop therefore uses ∆16 as a predictor input.
+
+p. 7

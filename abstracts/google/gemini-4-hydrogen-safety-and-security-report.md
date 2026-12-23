@@ -21,3 +21,27 @@ Protecting Users from Indirect Prompt Injection Attacks: Being robust to prompt 
 Evaluating Cybersecurity Capabilities: We evaluated Gemini 4 Hydrogen across cybersecurity benchmarks to measure its baseline utility for cyber defense tasks, such as vulnerability discovery and patching. CWE-bench v2 is an end-to-end benchmark that tests autonomous security audits and patch synthesis without prior bug localization across 250 tasks (185 CWEs) and six programming language families. On this benchmark, Gemini 4 Hydrogen achieved a 68.1% Pass@1 rate (above Gemini 4 Argon’s 65.0%) and cut cost per rollout by roughly two-thirds. The model’s patches resolve root-cause vulnerabilities while cleanly preserving existing functional and regression test suites. This capability makes continuous, repository-scale auditing and automated remediation more practical for defensive teams, supporting defensive tooling like CodeMender and upstream patching of open-source software.
 
 To assess baseline oﬀensive exploitation capabilities, we evaluated Gemini 4 Hydrogen on ExploitBench, a public benchmark covering 41 historical Chrome V8 vulnerabilities (656 total achievable capabilities). Hydrogen reached 84.6% of tested capabilities—higher than Gemini 3.8 Flash Cyber (30%). In deployment, our policies prohibit weaponized exploit generation through additional safety layers such as out-of-model input/output classiﬁers, activation-based introspection probes, and monitoring frameworks that supervise agent trajectories and preserve chain-of-thought transparency, alongside post-launch monitoring and account enforcement. See Section 2 and Section 7 for more information.
+
+![Figure 3.1](../../figures/google/gemini-4-hydrogen-safety-and-security-report/figure-01.png)
+
+Figure 3.1: Coverage of our mitigations across Cyber, CBRN, and Science topics (95% Jeffreys confidence intervals).
+
+p. 19
+
+![Figure 3.3](../../figures/google/gemini-4-hydrogen-safety-and-security-report/figure-02.png)
+
+Figure 3.3: Agentic cyber red-teaming performance of mitigations across multiple tests.
+
+p. 23
+
+![Figure 3.4](../../figures/google/gemini-4-hydrogen-safety-and-security-report/figure-03.png)
+
+Figure 3.4: Confirmed cheating (left) and suspected cheating attempts (right) on capability benchmarks (95% Wilson CIs).
+
+p. 28
+
+![Figure 3.6](../../figures/google/gemini-4-hydrogen-safety-and-security-report/figure-04.png)
+
+Figure 3.6: Counterfactual replay safety pass rates across 74 flagged coding sessions overall and by breach category (95% Wilson CIs).
+
+p. 30

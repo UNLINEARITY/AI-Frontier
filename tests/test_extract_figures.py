@@ -73,6 +73,31 @@ class FigureSelectionTests(unittest.TestCase):
                 self.figure['caption'] = changed
                 validate_selection(self.selection, self.report, self.document)
 
+    def test_zero_width_format_characters_do_not_break_caption_matching(self):
+        # Some publisher PDFs interleave zero-width format characters around captions; they carry no glyphs.
+        class FakePage:
+            rect = pymupdf.Rect(0, 0, 612, 792)
+
+            def get_text(self, kind='text', *args, **kwargs):
+                if kind == 'dict':
+                    return {'blocks': [{'lines': [{'spans': [{'text': '\u200bFigure\u200b 1: \u200b\u200bCoverage of mitigations across cyber defenses.',
+                                                              'bbox': [30, 110, 400, 120]}]}]}]}
+                return '\u200bFigure\u200b 1: \u200b\u200bCoverage of mitigations across cyber defenses.\n'
+
+        class FakeDoc:
+            def __len__(self):
+                return 1
+
+            def __getitem__(self, index):
+                return FakePage()
+
+        self.figure['bbox'] = [20, 30, 590, 200]
+        self.figure['caption'] = 'Figure 1: Coverage of mitigations across cyber defenses.'
+        validate_selection(self.selection, self.report, FakeDoc())
+        self.figure['caption'] = 'Figure 1: Coverage of mitigations across cyber defence.'
+        with self.assertRaisesRegex(ValueError, 'Caption does not match'):
+            validate_selection(self.selection, self.report, FakeDoc())
+
     def test_clipped_axis_label_is_rejected(self):
         self.document[0].insert_text((10, 100), 'axis label')
         with self.assertRaisesRegex(ValueError, 'cuts source text'):

@@ -260,6 +260,12 @@ def process(row, slug, manifest, delay, force, skip_license):
                   'source_url': row['source_url'], 'arxiv_id': arxiv_id, 'version': version or None,
                   'abs_url': f'https://arxiv.org/abs/{reference}', 'eprint_url': eprint_url}
         manifest['sources'].append(record)
+    elif record.get('catalog_pdf') != row['local_path'] or record.get('catalog_sha256') != row['sha256']:
+        # The catalog now pins another revision: rebind the record to the current row and fetch that e-print.
+        record.update(catalog_pdf=row['local_path'], catalog_sha256=row['sha256'], source_url=row['source_url'],
+                      version=version or None, abs_url=f'https://arxiv.org/abs/{reference}', eprint_url=eprint_url,
+                      title=row['title'])
+        force = True
     record.setdefault('error', None)
     existing = ROOT / record['path'] if record.get('path') else None
     fresh = (not force and existing and existing.is_file()
@@ -338,9 +344,12 @@ def main():
         rows = [r for r in csv.DictReader(stream) if r['status'] == 'archived']
     readers = {r['source_pdf']: r['id'].split(':', 1)[1] for r in json.loads((ROOT / 'reader-content/index.json').read_text(encoding='utf-8'))['reports']}
     abstracts_path = ROOT / 'abstracts/index.json'
+    current = {}
     if abstracts_path.is_file():
         for r in json.loads(abstracts_path.read_text(encoding='utf-8'))['reports']:
             readers.setdefault(r.get('source_pdf'), r['id'].split(':', 1)[1])
+            if r.get('source_pdf'):
+                current[r['id'].split(':', 1)[1]] = r['source_pdf']
     manifest = load_manifest()
     downloads = 0
     for row in rows:
@@ -354,6 +363,8 @@ def main():
             continue
         if args.slug and slug not in args.slug:
             continue
+        if current.get(slug) and row['local_path'] != current[slug]:
+            continue   # a superseded revision kept in the catalog as history
         cached = next((item for item in manifest['sources'] if item['id'] == f"{row['vendor']}:{slug}"), None)
         if args.limit and downloads >= args.limit:
             break
