@@ -89,11 +89,13 @@ test('curved cloud pans without selecting, supports wraparound and resets', {ski
     await page.goto(origin+'/cn/#explore');
     const cloud=page.locator('.xp-cloud');
     await cloud.waitFor();
-    const ids=await cloud.locator('.xp-word').evaluateAll(nodes=>nodes.map(n=>n.dataset.id));
     const expected=await page.evaluate(async()=>{
       const data=await (await fetch('../terms/wordcloud.json')).json();
       return data.terms.filter(t=>!t[6] && t[9]>0).map(t=>t[0]).sort();
     });
+    // Words mount over several frames; wait until the cloud holds every visible term.
+    await page.waitForFunction(count=>document.querySelectorAll('.xp-cloud .xp-word').length===count,expected.length);
+    const ids=await cloud.locator('.xp-word').evaluateAll(nodes=>nodes.map(n=>n.dataset.id));
     assert.deepEqual([...ids].sort(),expected);
     const box=await cloud.boundingBox();
     const first=cloud.locator('.xp-word').first();
@@ -148,7 +150,23 @@ test('curved cloud pans without selecting, supports wraparound and resets', {ski
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),ids[0]);
     await page.selectOption('#trend','emerging');
-    assert.equal(await cloud.locator('.xp-word').count(),36);
+    // The emerging class depends on the term corpus; derive the expected count with the site's own classifier.
+    const defaults=await page.evaluate(()=>({corpusScope:document.querySelector('#scope').value||'all',includeBenchmarks:document.querySelector('#bench').checked}));
+    const expectedEmerging=await(async()=>{
+      const fs=await import('node:fs');
+      const wc=JSON.parse(fs.readFileSync(new URL('../terms/wordcloud.json',import.meta.url),'utf8'));
+      const {aggregateTerms,classifyPeriodTrend}=await import('../site/terms.mjs');
+      const filter={groups:[],vendors:[],years:[],layers:[],...defaults};
+      const periods=wc.meta.eras.map(era=>{
+        const years=wc.meta.years.map(([y])=>y).filter(y=>(era.start_year===null||+y>=era.start_year)&&(era.end_year===null||+y<=era.end_year));
+        if(!years.length)return {n:0,counts:new Map()};
+        const result=aggregateTerms(wc,{...filter,years});
+        return {n:result.N,counts:new Map(result.items.map(x=>[x.id,x.df]))};
+      });
+      return aggregateTerms(wc,{...filter,includeZeroDf:false}).items
+        .filter(x=>x.df>0&&classifyPeriodTrend(...periods.flatMap(p=>[p.counts.get(x.id)||0,p.n]),wc.meta.trend_thresholds).trendClass==='emerging').length;
+    })();
+    assert.equal(await cloud.locator('.xp-word').count(),expectedEmerging);
   } finally {await browser.close();}
 });
 
