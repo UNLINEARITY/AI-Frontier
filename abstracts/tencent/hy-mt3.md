@@ -8,19 +8,19 @@ Hy-MT3 is the third generation of the Hunyuan multilingual translation model fam
 
 https://huggingface.co/collections/tencent/hy-mt3 https://github.com/Tencent-Hunyuan/Hy-MT3
 
-![Figure 1](../../figures/tencent/hy-mt3/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/73/73cada3cebb4ece4ec2a36f430a8cc226cb77a16f19632ba8fab091725b04ac7.png)
 
 Figure 1: Overall performance of Hy-MT3 and representative baselines. General Translation is the average over FLORES-200, FLORES-200 low-resource, WMT26 and Mandarin⇔Minority translation (Table 2); WildMTBench-202611 is built from the latest real-world scenario data; IFMTBench measures translation
 
 p. 1
 
-![Figure 3](../../figures/tencent/hy-mt3/figure-02.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/c9/c96b765489973540f43d53346a228413b848cde3e3092d02cb2f8f757e4f6a50.png)
 
 Figure 3: General translation quality versus inference compute. The x-axis is the estimated inference compute per test sample, approximately 2× activated parameters × generated tokens (including thinking tokens), in log scale. The y-axis is the average TransRubric score in Table 2. Arrows connect the non-
 
 p. 6
 
-![Figure 5](../../figures/tencent/hy-mt3/figure-03.png)
+![Figure 5](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/a7/a7182d174aef7cb30db68e07dc6d2308e8558d33af4bbda172c8a990db0be5f6.png)
 
 Figure 5: Share of samples containing each error type on WildMTBench-202611, Hy-MT2-30B-A3B versus Hy-MT3-30B-A3B (Table 5b). Labels above each pair give the relative reduction.
 

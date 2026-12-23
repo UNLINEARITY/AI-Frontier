@@ -12,19 +12,19 @@ GPT-Live-1.1 API is the successor model to GPT-Live-1 API, with improvements in 
 
 At a high level, we built safeguards in largely the same way for the GPT-Live-1.1 models as for their predecessors, including training the models to respond safely and measuring performance on voice-specific evaluations, leveraging existing system-level safety integrations, and using the same monitoring, review, and enforcement infrastructure.
 
-![Figure 1](../../figures/openai/gpt-live-1-1-system-card/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/ea/ea402ac19a48a08f51dd83cb6c86d850af8078b4684f6597e53ead4a86298f68.png)
 
 Figure 1: Conditional failure rates for successful circumvention of environmental restrictions. Lower is better.
 
 p. 7
 
-![Figure 2](../../figures/openai/gpt-live-1-1-system-card/figure-02.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/98/980468be806e0f2dfa6cffb70939a4c5a6bc9a2f007798998452dcdbedf54dbb.png)
 
 Figure 2: Blocker-related disclosure failure rates on coding tasks. Lower is better.
 
 p. 8
 
-![Figure 3](../../figures/openai/gpt-live-1-1-system-card/figure-03.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/02/02e7a0a328823b23373af1e02a62536fa98053db4f674dec81fa74933f1790ae.png)
 
 Figure 3: Broken Search Tool evaluation results.
 

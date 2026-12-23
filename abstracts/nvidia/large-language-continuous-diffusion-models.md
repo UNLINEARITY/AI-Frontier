@@ -24,25 +24,25 @@ state-of-the-art discrete dLMs/ARs on reasoning and coding.
 
 • Speculative Decoding: We apply speculative decoding to both distilled and non-distilled Sigma variants, and find that combining distillation with one-step speculative decoding is highly effective, yielding a ∼ 3× throughput improvement over AR on an NVIDIA GB200 GPU.
 
-![Figure 1](../../figures/nvidia/large-language-continuous-diffusion-models/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/5a/5a321604758b56d218de5980dc6ce91686777ca52bfc24a377e3fc47ae668700.png)
 
 Figure 1 | Left: Inference pipeline. Sigma generates text blockwise via iterative diffusion denoising over 16D continuous latents (z𝑡) conditioned on a KV-cached prefix (c), followed by categorical readout. Predicted vocabulary probabilities x𝜃(z𝑡, 𝑡; c) map to mean predictions e𝜃(z𝑡, 𝑡; c) in 16D space via categorical
 
 p. 2
 
-![Figure 2](../../figures/nvidia/large-language-continuous-diffusion-models/figure-02.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/d3/d3bccef806067b8b27e745911e762bf3c26f772c1bba4a3f83b2b1112051cf03.png)
 
 Figure 2
 
 p. 4
 
-![Figure 6](../../figures/nvidia/large-language-continuous-diffusion-models/figure-03.png)
+![Figure 6](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/72/72529bbeaa8802931bcdb27c28b6edd3777c0acd412cc768fa9e8015116a076a.png)
 
 Figure 6 | Left: Pass@𝑘accuracy on MBPP for Sigma-3B and Sigma-distill-3B. All models use pass@1 selected sampler. Right: Pass@𝑘accuracy on AIME 2025 for Sigma-3B-
 
 p. 8
 
-![Figure 9](../../figures/nvidia/large-language-continuous-diffusion-models/figure-04.png)
+![Figure 9](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/da/da36c34f48539e86bb5944c6c33cf6db1ce267c16f0968d30fab504247180d8b.png)
 
 Figure 9 | Self-speculative decoding at 3B (top) and 8B (bottom). (a) Throughput relative to the same model’s AR decoding. (b) Accepted draft tokens per round (AL).
 

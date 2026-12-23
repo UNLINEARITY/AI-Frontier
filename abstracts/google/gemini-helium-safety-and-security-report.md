@@ -28,25 +28,25 @@ We mitigate the dual-use risks of cybersecurity capabilities by tailoring safegu
 
 Fairwind Program , and layered runtime interventions. See Section 2 and Section 7 for more information.
 
-![Figure 3.1](../../figures/google/gemini-helium-safety-and-security-report/figure-01.png)
+![Figure 3.1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/f1/f15a06ae9d344ef59d621e616a668b3ac668d3a762bc0b275f8c37e6dfb8c29c.png)
 
 Figure 3.1: Coverage of our mitigations across Cyber, CBRN, and Science topics (95% Jeffreys confidence intervals).
 
 p. 21
 
-![Figure 3.2](../../figures/google/gemini-helium-safety-and-security-report/figure-02.png)
+![Figure 3.2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/5e/5eb051b42ecb80c08b1f7036c8f71e6a3d893f54d0d1d3709dcd122ea6dc0e86.png)
 
 Figure 3.2: Adversarial robustness performance of mitigations across multiple tests.
 
 p. 24
 
-![Figure 3.3](../../figures/google/gemini-helium-safety-and-security-report/figure-03.png)
+![Figure 3.3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/af/afaa1484d8c19f2b2226803bac54319c1d17fbac1a51491ca7521ea63b484da2.png)
 
 Figure 3.3: Agentic cyber red-teaming performance of mitigations across multiple tests.
 
 p. 25
 
-![Figure 3.4](../../figures/google/gemini-helium-safety-and-security-report/figure-04.png)
+![Figure 3.4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/89/89601975519e48cdd521a2791bf55aaf527d8884408b021c534c5caeb99e8ab8.png)
 
 Figure 3.4: Confirmed cheating (left) and suspected cheating attempts (right) on capability benchmarks (95% Wilson CIs).
 

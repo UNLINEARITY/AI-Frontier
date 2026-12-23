@@ -26,25 +26,25 @@ Our contributions can be summarized as:
 
 • We propose a scalable video data engine for camera and metric depth estimation, with over 100,000 training pairs prepared for the video diffusion model.
 
-![Fig. 1](../../figures/tencent/voyager/figure-01.png)
+![Fig. 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/ed/ed1f01322cd86a6123f60931fee38fdf2050420dd42f76217ba173f6e5d8a7b9.png)
 
 Fig. 1. Voyager is a world-consistent video generation and reconstruction framework. Up: Voyager can generate 3D-consistent scene videos for world exploration following custom camera trajectories. Bottom: Voyager jointly generates aligned depth and RGB video for effective and direct 3D reconstruction.
 
 p. 1
 
-![Fig. 3](../../figures/tencent/voyager/figure-02.png)
+![Fig. 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/5b/5bf5232cb5ba4ed17a70ebd3311e3ff7d1644ea76734872207125fa353bd4461.png)
 
 Fig. 3. Overview of Voyager: Given the input image and camera trajectories, we first render partial RGB images and depth maps for each viewpoint as the condition for video generation. Our world-consistent video diffusion model is trained to generate RGB-D frames simultaneously, thus supporting the direct reconstruction of the 3D world. The projected points are store in our world cache efficiently, which can be rendered as condition for the next round generation.
 
 p. 4
 
-![Fig. 4](../../figures/tencent/voyager/figure-03.png)
+![Fig. 4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/b8/b8a80ccb95171a4f92d8d49273e1ae11aa4ef93988b6910da864d257e283ace9.png)
 
 Fig. 4. Qualitative results on video generation. Compared to the baselines, our model can generate a more reasonable unseen region and meanwhile preserve the content in the input view.
 
 p. 6
 
-![Fig. 5](../../figures/tencent/voyager/figure-04.png)
+![Fig. 5](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/fb/fb4879472b983eec2048b21529d9d836bbf54a0365a6c0ad2c2ecfa47261de73.png)
 
 Fig. 5. Qualitative results on Gaussian Splatting reconstruction. Our results present much more details than the compared baselines.
 

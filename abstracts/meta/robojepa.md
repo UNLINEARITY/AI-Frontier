@@ -18,25 +18,25 @@ We deploy RoboJEPA on real and simulated robots, planning toward a single goal i
 
 Finally, to support open research and reproducibility, we release all model checkpoints together with the training and robot-deployment code. To the best of our knowledge, this is the first work to establish compute- optimal scaling laws for action-conditioned robotic world models trained on large-scale, multi-embodiment real robot data, and the first scaling law for JEPA with verified extrapolation. We also train the largest JEPA predictor to date, at 8B parameters.
 
-![Figure 2](../../figures/meta/robojepa/figure-01.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/2a/2a47bc3998ebb4eb12b4679c5c902f35a3d8c31759131f258be727b70811b8ff.png)
 
 Figure 2 World-model imagination improves with scale. Decoded imagination rollouts on an AgiBot episode for RoboJEPA at 0.3B, 2B, and 8B parameters, compared against the ground-truth (GT) video (bottom row). Each row shows the same rollout sampled at equal-time steps; larger models track the true dynamics and preserve object and contact detail markedly better . All world models share the same encoder (V-JEPA 2.1-G) and decoder.
 
 p. 2
 
-![Figure 3](../../figures/meta/robojepa/figure-02.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/87/87c06f7b22e5cdda35117875f4d9ddc9e8a44d03a8e4a956d0493878fe3416ed.png)
 
 Figure 3 RoboJEPA training. The frozen V-JEPA 2.1 encoder f (Mur-Labadia et al., 2026) maps the input multiview frames x(1:V )
 
 p. 4
 
-![Figure 5](../../figures/meta/robojepa/figure-03.png)
+![Figure 5](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/8e/8e5a336028871168a9b9efba8bb942e9fcbf5d8e2759688427ff7852c6b3cf1a.png)
 
 Figure 5 World-model scaling laws. Out-of-distribution forward-prediction L1 error versus training compute for Robo- JEPA models from 22M to 8B parameters (color), evaluated on a real-robot DROID holdout and simulated RoboCasa scenes.
 
 p. 8
 
-![Figure 10](../../figures/meta/robojepa/figure-04.png)
+![Figure 10](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/18/18d168a77ee39a322653cdea3124c0b40443a5fb8543dc614a20c81c2e9edba2.png)
 
 Figure 10 Real-world deployment on DROID. Success rates across model sizes for three manipulation tasks; the dashed line shows their average.
 

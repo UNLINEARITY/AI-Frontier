@@ -12,8 +12,8 @@ The Small version is built on Mistral Small 4 and achieves state-of-the-art resu
 
 The figure below shows the architecture of the Transcribe model (a) and Transcribe Realtime (b). Both family of models use language decoders initialized from a text backbone. Mini and Small are initialized from Ministral 3B and Mistral Small 4, respectively.
 
-![Image](../../figures/mistral/voxtral-transcribe-3/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/f4/f4587c870445f3993ba1febef285518c1d3eaa153e8fe18c1ca880ed0b8310a7.png)
 
 Figure below shows the trade-off between false cut-off rate and latency on the LiveKit benchmark. These curves are obtained by sweeping the Semantic VAD probabilities and recording the false cut-off and latency at each point.
 
-![Image](../../figures/mistral/voxtral-transcribe-3/figure-02.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/28/28cc576ce32484dae31ad4ef3e8540d9651e3f91a98574730017209ca9154127.png)

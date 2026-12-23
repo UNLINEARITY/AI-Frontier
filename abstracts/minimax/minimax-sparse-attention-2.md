@@ -22,25 +22,25 @@ Main contributions.
 
 • Validation at frontier scale. We deploy MSA2 in every attention layer of MiniMax-M4 (MiniMax, 2026c), a 2.74T-parameter MoE model, demonstrating that the design scales to frontier models.
 
-![Figure 1](../../figures/minimax/minimax-sparse-attention-2/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/b3/b31aaedeed73372bbbb6565b6c08821ce3ee8260d2d4f652c97a4ffc94b0cbb1.png)
 
 Figure 1 | Overview of MSA2. Left: 2-layer lookahead, where the Index Branch of layer 𝑛reads the pre-MoE hidden states 𝑋′ 𝑛−2. Middle: the Index Branch with Softmax Pool key compression and
 
 p. 1
 
-![Figure 8](../../figures/minimax/minimax-sparse-attention-2/figure-02.png)
+![Figure 8](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/e7/e7d8d3d380a166b26c2c457ac92548d43ba3ef6468b11e43c39f4676588521fb.png)
 
 Figure 8 | Index-key compression via Softmax Pool and window-level KL training (𝐶= 4). (a) Within each 4-token window, AvgPool dilutes salient keys, whereas Softmax Pool uses a probe ˆ𝒒to preserve
 
 p. 20
 
-![Figure 13](../../figures/minimax/minimax-sparse-attention-2/figure-03.png)
+![Figure 13](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/8a/8a545aee6568026dac7de7ca1ccc0fbafff25edcb6992d11c6bbe347a63024a6.png)
 
 Figure 13 | Relative sparse attention kernel TFLOP/s across BF16 training and FP8 inference workloads for QSA, GLM DSA, DeepSeek-V4-Pro Compressed Sparse Attention (CSA), MSA, and MSA2 (MSA =
 
 p. 26
 
-![Figure 15](../../figures/minimax/minimax-sparse-attention-2/figure-04.png)
+![Figure 15](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/89/89bfbb7efd73eef780fb007cfbff5c9dd1ab9fed6d28a2e6c120d97ed3829476.png)
 
 Figure 15 | Communication–computation overlap between the Index Branch and Main Branch in MagiSparse: (a) forward pass overlapping index and Main KV exchanges with projections and index
 

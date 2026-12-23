@@ -6,7 +6,7 @@ We introduce ShieldGemma 2, a 4B parameter image content moderation model built 
 
 https://huggingface.co/google/shieldgemma-2-4b-it https://www.kaggle.com/models/google/shieldgemma-2 http://ai.google.dev/gemma/docs/shieldgemma/model_card_2
 
-![Figure 1](../../figures/google/shieldgemma-2-technical-report/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/99/996d3b122bb5c37d7ae8c457dda1ad347165f14718e3e953141f6b957573533d.png)
 
 Figure 1 | Synthetic Image Generation Pipeline.
 

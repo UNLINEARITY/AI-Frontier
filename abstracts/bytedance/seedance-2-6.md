@@ -12,4 +12,4 @@ Seedance-2.6 and the Seedance-2.5 series support multilingual prompts and video 
 
 Input: text + first frame (aspect ratio 1:1) + last frame
 
-![Image](../../figures/bytedance/seedance-2-6/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/bc/bc227c241de46912db071b538bc647e8be0977cb40bea2bff01489aa90c9ffed.png)

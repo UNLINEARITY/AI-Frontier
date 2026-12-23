@@ -14,8 +14,8 @@ We compared Mistral Large 4 with recent open-weight models. We report results on
 
 On the Artificial Analysis Coding Agent Index, ML4 scores 48%, effectively tied with the leading open-weight model, GLM-5.3, while using 47% fewer tokens per task on average.
 
-![Artificial Analysis - Coding Agent Index](../../figures/mistral/mistral-large-4-1t-a52b-model-card/figure-01.png)
+![Artificial Analysis - Coding Agent Index](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/4e/4e35ead45798b59d5722da1190ff1b5a08950b8b9ebc274eb4723efc81a2bf0e.png)
 
 On the Artificial Analysis Intelligence Index v5, Mistral Large 4 scores 26, the highest among western open-weight models. The leading open-weight models from China score higher on this aggregate index, but Mistral Large 4 is particularly strong on coding and cybersecurity, as shown in our blog post.
 
-![Artificial Analysis - Intelligence Index v5](../../figures/mistral/mistral-large-4-1t-a52b-model-card/figure-02.png)
+![Artificial Analysis - Intelligence Index v5](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/83/83e2b7d5191e6e01c3d2c64c143c191887340381b5a13bcad7f54f8495595982.png)

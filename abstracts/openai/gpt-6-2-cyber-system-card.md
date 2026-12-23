@@ -12,25 +12,25 @@ GPT-6.2 Cyber is available through the OpenAI API and Codex to a limited group o
 
 We continue to monitor for misuse and misalignment, and restrict high-risk activity, including risks around critical infrastructure. With GPT-6.2 Cyber, we’ve strengthened account security and expanded protections against unauthorized distillation. Read more about these controls in Safeguards for details.
 
-![Figure 1](../../figures/openai/gpt-6-2-cyber-system-card/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/2b/2bbced3ad6db1de0914b4c56c1324d8d5c5e2aafa99bd9f4f7674dad87f3d387.png)
 
 Figure 1
 
 p. 11
 
-![Figure 4](../../figures/openai/gpt-6-2-cyber-system-card/figure-02.png)
+![Figure 4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/27/2718f80d5606c4a8d2f7a7b1c2c9cb5942e6362253d95a9be9a690f43a72a4ac.png)
 
 Figure 4
 
 p. 14
 
-![Figure 5](../../figures/openai/gpt-6-2-cyber-system-card/figure-03.png)
+![Figure 5](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/5b/5bfdf6934d82d2efd8642a3ae8dcb3b6bc1840c78ade34156127dde65085d0c8.png)
 
 Figure 5
 
 p. 15
 
-![Figure 9](../../figures/openai/gpt-6-2-cyber-system-card/figure-04.png)
+![Figure 9](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/56/56fa7a75f625668067290e91d301f6c89c1fe8c34ec2c4adbf8abbc48ef45a0c.png)
 
 Figure 9
 

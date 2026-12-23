@@ -12,8 +12,8 @@ The model employs a hybrid Mixture-of-Experts architecture, utilizing interleave
 
 This model is ready for commercial use.
 
-![Image](../../figures/nvidia/nemotron-3-5-lightning-30b-model-card/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/fe/feecce07c67ac1ba7bf57f9d3b31bb819211b8da60f547287bdfce4376091ec4.png)
 
 Additional harness-level coding-agent results for SWE-Bench Verified and Terminal-Bench 2.1 are shown below.
 
-![Agentic Coding Benchmarks](../../figures/nvidia/nemotron-3-5-lightning-30b-model-card/figure-02.png)
+![Agentic Coding Benchmarks](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/06/06cf5486ae94ecd7cc6f91ae3b4bae21c7435253a294cb89f54f7ec42eda8847.png)

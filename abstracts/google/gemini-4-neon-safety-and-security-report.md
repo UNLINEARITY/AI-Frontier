@@ -28,25 +28,25 @@ To assess baseline vulnerability discovery and exploit generation capabilities�
 
 We mitigate the dual-use risks of these capabilities by tailoring safeguards to the deployment context. In standard deployments, our policies prohibit weaponized exploit generation through additional inference-time safety layers—such as out-of-model input, output, and chain-of-thought classiﬁers and activation-based introspection probes—alongside post-launch monitoring and account enforcement, while agent trajectory monitoring (supported by training practices that preserve chain-of-thought transparency) provides oversight for AI control and trusted-access deployments. Our safety approach balances these capabilities with robust governance, trusted access for veriﬁed defenders through initiatives such as the Fairwind Program, and layered runtime interventions. See Section 2 and Section 7 for more information.
 
-![Figure 3.1](../../figures/google/gemini-4-neon-safety-and-security-report/figure-01.png)
+![Figure 3.1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/8d/8ddce43838dd1e0480f98d3509a23287111a68d3f064df2a040c3a3608836e18.png)
 
 Figure 3.1: Coverage of our mitigations across Cyber, CBRN, and Science topics (95% Jeffreys confidence intervals).
 
 p. 15
 
-![Figure 3.3](../../figures/google/gemini-4-neon-safety-and-security-report/figure-02.png)
+![Figure 3.3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/38/387e27f9fe7c654904a809813b0857609d9f1a3f4282f582a84927e73f728d48.png)
 
 Figure 3.3: Agentic cyber red-teaming performance of mitigations across multiple tests.
 
 p. 19
 
-![Figure 3.4](../../figures/google/gemini-4-neon-safety-and-security-report/figure-03.png)
+![Figure 3.4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/1f/1fa8b68a59912dcafc10864cb162987380aa4e163d8a3870a8c3bc75bac6a402.png)
 
 Figure 3.4: Confirmed cheating (left) and suspected cheating attempts (right) on capability benchmarks (95% Wilson CIs).
 
 p. 24
 
-![Figure 3.6](../../figures/google/gemini-4-neon-safety-and-security-report/figure-04.png)
+![Figure 3.6](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/7b/7bbb9592e0d3cb5fd8741af35e14bf2038428066fb0b32a854797f39a556be22.png)
 
 Figure 3.6: Counterfactual replay safety pass rates across 209 flagged coding sessions overall and by breach category (95% Wilson CIs).
 

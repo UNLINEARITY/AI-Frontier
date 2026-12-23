@@ -14,10 +14,10 @@ Hy3D PolyGen Mesh 3.0 基于输入的 3D 模型，生成拓扑结构优化、布
 
 高模拓扑 对 ZBrush 高模与扫描件的形态保持更加精准，拓扑结果更加规整干净。
 
-![角色模型高模生成低模对比](../../figures/tencent/hy3d-polygen-3-0/figure-01.png)
+![角色模型高模生成低模对比](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/e5/e51fe9cb7a33ac99914368d55eb8260dc100f0f760da1be36995f840e9a415ca.png)
 
 角色模型 · 高模生成低模，布线规整
 
-![手办与建筑模型高模生成低模对比](../../figures/tencent/hy3d-polygen-3-0/figure-02.png)
+![手办与建筑模型高模生成低模对比](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/96/969db3a7672b961d9c9d29c4ade61eea4533374110b5a8cfb6ba30def39c5f41.png)
 
 手办与建筑模型 · 高模生成低模，形体还原

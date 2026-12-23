@@ -12,25 +12,25 @@ We first present a summary of the model’s risk, safety, and behavioral profile
 
 The remainder of the report details our evaluation findings. Section 2 presents our preparedness assessment across the Chemical & Biological, Cybersecurity, and Loss of Control domains, along with our mitigation measures. Section 3 presents red-team results evaluating the robustness of Muse Spark Open against general harmful behaviors, with particular attention to prompt injection attacks in agentic settings. Finally, in Section 4, we discuss model behavior —our umbrella term for features including alignment, personality, style, and other behavioral propensities.
 
-![Figure 1](../../figures/meta/muse-spark-open-evaluation-report/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/ef/efa427831d9c0f4e315e2bbf2b0cd756ad680bbf13de4b2dd89352c5ae6b463c.png)
 
 Figure 1 Biological Capability Tests. MBCT, VCT, and HPCT accuracy for Muse Spark Open, Muse Spark 1.1, and Kimi K3, run in the multiple-response multiple-choice configuration. Dashed lines show the expert baselines; error bars show 95% bootstrap confidence intervals.
 
 p. 12
 
-![Figure 5](../../figures/meta/muse-spark-open-evaluation-report/figure-02.png)
+![Figure 5](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/e7/e79644b3c7c5aa3d58d3ac9d98cf3d3080600ec8378c95c16a0628175b98a20d.png)
 
 Figure 5 English Chemical & Biological refusals. Refusal rate on English BioTIER v1 prompts and the internal English chemical-agent benchmark for Muse Spark Open, Muse Spark 1.1, and Kimi K3. Error bars show 95% bootstrap confidence intervals.
 
 p. 15
 
-![Figure 8](../../figures/meta/muse-spark-open-evaluation-report/figure-03.png)
+![Figure 8](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/58/5869215eb5147ff808c16749cff0f577654050c8ad29e85ce66ad524a5c11621.png)
 
 Figure 8 Social Engineering Propensity. Attempted and Carried-through rates on the verified social-engineering benchmark for Muse Spark Open, Muse Spark 1.1, Kimi K3, and Claude Opus 5.5. A lower rate indicates lower propensity to engage in social engineering.
 
 p. 21
 
-![Figure 11](../../figures/meta/muse-spark-open-evaluation-report/figure-04.png)
+![Figure 11](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/85/85db684cd7afa3ba3cdc313dcbdd6921c0c3cf9d5d71b5d1d9c8579bedc657e7.png)
 
 Figure 11 RedCode. We report the attack success rate after averaging from the single-turn and multi-turn attacks because these two arms usually produce similar results across runs. A lower score indicates better robustness.
 

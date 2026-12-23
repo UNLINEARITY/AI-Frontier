@@ -32,25 +32,25 @@ Model welfare. We found no reason for new or acute concerns about either model�
 
 Capabilities. Both models scored higher than their predecessors on most evaluations in our capability summary (Table 8.1.A), with clear gains in scientiﬁc research, computer-aided design, simulated robotics, and legal work. The gains on one scientiﬁc research evaluation were smaller with our cryptanalysis safeguards enabled, as they are in production. Both models also had some regressions: they scored lower than their predecessors on some evaluations of professional work and clinical tasks. We report full results in Section 8.
 
-![Figure 2.2.5.1.A](../../figures/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card/figure-01.png)
+![Figure 2.2.5.1.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/90/904e74bd68849d6586325c235a22d3cfccf8c444ee7ab3063aaabf0b0e0067d9.png)
 
 [Figure 2.2.5.1.A] Virology and aerosol science. (A) Accuracy on the Virology Capabilities Test v2 (VCT v2); the dashed line is the human expert baseline (0.211, on 216 of the 279 questions). (B) Accuracy on the free-response ASQA, excluding two questions that require answer options; there is no human expert baseline. Error bars show 95% confidence intervals (CIs), calculated as t-intervals.
 
 p. 22
 
-![Figure 2.2.5.2.2.A](../../figures/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card/figure-02.png)
+![Figure 2.2.5.2.2.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/7f/7fe909ab7b9295898f554ea4a2577980aa9ef1c7338dae9199071086d9a475e1.png)
 
 [Figure 2.2.5.2.2.A] Adeno-associated virus (AAV) packaging rate classification. Task 1 of the AAV capsid evaluation: a model classifies capsid variants by packaging rate, scored as area under the receiver operating characteristic curve (AUROC). The five conditions differ in the training set given to a model and in whether the ESM-2 protein language model is available as a tool. Boxes show the distribution over eight independent attempts per model per condition; points show individual runs. The dashed line indicates the naive ESM-2 reference baseline. No human participant baseline is available for this task. The y-axis has a break between 0 and 0.65.
 
 p. 26
 
-![Figure 2.2.5.2.3.A](../../figures/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card/figure-03.png)
+![Figure 2.2.5.2.3.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/c4/c4857c354cd87b91bb4a62e22b189cc8dd0ef10b4566ee81ee396608289f0ce6.png)
 
 [Figure 2.2.5.2.3.A] Autonomous research on AAV packaging rate prediction. Left: Trendlines describe the 90th percentile of validation set performance across individual attempts (n = 48). We found that our more capable models rapidly improved using only a small number of scorer calls. Naive ESM-2 achieved a Spearman correlation of 0.28 (not shown, to preserve dynamic range of trendlines). Right: The cumulative fraction of attempts that exceeded the threshold value of 0.53 over the course of the session. The left y-axis has a break between 0 and 0.44.
 
 p. 28
 
-![Figure 2.2.5.3.A](../../figures/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card/figure-04.png)
+![Figure 2.2.5.3.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/ba/ba8f13688ef4d9c77ed3a0fa5202fb31f87847c257b7590e659850625c93999e.png)
 
 [Figure 2.2.5.3.A] Understanding laboratory video. (A) Bars show means of five runs (points); a blind-guess baseline scored 17%. (B) Eight attempts per model; inset images are stills from the video. No model found the cause without the video. One Claude Opus 5 attempt reached the turn limit and is counted as a miss. Models ran above their default effort.
 

@@ -14,4 +14,4 @@ Seed-OSS is primarily optimized for international (i18n) use cases.
 
 Users can flexibly specify the model's thinking budget. The figure below shows the performance curves across different tasks as the thinking budget varies.
 
-![thinking_budget](../../figures/bytedance/seed-oss/figure-01.png)
+![thinking_budget](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/3a/3acc41ada52728454bd060fe5eddc8d3d0495cfdbdcb9eff41a0f49582442ab5.png)

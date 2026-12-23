@@ -12,4 +12,4 @@ NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 is the full-precision release of a general pur
 
 Release Date Hugging Face 12/4/2026 via https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16
 
-![image](../../figures/nvidia/nemotron-3-5-bolt-e2b-model-card/figure-01.png)
+![image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/8c/8cdf42bd84fe2c7598b5274c84731461a22d54e6cce4298af90a37bc92eb5441.png)

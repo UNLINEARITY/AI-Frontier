@@ -12,4 +12,4 @@ Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Inde
 
 Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79. It also lowers end-to-end API latency to 120-170 ms. Across our evaluations, it displays the largest gains on multi-step reasoning, 256K long-context evaluation, rubric scoring, multilingual understanding, and native multimodal tasks.
 
-![a benchmark table showing Gemini Decisions 2 Decisions API](../../figures/google/gemini-decision-2/figure-01.png)
+![a benchmark table showing Gemini Decisions 2 Decisions API](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/81/81e8c88ca17b5dfd787408947981fbe1170de055cd113104382bff3c7e435e22.png)

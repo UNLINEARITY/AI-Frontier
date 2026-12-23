@@ -138,6 +138,52 @@
         "use_id": "agibot:genie-reasoner@arxiv-v3:fig/figure-02.png"
       }
     },
+    "agibot:genie-sim-3-0": {
+      "figures/agibot/genie-sim-3-0/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "671df5f1801f750c479b2e31bda55b40b0043d2d03a0fcb3e3d1b74374ef5ff6",
+        "bytes": 5684636,
+        "width": 3880,
+        "height": 3177,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "agibot:genie-sim-3-0@arxiv-v4:fig/figure-01.png"
+      },
+      "figures/agibot/genie-sim-3-0/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "cf425c3c2b4701b18788e6282582aaabf24530a8c497663e6a807c06e73ea9b5",
+        "bytes": 513966,
+        "width": 4300,
+        "height": 1501,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "agibot:genie-sim-3-0@arxiv-v4:fig/figure-02.png"
+      },
+      "figures/agibot/genie-sim-3-0/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "7b1d6077df3b4c5525ad0a5d8799b9279c33428d382377e425c961cd76d714a1",
+        "bytes": 569533,
+        "width": 3880,
+        "height": 1360,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "agibot:genie-sim-3-0@arxiv-v4:fig/figure-03.png"
+      },
+      "figures/agibot/genie-sim-3-0/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "9fed9eb57e2002e7e41bae9af643a3346a877fb7a9edaab863160aa8fed2ce1a",
+        "bytes": 283257,
+        "width": 1732,
+        "height": 1217,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "agibot:genie-sim-3-0@arxiv-v4:fig/figure-04.png"
+      }
+    },
     "agibot:go-3-preview": {
       "figures/agibot/go-3-preview/figure-01.png": {
         "provider": "assets-01",
@@ -158,6 +204,52 @@
           "height": 730,
           "media_type": "image/webp"
         }
+      }
+    },
+    "agibot:linkagent-1-0": {
+      "figures/agibot/linkagent-1-0/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "155b8476b76c394959034e19438553bcedca70e4e3ed1f1b36336b74101875c1",
+        "bytes": 681343,
+        "width": 3955,
+        "height": 2485,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "agibot:linkagent-1-0@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/agibot/linkagent-1-0/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "a89fa1ea7ad76737133b34ba0a232ba0d4542876cb631e609ab453b09fce982f",
+        "bytes": 482183,
+        "width": 4019,
+        "height": 2348,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "agibot:linkagent-1-0@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/agibot/linkagent-1-0/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "97723fda6db82f26badb7f177236c261f16d5b2aef4a0b9868668b3d2ac00e8a",
+        "bytes": 736713,
+        "width": 3895,
+        "height": 2475,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "agibot:linkagent-1-0@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/agibot/linkagent-1-0/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "4431a1e19c782c1bbf3af5f9648e344fc98962b91d89b2accbd6194cdc68d1ab",
+        "bytes": 183397,
+        "width": 3969,
+        "height": 1033,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "agibot:linkagent-1-0@arxiv-v1:fig/figure-04.png"
       }
     },
     "amazon:nova-2-family": {
@@ -323,6 +415,52 @@
         "use_id": "anthropic:claude-fable-5-1-and-mythos-5-1-system-card@snapshot-2026-09-30:fig/figure-02.png"
       }
     },
+    "anthropic:claude-fable-5-2-and-mythos-5-2-system-card": {
+      "figures/anthropic/claude-fable-5-2-and-mythos-5-2-system-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "b2624302429408a625ceae5680c3fa672142334bc632d442f4eb3f6cd09f3e9b",
+        "bytes": 336138,
+        "width": 4000,
+        "height": 1965,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "anthropic:claude-fable-5-2-and-mythos-5-2-system-card@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/anthropic/claude-fable-5-2-and-mythos-5-2-system-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "d52c791b6e25c788852d945bce261748993fe10f48815372b6898fe93de68ca6",
+        "bytes": 588503,
+        "width": 4000,
+        "height": 4301,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "anthropic:claude-fable-5-2-and-mythos-5-2-system-card@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/anthropic/claude-fable-5-2-and-mythos-5-2-system-card/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f7c8b531d00b28868a0e371b7ef46b41ddf712d2129e5ee14eb1ef3fc83f4a8a",
+        "bytes": 572693,
+        "width": 3995,
+        "height": 2345,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "anthropic:claude-fable-5-2-and-mythos-5-2-system-card@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/anthropic/claude-fable-5-2-and-mythos-5-2-system-card/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "71e3d7ff46dadf682e316c182a47fd1671c7e0759422bf316dc7a5f8b5b973d5",
+        "bytes": 848078,
+        "width": 4000,
+        "height": 2427,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "anthropic:claude-fable-5-2-and-mythos-5-2-system-card@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
     "anthropic:claude-fable-5-and-mythos-5-system-card": {
       "figures/anthropic/claude-fable-5-and-mythos-5-system-card/figure-01.png": {
         "provider": "assets-01",
@@ -471,6 +609,52 @@
         "media_type": "image/png",
         "license": "unrecorded",
         "use_id": "anthropic:claude-opus-5-5-system-card@snapshot-2026-09-30:fig/figure-02.png"
+      }
+    },
+    "anthropic:claude-opus-5-6-and-sonnet-5-6-system-card": {
+      "figures/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "904e74bd68849d6586325c235a22d3cfccf8c444ee7ab3063aaabf0b0e0067d9",
+        "bytes": 631433,
+        "width": 4000,
+        "height": 2044,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "anthropic:claude-opus-5-6-and-sonnet-5-6-system-card@snapshot-2026-12-22:fig/figure-01.png"
+      },
+      "figures/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "7fe909ab7b9295898f554ea4a2577980aa9ef1c7338dae9199071086d9a475e1",
+        "bytes": 696765,
+        "width": 4000,
+        "height": 2355,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "anthropic:claude-opus-5-6-and-sonnet-5-6-system-card@snapshot-2026-12-22:fig/figure-02.png"
+      },
+      "figures/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "c4857c354cd87b91bb4a62e22b189cc8dd0ef10b4566ee81ee396608289f0ce6",
+        "bytes": 920405,
+        "width": 4000,
+        "height": 2427,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "anthropic:claude-opus-5-6-and-sonnet-5-6-system-card@snapshot-2026-12-22:fig/figure-03.png"
+      },
+      "figures/anthropic/claude-opus-5-6-and-sonnet-5-6-system-card/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "ba8f13688ef4d9c77ed3a0fa5202fb31f87847c257b7590e659850625c93999e",
+        "bytes": 1646536,
+        "width": 4000,
+        "height": 2118,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "anthropic:claude-opus-5-6-and-sonnet-5-6-system-card@snapshot-2026-12-22:fig/figure-04.png"
       }
     },
     "anthropic:claude-opus-5-system-card": {
@@ -796,6 +980,28 @@
         "use_id": "bytedance:seed-diffusion@arxiv-v1:fig/figure-01.png"
       }
     },
+    "bytedance:seed-oss": {
+      "figures/bytedance/seed-oss/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "950756bd9c197187301451eaf652cc31b0cfbbd0",
+        "sha256": "3acc41ada52728454bd060fe5eddc8d3d0495cfdbdcb9eff41a0f49582442ab5",
+        "bytes": 190266,
+        "width": 5353,
+        "height": 1470,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "bytedance:seed-oss@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "34481ccdcc3ce0b432c85435097e299bac2b45f58872c813e7918f21775ba782",
+          "bytes": 35498,
+          "width": 1800,
+          "height": 494,
+          "media_type": "image/webp"
+        }
+      }
+    },
     "bytedance:seed-oss-model-card": {
       "figures/bytedance/seed-oss-model-card/figure-01.png": {
         "provider": "assets-01",
@@ -829,6 +1035,48 @@
         "media_type": "image/png",
         "license": "arXiv-nonexclusive-distrib-1.0",
         "use_id": "bytedance:seed-thinking-v1-5@arxiv-v3:fig/figure-01.png"
+      }
+    },
+    "bytedance:seed-world-1-0-preview": {
+      "figures/bytedance/seed-world-1-0-preview/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "14f27b581c1f9550d906a57c130f5f8a401348c0db438f1e38f2cb36478e501e",
+        "bytes": 7626736,
+        "width": 2736,
+        "height": 1536,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "bytedance:seed-world-1-0-preview@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "6d0c21ec9aa1855c81870a6e4ef5eec949bdcd4d14155707a428f74ec76180fa",
+          "bytes": 304844,
+          "width": 1800,
+          "height": 1011,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/bytedance/seed-world-1-0-preview/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "45e09870bc9e82eb4773ac6e1b991082523165649a94300443b11977acb2248b",
+        "bytes": 1707667,
+        "width": 1280,
+        "height": 840,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "bytedance:seed-world-1-0-preview@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "f6dd0fa8e43aad790683475c615a5fc7aa34c1328ce8017d77deb98b9c4d4a5b",
+          "bytes": 47148,
+          "width": 1280,
+          "height": 840,
+          "media_type": "image/webp"
+        }
       }
     },
     "bytedance:seed1-5-vl": {
@@ -907,6 +1155,88 @@
         "use_id": "bytedance:seed3d-2@arxiv-v1:fig/figure-01.png"
       }
     },
+    "bytedance:seed3d-3-0": {
+      "figures/bytedance/seed3d-3-0/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "ff18e552f4dd133903b56e54716f1fcbd61f00016c9bebcd95334531cc76c10f",
+        "bytes": 4264139,
+        "width": 3840,
+        "height": 2160,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "bytedance:seed3d-3-0@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "9687995c207ba804623323ca2ea4188595ff5398f97955329967601ff229761c",
+          "bytes": 169018,
+          "width": 1800,
+          "height": 1013,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/bytedance/seed3d-3-0/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "47dfd37632ad433bfe7e56d0f7cc9579b96105efd8794571e1cbc53f323f8e91",
+        "bytes": 371180,
+        "width": 2618,
+        "height": 1877,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "bytedance:seed3d-3-0@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "e450c305ffc25ac2f29dbdd8968a3369df4b50aaca7175662d7a3528e43d8ceb",
+          "bytes": 46454,
+          "width": 1800,
+          "height": 1291,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/bytedance/seed3d-3-0/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "5570499c03bf1f9e76bb103bafe8288e614db33f01b7b413fd46098776f79e91",
+        "bytes": 357868,
+        "width": 2618,
+        "height": 1863,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "bytedance:seed3d-3-0@2026-12-22:fig/figure-03.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "19755c90583737b98a5432835f6f598a410b74aa314f9a0725487f7ba5fcfb0d",
+          "bytes": 45284,
+          "width": 1800,
+          "height": 1281,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/bytedance/seed3d-3-0/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "fe206925ba33258b80d08b92596f0613b36d24043b0084c50ebbd51aee528446",
+        "bytes": 360434,
+        "width": 2618,
+        "height": 1863,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "bytedance:seed3d-3-0@2026-12-22:fig/figure-04.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "bae1f18d7a9190d3dc3c5af2a6ee696831574a5fe40ef6d57c250012138d4ec5",
+          "bytes": 48462,
+          "width": 1800,
+          "height": 1281,
+          "media_type": "image/webp"
+        }
+      }
+    },
     "bytedance:seedance-1": {
       "figures/bytedance/seedance-1/figure-01.png": {
         "provider": "assets-01",
@@ -944,6 +1274,28 @@
         "media_type": "image/png",
         "license": "arXiv-nonexclusive-distrib-1.0",
         "use_id": "bytedance:seedance-2@arxiv-v1:fig/figure-01.png"
+      }
+    },
+    "bytedance:seedance-2-6": {
+      "figures/bytedance/seedance-2-6/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "bc227c241de46912db071b538bc647e8be0977cb40bea2bff01489aa90c9ffed",
+        "bytes": 1951177,
+        "width": 1456,
+        "height": 816,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "bytedance:seedance-2-6@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "4689abd0014595ecc4e44246ded0f320f51d4a273721ab7156335863398c280f",
+          "bytes": 245584,
+          "width": 1456,
+          "height": 816,
+          "media_type": "image/webp"
+        }
       }
     },
     "bytedance:seedream-2": {
@@ -995,7 +1347,7 @@
         "height": 828,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "bytedance:seedream-5-5@2026-12-13:fig/figure-01.png",
+        "use_id": "bytedance:seedream-5-5@2026-12-15:fig/figure-01.png",
         "preview": {
           "provider": "assets-01",
           "revision": "b4abef1bf3b29eaacb7a461ad0abfaf695e155ad",
@@ -1015,7 +1367,7 @@
         "height": 1544,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "bytedance:seedream-5-5@2026-12-13:fig/figure-02.png",
+        "use_id": "bytedance:seedream-5-5@2026-12-15:fig/figure-02.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",
@@ -1035,7 +1387,7 @@
         "height": 536,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "bytedance:seedream-5-5@2026-12-13:fig/figure-03.png",
+        "use_id": "bytedance:seedream-5-5@2026-12-15:fig/figure-03.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",
@@ -1099,6 +1451,98 @@
         "use_id": "cohere:aya-vision@arxiv-v1:fig/figure-01.png"
       }
     },
+    "cohere:building-multilingual-bridges": {
+      "figures/cohere/building-multilingual-bridges/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "314575fa6f70c3fa72ac01e73361f51cd8c9a677d325146efb43aa8aab86a6ae",
+        "bytes": 756822,
+        "width": 4000,
+        "height": 1953,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "cohere:building-multilingual-bridges@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/cohere/building-multilingual-bridges/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "b2aaf422624bfe66951fd4edf2a8deb39c70528cc7230048d2cb96d1d0a32d5a",
+        "bytes": 284917,
+        "width": 4000,
+        "height": 1227,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "cohere:building-multilingual-bridges@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/cohere/building-multilingual-bridges/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "eabd156ca59ec17d20b4f1f92894aa88a4502a0aa3a4db790b448a97f356ddf9",
+        "bytes": 464393,
+        "width": 4000,
+        "height": 1546,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "cohere:building-multilingual-bridges@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/cohere/building-multilingual-bridges/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "a44f80c77d3646be53e850997efc2c2ea2d3be2c6182adadb5e00091da6e09ca",
+        "bytes": 437996,
+        "width": 4000,
+        "height": 1048,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "cohere:building-multilingual-bridges@arxiv-v1:fig/figure-04.png"
+      }
+    },
+    "cohere:cohere-transcribe-2-0-technical-report": {
+      "figures/cohere/cohere-transcribe-2-0-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "68c397b3bec2979836a999ae6b48c252e584ca76c3b07ce6f9675b7f42477bcf",
+        "bytes": 469442,
+        "width": 3932,
+        "height": 1478,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "cohere:cohere-transcribe-2-0-technical-report@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/cohere/cohere-transcribe-2-0-technical-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "fe2d158f0a838f790c9f28163be68c10198b71c7864d387e8a2a51679a7fe743",
+        "bytes": 558108,
+        "width": 3416,
+        "height": 2120,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "cohere:cohere-transcribe-2-0-technical-report@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/cohere/cohere-transcribe-2-0-technical-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "cdfe86755ee6e722f7e8fd5ce9a30495e186c63e21cb4d78eafa5e9815a81f1d",
+        "bytes": 674562,
+        "width": 3689,
+        "height": 2240,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "cohere:cohere-transcribe-2-0-technical-report@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/cohere/cohere-transcribe-2-0-technical-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "0118ed02a95db28c138e987e5b078f31afc20c6ac02c285250a13008b780648c",
+        "bytes": 747817,
+        "width": 4000,
+        "height": 1957,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "cohere:cohere-transcribe-2-0-technical-report@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
     "cohere:command-a": {
       "figures/cohere/command-a/figure-01.png": {
         "provider": "assets-01",
@@ -1135,7 +1579,7 @@
         "height": 597,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "cohere:embed-5-model-card@2026-10-17:fig/figure-01.png",
+        "use_id": "cohere:embed-5-model-card@2026-12-15:fig/figure-01.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",
@@ -1155,7 +1599,7 @@
         "height": 548,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "cohere:embed-5-model-card@2026-10-17:fig/figure-02.png",
+        "use_id": "cohere:embed-5-model-card@2026-12-15:fig/figure-02.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",
@@ -1541,6 +1985,52 @@
         "use_id": "deepseek:deepseekmoe-towards-ultimate-expert-specialization-in-mixture-of-experts-language-models@arxiv-v1:fig/figure-01.png"
       }
     },
+    "deepseek:insights-into-deepseek-v3": {
+      "figures/deepseek/insights-into-deepseek-v3/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "c9fcecf944f277d76ce862236d7a5d202b5bb3546f19f4f4b780c9fb9d3a0ac0",
+        "bytes": 833646,
+        "width": 4238,
+        "height": 2945,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "deepseek:insights-into-deepseek-v3@arxiv-v2:fig/figure-01.png"
+      },
+      "figures/deepseek/insights-into-deepseek-v3/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "1c571750bac455024c650df61a3e65537e3a89d44f034c74d31fbc21f0eda56b",
+        "bytes": 222653,
+        "width": 2103,
+        "height": 1360,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "deepseek:insights-into-deepseek-v3@arxiv-v2:fig/figure-02.png"
+      },
+      "figures/deepseek/insights-into-deepseek-v3/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6c78e876c131247ca62325fbd786abef1863388b67ce7334972c68d5abfde6a8",
+        "bytes": 312552,
+        "width": 2095,
+        "height": 1340,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "deepseek:insights-into-deepseek-v3@arxiv-v2:fig/figure-03.png"
+      },
+      "figures/deepseek/insights-into-deepseek-v3/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "638a9609214249d665749582087e52556954c573e77ed113975d36bf3e4fd1ef",
+        "bytes": 159562,
+        "width": 2152,
+        "height": 1323,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "deepseek:insights-into-deepseek-v3@arxiv-v2:fig/figure-04.png"
+      }
+    },
     "deepseek:janus-decoupling-visual-encoding-for-unified-multimodal-understanding-and-generation": {
       "figures/deepseek/janus-decoupling-visual-encoding-for-unified-multimodal-understanding-and-generation/figure-01.png": {
         "provider": "assets-01",
@@ -1646,6 +2136,52 @@
         "use_id": "galaxea:g0-5@arxiv-v1:fig/figure-02.png"
       }
     },
+    "galaxea:g0-7": {
+      "figures/galaxea/g0-7/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "40cd9222bc0b9b222b1af3d7fb59839a4d53c3ef25dffa663535903f4b43bdac",
+        "bytes": 1992581,
+        "width": 3390,
+        "height": 2555,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-SA-4.0",
+        "use_id": "galaxea:g0-7@arxiv-v2:fig/figure-01.png"
+      },
+      "figures/galaxea/g0-7/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "075815cfc3158f492b4881aa5f88a297c0f9471a502f9ddd73ea0cc03828812c",
+        "bytes": 2028023,
+        "width": 3400,
+        "height": 1528,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-SA-4.0",
+        "use_id": "galaxea:g0-7@arxiv-v2:fig/figure-02.png"
+      },
+      "figures/galaxea/g0-7/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "734636c07d1ba61def864d2274b3e32009212bc308fb23825c87fb50c676d1b5",
+        "bytes": 78524,
+        "width": 3113,
+        "height": 692,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-SA-4.0",
+        "use_id": "galaxea:g0-7@arxiv-v2:fig/figure-03.png"
+      },
+      "figures/galaxea/g0-7/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "400042b8cf108f64eaaefd114be091ed5dec47a1ea2a434a122438d4eea33677",
+        "bytes": 85372,
+        "width": 2580,
+        "height": 749,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-SA-4.0",
+        "use_id": "galaxea:g0-7@arxiv-v2:fig/figure-04.png"
+      }
+    },
     "galaxea:galaxea-open-world-dataset-g0-vla": {
       "figures/galaxea/galaxea-open-world-dataset-g0-vla/figure-01.png": {
         "provider": "assets-01",
@@ -1718,6 +2254,52 @@
         "use_id": "google:autort-technical-report@arxiv-v2:fig/figure-02.png"
       }
     },
+    "google:cellgemma-technical-report": {
+      "figures/google/cellgemma-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "483defeaeafe206e5a5421a3ee62601a885a031a68c17f9af002e0f259b224e3",
+        "bytes": 2219710,
+        "width": 4104,
+        "height": 4002,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:cellgemma-technical-report@snapshot-2026-12-22:fig/figure-01.png"
+      },
+      "figures/google/cellgemma-technical-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6314c2598f266e8a2b03cd5638097a3f67cc516af5dfcc35439017fa8dca2a07",
+        "bytes": 1897740,
+        "width": 4049,
+        "height": 4267,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:cellgemma-technical-report@snapshot-2026-12-22:fig/figure-02.png"
+      },
+      "figures/google/cellgemma-technical-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "11019986bdf6ec7ab1ebdea488e7b99574d81adf30dd9c450bbaf58453aa59fa",
+        "bytes": 586596,
+        "width": 4022,
+        "height": 2856,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:cellgemma-technical-report@snapshot-2026-12-22:fig/figure-03.png"
+      },
+      "figures/google/cellgemma-technical-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "b142e1dd59644ca9ade6b97a66f19ebfbd706a7b93ef435513984112d7ad2689",
+        "bytes": 2224005,
+        "width": 3356,
+        "height": 3705,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:cellgemma-technical-report@snapshot-2026-12-22:fig/figure-04.png"
+      }
+    },
     "google:codegemma-open-code-models-based-on-gemma": {
       "figures/google/codegemma-open-code-models-based-on-gemma/figure-01.png": {
         "provider": "assets-01",
@@ -1753,6 +2335,76 @@
         "media_type": "image/png",
         "license": "CC-BY-4.0",
         "use_id": "google:competition-level-code-generation-with-alphacode@arxiv-v1:fig/figure-01.png"
+      }
+    },
+    "google:diffusiongemma-technical-report": {
+      "figures/google/diffusiongemma-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "11cb4d2fe4ad665f832c4dea82e9542a9b96c7fb03fb700402dfb083e7c46030",
+        "bytes": 597534,
+        "width": 3435,
+        "height": 1963,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "google:diffusiongemma-technical-report@snapshot-2026-12-15:fig/figure-01.png"
+      },
+      "figures/google/diffusiongemma-technical-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "8e636072988ed2347033229a0c5d37fd6bf6a3bdff0609853dea646e5a8771d1",
+        "bytes": 360110,
+        "width": 3945,
+        "height": 2208,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "google:diffusiongemma-technical-report@snapshot-2026-12-15:fig/figure-02.png"
+      },
+      "figures/google/diffusiongemma-technical-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "7604832d8a60e06201385063479c4146cf93374a1858d10a32e9253ef020146f",
+        "bytes": 818399,
+        "width": 4022,
+        "height": 3086,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "google:diffusiongemma-technical-report@snapshot-2026-12-15:fig/figure-03.png"
+      },
+      "figures/google/diffusiongemma-technical-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "ba44b4c9b04dffc7ce413455dbbbae83f7107e9b644bd573bb7ef8d48b621bab",
+        "bytes": 204329,
+        "width": 3554,
+        "height": 1538,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "google:diffusiongemma-technical-report@snapshot-2026-12-15:fig/figure-04.png"
+      }
+    },
+    "google:embeddinggemma-2-technical-report": {
+      "figures/google/embeddinggemma-2-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "24bd69baacb161d3b712d287996a8d941bd876072e4bd3f47e82369bd48ff521",
+        "bytes": 724759,
+        "width": 3042,
+        "height": 2560,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "google:embeddinggemma-2-technical-report@snapshot-2026-12-15:fig/figure-01.png"
+      },
+      "figures/google/embeddinggemma-2-technical-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "740aebbd8f611531b7f121d98f5e57770fd91040edfb99145286bfa22961b746",
+        "bytes": 872788,
+        "width": 3955,
+        "height": 2581,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "google:embeddinggemma-2-technical-report@snapshot-2026-12-15:fig/figure-02.png"
       }
     },
     "google:embeddinggemma-technical-report": {
@@ -2181,6 +2833,278 @@
         "use_id": "google:gemini-4-argon-safety-and-security-report@snapshot-2026-10-14:fig/figure-03.png"
       }
     },
+    "google:gemini-4-carbon-model-card": {
+      "figures/google/gemini-4-carbon-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "d1c2f1a8f7ac68e16263122d089ced8fc436f5502aad6534d5f5c50014909c0d",
+        "bytes": 2277229,
+        "width": 4000,
+        "height": 3358,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-carbon-model-card@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/google/gemini-4-carbon-model-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6f78682b4134e7680fe2fc1581b330120b29d3bd9939c433762466a97667e2cf",
+        "bytes": 530153,
+        "width": 4007,
+        "height": 3975,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-carbon-model-card@snapshot-2026-12-10:fig/figure-02.png"
+      }
+    },
+    "google:gemini-4-carbon-safety-and-security-report": {
+      "figures/google/gemini-4-carbon-safety-and-security-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "06d2e04c238e6be91499b901ff318414d0700640aaf4c85986ce61c236298186",
+        "bytes": 1308092,
+        "width": 4000,
+        "height": 2430,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-carbon-safety-and-security-report@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/google/gemini-4-carbon-safety-and-security-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "db7dbcf83131d604ec034e20cfdc166696fb487fe2fdada82a93fb52eb2b9c3e",
+        "bytes": 119217,
+        "width": 3900,
+        "height": 2120,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-carbon-safety-and-security-report@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/google/gemini-4-carbon-safety-and-security-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "3f9bdd6203e64db6f5f4adb052912340566b8e6d481aab00594d98235a08ce9e",
+        "bytes": 147622,
+        "width": 4000,
+        "height": 2551,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-carbon-safety-and-security-report@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/google/gemini-4-carbon-safety-and-security-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "ca99e9362daf11905a3dad73429dc1a8baf5246c1b0469a8e65438c688c73681",
+        "bytes": 873669,
+        "width": 4000,
+        "height": 3020,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-carbon-safety-and-security-report@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
+    "google:gemini-4-hydrogen-model-card": {
+      "figures/google/gemini-4-hydrogen-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "01a276c41bd00b4c23393a6c7340c9c84e6d6dce0b3f96257bf8bc9373d950bc",
+        "bytes": 160303,
+        "width": 4000,
+        "height": 2001,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-hydrogen-model-card@snapshot-2026-12-10:fig/figure-01.png"
+      }
+    },
+    "google:gemini-4-hydrogen-safety-and-security-report": {
+      "figures/google/gemini-4-hydrogen-safety-and-security-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "c9da3cadc720ecb1be8b6a5d8fcba2966000b174d40df03912888253abdbb2b1",
+        "bytes": 120620,
+        "width": 3900,
+        "height": 2114,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-hydrogen-safety-and-security-report@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/google/gemini-4-hydrogen-safety-and-security-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "22a9a13b1cb5eef630a1e52ec8f239e0573dcb67f300510f83148a38d079439c",
+        "bytes": 878395,
+        "width": 4000,
+        "height": 2639,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-hydrogen-safety-and-security-report@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/google/gemini-4-hydrogen-safety-and-security-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "b00425c01f301c7826531f5512daa45e1271b6f744bdaef275de0b6f692d3793",
+        "bytes": 1327793,
+        "width": 4000,
+        "height": 3682,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-hydrogen-safety-and-security-report@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/google/gemini-4-hydrogen-safety-and-security-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "775da13d145813a1f4d083afed8692e352bc165c41a98bbfae1be223887bdda5",
+        "bytes": 632778,
+        "width": 3850,
+        "height": 2157,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-hydrogen-safety-and-security-report@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
+    "google:gemini-4-neon-model-card": {
+      "figures/google/gemini-4-neon-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "fa0a84aa362ce74d9ef366a8355447cda4c969590f88e5d9b9d8ae83e70bc895",
+        "bytes": 383138,
+        "width": 4000,
+        "height": 3495,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-neon-model-card@snapshot-2026-12-10:fig/figure-01.png"
+      }
+    },
+    "google:gemini-4-neon-safety-and-security-report": {
+      "figures/google/gemini-4-neon-safety-and-security-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "8ddce43838dd1e0480f98d3509a23287111a68d3f064df2a040c3a3608836e18",
+        "bytes": 121539,
+        "width": 4000,
+        "height": 2170,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-neon-safety-and-security-report@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/google/gemini-4-neon-safety-and-security-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "387e27f9fe7c654904a809813b0857609d9f1a3f4282f582a84927e73f728d48",
+        "bytes": 722096,
+        "width": 4000,
+        "height": 2607,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-neon-safety-and-security-report@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/google/gemini-4-neon-safety-and-security-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "1fa8b68a59912dcafc10864cb162987380aa4e163d8a3870a8c3bc75bac6a402",
+        "bytes": 1235709,
+        "width": 3850,
+        "height": 3545,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-neon-safety-and-security-report@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/google/gemini-4-neon-safety-and-security-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "7bbb9592e0d3cb5fd8741af35e14bf2038428066fb0b32a854797f39a556be22",
+        "bytes": 741079,
+        "width": 4000,
+        "height": 2420,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-4-neon-safety-and-security-report@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
+    "google:gemini-decision-1": {
+      "figures/google/gemini-decision-1/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "1153414513e9ee02a3ea3a424cbfdd34d783ecae4f9d9e69f8f94f3daa9f75b0",
+        "bytes": 302232,
+        "width": 2000,
+        "height": 819,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-decision-1@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "2cda0a679799beb6e15594a0915c56a68124b3ee01a25f815cf1b81ead121024",
+          "bytes": 56592,
+          "width": 1800,
+          "height": 737,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/google/gemini-decision-1/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "88a40154cf4c129835843b0dedba1f72a0f32a64c498bf54c4eb3028b5c250bb",
+        "bytes": 281129,
+        "width": 2000,
+        "height": 1125,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-decision-1@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "c0d9a9135eadcadc670c15653533b119541235d628d995bc64d14b7053e06906",
+          "bytes": 64446,
+          "width": 1800,
+          "height": 1013,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/google/gemini-decision-1/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "e7051b6188ca542ed823bc94c68eb781452850d4ba762e7664286791d1b10abc",
+        "bytes": 1607863,
+        "width": 2000,
+        "height": 1127,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-decision-1@2026-12-22:fig/figure-03.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "bc0557cf835e0b309bfff1fa12208a15495bf88bcfb4f98f249f09d8f4c4b1dd",
+          "bytes": 196426,
+          "width": 1800,
+          "height": 1014,
+          "media_type": "image/webp"
+        }
+      }
+    },
+    "google:gemini-decision-2": {
+      "figures/google/gemini-decision-2/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "81e8c88ca17b5dfd787408947981fbe1170de055cd113104382bff3c7e435e22",
+        "bytes": 265935,
+        "width": 2000,
+        "height": 1125,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-decision-2@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "12044686d8d583e436cfb02d15314c90bb494118de5270f2aaffdcef65c14e8b",
+          "bytes": 60480,
+          "width": 1800,
+          "height": 1013,
+          "media_type": "image/webp"
+        }
+      }
+    },
     "google:gemini-embedding-2": {
       "figures/google/gemini-embedding-2/figure-01.png": {
         "provider": "assets-01",
@@ -2203,6 +3127,76 @@
         "media_type": "image/png",
         "license": "CC-BY-4.0",
         "use_id": "google:gemini-embedding-2@arxiv-v1:fig/figure-02.png"
+      }
+    },
+    "google:gemini-helium-model-card": {
+      "figures/google/gemini-helium-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "58d8f706df8115e12e6647af0792aea5f03a8e897b7682363f61f7478ad2dcf0",
+        "bytes": 193070,
+        "width": 4000,
+        "height": 2233,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-helium-model-card@snapshot-2026-12-21:fig/figure-01.png"
+      },
+      "figures/google/gemini-helium-model-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "61886929286341c1fe8bec01820638c64c6340cc9664a20c75f729aae9468846",
+        "bytes": 497352,
+        "width": 4007,
+        "height": 3745,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-helium-model-card@snapshot-2026-12-21:fig/figure-02.png"
+      }
+    },
+    "google:gemini-helium-safety-and-security-report": {
+      "figures/google/gemini-helium-safety-and-security-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f15a06ae9d344ef59d621e616a668b3ac668d3a762bc0b275f8c37e6dfb8c29c",
+        "bytes": 113386,
+        "width": 3850,
+        "height": 2088,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-helium-safety-and-security-report@snapshot-2026-12-21:fig/figure-01.png"
+      },
+      "figures/google/gemini-helium-safety-and-security-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "5eb051b42ecb80c08b1f7036c8f71e6a3d893f54d0d1d3709dcd122ea6dc0e86",
+        "bytes": 138440,
+        "width": 3850,
+        "height": 2457,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-helium-safety-and-security-report@snapshot-2026-12-21:fig/figure-02.png"
+      },
+      "figures/google/gemini-helium-safety-and-security-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "afaa1484d8c19f2b2226803bac54319c1d17fbac1a51491ca7521ea63b484da2",
+        "bytes": 703176,
+        "width": 3850,
+        "height": 2507,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-helium-safety-and-security-report@snapshot-2026-12-21:fig/figure-03.png"
+      },
+      "figures/google/gemini-helium-safety-and-security-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "89601975519e48cdd521a2791bf55aaf527d8884408b021c534c5caeb99e8ab8",
+        "bytes": 841927,
+        "width": 3850,
+        "height": 2113,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:gemini-helium-safety-and-security-report@snapshot-2026-12-21:fig/figure-04.png"
       }
     },
     "google:gemini-robotics-1-5-technical-report": {
@@ -2416,6 +3410,52 @@
         "use_id": "google:lamda-language-models-for-dialog-applications@arxiv-v3:fig/figure-01.png"
       }
     },
+    "google:live-music-models": {
+      "figures/google/live-music-models/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "771b6fedd55893001d29dac24b065dbbb0588c0ae90a5e0c5712b35cdf804cee",
+        "bytes": 600980,
+        "width": 3421,
+        "height": 1877,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "google:live-music-models@snapshot-2026-12-15:fig/figure-01.png"
+      },
+      "figures/google/live-music-models/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "21c4b0264f09a111e92a37518ea3a8a03d20f35079a6b98942d70e711329283d",
+        "bytes": 543059,
+        "width": 3400,
+        "height": 1719,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "google:live-music-models@snapshot-2026-12-15:fig/figure-02.png"
+      },
+      "figures/google/live-music-models/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "dea627a52900d4811a96874f4b29fa9096bf58b6a6bbabba84f503995202dede",
+        "bytes": 101557,
+        "width": 3071,
+        "height": 1562,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "google:live-music-models@snapshot-2026-12-15:fig/figure-03.png"
+      },
+      "figures/google/live-music-models/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "a2a06d7cf8ee9e7a2a698ac3d594b845194731f5e7a3314619f2885af0d957cc",
+        "bytes": 144151,
+        "width": 2775,
+        "height": 1425,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "google:live-music-models@snapshot-2026-12-15:fig/figure-04.png"
+      }
+    },
     "google:medgemma-1-5-technical-report": {
       "figures/google/medgemma-1-5-technical-report/figure-01.png": {
         "provider": "assets-01",
@@ -2510,6 +3550,19 @@
         "media_type": "image/png",
         "license": "unrecorded",
         "use_id": "google:nano-banana-2-1-model-card@snapshot-2026-10-14:fig/figure-02.png"
+      }
+    },
+    "google:nano-banana-3-model-card": {
+      "figures/google/nano-banana-3-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "ec102911c78f872dd6294e720231ad471c698bb27cdba9555273bb00aabe4e47",
+        "bytes": 328147,
+        "width": 2526,
+        "height": 4476,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "google:nano-banana-3-model-card@snapshot-2026-12-10:fig/figure-01.png"
       }
     },
     "google:pali-3-technical-report": {
@@ -2867,6 +3920,19 @@
         "use_id": "google:shieldgemma-1-technical-report@snapshot-2026-09-30:fig/figure-01.png"
       }
     },
+    "google:shieldgemma-2-technical-report": {
+      "figures/google/shieldgemma-2-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "996d3b122bb5c37d7ae8c457dda1ad347165f14718e3e953141f6b957573533d",
+        "bytes": 430441,
+        "width": 3880,
+        "height": 1167,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "google:shieldgemma-2-technical-report@snapshot-2026-12-15:fig/figure-01.png"
+      }
+    },
     "google:sima-2-technical-report": {
       "figures/google/sima-2-technical-report/figure-01.png": {
         "provider": "assets-01",
@@ -3146,6 +4212,19 @@
         "use_id": "meta:galactica-a-large-language-model-for-science@arxiv-v1:fig/figure-01.png"
       }
     },
+    "meta:gslm2": {
+      "figures/meta/gslm2/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "e50eaf85a94e0d2c5a314fd657e8bd09b4c3e5a74261437b04b90dfd50299eee",
+        "bytes": 160950,
+        "width": 1224,
+        "height": 1528,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "meta:gslm2@arxiv-v1:fig/figure-01.png"
+      }
+    },
     "meta:large-concept-models-technical-report": {
       "figures/meta/large-concept-models-technical-report/figure-01.png": {
         "provider": "assets-01",
@@ -3312,6 +4391,52 @@
         "use_id": "meta:mms-technical-report@arxiv-v1:fig/figure-02.png"
       }
     },
+    "meta:mobilellm-r2": {
+      "figures/meta/mobilellm-r2/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "1dcf8f0b0ce39cd23f7ae1bb7d1ed9c19330698c3df654b588ae7333c6d6c779",
+        "bytes": 625483,
+        "width": 3927,
+        "height": 2372,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "meta:mobilellm-r2@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/meta/mobilellm-r2/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "a326256a94a789c358d1ea61ec9b2cfab0dd0d0388dbe4162a9b58e59ca82e57",
+        "bytes": 443797,
+        "width": 4029,
+        "height": 2263,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "meta:mobilellm-r2@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/meta/mobilellm-r2/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f85c16765c52a8d5b11798506f29e64f928027358ba019506fa8708c7b5f3660",
+        "bytes": 263931,
+        "width": 3943,
+        "height": 1364,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "meta:mobilellm-r2@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/meta/mobilellm-r2/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "7cc78f690fab24d0faa403eea932904eedfcdd2896cf5bef3a9374e4948eb60b",
+        "bytes": 299487,
+        "width": 3479,
+        "height": 1687,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "meta:mobilellm-r2@arxiv-v1:fig/figure-04.png"
+      }
+    },
     "meta:movie-gen-a-cast-of-media-foundation-models": {
       "figures/meta/movie-gen-a-cast-of-media-foundation-models/figure-01.png": {
         "provider": "assets-01",
@@ -3334,6 +4459,41 @@
         "media_type": "image/png",
         "license": "arXiv-nonexclusive-distrib-1.0",
         "use_id": "meta:movie-gen-a-cast-of-media-foundation-models@arxiv-v2:fig/figure-02.png"
+      }
+    },
+    "meta:muse-glimmer-30b": {
+      "figures/meta/muse-glimmer-30b/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6a00450b6725542377930bcf740bda1df50dcd977084c6c475b794eeb4fdc81a",
+        "bytes": 143593,
+        "width": 3019,
+        "height": 915,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "meta:muse-glimmer-30b@arxiv-v3:fig/figure-01.png"
+      },
+      "figures/meta/muse-glimmer-30b/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "1a41d004b4e9cfd7c0e6a310855eda991c71fee1875adb4f60862dd76233cad2",
+        "bytes": 260811,
+        "width": 3235,
+        "height": 2191,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "meta:muse-glimmer-30b@arxiv-v3:fig/figure-02.png"
+      },
+      "figures/meta/muse-glimmer-30b/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "64cd1b11050ba6ac32e713d21ca92856db83d0576a80236e54859868f34c41fc",
+        "bytes": 207475,
+        "width": 4019,
+        "height": 1056,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "meta:muse-glimmer-30b@arxiv-v3:fig/figure-03.png"
       }
     },
     "meta:muse-image-video": {
@@ -3401,7 +4561,7 @@
         "height": 1080,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "meta:muse-spark-1-2@2026-10-17:fig/figure-01.png",
+        "use_id": "meta:muse-spark-1-2@2026-12-15:fig/figure-01.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",
@@ -3421,7 +4581,7 @@
         "height": 1080,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "meta:muse-spark-1-2@2026-10-17:fig/figure-02.png",
+        "use_id": "meta:muse-spark-1-2@2026-12-15:fig/figure-02.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",
@@ -3455,6 +4615,98 @@
         }
       }
     },
+    "meta:muse-spark-1-3-evaluation-report": {
+      "figures/meta/muse-spark-1-3-evaluation-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6357bdd7256091814994c3642acbe60ba9d60b4ccb5e370a5278b30d404bce49",
+        "bytes": 111941,
+        "width": 3165,
+        "height": 1299,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:muse-spark-1-3-evaluation-report@snapshot-2026-12-15:fig/figure-01.png"
+      },
+      "figures/meta/muse-spark-1-3-evaluation-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "07c8c82fb15312bb4173dde38f387bf9ea3f53c327f1ae5c07d5e0a48d5aa9db",
+        "bytes": 249503,
+        "width": 3725,
+        "height": 2274,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:muse-spark-1-3-evaluation-report@snapshot-2026-12-15:fig/figure-02.png"
+      },
+      "figures/meta/muse-spark-1-3-evaluation-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "eeb0fa40cb416833e47874f765c59452dd4af4e685a10e593a73c95c88a34ce6",
+        "bytes": 71311,
+        "width": 3090,
+        "height": 1608,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:muse-spark-1-3-evaluation-report@snapshot-2026-12-15:fig/figure-03.png"
+      },
+      "figures/meta/muse-spark-1-3-evaluation-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "fdd74890f254b4aa7d6c440205b16a3c9d6cdf97cd3b417b16e97844b1506ea1",
+        "bytes": 56912,
+        "width": 2647,
+        "height": 1396,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:muse-spark-1-3-evaluation-report@snapshot-2026-12-15:fig/figure-04.png"
+      }
+    },
+    "meta:muse-spark-open-evaluation-report": {
+      "figures/meta/muse-spark-open-evaluation-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "efa427831d9c0f4e315e2bbf2b0cd756ad680bbf13de4b2dd89352c5ae6b463c",
+        "bytes": 115450,
+        "width": 3165,
+        "height": 1466,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:muse-spark-open-evaluation-report@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/meta/muse-spark-open-evaluation-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "e79644b3c7c5aa3d58d3ac9d98cf3d3080600ec8378c95c16a0628175b98a20d",
+        "bytes": 94361,
+        "width": 3084,
+        "height": 1893,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:muse-spark-open-evaluation-report@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/meta/muse-spark-open-evaluation-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "5869215eb5147ff808c16749cff0f577654050c8ad29e85ce66ad524a5c11621",
+        "bytes": 163776,
+        "width": 3509,
+        "height": 2356,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:muse-spark-open-evaluation-report@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/meta/muse-spark-open-evaluation-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "85db684cd7afa3ba3cdc313dcbdd6921c0c3cf9d5d71b5d1d9c8579bedc657e7",
+        "bytes": 62494,
+        "width": 3087,
+        "height": 1642,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:muse-spark-open-evaluation-report@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
     "meta:muse-spark-safety-and-preparedness-report": {
       "figures/meta/muse-spark-safety-and-preparedness-report/figure-01.png": {
         "provider": "assets-01",
@@ -3477,6 +4729,88 @@
         "media_type": "image/png",
         "license": "arXiv-nonexclusive-distrib-1.0",
         "use_id": "meta:muse-spark-safety-and-preparedness-report@arxiv-v1:fig/figure-02.png"
+      }
+    },
+    "meta:muse-video-2-and-image-2": {
+      "figures/meta/muse-video-2-and-image-2/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "1b9b66ea89cb86d3e18f1af578acd8a2247a6e3d46fb3519931b7b7fb02e1ad8",
+        "bytes": 2111634,
+        "width": 1400,
+        "height": 1050,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:muse-video-2-and-image-2@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "f795fc70da184b0c7f393ac4066c86346711bad9adb1819cf5c254a102191d9e",
+          "bytes": 386134,
+          "width": 1400,
+          "height": 1050,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/meta/muse-video-2-and-image-2/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "b1c23d68b5675cc55c6fc8f443968827341a7c68a2b1e0f20c7536a95b8ed951",
+        "bytes": 2091701,
+        "width": 1400,
+        "height": 933,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:muse-video-2-and-image-2@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "794b1287fc4822b7f31dc59da127da66aed6bb18f580b7d8d46388454f649d23",
+          "bytes": 293734,
+          "width": 1400,
+          "height": 933,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/meta/muse-video-2-and-image-2/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "73a5ed002bf868cba33c3cb272c34bf92309cce5a1f28271af73e866e29ec823",
+        "bytes": 2380487,
+        "width": 1400,
+        "height": 1050,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:muse-video-2-and-image-2@2026-12-22:fig/figure-03.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "674870ffd5c7e9046ba92e7b33729cb7d4ab4e6015930795eaac82902f353e09",
+          "bytes": 456500,
+          "width": 1400,
+          "height": 1050,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/meta/muse-video-2-and-image-2/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "d9dcd16c63ac15a615f509848a2324dea7631000ecca263e49da25e44688484b",
+        "bytes": 1661951,
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:muse-video-2-and-image-2@2026-12-22:fig/figure-04.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "fed65a815157bc93ef4170f39f332a20d99d3ca0d2fc055cacdc258336403251",
+          "bytes": 396832,
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/webp"
+        }
       }
     },
     "meta:muse-voice-transcribe": {
@@ -3583,6 +4917,19 @@
         }
       }
     },
+    "meta:muse-wonder-model-card": {
+      "figures/meta/muse-wonder-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "459236cbf9a7eedc0a0b48ca457a9689a0676b10198aa78c28a3d280c7b4294d",
+        "bytes": 367405,
+        "width": 3900,
+        "height": 5820,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:muse-wonder-model-card@snapshot-2026-12-10:fig/figure-01.png"
+      }
+    },
     "meta:nllb-200-technical-report": {
       "figures/meta/nllb-200-technical-report/figure-01.png": {
         "provider": "assets-01",
@@ -3655,6 +5002,52 @@
         "media_type": "image/png",
         "license": "arXiv-nonexclusive-distrib-1.0",
         "use_id": "meta:perception-encoder-technical-report@arxiv-v2:fig/figure-02.png"
+      }
+    },
+    "meta:robojepa": {
+      "figures/meta/robojepa/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "2a47bc3998ebb4eb12b4679c5c902f35a3d8c31759131f258be727b70811b8ff",
+        "bytes": 6131657,
+        "width": 4019,
+        "height": 1765,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "meta:robojepa@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/meta/robojepa/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "87c06f7b22e5cdda35117875f4d9ddc9e8a44d03a8e4a956d0493878fe3416ed",
+        "bytes": 1755254,
+        "width": 4011,
+        "height": 2389,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "meta:robojepa@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/meta/robojepa/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "8e5a336028871168a9b9efba8bb942e9fcbf5d8e2759688427ff7852c6b3cf1a",
+        "bytes": 359209,
+        "width": 3919,
+        "height": 1250,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "meta:robojepa@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/meta/robojepa/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "18d168a77ee39a322653cdea3124c0b40443a5fb8543dc614a20c81c2e9edba2",
+        "bytes": 95222,
+        "width": 1466,
+        "height": 895,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "meta:robojepa@arxiv-v1:fig/figure-04.png"
       }
     },
     "meta:sam-2-segment-anything-in-images-and-videos": {
@@ -3908,6 +5301,52 @@
         "use_id": "meta:the-llama-3-herd-of-models@arxiv-v3:fig/figure-01.png"
       }
     },
+    "meta:universal-brain-model": {
+      "figures/meta/universal-brain-model/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "e104c91ca72ef908c93b428fa78d0201ae0b4fb8aaa4bfbab157fba79b724a4a",
+        "bytes": 974139,
+        "width": 3926,
+        "height": 2505,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:universal-brain-model@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/meta/universal-brain-model/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "53d28c5c18f1a954b872f7fdf6ff03c67db592c0c7158bbfdaaa769099c6ea63",
+        "bytes": 1592034,
+        "width": 3920,
+        "height": 3642,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:universal-brain-model@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/meta/universal-brain-model/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f5614c5867bf26b585544d1648d372e7b4eb7b06c9261bf656dc80d167e1925e",
+        "bytes": 308148,
+        "width": 1638,
+        "height": 2798,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:universal-brain-model@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/meta/universal-brain-model/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "bff401a922ae90257c039fe512f1d94ebed50b9835e1637f132475abaca449c4",
+        "bytes": 3361270,
+        "width": 3915,
+        "height": 2181,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "meta:universal-brain-model@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
     "meta:v-jepa-2-1-technical-report": {
       "figures/meta/v-jepa-2-1-technical-report/figure-01.png": {
         "provider": "assets-01",
@@ -4015,6 +5454,52 @@
         "use_id": "microsoft:flower-technical-report@arxiv-v1:fig/figure-02.png"
       }
     },
+    "microsoft:frontier-pre-training-at-microsoft-ai": {
+      "figures/microsoft/frontier-pre-training-at-microsoft-ai/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "b3dcfc4071201e373bcaccb122aae8ea31de4b68ab85dd9175fb9f2ca316c813",
+        "bytes": 643904,
+        "width": 4241,
+        "height": 3426,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "microsoft:frontier-pre-training-at-microsoft-ai@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/microsoft/frontier-pre-training-at-microsoft-ai/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "2ac83a83ec98a287c01819f8114714d5dc91dbd1d83e9011c1a5dd453f2056d4",
+        "bytes": 903449,
+        "width": 4500,
+        "height": 5615,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "microsoft:frontier-pre-training-at-microsoft-ai@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/microsoft/frontier-pre-training-at-microsoft-ai/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "4d3b85b461d895fe0d0ca4aa988b545c230a14043e1e0c1e9aeb148f395abc19",
+        "bytes": 1867089,
+        "width": 4500,
+        "height": 5615,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "microsoft:frontier-pre-training-at-microsoft-ai@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/microsoft/frontier-pre-training-at-microsoft-ai/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "becd53fc0920fcd1a93aa4196ab0fc347e5fd2edf51d5e66ef067dafe04c330f",
+        "bytes": 958681,
+        "width": 4600,
+        "height": 5717,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "microsoft:frontier-pre-training-at-microsoft-ai@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
     "microsoft:magma-technical-report": {
       "figures/microsoft/magma-technical-report/figure-01.png": {
         "provider": "assets-01",
@@ -4063,6 +5548,19 @@
         "use_id": "microsoft:mai-code-1-1-flash-model-card@snapshot-2026-10-01:fig/figure-02.png"
       }
     },
+    "microsoft:mai-cyber-1-1-flash-ora-model-card": {
+      "figures/microsoft/mai-cyber-1-1-flash-ora-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "b85d401762a1113ac066222d87ccd100910884234703728c3415aecd2191cc4d",
+        "bytes": 517630,
+        "width": 3993,
+        "height": 3087,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "microsoft:mai-cyber-1-1-flash-ora-model-card@snapshot-2026-12-10:fig/figure-01.png"
+      }
+    },
     "microsoft:mai-cyber-1-flash-model-card": {
       "figures/microsoft/mai-cyber-1-flash-model-card/figure-01.png": {
         "provider": "assets-01",
@@ -4098,6 +5596,30 @@
         "media_type": "image/png",
         "license": "unrecorded",
         "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:fig/figure-02.png"
+      }
+    },
+    "microsoft:mai-transcribe-2-5-model-card": {
+      "figures/microsoft/mai-transcribe-2-5-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "0eb97c590502ae085499c703008c11e5c04a45d078229d4a5c121e1934ace0d5",
+        "bytes": 723500,
+        "width": 5100,
+        "height": 6600,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "microsoft:mai-transcribe-2-5-model-card@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/microsoft/mai-transcribe-2-5-model-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "871e83e77558806fd311f1d9c1d4d116a625f115ae1cb50c2111967d3a2c3546",
+        "bytes": 1689596,
+        "width": 5100,
+        "height": 6600,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "microsoft:mai-transcribe-2-5-model-card@snapshot-2026-12-10:fig/figure-02.png"
       }
     },
     "microsoft:mai-transcribe-2-model-card": {
@@ -4241,6 +5763,52 @@
         "use_id": "microsoft:phi-4-reasoning-vision@arxiv-v1:fig/figure-02.png"
       }
     },
+    "microsoft:phi-ground": {
+      "figures/microsoft/phi-ground/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "e02f512abdafe1cc2813b17c965719a634eaa07581cd8312608072450e86c742",
+        "bytes": 473423,
+        "width": 4295,
+        "height": 1368,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "microsoft:phi-ground@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/microsoft/phi-ground/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "87daf285c3b46cac6ae848157081256a29153aa543d548abaa2742d45239ece6",
+        "bytes": 593656,
+        "width": 4052,
+        "height": 1661,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "microsoft:phi-ground@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/microsoft/phi-ground/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "7bc03d515f23d9b8c486b51ee5afb6dea0ab883ba8e00d09810930da21976271",
+        "bytes": 1145913,
+        "width": 3943,
+        "height": 2042,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "microsoft:phi-ground@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/microsoft/phi-ground/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "2bedcf9203bb6dc15c1f315b80ffaf1ac9da287940389f8a0c5a816a5ea96f88",
+        "bytes": 382347,
+        "width": 3512,
+        "height": 1756,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "microsoft:phi-ground@arxiv-v1:fig/figure-04.png"
+      }
+    },
     "microsoft:rho-alpha": {
       "figures/microsoft/rho-alpha/figure-01.png": {
         "provider": "assets-01",
@@ -4287,6 +5855,48 @@
         "use_id": "microsoft:rho-technical-report@arxiv-v1:fig/figure-02.png"
       }
     },
+    "microsoft:sico-gui-model-card": {
+      "figures/microsoft/sico-gui-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "171917c94bf688eab1b3905715f01804d558a698090f9a3a30c4637dbfaa8520",
+        "bytes": 72242,
+        "width": 973,
+        "height": 429,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "microsoft:sico-gui-model-card@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "9bc443e5e5723ac1ee4d0158fcdd872301225c9d38a7cac6c99dbd02b33a4f39",
+          "bytes": 39154,
+          "width": 973,
+          "height": 429,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/microsoft/sico-gui-model-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "04def6942da20a4ba29b68085718599e511d13ca409a27970c62d25a94d95c7f",
+        "bytes": 50310,
+        "width": 1672,
+        "height": 704,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "microsoft:sico-gui-model-card@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "34f0c41122dc1f4ba8bd34abd6d40adc7eed70e6f60400f4f7719e284138d100",
+          "bytes": 30664,
+          "width": 1672,
+          "height": 704,
+          "media_type": "image/webp"
+        }
+      }
+    },
     "minimax:minimax-01-scaling-foundation-models-with-lightning-attention": {
       "figures/minimax/minimax-01-scaling-foundation-models-with-lightning-attention/figure-01.png": {
         "provider": "assets-01",
@@ -4298,6 +5908,52 @@
         "media_type": "image/png",
         "license": "arXiv-nonexclusive-distrib-1.0",
         "use_id": "minimax:minimax-01-scaling-foundation-models-with-lightning-attention@arxiv-v1:fig/figure-01.png"
+      }
+    },
+    "minimax:minimax-code-technical-report": {
+      "figures/minimax/minimax-code-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "89d2ec1c9c0191602fe426b32e32b4b54a02d1afa4d0fc70d10bb7a7f892c7e8",
+        "bytes": 574110,
+        "width": 3914,
+        "height": 2363,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "minimax:minimax-code-technical-report@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/minimax/minimax-code-technical-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "aace796003050c489b7a976fd62897e12297bf659721ff0d9c0673b9bf298cf3",
+        "bytes": 968772,
+        "width": 3918,
+        "height": 3390,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "minimax:minimax-code-technical-report@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/minimax/minimax-code-technical-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "012b33eb52d0d42fe79d343208900a1a10e792eacb6423f86296c917ef533ca0",
+        "bytes": 79264,
+        "width": 2733,
+        "height": 1299,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "minimax:minimax-code-technical-report@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/minimax/minimax-code-technical-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "cd9e6a4f45582820e5930b1cbb6d098ed5e5d3cad01fa7e6c258acb702e77a57",
+        "bytes": 317556,
+        "width": 3999,
+        "height": 2180,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "minimax:minimax-code-technical-report@arxiv-v1:fig/figure-04.png"
       }
     },
     "minimax:minimax-h3-model-card": {
@@ -4407,7 +6063,7 @@
         "height": 3615,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "minimax:minimax-m2-1-model-card@2026-10-17:fig/figure-01.png",
+        "use_id": "minimax:minimax-m2-1-model-card@2026-12-15:fig/figure-01.png",
         "preview": {
           "provider": "assets-01",
           "revision": "b4abef1bf3b29eaacb7a461ad0abfaf695e155ad",
@@ -4429,10 +6085,32 @@
         "height": 3615,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "minimax:minimax-m2-1-report@2026-10-17:fig/figure-01.png",
+        "use_id": "minimax:minimax-m2-1-report@2026-12-15:fig/figure-01.png",
         "preview": {
           "provider": "assets-01",
           "revision": "b4abef1bf3b29eaacb7a461ad0abfaf695e155ad",
+          "sha256": "1467d5b4b222e9b4666a4019cc544d72c818117991724e70cbaabfb10e6ddbfa",
+          "bytes": 62492,
+          "width": 1800,
+          "height": 613,
+          "media_type": "image/webp"
+        }
+      }
+    },
+    "minimax:minimax-m2-1-technical-report": {
+      "figures/minimax/minimax-m2-1-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "df1c4f641296430d17d89e53f3df44064f4545e6",
+        "sha256": "bb035716c9016e13449cb450cb3a8ac4115347d50dfb5900c2662fd80cde9690",
+        "bytes": 2702858,
+        "width": 10611,
+        "height": 3615,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "minimax:minimax-m2-1-technical-report@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
           "sha256": "1467d5b4b222e9b4666a4019cc544d72c818117991724e70cbaabfb10e6ddbfa",
           "bytes": 62492,
           "width": 1800,
@@ -4496,6 +6174,52 @@
         }
       }
     },
+    "minimax:minimax-m4-technical-report": {
+      "figures/minimax/minimax-m4-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "d3b5ad176b18abe30c4b9e523449c243eccc09459df7118a0463e8916ac67590",
+        "bytes": 553183,
+        "width": 3924,
+        "height": 1899,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "minimax:minimax-m4-technical-report@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/minimax/minimax-m4-technical-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f73b61435d6fae2ea5383162aff76e7811ddcf14da5ec903684041480de3bec1",
+        "bytes": 363457,
+        "width": 3926,
+        "height": 1474,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "minimax:minimax-m4-technical-report@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/minimax/minimax-m4-technical-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "c082b8a26762c1aebd4149bd8f968970ac2e27276bf8a543ddfb542a62d7db4b",
+        "bytes": 363125,
+        "width": 3613,
+        "height": 2368,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "minimax:minimax-m4-technical-report@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/minimax/minimax-m4-technical-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "41d6948456dd3d2c4a60ce4e487efd66fff5b82dc31bfea06b29cbb0a45a6618",
+        "bytes": 129888,
+        "width": 3791,
+        "height": 1432,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "minimax:minimax-m4-technical-report@arxiv-v1:fig/figure-04.png"
+      }
+    },
     "minimax:minimax-music-3-model-card": {
       "figures/minimax/minimax-music-3-model-card/figure-01.png": {
         "provider": "assets-01",
@@ -4518,6 +6242,28 @@
         }
       }
     },
+    "minimax:minimax-music3-model-card": {
+      "figures/minimax/minimax-music3-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "df1c4f641296430d17d89e53f3df44064f4545e6",
+        "sha256": "a69b6f939699896193d417371fa0bb3748971c5aed9ab3118c3f75b5ac8ceac5",
+        "bytes": 1097623,
+        "width": 4617,
+        "height": 3679,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "minimax:minimax-music3-model-card@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "ba9d5ce84cf77784428249e4da583535554a4a62c48654897a36c97ffa2fb028",
+          "bytes": 111468,
+          "width": 1800,
+          "height": 1434,
+          "media_type": "image/webp"
+        }
+      }
+    },
     "minimax:minimax-sparse-attention": {
       "figures/minimax/minimax-sparse-attention/figure-01.png": {
         "provider": "assets-01",
@@ -4529,6 +6275,52 @@
         "media_type": "image/png",
         "license": "arXiv-nonexclusive-distrib-1.0",
         "use_id": "minimax:minimax-sparse-attention@arxiv-v2:fig/figure-01.png"
+      }
+    },
+    "minimax:minimax-sparse-attention-2": {
+      "figures/minimax/minimax-sparse-attention-2/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "b31aaedeed73372bbbb6565b6c08821ce3ee8260d2d4f652c97a4ffc94b0cbb1",
+        "bytes": 314175,
+        "width": 3669,
+        "height": 1735,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "minimax:minimax-sparse-attention-2@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/minimax/minimax-sparse-attention-2/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "e7d8d3d380a166b26c2c457ac92548d43ba3ef6468b11e43c39f4676588521fb",
+        "bytes": 316185,
+        "width": 3883,
+        "height": 1445,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "minimax:minimax-sparse-attention-2@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/minimax/minimax-sparse-attention-2/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "8a545aee6568026dac7de7ca1ccc0fbafff25edcb6992d11c6bbe347a63024a6",
+        "bytes": 134242,
+        "width": 3753,
+        "height": 1435,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "minimax:minimax-sparse-attention-2@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/minimax/minimax-sparse-attention-2/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "89bfbb7efd73eef780fb007cfbff5c9dd1ab9fed6d28a2e6c120d97ed3829476",
+        "bytes": 131864,
+        "width": 3496,
+        "height": 660,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "minimax:minimax-sparse-attention-2@arxiv-v1:fig/figure-04.png"
       }
     },
     "minimax:minimax-speech": {
@@ -4555,6 +6347,98 @@
         "media_type": "image/png",
         "license": "CC-BY-NC-SA-4.0",
         "use_id": "minimax:vtp-visual-tokenizers@arxiv-v2:fig/figure-01.png"
+      }
+    },
+    "mistral:clipstral-technical-report": {
+      "figures/mistral/clipstral-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "627f884e9bd6fad3615c118ce4138e940c5cfb82335753483b99ce8b73173db2",
+        "bytes": 1649975,
+        "width": 3933,
+        "height": 1480,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "mistral:clipstral-technical-report@snapshot-2026-12-15:fig/figure-01.png"
+      },
+      "figures/mistral/clipstral-technical-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "0dee8e2f9a0196d08beec068413aebaf7f0fc9ac1289d8baf374d2b0ba69ff2a",
+        "bytes": 398288,
+        "width": 3475,
+        "height": 2711,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "mistral:clipstral-technical-report@snapshot-2026-12-15:fig/figure-02.png"
+      },
+      "figures/mistral/clipstral-technical-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "21b90748cddd83fb76d51129dac65c8e925862abee6953dba493daae228c6410",
+        "bytes": 1053223,
+        "width": 3625,
+        "height": 1706,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "mistral:clipstral-technical-report@snapshot-2026-12-15:fig/figure-03.png"
+      },
+      "figures/mistral/clipstral-technical-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "30861741b6fbe56c6f2c175ddb20a404bf93dd4d2c6dc8a5173f8974bcee0172",
+        "bytes": 348227,
+        "width": 3833,
+        "height": 1398,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "mistral:clipstral-technical-report@snapshot-2026-12-15:fig/figure-04.png"
+      }
+    },
+    "mistral:crashtral": {
+      "figures/mistral/crashtral/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "2e66084e2433f673324e45ece269f02f760b7d4e3207a7d8f74a994323043b06",
+        "bytes": 1247289,
+        "width": 3036,
+        "height": 1625,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "mistral:crashtral@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/mistral/crashtral/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "2448a3eb2e39ddbf60f2d463a0701b5d58bfcb14debc994dc013a6dec49d1f9b",
+        "bytes": 1207705,
+        "width": 3330,
+        "height": 775,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "mistral:crashtral@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/mistral/crashtral/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "cce733a3e0c506f37ce6c94498890e9b324c20f255e4dd3cc81ec2be3d1bce31",
+        "bytes": 1727636,
+        "width": 3054,
+        "height": 995,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "mistral:crashtral@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/mistral/crashtral/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "01076c26651017b8786d6177b80acd3410f9197194084447f0d6be49e4babd57",
+        "bytes": 251226,
+        "width": 2845,
+        "height": 2220,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "mistral:crashtral@arxiv-v1:fig/figure-04.png"
       }
     },
     "mistral:leanstral": {
@@ -4755,6 +6639,94 @@
         }
       }
     },
+    "mistral:mistral-large-4-1t-a52b-model-card": {
+      "figures/mistral/mistral-large-4-1t-a52b-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "4e35ead45798b59d5722da1190ff1b5a08950b8b9ebc274eb4723efc81a2bf0e",
+        "bytes": 16970,
+        "width": 563,
+        "height": 324,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "mistral:mistral-large-4-1t-a52b-model-card@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "188c999acd290833a8887517a1ac5e5ac2af518d34da5085bf42901e4d174e2d",
+          "bytes": 9152,
+          "width": 563,
+          "height": 324,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/mistral/mistral-large-4-1t-a52b-model-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "83e2b7d5191e6e01c3d2c64c143c191887340381b5a13bcad7f54f8495595982",
+        "bytes": 20626,
+        "width": 563,
+        "height": 446,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "mistral:mistral-large-4-1t-a52b-model-card@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "16fa79c3c591cd23b873ad94453103a1748e35e5f55fa63a4bfe27f7fd9bb972",
+          "bytes": 10264,
+          "width": 563,
+          "height": 446,
+          "media_type": "image/webp"
+        }
+      }
+    },
+    "mistral:mistral-large-4-technical-report": {
+      "figures/mistral/mistral-large-4-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f62283855d706a58899b2e062bbd0c423b95b7a89c34c377180a7a203a0e61ec",
+        "bytes": 143020,
+        "width": 1931,
+        "height": 1668,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "mistral:mistral-large-4-technical-report@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/mistral/mistral-large-4-technical-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "cf3e410f11081abc436913ba6f3850e5ac893feb35d9c07464c082516e6118f4",
+        "bytes": 349144,
+        "width": 3400,
+        "height": 983,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "mistral:mistral-large-4-technical-report@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/mistral/mistral-large-4-technical-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "40ae3a313b1f337a3832e4a4394f29615de5c9f2aa96564d12547c3fba7ab5aa",
+        "bytes": 321660,
+        "width": 3183,
+        "height": 1683,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "mistral:mistral-large-4-technical-report@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/mistral/mistral-large-4-technical-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "da21223f2770cd0ec0a1d82d45fdfee7eddd8593e7c25142c1c0967b6cca9cd7",
+        "bytes": 111235,
+        "width": 2540,
+        "height": 1200,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "mistral:mistral-large-4-technical-report@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
     "mistral:mistral-medium-3-5-model-card": {
       "figures/mistral/mistral-medium-3-5-model-card/figure-01.png": {
         "provider": "assets-01",
@@ -4765,7 +6737,7 @@
         "height": 1917,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "mistral:mistral-medium-3-5-model-card@2026-10-14:fig/figure-01.png",
+        "use_id": "mistral:mistral-medium-3-5-model-card@2026-12-15:fig/figure-01.png",
         "preview": {
           "provider": "assets-01",
           "revision": "b4abef1bf3b29eaacb7a461ad0abfaf695e155ad",
@@ -4785,7 +6757,7 @@
         "height": 1917,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "mistral:mistral-medium-3-5-model-card@2026-10-14:fig/figure-02.png",
+        "use_id": "mistral:mistral-medium-3-5-model-card@2026-12-15:fig/figure-02.png",
         "preview": {
           "provider": "assets-01",
           "revision": "b4abef1bf3b29eaacb7a461ad0abfaf695e155ad",
@@ -4805,7 +6777,7 @@
         "height": 2370,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "mistral:mistral-medium-3-5-model-card@2026-10-14:fig/figure-03.png",
+        "use_id": "mistral:mistral-medium-3-5-model-card@2026-12-15:fig/figure-03.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",
@@ -4825,7 +6797,7 @@
         "height": 1860,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "mistral:mistral-medium-3-5-model-card@2026-10-14:fig/figure-04.png",
+        "use_id": "mistral:mistral-medium-3-5-model-card@2026-12-15:fig/figure-04.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",
@@ -4869,7 +6841,7 @@
         "height": 1787,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "mistral:mistral-small-4-model-card@2026-10-17:fig/figure-01.png",
+        "use_id": "mistral:mistral-small-4-model-card@2026-12-15:fig/figure-01.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",
@@ -4889,7 +6861,7 @@
         "height": 1585,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "mistral:mistral-small-4-model-card@2026-10-17:fig/figure-02.png",
+        "use_id": "mistral:mistral-small-4-model-card@2026-12-15:fig/figure-02.png",
         "preview": {
           "provider": "assets-01",
           "revision": "b4abef1bf3b29eaacb7a461ad0abfaf695e155ad",
@@ -4975,6 +6947,41 @@
         "use_id": "mistral:shieldstral@arxiv-v2:fig/figure-02.png"
       }
     },
+    "mistral:timestral": {
+      "figures/mistral/timestral/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "77ebdeee44823a354acab66891aafd7b3efa096da1584c196c2708f736c59831",
+        "bytes": 570619,
+        "width": 3136,
+        "height": 3030,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "mistral:timestral@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/mistral/timestral/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f15ae8d0b5c66ae139091b273be1b6b0c3184a04d71e2304c41c053656cc8d82",
+        "bytes": 140927,
+        "width": 1656,
+        "height": 2158,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "mistral:timestral@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/mistral/timestral/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "18ab556fb7fdfb64d0a202c548a1a04f14572130a9218d57883fc8343004a10c",
+        "bytes": 157456,
+        "width": 1604,
+        "height": 1537,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "mistral:timestral@arxiv-v1:fig/figure-03.png"
+      }
+    },
     "mistral:voxtral": {
       "figures/mistral/voxtral/figure-01.png": {
         "provider": "assets-01",
@@ -5010,6 +7017,48 @@
         "media_type": "image/png",
         "license": "CC-BY-4.0",
         "use_id": "mistral:voxtral-realtime@arxiv-v3:fig/figure-02.png"
+      }
+    },
+    "mistral:voxtral-transcribe-3": {
+      "figures/mistral/voxtral-transcribe-3/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f4587c870445f3993ba1febef285518c1d3eaa153e8fe18c1ca880ed0b8310a7",
+        "bytes": 377910,
+        "width": 1920,
+        "height": 1177,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "mistral:voxtral-transcribe-3@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "9f99998ec30eec0b0c03f0d1d59fd1384f224bd8ae4c3775216e197286416c1c",
+          "bytes": 72224,
+          "width": 1800,
+          "height": 1103,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/mistral/voxtral-transcribe-3/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "28cc576ce32484dae31ad4ef3e8540d9651e3f91a98574730017209ca9154127",
+        "bytes": 220815,
+        "width": 1920,
+        "height": 624,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "mistral:voxtral-transcribe-3@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "b3f478437c5deebd1351d1fda6b9d983e233cd8c3a85bf702f2b8a6742a265b3",
+          "bytes": 49410,
+          "width": 1800,
+          "height": 585,
+          "media_type": "image/webp"
+        }
       }
     },
     "mistral:voxtral-transcribe-3-deep-dive": {
@@ -5232,6 +7281,28 @@
           "bytes": 59464,
           "width": 1800,
           "height": 929,
+          "media_type": "image/webp"
+        }
+      }
+    },
+    "moonshot:kimi-k3-2-flash": {
+      "figures/moonshot/kimi-k3-2-flash/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "8607b8461c205cd151b1c0e3ecaffb6dd76a35fddc08ff2d703dfab9b45608f4",
+        "bytes": 5036972,
+        "width": 7680,
+        "height": 11315,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "moonshot:kimi-k3-2-flash@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "10f13881c965c9eaa4fd2e1fb4a53dff79f4849ca967d58fc69388225d7362f5",
+          "bytes": 125060,
+          "width": 1222,
+          "height": 1800,
           "media_type": "image/webp"
         }
       }
@@ -5473,6 +7544,52 @@
         "use_id": "nvidia:dreamgen-technical-report@arxiv-v2:fig/figure-02.png"
       }
     },
+    "nvidia:gr00t-2": {
+      "figures/nvidia/gr00t-2/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "56b32137e49e658ff5efc2e6daa264f7b653704e1c27cfd10e10a96950ba37fe",
+        "bytes": 4251204,
+        "width": 3953,
+        "height": 3620,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:gr00t-2@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/nvidia/gr00t-2/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f20ba3f68c2a4a228a4bcf67e384d9e0a948c657a2ad37963437e00e7e589f48",
+        "bytes": 905631,
+        "width": 3947,
+        "height": 1647,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:gr00t-2@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/nvidia/gr00t-2/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "2ec0ebf2d33f8b25b9f09c651485115647b74b87fee71b92a4d5d51c4cec0b0d",
+        "bytes": 103522,
+        "width": 3656,
+        "height": 1053,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:gr00t-2@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/nvidia/gr00t-2/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "d8a534c2bc8d99dfa6124d5209cef7725a9c58850d282c372e5a25dfaa50d9c2",
+        "bytes": 5509056,
+        "width": 4021,
+        "height": 1425,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:gr00t-2@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
     "nvidia:gr00t-n1-7": {
       "figures/nvidia/gr00t-n1-7/figure-01.png": {
         "provider": "assets-01",
@@ -5483,7 +7600,7 @@
         "height": 3942,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "nvidia:gr00t-n1-7@2026-10-13:fig/figure-01.png",
+        "use_id": "nvidia:gr00t-n1-7@2026-12-15:fig/figure-01.png",
         "preview": {
           "provider": "assets-01",
           "revision": "b4abef1bf3b29eaacb7a461ad0abfaf695e155ad",
@@ -5508,6 +7625,134 @@
         "use_id": "nvidia:gr00t-n1-technical-report@arxiv-v2:fig/figure-01.png"
       }
     },
+    "nvidia:halos-safety-reasoner-model-card": {
+      "figures/nvidia/halos-safety-reasoner-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "e076ad2563ec2ccd5a1fe1fc3c105f5762e8b717701099fd8be1890d2719fd4d",
+        "bytes": 1183462,
+        "width": 1920,
+        "height": 1112,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:halos-safety-reasoner-model-card@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "7127ee62d069e547c9ed279eb4774b07609d45cc9e869613748653a071ce42fd",
+          "bytes": 102082,
+          "width": 1800,
+          "height": 1043,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/nvidia/halos-safety-reasoner-model-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "bd7984e4ea4dacb8811fa0c2df8db5809d483d1eacb5cc9f679fa9a859e52ff2",
+        "bytes": 1365866,
+        "width": 1920,
+        "height": 1112,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:halos-safety-reasoner-model-card@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "d1e6071b229118cb02eec00348e1576e961a4f3aa73f69703d2eefeebd00966c",
+          "bytes": 123104,
+          "width": 1800,
+          "height": 1043,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/nvidia/halos-safety-reasoner-model-card/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "7a9994552a211bb1cafe1a6f84322795384b7bce039672d2d5c008e985d4eabc",
+        "bytes": 267515,
+        "width": 640,
+        "height": 640,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:halos-safety-reasoner-model-card@2026-12-22:fig/figure-03.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "2e884e80ee9868f588ba8da7360b57847267a7bcdc4418b86353e683d6f3065b",
+          "bytes": 55462,
+          "width": 640,
+          "height": 640,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/nvidia/halos-safety-reasoner-model-card/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "63385c425f5f31b803f4bc6e6c1de7a2ffe3408a43c07288db0b735741184885",
+        "bytes": 273524,
+        "width": 640,
+        "height": 640,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:halos-safety-reasoner-model-card@2026-12-22:fig/figure-04.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "e4af12177a74b74883d62f70f41f3bf999c52c88adf983679016209f1dae251d",
+          "bytes": 66364,
+          "width": 640,
+          "height": 640,
+          "media_type": "image/webp"
+        }
+      }
+    },
+    "nvidia:interactive-world-simulation-with-cosmos": {
+      "figures/nvidia/interactive-world-simulation-with-cosmos/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "bb7e1ef328d05085d157f8729e4e8334e14619aa41f4fd5aa8a38532c2089c98",
+        "bytes": 292749,
+        "width": 3835,
+        "height": 2014,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:interactive-world-simulation-with-cosmos@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/nvidia/interactive-world-simulation-with-cosmos/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "e739899d1f8879019beff5d5d18f9f383bdf320b55fe768ab2a7f68ca03e40ae",
+        "bytes": 270874,
+        "width": 3680,
+        "height": 1801,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:interactive-world-simulation-with-cosmos@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/nvidia/interactive-world-simulation-with-cosmos/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "82399f5492f836c4d43c31b7645d41b0ada0aa6a51b2340ce9ef8ae87d049ba3",
+        "bytes": 6997396,
+        "width": 4022,
+        "height": 1883,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:interactive-world-simulation-with-cosmos@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/nvidia/interactive-world-simulation-with-cosmos/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "bf0a45ac8326605c2d35da736b5d82c316753c67651fbb3552ae5108619e1751",
+        "bytes": 10019820,
+        "width": 4022,
+        "height": 1883,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:interactive-world-simulation-with-cosmos@arxiv-v1:fig/figure-04.png"
+      }
+    },
     "nvidia:jet-nemotron-technical-report": {
       "figures/nvidia/jet-nemotron-technical-report/figure-01.png": {
         "provider": "assets-01",
@@ -5519,6 +7764,52 @@
         "media_type": "image/png",
         "license": "CC-BY-NC-SA-4.0",
         "use_id": "nvidia:jet-nemotron-technical-report@arxiv-v3:fig/figure-01.png"
+      }
+    },
+    "nvidia:large-language-continuous-diffusion-models": {
+      "figures/nvidia/large-language-continuous-diffusion-models/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "5a321604758b56d218de5980dc6ce91686777ca52bfc24a377e3fc47ae668700",
+        "bytes": 371746,
+        "width": 3988,
+        "height": 1323,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:large-language-continuous-diffusion-models@arxiv-v2:fig/figure-01.png"
+      },
+      "figures/nvidia/large-language-continuous-diffusion-models/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "d3bccef806067b8b27e745911e762bf3c26f772c1bba4a3f83b2b1112051cf03",
+        "bytes": 381267,
+        "width": 3345,
+        "height": 1888,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:large-language-continuous-diffusion-models@arxiv-v2:fig/figure-02.png"
+      },
+      "figures/nvidia/large-language-continuous-diffusion-models/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "72529bbeaa8802931bcdb27c28b6edd3777c0acd412cc768fa9e8015116a076a",
+        "bytes": 174109,
+        "width": 2175,
+        "height": 865,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:large-language-continuous-diffusion-models@arxiv-v2:fig/figure-03.png"
+      },
+      "figures/nvidia/large-language-continuous-diffusion-models/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "da36c34f48539e86bb5944c6c33cf6db1ce267c16f0968d30fab504247180d8b",
+        "bytes": 222939,
+        "width": 3012,
+        "height": 2462,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:large-language-continuous-diffusion-models@arxiv-v2:fig/figure-04.png"
       }
     },
     "nvidia:llama-nemotron-technical-report": {
@@ -5544,7 +7835,7 @@
         "height": 532,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "nvidia:magpietts-model-card@2026-10-17:fig/figure-01.png",
+        "use_id": "nvidia:magpietts-model-card@2026-12-15:fig/figure-01.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",
@@ -5566,7 +7857,7 @@
         "height": 1056,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "nvidia:nemotron-3-5-asr-model-card@2026-10-17:fig/figure-01.png",
+        "use_id": "nvidia:nemotron-3-5-asr-model-card@2026-12-15:fig/figure-01.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",
@@ -5586,7 +7877,7 @@
         "height": 720,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "nvidia:nemotron-3-5-asr-model-card@2026-10-17:fig/figure-02.png",
+        "use_id": "nvidia:nemotron-3-5-asr-model-card@2026-12-15:fig/figure-02.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",
@@ -5596,6 +7887,109 @@
           "height": 720,
           "media_type": "image/webp"
         }
+      }
+    },
+    "nvidia:nemotron-3-5-bolt-e2b-model-card": {
+      "figures/nvidia/nemotron-3-5-bolt-e2b-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "8cdf42bd84fe2c7598b5274c84731461a22d54e6cce4298af90a37bc92eb5441",
+        "bytes": 277697,
+        "width": 3195,
+        "height": 1644,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-3-5-bolt-e2b-model-card@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "4a599c90a36b31cee84c3af90eef4ead6eb9e131b2c781c2c7509bbd114fe108",
+          "bytes": 35406,
+          "width": 1800,
+          "height": 926,
+          "media_type": "image/webp"
+        }
+      }
+    },
+    "nvidia:nemotron-3-5-bolt-e4b-4gb": {
+      "figures/nvidia/nemotron-3-5-bolt-e4b-4gb/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "8f734addf8be0129a09ab9da1cd6ea916fb1f4a417e30c3cd6cb5fbbebc71590",
+        "bytes": 512146,
+        "width": 3825,
+        "height": 1993,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:nemotron-3-5-bolt-e4b-4gb@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/nvidia/nemotron-3-5-bolt-e4b-4gb/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f046300550616abd2b6c1cd9e40b91a4756124acd7c4e6172d1c12ac9922b418",
+        "bytes": 500387,
+        "width": 3826,
+        "height": 1909,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:nemotron-3-5-bolt-e4b-4gb@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/nvidia/nemotron-3-5-bolt-e4b-4gb/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "82a59a716b4b34333dc6b587673c661a1a52043390df3b04f238218a31b8569a",
+        "bytes": 141769,
+        "width": 1983,
+        "height": 1164,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:nemotron-3-5-bolt-e4b-4gb@arxiv-v1:fig/figure-03.png"
+      }
+    },
+    "nvidia:nemotron-3-5-embed-and-rerank": {
+      "figures/nvidia/nemotron-3-5-embed-and-rerank/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "db3b6b50c3cb7330cb13871b816bb2b8c69b054918c734daec4d21571ec08ee9",
+        "bytes": 241854,
+        "width": 3295,
+        "height": 2049,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:nemotron-3-5-embed-and-rerank@snapshot-2026-12-15:fig/figure-01.png"
+      },
+      "figures/nvidia/nemotron-3-5-embed-and-rerank/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "1b11b60af9f64db94dd9e0a99f0fd583e017297066e9e71a8ed3303e74f847c8",
+        "bytes": 2035195,
+        "width": 3645,
+        "height": 1329,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:nemotron-3-5-embed-and-rerank@snapshot-2026-12-15:fig/figure-02.png"
+      },
+      "figures/nvidia/nemotron-3-5-embed-and-rerank/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "4e5679ddc629f05ef122086335527be749cff4c98e8b4436191f84efa7ff4a2c",
+        "bytes": 200284,
+        "width": 3311,
+        "height": 1185,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:nemotron-3-5-embed-and-rerank@snapshot-2026-12-15:fig/figure-03.png"
+      },
+      "figures/nvidia/nemotron-3-5-embed-and-rerank/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "556b51d418dc7e911930b1078b64b51a28c1e50c2ce33209736260638ccddb76",
+        "bytes": 335596,
+        "width": 3545,
+        "height": 1955,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:nemotron-3-5-embed-and-rerank@snapshot-2026-12-15:fig/figure-04.png"
       }
     },
     "nvidia:nemotron-3-5-lightning": {
@@ -5636,6 +8030,198 @@
           "bytes": 42344,
           "width": 1800,
           "height": 876,
+          "media_type": "image/webp"
+        }
+      }
+    },
+    "nvidia:nemotron-3-5-lightning-30b-model-card": {
+      "figures/nvidia/nemotron-3-5-lightning-30b-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "d274bba0e5c7a837d69c3436113e38b4fb0857d0",
+        "sha256": "feecce07c67ac1ba7bf57f9d3b31bb819211b8da60f547287bdfce4376091ec4",
+        "bytes": 140266,
+        "width": 2600,
+        "height": 1200,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-3-5-lightning-30b-model-card@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "718fef82c2c3dca119c77a727adc0d6b90481ecadb851ad5a1045cab565f5860",
+          "bytes": 45628,
+          "width": 1800,
+          "height": 831,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/nvidia/nemotron-3-5-lightning-30b-model-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "25a51d39d6831538e093ca1f493367a28bc01aeb",
+        "sha256": "06cf5486ae94ecd7cc6f91ae3b4bae21c7435253a294cb89f54f7ec42eda8847",
+        "bytes": 219966,
+        "width": 3000,
+        "height": 1460,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-3-5-lightning-30b-model-card@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "b79c72f7fe535ffcd99887c786661014d95693140ff85ac197ca8c7b9bb4b9b6",
+          "bytes": 42344,
+          "width": 1800,
+          "height": 876,
+          "media_type": "image/webp"
+        }
+      }
+    },
+    "nvidia:nemotron-3-5-super-and-lightning": {
+      "figures/nvidia/nemotron-3-5-super-and-lightning/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "fb27d6dd3104e167c7652cdc3d9e3c8ddc0c773b387b5555fe4b89731e84aacd",
+        "bytes": 491709,
+        "width": 4021,
+        "height": 1649,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:nemotron-3-5-super-and-lightning@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/nvidia/nemotron-3-5-super-and-lightning/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6e2b56d6117949693424f50179c4669a441554430d15412ad56aac92f11f7281",
+        "bytes": 2815482,
+        "width": 4021,
+        "height": 1610,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:nemotron-3-5-super-and-lightning@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/nvidia/nemotron-3-5-super-and-lightning/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "0a7760652c1e7cdcb08a12a7d1f85248c47c6865c7b7e282ace8ca7dd2fa5ae0",
+        "bytes": 326132,
+        "width": 3630,
+        "height": 2330,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:nemotron-3-5-super-and-lightning@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/nvidia/nemotron-3-5-super-and-lightning/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "92ad13b4c9e80fa6d1b8e85813113eb8085ab4d189152029e34002c460300613",
+        "bytes": 299980,
+        "width": 4022,
+        "height": 1369,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:nemotron-3-5-super-and-lightning@arxiv-v1:fig/figure-04.png"
+      }
+    },
+    "nvidia:nemotron-3-5-super-vl-120b-model-card": {
+      "figures/nvidia/nemotron-3-5-super-vl-120b-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "06abbc64e8658a9c360e65044269f5fa6429715eb9446a33941844af92c9c27a",
+        "bytes": 1756481,
+        "width": 11400,
+        "height": 4500,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-3-5-super-vl-120b-model-card@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "aa3ee837f1f3a67fde3c7242cf8c6f44f5be5a61b5b2d6d3c43de9941c8a8201",
+          "bytes": 77062,
+          "width": 1800,
+          "height": 711,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/nvidia/nemotron-3-5-super-vl-120b-model-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "aca282a7f7191693018f30210f5ffec1e19a63bf959eda08772304846b57f3b6",
+        "bytes": 255501,
+        "width": 3000,
+        "height": 1340,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-3-5-super-vl-120b-model-card@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "33afa420386bea8f0e011ccc58b7038c8907a3376fdf27b15e96abb64572312d",
+          "bytes": 52202,
+          "width": 1800,
+          "height": 804,
+          "media_type": "image/webp"
+        }
+      }
+    },
+    "nvidia:nemotron-3-5-transcribe-30b-model-card": {
+      "figures/nvidia/nemotron-3-5-transcribe-30b-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "df1c4f641296430d17d89e53f3df44064f4545e6",
+        "sha256": "a7a120da10970753a539fc8426238bab866725ce75cf4e2b54d3a5dd75948efc",
+        "bytes": 174864,
+        "width": 1600,
+        "height": 965,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-3-5-transcribe-30b-model-card@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "f9e1caad2aca4b67c9993701f9c01c8cf0bf02986f60412d8124ccaf05ae9310",
+          "bytes": 144370,
+          "width": 1600,
+          "height": 965,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/nvidia/nemotron-3-5-transcribe-30b-model-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "d51cc92eb2101e09f9b88aa601dab3e0ef912c07",
+        "sha256": "6da08005d04388bace9ada9219d54dcf60296bbbbb91d8601205ec7b5eb1479f",
+        "bytes": 50684,
+        "width": 1725,
+        "height": 780,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-3-5-transcribe-30b-model-card@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "3a090747f41656f7c6e39d3a407243ca8a996b23467df45f3596900c7a6dcb08",
+          "bytes": 106446,
+          "width": 1725,
+          "height": 780,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/nvidia/nemotron-3-5-transcribe-30b-model-card/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "df1c4f641296430d17d89e53f3df44064f4545e6",
+        "sha256": "bcf8a0ae24191ed08feede766aedb2cca1431dd389badc8c691f6d85c4cad712",
+        "bytes": 57225,
+        "width": 1648,
+        "height": 791,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-3-5-transcribe-30b-model-card@2026-12-22:fig/figure-03.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "6f2bd87ebf3d982e116464155b65ad25191b8b648780fc3cad20f755744187a5",
+          "bytes": 83466,
+          "width": 1648,
+          "height": 791,
           "media_type": "image/webp"
         }
       }
@@ -5702,6 +8288,52 @@
         }
       }
     },
+    "nvidia:nemotron-3-5-transcribe-technical-report": {
+      "figures/nvidia/nemotron-3-5-transcribe-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "9c0bfc5b05def88c3f06689acfa58641b4c0a1e8b9dd555aaf457564ef14a4b4",
+        "bytes": 472369,
+        "width": 3986,
+        "height": 2171,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-3-5-transcribe-technical-report@snapshot-2026-12-15:fig/figure-01.png"
+      },
+      "figures/nvidia/nemotron-3-5-transcribe-technical-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6f5b34eaae80868469959ed6fea8eaa579becc0260e71c5fbd58e3d5df1493ea",
+        "bytes": 332910,
+        "width": 3993,
+        "height": 1735,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-3-5-transcribe-technical-report@snapshot-2026-12-15:fig/figure-02.png"
+      },
+      "figures/nvidia/nemotron-3-5-transcribe-technical-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "41b46f9e5328f214744c4514dfb371e80e79dd8ef72538b11827ce88f6107b0f",
+        "bytes": 108830,
+        "width": 3554,
+        "height": 781,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-3-5-transcribe-technical-report@snapshot-2026-12-15:fig/figure-03.png"
+      },
+      "figures/nvidia/nemotron-3-5-transcribe-technical-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "d2c635f6d119a33ab0c7a8493d189b00fd27c37d5e9747b1ab55ee17733bf02a",
+        "bytes": 238061,
+        "width": 3987,
+        "height": 1010,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-3-5-transcribe-technical-report@snapshot-2026-12-15:fig/figure-04.png"
+      }
+    },
     "nvidia:nemotron-3-competitive-coding": {
       "figures/nvidia/nemotron-3-competitive-coding/figure-01.png": {
         "provider": "assets-01",
@@ -5740,6 +8372,28 @@
         "preview": {
           "provider": "assets-01",
           "revision": "b4abef1bf3b29eaacb7a461ad0abfaf695e155ad",
+          "sha256": "3052cbe50bb6cbd18a3186582d7de9c13d2451479329667921c80acbd26ee9b1",
+          "bytes": 58866,
+          "width": 1800,
+          "height": 675,
+          "media_type": "image/webp"
+        }
+      }
+    },
+    "nvidia:nemotron-3-nano-model-card": {
+      "figures/nvidia/nemotron-3-nano-model-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "03941de820976d0796807abab8baa8107c3786a2",
+        "sha256": "5fc15c89729277632af6491fd62b023af7e36345c1131a3f5e9801f8dacd54f8",
+        "bytes": 191028,
+        "width": 2304,
+        "height": 864,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-3-nano-model-card@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
           "sha256": "3052cbe50bb6cbd18a3186582d7de9c13d2451479329667921c80acbd26ee9b1",
           "bytes": 58866,
           "width": 1800,
@@ -5824,6 +8478,28 @@
         "use_id": "nvidia:nemotron-cascade-2-technical-report@arxiv-v2:fig/figure-01.png"
       }
     },
+    "nvidia:nemotron-cascade-3": {
+      "figures/nvidia/nemotron-cascade-3/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "b89f074e77633fb01e9d91405e9fdb03845bbdd0a3f3c81d9707c583978452fe",
+        "bytes": 730995,
+        "width": 3360,
+        "height": 2870,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "nvidia:nemotron-cascade-3@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "8d46e6ae582cd9c06daf0b1ca9a0ac87b996d8a95de726d5de9f2bc8566cab43",
+          "bytes": 137786,
+          "width": 1800,
+          "height": 1538,
+          "media_type": "image/webp"
+        }
+      }
+    },
     "nvidia:nemotron-cascade-technical-report": {
       "figures/nvidia/nemotron-cascade-technical-report/figure-01.png": {
         "provider": "assets-01",
@@ -5861,6 +8537,19 @@
         "media_type": "image/png",
         "license": "arXiv-nonexclusive-distrib-1.0",
         "use_id": "nvidia:nemotron-labs-3-puzzle-75b-a9b@arxiv-v2:fig/figure-01.png"
+      }
+    },
+    "nvidia:nemotron-labs-voicechat": {
+      "figures/nvidia/nemotron-labs-voicechat/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "0ff3173afde4e916c2452d3cbff4b163202a0573251926d14f1930dd73bc1c22",
+        "bytes": 140551,
+        "width": 3570,
+        "height": 627,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "nvidia:nemotron-labs-voicechat@snapshot-2026-12-15:fig/figure-01.png"
       }
     },
     "nvidia:nvidia-nemotron-3-efficient-and-open-intelligence": {
@@ -6050,6 +8739,98 @@
         "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:fig/figure-02.png"
       }
     },
+    "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-terra": {
+      "figures/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-terra/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "cba04821c50bf17396b5d46c08f2265498b91607fda5a3180c38872934e197cc",
+        "bytes": 2445624,
+        "width": 3880,
+        "height": 2767,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-terra@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-terra/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "e681fa153c9aeda96aec61016f880971dd7a02c111d96bf2b929194f0bb24f38",
+        "bytes": 1105235,
+        "width": 3880,
+        "height": 2463,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-terra@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-terra/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "600ef92bed3c05eeb9faada08fda65a85f2cbcc0948ceecfe3f149e2e67c9130",
+        "bytes": 1326582,
+        "width": 3880,
+        "height": 2218,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-terra@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-terra/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "32b17ece30f04a46e8e46070ea6d2bafa97139c6c374c1ef70961fb4d7bfc4f7",
+        "bytes": 90054,
+        "width": 3880,
+        "height": 1738,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-terra@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
+    "openai:addendum-to-gpt-6-luna-system-card-october-2026-update": {
+      "figures/openai/addendum-to-gpt-6-luna-system-card-october-2026-update/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "57f8476275b8595958670dd1350ac25102cbbd9bf6c9ca9aa4f28b7b9c9aa2aa",
+        "bytes": 1207561,
+        "width": 3880,
+        "height": 2935,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:addendum-to-gpt-6-luna-system-card-october-2026-update@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/openai/addendum-to-gpt-6-luna-system-card-october-2026-update/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f15b0edd5f1585ed1d89d995c848445d6ae314dd310c6d5c250344a8a7c48690",
+        "bytes": 1201036,
+        "width": 3880,
+        "height": 2583,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:addendum-to-gpt-6-luna-system-card-october-2026-update@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/openai/addendum-to-gpt-6-luna-system-card-october-2026-update/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "36408f2ab0e3b8ff2899444078a327ffce710e92eeb04445fd762089144fc3a7",
+        "bytes": 480434,
+        "width": 3880,
+        "height": 1802,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:addendum-to-gpt-6-luna-system-card-october-2026-update@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/openai/addendum-to-gpt-6-luna-system-card-october-2026-update/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "a7a5eabae6c681ef40d00674ad80b35486dbbe41e9da954974f6bf15dd8a18bc",
+        "bytes": 424614,
+        "width": 3880,
+        "height": 2577,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:addendum-to-gpt-6-luna-system-card-october-2026-update@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
     "openai:addendum-to-o3-and-o4-mini-system-card-codex": {
       "figures/openai/addendum-to-o3-and-o4-mini-system-card-codex/figure-01.png": {
         "provider": "assets-01",
@@ -6111,6 +8892,19 @@
         "media_type": "image/png",
         "license": "unrecorded",
         "use_id": "openai:chatgpt-images-2-5-system-card@snapshot-2026-09-30:fig/figure-02.png"
+      }
+    },
+    "openai:chatgpt-images-2-6-system-card": {
+      "figures/openai/chatgpt-images-2-6-system-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "db67c55a11bddf021964be767f5f5f2b8aea42cc201b60fbf9abdb3f22a2aeac",
+        "bytes": 229742,
+        "width": 4044,
+        "height": 1383,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:chatgpt-images-2-6-system-card@snapshot-2026-12-10:fig/figure-01.png"
       }
     },
     "openai:deep-research-system-card": {
@@ -6420,6 +9214,190 @@
         "use_id": "openai:gpt-5-system-card@snapshot-2026-09-30:fig/figure-02.png"
       }
     },
+    "openai:gpt-6-2-astra-and-sol-system-card": {
+      "figures/openai/gpt-6-2-astra-and-sol-system-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "df1713090dde00c463cfc5a780b61bd94dc9e4178ce202f6a175e95589c3ce1d",
+        "bytes": 229040,
+        "width": 4019,
+        "height": 1514,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-2-astra-and-sol-system-card@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/openai/gpt-6-2-astra-and-sol-system-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "1c3c83e6bd8bb388b16e2cacdf3caafde1d8462627d013dd6db2afa46f26b534",
+        "bytes": 158764,
+        "width": 3197,
+        "height": 2743,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-2-astra-and-sol-system-card@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/openai/gpt-6-2-astra-and-sol-system-card/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "3679b092658deadda4e7f39afacba080607b4ec432099eee68065245014f5588",
+        "bytes": 372683,
+        "width": 3197,
+        "height": 2231,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-2-astra-and-sol-system-card@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/openai/gpt-6-2-astra-and-sol-system-card/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "c73c69489fb52aced2c388a2a138caef39cfc8bae59e641301608897accf95a0",
+        "bytes": 603717,
+        "width": 3197,
+        "height": 2231,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-2-astra-and-sol-system-card@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
+    "openai:gpt-6-2-cyber-system-card": {
+      "figures/openai/gpt-6-2-cyber-system-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "2bbced3ad6db1de0914b4c56c1324d8d5c5e2aafa99bd9f4f7674dad87f3d387",
+        "bytes": 307743,
+        "width": 3880,
+        "height": 2213,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-2-cyber-system-card@snapshot-2026-12-22:fig/figure-01.png"
+      },
+      "figures/openai/gpt-6-2-cyber-system-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "2718f80d5606c4a8d2f7a7b1c2c9cb5942e6362253d95a9be9a690f43a72a4ac",
+        "bytes": 291698,
+        "width": 3880,
+        "height": 2213,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-2-cyber-system-card@snapshot-2026-12-22:fig/figure-02.png"
+      },
+      "figures/openai/gpt-6-2-cyber-system-card/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "5bfdf6934d82d2efd8642a3ae8dcb3b6bc1840c78ade34156127dde65085d0c8",
+        "bytes": 342259,
+        "width": 3880,
+        "height": 2213,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-2-cyber-system-card@snapshot-2026-12-22:fig/figure-03.png"
+      },
+      "figures/openai/gpt-6-2-cyber-system-card/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "56fa7a75f625668067290e91d301f6c89c1fe8c34ec2c4adbf8abbc48ef45a0c",
+        "bytes": 810804,
+        "width": 3880,
+        "height": 2433,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-2-cyber-system-card@snapshot-2026-12-22:fig/figure-04.png"
+      }
+    },
+    "openai:gpt-6-2-in-chatgpt-system-card": {
+      "figures/openai/gpt-6-2-in-chatgpt-system-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "12dff09fcf31a349149186505fe525f697a074ba89a3466220dbdb535eb2c414",
+        "bytes": 968175,
+        "width": 3880,
+        "height": 3053,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-2-in-chatgpt-system-card@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/openai/gpt-6-2-in-chatgpt-system-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "db1c46ef2568417749417666e45fd0ef9da51a47c807d4b7c13d3677fb4bcf05",
+        "bytes": 688496,
+        "width": 3880,
+        "height": 2935,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-2-in-chatgpt-system-card@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/openai/gpt-6-2-in-chatgpt-system-card/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "faba760792e435f943304deea5b0c717f3d5b6c9135d02542f9779f38b15b42e",
+        "bytes": 542197,
+        "width": 3880,
+        "height": 1801,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-2-in-chatgpt-system-card@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/openai/gpt-6-2-in-chatgpt-system-card/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "74224cf71aaf33afc12fa6c49581f06e90b30b9c9f4b52c3500b38c2f0dfc000",
+        "bytes": 809058,
+        "width": 3880,
+        "height": 1930,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-2-in-chatgpt-system-card@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
+    "openai:gpt-6-3-astra-system-card": {
+      "figures/openai/gpt-6-3-astra-system-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "08ff6036025a03f818cf2bec0bba42f0214ca849d59a25fcda7e98f58b66fcf8",
+        "bytes": 566680,
+        "width": 3197,
+        "height": 1873,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-3-astra-system-card@snapshot-2026-12-12:fig/figure-01.png"
+      },
+      "figures/openai/gpt-6-3-astra-system-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "38378bae719b10c7c9e2b5eb1d8d08503a29a5a081d3e71ee3d600c347b0b16c",
+        "bytes": 661154,
+        "width": 3197,
+        "height": 2054,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-3-astra-system-card@snapshot-2026-12-12:fig/figure-02.png"
+      },
+      "figures/openai/gpt-6-3-astra-system-card/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f05369ac8a0b87aad9e89d4c734f2283366d72427fe9e832ddd85dc2f8c57f59",
+        "bytes": 713347,
+        "width": 3197,
+        "height": 2054,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-3-astra-system-card@snapshot-2026-12-12:fig/figure-03.png"
+      },
+      "figures/openai/gpt-6-3-astra-system-card/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "66d76ca6b169e80471bf5183dbbb76295a222acc24f69a8cdd49b1c48a090858",
+        "bytes": 467878,
+        "width": 3197,
+        "height": 2054,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-3-astra-system-card@snapshot-2026-12-12:fig/figure-04.png"
+      }
+    },
     "openai:gpt-6-astra-system-card": {
       "figures/openai/gpt-6-astra-system-card/figure-01.png": {
         "provider": "assets-01",
@@ -6442,6 +9420,98 @@
         "media_type": "image/png",
         "license": "unrecorded",
         "use_id": "openai:gpt-6-astra-system-card@snapshot-2026-09-30:fig/figure-02.png"
+      }
+    },
+    "openai:gpt-6-cyber-system-card": {
+      "figures/openai/gpt-6-cyber-system-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "4c07dabd69f47f44faa1acd5a061aee635bd70b10c07de72169a98269339ea81",
+        "bytes": 557337,
+        "width": 3880,
+        "height": 1803,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-cyber-system-card@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/openai/gpt-6-cyber-system-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "19884b0a8590976ea5133d836b07f521910000ba02029b3571e82d4058b85f67",
+        "bytes": 421002,
+        "width": 3880,
+        "height": 2026,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-cyber-system-card@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/openai/gpt-6-cyber-system-card/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "0597d65799cb2c6f6bbc57910f0d7f47a8b69c44fb2b5bc20a37068a414a953d",
+        "bytes": 308409,
+        "width": 3880,
+        "height": 2140,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-cyber-system-card@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/openai/gpt-6-cyber-system-card/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "fd0648fe9a6339bc2a090ecd6961423bcad494023a8931f90cb4dc62a22aa839",
+        "bytes": 707068,
+        "width": 3880,
+        "height": 1990,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-cyber-system-card@snapshot-2026-12-10:fig/figure-04.png"
+      }
+    },
+    "openai:gpt-6-protein-design-technical-report": {
+      "figures/openai/gpt-6-protein-design-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "2bf40b1502f22b996ae1d6eeb2a93d5139f78cfe1cd9e794f02adf1de1bc09cf",
+        "bytes": 186449,
+        "width": 4000,
+        "height": 2559,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-protein-design-technical-report@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/openai/gpt-6-protein-design-technical-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "abd3ef147c0f76b2c07a7805c086d869fa6096752b73d8bfaf43b1d3d79a6e5b",
+        "bytes": 778697,
+        "width": 2582,
+        "height": 4500,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-protein-design-technical-report@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/openai/gpt-6-protein-design-technical-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "745a188aecb67b1ca99bdfa6810fd246628ba2ed370d42d0cfdfba4e19acc9bc",
+        "bytes": 2155590,
+        "width": 4000,
+        "height": 3415,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-protein-design-technical-report@snapshot-2026-12-10:fig/figure-03.png"
+      },
+      "figures/openai/gpt-6-protein-design-technical-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "aca0edd34934457e49975c3ddc28376c1e696bf019698cf02918564b645ae487",
+        "bytes": 1641296,
+        "width": 4000,
+        "height": 4300,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-6-protein-design-technical-report@snapshot-2026-12-10:fig/figure-04.png"
       }
     },
     "openai:gpt-6-sol-and-luna-october-2026-update": {
@@ -6477,6 +9547,87 @@
         "media_type": "image/png",
         "license": "unrecorded",
         "use_id": "openai:gpt-6-sol-and-luna-october-2026-update@snapshot-2026-10-14:fig/figure-03.png"
+      }
+    },
+    "openai:gpt-ada-system-card-addendum": {
+      "figures/openai/gpt-ada-system-card-addendum/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6e31a6ad9dd5cbfe25c46649bf7d26ba167b2aa83849a879bcfaf436c49e278d",
+        "bytes": 613018,
+        "width": 3197,
+        "height": 1873,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-ada-system-card-addendum@snapshot-2026-12-22:fig/figure-01.png"
+      },
+      "figures/openai/gpt-ada-system-card-addendum/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "90b13550526e633b4bb1930a6357f40b34c4922da229b33354ecf68db17ccd5d",
+        "bytes": 253346,
+        "width": 3197,
+        "height": 2231,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-ada-system-card-addendum@snapshot-2026-12-22:fig/figure-02.png"
+      },
+      "figures/openai/gpt-ada-system-card-addendum/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "d90e6a01183f4bd31205a04a9c9cfe8b1c3cd0644a0eb1f02a20ddce3b5c2bb7",
+        "bytes": 621332,
+        "width": 3197,
+        "height": 2054,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-ada-system-card-addendum@snapshot-2026-12-22:fig/figure-03.png"
+      },
+      "figures/openai/gpt-ada-system-card-addendum/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "cd9ef9e9d908793a72b45dde3a7d004c30146eb22c9396b37493f877c68b1af6",
+        "bytes": 619150,
+        "width": 3197,
+        "height": 1873,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-ada-system-card-addendum@snapshot-2026-12-22:fig/figure-04.png"
+      }
+    },
+    "openai:gpt-live-1-1-system-card": {
+      "figures/openai/gpt-live-1-1-system-card/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "ea402ac19a48a08f51dd83cb6c86d850af8078b4684f6597e53ead4a86298f68",
+        "bytes": 195841,
+        "width": 3197,
+        "height": 2085,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-live-1-1-system-card@snapshot-2026-12-10:fig/figure-01.png"
+      },
+      "figures/openai/gpt-live-1-1-system-card/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "980468be806e0f2dfa6cffb70939a4c5a6bc9a2f007798998452dcdbedf54dbb",
+        "bytes": 194436,
+        "width": 3197,
+        "height": 2085,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-live-1-1-system-card@snapshot-2026-12-10:fig/figure-02.png"
+      },
+      "figures/openai/gpt-live-1-1-system-card/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "02e7a0a328823b23373af1e02a62536fa98053db4f674dec81fa74933f1790ae",
+        "bytes": 212019,
+        "width": 3197,
+        "height": 2085,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "openai:gpt-live-1-1-system-card@snapshot-2026-12-10:fig/figure-03.png"
       }
     },
     "openai:gpt-live-system-card": {
@@ -7041,6 +10192,52 @@
         "use_id": "physical_intelligence:real-time-execution-action-chunking-flow-policies@arxiv-v2:fig/figure-02.png"
       }
     },
+    "physical_intelligence:rl-scaling-generalist-robot-policy-improvement": {
+      "figures/physical_intelligence/rl-scaling-generalist-robot-policy-improvement/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "c11b60ccdefb9e614ab9ee5f155f404b1b7073b03c90edb7b5e28db71e3e9c74",
+        "bytes": 51452,
+        "width": 979,
+        "height": 991,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "physical_intelligence:rl-scaling-generalist-robot-policy-improvement@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/physical_intelligence/rl-scaling-generalist-robot-policy-improvement/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "a1e64e270e826921807a407efc8521cb7e8da962f277ec1e9551d498ebfb8e6f",
+        "bytes": 372689,
+        "width": 3296,
+        "height": 1413,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "physical_intelligence:rl-scaling-generalist-robot-policy-improvement@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/physical_intelligence/rl-scaling-generalist-robot-policy-improvement/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6d76d1f13ff898f52bcc54345775294d9044abeaee51cd43b54df6ceed541710",
+        "bytes": 142383,
+        "width": 3217,
+        "height": 1084,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "physical_intelligence:rl-scaling-generalist-robot-policy-improvement@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/physical_intelligence/rl-scaling-generalist-robot-policy-improvement/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f58438d6bde4a5411cad745e23f42d2163fc63a4f1acd6f88da3268a6d58795f",
+        "bytes": 119479,
+        "width": 2093,
+        "height": 1098,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "physical_intelligence:rl-scaling-generalist-robot-policy-improvement@arxiv-v1:fig/figure-04.png"
+      }
+    },
     "physical_intelligence:training-time-action-conditioning-rtc": {
       "figures/physical_intelligence/training-time-action-conditioning-rtc/figure-01.png": {
         "provider": "assets-01",
@@ -7087,6 +10284,134 @@
         "media_type": "image/png",
         "license": "CC-BY-4.0",
         "use_id": "qwen:qwen-audio-3-0-asr@arxiv-v2:fig/figure-02.png"
+      }
+    },
+    "qwen:qwen-audio-3-1-asr": {
+      "figures/qwen/qwen-audio-3-1-asr/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "313739c99575af2e517fa0dd7258e041ed9188299099e669fa391650fa8302ea",
+        "bytes": 184181,
+        "width": 3300,
+        "height": 1024,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "qwen:qwen-audio-3-1-asr@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/qwen/qwen-audio-3-1-asr/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "828d877ebd02caea4eac0c0c2a9df1565ecd52a8864dbcf120dbe480d5456d8a",
+        "bytes": 594713,
+        "width": 3319,
+        "height": 2236,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "qwen:qwen-audio-3-1-asr@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/qwen/qwen-audio-3-1-asr/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "a8fd676f65358f1a60580077d0ac08c0338812cc45e845a72429f336bb6c31b4",
+        "bytes": 511672,
+        "width": 3234,
+        "height": 1830,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "qwen:qwen-audio-3-1-asr@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/qwen/qwen-audio-3-1-asr/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "0cd91688054c76e7443995cc5da4b660755312659035d472edf4b761a13f363e",
+        "bytes": 283578,
+        "width": 3231,
+        "height": 1054,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "qwen:qwen-audio-3-1-asr@arxiv-v1:fig/figure-04.png"
+      }
+    },
+    "qwen:qwen-audio-3-1-captioner": {
+      "figures/qwen/qwen-audio-3-1-captioner/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "eae48bca6af51013f956d6f09efaa262c4b3af8703d0211d60f248406cd6b7e0",
+        "bytes": 140759,
+        "width": 1074,
+        "height": 478,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "qwen:qwen-audio-3-1-captioner@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "ca24d238ef0a2267b32140198b6aad944a5c097291c950c05731ebea5a3b05fb",
+          "bytes": 45788,
+          "width": 1074,
+          "height": 478,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/qwen/qwen-audio-3-1-captioner/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "a4b99e7070a90617a40b0bc89b7e180d32b5e42e6bf6166664fef56866e422ed",
+        "bytes": 207611,
+        "width": 1080,
+        "height": 900,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "qwen:qwen-audio-3-1-captioner@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "7be5831c7500d6e99691484a9011ffc98d8b698559396f79d9c0bba3f7903a4e",
+          "bytes": 78140,
+          "width": 1080,
+          "height": 900,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/qwen/qwen-audio-3-1-captioner/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6eb162d2aaed59bd74007d055255b14c49364b2e913e6421513b763d2ecc2199",
+        "bytes": 329304,
+        "width": 1080,
+        "height": 959,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "qwen:qwen-audio-3-1-captioner@2026-12-22:fig/figure-03.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "21fefc7e3fdf78186dc81d0356b3d90e4d5c442ce3f056dbbf68085cf49963ae",
+          "bytes": 78606,
+          "width": 1080,
+          "height": 959,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/qwen/qwen-audio-3-1-captioner/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "33a78ec881a00d1a33a4cd680465b45fcaf6837fbbef73f22017b1a67eca9901",
+        "bytes": 206195,
+        "width": 1080,
+        "height": 650,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "qwen:qwen-audio-3-1-captioner@2026-12-22:fig/figure-04.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "d44407443290861c338e07439c76aebafb0e21ed8e5001a4b32baff996ccd8fe",
+          "bytes": 53220,
+          "width": 1080,
+          "height": 650,
+          "media_type": "image/webp"
+        }
       }
     },
     "qwen:qwen-audio-advancing-universal-audio-understanding-via-unified-large-scale-audio-language-models": {
@@ -7148,6 +10473,52 @@
         "media_type": "image/png",
         "license": "CC-BY-4.0",
         "use_id": "qwen:qwen-image-2-0@arxiv-v1:fig/figure-02.png"
+      }
+    },
+    "qwen:qwen-image-2-1-technical-report": {
+      "figures/qwen/qwen-image-2-1-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f20ddc2977a874e5e0e9a51edcf7a9943608a4ad0c27c7c0f7744f575a3545e2",
+        "bytes": 37066994,
+        "width": 3880,
+        "height": 5409,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "qwen:qwen-image-2-1-technical-report@snapshot-2026-12-15:fig/figure-01.png"
+      },
+      "figures/qwen/qwen-image-2-1-technical-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "b8039c5b7786e0441f78f913cf21918ff9b80ccf5040fdff3c56cb6e5ce7c1f9",
+        "bytes": 38865548,
+        "width": 3880,
+        "height": 5409,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "qwen:qwen-image-2-1-technical-report@snapshot-2026-12-15:fig/figure-02.png"
+      },
+      "figures/qwen/qwen-image-2-1-technical-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6770c6a999af46798a252a77e0c798c2764c82408704e2f23806574a76e24a68",
+        "bytes": 653736,
+        "width": 3770,
+        "height": 1395,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "qwen:qwen-image-2-1-technical-report@snapshot-2026-12-15:fig/figure-03.png"
+      },
+      "figures/qwen/qwen-image-2-1-technical-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "ecea356b57334b98aea3d27ade7d9806bfbadcd13a319c2b06f6e40d871511fc",
+        "bytes": 108897,
+        "width": 2006,
+        "height": 858,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "qwen:qwen-image-2-1-technical-report@snapshot-2026-12-15:fig/figure-04.png"
       }
     },
     "qwen:qwen-image-layered-towards-inherent-editability-via-layer-decomposition": {
@@ -7244,6 +10615,52 @@
         "media_type": "image/png",
         "license": "CC-BY-4.0",
         "use_id": "qwen:qwen-robotnav-technical-report-a-scalable-navigation-model-designed-for-an-agentic-navigation-system@arxiv-v3:fig/figure-02.png"
+      }
+    },
+    "qwen:qwen-svg": {
+      "figures/qwen/qwen-svg/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "00cb847e9321f174f8a54554c014e3b78fc2d938ee138ff44e873100d5f081ae",
+        "bytes": 5037930,
+        "width": 3880,
+        "height": 5385,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "qwen:qwen-svg@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/qwen/qwen-svg/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "81aad6b98c7e3aed6018b6438f1959f31527ee072b2ec8273653395fdcf878f0",
+        "bytes": 890941,
+        "width": 3755,
+        "height": 2107,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "qwen:qwen-svg@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/qwen/qwen-svg/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "ca45966144531ac3268e1ea03199e806a0eb8106a410f4ed620b0c2d5de9ac63",
+        "bytes": 664389,
+        "width": 3884,
+        "height": 1603,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "qwen:qwen-svg@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/qwen/qwen-svg/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6925d00b9ddd9c152528288b88805d4d7911ddc87db8c061db0ad38b369b3f43",
+        "bytes": 3095953,
+        "width": 3880,
+        "height": 2619,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "qwen:qwen-svg@arxiv-v1:fig/figure-04.png"
       }
     },
     "qwen:qwen-technical-report": {
@@ -7470,6 +10887,41 @@
         "media_type": "image/png",
         "license": "arXiv-nonexclusive-distrib-1.0",
         "use_id": "qwen:qwen3-8-flash-next@snapshot-2026-10-01:fig/figure-02.png"
+      }
+    },
+    "qwen:qwen3-8-omni": {
+      "figures/qwen/qwen3-8-omni/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "9be7c8b263b051250b63ac0360b207270a14dde3d88302ec72f7bd61e6a1ba64",
+        "bytes": 4493395,
+        "width": 3880,
+        "height": 4589,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "qwen:qwen3-8-omni@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/qwen/qwen3-8-omni/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "cbce1bb6641cb4fe0e9726e5708e3ca774e048b17a0a248bd09369934067d899",
+        "bytes": 846916,
+        "width": 2557,
+        "height": 2557,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "qwen:qwen3-8-omni@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/qwen/qwen3-8-omni/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "5baf763b798f2d5b6812345d121b576d81fd9d9712e52632f9ed892d509d3ed9",
+        "bytes": 637807,
+        "width": 3880,
+        "height": 1701,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "qwen:qwen3-8-omni@arxiv-v1:fig/figure-03.png"
       }
     },
     "qwen:qwen3-asr-technical-report": {
@@ -7903,7 +11355,7 @@
         "height": 1080,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "skild:s1@2026-10-13:fig/figure-01.png",
+        "use_id": "skild:s1@2026-12-15:fig/figure-01.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",
@@ -8074,6 +11526,52 @@
         "media_type": "image/png",
         "license": "CC-BY-4.0",
         "use_id": "stepfun:step-audio-3-music@arxiv-v1:fig/figure-02.png"
+      }
+    },
+    "stepfun:step-audio-3-realtime": {
+      "figures/stepfun/step-audio-3-realtime/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "54b34d9d9884a9a5c9180fd5514456052831a2ac7becfe10cb600ae318c57731",
+        "bytes": 338097,
+        "width": 3504,
+        "height": 1920,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-ND-4.0",
+        "use_id": "stepfun:step-audio-3-realtime@arxiv-v3:fig/figure-01.png"
+      },
+      "figures/stepfun/step-audio-3-realtime/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "28d6f09c622c72876d10b95f0dfc4f200a0653bd526835ae2ad28c22d667d446",
+        "bytes": 349642,
+        "width": 3824,
+        "height": 2332,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-ND-4.0",
+        "use_id": "stepfun:step-audio-3-realtime@arxiv-v3:fig/figure-02.png"
+      },
+      "figures/stepfun/step-audio-3-realtime/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "203d37da05bce93de061660fc3f4c97bafe2b99f1340fe153d9222a9a18cf39d",
+        "bytes": 166436,
+        "width": 3649,
+        "height": 1255,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-ND-4.0",
+        "use_id": "stepfun:step-audio-3-realtime@arxiv-v3:fig/figure-03.png"
+      },
+      "figures/stepfun/step-audio-3-realtime/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "3c765c253dd1d590f9c792641d08e367618dd5641a4b68e185e7a8975fc4e8fb",
+        "bytes": 305878,
+        "width": 3819,
+        "height": 2499,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-ND-4.0",
+        "use_id": "stepfun:step-audio-3-realtime@arxiv-v3:fig/figure-04.png"
       }
     },
     "stepfun:step-audio-aqaa": {
@@ -8430,6 +11928,52 @@
         "use_id": "tencent:hy-embodied-0-5-vla@arxiv-v2:fig/figure-02.png"
       }
     },
+    "tencent:hy-embodied-apexio-1-0": {
+      "figures/tencent/hy-embodied-apexio-1-0/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "0e3741ac7eab687a76720555ac9bb69800a42c1e4c11a8a11a197447e5061fe4",
+        "bytes": 439664,
+        "width": 4114,
+        "height": 2418,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "tencent:hy-embodied-apexio-1-0@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/tencent/hy-embodied-apexio-1-0/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "9732ab8ee6542b6e3f7cb149672c2230ab910eb5d61ba1ed3a1d2c34a68bef05",
+        "bytes": 895524,
+        "width": 3941,
+        "height": 2978,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "tencent:hy-embodied-apexio-1-0@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/tencent/hy-embodied-apexio-1-0/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "7d74c3579a8e57b6ff049c9f8f43842aebeed5304f17f065d888db062e11388f",
+        "bytes": 235323,
+        "width": 4180,
+        "height": 1609,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "tencent:hy-embodied-apexio-1-0@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/tencent/hy-embodied-apexio-1-0/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "12d62e2f7eccc72842da353abaf04a06d2fda331f5e10b38fac8f71b1c361025",
+        "bytes": 2547373,
+        "width": 4170,
+        "height": 2458,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "tencent:hy-embodied-apexio-1-0@arxiv-v1:fig/figure-04.png"
+      }
+    },
     "tencent:hy-embodied-rxbrain-1-0": {
       "figures/tencent/hy-embodied-rxbrain-1-0/figure-01.png": {
         "provider": "assets-01",
@@ -8478,6 +12022,41 @@
         "use_id": "tencent:hy-embodied-vlm-1-0@arxiv-v1:fig/figure-02.png"
       }
     },
+    "tencent:hy-motion-1-0": {
+      "figures/tencent/hy-motion-1-0/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "1c0dafede389af1f805e48a9d5403dc3217b4f0f0965ee5582e8921555d34938",
+        "bytes": 3066582,
+        "width": 3300,
+        "height": 1405,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "tencent:hy-motion-1-0@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/tencent/hy-motion-1-0/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "ee38e4a7f3c08285df9f7a333e58e1fc04b2e55ca4cbed3c805231a9f922d466",
+        "bytes": 1473388,
+        "width": 3583,
+        "height": 4665,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "tencent:hy-motion-1-0@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/tencent/hy-motion-1-0/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6e81d9b07b3eb5ff7b4062cecde8c1d66ebee6a1a930b6347786471a18ad73d0",
+        "bytes": 284201,
+        "width": 3300,
+        "height": 1687,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "tencent:hy-motion-1-0@arxiv-v1:fig/figure-03.png"
+      }
+    },
     "tencent:hy-mt2": {
       "figures/tencent/hy-mt2/figure-01.png": {
         "provider": "assets-01",
@@ -8500,6 +12079,41 @@
         "media_type": "image/png",
         "license": "arXiv-nonexclusive-distrib-1.0",
         "use_id": "tencent:hy-mt2@arxiv-v2:fig/figure-02.png"
+      }
+    },
+    "tencent:hy-mt3": {
+      "figures/tencent/hy-mt3/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "73cada3cebb4ece4ec2a36f430a8cc226cb77a16f19632ba8fab091725b04ac7",
+        "bytes": 166700,
+        "width": 2725,
+        "height": 1658,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "tencent:hy-mt3@arxiv-v2:fig/figure-01.png"
+      },
+      "figures/tencent/hy-mt3/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "c96b765489973540f43d53346a228413b848cde3e3092d02cb2f8f757e4f6a50",
+        "bytes": 251444,
+        "width": 2514,
+        "height": 2144,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "tencent:hy-mt3@arxiv-v2:fig/figure-02.png"
+      },
+      "figures/tencent/hy-mt3/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "a7182d174aef7cb30db68e07dc6d2308e8558d33af4bbda172c8a990db0be5f6",
+        "bytes": 98103,
+        "width": 2797,
+        "height": 1310,
+        "media_type": "image/png",
+        "license": "CC-BY-4.0",
+        "use_id": "tencent:hy-mt3@arxiv-v2:fig/figure-03.png"
       }
     },
     "tencent:hy3-model-card": {
@@ -8540,6 +12154,110 @@
           "bytes": 218122,
           "width": 1287,
           "height": 1800,
+          "media_type": "image/webp"
+        }
+      }
+    },
+    "tencent:hy3d-3-6": {
+      "figures/tencent/hy3d-3-6/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "adb8fcf71f8f2c9fa85ff2192d11b6eb8e4f0ddf8fe7462a741f7dd5dbe47cf7",
+        "bytes": 468415,
+        "width": 1098,
+        "height": 728,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "tencent:hy3d-3-6@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "ccd3f206ab8013780ed55869d1c2a51c766e8a3fdb83a3c93055ab87fb4461e0",
+          "bytes": 85352,
+          "width": 1098,
+          "height": 728,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/tencent/hy3d-3-6/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "462b2684e955dfb7099f4a3561e49f2e4b9b9104ff2b03ed7c075b633d101404",
+        "bytes": 397116,
+        "width": 1094,
+        "height": 702,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "tencent:hy3d-3-6@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "30bcbc3a6dfa7678a753ac1eddc5394f0dc1033cb1c020cfe15b9b1e657bce78",
+          "bytes": 57152,
+          "width": 1094,
+          "height": 702,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/tencent/hy3d-3-6/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "620b118ebee1d2fdfdf57367c419fc644deafa5821f483920d1658f95a8624b8",
+        "bytes": 7497524,
+        "width": 3458,
+        "height": 2161,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "tencent:hy3d-3-6@2026-12-22:fig/figure-03.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "93687c840f09ddd11834f9504d45c9a86468d802d57d8f52d9557a3db98afc70",
+          "bytes": 147252,
+          "width": 1800,
+          "height": 1125,
+          "media_type": "image/webp"
+        }
+      }
+    },
+    "tencent:hy3d-polygen-3-0": {
+      "figures/tencent/hy3d-polygen-3-0/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "e51fe9cb7a33ac99914368d55eb8260dc100f0f760da1be36995f840e9a415ca",
+        "bytes": 1099980,
+        "width": 1940,
+        "height": 1034,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "tencent:hy3d-polygen-3-0@2026-12-22:fig/figure-01.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "34575fabc7d4368aafeaf36f2e9a9ff6c865ec4f0cf196e5b2d4e808e0ee22a4",
+          "bytes": 146434,
+          "width": 1800,
+          "height": 959,
+          "media_type": "image/webp"
+        }
+      },
+      "figures/tencent/hy3d-polygen-3-0/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "969db3a7672b961d9c9d29c4ade61eea4533374110b5a8cfb6ba30def39c5f41",
+        "bytes": 1933425,
+        "width": 1930,
+        "height": 896,
+        "media_type": "image/png",
+        "license": "unrecorded",
+        "use_id": "tencent:hy3d-polygen-3-0@2026-12-22:fig/figure-02.png",
+        "preview": {
+          "provider": "assets-01",
+          "revision": "0000000000000000000000000000000000000000",
+          "sha256": "7ab229fd1c5d23439cfd11d9649f269a86fe381485a2c9c5dd5df3b582576404",
+          "bytes": 223550,
+          "width": 1800,
+          "height": 836,
           "media_type": "image/webp"
         }
       }
@@ -8628,6 +12346,52 @@
         }
       }
     },
+    "tencent:voyager": {
+      "figures/tencent/voyager/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "ed1f01322cd86a6123f60931fee38fdf2050420dd42f76217ba173f6e5d8a7b9",
+        "bytes": 14662735,
+        "width": 4237,
+        "height": 2805,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "tencent:voyager@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/tencent/voyager/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "5bf5232cb5ba4ed17a70ebd3311e3ff7d1644ea76734872207125fa353bd4461",
+        "bytes": 4290846,
+        "width": 3907,
+        "height": 1538,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "tencent:voyager@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/tencent/voyager/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "b8a80ccb95171a4f92d8d49273e1ae11aa4ef93988b6910da864d257e283ace9",
+        "bytes": 8195434,
+        "width": 3487,
+        "height": 1367,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "tencent:voyager@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/tencent/voyager/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "fb4879472b983eec2048b21529d9d836bbf54a0365a6c0ad2c2ecfa47261de73",
+        "bytes": 8608616,
+        "width": 3697,
+        "height": 1418,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "tencent:voyager@arxiv-v1:fig/figure-04.png"
+      }
+    },
     "tencent:wevisdoc": {
       "figures/tencent/wevisdoc/figure-01.png": {
         "provider": "assets-01",
@@ -8652,6 +12416,52 @@
         "use_id": "tencent:wevisdoc@arxiv-v1:fig/figure-02.png"
       }
     },
+    "tencent:worldmirror": {
+      "figures/tencent/worldmirror/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "826702b2354fcee858c5bcfe06cb95faa5170e0666ca7358c0b61031ed9c7fb1",
+        "bytes": 1612798,
+        "width": 3949,
+        "height": 1494,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "tencent:worldmirror@arxiv-v2:fig/figure-01.png"
+      },
+      "figures/tencent/worldmirror/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "7357d30711917fc38d866314c849cb75eefeca68b5adf111345dcf34623e48ba",
+        "bytes": 1006044,
+        "width": 4151,
+        "height": 1305,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "tencent:worldmirror@arxiv-v2:fig/figure-02.png"
+      },
+      "figures/tencent/worldmirror/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "1cb6ef87460f7e73e508c73dac9da031dd372cb0984d93478708797dfb861e5a",
+        "bytes": 420228,
+        "width": 3949,
+        "height": 1430,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "tencent:worldmirror@arxiv-v2:fig/figure-03.png"
+      },
+      "figures/tencent/worldmirror/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "4cd2bfd10ae91400a22b4d48a7bb7dd1ab7b0d27ee7132d7d5e6c144fb39a28e",
+        "bytes": 4593179,
+        "width": 3745,
+        "height": 1615,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "tencent:worldmirror@arxiv-v2:fig/figure-04.png"
+      }
+    },
     "tencent:worldplay-technical-report": {
       "figures/tencent/worldplay-technical-report/figure-01.png": {
         "provider": "assets-01",
@@ -8674,6 +12484,157 @@
         "media_type": "image/png",
         "license": "arXiv-nonexclusive-distrib-1.0",
         "use_id": "tencent:worldplay-technical-report@arxiv-v2:fig/figure-02.png"
+      }
+    },
+    "toyota_research_institute:vla-foundry": {
+      "figures/toyota_research_institute/vla-foundry/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "f593c8029d95fa59ab248f51b278ee79272176ccd420cdbf981615482b76b9dd",
+        "bytes": 1591997,
+        "width": 4028,
+        "height": 2183,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "toyota_research_institute:vla-foundry@arxiv-v1:fig/figure-01.png"
+      },
+      "figures/toyota_research_institute/vla-foundry/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "2149317897063e7c093dada0daa2f6b8de4d0d904cfb31fbc2f43f85d009bfd4",
+        "bytes": 83789,
+        "width": 2036,
+        "height": 832,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "toyota_research_institute:vla-foundry@arxiv-v1:fig/figure-02.png"
+      },
+      "figures/toyota_research_institute/vla-foundry/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "e36ea337f42b519e7765f11dbc9051996414ed719a8bc219f51cad4e7f0fd846",
+        "bytes": 386661,
+        "width": 3879,
+        "height": 1270,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "toyota_research_institute:vla-foundry@arxiv-v1:fig/figure-03.png"
+      },
+      "figures/toyota_research_institute/vla-foundry/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "6d79e4f851dd027b0b25e6596cf97b9930a849665720cb7266dd231c9bb64cb5",
+        "bytes": 3039729,
+        "width": 4019,
+        "height": 4870,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "toyota_research_institute:vla-foundry@arxiv-v1:fig/figure-04.png"
+      }
+    },
+    "ubtech:thinker": {
+      "figures/ubtech/thinker/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "d4901ca67c915491e298e37f3d17bb3d57bb049c679990b85481cb86a9171d8b",
+        "bytes": 1118937,
+        "width": 3100,
+        "height": 1580,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-SA-4.0",
+        "use_id": "ubtech:thinker@arxiv-v1:fig/figure-01.png"
+      }
+    },
+    "ubtech:thinker-rsi": {
+      "figures/ubtech/thinker-rsi/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "7547320800539cf1386482c3eb4897c922b4c3d638515895e2f71b13d0e16438",
+        "bytes": 1723692,
+        "width": 4961,
+        "height": 4194,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-SA-4.0",
+        "use_id": "ubtech:thinker-rsi@arxiv-v4:fig/figure-01.png"
+      },
+      "figures/ubtech/thinker-rsi/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "7234ef4cbb13edec12eb85785de8772ade75b014e8b6f4370ca9e745ab263ad6",
+        "bytes": 4047471,
+        "width": 3306,
+        "height": 1910,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-SA-4.0",
+        "use_id": "ubtech:thinker-rsi@arxiv-v4:fig/figure-02.png"
+      },
+      "figures/ubtech/thinker-rsi/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "a702dd405f22556df6b9c86779bd5cb9c36afd6c5cf733436c6fac2b50e992ec",
+        "bytes": 390900,
+        "width": 3828,
+        "height": 2347,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-SA-4.0",
+        "use_id": "ubtech:thinker-rsi@arxiv-v4:fig/figure-03.png"
+      },
+      "figures/ubtech/thinker-rsi/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "c5abc9fb453e89c354bfd2df36c0a41a251143c5579748865666f989e49c4c2e",
+        "bytes": 5944492,
+        "width": 3736,
+        "height": 2201,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-SA-4.0",
+        "use_id": "ubtech:thinker-rsi@arxiv-v4:fig/figure-04.png"
+      }
+    },
+    "ubtech:thinker-wm-technical-report": {
+      "figures/ubtech/thinker-wm-technical-report/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "e15fdfab5749e7fc763183b1834b0ed7fdc33b48423486e69cfb0ef67c1cc423",
+        "bytes": 2743162,
+        "width": 3838,
+        "height": 1650,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-SA-4.0",
+        "use_id": "ubtech:thinker-wm-technical-report@arxiv-v3:fig/figure-01.png"
+      },
+      "figures/ubtech/thinker-wm-technical-report/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "e558e50d1dd5b114f87958aa92845e875fad2c38508de0724d2bfc6fe747892f",
+        "bytes": 472226,
+        "width": 3928,
+        "height": 1519,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-SA-4.0",
+        "use_id": "ubtech:thinker-wm-technical-report@arxiv-v3:fig/figure-02.png"
+      },
+      "figures/ubtech/thinker-wm-technical-report/figure-03.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "66004048ec3d5d4e01cd7e8d6fdb99f0b089a1d311be6aaa2c38933685261ec6",
+        "bytes": 43102,
+        "width": 2391,
+        "height": 1044,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-SA-4.0",
+        "use_id": "ubtech:thinker-wm-technical-report@arxiv-v3:fig/figure-03.png"
+      },
+      "figures/ubtech/thinker-wm-technical-report/figure-04.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "5bdde526c826767abbe42a4fd10e8f1e2570070b5eca414477d5cedb083482a6",
+        "bytes": 2936291,
+        "width": 3845,
+        "height": 1768,
+        "media_type": "image/png",
+        "license": "CC-BY-NC-SA-4.0",
+        "use_id": "ubtech:thinker-wm-technical-report@arxiv-v3:fig/figure-04.png"
       }
     },
     "xai:grok-4-1-model-card": {
@@ -8921,6 +12882,30 @@
         "use_id": "zai:cogvlm2-visual-language-models-for-image-and-video-understanding@arxiv-v1:fig/figure-01.png"
       }
     },
+    "zai:dense-embodied-chain-of-thought-vla": {
+      "figures/zai/dense-embodied-chain-of-thought-vla/figure-01.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "76def0e371b042eb5253c4f951b72a921b374a11cb3d3afcd99c47c8ff84f77d",
+        "bytes": 690993,
+        "width": 3390,
+        "height": 1585,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "zai:dense-embodied-chain-of-thought-vla@arxiv-v2:fig/figure-01.png"
+      },
+      "figures/zai/dense-embodied-chain-of-thought-vla/figure-02.png": {
+        "provider": "assets-01",
+        "revision": "27930b409fa8bf1188203d2151ce136281ce5ba2",
+        "sha256": "43fca48bf818a494bcb261b36d8808e66133779ade1a2c65807ad286e430ed42",
+        "bytes": 2965407,
+        "width": 3334,
+        "height": 1312,
+        "media_type": "image/png",
+        "license": "arXiv-nonexclusive-distrib-1.0",
+        "use_id": "zai:dense-embodied-chain-of-thought-vla@arxiv-v2:fig/figure-02.png"
+      }
+    },
     "zai:glm-130b-an-open-bilingual-pre-trained-model": {
       "figures/zai/glm-130b-an-open-bilingual-pre-trained-model/figure-01.png": {
         "provider": "assets-01",
@@ -9025,7 +13010,7 @@
         "height": 2504,
         "media_type": "image/png",
         "license": "unrecorded",
-        "use_id": "zai:glm-5-3-model-card@2026-10-14:fig/figure-01.png",
+        "use_id": "zai:glm-5-3-model-card@2026-12-15:fig/figure-01.png",
         "preview": {
           "provider": "assets-01",
           "revision": "0f5681c73e4e736e43000f2c7b8db2fbe01082dc",

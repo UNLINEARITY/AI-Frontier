@@ -12,4 +12,4 @@ The supported languages include: English, German, Spanish, French, Italian, and 
 
 This model is ready for commercial use.
 
-![Image](../../figures/nvidia/nemotron-3-nano-model-card/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/5f/5fc15c89729277632af6491fd62b023af7e36345c1131a3f5e9801f8dacd54f8.png)

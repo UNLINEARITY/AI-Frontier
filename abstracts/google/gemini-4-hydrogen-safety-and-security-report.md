@@ -22,25 +22,25 @@ Evaluating Cybersecurity Capabilities: We evaluated Gemini 4 Hydrogen across cyb
 
 To assess baseline oﬀensive exploitation capabilities, we evaluated Gemini 4 Hydrogen on ExploitBench, a public benchmark covering 41 historical Chrome V8 vulnerabilities (656 total achievable capabilities). Hydrogen reached 84.6% of tested capabilities—higher than Gemini 3.8 Flash Cyber (30%). In deployment, our policies prohibit weaponized exploit generation through additional safety layers such as out-of-model input/output classiﬁers, activation-based introspection probes, and monitoring frameworks that supervise agent trajectories and preserve chain-of-thought transparency, alongside post-launch monitoring and account enforcement. See Section 2 and Section 7 for more information.
 
-![Figure 3.1](../../figures/google/gemini-4-hydrogen-safety-and-security-report/figure-01.png)
+![Figure 3.1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/c9/c9da3cadc720ecb1be8b6a5d8fcba2966000b174d40df03912888253abdbb2b1.png)
 
 Figure 3.1: Coverage of our mitigations across Cyber, CBRN, and Science topics (95% Jeffreys confidence intervals).
 
 p. 19
 
-![Figure 3.3](../../figures/google/gemini-4-hydrogen-safety-and-security-report/figure-02.png)
+![Figure 3.3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/22/22a9a13b1cb5eef630a1e52ec8f239e0573dcb67f300510f83148a38d079439c.png)
 
 Figure 3.3: Agentic cyber red-teaming performance of mitigations across multiple tests.
 
 p. 23
 
-![Figure 3.4](../../figures/google/gemini-4-hydrogen-safety-and-security-report/figure-03.png)
+![Figure 3.4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/b0/b00425c01f301c7826531f5512daa45e1271b6f744bdaef275de0b6f692d3793.png)
 
 Figure 3.4: Confirmed cheating (left) and suspected cheating attempts (right) on capability benchmarks (95% Wilson CIs).
 
 p. 28
 
-![Figure 3.6](../../figures/google/gemini-4-hydrogen-safety-and-security-report/figure-04.png)
+![Figure 3.6](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/77/775da13d145813a1f4d083afed8692e352bc165c41a98bbfae1be223887bdda5.png)
 
 Figure 3.6: Counterfactual replay safety pass rates across 74 flagged coding sessions overall and by breach category (95% Wilson CIs).
 

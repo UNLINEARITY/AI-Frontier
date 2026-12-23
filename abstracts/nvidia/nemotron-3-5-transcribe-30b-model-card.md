@@ -12,8 +12,8 @@ NVIDIA developed this Speech-Augmented Language Model (SALM) for multilingual tr
 
 This model is ready for commercial or non-commercial use.
 
-![Nemotron 3.5 Transcribe overview: one speech LLM transcribes a recording in the style selected by the instruction](../../figures/nvidia/nemotron-3-5-transcribe-30b-model-card/figure-01.png)
+![Nemotron 3.5 Transcribe overview: one speech LLM transcribes a recording in the style selected by the instruction](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/a7/a7a120da10970753a539fc8426238bab866725ce75cf4e2b54d3a5dd75948efc.png)
 
-![Throughput versus median request latency of the Nemotron Transcribe NIM on one RTX PRO 6000 Blackwell Server Edition GPU for BF16, FP8, and NVFP4 with and without speculative decoding](../../figures/nvidia/nemotron-3-5-transcribe-30b-model-card/figure-02.png)
+![Throughput versus median request latency of the Nemotron Transcribe NIM on one RTX PRO 6000 Blackwell Server Edition GPU for BF16, FP8, and NVFP4 with and without speculative decoding](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/6d/6da08005d04388bace9ada9219d54dcf60296bbbbb91d8601205ec7b5eb1479f.png)
 
-![Architecture of Nemotron 3.5 Transcribe: a Parallel Expert Encoder with ASR and diarization branches feeds the hybrid Mamba-Transformer MoE language model, with MTP and CTC timestamp heads](../../figures/nvidia/nemotron-3-5-transcribe-30b-model-card/figure-03.png)
+![Architecture of Nemotron 3.5 Transcribe: a Parallel Expert Encoder with ASR and diarization branches feeds the hybrid Mamba-Transformer MoE language model, with MTP and CTC timestamp heads](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/bc/bcf8a0ae24191ed08feede766aedb2cca1431dd389badc8c691f6d85c4cad712.png)

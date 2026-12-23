@@ -10,7 +10,7 @@ Index Terms—foundation model, vision language model, multi-
 
 modal, embodied intelligence, spatial Intelligence
 
-![Fig. 2](../../figures/ubtech/thinker/figure-01.png)
+![Fig. 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/d4/d4901ca67c915491e298e37f3d17bb3d57bb049c679990b85481cb86a9171d8b.png)
 
 Fig. 2. Our model supports images, videos, and complex language instructions. Video sequences, along with their last frames, are processed through a vision encoder and an adapter. All input tokens are subsequently concatenated and fed into the Thinker decoder.
 

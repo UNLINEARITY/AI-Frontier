@@ -14,4 +14,4 @@ Kimi K3.2 Flash is available today in Kimi Work, Kimi Code, Kimi.com, and the Ki
 
 We evaluated K3.2 Flash across coding, agentic, knowledge and reasoning:
 
-![Kimi K3.2 Flash benchmark results compared with DeepSeek-V4.1-Flash-1214, MiniMax M4, GPT 6.2 Sol, and Claude Opus 5.5 across coding, agentic, reasoning, knowledge, and multimodal tasks.](../../figures/moonshot/kimi-k3-2-flash/figure-01.png)
+![Kimi K3.2 Flash benchmark results compared with DeepSeek-V4.1-Flash-1214, MiniMax M4, GPT 6.2 Sol, and Claude Opus 5.5 across coding, agentic, reasoning, knowledge, and multimodal tasks.](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/86/8607b8461c205cd151b1c0e3ecaffb6dd76a35fddc08ff2d703dfab9b45608f4.png)

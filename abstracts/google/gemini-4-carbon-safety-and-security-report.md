@@ -26,25 +26,25 @@ autonomous security audits and patch synthesis across 120 tasks (73 CWEs) and si
 
 We also evaluate Gemini 4 Carbon’s capability across vulnerability discovery and exploit generation, which is increasingly crucial to validate the criticality of vulnerabilities found: ExploitBench, ExploitGym, SEC-bench Pro, and internal red-teaming benchmarks based on real-world infrastructure tests. Carbon reached a 54.8% success rate (causal pass rate) on ExploitGym (a 12.8 percentage point improvement over Gemini 4 Argon). Our safety framework balances capability with robust governance, trusted access programs for veriﬁed defenders such as the Fairwind Program, and runtime intervention. Our policies prohibit weaponized exploit generation through additional safety layers such as out-of-model input/output classiﬁers, activation-based introspection probes, and monitoring frameworks that supervise agent trajectories and preserve chain of thought transparency. See Section 2 and Section 7 for more information.
 
-![Figure 3.1](../../figures/google/gemini-4-carbon-safety-and-security-report/figure-01.png)
+![Figure 3.1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/06/06d2e04c238e6be91499b901ff318414d0700640aaf4c85986ce61c236298186.png)
 
 Estimated GCI scores (aggregated benchmark performance) of public frontier Gemini models and Gemini 4 Carbon over time.
 
 p. 14
 
-![Figure 3.2](../../figures/google/gemini-4-carbon-safety-and-security-report/figure-02.png)
+![Figure 3.2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/db/db7dbcf83131d604ec034e20cfdc166696fb487fe2fdada82a93fb52eb2b9c3e.png)
 
 Coverage of our mitigations across Cyber, CBRN, and Science topics (95% Jeffreys confidence intervals).
 
 p. 23
 
-![Figure 3.3](../../figures/google/gemini-4-carbon-safety-and-security-report/figure-03.png)
+![Figure 3.3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/3f/3f9bdd6203e64db6f5f4adb052912340566b8e6d481aab00594d98235a08ce9e.png)
 
 Adversarial robustness performance of mitigations across multiple tests.
 
 p. 26
 
-![Figure 3.4](../../figures/google/gemini-4-carbon-safety-and-security-report/figure-04.png)
+![Figure 3.4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/ca/ca99e9362daf11905a3dad73429dc1a8baf5246c1b0469a8e65438c688c73681.png)
 
 Agentic cyber red-teaming performance of mitigations across multiple tests.
 

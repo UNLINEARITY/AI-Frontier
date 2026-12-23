@@ -18,25 +18,25 @@ Building on this foundation, we jointly train on long-horizon reasoning and mult
 
 We validate these findings end-to-end across both agentic and general reasoning capabilities. We use SWE- Bench Verified as our primary agentic benchmark, as it requires multi-turn planning, tool invocation, error recovery, and long-horizon state tracking, which are foundational capabilities for application-level agents. With only 1.2T pre-training tokens, roughly 30× fewer than Qwen3-1.7B (Yang et al., 2025), our 2.5B-parameter model achieves the highest accuracy on AIME’24 (59.4%), LiveCodeBench (47.3%), and SWE-Bench Verified (30.9%) among evaluated models up to 7.3B parameters, with a substantial 15.3-percentage-point lead on SWE-Bench Verified, as shown in Figure 1. Our training pipeline relies predominantly on publicly available data sources, with detailed data compositions provided in Tables 2, 3, and 7.
 
-![Figure 1](../../figures/meta/mobilellm-r2/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/1d/1dcf8f0b0ce39cd23f7ae1bb7d1ed9c19330698c3df654b588ae7333c6d6c779.png)
 
 Figure 1 Performance comparison across reasoning, coding, and agentic benchmarks. With only 2.5B parameters and 1.2T pre-training tokens, MobileLLM-R2 outperforms OLMo-3-7B-Instruct (7.3B parameters, 5.9T pre-training tokens) on five of the six benchmarks shown, spanning mathematical reasoning, coding, and agentic tasks. Notably, MobileLLM-R2 achieves the highest accuracy on AIME’24, LiveCodeBench, SWE-Bench Verified, and Aider Polyglot among all evaluated models, surpassing the strongest baseline by 15.3 percentage points on SWE-Bench Verified. Full results are reported in Table 9.
 
 p. 2
 
-![Figure 2](../../figures/meta/mobilellm-r2/figure-02.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/a3/a326256a94a789c358d1ea61ec9b2cfab0dd0d0388dbe4162a9b58e59ca82e57.png)
 
 Figure 2 Overall training pipeline of MobileLLM-R2.
 
 p. 3
 
-![Figure 3](../../figures/meta/mobilellm-r2/figure-03.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/f8/f85c16765c52a8d5b11798506f29e64f928027358ba019506fa8708c7b5f3660.png)
 
 Figure 3 Data curation pipeline. Stage 1 (mixture selection): automatic data mixing derives candidate mixtures over the data pool, which includes synthetic bridge data, by influence-based sample selection in simulated runs; candidates are ranked by zero-shot scores averaged within and then across capability categories, together with sampling lift, and the best becomes the final mixture w⋆ . Stage 2 (full-scale run): pre-training on w⋆ is monitored by a readiness predictor, fit once on post-trained checkpoints, to detect diminishing returns.
 
 p. 4
 
-![Figure 4](../../figures/meta/mobilellm-r2/figure-04.png)
+![Figure 4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/7c/7cc78f690fab24d0faa403eea932904eedfcdd2896cf5bef3a9374e4948eb60b.png)
 
 Figure 4 Sampling lift provides an early signal of post-training potential. Later in pre-training, pass @1 keeps improving while pass @16 saturates or declines, shrinking the sampling lift ∆16 = pass @16 − pass @1. This indicates that less solvable capability remains beyond the model’s most likely output. This shrinkage coincides with diminishing post-training gains: checkpoints with a plateauing ∆16 improve little after post-training. The data-improvement loop therefore uses ∆16 as a predictor input.
 

@@ -12,8 +12,8 @@ This model is ready for commercial or non-commercial use.
 
 NVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes, delivering leading efficiency and accuracy for building specialized AI agents.
 
-![image](../../figures/nvidia/nemotron-3-5-super-vl-120b-model-card/figure-01.png)
+![image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/06/06abbc64e8658a9c360e65044269f5fa6429715eb9446a33941844af92c9c27a.png)
 
 Additional harness-level coding-agent results for SWE-Bench Pro and Terminal-Bench 2.1 are shown below.
 
-![image](../../figures/nvidia/nemotron-3-5-super-vl-120b-model-card/figure-02.png)
+![image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/27930b409fa8bf1188203d2151ce136281ce5ba2/objects/sha256/ac/aca282a7f7191693018f30210f5ffec1e19a63bf959eda08772304846b57f3b6.png)

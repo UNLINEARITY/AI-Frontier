@@ -10,4 +10,4 @@ MiniMax Music 3 combines an 8B Global LLM for long-range musical structure, a 0.
 
 MiniMax Music 3 natively supports full-song generation up to five minutes. The model maintains musical themes, rhythm, vocal identity, and arrangement progression across long sequences, enabling complete structures such as intro, verse, pre-chorus, chorus, bridge, instrumental break, and outro.
 
-![Image](../../figures/minimax/minimax-music3-model-card/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/a6/a69b6f939699896193d417371fa0bb3748971c5aed9ab3118c3f75b5ac8ceac5.png)

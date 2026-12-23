@@ -12,4 +12,4 @@ We believe true intelligence should be within reach. M2.1 is our commitment to t
 
 MiniMax-M2.1 delivers a significant leap over M2 on core software engineering leaderboards. It shines particularly bright in multilingual scenarios, where it outperforms Claude Sonnet 4.5 and closely approaches Claude Opus 4.5.
 
-![Image](../../figures/minimax/minimax-m2-1-technical-report/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/bb/bb035716c9016e13449cb450cb3a8ac4115347d50dfb5900c2662fd80cde9690.png)
